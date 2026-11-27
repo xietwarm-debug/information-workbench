@@ -152,8 +152,39 @@ def test_quality_distribution_contract(client):
     assert "S" in d["tiers_legend"]
 
 
-def test_articles_quality_tabs(client):
+def test_home_window_has_upper_bound(client):
+    """历史日期的首页不得串入窗口之后发布的信息（v0.2.1 修复的回归测试）
+
+    这是独立前端验收时发现的真实 bug：load_candidates 只有下界没有上界，
+    导致 /home?day=2020-01-01 返回的其实是"现在"的文章。
+    """
     _seed_pub()
+    # 2020-01-02 发布（窗口 = 上海 2020-01-01 全天）
+    with session_scope() as s:
+        a = Article(pub_id="Ptest00001", ch_id="Ctest00001", ep_id="Etest00001",
+                    original_url="https://example.com/2020/1", canonical_url="https://example.com/2020/1",
+                    original_title="Policy decided on 2020-01-02 (outside window)",
+                    clean_content="Body with 12 numbers. " * 20,
+                    source_tier="L1", primary_domain="政治、政策与法律", content_kind="POLICY",
+                    value_tier="A", global_importance=90.0, domain_importance=80.0,
+                    completeness=70.0, rule_confidence=0.9,
+                    published_at=datetime(2020, 1, 2, 3, 0),
+                    collected_at=datetime.now(timezone.utc).replace(tzinfo=None),
+                    discovered_at=datetime.now(timezone.utc).replace(tzinfo=None),
+                    extraction_status="ok", processing_status="NEW", time_state="BACKFILL",
+                    domain_method="content")
+        s.add(a)
+        s.flush()
+        outside_id = a.article_id
+    body = client.get("/api/v1/home", params={"day": "2020-01-01"}).json()
+    ids = [x["article_id"] for x in body["top_changes"]]
+    assert outside_id not in ids, "窗口之后发布的文章不得出现在该日的今日情报里"
+    # 窗口边界必须正确（上海 2020-01-01 → UTC 2019-12-31T16:00 ~ 2020-01-01T16:00）
+    assert body["window"]["start"].startswith("2019-12-31T16:00")
+    assert body["window"]["end"].startswith("2020-01-01T16:00")
+
+
+def test_articles_quality_tabs(client):
     _mk(9030, published_offset_hours=-2, tier="A", title="High value item")
     _mk(9031, published_offset_hours=-4, tier="C", title="Routine item")
     for tab, expect in (("high_value", True), ("routine", True)):

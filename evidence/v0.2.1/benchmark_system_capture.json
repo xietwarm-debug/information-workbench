@@ -1,0 +1,1900 @@
+{
+ "captured_at": "2026-11-27T23:52:35+08:00",
+ "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+ "n_articles_in_db": 1535,
+ "max_assessed_at": "2026-11-27 15:52:27.555250",
+ "articles": {
+  "1": {
+   "article_id": 1,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 70.7
+  },
+  "4": {
+   "article_id": 4,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 46.9
+  },
+  "9": {
+   "article_id": 9,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 40.6
+  },
+  "15": {
+   "article_id": 15,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "SCIENCE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 60.6
+  },
+  "16": {
+   "article_id": 16,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 43.8
+  },
+  "24": {
+   "article_id": 24,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "SCIENCE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 58.6
+  },
+  "26": {
+   "article_id": 26,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 40.6
+  },
+  "27": {
+   "article_id": 27,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.5
+  },
+  "47": {
+   "article_id": 47,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "BUSINESS",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "131": {
+   "article_id": 131,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 42.4
+  },
+  "134": {
+   "article_id": 134,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "UPDATED",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "141": {
+   "article_id": 141,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "es",
+   "global_importance": 45.5
+  },
+  "143": {
+   "article_id": 143,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "UPDATED",
+   "language": "es",
+   "global_importance": 43.6
+  },
+  "145": {
+   "article_id": 145,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "pt",
+   "global_importance": 39.2
+  },
+  "146": {
+   "article_id": 146,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "en",
+   "global_importance": 45.8
+  },
+  "148": {
+   "article_id": 148,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "UPDATED",
+   "language": "UNKNOWN",
+   "global_importance": 42.6
+  },
+  "162": {
+   "article_id": 162,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 49.0
+  },
+  "164": {
+   "article_id": 164,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 45.5
+  },
+  "165": {
+   "article_id": 165,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "UNKNOWN",
+   "global_importance": 43.6
+  },
+  "169": {
+   "article_id": 169,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "UNKNOWN",
+   "global_importance": 46.8
+  },
+  "171": {
+   "article_id": 171,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "U",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 41.6
+  },
+  "173": {
+   "article_id": 173,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 45.5
+  },
+  "174": {
+   "article_id": 174,
+   "primary_domain": "人文、历史与文化",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 46.8
+  },
+  "175": {
+   "article_id": 175,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 45.8
+  },
+  "184": {
+   "article_id": 184,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 44.4
+  },
+  "188": {
+   "article_id": 188,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 44.4
+  },
+  "198": {
+   "article_id": 198,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 58.7
+  },
+  "213": {
+   "article_id": 213,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.5
+  },
+  "221": {
+   "article_id": 221,
+   "primary_domain": "商业、产业与企业动态",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 54.6
+  },
+  "224": {
+   "article_id": 224,
+   "primary_domain": "商业、产业与企业动态",
+   "content_kind": "BUSINESS",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.2
+  },
+  "231": {
+   "article_id": 231,
+   "primary_domain": "商业、产业与企业动态",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 52.4
+  },
+  "235": {
+   "article_id": 235,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 74.5
+  },
+  "238": {
+   "article_id": 238,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 58.2
+  },
+  "240": {
+   "article_id": 240,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 58.2
+  },
+  "241": {
+   "article_id": 241,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 58.2
+  },
+  "275": {
+   "article_id": 275,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 52.7
+  },
+  "279": {
+   "article_id": 279,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 48.5
+  },
+  "287": {
+   "article_id": 287,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "BUSINESS",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 50.4
+  },
+  "294": {
+   "article_id": 294,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "POLICY",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 68.1
+  },
+  "355": {
+   "article_id": 355,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.5
+  },
+  "399": {
+   "article_id": 399,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "BUSINESS",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.2
+  },
+  "408": {
+   "article_id": 408,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "BUSINESS",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.2
+  },
+  "420": {
+   "article_id": 420,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "en",
+   "global_importance": 47.7
+  },
+  "425": {
+   "article_id": 425,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 66.9
+  },
+  "426": {
+   "article_id": 426,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 45.4
+  },
+  "434": {
+   "article_id": 434,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 41.2
+  },
+  "443": {
+   "article_id": 443,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 65.0
+  },
+  "452": {
+   "article_id": 452,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 62.8
+  },
+  "461": {
+   "article_id": 461,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 62.8
+  },
+  "478": {
+   "article_id": 478,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 62.8
+  },
+  "482": {
+   "article_id": 482,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 62.8
+  },
+  "543": {
+   "article_id": 543,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "SCIENCE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 58.5
+  },
+  "551": {
+   "article_id": 551,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 31.3
+  },
+  "556": {
+   "article_id": 556,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "BUSINESS",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 48.3
+  },
+  "570": {
+   "article_id": 570,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.5
+  },
+  "581": {
+   "article_id": 581,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 45.0
+  },
+  "587": {
+   "article_id": 587,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 48.2
+  },
+  "590": {
+   "article_id": 590,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 47.0
+  },
+  "594": {
+   "article_id": 594,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "SCIENCE",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 61.0
+  },
+  "598": {
+   "article_id": 598,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "el",
+   "global_importance": 48.8
+  },
+  "603": {
+   "article_id": 603,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 59.3
+  },
+  "605": {
+   "article_id": 605,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 69.8
+  },
+  "610": {
+   "article_id": 610,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 46.9
+  },
+  "613": {
+   "article_id": 613,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 74.2
+  },
+  "629": {
+   "article_id": 629,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 65.6
+  },
+  "649": {
+   "article_id": 649,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 63.7
+  },
+  "655": {
+   "article_id": 655,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 32.6
+  },
+  "661": {
+   "article_id": 661,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 58.0
+  },
+  "666": {
+   "article_id": 666,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 60.7
+  },
+  "668": {
+   "article_id": 668,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "en",
+   "global_importance": 69.4
+  },
+  "670": {
+   "article_id": 670,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "en",
+   "global_importance": 57.0
+  },
+  "671": {
+   "article_id": 671,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "en",
+   "global_importance": 58.2
+  },
+  "674": {
+   "article_id": 674,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "en",
+   "global_importance": 48.5
+  },
+  "677": {
+   "article_id": 677,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "en",
+   "global_importance": 60.7
+  },
+  "703": {
+   "article_id": 703,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 44.4
+  },
+  "708": {
+   "article_id": 708,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 58.2
+  },
+  "728": {
+   "article_id": 728,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 44.1
+  },
+  "732": {
+   "article_id": 732,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 31.3
+  },
+  "798": {
+   "article_id": 798,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 72.3
+  },
+  "801": {
+   "article_id": 801,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 72.0
+  },
+  "802": {
+   "article_id": 802,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 60.5
+  },
+  "803": {
+   "article_id": 803,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 67.9
+  },
+  "806": {
+   "article_id": 806,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "BUSINESS",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 48.3
+  },
+  "818": {
+   "article_id": 818,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "en",
+   "global_importance": 48.8
+  },
+  "825": {
+   "article_id": 825,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "848": {
+   "article_id": 848,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 50.8
+  },
+  "854": {
+   "article_id": 854,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "MARKETING",
+   "value_tier": "U",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 39.4
+  },
+  "859": {
+   "article_id": 859,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "MARKETING",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 35.0
+  },
+  "876": {
+   "article_id": 876,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 41.2
+  },
+  "906": {
+   "article_id": 906,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 45.6
+  },
+  "911": {
+   "article_id": 911,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 61.8
+  },
+  "913": {
+   "article_id": 913,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 56.8
+  },
+  "925": {
+   "article_id": 925,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 56.8
+  },
+  "930": {
+   "article_id": 930,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 47.6
+  },
+  "933": {
+   "article_id": 933,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 56.8
+  },
+  "936": {
+   "article_id": 936,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "944": {
+   "article_id": 944,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "953": {
+   "article_id": 953,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "955": {
+   "article_id": 955,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 58.0
+  },
+  "958": {
+   "article_id": 958,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "959": {
+   "article_id": 959,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "en",
+   "global_importance": 72.3
+  },
+  "960": {
+   "article_id": 960,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "en",
+   "global_importance": 72.3
+  },
+  "961": {
+   "article_id": 961,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "en",
+   "global_importance": 72.3
+  },
+  "987": {
+   "article_id": 987,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "TECH_RELEASE",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 56.3
+  },
+  "1000": {
+   "article_id": 1000,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 31.3
+  },
+  "1001": {
+   "article_id": 1001,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 44.1
+  },
+  "1004": {
+   "article_id": 1004,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 72.3
+  },
+  "1005": {
+   "article_id": 1005,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 67.9
+  },
+  "1006": {
+   "article_id": 1006,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 67.9
+  },
+  "1016": {
+   "article_id": 1016,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 35.8
+  },
+  "1048": {
+   "article_id": 1048,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "BUSINESS",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.6
+  },
+  "1093": {
+   "article_id": 1093,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "ECON_DATA",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 65.1
+  },
+  "1100": {
+   "article_id": 1100,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 33.2
+  },
+  "1143": {
+   "article_id": 1143,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "en",
+   "global_importance": 48.8
+  },
+  "1144": {
+   "article_id": 1144,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "en",
+   "global_importance": 46.9
+  },
+  "1147": {
+   "article_id": 1147,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "en",
+   "global_importance": 41.8
+  },
+  "1148": {
+   "article_id": 1148,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "UNKNOWN",
+   "global_importance": 44.0
+  },
+  "1149": {
+   "article_id": 1149,
+   "primary_domain": "教育与社会发展",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "UNKNOWN",
+   "global_importance": 41.8
+  },
+  "1156": {
+   "article_id": 1156,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "1159": {
+   "article_id": 1159,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "EVENT_PROMO",
+   "value_tier": "D",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 35.3
+  },
+  "1160": {
+   "article_id": 1160,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 35.5
+  },
+  "1165": {
+   "article_id": 1165,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 72.0
+  },
+  "1170": {
+   "article_id": 1170,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "ja",
+   "global_importance": 46.9
+  },
+  "1171": {
+   "article_id": 1171,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "ja",
+   "global_importance": 48.8
+  },
+  "1172": {
+   "article_id": 1172,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "ja",
+   "global_importance": 46.9
+  },
+  "1173": {
+   "article_id": 1173,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "ja",
+   "global_importance": 40.5
+  },
+  "1174": {
+   "article_id": 1174,
+   "primary_domain": "工程、制造与基础设施",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "BACKFILL",
+   "language": "ja",
+   "global_importance": 37.4
+  },
+  "1181": {
+   "article_id": 1181,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.2
+  },
+  "1183": {
+   "article_id": 1183,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.4
+  },
+  "1185": {
+   "article_id": 1185,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 42.2
+  },
+  "1196": {
+   "article_id": 1196,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 38.9
+  },
+  "1198": {
+   "article_id": 1198,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 35.7
+  },
+  "1201": {
+   "article_id": 1201,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "UNKNOWN",
+   "global_importance": 37.6
+  },
+  "1205": {
+   "article_id": 1205,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1208": {
+   "article_id": 1208,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "UNKNOWN",
+   "global_importance": 37.6
+  },
+  "1210": {
+   "article_id": 1210,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 34.8
+  },
+  "1212": {
+   "article_id": 1212,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 33.2
+  },
+  "1213": {
+   "article_id": 1213,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "ROUTINE",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 33.5
+  },
+  "1218": {
+   "article_id": 1218,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 42.4
+  },
+  "1219": {
+   "article_id": 1219,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 38.2
+  },
+  "1223": {
+   "article_id": 1223,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 38.2
+  },
+  "1224": {
+   "article_id": 1224,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 38.2
+  },
+  "1225": {
+   "article_id": 1225,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 38.2
+  },
+  "1229": {
+   "article_id": 1229,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 38.2
+  },
+  "1232": {
+   "article_id": 1232,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "UNKNOWN",
+   "global_importance": 38.2
+  },
+  "1233": {
+   "article_id": 1233,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "U",
+   "time_state": "UPDATED",
+   "language": "en",
+   "global_importance": 41.6
+  },
+  "1236": {
+   "article_id": 1236,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "U",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 40.6
+  },
+  "1242": {
+   "article_id": 1242,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 46.8
+  },
+  "1243": {
+   "article_id": 1243,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "C",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 45.5
+  },
+  "1248": {
+   "article_id": 1248,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "DATASET",
+   "value_tier": "U",
+   "time_state": "NEW",
+   "language": "es",
+   "global_importance": 41.6
+  },
+  "1249": {
+   "article_id": 1249,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "es",
+   "global_importance": 48.8
+  },
+  "1251": {
+   "article_id": 1251,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "fr",
+   "global_importance": 44.4
+  },
+  "1255": {
+   "article_id": 1255,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "zh",
+   "global_importance": 40.2
+  },
+  "1256": {
+   "article_id": 1256,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "fr",
+   "global_importance": 44.6
+  },
+  "1257": {
+   "article_id": 1257,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "FUTURE_DATE",
+   "language": "UNKNOWN",
+   "global_importance": 43.6
+  },
+  "1259": {
+   "article_id": 1259,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "es",
+   "global_importance": 43.6
+  },
+  "1265": {
+   "article_id": 1265,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "es",
+   "global_importance": 45.6
+  },
+  "1268": {
+   "article_id": 1268,
+   "primary_domain": "数学与基础科学",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 46.3
+  },
+  "1270": {
+   "article_id": 1270,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 41.8
+  },
+  "1272": {
+   "article_id": 1272,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1274": {
+   "article_id": 1274,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1276": {
+   "article_id": 1276,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1279": {
+   "article_id": 1279,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 37.3
+  },
+  "1284": {
+   "article_id": 1284,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1286": {
+   "article_id": 1286,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 41.2
+  },
+  "1289": {
+   "article_id": 1289,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1290": {
+   "article_id": 1290,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1291": {
+   "article_id": 1291,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "PAPER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 39.2
+  },
+  "1312": {
+   "article_id": 1312,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 45.0
+  },
+  "1324": {
+   "article_id": 1324,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 44.9
+  },
+  "1328": {
+   "article_id": 1328,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 44.9
+  },
+  "1331": {
+   "article_id": 1331,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 46.9
+  },
+  "1333": {
+   "article_id": 1333,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 43.0
+  },
+  "1347": {
+   "article_id": 1347,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 44.9
+  },
+  "1351": {
+   "article_id": 1351,
+   "primary_domain": "信息技术与人工智能",
+   "content_kind": "PAPER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 43.0
+  },
+  "1355": {
+   "article_id": 1355,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 52.8
+  },
+  "1356": {
+   "article_id": 1356,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 52.8
+  },
+  "1357": {
+   "article_id": 1357,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "ECON_DATA",
+   "value_tier": "B",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 63.2
+  },
+  "1358": {
+   "article_id": 1358,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "ECON_DATA",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 56.0
+  },
+  "1360": {
+   "article_id": 1360,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 45.6
+  },
+  "1364": {
+   "article_id": 1364,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "ECON_DATA",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 56.0
+  },
+  "1365": {
+   "article_id": 1365,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 45.6
+  },
+  "1366": {
+   "article_id": 1366,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "POLICY",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 67.2
+  },
+  "1371": {
+   "article_id": 1371,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "ECON_DATA",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 56.0
+  },
+  "1381": {
+   "article_id": 1381,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "OTHER",
+   "value_tier": "U",
+   "time_state": "UNKNOWN_DATE",
+   "language": "ja",
+   "global_importance": 45.6
+  },
+  "1386": {
+   "article_id": 1386,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "ECON_DATA",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "language": "en",
+   "global_importance": 62.4
+  },
+  "1404": {
+   "article_id": 1404,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1406": {
+   "article_id": 1406,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "NEW",
+   "language": "fr",
+   "global_importance": 50.8
+  },
+  "1410": {
+   "article_id": 1410,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "BACKFILL",
+   "language": "fr",
+   "global_importance": 46.4
+  },
+  "1420": {
+   "article_id": 1420,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 50.8
+  },
+  "1428": {
+   "article_id": 1428,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1430": {
+   "article_id": 1430,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 73.6
+  },
+  "1431": {
+   "article_id": 1431,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1432": {
+   "article_id": 1432,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1433": {
+   "article_id": 1433,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1441": {
+   "article_id": 1441,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1444": {
+   "article_id": 1444,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "B",
+   "time_state": "UPDATED",
+   "language": "fr",
+   "global_importance": 52.0
+  },
+  "1447": {
+   "article_id": 1447,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "fr",
+   "global_importance": 46.4
+  },
+  "1448": {
+   "article_id": 1448,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "OTHER",
+   "value_tier": "C",
+   "time_state": "BACKFILL",
+   "language": "fr",
+   "global_importance": 46.4
+  },
+  "1458": {
+   "article_id": 1458,
+   "primary_domain": "人口与社会趋势",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "BACKFILL",
+   "language": "en",
+   "global_importance": 71.8
+  }
+ },
+ "top10": [
+  {
+   "article_id": 1161,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "S",
+   "time_state": "NEW",
+   "global_importance": 76.5,
+   "title": "Readout of First Meeting of the Agricultural Working Group Under the Framework o"
+  },
+  {
+   "article_id": 235,
+   "primary_domain": "能源、资源与生态环境",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 74.5,
+   "title": "Extending RTFO eligibility to new development fuels and seeking evidence on low "
+  },
+  {
+   "article_id": 1385,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 74.3,
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions se"
+  },
+  {
+   "article_id": 613,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 74.2,
+   "title": "Financial Policy Committee Record – November 2026"
+  },
+  {
+   "article_id": 1163,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 74.2,
+   "title": "USTR Makes Determinations and Proposes Actions in 14 Section 301 Investigations "
+  },
+  {
+   "article_id": 850,
+   "primary_domain": "经济、金融与资本市场",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 73.6,
+   "title": "Speech by Board Member TAMURA in Yamanashi (Economic Activity, Prices, and Monet"
+  },
+  {
+   "article_id": 1430,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "UPDATED",
+   "global_importance": 73.6,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-"
+  },
+  {
+   "article_id": 798,
+   "primary_domain": "国际关系与地缘政治",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 72.3,
+   "title": "Services domestic regulation disciplines enter into force for Kazakhstan"
+  },
+  {
+   "article_id": 1004,
+   "primary_domain": "政治、政策与法律",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 72.3,
+   "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog"
+  },
+  {
+   "article_id": 1,
+   "primary_domain": "生命科学与医疗健康",
+   "content_kind": "POLICY",
+   "value_tier": "A",
+   "time_state": "NEW",
+   "global_importance": 70.7,
+   "title": "Engineering antibiotics could expand the pool of new drug candidates"
+  }
+ ]
+}

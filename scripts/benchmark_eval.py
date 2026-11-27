@@ -461,6 +461,7 @@ def main(argv=None):
     res["evaluated_at"] = __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds")
     if args.capture:
         res["capture_file"] = os.path.abspath(args.capture)
+        res["system_source"] = "capture_file"
     # 用标注集内快照复算的结果，便于复现"参考基线"（数据库会被系统持续重算）
     res["snapshot_recompute"] = {k: snapshot[k] for k in SUMMARY_KEYS if k in snapshot}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

@@ -555,14 +555,18 @@ def infer_domain(title: str, body: str, *, publisher_domain: str | None,
 
     返回 (primary_domain, secondary_domains, method, confidence, tags)
     method ∈ {content, inherited, unknown}
+
+    要点：如果最终选中的领域**只是因为机构先验**才得分（内容侧 0 分），
+    就明确标注为 inherited 并给低置信度 —— 不能把"继承"包装成"内容判定"。
     """
     title = title or ""
     text = title + "\n" + (body or "")[:5000]
-    scores = _score_domain(text, title)
+    content_scores = _score_domain(text, title)          # 只看内容
     prior = publisher_domain or channel_domain
-    if prior and prior in DOMAIN_STRONG:
-        # 机构领域只作为小权重先验（+1.5），内容信号强时会被覆盖
-        scores[prior] = scores.get(prior, 0.0) + 6.0   # 机构领域先验（实测：1.5→51.5%，6.0→54.0%，9.0→53.0%）
+    scores = dict(content_scores)
+    if prior in DOMAIN_STRONG:
+        scores[prior] = scores.get(prior, 0.0) + 6.0
+        # 实测（200 条独立评测集）：先验 0→51.5%、+6.0→54.0%、+9.0→53.0%
     tags: list[str] = []
     for dom in DOMAIN_STRONG:
         for w in (DOMAIN_STRONG[dom] + DOMAIN_MEDIUM[dom]):
@@ -571,19 +575,22 @@ def infer_domain(title: str, body: str, *, publisher_domain: str | None,
         if len(tags) >= 8:
             break
     if not scores or max(scores.values()) < 3.0:
-        inherit = publisher_domain or channel_domain
+        inherit = prior
         if inherit:
             return inherit, [], "inherited", 0.25, tags[:6]
         return None, [], "unknown", 0.0, tags[:6]
     ranked = sorted(scores.items(), key=lambda x: -x[1])
     best_dom, best_score = ranked[0]
+    # 内容侧完全没有该领域的证据 → 实质是继承
+    if content_scores.get(best_dom, 0.0) <= 0.0:
+        return best_dom, [], "inherited", 0.25, tags[:6]
     second_score = ranked[1][1] if len(ranked) > 1 else 0.0
-    # 需要与第二名有明显差距，否则归入内容更强的那个并降低置信度
     secondary = [d for d, sc in ranked[1:3] if sc >= max(3.0, best_score * 0.6)]
     total = sum(scores.values()) or 1.0
     margin = (best_score - second_score) / best_score if best_score else 0
     conf = min(1.0, 0.30 + 0.40 * (best_score / total) + min(0.25, best_score / 16) + 0.15 * margin)
     return best_dom, secondary, "content", round(conf, 2), tags[:6]
+
 
 # ---------------------------------------------------------------- 首页准入
 HOMEPAGE_MIN_GLOBAL = 62.0

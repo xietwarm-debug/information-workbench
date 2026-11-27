@@ -13,7 +13,7 @@ import time
 from collections import Counter
 from datetime import datetime, timezone
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from ..db import session_scope
@@ -199,8 +199,9 @@ def load_candidates(window_start: datetime, window_end: datetime, limit: int = 4
             .where(Article.processing_status != "FILTERED")
             .where(Article.time_state.in_(("NEW", "UPDATED", "BACKFILL", "UNKNOWN_DATE",
                                            "FUTURE_DATE", "DATE_CONFLICT")))
-            .where((Article.published_at >= window_start.replace(tzinfo=None))
-                   | (Article.published_at.is_(None)))
+            .where(or_(and_(Article.published_at >= window_start.replace(tzinfo=None),
+                            Article.published_at < window_end.replace(tzinfo=None)),
+                       Article.published_at.is_(None)))
             .order_by(Article.global_importance.desc().nullslast(),
                       Article.published_at.desc().nullslast())
             .limit(limit)).all()

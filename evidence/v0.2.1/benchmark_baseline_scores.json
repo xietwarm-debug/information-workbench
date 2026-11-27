@@ -2,11 +2,11 @@
  "n": 200,
  "system_source": "database",
  "domain": {
-  "accuracy_pct": 53.0,
-  "correct": 106,
+  "accuracy_pct": 54.0,
+  "correct": 108,
   "n": 200,
-  "accuracy_pct_excluding_review": 61.07,
-  "correct_excluding_review": 91,
+  "accuracy_pct_excluding_review": 62.42,
+  "correct_excluding_review": 93,
   "n_excluding_review": 149
  },
  "content_kind": {
@@ -208,8 +208,8 @@
   },
   {
    "error_type": "领域错分",
-   "count": 94,
-   "share_of_n_pct": 47.0,
+   "count": 92,
+   "share_of_n_pct": 46.0,
    "examples": [
     4,
     9,
@@ -405,7 +405,7 @@
   },
   {
    "error_type": "领域错分",
-   "count": 94
+   "count": 92
   },
   {
    "error_type": "价值层级：跨档错判（非相邻）",
@@ -432,7 +432,7 @@
    },
    "人文、历史与文化": {
     "ref": 6,
-    "system": 0
+    "system": 1
    },
    "信息技术与人工智能": {
     "ref": 32,
@@ -444,7 +444,7 @@
    },
    "国际关系与地缘政治": {
     "ref": 11,
-    "system": 13
+    "system": 12
    },
    "工程、制造与基础设施": {
     "ref": 8,
@@ -456,15 +456,15 @@
    },
    "教育与社会发展": {
     "ref": 12,
-    "system": 13
+    "system": 12
    },
    "数学与基础科学": {
     "ref": 4,
-    "system": 37
+    "system": 36
    },
    "生命科学与医疗健康": {
     "ref": 34,
-    "system": 21
+    "system": 22
    },
    "经济、金融与资本市场": {
     "ref": 37,
@@ -472,7 +472,7 @@
    },
    "能源、资源与生态环境": {
     "ref": 31,
-    "system": 11
+    "system": 12
    }
   },
   "content_kind": {
@@ -701,7 +701,7 @@
   },
   {
    "article_id": 47,
-   "domain": "教育与社会发展→生命科学与医疗健康",
+   "domain": "OK",
    "kind": "BUSINESS→SCIENCE",
    "tier": "B→B",
    "time": "OK",
@@ -841,7 +841,7 @@
   },
   {
    "article_id": 174,
-   "domain": "数学与基础科学→信息技术与人工智能",
+   "domain": "人文、历史与文化→信息技术与人工智能",
    "kind": "OK",
    "tier": "B→C",
    "time": "OK",
@@ -931,7 +931,7 @@
   },
   {
    "article_id": 235,
-   "domain": "国际关系与地缘政治→能源、资源与生态环境",
+   "domain": "OK",
    "kind": "OK",
    "tier": "A→B",
    "time": "OK",
@@ -2623,7 +2623,8 @@
  "benchmark_set": "E:\\Work\\search\\information-workbench\\evidence\\v0.2.1\\benchmark_set.json",
  "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
  "ref_set_generated_at": "2026-11-27T23:48:18+08:00",
- "evaluated_at": "2026-11-27T23:52:07+08:00",
+ "evaluated_at": "2026-11-27T23:52:38+08:00",
+ "capture_file": "E:\\Work\\search\\information-workbench\\evidence\\v0.2.1\\benchmark_system_capture.json",
  "snapshot_recompute": {
   "n": 200,
   "system_source": "system_snapshot",

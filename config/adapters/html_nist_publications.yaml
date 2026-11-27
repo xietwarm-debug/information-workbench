@@ -1,0 +1,14 @@
+# NIST 出版物（美国国家标准与技术研究院）—— 工程/制造 · 标准与研究
+ep_id: E1651238d63
+name: nist_publications
+domain: 工程、制造与基础设施
+frequency_minutes: 360
+config:
+  item_selector: "article.nist-teaser"
+  title_selector: "h3.nist-teaser__title"
+  link_selector: "a[href]"
+  date_selector: "time, .nist-teaser__date"
+  url_pattern: "/publications/"
+  max_items: 25
+  max_pages: 1
+  content_type_hint: 研究成果

@@ -1,0 +1,97 @@
+"""
+config.py —— 运行时配置（全部来自环境变量或 .env，不硬编码任何密钥）
+
+设计原则：
+- 密钥只能来自环境变量 / .env（.env 已在 .gitignore 中）
+- 所有可调参数都有安全默认值，缺省即可本地单机运行
+- 采集与 AI 的行为通过 config/*.yaml 细化，这里只放进程级设置
+"""
+from __future__ import annotations
+
+import os
+from functools import lru_cache
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[2]          # information-workbench/
+load_dotenv(ROOT / ".env", override=False)
+
+
+def _b(name: str, default: bool = False) -> bool:
+    v = os.getenv(name)
+    if v is None:
+        return default
+    return v.strip().lower() in ("1", "true", "yes", "on")
+
+
+def _i(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, "") or default)
+    except ValueError:
+        return default
+
+
+def _f(name: str, default: float) -> float:
+    try:
+        return float(os.getenv(name, "") or default)
+    except ValueError:
+        return default
+
+
+class Settings:
+    # ---- 基础
+    app_name: str = "Information Workbench"
+    version: str = "0.2.0"
+    host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
+    port: int = _i("IW_PORT", 8077)
+    data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
+    db_path: Path = Path(os.getenv("IW_DB_PATH", str(ROOT / "data" / "runtime" / "workbench.db")))
+    config_dir: Path = ROOT / "config"
+    frontend_dist: Path = ROOT / "frontend" / "dist"
+    log_dir: Path = ROOT / "data" / "runtime" / "logs"
+
+    # ---- 采集
+    user_agent: str = os.getenv(
+        "IW_UA", "InformationWorkbench/0.2 (+personal research; local use)")
+    http_timeout: int = _i("IW_HTTP_TIMEOUT", 25)
+    max_response_bytes: int = _i("IW_MAX_RESPONSE_BYTES", 5_000_000)
+    per_domain_interval_sec: float = _f("IW_DOMAIN_INTERVAL", 1.5)
+    max_concurrency: int = _i("IW_CONCURRENCY", 4)
+    scheduler_enabled: bool = _b("IW_SCHEDULER", True)
+    block_private_networks: bool = _b("IW_BLOCK_PRIVATE_NET", True)
+
+    # ---- AI（OpenAI 兼容）
+    ai_enabled: bool = _b("IW_AI_ENABLED", False)
+    ai_base_url: str = os.getenv("IW_AI_BASE_URL", "https://api.openai.com/v1")
+    ai_api_key: str = os.getenv("IW_AI_API_KEY", "")
+    ai_model_classify: str = os.getenv("IW_AI_MODEL_CLASSIFY", "gpt-4o-mini")
+    ai_model_translate: str = os.getenv("IW_AI_MODEL_TRANSLATE", "gpt-4o-mini")
+    ai_model_summarize: str = os.getenv("IW_AI_MODEL_SUMMARIZE", "gpt-4o-mini")
+    ai_model_score: str = os.getenv("IW_AI_MODEL_SCORE", "gpt-4o-mini")
+    ai_model_brief: str = os.getenv("IW_AI_MODEL_BRIEF", "gpt-4o-mini")
+    ai_timeout: int = _i("IW_AI_TIMEOUT", 90)
+    ai_max_concurrency: int = _i("IW_AI_MAX_CONCURRENCY", 2)
+    ai_daily_token_limit: int = _i("IW_AI_DAILY_TOKEN_LIMIT", 800_000)
+    ai_daily_cost_limit_usd: float = _f("IW_AI_DAILY_COST_LIMIT_USD", 2.0)
+    ai_max_input_chars: int = _i("IW_AI_MAX_INPUT_CHARS", 6000)
+    ai_retries: int = _i("IW_AI_RETRIES", 2)
+    ai_input_price_per_mtok: float = _f("IW_AI_PRICE_IN", 0.15)
+    ai_output_price_per_mtok: float = _f("IW_AI_PRICE_OUT", 0.60)
+
+    # ---- 导出
+    obsidian_dir: str = os.getenv("IW_OBSIDIAN_DIR", "")
+
+    def ensure_dirs(self) -> None:
+        for p in (self.data_dir, self.log_dir, self.db_path.parent):
+            p.mkdir(parents=True, exist_ok=True)
+
+
+@lru_cache
+def get_settings() -> Settings:
+    s = Settings()
+    s.ensure_dirs()
+    return s
+
+
+settings = get_settings()

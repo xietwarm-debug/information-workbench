@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply antialiased; }
+  body { @apply bg-ink-50 text-ink-800 dark:bg-ink-950 dark:text-ink-100 font-sans; }
+  ::selection { @apply bg-accent/20; }
+  * { scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-300 dark:bg-ink-700 rounded; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .card { @apply bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-lg; }
+  .btn { @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium
+          border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900
+          hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors disabled:opacity-50
+          disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-accent text-white border-accent hover:bg-accent-soft dark:bg-accent
+                 dark:hover:bg-accent-soft; }
+  .btn-ghost { @apply border-transparent bg-transparent hover:bg-ink-100 dark:hover:bg-ink-800; }
+  .chip { @apply inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-3xs font-medium
+          border border-ink-200 dark:border-ink-700 text-ink-600 dark:text-ink-300; }
+  .input { @apply w-full px-2.5 py-1.5 rounded-md text-sm bg-white dark:bg-ink-900
+           border border-ink-200 dark:border-ink-700 focus:outline-none focus:ring-1
+           focus:ring-accent placeholder:text-ink-400; }
+  .label { @apply text-2xs font-medium uppercase tracking-wide text-ink-500 dark:text-ink-400; }
+  .prose-article { @apply text-[15px] leading-7 text-ink-700 dark:text-ink-200; }
+  .prose-article p { @apply mb-4; }
+  .prose-article h1, .prose-article h2, .prose-article h3 { @apply font-semibold text-ink-900 dark:text-ink-50 mt-6 mb-2; }
+  .prose-article a { @apply text-accent underline decoration-accent/30 hover:decoration-accent; }
+  .prose-article ul, .prose-article ol { @apply mb-4 pl-5 list-disc; }
+  .prose-article blockquote { @apply border-l-2 border-ink-300 dark:border-ink-600 pl-3 text-ink-500 italic; }
+  mark { @apply bg-amber-200/70 dark:bg-amber-500/30 text-inherit rounded-sm px-0.5; }
+}

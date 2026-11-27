@@ -1,0 +1,72 @@
+"""settings_service.py —— 运行时设置（数据库持久化，覆盖 .env 中的只读默认值）"""
+from __future__ import annotations
+
+import json
+
+from ..db import raw_connect
+from ..internal.schema import DEFAULT_SETTINGS
+
+SECRET_KEYS = {"api_key"}
+
+
+def get_all() -> dict:
+    con = raw_connect()
+    try:
+        rows = con.execute("SELECT key,value FROM app_settings").fetchall()
+    finally:
+        con.close()
+    out = {}
+    for r in rows:
+        try:
+            out[r["key"]] = json.loads(r["value"])
+        except (TypeError, json.JSONDecodeError):
+            out[r["key"]] = r["value"]
+    for k, v in DEFAULT_SETTINGS.items():
+        out.setdefault(k, v)
+    return out
+
+
+def get(key: str, default=None):
+    allv = get_all()
+    return allv.get(key, default)
+
+
+def set_many(values: dict) -> dict:
+    con = raw_connect()
+    try:
+        for k, v in values.items():
+            con.execute("INSERT INTO app_settings(key,value,updated_at) VALUES(?,?,datetime('now')) "
+                        "ON CONFLICT(key) DO UPDATE SET value=excluded.value, "
+                        "updated_at=excluded.updated_at",
+                        (k, json.dumps(v, ensure_ascii=False)))
+        con.commit()
+    finally:
+        con.close()
+    return get_all()
+
+
+def ai_runtime_config() -> dict:
+    """合并 .env（密钥/模型）+ 数据库（预算/开关）"""
+    from ..config import settings
+    db = get("ai", {}) or {}
+    return {
+        "enabled": bool(db.get("enabled", settings.ai_enabled)) and bool(settings.ai_api_key),
+        "configured": bool(settings.ai_api_key),
+        "base_url": settings.ai_base_url,
+        "models": {
+            "classify": settings.ai_model_classify,
+            "translate": settings.ai_model_translate,
+            "summarize": settings.ai_model_summarize,
+            "score": settings.ai_model_score,
+            "brief": settings.ai_model_brief,
+        },
+        "daily_token_limit": int(db.get("daily_token_limit", settings.ai_daily_token_limit)),
+        "daily_cost_limit_usd": float(db.get("daily_cost_limit_usd",
+                                             settings.ai_daily_cost_limit_usd)),
+        "max_input_chars": settings.ai_max_input_chars,
+        "max_concurrency": settings.ai_max_concurrency,
+        "timeout": settings.ai_timeout,
+        "retries": settings.ai_retries,
+        "price_in_per_mtok": settings.ai_input_price_per_mtok,
+        "price_out_per_mtok": settings.ai_output_price_per_mtok,
+    }

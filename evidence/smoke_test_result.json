@@ -1,0 +1,177 @@
+{
+ "passed": 33,
+ "failed": 0,
+ "skipped": 1,
+ "results": [
+  {
+   "check": "health 200",
+   "result": "PASS",
+   "detail": "200"
+  },
+  {
+   "check": "数据库完整性",
+   "result": "PASS",
+   "detail": "ok"
+  },
+  {
+   "check": "机构 1170",
+   "result": "PASS",
+   "detail": "1170"
+  },
+  {
+   "check": "渠道 2830",
+   "result": "PASS",
+   "detail": "2830"
+  },
+  {
+   "check": "入口 2983",
+   "result": "PASS",
+   "detail": "2983"
+  },
+  {
+   "check": "publishers 列表",
+   "result": "PASS",
+   "detail": "1170"
+  },
+  {
+   "check": "channels 列表",
+   "result": "PASS",
+   "detail": "2830"
+  },
+  {
+   "check": "endpoints 过滤(rss)",
+   "result": "PASS",
+   "detail": "442"
+  },
+  {
+   "check": "facets 12 领域",
+   "result": "PASS",
+   "detail": "12"
+  },
+  {
+   "check": "订阅已建立 30~70",
+   "result": "PASS",
+   "detail": "61"
+  },
+  {
+   "check": "包含 rss 订阅",
+   "result": "PASS",
+   "detail": "50"
+  },
+  {
+   "check": "包含 api 订阅",
+   "result": "PASS",
+   "detail": "5"
+  },
+  {
+   "check": "包含 html 适配器订阅",
+   "result": "PASS",
+   "detail": "6"
+  },
+  {
+   "check": "采集执行",
+   "result": "PASS",
+   "detail": "{\"new\": 0, \"duplicates\": 50, \"error_type\": null}"
+  },
+  {
+   "check": "新增或已是最新",
+   "result": "PASS",
+   "detail": "1294 → 1294"
+  },
+  {
+   "check": "重复采集不重复入库",
+   "result": "PASS",
+   "detail": "第二次新增 0，总数 1294 → 1294"
+  },
+  {
+   "check": "articles 列表",
+   "result": "PASS",
+   "detail": "1275"
+  },
+  {
+   "check": "详情含原文链接",
+   "result": "PASS",
+   "detail": "https://normandie-univ.hal.science/hal-05885837v1"
+  },
+  {
+   "check": "详情含来源等级",
+   "result": "PASS",
+   "detail": "L1"
+  },
+  {
+   "check": "收藏成功",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "收藏列表包含该条",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "笔记保存",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Markdown 导出",
+   "result": "PASS",
+   "detail": "written=0 conflicts=1"
+  },
+  {
+   "check": "英文搜索命中自身",
+   "result": "PASS",
+   "detail": "q=Horse hits=2"
+  },
+  {
+   "check": "中文 2 字子串搜索",
+   "result": "PASS",
+   "detail": "q=水素 hits=1 method=FTS5(trigram)"
+  },
+  {
+   "check": "listing 入口不被静默接受",
+   "result": "PASS",
+   "detail": "status=409 code=ALREADY_SUBSCRIBED"
+  },
+  {
+   "check": "返回可操作的指引",
+   "result": "SKIP",
+   "detail": "该入口已订阅，跳过"
+  },
+  {
+   "check": "创建主题",
+   "result": "PASS",
+   "detail": "200"
+  },
+  {
+   "check": "主题匹配返回结构",
+   "result": "PASS",
+   "detail": "matches=1255"
+  },
+  {
+   "check": "生成简报",
+   "result": "PASS",
+   "detail": "RULE_ONLY"
+  },
+  {
+   "check": "简报 AI 状态合法",
+   "result": "PASS",
+   "detail": "RULE_ONLY"
+  },
+  {
+   "check": "采集状态含提取率",
+   "result": "PASS",
+   "detail": "40.5%"
+  },
+  {
+   "check": "任务日志",
+   "result": "PASS",
+   "detail": "128"
+  },
+  {
+   "check": "设置不含密钥",
+   "result": "PASS",
+   "detail": "ok"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# CISA 网络安全公告（美国 CISA）—— 政治/法律 · 监管公告
+# 选择器由 DOM 结构推导并实测（2026-11-27，见 evidence/collection_logs/html_adapter_tests.json）
+ep_id: E3a6adaf488
+name: cisa_advisories
+domain: 政治、政策与法律
+frequency_minutes: 240
+config:
+  list_selector: "main, div.c-teaser__row"
+  item_selector: "article.c-teaser"
+  title_selector: "h3.c-teaser__title"
+  link_selector: "a[href]"
+  date_selector: ".c-teaser__date, time"
+  url_pattern: "/news-events/(alerts|cybersecurity-advisories)/"
+  max_items: 25
+  max_pages: 1
+  content_type_hint: 监管公告

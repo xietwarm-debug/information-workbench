@@ -1,0 +1,123 @@
+{
+ "generated_at": "2026-11-27",
+ "sources": {
+  "csv": {
+   "publisher": {
+    "file": "publishers.csv",
+    "rows": 1170,
+    "unique_ids": 1170,
+    "duplicate_ids": [],
+    "duplicate_id_count": 0
+   },
+   "channel": {
+    "file": "channels.csv",
+    "rows": 2830,
+    "unique_ids": 2830,
+    "duplicate_ids": [],
+    "duplicate_id_count": 0
+   },
+   "endpoint": {
+    "file": "endpoints.csv",
+    "rows": 2983,
+    "unique_ids": 2983,
+    "duplicate_ids": [],
+    "duplicate_id_count": 0
+   },
+   "adapter": {
+    "file": "adapters.csv",
+    "rows": 2623,
+    "unique_ids": 2623,
+    "duplicate_ids": [],
+    "duplicate_id_count": 0
+   }
+  },
+  "sqlite": {
+   "publisher": 1170,
+   "channel": 2830,
+   "endpoint": 2983,
+   "adapter": 2623,
+   "evidence": 3919
+  },
+  "json": {
+   "publishers": 1170,
+   "channels": 2830,
+   "endpoints": 2983,
+   "adapters": 2623,
+   "core_source_ids": 200
+  },
+  "core_sources": {
+   "total": 200,
+   "by_priority": {
+    "P0": 70,
+    "P1": 70,
+    "P2": 60
+   },
+   "by_tier": {
+    "L1": 190,
+    "L2": 10
+   }
+  }
+ },
+ "checks": {
+  "csv_fk": {
+   "channel_without_publisher": 0,
+   "endpoint_without_channel": 0
+  },
+  "enums": {
+   "invalid_status": 0,
+   "invalid_tier": 0,
+   "missing_tier_reason": 0
+  },
+  "duplicate_endpoint_url": 0,
+  "three_way": {
+   "publisher": {
+    "csv": 1170,
+    "sqlite": 1170,
+    "json": 1170,
+    "consistent": true
+   },
+   "channel": {
+    "csv": 2830,
+    "sqlite": 2830,
+    "json": 2830,
+    "consistent": true
+   },
+   "endpoint": {
+    "csv": 2983,
+    "sqlite": 2983,
+    "json": 2983,
+    "consistent": true
+   },
+   "adapter": {
+    "csv": 2623,
+    "sqlite": 2623,
+    "json": 2623,
+    "consistent": true
+   }
+  },
+  "core_linkage": {
+   "core_total": 200,
+   "core_not_found_in_channels": 0
+  },
+  "collectable": {
+   "rss_verified": 305,
+   "api_verified": 17,
+   "manual_listing": 1013
+  },
+  "domain_coverage": {
+   "人口与社会趋势": 80,
+   "人文、历史与文化": 93,
+   "信息技术与人工智能": 104,
+   "商业、产业与企业动态": 63,
+   "国际关系与地缘政治": 114,
+   "工程、制造与基础设施": 96,
+   "政治、政策与法律": 131,
+   "教育与社会发展": 83,
+   "数学与基础科学": 108,
+   "生命科学与医疗健康": 119,
+   "经济、金融与资本市场": 88,
+   "能源、资源与生态环境": 91
+  }
+ },
+ "issues": []
+}

@@ -1,0 +1,50 @@
+# Docker Compose —— 单机部署（默认只映射到宿主机本地回环）
+#
+# 用法：
+#   1) cp .env.example .env  并填写（可选 AI 密钥）
+#   2) docker compose up -d --build
+#   3) 打开 http://127.0.0.1:8077
+#
+# 安全：port 映射写成 127.0.0.1:8077:8077，默认不暴露到公网。
+services:
+  workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: information-workbench:0.2.0
+    container_name: information-workbench
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8077:8077"
+    environment:
+      IW_HOST: "0.0.0.0"
+      IW_PORT: "8077"
+      IW_DATA_DIR: "/data"
+      IW_DB_PATH: "/data/workbench.db"
+      IW_SCHEDULER: "${IW_SCHEDULER:-true}"
+      IW_AI_ENABLED: "${IW_AI_ENABLED:-false}"
+      IW_AI_BASE_URL: "${IW_AI_BASE_URL:-https://api.openai.com/v1}"
+      IW_AI_API_KEY: "${IW_AI_API_KEY:-}"
+      IW_AI_MODEL_CLASSIFY: "${IW_AI_MODEL_CLASSIFY:-gpt-4o-mini}"
+      IW_AI_MODEL_TRANSLATE: "${IW_AI_MODEL_TRANSLATE:-gpt-4o-mini}"
+      IW_AI_MODEL_SUMMARIZE: "${IW_AI_MODEL_SUMMARIZE:-gpt-4o-mini}"
+      IW_AI_MODEL_SCORE: "${IW_AI_MODEL_SCORE:-gpt-4o-mini}"
+      IW_AI_MODEL_BRIEF: "${IW_AI_MODEL_BRIEF:-gpt-4o-mini}"
+      IW_AI_DAILY_COST_LIMIT_USD: "${IW_AI_DAILY_COST_LIMIT_USD:-2.0}"
+      IW_OBSIDIAN_DIR: "/data/exports"
+      TZ: "Asia/Shanghai"
+    volumes:
+      - ./data/runtime:/data
+      - ./config:/app/config:ro
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8077/api/v1/health', timeout=5).status==200 else 1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

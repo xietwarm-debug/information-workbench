@@ -1,0 +1,173 @@
+{
+ "tested_at": "2026-11-27",
+ "results": [
+  {
+   "name": "cisa_advisories",
+   "ep_id": "E3a6adaf488",
+   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+   "ok": true,
+   "http_status": 200,
+   "items": 10,
+   "note": null,
+   "error": null,
+   "samples": [
+    {
+     "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+     "published_at": "2026-11-25T00:00:00+00:00"
+    },
+    {
+     "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+     "published_at": "2026-11-24T00:00:00+00:00"
+    },
+    {
+     "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+     "published_at": "2026-11-23T00:00:00+00:00"
+    }
+   ],
+   "file": "html_cisa_advisories.yaml"
+  },
+  {
+   "name": "env_go_jp_press",
+   "ep_id": "Eb4822cf9d5",
+   "url": "https://www.env.go.jp/press",
+   "ok": true,
+   "http_status": 200,
+   "items": 30,
+   "note": null,
+   "error": null,
+   "samples": [
+    {
+     "title": "東アジア酸性雨モニタリングネットワーク(EANET)第28回政府間会合(IG28)及びEANET設立25周年記念式典の結果について",
+     "url": "https://www.env.go.jp/press/press_05876.html",
+     "published_at": null
+    },
+    {
+     "title": "「太陽電池廃棄物の再資源化等の推進に関する法律」の下位法令の策定等に係る検討会(第3回)の開催について",
+     "url": "https://www.env.go.jp/press/press_05872.html",
+     "published_at": null
+    },
+    {
+     "title": "令和8年度再生材供給サプライチェーン構築支援事業 (うち、安定的な質・量の再生材を供給するための実証事業) の公募結果について",
+     "url": "https://www.env.go.jp/press/press_05842.html",
+     "published_at": null
+    }
+   ],
+   "file": "html_env_go_jp_press.yaml"
+  },
+  {
+   "name": "find_case_law",
+   "ep_id": "E37fce2c0f3",
+   "url": "https://caselaw.nationalarchives.gov.uk",
+   "ok": true,
+   "http_status": 200,
+   "items": 5,
+   "note": null,
+   "error": null,
+   "samples": [
+    {
+     "title": "Murphy v Cox & Ors (Publication and Anonymisation)",
+     "url": "https://caselaw.nationalarchives.gov.uk/ewfc/2026/354",
+     "published_at": null
+    },
+    {
+     "title": "Felix Ngole v Touchstone Leeds",
+     "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1562",
+     "published_at": null
+    },
+    {
+     "title": "Peter Kent v Philip Sinel",
+     "url": "https://caselaw.nationalarchives.gov.uk/ewhc/bp/2026/3121",
+     "published_at": null
+    }
+   ],
+   "file": "html_find_case_law.yaml"
+  },
+  {
+   "name": "harvard_gazette",
+   "ep_id": "E811887186c",
+   "url": "https://news.harvard.edu/gazette/section/science-technology",
+   "ok": true,
+   "http_status": 200,
+   "items": 8,
+   "note": null,
+   "error": null,
+   "samples": [
+    {
+     "title": "What you don’t know might hurt you when it comes to skin-care products",
+     "url": "https://news.harvard.edu/gazette/story/2026/11/what-you-dont-know-might-hurt-you-when-it-comes-to-skin-care-products/",
+     "published_at": null
+    },
+    {
+     "title": "‘Rules of engagement have changed already’",
+     "url": "https://news.harvard.edu/gazette/story/2026/11/rules-of-engagement-have-changed/",
+     "published_at": null
+    },
+    {
+     "title": "Is headlight glare getting worse?",
+     "url": "https://news.harvard.edu/gazette/story/2026/11/is-headlight-glare-getting-worse/",
+     "published_at": null
+    }
+   ],
+   "file": "html_harvard_gazette.yaml"
+  },
+  {
+   "name": "mit_news_research",
+   "ep_id": "Ef9274df3ce",
+   "url": "https://news.mit.edu/topic/research",
+   "ok": true,
+   "http_status": 200,
+   "items": 14,
+   "note": null,
+   "error": null,
+   "samples": [
+    {
+     "title": "Engineering antibiotics could expand the pool of new drug candidates",
+     "url": "https://news.mit.edu/2026/engineering-antibiotics-could-expand-new-drug-candidates-pool-1127",
+     "published_at": "2026-11-27T00:00:00+00:00"
+    },
+    {
+     "title": "Draining peatlands leaves a long legacy of warming",
+     "url": "https://news.mit.edu/2026/draining-peatlands-leaves-long-warming-legacy-1125",
+     "published_at": "2026-11-25T00:00:00+00:00"
+    },
+    {
+     "title": "3 Questions: Tackling energy challenges in a changing world",
+     "url": "https://news.mit.edu/2026/3-questions-tackling-energy-challenges-changing-world-1124",
+     "published_at": "2026-11-24T00:00:00+00:00"
+    }
+   ],
+   "file": "html_mit_news_research.yaml"
+  },
+  {
+   "name": "nist_publications",
+   "ep_id": "E1651238d63",
+   "url": "https://www.nist.gov/publications",
+   "ok": true,
+   "http_status": 200,
+   "items": 10,
+   "note": null,
+   "error": null,
+   "samples": [
+    {
+     "title": "How to Critically Analyze Literature on Autonomous Experimentation",
+     "url": "https://www.nist.gov/publications/how-critically-analyze-literature-autonomous-experimentation",
+     "published_at": "2026-12-02T00:00:00+00:00"
+    },
+    {
+     "title": "Testing Integration of a TetR Biosensor with a Toehold Exchange Riboregulator in",
+     "url": "https://www.nist.gov/publications/testing-integration-tetr-biosensor-toehold-exchange-riboregulator-developer-cells",
+     "published_at": "2026-11-19T00:00:00+00:00"
+    },
+    {
+     "title": "ANSI/NIST-ITL 1-2025 Machine-Readable Specification Technical Framework and Impl",
+     "url": "https://www.nist.gov/publications/ansinist-itl-1-2025-machine-readable-specification-technical-framework-and",
+     "published_at": "2026-11-16T00:00:00+00:00"
+    }
+   ],
+   "file": "html_nist_publications.yaml"
+  }
+ ]
+}

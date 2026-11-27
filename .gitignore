@@ -1,0 +1,14 @@
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+data/runtime/
+data/exports/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+*.log

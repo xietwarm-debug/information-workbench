@@ -1,0 +1,234 @@
+"""articles.py —— 信息流 / 详情 / 搜索 / 仪表盘"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, Query
+from sqlalchemy import func, or_, select
+
+from ..db import session_scope
+from ..models import (Article, ArticleAnalysis, Channel, Publisher, Subscription,
+                      UserArticleState)
+from ..internal.schema import fts_search
+from .common import ApiError, Page, article_card, iso
+
+router = APIRouter(tags=["articles"])
+
+# 支持的排序：时间 / 全局重要性 / 采集时间（用户关注优先通过主题页实现）
+
+
+def _apply_filters(q, *, domain=None, subdomain=None, country=None, region=None, lang=None,
+                   content_type=None, pub_id=None, ch_id=None, tier=None, min_score=None,
+                   read=None, starred=None, since_hours=None, include_dups=False,
+                   topic_ids=None):
+    if not include_dups:
+        q = q.where(Article.duplicate_of.is_(None))
+    if domain:
+        q = q.where(or_(Article.primary_domain == domain,
+                        Article.secondary_domains.like("%%%s%%" % domain)))
+    if country:
+        q = q.where(Publisher.country == country)
+    if region:
+        q = q.where(Publisher.region == region)
+    if lang:
+        q = q.where(Article.original_language == lang)
+    if content_type:
+        q = q.where(Article.content_type == content_type)
+    if pub_id:
+        q = q.where(Article.pub_id == pub_id)
+    if ch_id:
+        q = q.where(Article.ch_id == ch_id)
+    if tier:
+        q = q.where(Article.source_tier.in_(tier.split(",")))
+    if min_score is not None:
+        q = q.where(ArticleAnalysis.importance_score >= min_score)
+    if read is not None:
+        q = q.where(UserArticleState.read.is_(read))
+    if starred is not None:
+        q = q.where(UserArticleState.starred.is_(starred))
+    if since_hours:
+        start = datetime.now(timezone.utc) - timedelta(hours=since_hours)
+        q = q.where(or_(Article.published_at >= start,
+                        (Article.published_at.is_(None)) & (Article.collected_at >= start)))
+    return q
+
+
+def _base_query():
+    return (select(Article, ArticleAnalysis, Publisher, UserArticleState)
+            .outerjoin(ArticleAnalysis, ArticleAnalysis.article_id == Article.article_id)
+            .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
+            .outerjoin(UserArticleState, UserArticleState.article_id == Article.article_id))
+
+
+@router.get("/articles")
+def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200),
+                  sort: str = Query("time", pattern="^(time|importance|collected)$"),
+                  q: str | None = None, domain: str | None = None, subdomain: str | None = None,
+                  country: str | None = None, region: str | None = None, lang: str | None = None,
+                  content_type: str | None = None, pub_id: str | None = None,
+                  ch_id: str | None = None, tier: str | None = None,
+                  min_score: float | None = None, read: bool | None = None,
+                  starred: bool | None = None, since_hours: int | None = None,
+                  unread_only: bool = False):
+    with session_scope() as s:
+        if q:
+            ids = [aid for aid, _sc in fts_search(q, limit=500)]
+            if not ids:
+                return Page([], 0, page, size).as_dict()
+            base = _base_query().where(Article.article_id.in_(ids))
+        else:
+            base = _base_query()
+        if unread_only:
+            read = False
+        base = _apply_filters(base, domain=domain, subdomain=subdomain, country=country,
+                              region=region, lang=lang, content_type=content_type,
+                              pub_id=pub_id, ch_id=ch_id, tier=tier, min_score=min_score,
+                              read=read, starred=starred, since_hours=since_hours)
+        sub = base.subquery()
+        total = s.execute(select(func.count()).select_from(sub)).scalar_one()
+        if sort == "importance":
+            base = base.order_by(ArticleAnalysis.importance_score.desc().nullslast(),
+                                 Article.published_at.desc().nullslast())
+        elif sort == "collected":
+            base = base.order_by(Article.collected_at.desc())
+        else:
+            base = base.order_by(Article.published_at.desc().nullslast(),
+                                 Article.collected_at.desc())
+        rows = s.execute(base.offset((page - 1) * size).limit(size)).all()
+        items = [article_card(a, an, pub, st) for a, an, pub, st in rows]
+    return Page(items, total, page, size).as_dict()
+
+
+@router.get("/articles/{article_id}")
+def get_article(article_id: int):
+    with session_scope() as s:
+        a = s.get(Article, article_id)
+        if a is None:
+            raise ApiError(404, "ARTICLE_NOT_FOUND", "信息不存在：%s" % article_id)
+        an = s.execute(select(ArticleAnalysis).where(ArticleAnalysis.article_id == article_id)
+                       .order_by(ArticleAnalysis.analyzed_at.desc()).limit(1)).scalars().first()
+        pub = s.get(Publisher, a.pub_id) if a.pub_id else None
+        ch = s.get(Channel, a.ch_id) if a.ch_id else None
+        st = s.get(UserArticleState, article_id)
+        related = []
+        if a.relation_group:
+            rel = s.execute(select(Article, Publisher)
+                            .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
+                            .where(Article.relation_group == a.relation_group,
+                                   Article.article_id != article_id).limit(8)).all()
+            related = [article_card(r[0], None, r[1], None) for r in rel]
+        out = article_card(a, an, pub, st)
+        out.update({
+            "clean_content": a.clean_content,
+            "raw_content": (a.raw_content or "")[:20000],
+            "canonical_url": a.canonical_url,
+            "source_metadata": a.source_metadata or {},
+            "channel": {"ch_id": ch.ch_id, "name": ch.channel_name, "content_type": ch.content_type,
+                        "tier": ch.tier, "tier_reason": ch.tier_reason,
+                        "update_freq": ch.update_freq, "access": ch.access} if ch else None,
+            "publisher": {
+                "pub_id": pub.pub_id, "name": pub.name, "type": pub.type,
+                "country": pub.country, "region": pub.region, "homepage": pub.homepage,
+                "domain": pub.domain, "score": pub.score, "tier_top": pub.tier_top,
+                "interest_note": pub.interest_note, "background": pub.background,
+            } if pub else None,
+            "analysis": {
+                "summary_one_line": an.summary_one_line,
+                "key_facts": an.key_facts or [], "key_numbers": an.key_numbers or [],
+                "entities": an.entities or [], "why_matters": an.why_matters,
+                "potential_impact": an.potential_impact, "uncertainties": an.uncertainties,
+                "evidence_quotes": an.evidence_quotes or [],
+                "importance_score": an.importance_score, "score_reason": an.score_reason,
+                "dimensions": {"impact_scope": an.impact_scope, "novelty": an.novelty,
+                               "evidence_value": an.evidence_value,
+                               "long_term_impact": an.long_term_impact,
+                               "uniqueness": an.uniqueness, "timeliness": an.timeliness,
+                               "user_relevance": an.user_relevance},
+                "confidence": an.confidence, "needs_verification": an.needs_verification,
+                "category": an.category, "topics": an.topics or [],
+                "classification_reason": an.classification_reason,
+                "model": an.model, "prompt_version": an.prompt_version,
+                "analyzed_at": iso(an.analyzed_at),
+                "tokens_in": an.tokens_in, "tokens_out": an.tokens_out, "cost_usd": an.cost_usd,
+            } if an else None,
+            "related": related,
+        })
+    return out
+
+
+@router.get("/search")
+def search(q: str = Query(..., min_length=1), limit: int = Query(30, ge=1, le=100),
+           domain: str | None = None, tier: str | None = None):
+    hits = fts_search(q, limit=limit * 3)
+    ids = [h[0] for h in hits]
+    method = "FTS5(trigram)"
+    if not ids:
+        # 回退：直接对 articles 表做 LIKE（覆盖未被 FTS 索引到的记录，
+        # 例如通过其他途径写入的历史数据）
+        with session_scope() as s:
+            like = "%%%s%%" % q
+            rows = s.execute(select(Article.article_id).where(
+                or_(Article.original_title.like(like), Article.title_zh.like(like),
+                    Article.summary_zh.like(like), Article.clean_content.like(like))
+            ).order_by(Article.collected_at.desc()).limit(limit * 3)).all()
+        ids = [r[0] for r in rows]
+        method = "LIKE 回退（FTS 未命中）"
+    if not ids:
+        return {"query": q, "total": 0, "items": [], "method": method}
+    with session_scope() as s:
+        base = _base_query().where(Article.article_id.in_(ids))
+        base = _apply_filters(base, domain=domain, tier=tier)
+        rows = s.execute(base.limit(limit * 3)).all()
+        order = {aid: i for i, aid in enumerate(ids)}
+        rows.sort(key=lambda r: order.get(r[0].article_id, 999))
+        items = [article_card(a, an, pub, st) for a, an, pub, st in rows[:limit]]
+    return {"query": q, "total": len(items), "items": items,
+            "method": method, "highlight": True}
+
+
+@router.get("/dashboard")
+def dashboard():
+    now = datetime.now(timezone.utc)
+    day_start = now - timedelta(hours=24)
+    with session_scope() as s:
+        total = s.execute(select(func.count()).select_from(Article)).scalar_one()
+        last24 = s.execute(select(func.count()).select_from(Article)
+                           .where(Article.collected_at >= day_start)).scalar_one()
+        pub24 = s.execute(select(func.count()).select_from(Article)
+                          .where(Article.published_at >= day_start)).scalar_one()
+        analyzed = s.execute(select(func.count()).select_from(ArticleAnalysis)).scalar_one()
+        subs = s.execute(select(func.count()).select_from(Subscription)
+                         .where(Subscription.enabled.is_(True))).scalar_one()
+        dom = s.execute(select(Article.primary_domain, func.count())
+                        .where(Article.collected_at >= day_start)
+                        .group_by(Article.primary_domain)
+                        .order_by(func.count().desc()).limit(12)).all()
+        top = s.execute(select(Article, ArticleAnalysis, Publisher)
+                        .join(ArticleAnalysis, ArticleAnalysis.article_id == Article.article_id)
+                        .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
+                        .where(Article.duplicate_of.is_(None),
+                               ArticleAnalysis.importance_score.isnot(None))
+                        .order_by(ArticleAnalysis.importance_score.desc())
+                        .limit(12)).all()
+        recent = s.execute(select(Article, ArticleAnalysis, Publisher)
+                           .outerjoin(ArticleAnalysis,
+                                      ArticleAnalysis.article_id == Article.article_id)
+                           .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
+                           .where(Article.duplicate_of.is_(None))
+                           .order_by(Article.collected_at.desc()).limit(12)).all()
+        unread = s.execute(select(func.count()).select_from(UserArticleState)
+                           .where(UserArticleState.read.is_(False))).scalar_one()
+        starred = s.execute(select(func.count()).select_from(UserArticleState)
+                            .where(UserArticleState.starred.is_(True))).scalar_one()
+        with_body = s.execute(select(func.count()).select_from(Article)
+                              .where(Article.extraction_status == "ok")).scalar_one()
+    return {
+        "generated_at": now.isoformat(),
+        "counts": {"articles": total, "last_24h_collected": last24,
+                   "last_24h_published": pub24, "analyzed": analyzed,
+                   "active_subscriptions": subs, "unread": unread, "starred": starred,
+                   "full_text_ok": with_body},
+        "domains_24h": [{"domain": d or "未分类", "count": c} for d, c in dom],
+        "top_importance": [article_card(a, an, p, None) for a, an, p in top],
+        "recent": [article_card(a, an, p, None) for a, an, p in recent],
+    }

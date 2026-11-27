@@ -1,0 +1,14 @@
+# Find Case Law（英国国家档案馆判决库）—— 政治/法律 · 司法判决
+ep_id: E37fce2c0f3
+name: find_case_law
+domain: 政治、政策与法律
+frequency_minutes: 720
+config:
+  item_selector: "table tr"
+  title_selector: "a"
+  link_selector: "a[href]"
+  date_selector: "td"
+  url_pattern: "/(ewca|ewhc|ewfc|uksc|ukut|ukftt|ewcop|eat)/"
+  max_items: 25
+  max_pages: 1
+  content_type_hint: 监管公告

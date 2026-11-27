@@ -1,0 +1,14 @@
+# Harvard Gazette（哈佛大学官方新闻）—— 人文/教育 · 研究与校园研究报道
+ep_id: E811887186c
+name: harvard_gazette
+domain: 人文、历史与文化
+frequency_minutes: 360
+config:
+  item_selector: "li.featured-article"
+  title_selector: "h3.featured-article__title"
+  link_selector: "a[href]"
+  date_selector: "time, .featured-article__date"
+  url_pattern: "news\\.harvard\\.edu/gazette/story/"
+  max_items: 25
+  max_pages: 1
+  content_type_hint: 新闻发布

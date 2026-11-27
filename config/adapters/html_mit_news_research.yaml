@@ -1,0 +1,14 @@
+# MIT News · Research（麻省理工学院研究新闻）—— 教育/科研 · 研究成果
+ep_id: Ef9274df3ce
+name: mit_news_research
+domain: 教育与社会发展
+frequency_minutes: 240
+config:
+  item_selector: "article.term-page--news-article--item"
+  title_selector: "h3.term-page--news-article--item--title"
+  link_selector: "a[href]"
+  date_selector: ".term-page--news-article--item--date, time"
+  url_pattern: "^https?://news\\.mit\\.edu/20\\d\\d/"
+  max_items: 30
+  max_pages: 1
+  content_type_hint: 研究成果

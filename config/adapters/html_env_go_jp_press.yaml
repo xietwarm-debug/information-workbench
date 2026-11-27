@@ -1,0 +1,14 @@
+# 日本環境省 報道発表資料 —— 能源/环境 · 政策与监管公告
+ep_id: Eb4822cf9d5
+name: env_go_jp_press
+domain: 能源、资源与生态环境
+frequency_minutes: 360
+config:
+  item_selector: "li.c-news-link__item"
+  title_selector: "a"
+  link_selector: "a[href]"
+  date_selector: "time, .c-news-link__item__date"
+  url_pattern: "env\\.go\\.jp/press/(press_\\d+|\\d+_\\d+)"
+  max_items: 30
+  max_pages: 1
+  content_type_hint: 政策文件

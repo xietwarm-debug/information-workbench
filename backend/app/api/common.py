@@ -1,0 +1,68 @@
+"""common.py —— API 公共部件：分页、统一错误、序列化助手"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any
+
+from fastapi import HTTPException
+
+
+class ApiError(HTTPException):
+    """统一错误结构：{"error": {"code": ..., "message": ..., "detail": ...}}"""
+
+    def __init__(self, status_code: int, code: str, message: str, detail: Any = None):
+        super().__init__(status_code=status_code, detail={"code": code, "message": message,
+                                                          "detail": detail})
+        self.code = code
+
+
+@dataclass
+class Page:
+    items: list
+    total: int
+    page: int
+    size: int
+
+    def as_dict(self) -> dict:
+        return {"items": self.items, "total": self.total, "page": self.page, "size": self.size,
+                "pages": (self.total + self.size - 1) // self.size if self.size else 0}
+
+
+def iso(dt: datetime | None) -> str | None:
+    if dt is None:
+        return None
+    return (dt if dt.tzinfo else dt).isoformat()
+
+
+def article_card(a, an=None, pub=None, state=None) -> dict:
+    return {
+        "article_id": a.article_id,
+        "title": a.original_title,
+        "title_zh": a.title_zh,
+        "summary": (an.summary_one_line if an is not None else None) or a.summary_zh or "",
+        "publisher": getattr(pub, "name", None) if pub is not None else None,
+        "pub_id": a.pub_id,
+        "ch_id": a.ch_id,
+        "domain": a.primary_domain,
+        "secondary_domains": (a.secondary_domains or "").split(",") if a.secondary_domains else [],
+        "tier": a.source_tier,
+        "content_type": a.content_type,
+        "language": a.original_language,
+        "score": (an.importance_score if an is not None else None),
+        "score_reason": (an.score_reason if an is not None else None),
+        "confidence": (an.confidence if an is not None else None),
+        "needs_verification": bool(an.needs_verification) if an is not None else False,
+        "published_at": iso(a.published_at),
+        "collected_at": iso(a.collected_at),
+        "extraction_status": a.extraction_status,
+        "processing_status": a.processing_status,
+        "url": a.original_url,
+        "duplicate_of": a.duplicate_of,
+        "relation_group": a.relation_group,
+        "read": bool(getattr(state, "read", False)),
+        "starred": bool(getattr(state, "starred", False)),
+        "read_later": bool(getattr(state, "read_later", False)),
+        "not_interested": bool(getattr(state, "not_interested", False)),
+        "tags": (getattr(state, "tags", None) or []),
+    }

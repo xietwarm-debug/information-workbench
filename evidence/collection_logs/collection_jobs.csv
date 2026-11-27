@@ -1,0 +1,81 @@
+﻿job_id,ep_id,collector,trigger,status,http_status,fetched,new_articles,duplicates,extracted,error_type,error_message,duration_ms,started_at,endpoint_url,publisher
+1,E7ea4d828fa,rss,cli,SUCCESS,200,50,50,0,50,,,726,2026-11-27 14:46:52.029261,https://news.mit.edu/rss/research,MIT News
+2,E75d9598604,api:hal,cli,FAILED,200,0,0,0,0,PARSE,"字段结构不符预期：expected string or bytes-like object, got 'list'",2722,2026-11-27 14:46:54.107874,https://api.archives-ouvertes.fr/search,HAL Open Archive
+3,Edf4e38cd7b,api:biorxiv,cli,EMPTY,200,0,0,0,0,,,1959,2026-11-27 14:46:54.216952,https://api.biorxiv.org/details/biorxiv/2024-01-01/2024-01-31/0,bioRxiv (Cold Spring Harbor Laboratory)
+4,E14976881f4,rss,cli,FAILED,429,0,0,0,0,HTTP,HTTP 429,962,2026-11-27 14:46:55.180249,https://www.centralbank.ae/en/rss-feed/news-and-insights,Central Bank of the UAE
+5,E5a8af6bc60,api:biorxiv,cli,EMPTY,200,0,0,0,0,,,1380,2026-11-27 14:46:55.489665,https://api.biorxiv.org/details/medrxiv/2024-01-01/2024-01-31/0,medRxiv (CSHL / BMJ / Yale)
+6,Edbdfdf7232,rss,cli,SUCCESS,200,20,20,0,20,,,425,2026-11-27 14:46:55.890591,https://www.fca.org.uk/news/rss.xml,Financial Conduct Authority
+7,E9393466fe6,rss,cli,SUCCESS,200,10,10,0,10,,,1163,2026-11-27 14:46:56.315444,https://www.cncf.io/feed,Cloud Native Computing Foundation (CNCF)
+8,E0801d83714,rss,cli,SUCCESS,200,50,50,0,50,,,1332,2026-11-27 14:46:57.667732,https://kubernetes.io/feed.xml,Kubernetes (SIG 社区)
+9,Ee6e66feea9,api:zenodo,cli,SUCCESS,200,20,20,0,17,,,8576,2026-11-27 14:46:59.907727,https://zenodo.org/api/records,Zenodo
+10,E0ac489141d,rss,cli,SUCCESS,200,10,10,0,10,,,2182,2026-11-27 14:47:00.147731,https://pytorch.org/feed,PyTorch Foundation
+11,Ee4466d7de6,api:datacite,cli,SUCCESS,200,20,15,5,12,,,9174,2026-11-27 14:47:00.488170,https://api.datacite.org/dois,DataCite
+12,E630959deff,rss,cli,SUCCESS,200,20,20,0,20,,,742,2026-11-27 14:47:00.708403,https://blog.cloudflare.com/rss,Cloudflare
+13,E80bf71595d,rss,cli,SUCCESS,200,10,9,1,9,,,4962,2026-11-27 14:47:01.009315,https://www.bankofcanada.ca/content_type/press-releases/feed,Bank of Canada
+14,E6ba5819cf9,rss,cli,SUCCESS,200,10,10,0,10,,,1348,2026-11-27 14:47:01.554767,https://github.blog/feed,GitHub
+15,Ec34d361c75,rss,cli,SUCCESS,200,20,20,0,20,,,5442,2026-11-27 14:47:06.234375,https://www.apple.com/newsroom/rss-feed.rss,Apple
+16,Ecee9c7c32c,rss,cli,SUCCESS,200,20,20,0,20,,,6611,2026-11-27 14:47:07.434643,https://www.gov.uk/government/organisations/department-for-transport.atom,UK MOD
+17,Ebb0f342fb4,rss,cli,SUCCESS,200,20,20,0,20,,,8605,2026-11-27 14:47:10.221066,https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-culture-media-and-sport,UK MOD
+18,E7b8b940387,rss,cli,SUCCESS,200,20,20,0,20,,,9816,2026-11-27 14:47:10.728430,https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom,UK MOD
+19,Ed285d02973,rss,cli,SUCCESS,200,60,60,0,3,,,5472,2026-11-27 14:47:11.640887,https://huggingface.co/blog/feed.xml,Hugging Face
+20,E843a0c533a,rss,cli,SUCCESS,200,60,60,0,58,,,5237,2026-11-27 14:47:12.560898,https://openai.com/news/rss.xml,OpenAI
+21,E7ea4d828fa,rss,cli,SUCCESS,200,50,0,50,0,,,777,2026-11-27 14:51:24.377101,https://news.mit.edu/rss/research,MIT News
+22,E75d9598604,api:hal,cli,FAILED,,0,0,0,0,INTERNAL,采集器异常：name 'cursor' is not defined,2729,2026-11-27 14:51:26.337291,https://api.archives-ouvertes.fr/search,HAL Open Archive
+23,Edf4e38cd7b,api:biorxiv,cli,EMPTY,200,0,0,0,0,,,2605,2026-11-27 14:51:26.994105,https://api.biorxiv.org/details/biorxiv/2024-01-01/2024-01-31/0,bioRxiv (Cold Spring Harbor Laboratory)
+24,E5a8af6bc60,api:biorxiv,cli,EMPTY,200,0,0,0,0,,,1971,2026-11-27 14:51:28.310488,https://api.biorxiv.org/details/medrxiv/2024-01-01/2024-01-31/0,medRxiv (CSHL / BMJ / Yale)
+25,E9393466fe6,rss,cli,SUCCESS,200,10,0,10,0,,,978,2026-11-27 14:51:29.286696,https://www.cncf.io/feed,Cloud Native Computing Foundation (CNCF)
+26,Edbdfdf7232,rss,cli,EMPTY,304,0,0,0,0,,,470,2026-11-27 14:51:29.761949,https://www.fca.org.uk/news/rss.xml,Financial Conduct Authority
+27,E80bf71595d,rss,cli,EMPTY,304,0,0,0,0,,,667,2026-11-27 14:51:30.429371,https://www.bankofcanada.ca/content_type/press-releases/feed,Bank of Canada
+28,Ee6e66feea9,api:zenodo,cli,SUCCESS,200,20,10,10,5,,,7399,2026-11-27 14:51:30.888694,https://zenodo.org/api/records,Zenodo
+29,E0801d83714,rss,cli,EMPTY,304,0,0,0,0,,,580,2026-11-27 14:51:31.011187,https://kubernetes.io/feed.xml,Kubernetes (SIG 社区)
+30,E630959deff,rss,cli,SUCCESS,200,20,0,20,0,,,712,2026-11-27 14:51:31.769959,https://blog.cloudflare.com/rss,Cloudflare
+31,E14976881f4,rss,cli,SUCCESS,200,60,60,0,3,,,6002,2026-11-27 14:51:32.880383,https://www.centralbank.ae/en/rss-feed/news-and-insights,Central Bank of the UAE
+32,E6ba5819cf9,rss,cli,EMPTY,304,0,0,0,0,,,1234,2026-11-27 14:51:33.003315,https://github.blog/feed,GitHub
+33,E0ac489141d,rss,cli,SUCCESS,200,10,0,10,0,,,2173,2026-11-27 14:51:33.177312,https://pytorch.org/feed,PyTorch Foundation
+34,Ee4466d7de6,api:datacite,cli,SUCCESS,200,20,1,19,1,,,10678,2026-11-27 14:51:34.275115,https://api.datacite.org/dois,DataCite
+35,Ecee9c7c32c,rss,cli,EMPTY,304,0,0,0,0,,,1264,2026-11-27 14:51:34.449794,https://www.gov.uk/government/organisations/department-for-transport.atom,UK MOD
+36,E7b8b940387,rss,cli,EMPTY,304,0,0,0,0,,,1447,2026-11-27 14:51:34.800436,https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom,UK MOD
+37,Ebb0f342fb4,rss,cli,EMPTY,304,0,0,0,0,,,744,2026-11-27 14:51:35.037599,https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-culture-media-and-sport,UK MOD
+38,Ed285d02973,rss,cli,EMPTY,304,0,0,0,0,,,1203,2026-11-27 14:51:35.654720,https://huggingface.co/blog/feed.xml,Hugging Face
+39,E5556ae7607,rss,cli,SUCCESS,200,20,20,0,20,,,1660,2026-11-27 14:51:36.538138,https://aws.amazon.com/blogs/aws/feed,Amazon Web Services (AWS)
+40,E44fc8f995b,rss,cli,SUCCESS,200,10,10,0,10,,,1082,2026-11-27 14:51:36.701238,https://blog.rust-lang.org/feed.xml,Rust Project / Rust Foundation
+41,Ec34d361c75,rss,cli,SUCCESS,200,20,0,20,0,,,6336,2026-11-27 14:51:39.342481,https://www.apple.com/newsroom/rss-feed.rss,Apple
+42,E843a0c533a,rss,cli,SUCCESS,200,60,0,60,0,,,4966,2026-11-27 14:51:39.757311,https://openai.com/news/rss.xml,OpenAI
+43,E6bb9c20778,rss,cli,SUCCESS,200,40,40,0,40,,,4972,2026-11-27 14:51:41.661484,https://www.nist.gov/news-events/news/rss.xml,National Institute of Standards and Technology (NIST)
+44,E427f0440d7,rss,cli,FAILED,,0,0,0,0,DNS,域名解析失败: www.bis.gov.in,5145,2026-11-27 14:51:42.082669,https://www.bis.gov.in/rss.xml,BIS (Bureau of Indian Standards)
+45,Ed438ecde33,rss,cli,SUCCESS,200,25,25,0,25,,,1832,2026-11-27 14:51:43.827265,https://pyfound.blogspot.com/feeds/posts/default,Python Software Foundation
+46,E08a9adc8cf,rss,cli,SUCCESS,200,30,30,0,30,,,5795,2026-11-27 14:51:44.402408,https://journals.plos.org/plosone/feed/atom,Public Library of Science (PLOS)
+47,E7cbc7c8c67,rss,cli,SUCCESS,200,50,50,0,50,,,6681,2026-11-27 14:51:46.194045,https://www.bankofengland.co.uk/rss/news,Bank of England
+48,Ece739f2705,rss,cli,SUCCESS,200,60,17,43,17,,,6101,2026-11-27 14:51:47.988453,https://data.bis.org/feed.xml,Bank for International Settlements
+49,Ec58d74471e,rss,cli,SUCCESS,200,60,60,0,60,,,5520,2026-11-27 14:51:49.472560,https://www.ietf.org/blog/feed,IETF
+50,E38c4c2bf81,rss,cli,SUCCESS,200,60,60,0,25,,,8499,2026-11-27 14:51:53.269370,https://aclanthology.org/index.xml,ACL Anthology
+51,E7ea4d828fa,rss,manual,SUCCESS,200,50,0,50,0,,,827,2026-11-27 14:54:39.938176,https://news.mit.edu/rss/research,MIT News
+52,E7ea4d828fa,rss,manual,SUCCESS,200,50,0,50,0,,,1099,2026-11-27 14:54:41.203242,https://news.mit.edu/rss/research,MIT News
+53,E7ea4d828fa,rss,manual,SUCCESS,200,50,0,50,0,,,816,2026-11-27 14:55:43.720963,https://news.mit.edu/rss/research,MIT News
+54,E7ea4d828fa,rss,manual,SUCCESS,200,50,0,50,0,,,1131,2026-11-27 14:55:45.019734,https://news.mit.edu/rss/research,MIT News
+55,E0481e5abf2,rss,scheduler,SUCCESS,200,10,10,0,10,,,1075,2026-11-27 15:00:36.777571,https://www.wto.org/library/rss/latest_news_e.xml,World Trade Organization
+56,E0efb35ba9b,rss,scheduler,FAILED,200,0,0,0,0,PARSE,feed 中没有任何条目（XML 解析异常：<unknown>:17:67: not well-formed (invalid token)）,2061,2026-11-27 15:00:37.979493,https://www.federalregister.gov/news/rss,Federal Register
+57,E255d9accd3,rss,scheduler,SUCCESS,200,10,10,0,10,,,1737,2026-11-27 15:00:38.729688,https://iupac.org/rss,International Union of Pure and Applied Chemistry
+58,E1651238d63,html,scheduler,SUCCESS,200,10,10,0,3,,,4958,2026-11-27 15:00:40.771483,https://www.nist.gov/publications,National Institute of Standards and Technology (NIST)
+59,E092189e3e8,rss,scheduler,SUCCESS,200,20,20,0,19,,,5874,2026-11-27 15:00:41.594598,https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=20,U.S. Department of Defense
+60,E308a2b0d75,rss,scheduler,SUCCESS,200,48,46,2,3,,,5188,2026-11-27 15:00:43.736757,https://www.boj.or.jp/en/rss/whatsnew.xml,Bank of Japan
+61,E25a129daaa,rss,scheduler,SUCCESS,200,15,15,0,15,,,6159,2026-11-27 15:00:44.091304,https://www.esa.int/rssfeed/Our_Activities/Human_Spaceflight,European Space Agency (ESA)
+62,E30b4ab07ec,rss,scheduler,SUCCESS,200,50,50,0,50,,,5985,2026-11-27 15:00:46.820918,https://www.bea.gov/rss,U.S. Bureau of Economic Analysis
+63,E37fce2c0f3,html,scheduler,SUCCESS,200,5,5,0,3,,,5823,2026-11-27 15:00:47.702789,https://caselaw.nationalarchives.gov.uk,Find Case Law (The National Archives)
+64,E3c0e7b6ef0,rss,scheduler,SUCCESS,200,60,40,20,40,,,5126,2026-11-27 15:00:49.219639,https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945,Pentagon
+65,E3a6adaf488,html,scheduler,SUCCESS,200,10,8,2,3,,,5443,2026-11-27 15:00:49.562880,https://www.cisa.gov/news-events/cybersecurity-advisories,CISA
+66,E3ea84de2e6,rss,scheduler,SUCCESS,200,50,0,50,0,,,4258,2026-11-27 15:00:51.402079,https://apps.bea.gov/rss/rss.xml,U.S. Bureau of Economic Analysis
+67,E52242095a1,rss,scheduler,SUCCESS,200,60,60,0,60,,,1445,2026-11-27 15:05:36.648976,https://developer.nvidia.com/blog/feed,NVIDIA
+68,E6bee252faf,rss,scheduler,SUCCESS,200,10,10,0,10,,,2244,2026-11-27 15:05:38.109674,https://googleprojectzero.blogspot.com/feeds/posts/default,Google Project Zero
+69,E6bcce993d1,rss,scheduler,SUCCESS,200,10,10,0,10,,,5536,2026-11-27 15:05:41.419499,https://www.ecmwf.int/rss.xml,European Centre for Medium-Range Weather Forecasts
+70,E803b3fa50c,rss,scheduler,SUCCESS,200,50,50,0,50,,,6262,2026-11-27 15:05:41.527426,https://www.mpa.gov.sg/feeds/media-releases,Maritime and Port Authority of Singapore (MPA)
+71,E811887186c,html,scheduler,SUCCESS,200,8,8,0,3,,,5526,2026-11-27 15:05:43.276825,https://news.harvard.edu/gazette/section/science-technology,Harvard Gazette
+72,E8f08c4275e,rss,scheduler,FAILED,403,0,0,0,0,HTTP,HTTP 403,2235,2026-11-27 15:05:44.691899,https://www.state.gov/rss-feed/press-releases/feed,U.S. Department of State
+73,E81bb4d34c9,rss,scheduler,SUCCESS,200,9,9,0,9,,,7945,2026-11-27 15:05:46.021263,https://www.eea.europa.eu/en/rss.xml,European Environment Agency (EEA)
+74,Ea0fb67ffad,rss,scheduler,SUCCESS,200,1,1,0,1,,,2566,2026-11-27 15:05:47.254606,https://www.thecvf.com/?feed=rss2,Computer Vision Foundation (CVPR/ICCV)
+75,Ea7d4d9303d,rss,scheduler,SUCCESS,200,10,10,0,10,,,1724,2026-11-27 15:05:47.765918,https://ustr.gov/rss.xml,U.S. Trade Representative
+76,E9b5a6719cd,rss,scheduler,SUCCESS,200,6,6,0,4,,,5009,2026-11-27 15:05:48.280009,https://www.aist.go.jp/ctl/module/mid/27/tid/75/rss.php,AIST (産業技術総合研究所)
+77,E83285c942d,rss,scheduler,SUCCESS,200,20,20,0,20,,,8406,2026-11-27 15:05:49.863153,https://www.legislation.gov.uk/ukpga/data.feed,The National Archives (UK)
+78,Eb34f2e0b78,rss,scheduler,SUCCESS,200,20,20,0,20,,,20797,2026-11-27 15:06:07.567485,https://www.europarl.europa.eu/rss/doc/press-releases/en.xml,European Parliament
+79,E7ea4d828fa,rss,manual,SUCCESS,200,50,0,50,0,,,909,2026-11-27 15:06:52.109241,https://news.mit.edu/rss/research,MIT News
+80,E7ea4d828fa,rss,manual,SUCCESS,200,50,0,50,0,,,855,2026-11-27 15:06:53.178486,https://news.mit.edu/rss/research,MIT News

@@ -1,0 +1,5643 @@
+{
+ "generated_at": "2026-11-27",
+ "target": 200,
+ "actual": 200,
+ "selection_rule": "L1/L2 且已验证（ACTIVE/LOW_FREQUENCY/MANUAL）；按 8 维总分 + 可直接订阅加权；每领域≤26、每地区≤40、每机构≤3 个渠道",
+ "sources": [
+  {
+   "rank": 1,
+   "priority": "P0",
+   "ch_id": "C3aaea8968f",
+   "pub_id": "P1b3cc23a31",
+   "publisher": "DataCite",
+   "channel": "DataCite REST API",
+   "domain": "数学与基础科学",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "全球",
+   "country": "德国",
+   "lang": "en",
+   "score": 98.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://datacite.org",
+   "why": "数据 DOI 的官方登记元数据接口",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.datacite.org/dois",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "priority": "P0",
+   "ch_id": "C377541ec91",
+   "pub_id": "P8dc7737ef0",
+   "publisher": "MIT News",
+   "channel": "MIT News Research",
+   "domain": "教育与社会发展",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 96.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://news.mit.edu",
+   "why": "MIT 官方研究新闻栏目，由校方直接发布本校成果",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://news.mit.edu/rss/research",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://news.mit.edu/topic/research",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "priority": "P0",
+   "ch_id": "C7ff6e9bcb6",
+   "pub_id": "P9894c9db21",
+   "publisher": "HAL Open Archive",
+   "channel": "HAL Search API",
+   "domain": "数学与基础科学",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "fr",
+   "score": 96.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://hal.science",
+   "why": "国家存档的官方检索接口，返回原始元数据",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.archives-ouvertes.fr/search",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "priority": "P0",
+   "ch_id": "C3fca4297c5",
+   "pub_id": "P053fcf3eae",
+   "publisher": "Zenodo",
+   "channel": "Zenodo Records API",
+   "domain": "数学与基础科学",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "全球",
+   "country": "瑞士",
+   "lang": "en",
+   "score": 96.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://zenodo.org",
+   "why": "仓储本体发布的记录元数据与文件，属原始存档",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://zenodo.org/api/records",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "priority": "P0",
+   "ch_id": "C8a872d3eac",
+   "pub_id": "P38f4bd3e47",
+   "publisher": "The National Archives (UK)",
+   "channel": "Discovery API",
+   "domain": "人文、历史与文化",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 95.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "free_key",
+   "homepage": "https://www.nationalarchives.gov.uk",
+   "why": "官方检索 API，返回全英档案著录（含地方档案馆），JSON 直取",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://discovery.nationalarchives.gov.uk/API/search/records?sps.searchQuery=",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://discovery.nationalarchives.gov.uk/API/search/records?sps.searchQuery=test",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "priority": "P0",
+   "ch_id": "Cc3c093ef48",
+   "pub_id": "P28e3293678",
+   "publisher": "bioRxiv (Cold Spring Harbor Laboratory)",
+   "channel": "bioRxiv API",
+   "domain": "生命科学与医疗健康",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 95.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://www.biorxiv.org",
+   "why": "官方公开接口，可按日期区间批量拉取元数据",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.biorxiv.org/details/biorxiv/2024-01-01/2024-01-31/0",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://api.biorxiv.org",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "priority": "P0",
+   "ch_id": "C18603396aa",
+   "pub_id": "P352daec983",
+   "publisher": "medRxiv (CSHL / BMJ / Yale)",
+   "channel": "medRxiv API",
+   "domain": "生命科学与医疗健康",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 95.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://www.medrxiv.org",
+   "why": "官方接口，按日期批量获取元数据",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.biorxiv.org/details/medrxiv/2024-01-01/2024-01-31/0",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "priority": "P0",
+   "ch_id": "C065399a46f",
+   "pub_id": "Pfed443a10b",
+   "publisher": "Central Bank of the UAE",
+   "channel": "CBUAE News",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中东",
+   "country": "阿联酋",
+   "lang": "en",
+   "score": 95.0,
+   "status": "VERIFIED_LOW_FREQUENCY",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.centralbank.ae/en",
+   "why": "央行官方新闻与公告",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.centralbank.ae/en/rss-feed/news-and-insights",
+     "status": "VERIFIED_LOW_FREQUENCY"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.centralbank.ae/en/news-and-publications/news-and-insights",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "priority": "P0",
+   "ch_id": "Ce3b788ca14",
+   "pub_id": "Pe6565643fe",
+   "publisher": "Cloud Native Computing Foundation (CNCF)",
+   "channel": "CNCF Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 94.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cncf.io",
+   "why": "基金会官方博客，项目毕业与生态公告原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.cncf.io/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.cncf.io/blog",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "priority": "P0",
+   "ch_id": "Cd4afba4ec8",
+   "pub_id": "P9dcbb8ebcc",
+   "publisher": "Financial Conduct Authority",
+   "channel": "FCA News",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 94.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.fca.org.uk",
+   "why": "FCA 官方新闻与执法公告",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.fca.org.uk/news/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.fca.org.uk/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 11,
+   "priority": "P0",
+   "ch_id": "C9199d557c8",
+   "pub_id": "P3afce92e57",
+   "publisher": "Bank of Canada",
+   "channel": "Press Releases",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "加拿大",
+   "lang": "en",
+   "score": 93.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.bankofcanada.ca",
+   "why": "央行官方新闻稿",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.bankofcanada.ca/content_type/press-releases/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.bankofcanada.ca/press",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 12,
+   "priority": "P0",
+   "ch_id": "C0142854e7e",
+   "pub_id": "P1826b5600a",
+   "publisher": "NASA",
+   "channel": "NASA Technical Reports Server (NTRS)",
+   "domain": "数学与基础科学",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "en",
+   "score": 92.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://nasa.gov",
+   "why": "NASA 自身出版的技术报告与会议论文原文库",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://ntrs.nasa.gov/api/citations/search",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://ntrs.nasa.gov",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 13,
+   "priority": "P0",
+   "ch_id": "C5e07548ef8",
+   "pub_id": "Pb03611c1ab",
+   "publisher": "Kubernetes (SIG 社区)",
+   "channel": "Kubernetes Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://kubernetes.io",
+   "why": "项目官方博客，版本与安全公告原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://kubernetes.io/feed.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://kubernetes.io/blog",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 14,
+   "priority": "P0",
+   "ch_id": "Cc4087d15c4",
+   "pub_id": "P8c6494205f",
+   "publisher": "PyTorch Foundation",
+   "channel": "PyTorch Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://pytorch.org",
+   "why": "项目官方博客，版本与性能改进原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://pytorch.org/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://pytorch.org/blog",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 15,
+   "priority": "P0",
+   "ch_id": "C3711d6683a",
+   "pub_id": "P8067b67c41",
+   "publisher": "Cloudflare",
+   "channel": "Cloudflare Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 91.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cloudflare.com",
+   "why": "公司工程团队自撰，协议与架构细节原始披露",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://blog.cloudflare.com/rss",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://blog.cloudflare.com",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 16,
+   "priority": "P0",
+   "ch_id": "C394ca293b3",
+   "pub_id": "Pc2208abde9",
+   "publisher": "GitHub",
+   "channel": "GitHub Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 91.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://github.com",
+   "why": "平台官方博客，产品与政策公告原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://github.blog/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://github.blog",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 17,
+   "priority": "P0",
+   "ch_id": "Cb1802858ca",
+   "pub_id": "Pf4b097b175",
+   "publisher": "Humanitarian Data Exchange (HDX)",
+   "channel": "HDX CKAN API",
+   "domain": "国际关系与地缘政治",
+   "content_type": "数据统计",
+   "tier": "L2",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 91.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://data.humdata.org",
+   "why": "官方 CKAN 接口，可结构化检索与下载数据集",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://data.humdata.org/api/3/action/package_search",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 18,
+   "priority": "P0",
+   "ch_id": "Ca555a013df",
+   "pub_id": "Pa70a115d87",
+   "publisher": "World Bank Group",
+   "channel": "World Bank Open Data API（教育指标）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "en",
+   "score": 91.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.worldbank.org/en/news/all",
+   "why": "世行官方开放 API，可按指标与国家直接取结构化序列",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.worldbank.org/v2/country/{country}/indicator/{indicator}?format=json",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.TOTL.GD.ZS?format=json",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 19,
+   "priority": "P0",
+   "ch_id": "C3491a7dac6",
+   "pub_id": "Pde740f90f5",
+   "publisher": "Apple",
+   "channel": "Apple Newsroom",
+   "domain": "商业、产业与企业动态",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 90.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.apple.com",
+   "why": "Apple 自身即发布主体，产品、服务与政策声明为原始文本",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.apple.com/newsroom/rss-feed.rss",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.apple.com/newsroom",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 20,
+   "priority": "P0",
+   "ch_id": "C36e1ff71b8",
+   "pub_id": "P169d5a8b25",
+   "publisher": "UK MOD",
+   "channel": "DfT 公告与统计（gov.uk Atom）",
+   "domain": "国际关系与地缘政治",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 90.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://gov.uk",
+   "why": "英国政府部门在 gov.uk 发布的原始公告与统计",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.gov.uk/government/organisations/department-for-transport",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 21,
+   "priority": "P0",
+   "ch_id": "Cfd347bb10f",
+   "pub_id": "P169d5a8b25",
+   "publisher": "UK MOD",
+   "channel": "FCDO News & Communications",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 90.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://gov.uk",
+   "why": "FCDO 作为发布主体的新闻稿与声明原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.gov.uk/search/news-and-communications?organisations%5B%5D=foreign-commonwealth-development-office",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 22,
+   "priority": "P0",
+   "ch_id": "Ce9080403c0",
+   "pub_id": "P169d5a8b25",
+   "publisher": "UK MOD",
+   "channel": "DCMS 新闻与公告（GOV.UK Atom）",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 90.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://gov.uk",
+   "why": "部委自身发布的新闻稿与声明，Atom 源即官方原始订阅接口",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-culture-media-and-sport",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 23,
+   "priority": "P0",
+   "ch_id": "Cc9e1dc3e31",
+   "pub_id": "P71612e4c2c",
+   "publisher": "Hugging Face",
+   "channel": "Hugging Face Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L2",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://huggingface.co",
+   "why": "平台官方博客，常为首发模型的技术说明",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://huggingface.co/blog/feed.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://huggingface.co/blog",
+     "status": "AUTH_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 24,
+   "priority": "P0",
+   "ch_id": "Cc8694f761b",
+   "pub_id": "P71612e4c2c",
+   "publisher": "Hugging Face",
+   "channel": "Hugging Face Models API",
+   "domain": "信息技术与人工智能",
+   "content_type": "数据统计",
+   "tier": "L2",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "realtime",
+   "access": "free_key",
+   "homepage": "https://huggingface.co",
+   "why": "模型清单与元数据为发布者填写的一手信息",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://huggingface.co/api/models",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://huggingface.co/models",
+     "status": "AUTH_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 25,
+   "priority": "P0",
+   "ch_id": "C1370e7ded7",
+   "pub_id": "P4367ac77fb",
+   "publisher": "OpenAI",
+   "channel": "OpenAI News",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://openai.com",
+   "why": "OpenAI 自身为发布主体，公告与系统卡为原始文本",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://openai.com/news/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://openai.com/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 26,
+   "priority": "P0",
+   "ch_id": "C88973a5b26",
+   "pub_id": "P8e49140c25",
+   "publisher": "Amazon Web Services (AWS)",
+   "channel": "AWS News Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "产品发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://aws.amazon.com",
+   "why": "官方博客，服务上线公告原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://aws.amazon.com/blogs/aws/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://aws.amazon.com/blogs/aws",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 27,
+   "priority": "P0",
+   "ch_id": "Cb41e880a5c",
+   "pub_id": "Pe54784808e",
+   "publisher": "Rust Project / Rust Foundation",
+   "channel": "Rust Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "monthly",
+   "access": "open",
+   "homepage": "https://www.rust-lang.org",
+   "why": "项目官方博客，版本发布与路线公告原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://blog.rust-lang.org/feed.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://blog.rust-lang.org",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 28,
+   "priority": "P0",
+   "ch_id": "C63f403326d",
+   "pub_id": "Pe55efde3d5",
+   "publisher": "U.S. Food and Drug Administration",
+   "channel": "Drugs@FDA Approval Package",
+   "domain": "生命科学与医疗健康",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.fda.gov",
+   "why": "含审评摘要与标签原文的官方审评档案，药物有效性与安全性的一手文件",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.fda.gov/drug/drugsfda.json",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.accessdata.fda.gov/scripts/cder/daf",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 29,
+   "priority": "P0",
+   "ch_id": "C76bbbab050",
+   "pub_id": "Pcb197c1ce6",
+   "publisher": "National Institute of Standards and Technology (NIST)",
+   "channel": "NIST News RSS",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.nist.gov/news-events/news",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=政府机构",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.nist.gov/news-events/news/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.nist.gov/news-events/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 30,
+   "priority": "P0",
+   "ch_id": "C349612b457",
+   "pub_id": "P871072ca10",
+   "publisher": "BIS (Bureau of Indian Standards)",
+   "channel": "BIS (Bureau of Indian Standards) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.bis.gov.in",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.bis.gov.in/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 31,
+   "priority": "P0",
+   "ch_id": "C57e8efec53",
+   "pub_id": "P3a74307b34",
+   "publisher": "Public Library of Science (PLOS)",
+   "channel": "PLOS ONE Atom feed",
+   "domain": "生命科学与医疗健康",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://journals.plos.org/plosone",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=期刊",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://journals.plos.org/plosone/feed/atom",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://journals.plos.org/plosone",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 32,
+   "priority": "P0",
+   "ch_id": "C6ac8edc9eb",
+   "pub_id": "P8db0239dee",
+   "publisher": "Bank of England",
+   "channel": "Bank of England - News",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.bankofengland.co.uk/news",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=中央银行",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.bankofengland.co.uk/rss/news",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.bankofengland.co.uk/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 33,
+   "priority": "P0",
+   "ch_id": "C5b210fb003",
+   "pub_id": "Pffa2fc375a",
+   "publisher": "Bank for International Settlements",
+   "channel": "Bank for International Settlements 官网订阅源（自动发现）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "国际组织",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://data.bis.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://data.bis.org/feed.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 34,
+   "priority": "P0",
+   "ch_id": "Cd36bb77667",
+   "pub_id": "Pf008728016",
+   "publisher": "Python Software Foundation",
+   "channel": "PSF Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.python.org",
+   "why": "基金会官方博客，发布与治理公告原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://pyfound.blogspot.com/feeds/posts/default",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://pyfound.blogspot.com",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 35,
+   "priority": "P0",
+   "ch_id": "C5fd8d914f2",
+   "pub_id": "P7c3d700dd9",
+   "publisher": "IETF",
+   "channel": "IETF 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ietf.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ietf.org/blog/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 36,
+   "priority": "P0",
+   "ch_id": "Cb04a9928a9",
+   "pub_id": "P23e28ec469",
+   "publisher": "ACL Anthology",
+   "channel": "ACL Anthology 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://aclanthology.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://aclanthology.org/index.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 37,
+   "priority": "P0",
+   "ch_id": "C4e26ff760b",
+   "pub_id": "P116d460793",
+   "publisher": "Computer Vision Foundation (CVPR/ICCV)",
+   "channel": "Computer Vision Foundation (CVPR/ICCV) 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.thecvf.com",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.thecvf.com/?feed=rss2",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 38,
+   "priority": "P0",
+   "ch_id": "C46e7479fa4",
+   "pub_id": "P442ee107cf",
+   "publisher": "NVIDIA",
+   "channel": "NVIDIA Technical Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L2",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 87.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.nvidia.com",
+   "why": "官方开发者博客，含软件栈与硬件白皮书细节",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://developer.nvidia.com/blog/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://developer.nvidia.com/blog",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 39,
+   "priority": "P0",
+   "ch_id": "Cf434aa2c0f",
+   "pub_id": "Pe2d61f2658",
+   "publisher": "World Bank",
+   "channel": "World Bank Indicators API",
+   "domain": "人口与社会趋势",
+   "content_type": "数据统计",
+   "tier": "L2",
+   "region": "全球",
+   "country": "国际组织",
+   "lang": "en",
+   "score": 87.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://data.worldbank.org",
+   "why": "官方 API，可批量取全部 WDI 指标",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 40,
+   "priority": "P0",
+   "ch_id": "Cd0467a338c",
+   "pub_id": "Pf1dba4af45",
+   "publisher": "Google Project Zero",
+   "channel": "Project Zero Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 86.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "monthly",
+   "access": "open",
+   "homepage": "https://googleprojectzero.blogspot.com",
+   "why": "研究团队自身发布，漏洞分析原始技术文本",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://googleprojectzero.blogspot.com",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 41,
+   "priority": "P0",
+   "ch_id": "Cb89e7239a9",
+   "pub_id": "Pd0ced3e3c8",
+   "publisher": "Census.gov",
+   "channel": "Census Bureau Newsroom",
+   "domain": "人口与社会趋势",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.census.gov/data/developers/data-sets.html",
+   "why": "普查局自身发布的人口估计与调查结果原始新闻稿",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.census.gov/newsroom/press-releases.html",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 42,
+   "priority": "P0",
+   "ch_id": "C9b2a1161db",
+   "pub_id": "P081a28c376",
+   "publisher": "Office for National Statistics (UK)",
+   "channel": "ONS Release Calendar",
+   "domain": "人口与社会趋势",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ons.gov.uk",
+   "why": "官方发布日程，可提前确定抓取时点",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ons.gov.uk/releasecalendar",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 43,
+   "priority": "P0",
+   "ch_id": "C1700bca086",
+   "pub_id": "P533572c0d9",
+   "publisher": "World Trade Organization",
+   "channel": "WTO - Latest News RSS",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "国际组织",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.wto.org/english/news_e/news_e.htm",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=国际组织",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.wto.org/english/news_e/news_e.htm",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 44,
+   "priority": "P0",
+   "ch_id": "C626453e897",
+   "pub_id": "P7d192a9639",
+   "publisher": "Global Infrastructure Hub (GIH)",
+   "channel": "Global Infrastructure Hub (GIH) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "澳大利亚",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.gihub.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.gihub.org/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 45,
+   "priority": "P0",
+   "ch_id": "C16ea7d9731",
+   "pub_id": "Pee2ea6d123",
+   "publisher": "European Parliament",
+   "channel": "European Parliament - Press Releases RSS",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "欧盟",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.europarl.europa.eu/news/en/press-room",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=立法机构",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.europarl.europa.eu/news/en/press-room",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 46,
+   "priority": "P0",
+   "ch_id": "Ccb0d2496fd",
+   "pub_id": "P5983806977",
+   "publisher": "European Space Agency (ESA)",
+   "channel": "ESA - Human Spaceflight news RSS",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "欧洲",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.esa.int/Newsroom",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=政府间组织",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.esa.int/rssfeed/Our_Activities/Human_Spaceflight",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.esa.int/Newsroom",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 47,
+   "priority": "P0",
+   "ch_id": "Ca0a1b8be1f",
+   "pub_id": "P062883e47c",
+   "publisher": "International Union of Pure and Applied Chemistry",
+   "channel": "International Union of Pure and Applied Chemistry 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "瑞士",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://iupac.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://iupac.org/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 48,
+   "priority": "P0",
+   "ch_id": "C4dd6130e97",
+   "pub_id": "P062883e47c",
+   "publisher": "International Union of Pure and Applied Chemistry",
+   "channel": "International Union of Pure and Applied Chemistry 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "瑞士",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://iupac.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://iupac.org/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 49,
+   "priority": "P0",
+   "ch_id": "C50b8366d66",
+   "pub_id": "P0679de8da7",
+   "publisher": "European Centre for Medium-Range Weather Forecasts",
+   "channel": "European Centre for Medium-Range Weather Forecasts 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ecmwf.int",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ecmwf.int/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 50,
+   "priority": "P0",
+   "ch_id": "Cff43341cf0",
+   "pub_id": "P8db0239dee",
+   "publisher": "Bank of England",
+   "channel": "Bank of England Statistics",
+   "domain": "经济、金融与资本市场",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.bankofengland.co.uk/news",
+   "why": "英央行统计数据库与统计公告原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.bankofengland.co.uk/statistics",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 51,
+   "priority": "P0",
+   "ch_id": "C2138fc0f3c",
+   "pub_id": "P482e96183a",
+   "publisher": "Bank of Japan",
+   "channel": "Bank of Japan - What's New",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.boj.or.jp/en/index.htm",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=中央银行",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.boj.or.jp/en/index.htm",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 52,
+   "priority": "P0",
+   "ch_id": "Cc86254b688",
+   "pub_id": "Pec336d4df8",
+   "publisher": "European Central Bank",
+   "channel": "European Central Bank - Press Releases",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "欧盟",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ecb.europa.eu/press/html/index.en.html",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=中央银行",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ecb.europa.eu/rss/press.html",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.ecb.europa.eu/press/html/index.en.html",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 53,
+   "priority": "P0",
+   "ch_id": "Cad4a421fda",
+   "pub_id": "Pfd6ef50d4c",
+   "publisher": "Monetary Authority of Singapore",
+   "channel": "MAS News",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "东南亚",
+   "country": "新加坡",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.mas.gov.sg",
+   "why": "MAS 官方新闻与公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.mas.gov.sg/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 54,
+   "priority": "P0",
+   "ch_id": "C634c35e4e4",
+   "pub_id": "Pdb3ccf150d",
+   "publisher": "CONAB (Companhia Nacional de Abastecimento)",
+   "channel": "CONAB Últimas Notícias",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "拉美",
+   "country": "巴西",
+   "lang": "pt",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.conab.gov.br",
+   "why": "机构官方新闻与拍卖/收储公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.conab.gov.br/ultimas-noticias",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 55,
+   "priority": "P0",
+   "ch_id": "C37394eb216",
+   "pub_id": "P2322caddf4",
+   "publisher": "European Environment Agency (EEA)",
+   "channel": "European Environment Agency (EEA) 官网订阅源（自动发现）",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "丹麦",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.eea.europa.eu",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.eea.europa.eu/en/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 56,
+   "priority": "P0",
+   "ch_id": "Ceefb0e85d9",
+   "pub_id": "P43dde3ac2a",
+   "publisher": "ArXiv AI",
+   "channel": "ArXiv AI",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "未标注",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://export.arxiv.org",
+   "why": "URL 规则：官方/原始发布机构域名",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://export.arxiv.org/rss/cs.AI",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 57,
+   "priority": "P0",
+   "ch_id": "C9a9840ace2",
+   "pub_id": "Pae6b80230c",
+   "publisher": "ICLR",
+   "channel": "ICLR OpenReview 投稿与评审",
+   "domain": "信息技术与人工智能",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://iclr.cc",
+   "why": "投稿全文、评审与决议的原始公开记录",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api2.openreview.net",
+     "status": "ADAPTER_REQUIRED"
+    },
+    {
+     "kind": "listing",
+     "url": "https://openreview.net",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 58,
+   "priority": "P0",
+   "ch_id": "Cffc2a77b27",
+   "pub_id": "P68c537be1b",
+   "publisher": "South African Reserve Bank",
+   "channel": "Publications（新闻与公告）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "南非",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.resbank.co.za/en/home",
+   "why": "SARB 官方出版物与声明索引",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.resbank.co.za/en/home/publications",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 59,
+   "priority": "P0",
+   "ch_id": "Ccaec00dfab",
+   "pub_id": "Pa0476589fc",
+   "publisher": "Euronext",
+   "channel": "Euronext Regulated Information",
+   "domain": "经济、金融与资本市场",
+   "content_type": "财务报告",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "荷兰",
+   "lang": "en",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://www.euronext.com",
+   "why": "欧盟法定披露信息的交易所官方入口",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.euronext.com/en/regulation/euronext-regulated-markets",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 60,
+   "priority": "P0",
+   "ch_id": "Cb9533af06f",
+   "pub_id": "Pb5249f7f5d",
+   "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+   "channel": "IBGE Agência de Notícias",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "拉美",
+   "country": "巴西",
+   "lang": "pt",
+   "score": 92.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ibge.gov.br",
+   "why": "IBGE 自身发布的普查与月度调查原始新闻",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://agenciadenoticias.ibge.gov.br",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 61,
+   "priority": "P0",
+   "ch_id": "C55037156a7",
+   "pub_id": "P5f446ce676",
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "channel": "U.S. Bureau of Economic Analysis 官网订阅源（自动发现）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.bea.gov",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://apps.bea.gov/rss/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 62,
+   "priority": "P0",
+   "ch_id": "Cb384ff6875",
+   "pub_id": "P5f446ce676",
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "channel": "U.S. Bureau of Economic Analysis 官网订阅源（自动发现）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.bea.gov",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.bea.gov/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 63,
+   "priority": "P0",
+   "ch_id": "Ccdd0d8bf5a",
+   "pub_id": "P097a42f246",
+   "publisher": "U.S. Department of Defense",
+   "channel": "U.S. Department of Defense - Releases RSS",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.defense.gov/News/Releases",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=国防部门",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=20",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.defense.gov/News/Releases",
+     "status": "ACCESS_RESTRICTED"
+    }
+   ]
+  },
+  {
+   "rank": 64,
+   "priority": "P0",
+   "ch_id": "Cbcc5e7a0c7",
+   "pub_id": "P770ed43f19",
+   "publisher": "U.S. Department of State",
+   "channel": "U.S. Department of State - Press Releases RSS",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.state.gov/press-releases",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=外交部门",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.state.gov/rss-feed/press-releases/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.state.gov/press-releases",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 65,
+   "priority": "P0",
+   "ch_id": "C9ab778df24",
+   "pub_id": "Pd801e21e87",
+   "publisher": "AIST (産業技術総合研究所)",
+   "channel": "AIST (産業技術総合研究所) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.aist.go.jp",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.aist.go.jp/ctl/module/mid/27/tid/75/rss.php",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 66,
+   "priority": "P0",
+   "ch_id": "C505de0b60d",
+   "pub_id": "P2d90ef6869",
+   "publisher": "Maritime and Port Authority of Singapore (MPA)",
+   "channel": "Maritime and Port Authority of Singapore (MPA) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "东南亚",
+   "country": "新加坡",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.mpa.gov.sg",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.mpa.gov.sg/feeds/media-releases",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 67,
+   "priority": "P0",
+   "ch_id": "C0299d53a05",
+   "pub_id": "P1b306bc2fa",
+   "publisher": "Pentagon",
+   "channel": "Pentagon",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "未标注",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://war.gov",
+   "why": "URL 规则：官方/原始发布机构域名",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 68,
+   "priority": "P0",
+   "ch_id": "C4941c979e4",
+   "pub_id": "P439ed70a2c",
+   "publisher": "U.S. Trade Representative",
+   "channel": "U.S. Trade Representative",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "未标注",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://ustr.gov",
+   "why": "URL 规则：官方/原始发布机构域名",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://ustr.gov/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 69,
+   "priority": "P0",
+   "ch_id": "Ca9266145a7",
+   "pub_id": "P346d165235",
+   "publisher": "Federal Register",
+   "channel": "Federal Register 官网订阅源（自动发现）",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "未标注",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.federalregister.gov/news/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 70,
+   "priority": "P0",
+   "ch_id": "C87fa5b0f5c",
+   "pub_id": "P5e5a44b285",
+   "publisher": "Open Government, France",
+   "channel": "Open Government, France 官网订阅源（自动发现）",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "未标注",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.data.gouv.fr",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.data.gouv.fr/datasets/recent.atom",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 71,
+   "priority": "P1",
+   "ch_id": "C85a984f1d4",
+   "pub_id": "Pc9983f965b",
+   "publisher": "The National Archives (UK)",
+   "channel": "The National Archives (UK) 官网订阅源（自动发现）",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.legislation.gov.uk/ukpga",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.legislation.gov.uk/ukpga/data.feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 72,
+   "priority": "P1",
+   "ch_id": "C10002a750e",
+   "pub_id": "P27053b162c",
+   "publisher": "Nature",
+   "channel": "Nature",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "未标注",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://feeds.nature.com",
+   "why": "URL 规则：官方/原始发布机构域名",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://feeds.nature.com/nature/rss/current?x=1",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 73,
+   "priority": "P1",
+   "ch_id": "Ccdc68ab3c7",
+   "pub_id": "P7c34bd2dbe",
+   "publisher": "U.S. Geological Survey (USGS)",
+   "channel": "USGS Earthquake Catalog Atom feed (all earthquakes, past day)",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://earthquake.usgs.gov/earthquakes/feed",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=政府机构",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.atom",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "api",
+     "url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+     "status": "ADAPTER_REQUIRED"
+    },
+    {
+     "kind": "listing",
+     "url": "https://earthquake.usgs.gov/earthquakes/feed",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 74,
+   "priority": "P1",
+   "ch_id": "C1f5ba7a0db",
+   "pub_id": "P0048896c1b",
+   "publisher": "Kaspersky (Securelist)",
+   "channel": "Securelist",
+   "domain": "信息技术与人工智能",
+   "content_type": "研究成果",
+   "tier": "L2",
+   "region": "俄罗斯与中亚",
+   "country": "俄罗斯",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.kaspersky.com",
+   "why": "厂商研究团队自撰，含 IOC 与技术细节",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://securelist.com/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://securelist.com",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 75,
+   "priority": "P1",
+   "ch_id": "Ce8305e0243",
+   "pub_id": "P8278f6e2a0",
+   "publisher": "Meta Engineering",
+   "channel": "Meta Engineering Blog",
+   "domain": "信息技术与人工智能",
+   "content_type": "技术博客",
+   "tier": "L2",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://engineering.fb.com",
+   "why": "工程团队自撰，系统架构与硬件设计原始披露",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://engineering.fb.com/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://engineering.fb.com",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 76,
+   "priority": "P1",
+   "ch_id": "C97f5a2abbe",
+   "pub_id": "Pc19db89174",
+   "publisher": "J-STAGE",
+   "channel": "J-STAGE 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.jstage.jst.go.jp",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.jstage.jst.go.jp/AF02S010Download?cdRss=003&amp;rssLang=en",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 77,
+   "priority": "P1",
+   "ch_id": "Cd146fba260",
+   "pub_id": "P91b185ef85",
+   "publisher": "Allen Institute for AI (Ai2)",
+   "channel": "Allen Institute for AI (Ai2) 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 85.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://allenai.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://allenai.org/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 78,
+   "priority": "P1",
+   "ch_id": "Cc26ec16ae4",
+   "pub_id": "Pcc532fbd46",
+   "publisher": "State Administration for Market Regulation",
+   "channel": "规章、处罚与标准公告",
+   "domain": "政治、政策与法律",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 91.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.samr.gov.cn",
+   "why": "执法机构官方发布的处罚决定与规章",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.samr.gov.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 79,
+   "priority": "P1",
+   "ch_id": "C10693b12c5",
+   "pub_id": "P62ee437012",
+   "publisher": "National Stock Exchange of India",
+   "channel": "NSE Circulars",
+   "domain": "经济、金融与资本市场",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 91.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.nseindia.com",
+   "why": "交易所对会员的正式通函，具规则效力",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.nseindia.com/resources/exchange-communication-circulars",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 80,
+   "priority": "P1",
+   "ch_id": "C84419817d2",
+   "pub_id": "P62ee437012",
+   "publisher": "National Stock Exchange of India",
+   "channel": "NSE Market Reports & Statistics",
+   "domain": "经济、金融与资本市场",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 91.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.nseindia.com",
+   "why": "日/月市场统计与参与者数据原始文件",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.nseindia.com/all-reports",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 81,
+   "priority": "P1",
+   "ch_id": "C3ca70dab05",
+   "pub_id": "Pf30e7662ec",
+   "publisher": "European Securities and Markets Authority",
+   "channel": "European Securities and Markets Authority 官网订阅源（自动发现）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "en",
+   "score": 85.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.esma.europa.eu",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.esma.europa.eu/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 82,
+   "priority": "P1",
+   "ch_id": "C0944c5dcfe",
+   "pub_id": "P2376623d33",
+   "publisher": "U.S. Commodity Futures Trading Commission",
+   "channel": "U.S. Commodity Futures Trading Commission 官网订阅源（自动发现）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 85.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.cftc.gov",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.cftc.gov/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 83,
+   "priority": "P1",
+   "ch_id": "C207c7513fa",
+   "pub_id": "Pa0476589fc",
+   "publisher": "Euronext",
+   "channel": "Euronext 官网订阅源（自动发现）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "荷兰",
+   "lang": "en",
+   "score": 85.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.euronext.com",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.euronext.com/news/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 84,
+   "priority": "P1",
+   "ch_id": "Cb61591b637",
+   "pub_id": "Pc6ebad5beb",
+   "publisher": "CourtListener (Free Law Project)",
+   "channel": "判决与卷宗检索",
+   "domain": "政治、政策与法律",
+   "content_type": "政策文件",
+   "tier": "L2",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.courtlistener.com",
+   "why": "内容为法院原文，但由第三方整理，非发布主体",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://www.courtlistener.com/api/rest/v4",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.courtlistener.com",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 85,
+   "priority": "P1",
+   "ch_id": "C403ae38108",
+   "pub_id": "Pbc60608bca",
+   "publisher": "Bundesnetzagentur",
+   "channel": "SMARD Strommarktdaten",
+   "domain": "能源、资源与生态环境",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "de",
+   "score": 90.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://www.bundesnetzagentur.de/DE/Home/home_node.html",
+   "why": "监管机构运营的官方电力市场数据平台（15 分钟粒度）",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.smard.de",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 86,
+   "priority": "P1",
+   "ch_id": "C9e427cba85",
+   "pub_id": "P9b485935bb",
+   "publisher": "American Association for the Advancement of Science (AAAS)",
+   "channel": "Science (AAAS) current issue eTOC RSS",
+   "domain": "数学与基础科学",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "paid",
+   "homepage": "https://www.science.org/journal/science",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=期刊",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.science.org/journal/science",
+     "status": "ACCESS_RESTRICTED"
+    }
+   ]
+  },
+  {
+   "rank": 87,
+   "priority": "P1",
+   "ch_id": "Cf2d804dbe5",
+   "pub_id": "Pe6c432c7f9",
+   "publisher": "zbMATH Open",
+   "channel": "zbMATH Open 数据库 / REST API",
+   "domain": "数学与基础科学",
+   "content_type": "数据统计",
+   "tier": "L2",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "en",
+   "score": 84.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://zbmath.org",
+   "why": "对数学文献的摘要与评论加工，属高质量二次数据（主站对非浏览器 UA 返回 403，API 主机可用）",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://api.zbmath.org/v1/document/_search",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 88,
+   "priority": "P1",
+   "ch_id": "Caebc60eecc",
+   "pub_id": "P1b44bf1ae9",
+   "publisher": "Statistics Korea (KOSTAT)",
+   "channel": "KOSTAT 统计开发院研究报告",
+   "domain": "人口与社会趋势",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "韩国",
+   "country": "韩国",
+   "lang": "ko",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://kostat.go.kr",
+   "why": "统计厅自身发布的月度人口动向等原始公报",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://kostat.go.kr",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 89,
+   "priority": "P1",
+   "ch_id": "C725aae9a18",
+   "pub_id": "P123ca81564",
+   "publisher": "United Nations Department of Economic and Social Affairs, Population Division",
+   "channel": "United Nations Department of Economic and Social Affairs, Population Division 官网订阅源（自动发现）",
+   "domain": "人口与社会趋势",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "国际组织",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://population.un.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://population.un.org/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 90,
+   "priority": "P1",
+   "ch_id": "C85ac1c04dc",
+   "pub_id": "Pa353b695ce",
+   "publisher": "World Steel Association (worldsteel)",
+   "channel": "worldsteel Press Releases",
+   "domain": "商业、产业与企业动态",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "比利时",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "monthly",
+   "access": "open",
+   "homepage": "https://worldsteel.org",
+   "why": "协会官方新闻稿，月度粗钢产量与短期展望原文",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://worldsteel.org/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://worldsteel.org/media/press-releases",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 91,
+   "priority": "P1",
+   "ch_id": "C83d577ace6",
+   "pub_id": "Peae9827c7d",
+   "publisher": "巨潮资讯网 CNINFO",
+   "channel": "巨潮公告检索",
+   "domain": "商业、产业与企业动态",
+   "content_type": "财务报告",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh-CN",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://www.cninfo.com.cn",
+   "why": "证监会指定披露平台，公告为上市公司法定披露原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cninfo.com.cn/new/index",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 92,
+   "priority": "P1",
+   "ch_id": "C7faba7c6f9",
+   "pub_id": "Pec6df96fc3",
+   "publisher": "FAO News",
+   "channel": "FAO News",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球/未标注",
+   "lang": "未标注",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://fao.org",
+   "why": "URL 规则：官方/原始发布机构域名",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.fao.org/feeds/fao-newsroom-rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 93,
+   "priority": "P1",
+   "ch_id": "C2b5cb24a9e",
+   "pub_id": "P199cb1fd27",
+   "publisher": "European External Action Service",
+   "channel": "EEAS Press Material (statements & declarations)",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "比利时",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.eeas.europa.eu",
+   "why": "新闻稿、高级代表声明与媒体通告官方发布页",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.eeas.europa.eu/eeas/press-material_en",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 94,
+   "priority": "P1",
+   "ch_id": "Cdbae179896",
+   "pub_id": "Pd4156c5a27",
+   "publisher": "African Union",
+   "channel": "AU Press Releases",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "埃塞俄比亚",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://au.int",
+   "why": "非盟委员会新闻稿与声明原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://au.int/en/pressreleases",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 95,
+   "priority": "P1",
+   "ch_id": "C5bc7df9acb",
+   "pub_id": "Pcb197c1ce6",
+   "publisher": "National Institute of Standards and Technology (NIST)",
+   "channel": "NIST Publications",
+   "domain": "工程、制造与基础设施",
+   "content_type": "标准更新",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.nist.gov/news-events/news",
+   "why": "NIST 出版物与标准文本库，属标准组织原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.nist.gov/publications",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 96,
+   "priority": "P1",
+   "ch_id": "Cc70bbf0a0e",
+   "pub_id": "P35f22bef34",
+   "publisher": "Asian Development Bank",
+   "channel": "ADB News",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "菲律宾",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.adb.org",
+   "why": "亚行官方新闻与贷款批准公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.adb.org/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 97,
+   "priority": "P1",
+   "ch_id": "C9bc820cc40",
+   "pub_id": "P46565430e3",
+   "publisher": "IEEE Standards Association",
+   "channel": "IEEE Standards Association 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://standards.ieee.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://standards.ieee.org/category/beyond-standards/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 98,
+   "priority": "P1",
+   "ch_id": "C09c92d1cfe",
+   "pub_id": "P46565430e3",
+   "publisher": "IEEE Standards Association",
+   "channel": "IEEE Standards Association 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://standards.ieee.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://standards.ieee.org/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 99,
+   "priority": "P1",
+   "ch_id": "C530650a38f",
+   "pub_id": "P5295a48a3a",
+   "publisher": "EUROCONTROL",
+   "channel": "EUROCONTROL 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "比利时",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_LOW_FREQUENCY",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.eurocontrol.int",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.eurocontrol.int/rss.xml",
+     "status": "VERIFIED_LOW_FREQUENCY"
+    }
+   ]
+  },
+  {
+   "rank": 100,
+   "priority": "P1",
+   "ch_id": "Cc0f9e6edfd",
+   "pub_id": "Pa571aadbbb",
+   "publisher": "Court of Justice of the European Union",
+   "channel": "判决与法律总顾问意见",
+   "domain": "政治、政策与法律",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "全球",
+   "country": "欧盟",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://curia.europa.eu/juris/documents.jsf",
+   "why": "法院自身发布的判决原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://curia.europa.eu",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 101,
+   "priority": "P1",
+   "ch_id": "Ca3cb1fcf6b",
+   "pub_id": "Pee2ea6d123",
+   "publisher": "European Parliament",
+   "channel": "OEIL 立法观察站",
+   "domain": "政治、政策与法律",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "全球",
+   "country": "欧盟",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.europarl.europa.eu/news/en/press-room",
+   "why": "立法程序官方追踪系统，记录各阶段文本与机构立场",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://oeil.secure.europarl.europa.eu/oeil/en",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 102,
+   "priority": "P1",
+   "ch_id": "Cfcfd054c0d",
+   "pub_id": "Ped91d77e51",
+   "publisher": "European Medicines Agency",
+   "channel": "EMA News",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "欧盟",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ema.europa.eu/en",
+   "why": "EU 监管机构自身公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ema.europa.eu/en/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 103,
+   "priority": "P1",
+   "ch_id": "C4bd1038ac0",
+   "pub_id": "P1ffb3a2381",
+   "publisher": "The BMJ",
+   "channel": "The BMJ News",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.bmj.com",
+   "why": "期刊编辑部自采医学新闻与调查报道，属一手调查",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.bmj.com/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 104,
+   "priority": "P1",
+   "ch_id": "C14f0c7439f",
+   "pub_id": "Peaf40d2df5",
+   "publisher": "European Centre for Disease Prevention and Control",
+   "channel": "ECDC News and Events",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "瑞典",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ecdc.europa.eu",
+   "why": "EU 机构自身发布的公共卫生通报",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ecdc.europa.eu/en/news-events",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 105,
+   "priority": "P1",
+   "ch_id": "C09ab569f9b",
+   "pub_id": "P1d5cf0b92b",
+   "publisher": "GISAID",
+   "channel": "GISAID Sequence Database and Epiflu",
+   "domain": "生命科学与医疗健康",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "全球",
+   "country": "德国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "realtime",
+   "access": "free_key",
+   "homepage": "https://gisaid.org",
+   "why": "各国实验室上传的病原基因组原始序列",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://gisaid.org",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 106,
+   "priority": "P1",
+   "ch_id": "C51df799d00",
+   "pub_id": "P168048ac93",
+   "publisher": "WHO Regional Office for Africa",
+   "channel": "WHO Regional Office for Africa 官网订阅源（自动发现）",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "刚果共和国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.afro.who.int",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.afro.who.int/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 107,
+   "priority": "P1",
+   "ch_id": "Cef266b3df2",
+   "pub_id": "Pf0eb1dde7c",
+   "publisher": "U.S. Energy Information Administration",
+   "channel": "U.S. EIA - Press Room",
+   "domain": "能源、资源与生态环境",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.eia.gov/todayinenergy",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=统计机构",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.eia.gov/rss/press_rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.eia.gov/pressroom",
+     "status": "ADAPTER_REQUIRED"
+    }
+   ]
+  },
+  {
+   "rank": 108,
+   "priority": "P1",
+   "ch_id": "C61306510ef",
+   "pub_id": "P38224788aa",
+   "publisher": "Intergovernmental Panel on Climate Change",
+   "channel": "IPCC RSS feed",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "全球",
+   "country": "全球",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ipcc.ch",
+   "why": "URL 规则：官方/原始发布机构域名；子代理声明类型=政府间组织",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ipcc.ch/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.ipcc.ch",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 109,
+   "priority": "P1",
+   "ch_id": "C1f7f2862d2",
+   "pub_id": "Pa2c1aff62c",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "channel": "NOAA National Centers for Environmental Information 官网订阅源（自动发现）",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ncei.noaa.gov/access",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ncei.noaa.gov/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 110,
+   "priority": "P1",
+   "ch_id": "C6b126fe90f",
+   "pub_id": "Pa2c1aff62c",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "channel": "NOAA National Centers for Environmental Information 官网订阅源（自动发现）",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ncei.noaa.gov/access",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ncei.noaa.gov/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 111,
+   "priority": "P1",
+   "ch_id": "C24134f23db",
+   "pub_id": "P6df58e9148",
+   "publisher": "Copernicus Climate Change Service (C3S / ECMWF)",
+   "channel": "Copernicus Climate Change Service (C3S / ECMWF) 官网订阅源（自动发现）",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "英国",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://climate.copernicus.eu",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://climate.copernicus.eu/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 112,
+   "priority": "P1",
+   "ch_id": "C1e664fc476",
+   "pub_id": "P482e96183a",
+   "publisher": "Bank of Japan",
+   "channel": "BOJ What's New (all releases)",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.boj.or.jp/en/index.htm",
+   "why": "日银全部发布物的官方索引",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.boj.or.jp/en/whatsnew/index.htm",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 113,
+   "priority": "P1",
+   "ch_id": "C1b96b3779d",
+   "pub_id": "P482e96183a",
+   "publisher": "Bank of Japan",
+   "channel": "BOJ Statistics",
+   "domain": "经济、金融与资本市场",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.boj.or.jp/en/index.htm",
+   "why": "日银自身统计（资金循环、国际收支、短观）原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.boj.or.jp/en/statistics/index.htm",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 114,
+   "priority": "P1",
+   "ch_id": "C6ae7fdb6d7",
+   "pub_id": "P062883e47c",
+   "publisher": "International Union of Pure and Applied Chemistry",
+   "channel": "IUPAC News",
+   "domain": "数学与基础科学",
+   "content_type": "标准更新",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "瑞士",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://iupac.org",
+   "why": "IUPAC 秘书处官方新闻，推荐标准与项目公告的原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://iupac.org/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 115,
+   "priority": "P1",
+   "ch_id": "C2b011ef244",
+   "pub_id": "P126b56b296",
+   "publisher": "ASTM International",
+   "channel": "ASTM 新闻与公告",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.astm.org",
+   "why": "标准组织官方新闻稿原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.astm.org/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 116,
+   "priority": "P1",
+   "ch_id": "C40d7fc612a",
+   "pub_id": "P0679de8da7",
+   "publisher": "European Centre for Medium-Range Weather Forecasts",
+   "channel": "ECMWF Forecasts & Data",
+   "domain": "数学与基础科学",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ecmwf.int",
+   "why": "官方预报产品与技术数据入口",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ecmwf.int/en/forecasts",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 117,
+   "priority": "P1",
+   "ch_id": "C8306003e3e",
+   "pub_id": "P3afce92e57",
+   "publisher": "Bank of Canada",
+   "channel": "Rates & Statistics",
+   "domain": "经济、金融与资本市场",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "北美",
+   "country": "加拿大",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.bankofcanada.ca",
+   "why": "汇率、基准利率等原始统计表",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.bankofcanada.ca/rates",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 118,
+   "priority": "P1",
+   "ch_id": "C1570d0393b",
+   "pub_id": "P913639b776",
+   "publisher": "Central Bank of the Republic of Turkey",
+   "channel": "Press Releases",
+   "domain": "经济、金融与资本市场",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中东",
+   "country": "土耳其",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.tcmb.gov.tr",
+   "why": "央行公告原文（WPS 门户）",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 119,
+   "priority": "P1",
+   "ch_id": "C596f116ce8",
+   "pub_id": "Pfd6ef50d4c",
+   "publisher": "Monetary Authority of Singapore",
+   "channel": "Speeches",
+   "domain": "经济、金融与资本市场",
+   "content_type": "会议与演讲",
+   "tier": "L1",
+   "region": "东南亚",
+   "country": "新加坡",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.mas.gov.sg",
+   "why": "董事总经理与高管讲话全文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.mas.gov.sg/news/speeches",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 120,
+   "priority": "P1",
+   "ch_id": "C53dfa227bb",
+   "pub_id": "Pd9c2a88e2b",
+   "publisher": "Reserve Bank of India",
+   "channel": "通知与通函（Notifications）",
+   "domain": "经济、金融与资本市场",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.rbi.org.in",
+   "why": "央行官方发布的规则与通函原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.rbi.org.in",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 121,
+   "priority": "P1",
+   "ch_id": "Cfb5668a3ac",
+   "pub_id": "P4a99b3a053",
+   "publisher": "OSCE",
+   "channel": "OSCE Newsroom",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "奥地利",
+   "lang": "en",
+   "score": 90.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.osce.org",
+   "why": "欧安组织轮值主席与秘书处新闻发布原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://news.osce.org",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 122,
+   "priority": "P1",
+   "ch_id": "Ca590a37a57",
+   "pub_id": "P8f08a377c1",
+   "publisher": "RISC-V International",
+   "channel": "RISC-V International 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "瑞士",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://riscv.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://riscv.org/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 123,
+   "priority": "P1",
+   "ch_id": "Cf43124a5bf",
+   "pub_id": "P8f08a377c1",
+   "publisher": "RISC-V International",
+   "channel": "RISC-V International 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "瑞士",
+   "lang": "en",
+   "score": 84.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://riscv.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://riscv.org/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 124,
+   "priority": "P1",
+   "ch_id": "C3b84da894f",
+   "pub_id": "Pf7930293ee",
+   "publisher": "Ministry of Culture and Tourism of China",
+   "channel": "文化和旅游部·文化要闻",
+   "domain": "人文、历史与文化",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.mct.gov.cn",
+   "why": "主管部委对政策落地、重大项目与全国性文化活动的原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.mct.gov.cn/whzx/whyw",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 125,
+   "priority": "P1",
+   "ch_id": "C78c23c3fb0",
+   "pub_id": "Pe236a76b07",
+   "publisher": "Library of Congress",
+   "channel": "Library of Congress 官网订阅源（自动发现）",
+   "domain": "人文、历史与文化",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.loc.gov",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.loc.gov/blog/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 126,
+   "priority": "P1",
+   "ch_id": "C3d8255b378",
+   "pub_id": "P034af43610",
+   "publisher": "교육부 Ministry of Education (Korea)",
+   "channel": "교육부 报道资料",
+   "domain": "教育与社会发展",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "韩国",
+   "country": "韩国",
+   "lang": "ko",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.moe.go.kr",
+   "why": "教育部自身发布的政策报道资料与说明材料",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.moe.go.kr/main.do",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 127,
+   "priority": "P1",
+   "ch_id": "C3e21248d52",
+   "pub_id": "P8dc7737ef0",
+   "publisher": "MIT News",
+   "channel": "MIT News 全站",
+   "domain": "教育与社会发展",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://news.mit.edu",
+   "why": "校方新闻总入口，含研究、政策与校园研究机构动态",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://news.mit.edu",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 128,
+   "priority": "P1",
+   "ch_id": "Cc1126204e5",
+   "pub_id": "Pdf45c7687f",
+   "publisher": "Harvard Gazette",
+   "channel": "Harvard Gazette 科学与技术",
+   "domain": "教育与社会发展",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://news.harvard.edu/gazette",
+   "why": "哈佛官方刊物科学研究栏目，直接发布本校研究进展",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://news.harvard.edu/gazette/section/science-technology",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 129,
+   "priority": "P1",
+   "ch_id": "C8aee255aaf",
+   "pub_id": "Pdf45c7687f",
+   "publisher": "Harvard Gazette",
+   "channel": "Harvard Gazette 全站",
+   "domain": "教育与社会发展",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://news.harvard.edu/gazette",
+   "why": "校方新闻总入口，含研究、教学与机构政策动态",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://news.harvard.edu/gazette",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 130,
+   "priority": "P1",
+   "ch_id": "C34608a098f",
+   "pub_id": "Pe45d769663",
+   "publisher": "Stanford Report",
+   "channel": "Stanford Report 研究",
+   "domain": "教育与社会发展",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://news.stanford.edu",
+   "why": "斯坦福官方研究新闻分类页，校方为发布主体",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://news.stanford.edu/research",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 131,
+   "priority": "P1",
+   "ch_id": "Cb28550a871",
+   "pub_id": "Pe45d769663",
+   "publisher": "Stanford Report",
+   "channel": "Stanford News 全站",
+   "domain": "教育与社会发展",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://news.stanford.edu",
+   "why": "校方新闻总入口",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://news.stanford.edu",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 132,
+   "priority": "P1",
+   "ch_id": "Ccbb18c40cc",
+   "pub_id": "P45736235fb",
+   "publisher": "University of Oxford News",
+   "channel": "Oxford News",
+   "domain": "教育与社会发展",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ox.ac.uk/news",
+   "why": "校方官方新闻平台，研究成果与声明由此首发",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ox.ac.uk/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 133,
+   "priority": "P1",
+   "ch_id": "C305bbcec04",
+   "pub_id": "P0e585f4f2a",
+   "publisher": "University of Cambridge Research",
+   "channel": "Cambridge News",
+   "domain": "教育与社会发展",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cam.ac.uk/research",
+   "why": "校方新闻总入口，含研究成果与机构公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cam.ac.uk/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 134,
+   "priority": "P1",
+   "ch_id": "C85b9cfa760",
+   "pub_id": "P92709db53d",
+   "publisher": "Universidade de São Paulo (USP) / Jornal da USP",
+   "channel": "Jornal da USP",
+   "domain": "教育与社会发展",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "拉美",
+   "country": "巴西",
+   "lang": "pt-BR",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://jornal.usp.br",
+   "why": "圣保罗大学官方新闻刊物，研究成果由其编辑团队与研究者共同发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://jornal.usp.br",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 135,
+   "priority": "P1",
+   "ch_id": "C7499c84b99",
+   "pub_id": "P61ec879e04",
+   "publisher": "Chinese Center for Disease Control and Prevention",
+   "channel": "中国疾控中心新闻动态",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.chinacdc.cn",
+   "why": "机构自身发布的技术信息与风险评估",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.chinacdc.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 136,
+   "priority": "P1",
+   "ch_id": "Ce56b2b40d8",
+   "pub_id": "P19dfd2b6ed",
+   "publisher": "環境省（日本）",
+   "channel": "環境省 報道発表資料",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.env.go.jp",
+   "why": "部门官方发布与审议会信息",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.env.go.jp/press",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 137,
+   "priority": "P1",
+   "ch_id": "C1201f2e2ac",
+   "pub_id": "P51aa07b8bb",
+   "publisher": "农业农村部（中国）",
+   "channel": "农业农村部新闻",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.moa.gov.cn",
+   "why": "部门官方新闻与生产形势发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.moa.gov.cn/xw",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 138,
+   "priority": "P1",
+   "ch_id": "Cced6763b17",
+   "pub_id": "Pebff8a0ad3",
+   "publisher": "中国社会科学院",
+   "channel": "中国社会科学网（院属发布平台）",
+   "domain": "国际关系与地缘政治",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cass.cn",
+   "why": "社科院及各研究所成果、会议与学术动态的官方集中发布口",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cssn.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 139,
+   "priority": "P1",
+   "ch_id": "C607ef193ef",
+   "pub_id": "P8b59c56a2e",
+   "publisher": "中华人民共和国外交部",
+   "channel": "发言人办公室（例行记者会）",
+   "domain": "政治、政策与法律",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.mfa.gov.cn",
+   "why": "外交部发言人表态与记者会全文，官方原始文本",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.mfa.gov.cn/fyrbt_673021",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 140,
+   "priority": "P1",
+   "ch_id": "Cc6704ee731",
+   "pub_id": "P937e6329bd",
+   "publisher": "中国科学院",
+   "channel": "中国科学院科研进展",
+   "domain": "数学与基础科学",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cas.cn",
+   "why": "院级官方科研进展栏目，汇聚各所成果的机构级发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cas.cn/syky",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 141,
+   "priority": "P2",
+   "ch_id": "Cdd3ada9916",
+   "pub_id": "P38d50324f0",
+   "publisher": "India Meteorological Department",
+   "channel": "IMD 公报与预报",
+   "domain": "数学与基础科学",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://mausam.imd.gov.in",
+   "why": "气象局官方门户，公报、警报与预报产品的一手发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://mausam.imd.gov.in",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 142,
+   "priority": "P2",
+   "ch_id": "C6d7cdf2cc4",
+   "pub_id": "P1bad80dc6d",
+   "publisher": "Hydrometeorological Centre of Russia (Roshydromet)",
+   "channel": "Meteoinfo 分析与预报",
+   "domain": "数学与基础科学",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "俄罗斯与中亚",
+   "country": "俄罗斯",
+   "lang": "ru",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://meteoinfo.ru",
+   "why": "官方预报与分析产品发布，属一手气象信息",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://meteoinfo.ru",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 143,
+   "priority": "P2",
+   "ch_id": "Cbfbfc814c0",
+   "pub_id": "P7ed5ef1220",
+   "publisher": "国家互联网应急中心 (CNCERT/CC)",
+   "channel": "CNCERT 漏洞与事件通报",
+   "domain": "信息技术与人工智能",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cert.org.cn",
+   "why": "国家级应急机构自身发布的通报原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cert.org.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 144,
+   "priority": "P2",
+   "ch_id": "C28d32cf2cc",
+   "pub_id": "Pf9adefba11",
+   "publisher": "韩国互联网振兴院 (KISA / KrCERT)",
+   "channel": "KrCERT/CC 通报",
+   "domain": "信息技术与人工智能",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "韩国",
+   "country": "韩国",
+   "lang": "ko",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.kisa.or.kr",
+   "why": "国家级 CERT 漏洞与事件通告原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.krcert.or.kr",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 145,
+   "priority": "P2",
+   "ch_id": "C3954c426bb",
+   "pub_id": "P25f29ef77c",
+   "publisher": "Chinese Clinical Trial Registry",
+   "channel": "ChiCTR 注册检索",
+   "domain": "生命科学与医疗健康",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.chictr.org.cn",
+   "why": "试验注册记录的原始数据库",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.chictr.org.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 146,
+   "priority": "P2",
+   "ch_id": "C32ec41a7e1",
+   "pub_id": "P9acfa0a8a4",
+   "publisher": "Nigeria Centre for Disease Control and Prevention",
+   "channel": "NCDC Press Releases",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "尼日利亚",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://ncdc.gov.ng",
+   "why": "机构官方疫情通报",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://ncdc.gov.ng/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 147,
+   "priority": "P2",
+   "ch_id": "Ca8f04fb513",
+   "pub_id": "P15552adffb",
+   "publisher": "National Assembly of the Republic of Korea",
+   "channel": "国会开放数据",
+   "domain": "政治、政策与法律",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "韩国",
+   "country": "韩国",
+   "lang": "ko",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.assembly.go.kr",
+   "why": "官方开放数据接口与数据集",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://open.assembly.go.kr",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 148,
+   "priority": "P2",
+   "ch_id": "C68f2611b31",
+   "pub_id": "P9796bc5bb9",
+   "publisher": "Kanpō (Official Gazette of Japan)",
+   "channel": "官报（本纸/号外）",
+   "domain": "政治、政策与法律",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.kanpo.go.jp",
+   "why": "法令公布与生效的官方原始载体",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.kanpo.go.jp",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 149,
+   "priority": "P2",
+   "ch_id": "C8f7dae00b7",
+   "pub_id": "P07262ba927",
+   "publisher": "Find Case Law (The National Archives)",
+   "channel": "判决全文与元数据",
+   "domain": "政治、政策与法律",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://caselaw.nationalarchives.gov.uk",
+   "why": "官方判例发布服务，判决原文与结构化数据",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://caselaw.nationalarchives.gov.uk",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 150,
+   "priority": "P2",
+   "ch_id": "C4b18f1da61",
+   "pub_id": "Pcc3f07895a",
+   "publisher": "Supreme Court of India",
+   "channel": "判决与案件排期",
+   "domain": "政治、政策与法律",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.sci.gov.in",
+   "why": "最高法院判决原文官方发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.sci.gov.in",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 151,
+   "priority": "P2",
+   "ch_id": "Ce6bcc043e6",
+   "pub_id": "P21f05cc64e",
+   "publisher": "Cyberspace Administration of China",
+   "channel": "规章与执法通报",
+   "domain": "政治、政策与法律",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.cac.gov.cn",
+   "why": "主管部门官方发布的规章与处罚信息",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cac.gov.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 152,
+   "priority": "P2",
+   "ch_id": "Cffec809691",
+   "pub_id": "Pcab375680a",
+   "publisher": "House of Commons Library",
+   "channel": "研究简报（Research Briefings）",
+   "domain": "政治、政策与法律",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://commonslibrary.parliament.uk",
+   "why": "议会研究部门官方简报原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://commonslibrary.parliament.uk",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 153,
+   "priority": "P2",
+   "ch_id": "C89e28e8222",
+   "pub_id": "P154b467862",
+   "publisher": "Instituto Nacional Electoral (INE), Mexico",
+   "channel": "INE Sala de Prensa",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "拉美",
+   "country": "墨西哥",
+   "lang": "es",
+   "score": 89.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ine.mx",
+   "why": "选务动态与决议公告官方发布渠道",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://centralelectoral.ine.mx",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 154,
+   "priority": "P2",
+   "ch_id": "C6d821b2a32",
+   "pub_id": "P5e2be8f65e",
+   "publisher": "Open Government, Australia",
+   "channel": "Open Government, Australia 官网订阅源（自动发现）",
+   "domain": "政治、政策与法律",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "大洋洲",
+   "country": "澳大利亚",
+   "lang": "未标注",
+   "score": 83.5,
+   "status": "VERIFIED_LOW_FREQUENCY",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.data.gov.au",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.data.gov.au/rss.xml",
+     "status": "VERIFIED_LOW_FREQUENCY"
+    }
+   ]
+  },
+  {
+   "rank": 155,
+   "priority": "P2",
+   "ch_id": "C5190056419",
+   "pub_id": "P11b59f5fdb",
+   "publisher": "High Energy Accelerator Research Organization (KEK)",
+   "channel": "High Energy Accelerator Research Organization (KEK) 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.kek.jp/en",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.kek.jp/en/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 156,
+   "priority": "P2",
+   "ch_id": "Cb165e0b5a8",
+   "pub_id": "P171a75a357",
+   "publisher": "Deutsches Elektronen-Synchrotron DESY",
+   "channel": "Deutsches Elektronen-Synchrotron DESY 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "de",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.desy.de",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.desy.de/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 157,
+   "priority": "P2",
+   "ch_id": "C796d651a7f",
+   "pub_id": "Pc02cc9f56f",
+   "publisher": "Council for Scientific and Industrial Research (South Africa)",
+   "channel": "Council for Scientific and Industrial Research (South Africa) 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "南非",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.csir.co.za",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.csir.co.za/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 158,
+   "priority": "P2",
+   "ch_id": "Cb50f28320b",
+   "pub_id": "P1f4af08e5e",
+   "publisher": "Institut de Physique du Globe de Paris",
+   "channel": "Institut de Physique du Globe de Paris 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "fr",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ipgp.fr",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ipgp.fr/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 159,
+   "priority": "P2",
+   "ch_id": "Cacc5643242",
+   "pub_id": "P1f4af08e5e",
+   "publisher": "Institut de Physique du Globe de Paris",
+   "channel": "Institut de Physique du Globe de Paris 官网订阅源（自动发现）",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "fr",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.ipgp.fr",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.ipgp.fr/rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 160,
+   "priority": "P2",
+   "ch_id": "Cdc9f810fc9",
+   "pub_id": "Pec0d9c0523",
+   "publisher": "South African Medical Research Council",
+   "channel": "South African Medical Research Council 官网订阅源（自动发现）",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "南非",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.samrc.ac.za",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.samrc.ac.za/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 161,
+   "priority": "P2",
+   "ch_id": "C8dde00f5e4",
+   "pub_id": "P9431f73c1b",
+   "publisher": "National Institute for Communicable Diseases",
+   "channel": "National Institute for Communicable Diseases 官网订阅源（自动发现）",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "南非",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.nicd.ac.za",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.nicd.ac.za/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 162,
+   "priority": "P2",
+   "ch_id": "C4da0d30e30",
+   "pub_id": "Pbbe9e2383f",
+   "publisher": "EU Agency for Railways (ERA)",
+   "channel": "EU Agency for Railways (ERA) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_LOW_FREQUENCY",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.era.europa.eu",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.era.europa.eu/rss.xml",
+     "status": "VERIFIED_LOW_FREQUENCY"
+    }
+   ]
+  },
+  {
+   "rank": 163,
+   "priority": "P2",
+   "ch_id": "C339b060957",
+   "pub_id": "P6e93ba957c",
+   "publisher": "Office of Rail and Road (ORR)",
+   "channel": "Office of Rail and Road (ORR) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.orr.gov.uk",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.orr.gov.uk/rss.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 164,
+   "priority": "P2",
+   "ch_id": "C7dba986584",
+   "pub_id": "Pc030737027",
+   "publisher": "Fraunhofer-Gesellschaft",
+   "channel": "Fraunhofer-Gesellschaft 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "de",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.fraunhofer.de",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.fraunhofer.de/de/rss/presse.rss",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 165,
+   "priority": "P2",
+   "ch_id": "C74c380833a",
+   "pub_id": "Pcad0c2cda8",
+   "publisher": "Panama Canal Authority (ACP)",
+   "channel": "Panama Canal Authority (ACP) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "拉美",
+   "country": "巴拿马",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.pancanal.com",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://pancanal.com/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 166,
+   "priority": "P2",
+   "ch_id": "C222fb34d42",
+   "pub_id": "Pcad0c2cda8",
+   "publisher": "Panama Canal Authority (ACP)",
+   "channel": "Panama Canal Authority (ACP) 官网订阅源（自动发现）",
+   "domain": "工程、制造与基础设施",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "拉美",
+   "country": "巴拿马",
+   "lang": "en",
+   "score": 83.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.pancanal.com",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.pancanal.com/feed",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 167,
+   "priority": "P2",
+   "ch_id": "Ca87cb37f19",
+   "pub_id": "P3640c579a0",
+   "publisher": "DART (韩国金融监督院电子公示)",
+   "channel": "DART 电子公示",
+   "domain": "商业、产业与企业动态",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "韩国",
+   "country": "韩国",
+   "lang": "ko",
+   "score": 89.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "realtime",
+   "access": "free_key",
+   "homepage": "https://dart.fss.or.kr",
+   "why": "韩国金融监督院运营的法定披露系统，公告为原始提交文本",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://dart.fss.or.kr",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 168,
+   "priority": "P2",
+   "ch_id": "Cbd46907f40",
+   "pub_id": "Pdeb5e62b98",
+   "publisher": "BSI (British Standards Institution)",
+   "channel": "BSI 标准目录与动态",
+   "domain": "工程、制造与基础设施",
+   "content_type": "标准更新",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 89.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "free_key",
+   "homepage": "https://www.bsigroup.com",
+   "why": "英国国家标准发布机构自身的标准登记与修订信息",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.bsigroup.com/en-GB/products-and-services/standards",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 169,
+   "priority": "P2",
+   "ch_id": "Cd01ed94c3d",
+   "pub_id": "P871072ca10",
+   "publisher": "BIS (Bureau of Indian Standards)",
+   "channel": "BIS 标准与通告",
+   "domain": "工程、制造与基础设施",
+   "content_type": "标准更新",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 89.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "free_key",
+   "homepage": "https://www.bis.gov.in",
+   "why": "印度国家标准机构自身发布的标准与通告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.bis.gov.in",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 170,
+   "priority": "P2",
+   "ch_id": "Caacd26bf70",
+   "pub_id": "Pe16552c120",
+   "publisher": "Ofgem",
+   "channel": "Ofgem 决定与咨询",
+   "domain": "政治、政策与法律",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 89.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.ofgem.gov.uk",
+   "why": "监管决定与咨询原文",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ofgem.gov.uk",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 171,
+   "priority": "P2",
+   "ch_id": "C96ed378719",
+   "pub_id": "P1926b3b5c1",
+   "publisher": "Capital Market Authority (Saudi Arabia)",
+   "channel": "规则与处罚决定",
+   "domain": "政治、政策与法律",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "中东",
+   "country": "沙特阿拉伯",
+   "lang": "ar",
+   "score": 89.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://cma.org.sa",
+   "why": "监管机构自身发布的规则与处罚文本",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://cma.org.sa",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 172,
+   "priority": "P2",
+   "ch_id": "Cb36de950f7",
+   "pub_id": "P51bb117dba",
+   "publisher": "DuckDB Labs",
+   "channel": "DuckDB Labs 官网订阅源（自动发现）",
+   "domain": "信息技术与人工智能",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "荷兰",
+   "lang": "en",
+   "score": 83.0,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://duckdb.org",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://duckdb.org/feed.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 173,
+   "priority": "P2",
+   "ch_id": "Cfe197293ce",
+   "pub_id": "Pce3fdab9a8",
+   "publisher": "U.S. National Archives and Records Administration",
+   "channel": "National Archives Catalog API",
+   "domain": "人文、历史与文化",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "free_key",
+   "homepage": "https://www.archives.gov",
+   "why": "官方 API 说明；Catalog 返回档案单元级著录与数字化对象链接",
+   "endpoints": [
+    {
+     "kind": "api",
+     "url": "https://catalog.archives.gov/api/v2",
+     "status": "ADAPTER_REQUIRED"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.archives.gov/research/catalog/help/api",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 174,
+   "priority": "P2",
+   "ch_id": "C4b584d13f5",
+   "pub_id": "P0ea610574b",
+   "publisher": "CB Insights",
+   "channel": "CB Insights Research",
+   "domain": "商业、产业与企业动态",
+   "content_type": "研究成果",
+   "tier": "L2",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 82.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.cbinsights.com",
+   "why": "自建融资事件数据库并产出分析，属一手数据商的公开研究",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.cbinsights.com/research/feed",
+     "status": "VERIFIED_ACTIVE"
+    },
+    {
+     "kind": "listing",
+     "url": "https://www.cbinsights.com/research",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 175,
+   "priority": "P2",
+   "ch_id": "Cfcd07b0451",
+   "pub_id": "P4eb1eccb0e",
+   "publisher": "中国气象局",
+   "channel": "国家气象中心/中央气象台",
+   "domain": "能源、资源与生态环境",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 88.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "realtime",
+   "access": "open",
+   "homepage": "https://www.cma.gov.cn",
+   "why": "官方天气预报与观测产品发布平台，属一手气象数据",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.nmc.cn",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 176,
+   "priority": "P2",
+   "ch_id": "C5e434d8b2e",
+   "pub_id": "Pafb9f91a11",
+   "publisher": "The DHS Program",
+   "channel": "DHS 出版物",
+   "domain": "人口与社会趋势",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "全球",
+   "country": "美国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://dhsprogram.com",
+   "why": "项目自身的国别报告与比较研究",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://dhsprogram.com/publications/publication-search.cfm",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 177,
+   "priority": "P2",
+   "ch_id": "Cadfc68a2a3",
+   "pub_id": "P045035a438",
+   "publisher": "European Southern Observatory",
+   "channel": "ESO Press Releases",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.eso.org",
+   "why": "ESO 官方新闻稿，观测成果与设施公告的原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.eso.org/public/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 178,
+   "priority": "P2",
+   "ch_id": "Ca9026bb9ce",
+   "pub_id": "P2fa47c7163",
+   "publisher": "International Astronomical Union",
+   "channel": "IAU News",
+   "domain": "数学与基础科学",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.iau.org",
+   "why": "IAU 秘书处官方新闻，命名与决议公告原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.iau.org/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 179,
+   "priority": "P2",
+   "ch_id": "C2fcd918e33",
+   "pub_id": "P168048ac93",
+   "publisher": "WHO Regional Office for Africa",
+   "channel": "WHO AFRO News",
+   "domain": "生命科学与医疗健康",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "刚果共和国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.afro.who.int",
+   "why": "区域办事处官方发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.afro.who.int/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 180,
+   "priority": "P2",
+   "ch_id": "Cade7523954",
+   "pub_id": "Pa032ced729",
+   "publisher": "International Renewable Energy Agency (IRENA)",
+   "channel": "IRENA Publications",
+   "domain": "能源、资源与生态环境",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "中东",
+   "country": "阿联酋",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.irena.org",
+   "why": "机构自产统计与展望报告原文，含可下载数据集",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.irena.org/Publications",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 181,
+   "priority": "P2",
+   "ch_id": "Cdff36c7a21",
+   "pub_id": "Pa032ced729",
+   "publisher": "International Renewable Energy Agency (IRENA)",
+   "channel": "IRENA Newsroom",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中东",
+   "country": "阿联酋",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.irena.org",
+   "why": "机构秘书处官方发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.irena.org/News",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 182,
+   "priority": "P2",
+   "ch_id": "Ce6eb5ad075",
+   "pub_id": "P45905ef2a1",
+   "publisher": "Nuclear Energy Agency (NEA/OECD)",
+   "channel": "NEA News",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "法国",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.oecd-nea.org",
+   "why": "机构官方新闻与发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.oecd-nea.org/jcms/pl_25092/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 183,
+   "priority": "P2",
+   "ch_id": "C74b725c773",
+   "pub_id": "P2322caddf4",
+   "publisher": "European Environment Agency (EEA)",
+   "channel": "EEA Newsroom",
+   "domain": "能源、资源与生态环境",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "丹麦",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.eea.europa.eu",
+   "why": "机构官方新闻与指标发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.eea.europa.eu/en/newsroom",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 184,
+   "priority": "P2",
+   "ch_id": "C7c9461dd86",
+   "pub_id": "P28e51e0cdf",
+   "publisher": "data.europa.eu",
+   "channel": "欧盟开放数据目录",
+   "domain": "政治、政策与法律",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "欧盟",
+   "lang": "en",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://data.europa.eu/en",
+   "why": "欧盟官方数据目录与接口",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://data.europa.eu/en",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 185,
+   "priority": "P2",
+   "ch_id": "Cabc87d1608",
+   "pub_id": "P42cb0282e7",
+   "publisher": "Shanghai Cooperation Organisation",
+   "channel": "上合组织中文网站新闻",
+   "domain": "国际关系与地缘政治",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 88.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://chn.sectsco.org",
+   "why": "上合组织秘书处官方新闻与文件发布页",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://chn.sectsco.org",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 186,
+   "priority": "P2",
+   "ch_id": "C734e557ba8",
+   "pub_id": "P5aedbf6837",
+   "publisher": "Institut für Arbeitsmarkt- und Berufsforschung (IAB)",
+   "channel": "IAB 出版物",
+   "domain": "人口与社会趋势",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "de",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://iab.de",
+   "why": "研究所自有工作论文与研究报告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://iab.de/publikationen",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 187,
+   "priority": "P2",
+   "ch_id": "C93a680f478",
+   "pub_id": "Pcefeb9f968",
+   "publisher": "中华人民共和国国家档案局（中央档案馆）",
+   "channel": "国家档案局·档案资讯与政策法规",
+   "domain": "人文、历史与文化",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.saac.gov.cn",
+   "why": "档案行政主管机关自身发布的法规、规划与开放档案通告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.saac.gov.cn/daj/index.shtml",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 188,
+   "priority": "P2",
+   "ch_id": "C686c7ca15f",
+   "pub_id": "P38f4bd3e47",
+   "publisher": "The National Archives (UK)",
+   "channel": "The National Archives News",
+   "domain": "人文、历史与文化",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.nationalarchives.gov.uk",
+   "why": "馆方对档案开放、解密与项目合作的原始公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.nationalarchives.gov.uk/about/news",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 189,
+   "priority": "P2",
+   "ch_id": "Ce7a31dbe8f",
+   "pub_id": "P77f578b9c0",
+   "publisher": "Staatliche Museen zu Berlin",
+   "channel": "SMB 门户（展览与藏品通告）",
+   "domain": "人文、历史与文化",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "de",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.smb.museum",
+   "why": "联合体对展览、新入藏与合作项目的原始公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.smb.museum",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 190,
+   "priority": "P2",
+   "ch_id": "C0a36898682",
+   "pub_id": "Pca3837eed2",
+   "publisher": "Institute for Advanced Study",
+   "channel": "IAS News",
+   "domain": "人文、历史与文化",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "北美",
+   "country": "美国",
+   "lang": "en",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.ias.edu",
+   "why": "研究院对聘任、研究成果与学术活动的原始公告",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ias.edu",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 191,
+   "priority": "P2",
+   "ch_id": "C2e11e8edec",
+   "pub_id": "Pfcb9f297f6",
+   "publisher": "Max Planck Institute for the History of Science",
+   "channel": "MPIWG 门户（研究项目与数字资源）",
+   "domain": "人文、历史与文化",
+   "content_type": "研究成果",
+   "tier": "L1",
+   "region": "欧洲",
+   "country": "德国",
+   "lang": "en",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.mpiwg-berlin.mpg.de",
+   "why": "所方对研究群、语料库项目与学术会议的原始发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.mpiwg-berlin.mpg.de",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 192,
+   "priority": "P2",
+   "ch_id": "C35595758a3",
+   "pub_id": "Pf7930293ee",
+   "publisher": "Ministry of Culture and Tourism of China",
+   "channel": "文化和旅游部·部内司局文件",
+   "domain": "人文、历史与文化",
+   "content_type": "政策文件",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "zh",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.mct.gov.cn",
+   "why": "司局级规范性文件、规划与标准原文的唯一官方发布口",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.mct.gov.cn/whzx/bnsj",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 193,
+   "priority": "P2",
+   "ch_id": "C8bcce2f802",
+   "pub_id": "Pc9041671cc",
+   "publisher": "Competition Commission of India (CCI)",
+   "channel": "CCI 官网（案件与命令）",
+   "domain": "商业、产业与企业动态",
+   "content_type": "监管公告",
+   "tier": "L1",
+   "region": "印度",
+   "country": "印度",
+   "lang": "en",
+   "score": 87.5,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "weekly",
+   "access": "open",
+   "homepage": "https://www.cci.gov.in",
+   "why": "印度法定竞争主管机构，并购审查与反垄断命令为其一手发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.cci.gov.in",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 194,
+   "priority": "P2",
+   "ch_id": "Cfab822d8fc",
+   "pub_id": "P49b3ae8f6b",
+   "publisher": "JETRO",
+   "channel": "JETRO 官网订阅源（自动发现）",
+   "domain": "商业、产业与企业动态",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 81.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.jetro.go.jp",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.jetro.go.jp/rss2/biznews.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 195,
+   "priority": "P2",
+   "ch_id": "C883f6a9838",
+   "pub_id": "P49b3ae8f6b",
+   "publisher": "JETRO",
+   "channel": "JETRO 官网订阅源（自动发现）",
+   "domain": "商业、产业与企业动态",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 81.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.jetro.go.jp",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.jetro.go.jp/rss/event.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 196,
+   "priority": "P2",
+   "ch_id": "C697a6d90d9",
+   "pub_id": "P49b3ae8f6b",
+   "publisher": "JETRO",
+   "channel": "JETRO 官网订阅源（自动发现）",
+   "domain": "商业、产业与企业动态",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "日本",
+   "country": "日本",
+   "lang": "ja",
+   "score": 81.5,
+   "status": "VERIFIED_ACTIVE",
+   "update_freq": "irregular",
+   "access": "open",
+   "homepage": "https://www.jetro.go.jp",
+   "why": "等级继承自该机构已登记渠道的最高等级；本渠道由脚本自动发现（站点 link rel=alternate 或常见 feed 路径探测命中）",
+   "endpoints": [
+    {
+     "kind": "rss",
+     "url": "https://www.jetro.go.jp/rss/news.xml",
+     "status": "VERIFIED_ACTIVE"
+    }
+   ]
+  },
+  {
+   "rank": 197,
+   "priority": "P2",
+   "ch_id": "Ce4ff79e5fb",
+   "pub_id": "Pf4b293b711",
+   "publisher": "国家统计局",
+   "channel": "NBS English Press Releases",
+   "domain": "人口与社会趋势",
+   "content_type": "新闻发布",
+   "tier": "L1",
+   "region": "中国",
+   "country": "中国",
+   "lang": "en",
+   "score": 87.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "monthly",
+   "access": "open",
+   "homepage": "https://www.stats.gov.cn",
+   "why": "统计局英文发布稿，便于跨语言对照",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.stats.gov.cn/english/PressRelease",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 198,
+   "priority": "P2",
+   "ch_id": "C9de264dbb7",
+   "pub_id": "P88abf21405",
+   "publisher": "Kenya National Bureau of Statistics (KNBS)",
+   "channel": "KNBS 统计发布",
+   "domain": "人口与社会趋势",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "非洲",
+   "country": "肯尼亚",
+   "lang": "en",
+   "score": 87.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "monthly",
+   "access": "open",
+   "homepage": "https://www.knbs.or.ke",
+   "why": "官方普查、调查与统计公报",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.knbs.or.ke",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 199,
+   "priority": "P2",
+   "ch_id": "C8f16e1b89e",
+   "pub_id": "Pbb94833ad8",
+   "publisher": "Singapore Department of Statistics (SingStat)",
+   "channel": "SingStat 官网",
+   "domain": "商业、产业与企业动态",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "东南亚",
+   "country": "新加坡",
+   "lang": "en",
+   "score": 87.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "monthly",
+   "access": "open",
+   "homepage": "https://www.singstat.gov.sg",
+   "why": "新加坡官方统计机构，制造业与贸易统计一手发布",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.singstat.gov.sg",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  },
+  {
+   "rank": 200,
+   "priority": "P2",
+   "ch_id": "Cc836e58aec",
+   "pub_id": "P081a28c376",
+   "publisher": "Office for National Statistics (UK)",
+   "channel": "ONS Release Calendar & Releases",
+   "domain": "人口与社会趋势",
+   "content_type": "数据统计",
+   "tier": "L1",
+   "region": "英国",
+   "country": "英国",
+   "lang": "en",
+   "score": 86.0,
+   "status": "VERIFIED_MANUAL",
+   "update_freq": "daily",
+   "access": "open",
+   "homepage": "https://www.ons.gov.uk",
+   "why": "统计机构原始发布与发布日历",
+   "endpoints": [
+    {
+     "kind": "listing",
+     "url": "https://www.ons.gov.uk/releases",
+     "status": "VERIFIED_MANUAL"
+    }
+   ]
+  }
+ ]
+}

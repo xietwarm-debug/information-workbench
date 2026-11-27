@@ -100,3 +100,24 @@
 已修复并补两条回归测试：
 - `test_home_window_has_upper_bound`（窗口之后发布的文章不得出现在该日）
 - 同一函数对"发布时间未知"的内容增加开关：查看历史日期时不把存量未知日期条目带进去
+
+## 8. 截图清单（`evidence/v0.2.1/screenshots_after/`）
+
+| 文件 | 内容 | 说明 |
+|---|---|---|
+| `01_today.png` | 今日情报（2026-11-27，有 4–6 条入选） | 真实数据 |
+| `02_latest.png` | 最新信息（默认全部） | 带层级/类型/时间状态徽标 |
+| `03_topics.png` | 关注主题 | |
+| `04_sources.png` | 信源库 | |
+| `05_notes.png` | 收藏与笔记 | |
+| `06_collect.png` | 采集管理 | 含 AI 卡片与真实字段 |
+| `07_settings.png` | 系统设置 + 系统状态面板 | |
+| `08_article_detail.png` | 信息详情（高价值条目） | 含 AI 区块/正文/时间·领域·语言三面板 |
+| `09_today_1366x768.png` | 小窗口布局验证 | |
+| `10_today_empty.png` | 空窗口（`?day=2020-01-01`） | 显示 empty_reason + 门限，不凑数 |
+| `11_latest_high_value.png` | 最新信息 · 高价值筛选 | |
+| `12_latest_backfill.png` | 最新信息 · 历史补采筛选 | 补采被隔离在这里 |
+| `13_today_1127.png` | 今日情报 · 指定历史日 2026-11-27 | 日期切换可用 |
+| `14_today_today_empty.png` | 今天（2026-11-28 凌晨）尚无达标信息 | **空状态是正常功能**：当天还没有出现 S/A 级变化 |
+
+`evidence/v0.2.1/screenshots_before/` 是升级前的 9 张界面截图（v0.2.0），可直接对比。

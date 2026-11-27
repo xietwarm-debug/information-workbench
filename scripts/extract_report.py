@@ -146,6 +146,8 @@ def probe_row(row: dict, f) -> dict:
     url = row["original_url"]
     out = {"article_id": row["article_id"], "ep_id": row["ep_id"], "url": url,
            "ep_kind": row["ep_kind"], "before_len": row["clean_len"],
+           "before_status": row["extraction_status"],
+           "before_preview": (row.get("clean_content") or "")[:200],
            "tier": row["value_tier"], "published_at": row["published_at"]}
     t0 = time.time()
     try:
@@ -194,6 +196,7 @@ def probe_row(row: dict, f) -> dict:
                               title_hint=row.get("original_title"))
     out.update(after_status=resx.status, after_method=resx.method, after_len=len(resx.content),
                after_note=(resx.note or "")[:200], after_code=resx.code,
+               after_preview=resx.content[:240],
                quality=resx.quality[:3], trace=resx.trace)
     out["_content"] = resx.content
     if resx.status == "ok":
@@ -569,6 +572,224 @@ def cmd_backtest(args) -> int:
 
 
 # --------------------------------------------------------------------------- #
+# selftest：分层策略的离线夹具测试（不联网，证明每层真的生效）
+# --------------------------------------------------------------------------- #
+def _mk_pdf(text: str) -> bytes:
+    """生成一个最小但合法的 PDF（单页，Helvetica），用于离线测试 PDF 层。"""
+    lines = text.split(". ")[:40]
+    stream_lines = ["BT", "/F1 12 Tf", "14 TL", "40 760 Td"]
+    for ln in lines:
+        safe = ln.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)")
+        stream_lines.append("(%s) Tj T*" % safe[:110])
+    stream_lines.append("ET")
+    stream = "\n".join(stream_lines).encode("latin-1", "replace")
+    objs = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+        b"/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+        b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for i, body in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n" % i + body + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n" % (len(objs) + 1)
+    out += b"0000000000 65535 f \n"
+    for off in offsets:
+        out += b"%010d 00000 n \n" % off
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)
+    return bytes(out)
+
+
+FIXTURES = {
+    "L1_feed_fulltext": {
+        "feed_html": "<p>%s</p><p>%s</p><p>%s</p>" % (("通货膨胀数据公布后市场反应平稳。" * 8),
+                                                       ("分析师认为政策路径不会因此改变。" * 7),
+                                                       ("下一轮数据将在十二月公布。" * 6)),
+    },
+    "L2_jsonld": {
+        "html": "<html><head><script type='application/ld+json'>%s</script></head>"
+                "<body><nav>菜单 首页 关于</nav></body></html>" % json.dumps({
+                    "@context": "https://schema.org", "@type": "NewsArticle",
+                    "headline": "JSON-LD 正文测试",
+                    "datePublished": "2026-11-01",
+                    "articleBody": "央行在季度报告中指出，通胀回落的路径比预期更慢，"
+                                   "因此将维持限制性利率水平。" * 12}),
+    },
+    "L4_readability": {
+        "html": "<html><body><div class='layout'><div class='story-text'>%s</div>"
+                "<div class='sidebar'>推荐 阅读 更多</div></div></body></html>" % (
+                    "<div>这家公司在季度财报中披露，<br>营收同比增长百分之十四，<br>"
+                    "主要得益于云计算业务，<br>管理层同时上调了全年指引。</div>" * 6),
+    },
+    "L5_site_selector": {
+        "ep_id": "EP_TEST_ADAPTER",
+        # 正文被放在 class 命中"噪音关键词"的容器里（通用层/去噪规则会把它当广告位丢掉），
+        # 只有站点专用选择器能稳定拿到 —— 这正是 L5 存在的意义。
+        "html": "<html><body><div>导航 首页 新闻 联系我们 订阅 登录</div>"
+                "<div id='body-text' class='widget-zone'>%s</div>"
+                "<div>页脚 版权所有</div></body></html>"
+                % "".join("<p>%s</p>" % (("第%d段：这是站点专用选择器命中的正文段落，用于验证 L5 生效。"
+                                          % i) + "监管机构同时说明了后续的执行安排与时间表。" * 3)
+                          for i in range(1, 5)),
+        "selector": "#body-text",
+    },
+    "L6_pdf": {
+        "pdf_text": "Monetary Policy Statement. The Bank decided to keep the policy rate "
+                    "unchanged at 0.50 percent. The committee noted that inflation has "
+                    "continued to decline gradually over the past quarters. It will "
+                    "monitor developments closely and adjust policy as needed. "
+                    "This statement was released after the regular meeting. "
+                    "Further details are available in the accompanying outlook report.",
+    },
+    "L7_summary_fallback": {
+        "html": "<html><body><div>短页面</div></body></html>",
+        "summary": "这是一段官方摘要，页面本身没有可提取的正文，用于验证 L7 会回退到摘要并标记 partial。"
+                   "摘要长度需要超过两百个字符，才能确认它确实被当作回退内容保留下来。",
+    },
+    "L8_nothing": {
+        "html": "<html><body><div>空空如也</div></body></html>",
+    },
+}
+
+QUALITY_CASES = {
+    "accept_normal_article": True,
+    "reject_too_short": False,
+    "reject_link_list": False,
+    "reject_metadata_landing": False,
+    "reject_cookie_nav_page": False,
+}
+QUALITY_TEXTS = {
+    "accept_normal_article": ("欧盟委员会周二公布了一项针对人工智能模型的合规指引。" * 3
+                              + "\n\n" + "指引明确了通用模型提供方需要提交的技术文档范围。" * 3
+                              + "\n\n" + "业界普遍认为执行成本可控，但中小企业仍需支持。" * 3),
+    "reject_too_short": "太短了，只有一句话。",
+    "reject_link_list": "\n".join("https://example.com/news/%d 新闻标题%d" % (i, i) for i in range(60)),
+    "reject_metadata_landing": ("Year : 2026\nCite\nDownload\nView\nSubmitted on : Friday, November 27, 2026\n"
+                                "Last modification on : Friday, November 27, 2026\n### Cite\n"
+                                "A. Author. When the Environment Writes the Rules, Journal, 2026, 19, pp.61.\n"
+                                "Connect in order to contact the contributor\nDownload"),
+    "reject_cookie_nav_page": ("We use cookies to improve your experience. Accept all cookies\n"
+                              "Skip to main content\nHome\nAbout\nNews\nContact\nSubscribe now\n"
+                              "Share this article\nRelated articles\nFollow us\nAll rights reserved © 2026"),
+}
+
+
+def cmd_selftest(args) -> int:
+    results = {"generated_at": datetime.now().isoformat(timespec="seconds"), "layers": {},
+               "quality": {}, "passed": 0, "failed": 0}
+
+    def check(name: str, expected: dict, got: dict) -> None:
+        ok = all(got.get(k) == v for k, v in expected.items())
+        results["layers"][name] = {"expected": expected, "got": got, "pass": ok}
+        if ok:
+            results["passed"] += 1
+        else:
+            results["failed"] += 1
+
+    # L1
+    fx = FIXTURES["L1_feed_fulltext"]
+    r = ex.extract_article(html=None, feed_html=fx["feed_html"])
+    check("L1_feed_fulltext", {"status": "ok", "method": "feed_fulltext"},
+          {"status": r.status, "method": r.method, "chars": len(r.content)})
+
+    # L2
+    fx = FIXTURES["L2_jsonld"]
+    r = ex.extract_article(url="https://example.com/a1", html=fx["html"])
+    check("L2_jsonld", {"status": "ok", "method": "jsonld"},
+          {"status": r.status, "method": r.method, "chars": len(r.content)})
+
+    # L4（自写 readability 兜底；页面无 <p>、正文在嵌套 div + <br> 里）
+    fx = FIXTURES["L4_readability"]
+    r = ex.extract_article(url="https://example.com/a4", html=fx["html"])
+    check("L4_readability", {"status": "ok"},
+          {"status": r.status, "method": r.method, "chars": len(r.content),
+           "note": (r.note or "")[:60]})
+
+    # L5（临时注入一条 content_selector 配置）
+    fx = FIXTURES["L5_site_selector"]
+    saved_cache = dict(ex._SELECTOR_CACHE)
+    saved_loader = ex.load_site_selectors
+    try:
+        ex.load_site_selectors = lambda refresh=False: {   # type: ignore[assignment]
+            "mtime": 0, "by_ep": {fx["ep_id"]: fx["selector"]},
+            "by_domain": {"example.com": fx["selector"]}, "loaded": 1}
+        r = ex.extract_article(url="https://example.com/a5", html=fx["html"], ep_id=fx["ep_id"])
+        sel_text, sel_err = ex._site_selector_text(fx["html"], fx["selector"])
+        sel_trace = [t for t in r.trace if t["layer"] == "site_selector"]
+        check("L5_site_selector_text", {"has_text": True, "chars_gt": True},
+              {"has_text": "第1段" in sel_text, "chars_gt": len(sel_text) > 300,
+               "chars": len(sel_text), "err": sel_err or None})
+        check("L5_site_selector_used", {"attempted": True, "ok": True},
+              {"attempted": bool(sel_trace),
+               "ok": bool(sel_trace and sel_trace[0].get("ok")),
+               "chars": (sel_trace[0].get("chars") if sel_trace else 0),
+               "chosen_method": r.method, "final_chars": len(r.content)})
+    finally:
+        ex.load_site_selectors = saved_loader       # type: ignore[assignment]
+        ex._SELECTOR_CACHE.clear()
+        ex._SELECTOR_CACHE.update(saved_cache)
+
+    # L5 未配置时是否如实记录"跳过"
+    r = ex.extract_article(url="https://example.com/a5b", html=FIXTURES["L2_jsonld"]["html"])
+    skipped = [t for t in r.trace if t["layer"] == "site_selector"]
+    check("L5_no_config_recorded", {"recorded": True},
+          {"recorded": bool(skipped), "reasons": (skipped[0]["reasons"] if skipped else None)})
+
+    # L6 PDF
+    pdf = _mk_pdf(FIXTURES["L6_pdf"]["pdf_text"])
+    r = ex.extract_article(url="https://example.com/a6.pdf", pdf_bytes=pdf)
+    check("L6_pdf", {"status": "ok", "method": "pdf"},
+          {"status": r.status, "method": r.method, "chars": len(r.content),
+           "note": (r.note or "")[:60], "fixture_bytes": len(pdf)})
+
+    # L7 摘要回退
+    fx = FIXTURES["L7_summary_fallback"]
+    r = ex.extract_article(url="https://example.com/a7", html=fx["html"],
+                           fallback_summary=fx["summary"])
+    check("L7_summary_fallback", {"status": "partial", "method": "summary_fallback"},
+          {"status": r.status, "method": r.method, "chars": len(r.content)})
+
+    # L8 什么都没有
+    r = ex.extract_article(url="https://example.com/a8", html=FIXTURES["L8_nothing"]["html"])
+    check("L8_nothing", {"status": "failed", "method": "none"},
+          {"status": r.status, "method": r.method, "code": r.code})
+
+    # 合规：付费墙 → skipped，且不做提取
+    pw = ("<html><head><title>Subscribe to read</title></head><body>"
+          "<div>This article is for subscribers only. Subscribe to read the full article."
+          "</div></body></html>")
+    r = ex.extract_article(url="https://example.com/a9", html=pw)
+    check("compliance_paywall_skipped", {"status": "skipped", "method": "blocked"},
+          {"status": r.status, "method": r.method, "code": r.code})
+
+    # 质量规则
+    for name, expect_ok in QUALITY_CASES.items():
+        from app.processing.text import quality_ok
+        ok, reasons = quality_ok(QUALITY_TEXTS[name])
+        pass_ = ok is expect_ok
+        results["quality"][name] = {"expect_ok": expect_ok, "ok": ok,
+                                   "reasons": reasons, "pass": pass_}
+        results["passed" if pass_ else "failed"] += int(pass_)
+
+    results["env"] = {"pdf_backend": _pdf_backend_name(), "trafilatura": _traf_ver(),
+                      "adapters_with_content_selector": ex.load_site_selectors().get("loaded", 0)}
+    EVID.mkdir(parents=True, exist_ok=True)
+    path = EVID / "extraction_layer_selftest.json"
+    path.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("[selftest] 写出 %s  passed=%d failed=%d" % (path, results["passed"], results["failed"]))
+    for k, v in results["layers"].items():
+        print("  %-28s %s  %s" % (k, "PASS" if v["pass"] else "FAIL", v["got"]))
+    for k, v in results["quality"].items():
+        print("  quality:%-22s %s  %s" % (k, "PASS" if v["pass"] else "FAIL", v.get("reasons")))
+    return 0 if results["failed"] == 0 else 1
+
+
+# --------------------------------------------------------------------------- #
 def main() -> int:
     ap = argparse.ArgumentParser(description="正文提取失败分析与回测（v0.2.1）")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -581,6 +802,9 @@ def main() -> int:
     a2.add_argument("--limit", type=int, default=120)
     a2.add_argument("--apply", action="store_true", help="把成功的新结果写回数据库（逐条记录）")
     a2.set_defaults(func=cmd_backtest)
+
+    a3 = sub.add_parser("selftest", help="离线夹具测试：逐层验证 L1–L8 与质量规则")
+    a3.set_defaults(func=cmd_selftest)
 
     args = ap.parse_args()
     return args.func(args)

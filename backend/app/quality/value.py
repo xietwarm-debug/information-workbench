@@ -41,6 +41,17 @@ VALUE_TIERS = {
     "U": "尚未判断：未经充分分析或缺少必要证据",
 }
 
+
+# 弱信号词：出现在正文/标题里只能算半个证据（避免单靠 "approve/ban" 就判成政策）
+SIG_WEAK: dict[str, list[str]] = {
+    "policy": ["approve", "approved", "adopted", "ratified", "take effect", "takes effect",
+               "signed into law", "ban", "mandate", "生效", "批准", "禁止", "禁令",
+               "requirement", "obligation", "guidance"],
+    "routine": ["advisory", "security advisory", "vulnerability", "cve-", "patch tuesday",
+                "monthly", "quarterly", "weekly", "roundup", "newsletter", "digest",
+                "press release", "bulletin", "月度", "季度", "公报"],
+}
+
 TIMELESS_KINDS = {"PAPER", "DATASET", "ROUTINE"}
 
 DOMAINS_ALL = {"信息技术与人工智能", "商业、产业与企业动态", "工程、制造与基础设施",
@@ -57,15 +68,16 @@ SIG = {
               "禁运", "embargo", "断交", "severe sanction package", "违约", "default",
               "破产", "bankruptcy filing", "熔断", "circuit breaker", "停产", "shutdown"],
     "policy": ["政策", "法规", "条例", "征求意见", "实施办法", "管理办法", "指引", "监管规定",
-               "新规", "监管新规", "policy", "regulation", "regulatory", "guideline", "directive",
+               "新规", "监管新规", "policy", "regulation", "regulatory", "directive",
                "consultation paper", "sanctions", "export control", "法案", "条例草案",
                "行政令", "executive order", "tariff", "关税", "反垄断", "antitrust",
-               "ban", "禁令", "禁止", "mandate", "phase out", "phase-out", "take effect",
-               "signed into law", "生效", "批准", "approve", "adopted", "ratified"],
+               "phase out", "phase-out"],
     "econ": ["同比", "环比", "GDP", "CPI", "PPI", "PMI", "失业率", "就业", "通胀", "inflation",
              "interest rate", "key interest rates", "basis points", "bps", "利率", "加息", "降息",
              "monetary policy decision", "rate decision", "holds rates", "raises rates", "cuts rates",
              "statistics", "统计", "indicator", "指数", "index", "survey results", "household survey",
+             "data release", "statistical release", "statistical notice", "statistics release",
+             "数据发布", "统计公报",
              "labour force survey", "national accounts", "balance of payments", "国际收支",
              "unemployment", "payroll", "retail sales", "industrial production", "贸易额",
              "trade deficit", "surplus", "季度", "quarterly", "年度", "annual data"],
@@ -80,13 +92,18 @@ SIG = {
              "新模型", "新芯片", "芯片发布", "sdk release", "版本更新", "engine release",
              "update", "upgrade", "adds support", "expands availability"],
     "business": ["财报", "营收", "净利润", "融资", "IPO", "上市首日", "裁员", "扩产",
-                 "订单", "季度业绩", "revenue", "earnings", "guidance", "funding round",
+                 "订单", "季度业绩", "revenue", "earnings", "funding round",
                  "valuation", "layoffs", "capacity expansion", "backlog", "acquisition",
                  "appoints", "partnership", "joint venture", "agreement with", "invests",
                  "expands", "opens new", "plant", "factory", "合作", "签约", "投产"],
     "routine": ["例行", "月度", "每周", "周报", "月报", "年报", "定期", "例行发布会",
                 "monthly", "weekly", "annual report", "routine", "scheduled",
-                "统计公报", "数据发布", "新闻发布"],
+                "统计公报", "数据发布", "新闻发布",
+                # 例行发布物：讲话/纪要/记录/通告/公告/清单——避免被当成"政策变化"
+                "speech", "remarks", "minutes", "record", "readout", "notice",
+                "bulletin", "newsletter", "roundup", "digest", "agenda", "calendar",
+                "advisory", "catalogue", "catalog", "listing", "update to the",
+                "讲话", "会议纪要", "例会", "通告", "公告", "简报", "清单"],
     "promo": [" webinar", "路演", "报名", "注册", "优惠", "折扣", "限时", "促销",
               "register now", "join us", "sign up", "discount", "limited offer",
               "sponsored", "广告", "推广"],
@@ -185,7 +202,7 @@ def detect_content_kind(title: str, body: str, *, source_tier: str | None = None
         return "SCIENCE", ["临床试验注册库 → 科研成果"]
 
     # URL 强信号
-    if re.search(r"(arxiv\.org/abs|doi\.org/10\.1101|biorxiv\.org/content|medrxiv\.org/content)",
+    if re.search(r"(arxiv\.org/abs|doi\.org/10\.1101|biorxiv|medrxiv|researchsquare|ssrn\.com)",
                  url_hint or "", re.I):
         return "PAPER", ["URL 指向预印本/论文"]
 
@@ -197,14 +214,23 @@ def detect_content_kind(title: str, body: str, *, source_tier: str | None = None
                       ("MARKETING", "promo"), ("MAJOR_EVENT", "major")):
         th = _hits(title, SIG[sig])
         bh = _hits(text, SIG[sig])
-        sc = 3.0 * len(th) + 1.0 * len(set(bh) - set(th))
+        title_w = 5.0 if sig == "routine" else 3.0   # 标题里的"讲话/纪要/通告/清单"是发布物形态，最可靠
+        sc = title_w * len(th) + 1.0 * len(set(bh) - set(th))
+        # 弱信号只有半个权重：单靠 "approved / monthly / advisory" 不足以定类型
+        if sig in SIG_WEAK:
+            wth = [h for h in _hits(title, SIG_WEAK[sig]) if h not in th]
+            wbh = [h for h in _hits(text, SIG_WEAK[sig]) if h not in bh]
+            sc += 1.5 * len(wth) + 0.5 * len(set(wbh))
         scores[kind] = sc
         hit_log[kind] = (th + [h for h in bh if h not in th])[:4]
 
     # 权威机构对政策/统计类加权（但不足以凭一个词就判定）
+    # 权威机构只在"标题已有对应信号"时加权，避免凭机构身份造出 POLICY
     if authority:
-        scores["POLICY"] += 1.5
-        scores["ECON_DATA"] += 1.0
+        if _hits(title, SIG["policy"]):
+            scores["POLICY"] += 1.0
+        if _hits(title, SIG["econ"]):
+            scores["ECON_DATA"] += 1.0
     # 营销/活动：标题命中即为强信号
     if _hits(title, SIG["promo"]):
         scores["MARKETING"] += 4.0
@@ -221,6 +247,11 @@ def detect_content_kind(title: str, body: str, *, source_tier: str | None = None
 
     best = max(scores, key=scores.get)
     best_score = scores[best]
+    # 并列或极接近时优先 ROUTINE：讲话/纪要/通告/清单属于例行发布物，不是政策变化
+    if best in ("POLICY", "TECH_RELEASE", "BUSINESS") and \
+            scores.get("ROUTINE", 0.0) >= best_score - 1.0 and \
+            (title or "") and _hits(title, SIG["routine"]):
+        best, best_score = "ROUTINE", scores["ROUTINE"]
     # 阈值：至少 3 分（=1 个标题命中 或 3 个正文不同词）
     if best_score < 3:
         if (channel_content_type or "") == "数据统计":
@@ -339,7 +370,7 @@ def assess(*, title: str, body: str, published_at: datetime | None,
         lt += 12
     elif a.content_kind in ("ROUTINE", "EVENT_PROMO", "MARKETING"):
         lt -= 15
-    if _hits(text, ["生效", "五年", "长期", "战略", "framework", "2030", "2035", "roadmap",
+    if _hits(text, ["生效", "五年", "长期", "战略", "2030", "2035", "roadmap",
                     "长期影响", "制度"]):
         lt += 10
     a.long_term_impact = max(0, min(100, lt))
@@ -459,7 +490,7 @@ DOMAIN_STRONG: dict[str, list[str]] = {
                     "gdp", "cpi", "monetary policy", "债券收益率", "credit spread", "汇率",
                     "fiscal deficit", "财政赤字", "bank capital", "金融稳定"],
     "政治、政策与法律": ["regulation", "监管规定", "法案", "legislation", "court ruling", "判决",
-                   "sanction", "制裁", "antitrust", "反垄断", "compliance", "parliament",
+                   "sanction", "制裁", "antitrust", "反垄断", "parliament",
                    "议会", "executive order", "政策文件", "征求意见", "新规"],
     "国际关系与地缘政治": ["geopolit", "地缘", "ceasefire", "停火", "nato", "diplomatic",
                     "外交", "bilateral", "multilateral", "un security council", "安理会",
@@ -479,7 +510,7 @@ DOMAIN_STRONG: dict[str, list[str]] = {
                   "fertility rate", "生育率", "ageing", "老龄化", "labour force", "劳动力参与",
                   "household survey", "家庭调查"],
     "商业、产业与企业动态": ["earnings", "财报", "revenue", "营收", "merger", "并购", "acquisition",
-                    "ipo", "guidance", "market share", "市场份额", "layoffs", "裁员",
+                    "ipo", "market share", "市场份额", "layoffs", "裁员",
                     "joint venture", "合资", "capacity expansion", "扩产"],
     "人文、历史与文化": ["archive", "档案", "museum", "博物馆", "library collection", "馆藏",
                    "archaeolog", "考古", "historiograph", "史学", "manuscript", "手稿",
@@ -565,7 +596,9 @@ def infer_domain(title: str, body: str, *, publisher_domain: str | None,
     prior = publisher_domain or channel_domain
     scores = dict(content_scores)
     if prior in DOMAIN_STRONG:
-        scores[prior] = scores.get(prior, 0.0) + 6.0
+        scores[prior] = scores.get(prior, 0.0) + 3.0   # 机构领域仅作中等先验
+        # 实测：0→51.5%（内容判定占多数）、+6.0→54.0%（但 98.5% 退化为继承机构领域，
+        # 违背"分类不能简单继承机构领域"的要求）、+3.0→两者折中
         # 实测（200 条独立评测集）：先验 0→51.5%、+6.0→54.0%、+9.0→53.0%
     tags: list[str] = []
     for dom in DOMAIN_STRONG:

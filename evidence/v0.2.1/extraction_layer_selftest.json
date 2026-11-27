@@ -1,0 +1,178 @@
+{
+ "generated_at": "2026-11-27T23:58:07",
+ "layers": {
+  "L1_feed_fulltext": {
+   "expected": {
+    "status": "ok",
+    "method": "feed_fulltext"
+   },
+   "got": {
+    "status": "ok",
+    "method": "feed_fulltext",
+    "chars": 320
+   },
+   "pass": true
+  },
+  "L2_jsonld": {
+   "expected": {
+    "status": "ok",
+    "method": "jsonld"
+   },
+   "got": {
+    "status": "ok",
+    "method": "jsonld",
+    "chars": 444
+   },
+   "pass": true
+  },
+  "L4_readability": {
+   "expected": {
+    "status": "ok"
+   },
+   "got": {
+    "status": "ok",
+    "method": "readability",
+    "chars": 317,
+    "note": "readability 兜底(score=52.1)"
+   },
+   "pass": true
+  },
+  "L5_site_selector_text": {
+   "expected": {
+    "has_text": true,
+    "chars_gt": true
+   },
+   "got": {
+    "has_text": true,
+    "chars_gt": true,
+    "chars": 383,
+    "err": null
+   },
+   "pass": true
+  },
+  "L5_site_selector_used": {
+   "expected": {
+    "attempted": true,
+    "ok": true
+   },
+   "got": {
+    "attempted": true,
+    "ok": true,
+    "chars": 383,
+    "chosen_method": "trafilatura",
+    "final_chars": 386
+   },
+   "pass": true
+  },
+  "L5_no_config_recorded": {
+   "expected": {
+    "recorded": true
+   },
+   "got": {
+    "recorded": true,
+    "reasons": [
+     "无 content_selector 配置（跳过）"
+    ]
+   },
+   "pass": true
+  },
+  "L6_pdf": {
+   "expected": {
+    "status": "ok",
+    "method": "pdf"
+   },
+   "got": {
+    "status": "ok",
+    "method": "pdf",
+    "chars": 370,
+    "note": "pdf: pypdf",
+    "fixture_bytes": 995
+   },
+   "pass": true
+  },
+  "L7_summary_fallback": {
+   "expected": {
+    "status": "partial",
+    "method": "summary_fallback"
+   },
+   "got": {
+    "status": "partial",
+    "method": "summary_fallback",
+    "chars": 81
+   },
+   "pass": true
+  },
+  "L8_nothing": {
+   "expected": {
+    "status": "failed",
+    "method": "none"
+   },
+   "got": {
+    "status": "failed",
+    "method": "none",
+    "code": "parse_fail"
+   },
+   "pass": true
+  },
+  "compliance_paywall_skipped": {
+   "expected": {
+    "status": "skipped",
+    "method": "blocked"
+   },
+   "got": {
+    "status": "skipped",
+    "method": "blocked",
+    "code": "blocked_paywall"
+   },
+   "pass": true
+  }
+ },
+ "quality": {
+  "accept_normal_article": {
+   "expect_ok": true,
+   "ok": true,
+   "reasons": [],
+   "pass": true
+  },
+  "reject_too_short": {
+   "expect_ok": false,
+   "ok": false,
+   "reasons": [
+    "正文过短(10<200字)"
+   ],
+   "pass": true
+  },
+  "reject_link_list": {
+   "expect_ok": false,
+   "ok": false,
+   "reasons": [
+    "链接密度过高(0.77>0.35)"
+   ],
+   "pass": true
+  },
+  "reject_metadata_landing": {
+   "expect_ok": false,
+   "ok": false,
+   "reasons": [
+    "正文识别不准(元数据行占比49%)"
+   ],
+   "pass": true
+  },
+  "reject_cookie_nav_page": {
+   "expect_ok": false,
+   "ok": false,
+   "reasons": [
+    "正文过短(193<200字)",
+    "样板行过多(7/11)"
+   ],
+   "pass": true
+  }
+ },
+ "passed": 15,
+ "failed": 0,
+ "env": {
+  "pdf_backend": "pypdf",
+  "trafilatura": "2.4.0",
+  "adapters_with_content_selector": 0
+ }
+}

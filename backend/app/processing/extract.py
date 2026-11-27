@@ -37,6 +37,7 @@ LAYERS = ("feed_fulltext", "jsonld", "article_tag", "trafilatura", "readability"
 
 MIN_BODY_CHARS = 200          # 任务书：正文 < 200 字不得判 ok
 FEED_MIN_CHARS = 200          # feed 全文的最小可信长度
+MIN_FALLBACK_CHARS = 80       # 回退为 partial 的最小长度（低于此视为"什么都没拿到"）
 
 _ADAPTERS_DIR = Path(__file__).resolve().parents[3] / "config" / "adapters"
 _SELECTOR_CACHE: dict = {"mtime": None, "by_ep": {}, "by_domain": {}, "loaded": 0}
@@ -386,16 +387,17 @@ def extract_article(url: str = "", html: str | None = None, *,
         trace.append({"layer": "pdf", "chars": 0, "ok": False,
                       "reasons": ["PDF 需调用方传入字节流（未传入）"]})
 
-    # ---- L7 官方摘要回退 ----
+    # ---- L7 官方摘要回退（取所有候选里最长的一份，但太碎的不算"有内容"）----
+    pool = list(candidates)
+    if fallback_summary:
+        pool.append(("summary_fallback", _clean(fallback_summary)))
+    if meta.get("description"):
+        pool.append(("meta_description", _clean(meta["description"])))
     best_layer, best_text = "", ""
-    for layer, text in candidates:
-        if len(text) > len(best_text):
-            best_layer, best_text = layer, text
-    if not best_text and fallback_summary:
-        best_text, best_layer = _clean(fallback_summary), "summary_fallback"
-    if not best_text and meta.get("description"):
-        best_text, best_layer = _clean(meta["description"]), "meta_description"
-    if best_text:
+    for layer, text in pool:
+        if len(text or "") > len(best_text):
+            best_layer, best_text = layer, (text or "")
+    if len(best_text) >= MIN_FALLBACK_CHARS:
         reasons = quality_ok(best_text, min_chars=min_chars)[1]
         return ExtractResult(status="partial", content=best_text, html="",
                              language=meta.get("lang") or detect_language(best_text),

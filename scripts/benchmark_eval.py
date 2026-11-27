@@ -1,0 +1,330 @@
+#!/usr/bin/env python
+"""信息质量评测集复跑脚本（v0.2.1 起）。
+
+用途
+----
+读取独立参考标注集 `evidence/v0.2.1/benchmark_set.json`，把**系统当前**的判定
+（直接读数据库中的 articles 表；读不到时回退到标注集内的 system_snapshot 快照）
+与参考标注逐条比对，输出各项指标 JSON + 控制台表格。
+
+用法
+----
+    python scripts/benchmark_eval.py
+    python scripts/benchmark_eval.py --set evidence/v0.2.1/benchmark_set.json \
+        --db data/runtime/workbench.db --out evidence/v0.2.1/benchmark_baseline_scores.json
+
+只读数据库（sqlite 以 mode=ro 打开），不写库。
+
+指标口径
+--------
+* 领域准确率：ref_domain == primary_domain（一级、完全一致）
+* 内容类型准确率：ref_content_kind == content_kind
+* 价值层级准确率：
+  - 严格：ref_value_tier == value_tier
+  - 相邻容忍：完全一致 或 {S,A} 互认 或 {B,C} 互认
+  - 分母默认排除参考标注为 U（无法判定）的样本；两组数字都给出（含/不含 needs_human_review）
+* 时间状态准确率：ref_time_state == time_state（完全一致）
+* 语言准确率：忽略大小写；任一侧为 UNKNOWN 的样本不计入分母，单独报告覆盖率
+* 首页前 10 条：value_tier∈(S,A) 且 time_state∈(NEW,UPDATED)，按 global_importance 倒序取 10 条，
+  再看这 10 条里有几条落在评测集内、以及其中参考标注为 A/S/B（有明确阅读价值）的比例
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import os
+import sqlite3
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_SET = os.path.join(ROOT, "evidence", "v0.2.1", "benchmark_set.json")
+DEFAULT_DB = os.path.join(ROOT, "data", "runtime", "workbench.db")
+DEFAULT_OUT = os.path.join(ROOT, "evidence", "v0.2.1", "benchmark_baseline_scores.json")
+
+ADJACENT_OK = {frozenset("SA"), frozenset("BC")}
+TIER_ORDER = ["S", "A", "B", "C", "D", "U"]
+SYSTEM_FIELDS = {
+    "primary_domain": "ref_domain",
+    "content_kind": "ref_content_kind",
+    "value_tier": "ref_value_tier",
+    "time_state": "ref_time_state",
+    "language": "ref_language",
+}
+
+
+def load_set(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_system(db_path, ids):
+    """只读取系统当前判定；失败则返回空 dict（回退快照）。"""
+    if not os.path.exists(db_path):
+        return {}, "数据库不存在"
+    try:
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        con.row_factory = sqlite3.Row
+        q = ("select article_id, primary_domain, content_kind, value_tier, time_state, "
+             "original_language as language, global_importance from articles "
+             "where article_id in (%s)" % ",".join("?" * len(ids)))
+        rows = {r["article_id"]: dict(r) for r in con.execute(q, list(ids))}
+        con.close()
+        return rows, None
+    except Exception as exc:  # noqa: BLE001 - 读库失败时明确回退
+        return {}, f"{type(exc).__name__}: {exc}"
+
+
+def top10_home(db_path):
+    if not os.path.exists(db_path):
+        return []
+    try:
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        con.row_factory = sqlite3.Row
+        q = ("select article_id, primary_domain, content_kind, value_tier, time_state, "
+             "global_importance, substr(coalesce(original_title,''),1,80) as title "
+             "from articles where value_tier in ('S','A') and time_state in ('NEW','UPDATED') "
+             "order by coalesce(global_importance,-1) desc, article_id asc limit 10")
+        out = [dict(r) for r in con.execute(q)]
+        con.close()
+        return out
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def pct(a, b):
+    return round(100.0 * a / b, 2) if b else None
+
+
+def ratio(a, b):
+    return round(a / b, 4) if b else None
+
+
+def tier_adjacent_ok(ref, sysv):
+    return ref == sysv or frozenset((ref, sysv)) in ADJACENT_OK
+
+
+def evaluate(items, system_rows, use_db):
+    rows = []
+    for it in items:
+        aid = it["article_id"]
+        snap = it.get("system_snapshot", {})
+        s = system_rows.get(aid) or snap
+        rows.append({
+            "article_id": aid,
+            "title": it.get("title", ""),
+            "ref_domain": it["ref_domain"],
+            "sys_domain": s.get("primary_domain"),
+            "ref_content_kind": it["ref_content_kind"],
+            "sys_content_kind": s.get("content_kind"),
+            "ref_value_tier": it["ref_value_tier"],
+            "sys_value_tier": s.get("value_tier"),
+            "ref_time_state": it["ref_time_state"],
+            "sys_time_state": s.get("time_state"),
+            "ref_language": (it["ref_language"] or "UNKNOWN"),
+            "sys_language": (s.get("language") or "UNKNOWN"),
+            "needs_human_review": bool(it.get("needs_human_review")),
+            "label_notes": it.get("label_notes", ""),
+            "extraction_status": it.get("extraction_status"),
+        })
+
+    def acc(pairs):
+        ok = sum(1 for r in pairs if r[0] == r[1])
+        return ok, len(pairs)
+
+    res = {"n": len(rows), "system_source": "database" if use_db else "system_snapshot"}
+
+    # --- 领域 ---
+    allp = [(r["ref_domain"], r["sys_domain"]) for r in rows]
+    judged = [(r["ref_domain"], r["sys_domain"]) for r in rows if not r["needs_human_review"]]
+    ok, n = acc(allp)
+    okj, nj = acc(judged)
+    res["domain"] = {
+        "accuracy_pct": pct(ok, n), "correct": ok, "n": n,
+        "accuracy_pct_excluding_review": pct(okj, nj), "correct_excluding_review": okj, "n_excluding_review": nj,
+    }
+
+    # --- 内容类型 ---
+    allp = [(r["ref_content_kind"], r["sys_content_kind"]) for r in rows]
+    judged = [(r["ref_content_kind"], r["sys_content_kind"]) for r in rows if not r["needs_human_review"]]
+    ok, n = acc(allp)
+    okj, nj = acc(judged)
+    res["content_kind"] = {
+        "accuracy_pct": pct(ok, n), "correct": ok, "n": n,
+        "accuracy_pct_excluding_review": pct(okj, nj), "correct_excluding_review": okj, "n_excluding_review": nj,
+    }
+
+    # --- 价值层级 ---
+    trows = [r for r in rows if r["ref_value_tier"] != "U"]
+    strict = sum(1 for r in trows if r["ref_value_tier"] == r["sys_value_tier"])
+    adj = sum(1 for r in trows if tier_adjacent_ok(r["ref_value_tier"], (r["sys_value_tier"] or "").strip()))
+    judged_t = [r for r in trows if not r["needs_human_review"]]
+    strict_j = sum(1 for r in judged_t if r["ref_value_tier"] == r["sys_value_tier"])
+    adj_j = sum(1 for r in judged_t if tier_adjacent_ok(r["ref_value_tier"], (r["sys_value_tier"] or "").strip()))
+    res["value_tier"] = {
+        "n_scored": len(trows),
+        "strict_accuracy_pct": pct(strict, len(trows)), "strict_correct": strict,
+        "adjacent_accuracy_pct": pct(adj, len(trows)), "adjacent_correct": adj,
+        "n_excluding_review": len(judged_t),
+        "strict_accuracy_pct_excluding_review": pct(strict_j, len(judged_t)), "strict_correct_excluding_review": strict_j,
+        "adjacent_accuracy_pct_excluding_review": pct(adj_j, len(judged_t)), "adjacent_correct_excluding_review": adj_j,
+        "ref_unable_to_judge_U": sum(1 for r in rows if r["ref_value_tier"] == "U"),
+        "system_U_share_pct": pct(sum(1 for r in rows if r["sys_value_tier"] == "U"), len(rows)),
+        "confusion": {f"{a}->{b}": c for (a, b), c in
+                      sorted(collections.Counter((r["ref_value_tier"], r["sys_value_tier"]) for r in rows).items())},
+    }
+
+    # --- 时间状态 ---
+    allp = [(r["ref_time_state"], r["sys_time_state"]) for r in rows]
+    judged = [(r["ref_time_state"], r["sys_time_state"]) for r in rows if not r["needs_human_review"]]
+    ok, n = acc(allp)
+    okj, nj = acc(judged)
+    res["time_state"] = {
+        "accuracy_pct": pct(ok, n), "correct": ok, "n": n,
+        "accuracy_pct_excluding_review": pct(okj, nj), "correct_excluding_review": okj, "n_excluding_review": nj,
+        "confusion": {f"{a}->{b}": c for (a, b), c in
+                      sorted(collections.Counter((r["ref_time_state"], r["sys_time_state"]) for r in rows).items())},
+    }
+
+    # --- 语言 ---
+    lang_rows = [r for r in rows if r["ref_language"].upper() != "UNKNOWN" and r["sys_language"].upper() != "UNKNOWN"]
+    ok = sum(1 for r in lang_rows if r["ref_language"].lower() == r["sys_language"].lower())
+    ref_unknown = sum(1 for r in rows if r["ref_language"].upper() == "UNKNOWN")
+    sys_unknown = sum(1 for r in rows if r["sys_language"].upper() == "UNKNOWN")
+    res["language"] = {
+        "accuracy_pct": pct(ok, len(lang_rows)), "correct": ok, "n": len(lang_rows),
+        "coverage_pct": pct(len(lang_rows), len(rows)),
+        "ref_unknown": ref_unknown, "sys_unknown": sys_unknown,
+        "confusion": {f"{a}->{b}": c for (a, b), c in
+                      sorted(collections.Counter((r["ref_language"], r["sys_language"]) for r in lang_rows).items())
+                      if a.lower() != b.lower()},
+    }
+
+    # --- 首页前 10 ---
+    top = top10_home(args_db) if use_db else []
+    sample_ids = {r["article_id"] for r in rows}
+    by_id = {r["article_id"]: r for r in rows}
+    hit = [t for t in top if t["article_id"] in sample_ids]
+    valuable = [t for t in hit if by_id[t["article_id"]]["ref_value_tier"] in ("S", "A", "B")]
+    res["homepage_top10"] = {
+        "top10_size": len(top),
+        "top10_ids": [t["article_id"] for t in top],
+        "in_benchmark": len(hit),
+        "valuable_A_S_B": len(valuable),
+        "valuable_pct_of_hit": pct(len(valuable), len(hit)),
+        "detail": [{
+            "article_id": t["article_id"], "title": t["title"],
+            "sys_value_tier": t["value_tier"], "global_importance": t["global_importance"],
+            "ref_value_tier": by_id[t["article_id"]]["ref_value_tier"] if t["article_id"] in by_id else None,
+            "ref_domain": by_id[t["article_id"]]["ref_domain"] if t["article_id"] in by_id else None,
+        } for t in hit],
+    }
+
+    # --- 错误类型 Top5 ---
+    errs = collections.Counter()
+    ex = collections.defaultdict(list)
+    for r in rows:
+        if r["ref_domain"] != r["sys_domain"]:
+            key = f"领域错分：{r['sys_domain']} → 应为 {r['ref_domain']}"
+            errs[key] += 1
+            if len(ex[key]) < 3:
+                ex[key].append(r["article_id"])
+        if r["ref_content_kind"] != r["sys_content_kind"]:
+            key = f"内容类型：系统 {r['sys_content_kind']} ≠ 参考 {r['ref_content_kind']}"
+            errs[key] += 1
+            if len(ex[key]) < 3:
+                ex[key].append(r["article_id"])
+        if r["sys_value_tier"] == "U" and r["ref_value_tier"] != "U":
+            key = "价值层级：系统判 U（无法判断）但正文可判"
+            errs[key] += 1
+            if len(ex[key]) < 3:
+                ex[key].append(r["article_id"])
+        if r["sys_time_state"] == "BACKFILL" and r["ref_time_state"] == "NEW":
+            key = "时间状态：发布仅数日却被判 BACKFILL"
+            errs[key] += 1
+            if len(ex[key]) < 3:
+                ex[key].append(r["article_id"])
+        if r["ref_language"].lower() != r["sys_language"].lower() and r["sys_language"].upper() == "UNKNOWN":
+            key = "语言：系统判 UNKNOWN 但文本可识别"
+            errs[key] += 1
+            if len(ex[key]) < 3:
+                ex[key].append(r["article_id"])
+    res["error_types_top5"] = [{"error_type": k, "count": c, "examples": ex[k]} for k, c in errs.most_common(5)]
+    res["error_type_all"] = [{"error_type": k, "count": c} for k, c in errs.most_common()]
+
+    # --- 明细 ---
+    res["detail"] = [{
+        "article_id": r["article_id"],
+        "domain": "OK" if r["ref_domain"] == r["sys_domain"] else f"{r['sys_domain']}→{r['ref_domain']}",
+        "kind": "OK" if r["ref_content_kind"] == r["sys_content_kind"] else f"{r['sys_content_kind']}→{r['ref_content_kind']}",
+        "tier": f"{r['sys_value_tier']}→{r['ref_value_tier']}",
+        "time": "OK" if r["ref_time_state"] == r["sys_time_state"] else f"{r['sys_time_state']}→{r['ref_time_state']}",
+        "lang": f"{r['sys_language']}→{r['ref_language']}",
+        "review": r["needs_human_review"],
+        "title": r["title"][:70],
+    } for r in rows]
+    return res
+
+
+def print_table(res):
+    def line(label, val, extra=""):
+        print(f"  {label:<34}{val!s:>10}   {extra}")
+
+    print("=" * 78)
+    print("信息质量评测集 · 基线得分")
+    print("=" * 78)
+    print(f"样本量 n = {res['n']}    系统判定来源 = {res['system_source']}")
+    d = res["domain"]
+    line("领域一级准确率", f"{d['accuracy_pct']}%", f"{d['correct']}/{d['n']}")
+    line("  排除需人工复核", f"{d['accuracy_pct_excluding_review']}%", f"{d['correct_excluding_review']}/{d['n_excluding_review']}")
+    k = res["content_kind"]
+    line("内容类型准确率", f"{k['accuracy_pct']}%", f"{k['correct']}/{k['n']}")
+    line("  排除需人工复核", f"{k['accuracy_pct_excluding_review']}%", f"{k['correct_excluding_review']}/{k['n_excluding_review']}")
+    v = res["value_tier"]
+    line("价值层级严格准确率", f"{v['strict_accuracy_pct']}%", f"{v['strict_correct']}/{v['n_scored']}")
+    line("价值层级相邻容忍准确率", f"{v['adjacent_accuracy_pct']}%", f"{v['adjacent_correct']}/{v['n_scored']}")
+    line("  严格(排除需复核)", f"{v['strict_accuracy_pct_excluding_review']}%", f"{v['strict_correct_excluding_review']}/{v['n_excluding_review']}")
+    line("  相邻(排除需复核)", f"{v['adjacent_accuracy_pct_excluding_review']}%", f"{v['adjacent_correct_excluding_review']}/{v['n_excluding_review']}")
+    t = res["time_state"]
+    line("时间状态准确率", f"{t['accuracy_pct']}%", f"{t['correct']}/{t['n']}")
+    line("  排除需人工复核", f"{t['accuracy_pct_excluding_review']}%", f"{t['correct_excluding_review']}/{t['n_excluding_review']}")
+    lg = res["language"]
+    line("语言准确率", f"{lg['accuracy_pct']}%", f"{lg['correct']}/{lg['n']} (覆盖率 {lg['coverage_pct']}%)")
+    hp = res["homepage_top10"]
+    line("首页前10落在评测集内", hp["in_benchmark"], f"参考判为A/S/B: {hp['valuable_A_S_B']} ({hp['valuable_pct_of_hit']}%)")
+    print("-" * 78)
+    print("错误类型 Top5：")
+    for e in res["error_types_top5"]:
+        print(f"  [{e['count']:>3}] {e['error_type']}  例: {', '.join(map(str, e['examples']))}")
+    print("=" * 78)
+
+
+def main(argv=None):
+    global args_db
+    ap = argparse.ArgumentParser(description="信息质量评测集复跑")
+    ap.add_argument("--set", default=DEFAULT_SET, help="benchmark_set.json 路径")
+    ap.add_argument("--db", default=DEFAULT_DB, help="workbench.db 路径（只读）")
+    ap.add_argument("--out", default=DEFAULT_OUT, help="输出 JSON 路径")
+    args = ap.parse_args(argv)
+    args_db = args.db
+
+    data = load_set(args.set)
+    items = data["items"]
+    ids = [it["article_id"] for it in items]
+    system_rows, err = load_system(args.db, ids)
+    if err:
+        print(f"[warn] 无法读取数据库判定（{err}），回退到标注集 system_snapshot 快照", file=sys.stderr)
+    res = evaluate(items, system_rows, use_db=(err is None and bool(system_rows)))
+    res["benchmark_set"] = os.path.abspath(args.set)
+    res["db"] = os.path.abspath(args.db)
+    res["generated_at"] = data.get("generated_at")
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    print_table(res)
+    print(f"JSON 已写入: {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

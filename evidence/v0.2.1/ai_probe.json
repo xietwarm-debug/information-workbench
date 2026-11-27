@@ -1,0 +1,52 @@
+{
+ "checked_at": "2026-11-27T15:45:40.446297+00:00",
+ "api_key_present": false,
+ "api_key_masked": "(未设置)",
+ "current_base_url": "https://api.openai.com/v1",
+ "results": [
+  {
+   "base": "https://api.openai.com/v1",
+   "status": 401,
+   "ok": false,
+   "latency_ms": 378,
+   "models": [],
+   "body": "{\n  \"error\": {\n    \"message\": \"Missing bearer authentication in header\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": null\n  }\n}",
+   "needs_key": true,
+   "error": "需要有效的 API 密钥"
+  },
+  {
+   "base": "http://127.0.0.1:7863/v1",
+   "status": 401,
+   "ok": false,
+   "latency_ms": 35,
+   "models": [],
+   "body": "{\"error\":{\"code\":\"invalid_api_key\",\"message\":\"missing or invalid API key\",\"type\":\"api_error\"}}",
+   "needs_key": true,
+   "error": "需要有效的 API 密钥"
+  },
+  {
+   "base": "http://127.0.0.1:7863",
+   "status": 404,
+   "ok": false,
+   "latency_ms": 20,
+   "models": [],
+   "body": "404 page not found\n",
+   "needs_key": false,
+   "error": "404 page not found\n"
+  },
+  {
+   "base": "http://127.0.0.1:11434/v1",
+   "status": 502,
+   "ok": false,
+   "latency_ms": 3249,
+   "models": [],
+   "body": "",
+   "needs_key": false,
+   "error": ""
+  }
+ ],
+ "reachable_count": 4,
+ "usable_count": 0,
+ "diagnosis": "服务可达但拒绝访问（HTTP 401）：需要有效 API 密钥才能列出模型。",
+ "how_to_configure": "1) 确认本地反代服务的 API Key（通常在它的管理界面/启动配置里）；\n2) 在项目根目录 .env 写入：\n   IW_AI_ENABLED=true\n   IW_AI_BASE_URL=https://api.openai.com/v1\n   IW_AI_API_KEY=<key>\n3) 重启后端后运行：python scripts/ai_eval.py --eval --limit 30\n4) 也可用环境变量覆盖（IW_AI_* 优先于 .env）"
+}

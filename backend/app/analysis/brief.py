@@ -1,24 +1,34 @@
 """
-brief.py —— 每日情报简报
+brief.py —— 每日情报简报（v0.2.1 重写）
 
-原则（任务书 §17）：
-- 只用数据库里真实存在的条目，每条都带 article_id 与原文链接；
-- 分四块：今日最重要变化（≤10）、分领域动态、值得继续观察、个人关注动态；
-- 没有重要内容就留空，不强行填充；
-- 区分"过去 24h 真实发布"与"历史补采"（用 published_at 与 collected_at 判断）；
-- AI 只在已配置时生成叙事段落；未配置时输出规则版简报（ai_status=RULE_ONLY）。
+修复的问题（任务书 §06/§12）：
+1. **窗口错误**：v0.2.0 的 `build_brief(day=...)` 虽然收 day，但内部用 `now - 24h` 算窗口，
+   历史简报会混入"今天"的信息。现在统一用 `time_model.brief_window(day, tz)`：
+   本地自然日 [00:00, 次日 00:00)，时区默认 Asia/Shanghai（可配）。
+2. **历史补采混入**：BACKFILL 不再进入"今日重要变化"；
+   为历史日期重生成时会显式标注 `rebuild_from_backfill=true`。
+3. **三个层次**（3 分钟 / 10 分钟 / 专题）共享同一批分析结果，不重复调用模型。
+4. 每条判断都带 `article_id` 与原文 `url`，可追溯。
+5. 没有达标内容时留空并说明原因，不强行填充。
 """
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import or_, select
+from sqlalchemy import select
 
 from ..db import session_scope
 from ..models import (Article, ArticleAnalysis, DailyBrief, Publisher, Topic, TopicMatch)
-from ..services.settings_service import ai_runtime_config
+from ..services.settings_service import ai_runtime_config, get as get_setting
+from ..quality import time_model, value
 from . import prompts
 from .client import AiBudgetExceeded, AiCallError, AiNotConfigured, chat_json
+
+LEVELS = {
+    "quick": "3 分钟快速了解（最多 5 条重要变化）",
+    "deep": "10 分钟深度了解（重要变化 + 分领域动态）",
+    "topic": "专题研究简报（基于你的关注主题）",
+}
 
 
 def _aware(dt: datetime | None) -> datetime | None:
@@ -27,9 +37,11 @@ def _aware(dt: datetime | None) -> datetime | None:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def _row_brief(s, a: Article, an: ArticleAnalysis | None, pub: Publisher | None) -> dict:
-    pub_at = _aware(a.published_at)
-    col_at = _aware(a.collected_at)
+def _tz() -> str:
+    return ((get_setting("ui", {}) or {}).get("timezone")) or "Asia/Shanghai"
+
+
+def _card(s, a: Article, an: ArticleAnalysis | None, pub: Publisher | None) -> dict:
     return {
         "article_id": a.article_id,
         "title": a.original_title,
@@ -38,74 +50,89 @@ def _row_brief(s, a: Article, an: ArticleAnalysis | None, pub: Publisher | None)
         "publisher": (pub.name if pub else None),
         "pub_id": a.pub_id,
         "domain": a.primary_domain,
+        "publisher_domain": a.publisher_domain,
+        "content_kind": a.content_kind,
+        "content_kind_zh": value.CONTENT_KINDS.get(a.content_kind or "", a.content_kind),
+        "value_tier": a.value_tier,
         "tier": a.source_tier,
-        "score": (an.importance_score if an else None),
-        "score_reason": (an.score_reason if an else None),
-        "confidence": (an.confidence if an else None),
+        "global_importance": a.global_importance,
+        "domain_importance": a.domain_importance,
+        "confidence": (an.confidence if an else a.rule_confidence),
         "needs_verification": bool(an.needs_verification) if an else False,
-        "published_at": (pub_at.isoformat() if pub_at else None),
-        "collected_at": col_at.isoformat() if col_at else None,
+        "published_at": _aware(a.published_at).isoformat() if a.published_at else None,
+        "collected_at": _aware(a.collected_at).isoformat() if a.collected_at else None,
+        "time_state": a.time_state,
         "url": a.original_url,
-        "is_backfill": bool(pub_at and pub_at <
-                            datetime.now(timezone.utc) - timedelta(days=2)),
         "analyzed": an is not None,
+        "score_reason": (an.score_reason if an else None),
     }
 
 
-def build_brief(day: str | None = None, window_hours: int = 24, ai: bool = True) -> dict:
-    """生成（或重建）某天的简报"""
-    day = day or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    end = datetime.now(timezone.utc)
-    start = end - timedelta(hours=window_hours)
+def build_brief(day: str | None = None, window_hours: int = 24, ai: bool = True,
+                tz_name: str | None = None) -> dict:
+    tz = tz_name or _tz()
+    start, end, day_str = time_model.brief_window(day, tz, window_hours)
     naive_start = start.replace(tzinfo=None)
+    naive_end = end.replace(tzinfo=None)
+    now = datetime.now(timezone.utc)
+    rebuild = end < now - timedelta(hours=1)      # 生成"过去的日期" → 属于回溯重建
+
     with session_scope() as s:
-        base = (select(Article, ArticleAnalysis, Publisher)
-                .outerjoin(ArticleAnalysis, ArticleAnalysis.article_id == Article.article_id)
-                .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
-                .where(Article.duplicate_of.is_(None))
-                .where(Article.processing_status != "FILTERED")
-                .where(or_(Article.published_at >= naive_start,
-                           Article.collected_at >= naive_start)))
-        raw_rows = list(s.execute(base).all())
-        # 真实时间窗在 Python 侧判定（SQLite 存的是 naive datetime，避免时区误判）
-        rows = []
-        for r in raw_rows:
-            a = r[0]
-            pub_at = _aware(a.published_at)
-            col_at = _aware(a.collected_at)
-            if (pub_at is not None and start <= pub_at <= end) or \
-                    (pub_at is None and col_at is not None and col_at >= start):
-                rows.append(r)
+        rows = s.execute(
+            select(Article, ArticleAnalysis, Publisher)
+            .outerjoin(ArticleAnalysis, ArticleAnalysis.article_id == Article.article_id)
+            .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
+            .where(Article.duplicate_of.is_(None))
+            .where(Article.processing_status != "FILTERED")
+            .where(Article.published_at.isnot(None))
+            .where(Article.published_at >= naive_start)
+            .where(Article.published_at < naive_end)).all()
+
+        # 只保留 NEW / UPDATED；BACKFILL 单独统计（历史补采不属于"当天发生"）
+        in_day, backfill = [], []
+        for r in rows:
+            st = r[0].time_state
+            if st == "BACKFILL":
+                backfill.append(r)
+            elif st in ("NEW", "UPDATED"):
+                in_day.append(r)
+            else:
+                in_day.append(r)      # UNKNOWN/FUTURE 在时间上仍落在窗口内，保留但会标注
 
         def sort_key(r):
-            an = r[1]
-            a = r[0]
-            ts = _aware(a.published_at) or _aware(a.collected_at)
-            return (-(an.importance_score if an and an.importance_score is not None else -1),
-                    -(ts.timestamp() if ts else 0))
+            a, an = r[0], r[1]
+            return (-(a.global_importance if a.global_importance is not None else -1),
+                    -((_aware(a.published_at) or now).timestamp()))
 
-        rows.sort(key=sort_key)
-        top = [_row_brief(s, r[0], r[1], r[2]) for r in rows[:10]]
+        in_day.sort(key=sort_key)
 
+        # ---- 第一层：3 分钟（最多 5 条，S/A 且过门槛）
+        quick_pool = [r for r in in_day if (r[0].value_tier in ("S", "A"))
+                      and (r[0].global_importance or 0) >= value.HOMEPAGE_MIN_GLOBAL]
+        quick = [_card(s, *r) for r in quick_pool[:5]]
+
+        # ---- 第二层：10 分钟（重要变化 + 分领域，每域最多 3 条）
+        top10 = [_card(s, *r) for r in quick_pool[:10]]
         by_domain: dict[str, list[dict]] = {}
-        for r in rows:
+        for r in in_day:
             a = r[0]
-            an = r[1]
             key = a.primary_domain or "未分类"
-            if len(by_domain.setdefault(key, [])) < 5:
-                if an is None or (an.importance_score or 0) >= 30:
-                    by_domain[key].append(_row_brief(s, a, an, r[2]))
+            bucket = by_domain.setdefault(key, [])
+            if len(bucket) >= 3:
+                continue
+            if a.value_tier in ("S", "A", "B"):
+                bucket.append(_card(s, *r))
 
-        watch = [_row_brief(s, r[0], r[1], r[2]) for r in rows
-                 if r[1] is not None and (r[1].importance_score or 0) >= 45
-                 and (r[1].confidence is not None and r[1].confidence < 0.6
-                      or r[1].needs_verification or r[1].uncertainties)][:8]
+        # ---- 值得继续观察：B 级里证据强但影响未明的
+        watch = [_card(s, *r) for r in in_day
+                 if r[0].value_tier == "B" and (r[0].domain_importance or 0) >= 58][:8]
 
-        # 个人关注（主题命中）
-        personal = []
-        tms = s.execute(select(TopicMatch).where(TopicMatch.matched_at >= start)
-                        .limit(50)).scalars().all()
+        # ---- 第三层：专题（关注主题在该窗口内的命中）
+        tms = s.execute(select(TopicMatch).where(TopicMatch.matched_at >= start,
+                                                TopicMatch.matched_at < end)
+                        .limit(80)).scalars().all()
         tnames = {t.id: t.name for t in s.execute(select(Topic)).scalars().all()}
+        personal = []
         for tm in tms:
             a = s.get(Article, tm.article_id)
             if a is None or a.duplicate_of is not None:
@@ -114,63 +141,75 @@ def build_brief(day: str | None = None, window_hours: int = 24, ai: bool = True)
                            .where(ArticleAnalysis.article_id == a.article_id)
                            .order_by(ArticleAnalysis.analyzed_at.desc()).limit(1)).scalars().first()
             pub = s.get(Publisher, a.pub_id) if a.pub_id else None
-            item = _row_brief(s, a, an, pub)
+            item = _card(s, a, an, pub)
             item["topic"] = tnames.get(tm.topic_id)
+            item["match_reason"] = tm.reason
             personal.append(item)
-            if len(personal) >= 8:
+            if len(personal) >= 10:
                 break
 
         stats = {
-            "window_hours": window_hours,
-            "total_in_window": len(rows),
+            "window_hours": window_hours, "timezone": tz,
+            "published_in_window": len([r for r in in_day if r[0].time_state in
+                                        ("NEW", "UPDATED")]),
+            "backfill_in_window": len(backfill),
+            "tier_counts": {t: sum(1 for r in in_day if r[0].value_tier == t)
+                            for t in ("S", "A", "B", "C", "D", "U")},
+            "domains_with_updates": len(by_domain),
             "analyzed": sum(1 for r in rows if r[1] is not None),
-            "with_score": sum(1 for r in rows if r[1] is not None
-                              and r[1].importance_score is not None),
-            "backfill": sum(1 for r in rows
-                            if _aware(r[0].published_at) is not None
-                            and _aware(r[0].published_at) <
-                            datetime.now(timezone.utc) - timedelta(days=2)),
-            "domains": len(by_domain),
+            "rebuild_from_backfill": bool(rebuild),
+            "data_gap_note": None,
         }
+        if not quick:
+            stats["data_gap_note"] = (
+                "该时间窗口内没有达到 S/A 级门槛的信息；已采集 %d 条（其中历史补采 %d 条），"
+                "未强行填充。" % (len(in_day), len(backfill)))
 
-        # AI 叙事（可选）
-        ai_status = "RULE_ONLY"
-        narrative = None
-        model = None
+        # ---- AI 叙事（可选，只在已配置时；只把 quick 条目交给模型）
+        ai_status, narrative, model_name = "RULE_ONLY", None, None
         cfg = ai_runtime_config()
-        if ai and cfg["configured"] and cfg["enabled"] and top:
+        if ai and cfg["configured"] and cfg["enabled"] and quick:
             items_txt = "\n".join(
-                "- [%s] %s（%s，重要度 %s）" % (i["domain"] or "?", i["title_zh"] or i["title"],
-                                              i["publisher"] or "?", i["score"]) for i in top[:10])
+                "- [%s|%s] %s（%s，全球重要性 %.0f）" % (
+                    i["value_tier"], i["content_kind_zh"], i["title_zh"] or i["title"],
+                    i["publisher"] or "?", i["global_importance"] or 0) for i in quick)
             try:
-                r = chat_json("brief", prompts.SYSTEM_BRIEF,
-                              prompts.BRIEF_USER.format(items=items_txt), max_tokens=600)
+                r = chat_json("brief", prompts.SYSTEM_BRIEF, prompts.BRIEF_USER.format(items=items_txt),
+                              max_tokens=700)
                 narrative = (r["data"] or {}).get("narrative")
-                model = r["model"]
+                model_name = r["model"]
                 ai_status = "AI_ENHANCED" if narrative else "RULE_ONLY"
             except (AiNotConfigured, AiBudgetExceeded):
                 ai_status = "RULE_ONLY"
             except (AiCallError, Exception):  # noqa: BLE001
                 ai_status = "FAILED"
 
-        old = s.execute(select(DailyBrief).where(DailyBrief.brief_date == day)).scalars().first()
+        old = s.execute(select(DailyBrief).where(DailyBrief.brief_date == day_str)
+                        ).scalars().first()
         if old is not None:
             s.delete(old)
             s.flush()
-        brief = DailyBrief(brief_date=day, generated_at=datetime.now(timezone.utc),
-                           window_start=start, window_end=end, top_changes=top,
+        brief = DailyBrief(brief_date=day_str, generated_at=datetime.now(timezone.utc),
+                           window_start=start, window_end=end, top_changes=top10,
                            domain_updates=by_domain, watchlist=watch, personal=personal,
-                           narrative_zh=narrative, stats=stats, model=model, ai_status=ai_status)
+                           narrative_zh=narrative, stats=stats, model=model_name,
+                           ai_status=ai_status)
         s.add(brief)
-        s.flush()
-        out = {
-            "brief_date": day, "generated_at": brief.generated_at.isoformat(),
+
+        return {
+            "brief_date": day_str, "timezone": tz,
+            "generated_at": brief.generated_at.isoformat(),
             "window": {"start": start.isoformat(), "end": end.isoformat()},
-            "top_changes": top, "domain_updates": by_domain, "watchlist": watch,
+            "levels": {
+                "quick": {"label": LEVELS["quick"], "items": quick},
+                "deep": {"label": LEVELS["deep"], "top_changes": top10,
+                         "domain_updates": by_domain},
+                "topic": {"label": LEVELS["topic"], "items": personal},
+            },
+            "top_changes": top10, "domain_updates": by_domain, "watchlist": watch,
             "personal": personal, "narrative_zh": narrative, "stats": stats,
-            "ai_status": ai_status, "model": model,
+            "ai_status": ai_status, "model": model_name,
         }
-    return out
 
 
 def get_brief(day: str) -> dict | None:
@@ -178,12 +217,22 @@ def get_brief(day: str) -> dict | None:
         b = s.execute(select(DailyBrief).where(DailyBrief.brief_date == day)).scalars().first()
         if b is None:
             return None
-        return {"brief_date": b.brief_date, "generated_at": b.generated_at.isoformat(),
-                "window": {"start": _iso(b.window_start), "end": _iso(b.window_end)},
-                "top_changes": b.top_changes or [], "domain_updates": b.domain_updates or {},
-                "watchlist": b.watchlist or [], "personal": b.personal or [],
-                "narrative_zh": b.narrative_zh, "stats": b.stats or {},
-                "ai_status": b.ai_status, "model": b.model}
+        stats = b.stats or {}
+        return {
+            "brief_date": b.brief_date, "generated_at": b.generated_at.isoformat(),
+            "window": {"start": _iso(b.window_start), "end": _iso(b.window_end)},
+            "timezone": stats.get("timezone"),
+            "levels": {
+                "quick": {"label": LEVELS["quick"], "items": (b.top_changes or [])[:5]},
+                "deep": {"label": LEVELS["deep"], "top_changes": b.top_changes or [],
+                         "domain_updates": b.domain_updates or {}},
+                "topic": {"label": LEVELS["topic"], "items": b.personal or []},
+            },
+            "top_changes": b.top_changes or [], "domain_updates": b.domain_updates or {},
+            "watchlist": b.watchlist or [], "personal": b.personal or [],
+            "narrative_zh": b.narrative_zh, "stats": stats,
+            "ai_status": b.ai_status, "model": b.model,
+        }
 
 
 def list_briefs(limit: int = 30) -> list[dict]:
@@ -191,8 +240,9 @@ def list_briefs(limit: int = 30) -> list[dict]:
         rows = s.execute(select(DailyBrief).order_by(DailyBrief.brief_date.desc())
                          .limit(limit)).scalars().all()
         return [{"brief_date": b.brief_date, "generated_at": b.generated_at.isoformat(),
-                 "ai_status": b.ai_status,
-                 "count": len(b.top_changes or [])} for b in rows]
+                 "ai_status": b.ai_status, "count": len(b.top_changes or []),
+                 "backfill_rebuild": bool((b.stats or {}).get("rebuild_from_backfill"))}
+                for b in rows]
 
 
 def _iso(dt) -> str | None:

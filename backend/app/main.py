@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .api import articles, sources, system, workspace
+from .api import articles, homepage, sources, system, workspace
 from .config import settings
 
 logging.basicConfig(level=logging.INFO,
@@ -49,7 +49,8 @@ async def unhandled(request: Request, exc: Exception):  # noqa: ANN001
                                            "detail": {"path": request.url.path}}})
 
 
-for r in (articles.router, sources.router, workspace.router, system.router):
+for r in (homepage.router, articles.router, sources.router, workspace.router,
+          system.router):
     app.include_router(r, prefix="/api/v1")
 
 # 别名：任务书里写的 /api/v1/dashboard 等已在 articles.router 中提供
@@ -57,6 +58,7 @@ for r in (articles.router, sources.router, workspace.router, system.router):
 def api_root():
     return {"name": "Information Workbench", "version": settings.version,
             "docs": "/api/docs", "endpoints": [
+                "/api/v1/home", "/api/v1/quality/distribution",
                 "/api/v1/dashboard", "/api/v1/articles", "/api/v1/articles/{id}",
                 "/api/v1/search", "/api/v1/publishers", "/api/v1/channels",
                 "/api/v1/endpoints", "/api/v1/subscriptions", "/api/v1/topics",

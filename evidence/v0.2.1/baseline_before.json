@@ -1,0 +1,250 @@
+{
+ "label": "before",
+ "generated_at": "2026-11-27T15:38:12.985832+00:00",
+ "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+ "scale": {
+  "publishers": 1170,
+  "channels": 2830,
+  "endpoints": 2983,
+  "subscriptions_total": 61,
+  "subscriptions_enabled": 61,
+  "articles": 1449,
+  "analyzed": 0,
+  "topics": 0,
+  "briefs": 1,
+  "subscriptions_by_collector": {
+   "api": 5,
+   "html": 6,
+   "rss": 50
+  }
+ },
+ "endpoint_states": {
+  "NOT_VERIFIED": 2922,
+  "OK": 39,
+  "EMPTY": 18,
+  "NETWORK_ERROR": 3,
+  "PARSE_ERROR": 1
+ },
+ "phase1_status_of_subscribed": {
+  "VERIFIED_ACTIVE": 54,
+  "VERIFIED_MANUAL": 6,
+  "VERIFIED_LOW_FREQUENCY": 1
+ },
+ "jobs": {
+  "EMPTY": 30,
+  "FAILED": 8,
+  "SUCCESS": 95
+ },
+ "jobs_error_types": {
+  "PARSE": 2,
+  "INTERNAL": 2,
+  "HTTP": 2,
+  "DNS": 2
+ },
+ "extraction": {
+  "by_status": {
+   "failed": 278,
+   "ok": 640,
+   "partial": 531
+  },
+  "full_text_rate": 44.2,
+  "partial_rate": 36.6,
+  "failed_rate": 19.2,
+  "avg_chars_ok": 5577.5,
+  "raw_content_present": 107
+ },
+ "language": {
+  "distribution": {
+   "en": 1382,
+   "ja": 36,
+   "en-us": 18,
+   "fr": 7,
+   "es": 3,
+   "zh": 1,
+   "UNKNOWN": 1,
+   "EN-US": 1
+  },
+  "non_english": 66,
+  "unknown": 1,
+  "lang_method_recorded": "original_language 只有单一字段（无 detection method/conf）"
+ },
+ "dates": {
+  "published_null": 67,
+  "published_future": 14,
+  "published_before_2026": 150,
+  "published_equals_collected": 0,
+  "published_within_24h": 151,
+  "rates": {
+   "null": 4.6,
+   "future": 1.0,
+   "before_2026": 10.4
+  },
+  "has_time_state_field": false
+ },
+ "domains": {
+  "article_by_domain": {
+   "信息技术与人工智能": 526,
+   "经济、金融与资本市场": 267,
+   "政治、政策与法律": 153,
+   "数学与基础科学": 134,
+   "工程、制造与基础设施": 106,
+   "国际关系与地缘政治": 90,
+   "教育与社会发展": 58,
+   "生命科学与医疗健康": 56,
+   "能源、资源与生态环境": 39,
+   "商业、产业与企业动态": 20
+  },
+  "domains_with_articles": 10,
+  "domains_without_articles": [
+   "人文、历史与文化",
+   "人口与社会趋势"
+  ],
+  "publisher_by_domain": {
+   "政治、政策与法律": 131,
+   "生命科学与医疗健康": 119,
+   "国际关系与地缘政治": 114,
+   "数学与基础科学": 108,
+   "信息技术与人工智能": 104,
+   "工程、制造与基础设施": 96,
+   "人文、历史与文化": 93,
+   "能源、资源与生态环境": 91,
+   "经济、金融与资本市场": 88,
+   "教育与社会发展": 83,
+   "人口与社会趋势": 80,
+   "商业、产业与企业动态": 63
+  }
+ },
+ "classification": {
+  "articles": 1449,
+  "domain_equals_publisher_domain": 1449,
+  "inheritance_rate": 100.0,
+  "note": "v0.2.0 的文章 primary_domain 直接取自渠道/机构领域，未做内容分类"
+ },
+ "homepage_current": {
+  "algorithm": "v0.2.0：/dashboard 的 recent 按 collected_at 排序；top_importance 需要 AI 分析（当前 0 条）",
+  "top10_preview": [
+   {
+    "article_id": 1448,
+    "original_title": "Elections - Municipales 2026 - 1erTour - conseil de Paris",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-03-30 15:54:14.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1447,
+    "original_title": "Elections - Municipales 2026 - 1erTour - conseils d'arrondissement",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-03-30 15:28:06.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1446,
+    "original_title": "État des lieux des masses d'eau 2025 en Grand Est",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1445,
+    "original_title": "Production et rentabilité d'un kit solaire de balcon par département, pose et orientation (France métropolitaine)",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-25 20:40:49.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1444,
+    "original_title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de la Salle-Prunet (Lozère)",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-26 07:17:15.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1443,
+    "original_title": "Retards observés des trains SNCF, train par train et arrêt par arrêt",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-25 21:18:46.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1442,
+    "original_title": "Historique des disponibilités TGV Max (Max Jeune et Max Senior), relevé chaque jour",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-25 21:18:57.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1441,
+    "original_title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Balsièges (Lozère)",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-26 07:30:41.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1438,
+    "original_title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Bédouès-Cocurès (Lozère)",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-26 08:22:03.000000",
+    "publisher": "Open Government, France"
+   },
+   {
+    "article_id": 1437,
+    "original_title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Bagnols-les-Bains/Chadenet (Lozère)",
+    "source_tier": "L1",
+    "primary_domain": "政治、政策与法律",
+    "published_at": "2026-11-26 08:37:23.000000",
+    "publisher": "Open Government, France"
+   }
+  ],
+  "research_like_share": 0.0
+ },
+ "content_type": {
+  "rss": 1263,
+  "研究成果": 106,
+  "政策文件": 30,
+  "数据统计": 29,
+  "监管公告": 13,
+  "新闻发布": 8
+ },
+ "schema": {
+  "articles_has_value_tier": false,
+  "articles_has_time_state": false,
+  "articles_has_content_kind": false,
+  "articles_columns": [
+   "article_id",
+   "canonical_url",
+   "ch_id",
+   "clean_content",
+   "collected_at",
+   "content_hash",
+   "content_type",
+   "discovered_at",
+   "duplicate_of",
+   "ep_id",
+   "extraction_status",
+   "original_language",
+   "original_title",
+   "original_url",
+   "primary_domain",
+   "processing_status",
+   "pub_id",
+   "published_at",
+   "raw_content",
+   "relation_group",
+   "secondary_domains",
+   "source_metadata",
+   "source_tier",
+   "summary_zh",
+   "title_zh",
+   "updated_at"
+  ]
+ }
+}

@@ -1,0 +1,932 @@
+{
+ "zenodo.org": [
+  {
+   "article_id": 134,
+   "ep_id": "Ee6e66feea9",
+   "url": "https://zenodo.org/records/24127922",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 83991,
+   "final": "https://zenodo.org/records/24127922",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 83977
+  },
+  {
+   "article_id": 135,
+   "ep_id": "Ee6e66feea9",
+   "url": "https://zenodo.org/records/24591983",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 65720,
+   "final": "https://zenodo.org/records/24591983",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 65690
+  }
+ ],
+ "nakala.fr": [
+  {
+   "article_id": 165,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://nakala.fr/10.34847/nkl.db18yvk1",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 143214,
+   "final": "https://nakala.fr/10.34847/nkl.db18yvk1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 142964
+  }
+ ],
+ "www.gbif.org": [
+  {
+   "article_id": 167,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://www.gbif.org/occurrence/download/0020172-261118162104854",
+   "status": 403,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 5734,
+   "final": "https://www.gbif.org/occurrence/download/0020172-261118162104854",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 5734
+  },
+  {
+   "article_id": 169,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://www.gbif.org/occurrence/download/0020129-261118162104854",
+   "status": 403,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 5777,
+   "final": "https://www.gbif.org/occurrence/download/0020129-261118162104854",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 5777
+  }
+ ],
+ "www.bankofcanada.ca": [
+  {
+   "article_id": 199,
+   "ep_id": "E80bf71595d",
+   "url": "https://www.bankofcanada.ca/2026/09/bank-canada-board-launches-process-fill-external-deputy-governor-position/",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 135979,
+   "final": "https://www.bankofcanada.ca/2026/09/bank-canada-board-launches-process-fill-external-deputy-governor-position/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 135895
+  },
+  {
+   "article_id": 200,
+   "ep_id": "E80bf71595d",
+   "url": "https://www.bankofcanada.ca/2026/09/bank-canada-unveils-new-vertical-20-bank-note/",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 143893,
+   "final": "https://www.bankofcanada.ca/2026/09/bank-canada-unveils-new-vertical-20-bank-note/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 143766
+  }
+ ],
+ "www.apple.com": [
+  {
+   "article_id": 218,
+   "ep_id": "Ec34d361c75",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-podcasts-names-baby-this-is-keke-palmer-the-2026-show-of-the-year/",
+   "status": 200,
+   "ctype": "text/html;charset=utf-8",
+   "nbytes": 164450,
+   "final": "https://www.apple.com/newsroom/2026/11/apple-podcasts-names-baby-this-is-keke-palmer-the-2026-show-of-the-year/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 164283
+  },
+  {
+   "article_id": 219,
+   "ep_id": "Ec34d361c75",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/",
+   "status": 200,
+   "ctype": "text/html;charset=utf-8",
+   "nbytes": 158800,
+   "final": "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 158706
+  }
+ ],
+ "www.gov.uk": [
+  {
+   "article_id": 238,
+   "ep_id": "Ecee9c7c32c",
+   "url": "https://www.gov.uk/government/publications/road-accidents-and-safety-statistics-user-engagement",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 76964,
+   "final": "https://www.gov.uk/government/publications/road-accidents-and-safety-statistics-user-engagement",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 76958
+  },
+  {
+   "article_id": 239,
+   "ep_id": "Ecee9c7c32c",
+   "url": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 88582,
+   "final": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 88566
+  }
+ ],
+ "huggingface.co": [
+  {
+   "article_id": 298,
+   "ep_id": "Ed285d02973",
+   "url": "https://huggingface.co/blog/training-swarms",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 178689,
+   "final": "https://huggingface.co/blog/training-swarms",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 178651
+  },
+  {
+   "article_id": 299,
+   "ep_id": "Ed285d02973",
+   "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 142345,
+   "final": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 142287
+  }
+ ],
+ "openai.com": [
+  {
+   "article_id": 358,
+   "ep_id": "E843a0c533a",
+   "url": "https://openai.com/business/customer-stories/ifood",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 437476,
+   "final": "https://openai.com/business/customer-stories/ifood/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 436847
+  },
+  {
+   "article_id": 359,
+   "ep_id": "E843a0c533a",
+   "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 390514,
+   "final": "https://openai.com/business/customer-stories/clay-plugins-openai/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 389983
+  }
+ ],
+ "centralbank.ae": [
+  {
+   "article_id": 428,
+   "ep_id": "E14976881f4",
+   "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/press-release-regarding-the-euro/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 247536,
+   "final": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/press-release-regarding-the-euro/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 247528
+  },
+  {
+   "article_id": 429,
+   "ep_id": "E14976881f4",
+   "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/anti-money-laundering/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 247202,
+   "final": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/anti-money-laundering/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 247194
+  }
+ ],
+ "www.nist.gov": [
+  {
+   "article_id": 519,
+   "ep_id": "E6bb9c20778",
+   "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 93191,
+   "final": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 93123
+  },
+  {
+   "article_id": 520,
+   "ep_id": "E6bb9c20778",
+   "url": "https://www.nist.gov/news-events/news/2026/10/new-chip-based-tape-measure-light-could-revolutionize-mobile-timekeeping",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 89553,
+   "final": "https://www.nist.gov/news-events/news/2026/10/new-chip-based-tape-measure-light-could-revolutionize-mobile-timekeeping",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 89505
+  }
+ ],
+ "journals.plos.org": [
+  {
+   "article_id": 586,
+   "ep_id": "E08a9adc8cf",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363813",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "nbytes": 73379,
+   "final": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363813",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 73374
+  },
+  {
+   "article_id": 607,
+   "ep_id": "E08a9adc8cf",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363504",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "nbytes": 94410,
+   "final": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363504",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 94377
+  }
+ ],
+ "www.bankofengland.co.uk": [
+  {
+   "article_id": 614,
+   "ep_id": "E7cbc7c8c67",
+   "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 77753,
+   "final": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 77735
+  },
+  {
+   "article_id": 615,
+   "ep_id": "E7cbc7c8c67",
+   "url": "https://www.bankofengland.co.uk/news/2026/november/daniel-pinto-appointment-fpc",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 76423,
+   "final": "https://www.bankofengland.co.uk/news/2026/november/daniel-pinto-appointment-fpc",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 76375
+  }
+ ],
+ "data.bis.org": [
+  {
+   "article_id": 663,
+   "ep_id": "Ece739f2705",
+   "url": "https://data.bis.org/topics/EER",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 245162,
+   "final": "https://data.bis.org/topics/EER",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 245076
+  },
+  {
+   "article_id": 664,
+   "ep_id": "Ece739f2705",
+   "url": "https://data.bis.org/topics/CBTA",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 258138,
+   "final": "https://data.bis.org/topics/CBTA",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 258115
+  }
+ ],
+ "www.ietf.org": [
+  {
+   "article_id": 681,
+   "ep_id": "Ec58d74471e",
+   "url": "http://www.ietf.org/blog/ietf127-new-topics/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 131037,
+   "final": "https://www.ietf.org/blog/ietf127-new-topics/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 131019
+  },
+  {
+   "article_id": 682,
+   "ep_id": "Ec58d74471e",
+   "url": "http://www.ietf.org/blog/rfc-editororg-update-202609/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 110065,
+   "final": "https://www.ietf.org/blog/rfc-editororg-update-202609/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 110056
+  }
+ ],
+ "aclanthology.org": [
+  {
+   "article_id": 741,
+   "ep_id": "E38c4c2bf81",
+   "url": "https://aclanthology.org/people/an-zi-yen/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 83983,
+   "final": "https://aclanthology.org/people/an-zi-yen/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 83946
+  },
+  {
+   "article_id": 742,
+   "ep_id": "E38c4c2bf81",
+   "url": "https://aclanthology.org/2026.rocling-main.3/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 44317,
+   "final": "https://aclanthology.org/2026.rocling-main.3/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 44260
+  }
+ ],
+ "www.war.gov": [
+  {
+   "article_id": 829,
+   "ep_id": "E092189e3e8",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4660227/us-mexican-army-leaders-strengthen-bilateral-partnership/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 144933,
+   "final": "https://www.war.gov/News/News-Stories/Article/Article/4660227/us-mexican-army-leaders-strengthen-bilateral-partnership/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 144929
+  },
+  {
+   "article_id": 831,
+   "ep_id": "E092189e3e8",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4659988/fort-buchanan-brings-military-community-together-for-thanksgiving/",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 197549,
+   "final": "https://www.war.gov/News/News-Stories/Article/Article/4659988/fort-buchanan-brings-military-community-together-for-thanksgiving/",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 197543
+  }
+ ],
+ "www.boj.or.jp": [
+  {
+   "article_id": 851,
+   "ep_id": "E308a2b0d75",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
+   "status": 200,
+   "ctype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "nbytes": 29190,
+   "final": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
+   "looks_html": false,
+   "has_article_tag": false,
+   "body_len": 27984
+  },
+  {
+   "article_id": 852,
+   "ep_id": "E308a2b0d75",
+   "url": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+   "status": 200,
+   "ctype": "text/html;charset=UTF-8",
+   "nbytes": 40977,
+   "final": "https://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 40401
+  }
+ ],
+ "www.esa.int": [
+  {
+   "article_id": 903,
+   "ep_id": "E25a129daaa",
+   "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/how-esa-astronauts-return-from-space",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 238856,
+   "final": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/how-esa-astronauts-return-from-space",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 238823
+  }
+ ],
+ "www.bea.gov": [
+  {
+   "article_id": 945,
+   "ep_id": "E30b4ab07ec",
+   "url": "https://www.bea.gov/news/2023/personal-income-state-2nd-quarter-2023",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 56755,
+   "final": "https://www.bea.gov/news/2023/personal-income-state-2nd-quarter-2023",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 56701
+  },
+  {
+   "article_id": 946,
+   "ep_id": "E30b4ab07ec",
+   "url": "https://www.bea.gov/news/2022/gross-domestic-product-county-2021",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 49868,
+   "final": "https://www.bea.gov/news/2022/gross-domestic-product-county-2021",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 49854
+  }
+ ],
+ "caselaw.nationalarchives.gov.uk": [
+  {
+   "article_id": 962,
+   "ep_id": "E37fce2c0f3",
+   "url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2026/1555",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 66958,
+   "final": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2026/1555",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 66672
+  },
+  {
+   "article_id": 963,
+   "ep_id": "E37fce2c0f3",
+   "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1494",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 98812,
+   "final": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1494",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 98265
+  }
+ ],
+ "www.cisa.gov": [
+  {
+   "article_id": 1007,
+   "ep_id": "E3a6adaf488",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 54799,
+   "final": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 54785
+  },
+  {
+   "article_id": 1008,
+   "ep_id": "E3a6adaf488",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 54236,
+   "final": "https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 54212
+  }
+ ],
+ "www.ecmwf.int": [
+  {
+   "article_id": 1085,
+   "ep_id": "E6bcce993d1",
+   "url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/aifl-global-streamflow-prediction",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 53654,
+   "final": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/aifl-global-streamflow-prediction",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 53622
+  },
+  {
+   "article_id": 1086,
+   "ep_id": "E6bcce993d1",
+   "url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/hourglass-filling-gaps-between-forecasts",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 51875,
+   "final": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/hourglass-filling-gaps-between-forecasts",
+   "looks_html": true,
+   "has_article_tag": true,
+   "body_len": 51859
+  }
+ ],
+ "www.mpa.gov.sg": [
+  {
+   "article_id": 1095,
+   "ep_id": "E803b3fa50c",
+   "url": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-151-of-2026-soil-investigation-works-at-harbourfront-centre-area",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 230716,
+   "final": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-151-of-2026-soil-investigation-works-at-harbourfront-centre-area",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 230686
+  },
+  {
+   "article_id": 1096,
+   "ep_id": "E803b3fa50c",
+   "url": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-150-of-2026-supply-and-delivery-of-sand-at-changi-deposition-area",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 230986,
+   "final": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-150-of-2026-supply-and-delivery-of-sand-at-changi-deposition-area",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 230956
+  }
+ ],
+ "news.harvard.edu": [
+  {
+   "article_id": 1145,
+   "ep_id": "E811887186c",
+   "url": "https://news.harvard.edu/gazette/story/2026/11/how-to-reject-mediocrity/",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 151568,
+   "final": "https://news.harvard.edu/gazette/story/2026/11/how-to-reject-mediocrity/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 151415
+  },
+  {
+   "article_id": 1146,
+   "ep_id": "E811887186c",
+   "url": "https://news.harvard.edu/gazette/story/2026/11/harvard-led-team-receives-12-million-in-federal-funds-to-advance-quantum-computing-with-ai/",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 151304,
+   "final": "https://news.harvard.edu/gazette/story/2026/11/harvard-led-team-receives-12-million-in-federal-funds-to-advance-quantum-computing-with-ai/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 151223
+  }
+ ],
+ "www.eea.europa.eu": [
+  {
+   "article_id": 1154,
+   "ep_id": "E81bb4d34c9",
+   "url": "https://www.eea.europa.eu/en/newsroom/news/changing-climate-other-environmental-factors-can-play-role-in-spread-of-antimicrobial-resistance",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 1265688,
+   "final": "https://www.eea.europa.eu/en/newsroom/news/changing-climate-other-environmental-factors-can-play-role-in-spread-of-antimicrobial-resistance",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 1264651
+  },
+  {
+   "article_id": 1155,
+   "ep_id": "E81bb4d34c9",
+   "url": "https://www.eea.europa.eu/en/newsroom/news/staying-green-under-pressure-what-is-the-state-of-europes-trees",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 1238228,
+   "final": "https://www.eea.europa.eu/en/newsroom/news/staying-green-under-pressure-what-is-the-state-of-europes-trees",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 1237173
+  }
+ ],
+ "www.aist.go.jp": [
+  {
+   "article_id": 1173,
+   "ep_id": "E9b5a6719cd",
+   "url": "https://www.aist.go.jp/aist_j/news/prz20261124.html",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 21244,
+   "final": "https://www.aist.go.jp/aist_j/news/prz20261124.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 18907
+  },
+  {
+   "article_id": 1174,
+   "ep_id": "E9b5a6719cd",
+   "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261120/pr20261120.html",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 21082,
+   "final": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261120/pr20261120.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 18895
+  }
+ ],
+ "www.legislation.gov.uk": [
+  {
+   "article_id": 1180,
+   "ep_id": "E83285c942d",
+   "url": "http://www.legislation.gov.uk/ukpga/2026/24/2026-07-08/data.htm",
+   "status": 200,
+   "ctype": "text/html;charset=utf-8",
+   "nbytes": 192982,
+   "final": "https://www.legislation.gov.uk/ukpga/2026/24/2026-07-08/data.htm",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 191904
+  },
+  {
+   "article_id": 1181,
+   "ep_id": "E83285c942d",
+   "url": "http://www.legislation.gov.uk/ukpga/2026/23/2026-11-13/data.htm",
+   "status": 200,
+   "ctype": "text/html;charset=utf-8",
+   "nbytes": 3557547,
+   "final": "https://www.legislation.gov.uk/ukpga/2026/23/2026-11-13/data.htm",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 3539835
+  }
+ ],
+ "www.europarl.europa.eu": [
+  {
+   "article_id": 1197,
+   "ep_id": "Eb34f2e0b78",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261126IPR49117/",
+   "status": 403,
+   "ctype": "text/html",
+   "nbytes": 919,
+   "final": "https://www.europarl.europa.eu/news/en/press-room/20261126IPR49117/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 919
+  },
+  {
+   "article_id": 1198,
+   "ep_id": "Eb34f2e0b78",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261123IPR49035/",
+   "status": 403,
+   "ctype": "text/html",
+   "nbytes": 919,
+   "final": "https://www.europarl.europa.eu/news/en/press-room/20261123IPR49035/",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 919
+  }
+ ],
+ "rs.figshare.com": [
+  {
+   "article_id": 1236,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://rs.figshare.com/articles/dataset/One-way_SIMPER_analysis_of_the_pair-wise_comparison_between_wild-type_WT_males_and_wild-type_females_using_square-root_transformed_data_from_Silencing_i_transformer_i_induces_masculinization_of_the_cuticular_hydrocarbon_profile_in_female_i_/35143617",
+   "status": 202,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 0,
+   "final": "https://rs.figshare.com/articles/dataset/One-way_SIMPER_analysis_of_the_pair-wise_comparison_between_wild-type_WT_males_and_wild-type_females_using_square-root_transformed_data_from_Silencing_i_transformer_i_induces_masculinization_of_the_cuticular_hydrocarbon_profile_in_female_i_/35143617",
+   "looks_html": false,
+   "has_article_tag": false,
+   "body_len": 0
+  },
+  {
+   "article_id": 1237,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://rs.figshare.com/articles/dataset/Male_mating_behaviour_in_response_to_dead_Gfp-i_and_Tra-i_females_from_Silencing_i_transformer_i_induces_masculinization_of_the_cuticular_hydrocarbon_profile_in_female_i_Nasonia_vitripennis_i_/35143614/1",
+   "status": 202,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 0,
+   "final": "https://rs.figshare.com/articles/dataset/Male_mating_behaviour_in_response_to_dead_Gfp-i_and_Tra-i_females_from_Silencing_i_transformer_i_induces_masculinization_of_the_cuticular_hydrocarbon_profile_in_female_i_Nasonia_vitripennis_i_/35143614/1",
+   "looks_html": false,
+   "has_article_tag": false,
+   "body_len": 0
+  }
+ ],
+ "cxc.cfa.harvard.edu": [
+  {
+   "article_id": 1240,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://cxc.cfa.harvard.edu/cda/cdc_dois/cdc_748.html",
+   "status": 200,
+   "ctype": "text/html",
+   "nbytes": 9618,
+   "final": "https://cxc.cfa.harvard.edu/cda/cdc_dois/cdc_748.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 9618
+  }
+ ],
+ "doi.nilu.no": [
+  {
+   "article_id": 1246,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://doi.nilu.no/doi/submission/FVZY-H5TA",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 8463,
+   "final": "https://doi.nilu.no/doi/submission/FVZY-H5TA",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 8463
+  }
+ ],
+ "hal.science": [
+  {
+   "article_id": 1252,
+   "ep_id": "E75d9598604",
+   "url": "https://hal.science/hal-05885830v1",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 65765,
+   "final": "https://hal.science/hal-05885830v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 65729
+  },
+  {
+   "article_id": 1253,
+   "ep_id": "E75d9598604",
+   "url": "https://hal.science/hal-05885828v1",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 93790,
+   "final": "https://hal.science/hal-05885828v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 93635
+  }
+ ],
+ "shs.hal.science": [
+  {
+   "article_id": 1256,
+   "ep_id": "E75d9598604",
+   "url": "https://shs.hal.science/halshs-05885820v1",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 73078,
+   "final": "https://shs.hal.science/halshs-05885820v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 72968
+  },
+  {
+   "article_id": 1257,
+   "ep_id": "E75d9598604",
+   "url": "https://shs.hal.science/halshs-05885819v1",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 70931,
+   "final": "https://shs.hal.science/halshs-05885819v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 70873
+  }
+ ],
+ "univ-artois.hal.science": [
+  {
+   "article_id": 1258,
+   "ep_id": "E75d9598604",
+   "url": "https://univ-artois.hal.science/hal-05885817v1",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 55548,
+   "final": "https://univ-artois.hal.science/hal-05885817v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 55531
+  }
+ ],
+ "theses.hal.science": [
+  {
+   "article_id": 1260,
+   "ep_id": "E75d9598604",
+   "url": "https://theses.hal.science/tel-05885814v1",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 88006,
+   "final": "https://theses.hal.science/tel-05885814v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 87842
+  }
+ ],
+ "univ-pau.hal.science": [
+  {
+   "article_id": 1262,
+   "ep_id": "E75d9598604",
+   "url": "https://univ-pau.hal.science/hal-05885809v1",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 56094,
+   "final": "https://univ-pau.hal.science/hal-05885809v1",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 56065
+  }
+ ],
+ "www.biorxiv.org": [
+  {
+   "article_id": 1272,
+   "ep_id": "Edf4e38cd7b",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.04.19.649627",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 111503,
+   "final": "https://www.biorxiv.org/content/10.1101/2025.04.19.649627v2",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 111356
+  },
+  {
+   "article_id": 1273,
+   "ep_id": "Edf4e38cd7b",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.05.28.728419",
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "nbytes": 118266,
+   "final": "https://www.biorxiv.org/content/10.64898/2026.05.28.728419v2",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 118252
+  }
+ ],
+ "www.env.go.jp": [
+  {
+   "article_id": 1358,
+   "ep_id": "Eb4822cf9d5",
+   "url": "https://www.env.go.jp/press/press_05862.html",
+   "status": 200,
+   "ctype": "text/html",
+   "nbytes": 48816,
+   "final": "https://www.env.go.jp/press/press_05862.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 43566
+  },
+  {
+   "article_id": 1359,
+   "ep_id": "Eb4822cf9d5",
+   "url": "https://www.env.go.jp/press/press_05845.html",
+   "status": 200,
+   "ctype": "text/html",
+   "nbytes": 48709,
+   "final": "https://www.env.go.jp/press/press_05845.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 42777
+  }
+ ],
+ "www.ecb.europa.eu": [
+  {
+   "article_id": 1388,
+   "ep_id": "Eebfc93abc4",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 104169,
+   "final": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 104071
+  },
+  {
+   "article_id": 1389,
+   "ep_id": "Eebfc93abc4",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125~26d1ade228.en.html",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "nbytes": 104578,
+   "final": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125~26d1ade228.en.html",
+   "looks_html": true,
+   "has_article_tag": false,
+   "body_len": 104492
+  }
+ ]
+}

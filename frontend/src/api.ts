@@ -43,6 +43,9 @@ const qs = (params: Record<string, unknown>) => {
 };
 
 export const api = {
+  /** 今日情报（首页准入）：top_changes / pending / watchlist / personal / domains / stats */
+  home: (day?: string) => req<any>(`/home${qs({ day })}`),
+  qualityDistribution: (days = 7) => req<any>(`/quality/distribution${qs({ days })}`),
   dashboard: () => req<any>("/dashboard"),
   articles: (params: Record<string, unknown>) => req<any>(`/articles${qs(params)}`),
   article: (id: number) => req<any>(`/articles/${id}`),
@@ -63,6 +66,8 @@ export const api = {
     req<any>(`/subscriptions/${id}`, { method: "DELETE" }),
   collectSubscription: (id: number) =>
     req<any>(`/subscriptions/${id}/collect`, { method: "POST" }),
+  collectEndpoint: (epId: string) =>
+    req<any>(`/endpoints/${epId}/collect`, { method: "POST" }),
   collectRun: (payload: Record<string, unknown>) =>
     req<any>("/collections/run", { method: "POST", body: JSON.stringify(payload) }),
   collectionStatus: () => req<any>("/collections/status"),
@@ -77,10 +82,11 @@ export const api = {
     req<any>(`/topics/run${id ? `?topic_id=${id}` : ""}`, { method: "POST" }),
   topicArticles: (id: number, params: Record<string, unknown> = {}) =>
     req<any>(`/topics/${id}/articles${qs(params)}`),
-  briefs: () => req<any>("/briefs"),
+  briefs: (limit = 30) => req<any>(`/briefs${qs({ limit })}`),
   brief: (day: string) => req<any>(`/briefs/${day}`),
-  generateBrief: (day?: string) =>
-    req<any>(`/briefs/generate${day ? `?day=${day}` : ""}`, { method: "POST" }),
+  generateBrief: (day?: string, opts: { window_hours?: number; ai?: boolean } = {}) =>
+    req<any>(`/briefs/generate${qs({ day, window_hours: opts.window_hours ?? 24, ai: opts.ai ?? true })}`,
+      { method: "POST" }),
   exportBrief: (day: string) =>
     req<any>(`/briefs/${day}/export`, { method: "POST" }),
   collections: (params: Record<string, unknown>) => req<any>(`/collections${qs(params)}`),

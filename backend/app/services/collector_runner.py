@@ -284,6 +284,25 @@ def run_one(ep_id: str, trigger: str = "manual", enable_fetch_body: bool | None 
                 if group:
                     art.relation_group = group
             s.add(UserArticleState(article_id=art.article_id))
+            # v0.2.1：入库即做价值/时间/语言/领域判定（纯规则、零成本）
+            try:
+                from ..models import Publisher as _Pub
+                from ..quality import assess_service as _assess
+                pub = s.get(_Pub, ep.pub_id) if ep.pub_id else None
+                fields = _assess.assess_one(
+                    art, publisher_name=(pub.name if pub else None),
+                    publisher_type=(pub.type if pub else None),
+                    publisher_score=(pub.score if pub else None),
+                    publisher_domain=(pub.domain if pub else None),
+                    channel_domain=ep.domain, collector=cname,
+                    relation_group_size=1)
+                detail = fields.pop("_value_detail")
+                for k, v in fields.items():
+                    setattr(art, k, v)
+                art.source_metadata = dict(art.source_metadata or {}, value_detail=detail)
+                s.flush()
+            except Exception:  # noqa: BLE001 —— 评估失败绝不能影响入库
+                traceback.print_exc()
             fts_queue.append((art.article_id, art.original_title or "", art.title_zh or "",
                               art.summary_zh or (item.summary or "")[:500],
                               art.clean_content or ""))

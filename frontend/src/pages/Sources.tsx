@@ -1,8 +1,99 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
-import { Empty, ErrorBox, Loading, ScoreBadge, SectionTitle, TierBadge } from "../components/ui";
-import { Facet, Page, PublisherCard } from "../types";
+import {
+  ContentKindChip, Empty, ErrorBox, Loading, ScoreBadge, SectionTitle, TierBadge, ValueTierBadge,
+  timeAgo,
+} from "../components/ui";
+import { ArticleCard, Facet, Page, PublisherCard } from "../types";
+
+/** 近期高价值产出：/articles?pub_id=xx&quality=high_value&size=5（真实接口） */
+function RecentHighValue({ pubId }: { pubId: string }) {
+  const q = useQuery<Page<ArticleCard>>({
+    queryKey: ["pub-highvalue", pubId],
+    queryFn: () => api.articles({ pub_id: pubId, quality: "high_value", size: 5, sort: "global", page: 1 }),
+  });
+  return (
+    <div className="card p-3">
+      <SectionTitle extra={<span className="text-3xs text-ink-400">S/A 级，按全局重要性</span>}>
+        近期高价值产出
+      </SectionTitle>
+      {q.isLoading && <Loading label="读取高价值产出…" />}
+      {q.error && <ErrorBox error={q.error} />}
+      {q.data && q.data.total === 0 && (
+        <div className="text-2xs text-ink-400">
+          该机构目前没有 S/A 级信息（quality=high_value 返回 0 条）。
+        </div>
+      )}
+      {q.data && q.data.total > 0 && (
+        <>
+          <ul className="space-y-1">
+            {q.data.items.map((a) => (
+              <li key={a.article_id} className="flex items-start gap-1.5">
+                <ValueTierBadge tier={a.value_tier} small />
+                <div className="min-w-0">
+                  <a className="text-[13px] leading-snug underline decoration-ink-200 hover:decoration-current"
+                    href={a.url} target="_blank" rel="noreferrer noopener">
+                    {a.title_zh || a.title}
+                  </a>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1 text-3xs text-ink-400">
+                    <ContentKindChip kind={a.content_kind} label={a.content_kind_zh} />
+                    <span>{timeAgo(a.published_at)}</span>
+                    {a.domain && <span>· {a.domain}</span>}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-1 text-3xs text-ink-400">共 {q.data.total} 条 S/A 级信息（显示前 5 条）</div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** 近期采集情况：来自 /publishers/{id} 的 endpoints 实时字段 */
+function RecentCollection({ endpoints }: { endpoints: any[] }) {
+  if (!endpoints.length) {
+    return (
+      <div className="card p-3">
+        <SectionTitle>近期采集情况</SectionTitle>
+        <div className="text-2xs text-ink-400">该机构没有登记采集入口。</div>
+      </div>
+    );
+  }
+  const states: Record<string, number> = {};
+  let lastOk: string | null = null;
+  let lastRun: string | null = null;
+  let failing = 0;
+  endpoints.forEach((e) => {
+    states[e.collection_state] = (states[e.collection_state] ?? 0) + 1;
+    if (e.last_success_at && (!lastOk || e.last_success_at > lastOk)) lastOk = e.last_success_at;
+    if (e.last_run_at && (!lastRun || e.last_run_at > lastRun)) lastRun = e.last_run_at;
+    if (e.consecutive_failures > 0) failing += 1;
+  });
+  return (
+    <div className="card p-3">
+      <SectionTitle extra={<span className="text-3xs text-ink-400">{endpoints.length} 个入口</span>}>
+        近期采集情况
+      </SectionTitle>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-2xs text-ink-500">
+        <div>最近一次成功：{lastOk ? timeAgo(lastOk) : "尚未成功采集"}</div>
+        <div>最近一次运行：{lastRun ? timeAgo(lastRun) : "尚未运行"}</div>
+        <div>失败中的入口：{failing}</div>
+        <div>已订阅：{endpoints.filter((e) => e.subscribed).length}</div>
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        {Object.entries(states).map(([k, v]) => (
+          <span key={k}
+            className={`chip ${k === "OK" ? "text-accent border-accent/40" : k === "EMPTY" ? "text-ink-400" : ""}`}>
+            {k}<span className="font-mono opacity-60">{v}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Sources() {
   const qc = useQueryClient();
@@ -130,9 +221,15 @@ export default function Sources() {
             )}
             {detail.data.publisher.interest_note && (
               <div className="mt-2 rounded border border-amber-300/50 bg-amber-50/70 dark:bg-amber-950/20 px-2.5 py-1.5 text-2xs text-amber-800 dark:text-amber-300">
-                利益相关信息：{detail.data.publisher.interest_note}
+                <span className="font-medium">利益相关（interest_note）：</span>
+                {detail.data.publisher.interest_note}
               </div>
             )}
+
+            <div className="mt-3 grid gap-2 lg:grid-cols-2">
+              <RecentHighValue pubId={detail.data.publisher.pub_id} />
+              <RecentCollection endpoints={detail.data.endpoints} />
+            </div>
 
             <SectionTitle>信息渠道（{detail.data.channels.length}）</SectionTitle>
             <div className="space-y-1.5">

@@ -21,6 +21,7 @@
   .btn-primary { @apply bg-accent text-white border-accent hover:bg-accent-soft dark:bg-accent
                  dark:hover:bg-accent-soft; }
   .btn-ghost { @apply border-transparent bg-transparent hover:bg-ink-100 dark:hover:bg-ink-800; }
+  .btn-on { @apply bg-accent-mute text-accent border-accent/40 dark:bg-accent/15 dark:text-accent-soft; }
   .chip { @apply inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-3xs font-medium
           border border-ink-200 dark:border-ink-700 text-ink-600 dark:text-ink-300; }
   .input { @apply w-full px-2.5 py-1.5 rounded-md text-sm bg-white dark:bg-ink-900
@@ -34,4 +35,23 @@
   .prose-article ul, .prose-article ol { @apply mb-4 pl-5 list-disc; }
   .prose-article blockquote { @apply border-l-2 border-ink-300 dark:border-ink-600 pl-3 text-ink-500 italic; }
   mark { @apply bg-amber-200/70 dark:bg-amber-500/30 text-inherit rounded-sm px-0.5; }
+
+  /* ---- AI 分析区块：左侧色条 + 浅底，明显区别于原文正文 ---- */
+  .ai-block { @apply relative rounded-r-md border-l-[3px] border-accent/60 bg-accent-mute/40
+              dark:bg-accent/[0.07] px-3 py-2.5 my-2; }
+  .ai-block + .ai-block { @apply mt-2; }
+  /* ---- 原文证据：左侧细竖线 + 淡底（引用原文，不是 AI 结论） ---- */
+  .evi-block { @apply rounded-r-md border-l-2 border-ink-300 dark:border-ink-600
+               bg-ink-100/60 dark:bg-ink-900/60 px-3 py-2.5 my-2; }
+
+  /* ---- 原文正文：纯阅读样式，无底无框 ---- */
+  .read-body { @apply font-serif text-ink-800 dark:text-ink-100 whitespace-pre-wrap; }
+  .read-body-s { @apply text-[13.5px] leading-6; }
+  .read-body-m { @apply text-[15px] leading-7; }
+  .read-body-l { @apply text-[17px] leading-8; }
+
+  /* ---- 键盘提示 ---- */
+  .kbd { @apply inline-flex items-center justify-center min-w-[1.25rem] px-1 rounded
+         border border-ink-300 dark:border-ink-600 font-mono text-3xs text-ink-500
+         bg-ink-50 dark:bg-ink-900; }
 }

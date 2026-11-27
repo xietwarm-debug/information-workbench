@@ -60,16 +60,31 @@ def _base_query():
             .outerjoin(UserArticleState, UserArticleState.article_id == Article.article_id))
 
 
+QUALITY_TABS = {
+    "all": "全部信息",
+    "high_value": "高价值信息（S/A）",
+    "primary": "一手信息（L1）",
+    "research": "专业研究（论文/数据集/科研）",
+    "backfill": "历史补采",
+    "pending": "尚待分析（U）",
+    "routine": "常规更新（C）",
+}
+
+
 @router.get("/articles")
 def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200),
-                  sort: str = Query("time", pattern="^(time|importance|collected)$"),
+                  sort: str = Query("time", pattern="^(time|importance|collected|global)$"),
                   q: str | None = None, domain: str | None = None, subdomain: str | None = None,
                   country: str | None = None, region: str | None = None, lang: str | None = None,
                   content_type: str | None = None, pub_id: str | None = None,
                   ch_id: str | None = None, tier: str | None = None,
                   min_score: float | None = None, read: bool | None = None,
                   starred: bool | None = None, since_hours: int | None = None,
-                  unread_only: bool = False):
+                  unread_only: bool = False,
+                  quality: str | None = Query(None, description="快捷质量筛选: %s"
+                                              % ",".join(QUALITY_TABS)),
+                  value_tier: str | None = None, content_kind: str | None = None,
+                  time_state: str | None = None, include_backfill: bool = True):
     with session_scope() as s:
         if q:
             ids = [aid for aid, _sc in fts_search(q, limit=500)]
@@ -80,14 +95,40 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
             base = _base_query()
         if unread_only:
             read = False
+        # ---- 质量快捷筛选（v0.2.1）
+        qs = (quality or "").strip()
+        if qs == "high_value":
+            base = base.where(Article.value_tier.in_(("S", "A")))
+        elif qs == "primary":
+            base = base.where(Article.source_tier == "L1")
+        elif qs == "research":
+            base = base.where(Article.content_kind.in_(("PAPER", "DATASET", "SCIENCE")))
+        elif qs == "backfill":
+            base = base.where(Article.time_state == "BACKFILL")
+        elif qs == "pending":
+            base = base.where(Article.value_tier == "U")
+        elif qs == "routine":
+            base = base.where(Article.value_tier == "C")
+        if value_tier:
+            base = base.where(Article.value_tier.in_([t.strip().upper()
+                                                      for t in value_tier.split(",") if t.strip()]))
+        if content_kind:
+            base = base.where(Article.content_kind.in_([k.strip().upper()
+                                                        for k in content_kind.split(",") if k.strip()]))
+        if time_state:
+            base = base.where(Article.time_state.in_([s_.strip().upper()
+                                                      for s_ in time_state.split(",") if s_.strip()]))
+        elif not qs and not include_backfill:
+            base = base.where(Article.time_state != "BACKFILL")
         base = _apply_filters(base, domain=domain, subdomain=subdomain, country=country,
                               region=region, lang=lang, content_type=content_type,
                               pub_id=pub_id, ch_id=ch_id, tier=tier, min_score=min_score,
                               read=read, starred=starred, since_hours=since_hours)
         sub = base.subquery()
         total = s.execute(select(func.count()).select_from(sub)).scalar_one()
-        if sort == "importance":
-            base = base.order_by(ArticleAnalysis.importance_score.desc().nullslast(),
+        if sort in ("importance", "global"):
+            base = base.order_by(Article.global_importance.desc().nullslast(),
+                                 ArticleAnalysis.importance_score.desc().nullslast(),
                                  Article.published_at.desc().nullslast())
         elif sort == "collected":
             base = base.order_by(Article.collected_at.desc())
@@ -118,7 +159,49 @@ def get_article(article_id: int):
                                    Article.article_id != article_id).limit(8)).all()
             related = [article_card(r[0], None, r[1], None) for r in rel]
         out = article_card(a, an, pub, st)
+        from ..quality import time_model as _tm
+        from ..quality import value as _v
         out.update({
+            "value": {
+                "value_tier": a.value_tier,
+                "value_tier_zh": _v.VALUE_TIERS.get(a.value_tier or "", ""),
+                "content_kind": a.content_kind,
+                "content_kind_zh": _v.CONTENT_KINDS.get(a.content_kind or "", ""),
+                "global_importance": a.global_importance,
+                "domain_importance": a.domain_importance,
+                "completeness": a.completeness,
+                "rule_confidence": a.rule_confidence,
+                "assess_method": a.assess_method,
+                "assessed_at": iso(a.assessed_at),
+                "detail": (a.source_metadata or {}).get("value_detail"),
+            },
+            "time": {
+                "published_at": iso(a.published_at),
+                "updated_at": iso(a.updated_at),
+                "first_seen_at": iso(a.discovered_at),
+                "collected_at": iso(a.collected_at),
+                "ingested_at": iso(a.discovered_at),
+                "scheduled_publish_at": iso(a.scheduled_publish_at),
+                "analyzed_at": iso(an.analyzed_at) if an else None,
+                "time_state": a.time_state,
+                "time_state_zh": _tm.TIME_STATES.get(a.time_state or "", ""),
+                "time_state_reason": a.time_state_reason,
+            },
+            "domain_fields": {
+                "content_domain": a.primary_domain,
+                "content_domains": (a.secondary_domains or "").split(",") if a.secondary_domains else [],
+                "publisher_domain": a.publisher_domain,
+                "channel_domain": a.channel_domain,
+                "domain_method": a.domain_method,
+                "domain_confidence": a.domain_confidence,
+                "topic_tags": (a.topic_tags or "").split(",") if a.topic_tags else [],
+            },
+            "language": {
+                "original": a.original_language,
+                "method": a.lang_method,
+                "confidence": a.lang_confidence,
+                "title_zh_present": bool(a.title_zh),
+            },
             "clean_content": a.clean_content,
             "raw_content": (a.raw_content or "")[:20000],
             "canonical_url": a.canonical_url,

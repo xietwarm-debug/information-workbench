@@ -1,5 +1,46 @@
 # CHANGELOG
 
+## v0.2.1 — 2026-11-28
+
+### 新增（信息质量）
+- **价值分层 S/A/B/C/D/U**：硬门槛 + 多维评分（影响范围/新颖性/证据价值/长期影响/独特性/完整性/置信度），
+  论文与数据集默认封顶 B，例行公告只会是 C
+- **首页准入门槛**：`GET /api/v1/home` 取代按时间取前 10；含同机构 ≤2、同领域 ≤3、同事件一条、
+  不足 10 条不硬凑、未分析内容进"尚待判断"区
+- **12 种内容类型**（与领域完全独立）+ **内容驱动领域判定**（三字段并存：内容/机构/渠道）
+- **时间模型 6 状态** + 7 个时间字段分离；历史补采不进今日情报
+- **语言识别 v2**：脚本 + 停用词打分，记录 method 与 confidence，不再默认 en
+- **分层 AI 流水线**：L2 一次调用完成分类+中文标题+摘要+关键事实，L3 仅对 S/A/B 候选；
+  缓存键 = content_hash + prompt_version + model + level
+- 质量 API：`/quality/distribution`、`/quality/reassess`；文章列表新增
+  `quality` 快捷筛选、`value_tier` / `content_kind` / `time_state` 过滤与 `sort=global`
+
+### 修复
+- **历史简报窗口错误**：`build_brief(day=...)` 之前内部仍用 now-24h；现按本地自然日窗口，
+  支持时区（默认 Asia/Shanghai），并标注 `rebuild_from_backfill`
+- 语言被 feed 元数据/机构国家覆盖 → 只看标题与正文
+- 分类继承机构领域 → 改为内容判定 + 置信度 + 回退标记
+- `_collector_of` 误用 `adapter_hint` 自由文本 → 改为读订阅上的真实适配器名
+
+### 采集与信源
+- 学术 API 全部加上时间窗与条数上限（datacite/zenodo/hal/arxiv/biorxiv/clinicaltrials）
+- 停用 4 个零产出且失败的订阅（记录保留，可恢复）
+- 新增 10 个实测通过的信源（LoC、UN Population、Pew×2、worldsteel、CB Insights、JETRO×3、US Chamber）
+- 12 个领域现在都有实际订阅与内容
+
+### 迁移
+- `0003_value_time_lang`（articles +15 列 / article_analysis +5 列）
+- `0004_domain_method`（domain_method / domain_confidence / topic_tags）
+
+### 测试
+- 新增 `backend/tests/test_quality.py`（15 项）与 `test_api_v021.py`（6 项）
+- 全量：**35 passed**
+
+### 未验证
+- AI 真实模型调用（本地反代需密钥，环境无凭据）
+- Docker 镜像实际构建（本机无 Docker）
+
+
 ## v0.2.0 — 2026-11-27
 
 ### 新增（v0.2）

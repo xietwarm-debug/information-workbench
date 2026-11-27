@@ -11,7 +11,7 @@ from ..analysis import pipeline as ai_pipeline
 from ..analysis.client import usage_snapshot
 from ..db import session_scope
 from ..exports import obsidian
-from ..models import (AiUsageLog, Article, ArticleAnalysis, CollectionJob, Endpoint,
+from ..models import (AiUsageLog, Article, ArticleAnalysis, CollectionJob, DailyBrief, Endpoint,
                       Note, Publisher, Subscription, Topic, TopicMatch, UserArticleState)
 from ..services import collector_runner, topics_service
 from .common import ApiError, Page, article_card, iso
@@ -168,6 +168,21 @@ def collection_status():
                             .group_by(AiUsageLog.task)).all())
         ai_fail = s.execute(select(func.count()).select_from(AiUsageLog)
                             .where(AiUsageLog.ok.is_(False))).scalar_one()
+        # ---- v0.2.1：AI 流水线状态 / 质量分布 / 最近简报
+        pending_ai = s.execute(select(func.count()).select_from(Article)
+                               .where(Article.processing_status == "NEW",
+                                      Article.duplicate_of.is_(None),
+                                      Article.extraction_status != "failed")).scalar_one()
+        analyzed_ai = s.execute(select(func.count()).select_from(ArticleAnalysis)).scalar_one()
+        tier_counts = dict(s.execute(select(Article.value_tier, func.count())
+                                     .group_by(Article.value_tier)).all())
+        time_counts = dict(s.execute(select(Article.time_state, func.count())
+                                     .group_by(Article.time_state)).all())
+        last_brief = s.execute(select(DailyBrief).order_by(DailyBrief.brief_date.desc())
+                               .limit(1)).scalars().first()
+        total_arts = s.execute(select(func.count()).select_from(Article)).scalar_one()
+        high = s.execute(select(func.count()).select_from(Article)
+                         .where(Article.value_tier.in_(("S", "A")))).scalar_one()
     return {
         "subscriptions": {"total": subs_total, "enabled": subs_enabled},
         "endpoint_states": states,
@@ -181,7 +196,15 @@ def collection_status():
                                "state": e.collection_state,
                                "failures": e.consecutive_failures,
                                "error": (e.last_error or "")[:160]} for e in failing],
-        "ai": {"calls_by_task": ai, "failures": ai_fail, "usage": usage_snapshot()},
+        "ai": {"calls_by_task": ai, "failures": ai_fail, "usage": usage_snapshot(),
+               "pending": pending_ai, "analyzed": analyzed_ai,
+               "analysis_rate": round(100.0 * analyzed_ai / total_arts, 1) if total_arts else 0.0},
+        "quality": {"by_tier": tier_counts, "by_time_state": time_counts,
+                    "high_value_count": high,
+                    "high_value_ratio": round(100.0 * high / total_arts, 1) if total_arts else 0.0},
+        "brief": {"last_date": last_brief.brief_date if last_brief else None,
+                  "last_generated_at": iso(last_brief.generated_at) if last_brief else None,
+                  "ai_status": last_brief.ai_status if last_brief else None},
     }
 
 

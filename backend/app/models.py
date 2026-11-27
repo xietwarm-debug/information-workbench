@@ -212,6 +212,36 @@ class Article(Base):
     duplicate_of: Mapped[int | None] = mapped_column(Integer, index=True)
     relation_group: Mapped[str | None] = mapped_column(String(40), index=True)
 
+    # ---------------- v0.2.1：价值体系（内容类型 × 领域 是两个独立维度）
+    content_kind: Mapped[str | None] = mapped_column(String(24), index=True)
+    # MAJOR_EVENT / POLICY / ECON_DATA / SCIENCE / TECH_RELEASE / BUSINESS /
+    # PAPER / DATASET / ROUTINE / EVENT_PROMO / MARKETING / OTHER
+    value_tier: Mapped[str | None] = mapped_column(String(2), index=True)
+    # S / A / B / C / D / U
+    global_importance: Mapped[float | None] = mapped_column(Float, index=True)
+    domain_importance: Mapped[float | None] = mapped_column(Float)
+    completeness: Mapped[float | None] = mapped_column(Float)
+    rule_confidence: Mapped[float | None] = mapped_column(Float)
+    assess_method: Mapped[str | None] = mapped_column(String(20))     # rule / rule+ai
+    assessed_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+    # ---------------- v0.2.1：时间模型
+    time_state: Mapped[str | None] = mapped_column(String(16), index=True)
+    # NEW / UPDATED / BACKFILL / UNKNOWN_DATE / FUTURE_DATE / DATE_CONFLICT
+    time_state_reason: Mapped[str | None] = mapped_column(String(300))
+    scheduled_publish_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+    # ---------------- v0.2.1：语言识别（记录方法与置信度）
+    lang_method: Mapped[str | None] = mapped_column(String(20))
+    lang_confidence: Mapped[float | None] = mapped_column(Float)
+
+    # ---------------- v0.2.1：机构领域 / 渠道领域 与内容领域分离保存
+    publisher_domain: Mapped[str | None] = mapped_column(String(60))
+    channel_domain: Mapped[str | None] = mapped_column(String(60))
+    domain_method: Mapped[str | None] = mapped_column(String(16))       # content / inherited / unknown
+    domain_confidence: Mapped[float | None] = mapped_column(Float)
+    topic_tags: Mapped[str | None] = mapped_column(String(300))
+
     __table_args__ = (UniqueConstraint("ep_id", "original_url", name="uq_article_ep_url"),
                       Index("ix_article_time", "published_at", "collected_at"))
 
@@ -238,6 +268,12 @@ class ArticleAnalysis(Base):
     timeliness: Mapped[float | None] = mapped_column(Float)
     user_relevance: Mapped[float | None] = mapped_column(Float)
     importance_score: Mapped[float | None] = mapped_column(Float, index=True)
+    # v0.2.1：全球重要性与专业重要性分开（不允许只用一个总分）
+    global_importance: Mapped[float | None] = mapped_column(Float, index=True)
+    domain_importance: Mapped[float | None] = mapped_column(Float)
+    completeness: Mapped[float | None] = mapped_column(Float)
+    value_tier: Mapped[str | None] = mapped_column(String(2), index=True)
+    analysis_level: Mapped[int | None] = mapped_column(Integer)   # 2=基础 3=深度 4=简报
     score_reason: Mapped[str | None] = mapped_column(Text)
     confidence: Mapped[float | None] = mapped_column(Float)
     needs_verification: Mapped[bool] = mapped_column(Boolean, default=False)

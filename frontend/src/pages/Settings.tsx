@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import { ErrorBox, Loading, SectionTitle, Stat } from "../components/ui";
+import SystemStatus from "../components/SystemStatus";
 
 export default function Settings() {
   const qc = useQueryClient();
@@ -70,6 +71,9 @@ export default function Settings() {
         <Stat label="FTS 索引" value={health.data?.db?.fts_rows ?? "—"} hint="trigram 分词" />
         <Stat label="调度器" value={health.data?.scheduler?.running ? "运行中" : "未启动"} />
       </div>
+
+      {/* ---- 系统状态：数据库 / 采集 / AI / 待分析 / 最新简报 / 质量分布（全部真实接口） ---- */}
+      <SystemStatus />
 
       <div className="card p-3">
         <SectionTitle>AI 模型（OpenAI 兼容接口）</SectionTitle>

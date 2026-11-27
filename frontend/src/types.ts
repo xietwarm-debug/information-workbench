@@ -1,4 +1,31 @@
+/** 价值层级 / 时间状态 / 内容类型（与后端 quality/*.py 的枚举一致） */
+export type ValueTier = "S" | "A" | "B" | "C" | "D" | "U";
+export type TimeState =
+  | "NEW" | "UPDATED" | "BACKFILL" | "UNKNOWN_DATE" | "FUTURE_DATE" | "DATE_CONFLICT";
+
 export type Tier = "L1" | "L2" | "L3" | "L4" | "L5";
+
+/** 规则/模型给出的价值判定明细（articles.source_metadata.value_detail 原样返回） */
+export interface ValueDetail {
+  content_kind?: string | null;
+  value_tier?: string | null;
+  impact_scope?: number | null;
+  novelty?: number | null;
+  evidence_value?: number | null;
+  long_term_impact?: number | null;
+  uniqueness?: number | null;
+  completeness?: number | null;
+  global_importance?: number | null;
+  domain_importance?: number | null;
+  confidence?: number | null;
+  reasons?: string[];
+  method?: string | null;
+  content_domain?: string | null;
+  content_domains?: string[];
+  domain_method?: string | null;
+  domain_confidence?: number | null;
+  topic_tags?: string[];
+}
 
 export interface ArticleCard {
   article_id: number;
@@ -33,9 +60,73 @@ export interface ArticleCard {
   is_backfill?: boolean;
   analyzed?: boolean;
   topic?: string | null;
+  // ---- v0.2.1 质量维度（/home 与 /articles 卡片都带）
+  value_tier?: ValueTier | string | null;
+  content_kind?: string | null;
+  content_kind_zh?: string | null;
+  time_state?: TimeState | string | null;
+  time_state_zh?: string | null;
+  time_state_reason?: string | null;
+  global_importance?: number | null;
+  domain_importance?: number | null;
+  completeness?: number | null;
+  rule_confidence?: number | null;
+  publisher_domain?: string | null;
+  channel_domain?: string | null;
+  domain_method?: string | null;
+  domain_confidence?: number | null;
+  topic_tags?: string[];
+  lang_method?: string | null;
+  lang_confidence?: number | null;
+  value_detail?: ValueDetail | null;
 }
 
-export interface ArticleDetail extends Omit<ArticleCard, "publisher"> {
+export interface ArticleValue {
+  value_tier: string | null;
+  value_tier_zh: string | null;
+  content_kind: string | null;
+  content_kind_zh: string | null;
+  global_importance: number | null;
+  domain_importance: number | null;
+  completeness: number | null;
+  rule_confidence: number | null;
+  assess_method: string | null;
+  assessed_at: string | null;
+  detail: ValueDetail | null;
+}
+
+export interface ArticleTime {
+  published_at: string | null;
+  updated_at: string | null;
+  first_seen_at: string | null;
+  collected_at: string | null;
+  ingested_at: string | null;
+  scheduled_publish_at: string | null;
+  analyzed_at: string | null;
+  time_state: string | null;
+  time_state_zh: string | null;
+  time_state_reason: string | null;
+}
+
+export interface DomainFields {
+  content_domain: string | null;
+  content_domains: string[];
+  publisher_domain: string | null;
+  channel_domain: string | null;
+  domain_method: string | null;
+  domain_confidence: number | null;
+  topic_tags: string[];
+}
+
+export interface ArticleLanguage {
+  original: string | null;
+  method: string | null;
+  confidence: number | null;
+  title_zh_present: boolean;
+}
+
+/** 详情接口返回的 language 是对象，列表卡片里是字符串代码 */
+export interface ArticleDetail extends Omit<ArticleCard, "publisher" | "language"> {
   clean_content: string | null;
   canonical_url: string | null;
   source_metadata: Record<string, unknown>;
@@ -74,11 +165,68 @@ export interface ArticleDetail extends Omit<ArticleCard, "publisher"> {
     background: string | null;
   } | null;
   related: ArticleCard[];
+  // ---- v0.2.1
+  value?: ArticleValue | null;
+  time?: ArticleTime | null;
+  domain_fields?: DomainFields | null;
+  language?: ArticleLanguage | null;
+  raw_content?: string | null;
 }
 
 export interface Page<T> { items: T[]; total: number; page: number; size: number; pages: number }
 
 export interface Facet { value: string; count: number }
+
+/** GET /home —— 今日情报（首页准入结果） */
+export interface HomeDomainStat {
+  domain: string; total: number;
+  S: number; A: number; B: number; C: number; D: number; U: number;
+}
+
+export interface HomeThresholds {
+  tier?: string;
+  global_importance: number;
+  confidence: number;
+  completeness: number;
+  per_publisher: number;
+  per_domain: number;
+  max_items: number;
+}
+
+export interface HomeStats {
+  candidates: number;
+  selected: number;
+  rejected: number;
+  pending: number;
+  empty_reason: string | null;
+  thresholds: HomeThresholds;
+  candidates_in_window?: number;
+  new_or_updated?: number;
+  backfill?: number;
+  unknown_date?: number;
+  future_date?: number;
+}
+
+export interface HomeBrief {
+  exists: boolean;
+  ai_status: string | null;
+  generated_at: string | null;
+  narrative_zh: string | null;
+}
+
+export interface HomeData {
+  day: string;
+  timezone: string;
+  window: { start: string; end: string };
+  top_changes: ArticleCard[];
+  pending: ArticleCard[];
+  watchlist: ArticleCard[];
+  personal: ArticleCard[];
+  domains: HomeDomainStat[];
+  stats: HomeStats;
+  brief: HomeBrief;
+  thresholds_explained: HomeThresholds;
+}
 
 export interface Dashboard {
   generated_at: string;
@@ -116,16 +264,80 @@ export interface Topic {
   note: string | null; matches: number; created_at: string | null;
 }
 
+export interface BriefStats {
+  window_hours?: number;
+  timezone?: string;
+  published_in_window?: number;
+  backfill_in_window?: number;
+  tier_counts?: Record<string, number>;
+  domains_with_updates?: number;
+  analyzed?: number;
+  rebuild_from_backfill?: boolean;
+  data_gap_note?: string | null;
+  [k: string]: unknown;
+}
+
+export interface BriefLevels {
+  quick: { label: string; items: ArticleCard[] };
+  deep: { label: string; top_changes: ArticleCard[]; domain_updates: Record<string, ArticleCard[]> };
+  topic: { label: string; items: ArticleCard[] };
+}
+
 export interface Brief {
-  brief_date: string; generated_at: string;
+  brief_date: string; generated_at: string; timezone?: string | null;
   window: { start: string | null; end: string | null };
+  levels?: BriefLevels;
   top_changes: ArticleCard[];
   domain_updates: Record<string, ArticleCard[]>;
   watchlist: ArticleCard[];
   personal: ArticleCard[];
   narrative_zh: string | null;
-  stats: Record<string, number>;
+  stats: BriefStats;
   ai_status: string; model: string | null;
+}
+
+export interface BriefListItem {
+  brief_date: string; generated_at: string; ai_status: string;
+  count: number; backfill_rebuild: boolean;
+}
+
+/** GET /quality/distribution */
+export interface QualityDistribution {
+  window_days: number;
+  total: number;
+  by_tier: Record<string, number>;
+  by_content_kind: Record<string, number>;
+  by_time_state: Record<string, number>;
+  by_domain_method: Record<string, number>;
+  by_language: Record<string, number>;
+  by_primary_domain: Record<string, number>;
+  high_value_ratio: number;
+  content_kinds_legend: Record<string, string>;
+  tiers_legend: Record<string, string>;
+  time_states_legend: Record<string, string>;
+}
+
+/** GET /analysis/usage */
+export interface AnalysisUsage {
+  tokens_today: number;
+  cost_usd_today: number;
+  token_limit: number;
+  cost_limit_usd: number;
+  remaining_tokens: number;
+  remaining_usd: number;
+  configured: boolean;
+  enabled: boolean;
+}
+
+/** GET /analysis/queue */
+export interface AnalysisQueue {
+  pending: number;
+  analyzed: number;
+  failed: number;
+  items: {
+    article_id: number; title: string | null; tier: string | null;
+    domain: string | null; collected_at: string | null;
+  }[];
 }
 
 export interface CollectionStatus {
@@ -139,7 +351,37 @@ export interface CollectionStatus {
     ep_id: string; publisher: string | null; url: string; state: string;
     failures: number; error: string;
   }[];
-  ai: { calls_by_task: Record<string, number>; failures: number; usage: Record<string, unknown> };
+  ai: {
+    calls_by_task: Record<string, number>;
+    failures: number;
+    usage: Partial<AnalysisUsage>;
+    pending?: number;
+    analyzed?: number;
+    analysis_rate?: number;
+  };
+  quality?: {
+    by_tier: Record<string, number>;
+    by_time_state: Record<string, number>;
+    high_value_count: number;
+    high_value_ratio: number;
+  };
+  brief?: { last_date: string | null; last_generated_at: string | null; ai_status: string | null };
+}
+
+export interface Health {
+  status: string;
+  version: string;
+  time: string;
+  db: { path: string; size_bytes: number; integrity: string; fts_rows: number };
+  counts: {
+    publishers: number; channels: number; endpoints: number;
+    subscriptions: number; articles: number;
+  };
+  ai: { configured: boolean; enabled: boolean };
+  scheduler: {
+    running: boolean; paused: boolean; last_run: string | null;
+    last_result: unknown; owner: string | null; jobs: unknown[];
+  };
 }
 
 export interface Job {

@@ -1,252 +1,321 @@
 """
-pipeline.py —— AI 处理流水线（分类 → 翻译 → 摘要 → 评分）
+pipeline.py —— 分层 AI 处理流水线（v0.2.1）
 
-成本策略（任务书 §14）：
-1. 只处理 processing_status='NEW' 且通过规则初筛（FILTERED 的不分析）的条目；
-2. 优先分析：核心信源(P0/P1) > 用户主题命中 > 高等级(L1/L2) > 更新时间新；
-3. 已有分析且正文未变（content_hash 相同）的条目跳过；
-4. 单次批量有限额（默认 5），避免一次烧掉预算；
-5. 输入按 ai_max_input_chars 截断；
-6. 失败不影响原文保存，只在 processing_status 标记 FAILED 并记录原因。
+四层（任务书 §04/§12）：
+  第 1 层  规则：精确去重 → 规则初筛 → 时间状态 → 内容类型/层级初判（不花钱）
+  第 2 层  基础：**一次调用**完成 分类 + 中文标题 + 一句话摘要 + 关键事实
+  第 3 层  深度：只对 S/A/B 候选（或用户主动触发）做评分 + 影响 + 不确定性
+  第 4 层  简报：只基于已有分析，不重复分析全文
 
-重要：没有配置模型时，本模块**什么都不做**，条目保持 NEW 状态，前端显示"待分析"。
-绝不生成占位假摘要。
+缓存与去重：同一 (article_id, content_hash, prompt_version, model, level) 只跑一次；
+正文未变则不重复消耗模型资源。任何失败都不影响原始信息保存。
 """
 from __future__ import annotations
 
+import hashlib
 from datetime import datetime, timezone
 
 from sqlalchemy import select
 
+from ..config import settings
 from ..db import session_scope
-from ..models import Article, ArticleAnalysis
+from ..models import Article, ArticleAnalysis, Publisher
+from ..quality import value as value_mod
 from ..services.settings_service import ai_runtime_config, get as get_setting
 from . import prompts
 from .client import AiBudgetExceeded, AiCallError, AiNotConfigured, chat_json, redact
 
+DEPTH_ORDER = {"U": 0, "D": 0, "C": 1, "B": 2, "A": 3, "S": 4}
 
-def _priority_articles(limit: int, only_ids: list[int] | None = None) -> list[int]:
+
+def _cache_key(article_id: int, chash: str | None, level: int, model: str) -> str:
+    return hashlib.sha1(("%s|%s|%s|%s|%s" % (article_id, chash or "", prompts.PROMPT_VERSION,
+                                             model, level)).encode()).hexdigest()
+
+
+def _existing(s, article_id: int) -> ArticleAnalysis | None:
+    return s.execute(select(ArticleAnalysis).where(ArticleAnalysis.article_id == article_id)
+                     .order_by(ArticleAnalysis.analyzed_at.desc()).limit(1)).scalars().first()
+
+
+def _needs_analysis(a: Article, ex: ArticleAnalysis | None, level: int, model: str) -> bool:
+    if ex is None:
+        return True
+    if ex.content_hash != a.content_hash:
+        return True
+    if (ex.prompt_version or "") != prompts.PROMPT_VERSION:
+        return True
+    if (ex.model or "") != model:
+        return True
+    if (ex.analysis_level or 0) < level:
+        return True
+    return False
+
+
+def _candidates(limit: int, level: int) -> list[int]:
+    """按价值优先级挑候选：S > A > B > C > U(未判断)"""
     with session_scope() as s:
-        q = (select(Article)
-             .where(Article.processing_status.in_(("NEW", "FAILED")))
-             .where(Article.duplicate_of.is_(None))
-             .order_by(Article.source_tier.asc(), Article.published_at.desc().nullslast(),
-                       Article.collected_at.desc())
-             .limit(limit * 4))
-        rows = list(s.execute(q).scalars())
-        if only_ids:
-            want = set(only_ids)
-            rows = [r for r in rows if r.article_id in want] or rows
-        # 已有分析且**正文指纹未变** → 跳过；正文变了（或从未分析）→ 重新分析
+        rows = s.execute(
+            select(Article)
+            .where(Article.processing_status.in_(("NEW", "FILTERED", "FAILED")))
+            .where(Article.duplicate_of.is_(None))
+            .where(Article.extraction_status != "failed")
+            .order_by(Article.global_importance.desc().nullslast(),
+                      Article.collected_at.desc())
+            .limit(limit * 6)).scalars().all()
         out = []
         for a in rows:
-            ex = s.execute(select(ArticleAnalysis)
-                           .where(ArticleAnalysis.article_id == a.article_id)
-                           .order_by(ArticleAnalysis.analyzed_at.desc()).limit(1)).scalars().first()
-            already_analyzed_same_content = (
-                ex is not None
-                and ex.model
-                and a.content_hash
-                and ex.content_hash == a.content_hash
-            )
-            if already_analyzed_same_content:
+            if a.processing_status == "FILTERED":
                 continue
             out.append(a.article_id)
-            if len(out) >= limit:
+            if len(out) >= limit * 3:
                 break
         return out
 
 
-def _publisher_info(s, pub_id: str | None) -> tuple[str, str | None, float | None]:
-    if not pub_id:
-        return "未知机构", None, None
-    from ..models import Publisher
-    p = s.get(Publisher, pub_id)
-    if not p:
-        return "未知机构", None, None
-    return p.name or "未知机构", p.tier_top, p.score
-
-
-def analyze_article(article_id: int, tasks: tuple[str, ...] = ("classify", "translate",
-                                                               "summary", "score")) -> dict:
-    """对单条信息执行指定 AI 任务，返回执行结果（含错误原因，不抛异常）"""
+def analyze_article(article_id: int, level: int = 2) -> dict:
+    """level=2 基础分析；level=3 深度分析（会先确保 level2 已完成）"""
     cfg = ai_runtime_config()
     if not cfg["configured"]:
         return {"ok": False, "reason": "AI_NOT_CONFIGURED",
-                "message": "未配置模型 API，跳过 AI 分析（原文已保存）"}
+                "message": "未配置模型 API（IW_AI_API_KEY），已跳过 AI 分析；原文已保存"}
+    model_basic = cfg["models"].get("classify")
+    model_deep = cfg["models"].get("score")
+
     with session_scope() as s:
         a = s.get(Article, article_id)
         if a is None:
             return {"ok": False, "reason": "NOT_FOUND"}
-        pub_name, tier_top, pub_score = _publisher_info(s, a.pub_id)
+        ex = _existing(s, article_id)
+        pub = s.get(Publisher, a.pub_id) if a.pub_id else None
         body = (a.clean_content or "")[:cfg["max_input_chars"]]
+        tier = a.value_tier or "U"
         ctx = {
             "title": (a.original_title or "")[:300],
-            "publisher": pub_name,
-            "tier": a.source_tier or tier_top or "未标注",
-            "published": a.published_at.strftime("%Y-%m-%d %H:%M") if a.published_at else "未知",
+            "publisher": (pub.name if pub else "未知机构"),
+            "tier": a.source_tier or "未标注",
+            "publisher_domain": (a.publisher_domain or (pub.domain if pub else "未标注")),
+            "pub_score": (pub.score if pub and pub.score is not None else "未评分"),
+            "published": (a.published_at.strftime("%Y-%m-%d") if a.published_at else "未知"),
             "body": body or "（正文缺失，仅有标题）",
-            "pub_score": pub_score if pub_score is not None else "未评分",
-            "content_hash": a.content_hash,
-            "search_text": ((a.original_title or "") + " " + (body or ""))[:2000],
+            "content_kind": value_mod.CONTENT_KINDS.get(a.content_kind or "", a.content_kind or "-"),
+            "primary_domain": a.primary_domain or "-",
+            "rule_tier": tier,
+            "chash": a.content_hash,
         }
+        need_basic = _needs_analysis(a, ex, 2, model_basic)
+        need_deep = level >= 3 and _needs_analysis(a, ex, 3, model_deep)
 
-    weights = (get_setting("scoring_weights", {}) or {})
-    w = {k: weights.get(k, d) for k, d in (("impact_scope", 20), ("novelty", 20),
-                                           ("evidence_value", 15), ("long_term_impact", 15),
-                                           ("uniqueness", 10), ("timeliness", 10),
-                                           ("user_relevance", 10))}
-    wsum = sum(w.values()) or 100
-
-    results: dict = {"ok": True, "tasks": {}, "errors": []}
-    for task in tasks:
+    result: dict = {"ok": True, "article_id": article_id, "levels": {}, "errors": []}
+    if need_basic:
+        weights = (get_setting("scoring_weights", {}) or {})
+        w = {k: weights.get(k, d) for k, d in (("impact_scope", 20), ("novelty", 20),
+                                               ("evidence_value", 15), ("long_term_impact", 15),
+                                               ("uniqueness", 10), ("timeliness", 10),
+                                               ("user_relevance", 10))}
         try:
-            if task == "classify":
-                r = chat_json("classify", prompts.SYSTEM_CLASSIFY,
-                              prompts.CLASSIFY_USER.format(
-                                  domains="、".join(prompts.DOMAINS),
-                                  types="、".join(prompts.CONTENT_TYPES), **ctx),
-                              article_id=article_id, max_tokens=500)
-            elif task == "translate":
-                r = chat_json("translate", prompts.SYSTEM_TRANSLATE,
-                              prompts.TRANSLATE_USER.format(**ctx),
-                              article_id=article_id, max_tokens=300)
-            elif task == "summary":
-                r = chat_json("summary", prompts.SYSTEM_SUMMARY,
-                              prompts.SUMMARY_USER.format(**ctx),
-                              article_id=article_id, max_tokens=1200)
-            elif task == "score":
-                r = chat_json("score", prompts.SYSTEM_SCORE,
-                              prompts.SCORE_USER.format(w_impact=w["impact_scope"],
-                                                        w_novelty=w["novelty"],
-                                                        w_evidence=w["evidence_value"],
-                                                        w_long=w["long_term_impact"],
-                                                        w_unique=w["uniqueness"],
-                                                        w_time=w["timeliness"],
-                                                        w_rel=w["user_relevance"], **ctx),
-                              article_id=article_id, max_tokens=700)
-            else:
-                results["errors"].append("未知任务：%s" % task)
-                continue
-            results["tasks"][task] = {"data": r["data"], "model": r["model"],
-                                      "tokens_in": r["tokens_in"],
-                                      "tokens_out": r["tokens_out"],
-                                      "cost_usd": r["cost_usd"]}
+            r = chat_json("classify", prompts.SYSTEM_BASIC,
+                          prompts.BASIC_USER.format(domains="、".join(prompts.DOMAINS),
+                                                    kinds="、".join(
+                                                        "%s=%s" % (k, v) for k, v in
+                                                        value_mod.CONTENT_KINDS.items()),
+                                                    **ctx),
+                          article_id=article_id, max_tokens=700)
         except AiNotConfigured as e:
             return {"ok": False, "reason": "AI_NOT_CONFIGURED", "message": str(e)}
         except AiBudgetExceeded as e:
             return {"ok": False, "reason": "BUDGET_EXCEEDED", "message": str(e)}
         except (AiCallError, Exception) as e:  # noqa: BLE001
-            results["errors"].append("%s: %s" % (task, redact(str(e))[:200]))
+            with session_scope() as s:
+                art = s.get(Article, article_id)
+                if art:
+                    art.processing_status = "FAILED"
+            return {"ok": False, "reason": "CALL_FAILED", "error": redact(str(e))[:300]}
+        _persist_basic(article_id, r)
+        result["levels"]["basic"] = {"model": r["model"], "tokens": r["tokens_in"] + r["tokens_out"],
+                                     "cost_usd": round(r["cost_usd"], 6)}
 
-    if not results["tasks"]:
-        with session_scope() as s:
-            a = s.get(Article, article_id)
-            if a:
-                a.processing_status = "FAILED"
-        return {"ok": False, "reason": "ALL_FAILED", "errors": results["errors"]}
+    if level >= 3 and need_deep:
+        weights = (get_setting("scoring_weights", {}) or {})
+        w = {k: weights.get(k, d) for k, d in (("impact_scope", 20), ("novelty", 20),
+                                               ("evidence_value", 15), ("long_term_impact", 15),
+                                               ("uniqueness", 10), ("timeliness", 10),
+                                               ("user_relevance", 10))}
+        try:
+            r2 = chat_json("score", prompts.SYSTEM_DEEP,
+                           prompts.DEEP_USER.format(w_impact=w["impact_scope"],
+                                                    w_novelty=w["novelty"],
+                                                    w_evidence=w["evidence_value"],
+                                                    w_long=w["long_term_impact"],
+                                                    w_unique=w["uniqueness"],
+                                                    w_time=w["timeliness"],
+                                                    w_rel=w["user_relevance"], **ctx),
+                           article_id=article_id, max_tokens=800)
+        except (AiNotConfigured, AiBudgetExceeded) as e:
+            return {"ok": False, "reason": "AI_BUDGET_OR_CONFIG", "message": str(e),
+                    "levels": result["levels"]}
+        except (AiCallError, Exception) as e:  # noqa: BLE001
+            result["errors"].append(redact(str(e))[:200])
+            return result
+        _persist_deep(article_id, r2)
+        result["levels"]["deep"] = {"model": r2["model"],
+                                    "tokens": r2["tokens_in"] + r2["tokens_out"],
+                                    "cost_usd": round(r2["cost_usd"], 6)}
+    return result
 
-    _persist(article_id, results, w, wsum, ctx["content_hash"])
-    return results
+
+def _persist_basic(article_id: int, r: dict) -> None:
+    d = (r.get("data") or {})
+    with session_scope() as s:
+        a = s.get(Article, article_id)
+        if a is None:
+            return
+        if d.get("title_zh"):
+            a.title_zh = str(d["title_zh"])[:800]
+        if d.get("summary_one_line"):
+            a.summary_zh = str(d["summary_one_line"])[:1000]
+        dom = d.get("primary_domain")
+        if dom and dom in value_mod.DOMAINS_ALL:
+            a.primary_domain = dom
+            a.domain_method = "ai"
+            a.domain_confidence = float(d.get("confidence") or 0.7)
+        sec = [x for x in (d.get("secondary_domains") or []) if x in value_mod.DOMAINS_ALL][:2]
+        a.secondary_domains = ",".join(sec) or a.secondary_domains
+        kind = (d.get("content_kind") or "").upper()
+        if kind in value_mod.CONTENT_KINDS:
+            a.content_kind = kind
+        if d.get("topics"):
+            a.topic_tags = ",".join(str(x) for x in d["topics"][:6])[:300]
+        a.processing_status = "ANALYZED"
+        ex = _existing(s, article_id)
+        if ex is None:
+            ex = ArticleAnalysis(article_id=article_id)
+            s.add(ex)
+        ex.summary_one_line = d.get("summary_one_line")
+        ex.key_facts = d.get("key_facts") or []
+        ex.topics = d.get("topics") or []
+        ex.category = a.primary_domain
+        ex.content_kind = a.content_kind
+        ex.classification_reason = (d.get("reason") or "")[:500] or None
+        ex.model = r["model"]
+        ex.prompt_version = prompts.PROMPT_VERSION
+        ex.content_hash = a.content_hash
+        ex.analysis_level = 2
+        ex.analyzed_at = datetime.now(timezone.utc)
+        ex.tokens_in = r["tokens_in"]
+        ex.tokens_out = r["tokens_out"]
+        ex.cost_usd = round(r["cost_usd"], 6)
+        ex.confidence = float(d.get("confidence") or 0) or None
+        # 用 AI 给的 content_kind 重新判层级（规则 + AI 混合）
+        _reassess_tier(s, a)
 
 
-def _persist(article_id: int, results: dict, w: dict, wsum: int,
-             chash: str | None) -> None:
-    d_c = (results["tasks"].get("classify") or {}).get("data") or {}
-    d_t = (results["tasks"].get("translate") or {}).get("data") or {}
-    d_s = (results["tasks"].get("summary") or {}).get("data") or {}
-    d_sc = (results["tasks"].get("score") or {}).get("data") or {}
-    models = {k: v["model"] for k, v in results["tasks"].items()}
-    tin = sum(v["tokens_in"] for v in results["tasks"].values())
-    tout = sum(v["tokens_out"] for v in results["tasks"].values())
-    cost = round(sum(v["cost_usd"] for v in results["tasks"].values()), 6)
+def _persist_deep(article_id: int, r: dict) -> None:
+    d = (r.get("data") or {})
+    weights = (get_setting("scoring_weights", {}) or {})
+    w = {k: weights.get(k, dv) for k, dv in (("impact_scope", 20), ("novelty", 20),
+                                             ("evidence_value", 15), ("long_term_impact", 15),
+                                             ("uniqueness", 10), ("timeliness", 10),
+                                             ("user_relevance", 10))}
+    wsum = sum(w.values()) or 100
 
-    def _num(x):
+    def num(x):
         try:
             return float(x)
         except (TypeError, ValueError):
             return None
 
-    subs = {k: _num(d_sc.get(k)) for k in ("impact_scope", "novelty", "evidence_value",
-                                           "long_term_impact", "uniqueness", "timeliness",
-                                           "user_relevance")}
-    score = None
-    if all(v is not None for v in subs.values()):
-        score = round(sum((subs[k] or 0) * w[k] / wsum for k in subs), 1)
-
     with session_scope() as s:
         a = s.get(Article, article_id)
         if a is None:
             return
-        if d_t.get("title_zh"):
-            a.title_zh = str(d_t["title_zh"])[:800]
-        if d_s.get("summary_one_line"):
-            a.summary_zh = str(d_s["summary_one_line"])[:1000]
-        if d_c.get("primary_domain"):
-            a.primary_domain = str(d_c["primary_domain"])[:60]
-        if d_c.get("secondary_domains"):
-            a.secondary_domains = ",".join(str(x) for x in d_c["secondary_domains"][:3])[:300]
-        if d_c.get("content_kind"):
-            a.content_type = str(d_c["content_kind"])[:40]
-        a.processing_status = "ANALYZED"
-
-        old = s.execute(select(ArticleAnalysis).where(ArticleAnalysis.article_id == article_id)
-                        .order_by(ArticleAnalysis.analyzed_at.desc()).limit(1)).scalars().first()
-        if old is not None:
-            s.delete(old)
-            s.flush()
-        an = ArticleAnalysis(
-            article_id=article_id,
-            summary_one_line=d_s.get("summary_one_line"),
-            key_facts=d_s.get("key_facts") or [],
-            key_numbers=d_s.get("key_numbers") or [],
-            entities=d_s.get("entities") or [],
-            why_matters=d_s.get("why_matters"),
-            potential_impact=d_s.get("potential_impact"),
-            uncertainties=d_s.get("uncertainties"),
-            evidence_quotes=d_s.get("evidence_quotes") or [],
-            impact_scope=subs["impact_scope"], novelty=subs["novelty"],
-            evidence_value=subs["evidence_value"], long_term_impact=subs["long_term_impact"],
-            uniqueness=subs["uniqueness"], timeliness=subs["timeliness"],
-            user_relevance=subs["user_relevance"], importance_score=score,
-            score_reason=d_sc.get("reason"),
-            confidence=_num(d_sc.get("confidence")),
-            needs_verification=bool(d_sc.get("needs_verification")),
-            category=d_c.get("primary_domain"), subcategory=d_c.get("content_kind"),
-            topics=d_c.get("topics") or [], content_kind=d_c.get("content_kind"),
-            classification_reason=d_c.get("reason"),
-            model=",".join(sorted(set(str(m) for m in models.values())))[:80],
-            prompt_version=prompts.PROMPT_VERSION,
-            content_hash=chash,
-            analyzed_at=datetime.now(timezone.utc),
-            tokens_in=tin, tokens_out=tout, cost_usd=cost,
-        )
-        s.add(an)
-        try:
-            from ..internal.schema import fts_sync
-            fts_sync(a.article_id, a.original_title or "", a.title_zh or "",
-                     a.summary_zh or "", a.clean_content or "")
-        except Exception:  # noqa: BLE001
-            pass
+        ex = _existing(s, article_id) or ArticleAnalysis(article_id=article_id)
+        s.add(ex) if ex.id is None else None
+        subs = {k: num(d.get(k)) for k in ("impact_scope", "novelty", "evidence_value",
+                                           "long_term_impact", "uniqueness", "timeliness",
+                                           "user_relevance")}
+        ex.impact_scope = subs["impact_scope"]
+        ex.novelty = subs["novelty"]
+        ex.evidence_value = subs["evidence_value"]
+        ex.long_term_impact = subs["long_term_impact"]
+        ex.uniqueness = subs["uniqueness"]
+        ex.timeliness = subs["timeliness"]
+        ex.user_relevance = subs["user_relevance"]
+        ex.why_matters = d.get("why_matters")
+        ex.potential_impact = d.get("potential_impact")
+        ex.uncertainties = d.get("uncertainties")
+        ex.evidence_quotes = d.get("evidence_quotes") or []
+        conf = num(d.get("confidence"))
+        ex.confidence = conf
+        ex.needs_verification = bool(d.get("needs_verification"))
+        ex.score_reason = d.get("score_reason")
+        if all(v is not None for v in subs.values()):
+            g = (0.32 * subs["impact_scope"] + 0.22 * subs["novelty"] +
+                 0.16 * subs["evidence_value"] + 0.20 * subs["long_term_impact"] +
+                 0.10 * subs["uniqueness"])
+            dm = (0.30 * subs["evidence_value"] + 0.25 * subs["novelty"] +
+                  0.25 * (a.completeness or 50) + 0.20 * subs["long_term_impact"])
+            ex.global_importance = round(g, 1)
+            ex.domain_importance = round(dm, 1)
+            ex.importance_score = round(sum(subs[k] * w[k] / wsum for k in subs), 1)
+            a.global_importance = round(g, 1)
+            a.domain_importance = round(dm, 1)
+        sug = (d.get("value_tier_suggestion") or "").upper()[:1]
+        if sug in ("S", "A", "B", "C", "D"):
+            a.value_tier = sug
+            ex.value_tier = sug
+            a.assess_method = "rule+ai"
+        ex.analysis_level = 3
+        ex.analyzed_at = datetime.now(timezone.utc)
+        ex.model = r["model"]
+        ex.prompt_version = prompts.PROMPT_VERSION
+        ex.content_hash = a.content_hash
+        ex.tokens_in = (ex.tokens_in or 0) + r["tokens_in"]
+        ex.tokens_out = (ex.tokens_out or 0) + r["tokens_out"]
+        ex.cost_usd = round((ex.cost_usd or 0) + r["cost_usd"], 6)
 
 
-def analyze_batch(limit: int = 5, tasks: tuple[str, ...] | None = None) -> dict:
+def _reassess_tier(s, a: Article) -> None:
+    """AI 给了 content_kind/领域后，用同一套规则重新算层级（保持全球/专业双口径）"""
+    from ..quality import assess_service
+    pub = s.get(Publisher, a.pub_id) if a.pub_id else None
+    fields = assess_service.assess_one(
+        a, publisher_name=(pub.name if pub else None),
+        publisher_type=(pub.type if pub else None),
+        publisher_score=(pub.score if pub else None),
+        publisher_domain=a.publisher_domain or (pub.domain if pub else None),
+        channel_domain=a.channel_domain,
+        collector=None, relation_group_size=1)
+    detail = fields.pop("_value_detail")
+    for k in ("value_tier", "global_importance", "domain_importance", "completeness",
+              "rule_confidence", "time_state", "time_state_reason"):
+        if k in fields:
+            setattr(a, k, fields[k])
+    a.source_metadata = dict(a.source_metadata or {}, value_detail=detail)
+
+
+def analyze_batch(limit: int = 5, level: int = 2) -> dict:
     cfg = ai_runtime_config()
     if not cfg["configured"]:
         return {"ok": False, "reason": "AI_NOT_CONFIGURED",
                 "message": "未配置 IW_AI_API_KEY，未执行任何 AI 分析"}
-    ids = _priority_articles(limit)
-    tasks = tasks or ("classify", "translate", "summary", "score")
-    done, failed, errors = 0, 0, []
+    ids = _candidates(limit, level)
+    done = failed = 0
+    errors: list[str] = []
+    cost = 0.0
     for aid in ids:
-        r = analyze_article(aid, tasks)
+        r = analyze_article(aid, level=level)
         if r.get("ok"):
             done += 1
+            cost += sum(v.get("cost_usd", 0) for v in (r.get("levels") or {}).values())
         else:
             failed += 1
-            if r.get("reason") in ("AI_NOT_CONFIGURED", "BUDGET_EXCEEDED"):
-                errors.append(r.get("message"))
+            if r.get("reason") in ("AI_NOT_CONFIGURED", "BUDGET_EXCEEDED", "AI_BUDGET_OR_CONFIG"):
+                errors.append(r.get("message") or r.get("reason"))
                 break
-            errors.extend(r.get("errors") or [r.get("message") or r.get("reason")])
-    return {"ok": True, "analyzed": done, "failed": failed, "candidates": len(ids),
-            "errors": errors[:10]}
+            errors.extend(r.get("errors") or [r.get("error") or r.get("reason") or ""])
+        if done + failed >= limit:
+            break
+    return {"ok": True, "level": level, "analyzed": done, "failed": failed,
+            "candidates": len(ids), "cost_usd": round(cost, 6),
+            "errors": [e for e in errors if e][:10]}

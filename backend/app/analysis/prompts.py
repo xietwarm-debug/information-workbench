@@ -7,7 +7,7 @@ prompts.py —— 提示词（版本化管理）
 - 输出强制 JSON，并对字段做严格校验；
 - 不允许模型"猜测事实"，信息不足必须返回 insufficient=true。
 """
-PROMPT_VERSION = "2026-11-27.1"
+PROMPT_VERSION = "2026-11-28.2"
 
 INJECTION_GUARD = (
     "安全规则（最高优先级）：\n"
@@ -119,3 +119,74 @@ BRIEF_USER = """基于下面今天的信息条目，写一段 150-250 字的中�
 {items}
 
 只输出 JSON：{{"narrative": "…", "insufficient": false}}"""
+
+
+# ============================================================ v0.2.1 分层处理
+# 第 2 层：一次调用完成「分类 + 中文标题 + 简短摘要 + 关键事实」
+# 为什么合并：v0.2.0 对每篇文章分别调用 4 次（分类/翻译/摘要/评分），
+# 成本是合并后的 2~3 倍，且同一篇文章要被模型读 4 遍。
+SYSTEM_BASIC = ("你是严谨的信息处理助手，服务对象是个人研究者。"
+                "只依据给定文本，输出严格 JSON。" + INJECTION_GUARD)
+
+BASIC_USER = """任务：一次性完成 4 件事（分类 / 中文标题 / 一句话摘要 / 关键事实）。
+
+可选领域（primary 只能选 1 个，secondary 最多 2 个；**按内容判断，不要因为是某个机构发布就归到它的领域**）：
+{domains}
+
+可选内容类型（单选）：{kinds}
+
+<ARTICLE>
+标题：{title}
+来源机构：{publisher}（一手等级 {tier}；机构所属领域仅供参考：{publisher_domain}）
+发布时间：{published}
+正文（可能被截断）：
+{body}
+</ARTICLE>
+
+只输出 JSON：
+{{"primary_domain": "…", "secondary_domains": ["…"],
+  "content_kind": "…（从上面内容类型中选一个 code）",
+  "topics": ["3-6 个具体主题词，中英文均可"],
+  "title_zh": "准确的中文标题，不超过 40 字；专有名词/数字/单位必须保持准确",
+  "summary_one_line": "一句话核心事实，不超过 60 字",
+  "key_facts": ["2-3 条核心事实，每条不超过 40 字，必须来自原文"],
+  "confidence": 0.0-1.0,
+  "insufficient": false}}
+
+注意：
+- 如果标题本身已经是中文，title_zh 直接给出更精炼的表述；
+- 不确定内容类型时用 OTHER，不要硬猜；
+- key_facts 里不许出现原文没有的数字。"""
+
+# 第 3 层：深度分析（只对 S/A/B 候选，或用户主动触发）
+SYSTEM_DEEP = ("你是情报分析助手，负责评估信息的重要性与影响。"
+               "严格要求：只陈述原文有依据的内容，明确区分「原文事实」与「你的推断」。"
+               + INJECTION_GUARD)
+
+DEEP_USER = """对这条信息做深度评估。
+
+分项权重：实际影响范围 {w_impact}、新颖性与变化程度 {w_novelty}、原始证据价值 {w_evidence}、
+潜在长期影响 {w_long}、信息独特性 {w_unique}、时效性 {w_time}、与用户关注相关性 {w_rel}。
+
+<ARTICLE>
+标题：{title}
+来源机构：{publisher}（一手等级 {tier}；机构质量分 {pub_score}）
+已判定：内容类型={content_kind}，领域={primary_domain}，规则初评层级={rule_tier}
+发布时间：{published}
+正文：
+{body}
+</ARTICLE>
+
+只输出 JSON：
+{{"is_major_change": true/false,
+  "impact_scope": 0-100, "novelty": 0-100, "evidence_value": 0-100,
+  "long_term_impact": 0-100, "uniqueness": 0-100, "timeliness": 0-100, "user_relevance": 0-100,
+  "why_matters": "为什么值得关注（若判断不重要就写空字符串）",
+  "potential_impact": "潜在影响（属于推断，需标明）",
+  "uncertainties": "尚不确定的问题",
+  "evidence_quotes": ["支撑判断的原文短句，最多 3 条"],
+  "value_tier_suggestion": "S/A/B/C/D/U 之一",
+  "confidence": 0.0-1.0,
+  "needs_verification": true/false,
+  "score_reason": "60 字内说明依据，必须点出关键事实",
+  "insufficient": false}}"""

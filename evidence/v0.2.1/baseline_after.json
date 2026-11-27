@@ -1,0 +1,270 @@
+{
+ "label": "after",
+ "generated_at": "2026-11-27T15:46:39.003910+00:00",
+ "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+ "scale": {
+  "publishers": 1170,
+  "channels": 2830,
+  "endpoints": 2983,
+  "subscriptions_total": 71,
+  "subscriptions_enabled": 67,
+  "articles": 1522,
+  "analyzed": 0,
+  "topics": 0,
+  "briefs": 1,
+  "subscriptions_by_collector": {
+   "api": 5,
+   "html": 6,
+   "rss": 56
+  }
+ },
+ "endpoint_states": {
+  "NOT_VERIFIED": 2910,
+  "OK": 48,
+  "EMPTY": 19,
+  "NETWORK_ERROR": 3,
+  "ADAPTER_NEEDED": 2,
+  "PARSE_ERROR": 1
+ },
+ "phase1_status_of_subscribed": {
+  "VERIFIED_ACTIVE": 64,
+  "VERIFIED_MANUAL": 6,
+  "VERIFIED_LOW_FREQUENCY": 1
+ },
+ "jobs": {
+  "EMPTY": 35,
+  "FAILED": 12,
+  "SKIPPED": 10,
+  "SUCCESS": 113
+ },
+ "jobs_error_types": {
+  "ADAPTER": 4,
+  "PARSE": 2,
+  "INTERNAL": 2,
+  "HTTP": 2,
+  "DNS": 2
+ },
+ "extraction": {
+  "by_status": {
+   "failed": 292,
+   "ok": 684,
+   "partial": 546
+  },
+  "full_text_rate": 44.9,
+  "partial_rate": 35.9,
+  "failed_rate": 19.2,
+  "avg_chars_ok": 5367.9,
+  "raw_content_present": 125
+ },
+ "language": {
+  "distribution": {
+   "en": 1243,
+   "UNKNOWN": 160,
+   "fr": 57,
+   "ja": 51,
+   "es": 6,
+   "pt": 2,
+   "el": 2,
+   "zh": 1
+  },
+  "non_english": 119,
+  "unknown": 160,
+  "lang_method_recorded": "original_language 只有单一字段（无 detection method/conf）"
+ },
+ "dates": {
+  "published_null": 77,
+  "published_future": 14,
+  "published_before_2026": 157,
+  "published_equals_collected": 0,
+  "published_within_24h": 170,
+  "rates": {
+   "null": 5.1,
+   "future": 0.9,
+   "before_2026": 10.3
+  },
+  "has_time_state_field": false
+ },
+ "domains": {
+  "article_by_domain": {
+   "信息技术与人工智能": 743,
+   "经济、金融与资本市场": 169,
+   "政治、政策与法律": 135,
+   "数学与基础科学": 104,
+   "能源、资源与生态环境": 88,
+   "工程、制造与基础设施": 83,
+   "国际关系与地缘政治": 65,
+   "生命科学与医疗健康": 44,
+   "商业、产业与企业动态": 29,
+   "教育与社会发展": 22,
+   "人口与社会趋势": 22,
+   "人文、历史与文化": 18
+  },
+  "domains_with_articles": 12,
+  "domains_without_articles": [],
+  "publisher_by_domain": {
+   "政治、政策与法律": 131,
+   "生命科学与医疗健康": 119,
+   "国际关系与地缘政治": 114,
+   "数学与基础科学": 108,
+   "信息技术与人工智能": 104,
+   "工程、制造与基础设施": 96,
+   "人文、历史与文化": 93,
+   "能源、资源与生态环境": 91,
+   "经济、金融与资本市场": 88,
+   "教育与社会发展": 83,
+   "人口与社会趋势": 80,
+   "商业、产业与企业动态": 63
+  }
+ },
+ "classification": {
+  "articles": 1522,
+  "domain_equals_publisher_domain": 879,
+  "inheritance_rate": 57.8,
+  "note": "v0.2.0 的文章 primary_domain 直接取自渠道/机构领域，未做内容分类"
+ },
+ "homepage_current": {
+  "algorithm": "v0.2.0：/dashboard 的 recent 按 collected_at 排序；top_importance 需要 AI 分析（当前 0 条）",
+  "top10_preview": [
+   {
+    "article_id": 1522,
+    "original_title": "Boron doped diamond particles imprinting strategy for modification of 3D-printed electrodes",
+    "source_tier": "L1",
+    "primary_domain": "数学与基础科学",
+    "published_at": "2026-11-27 15:42:48.000000",
+    "publisher": "DataCite"
+   },
+   {
+    "article_id": 1521,
+    "original_title": "AlphaFold 3 Structure Predictions for the SOLO1 Study",
+    "source_tier": "L1",
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-27 15:42:49.000000",
+    "publisher": "DataCite"
+   },
+   {
+    "article_id": 1520,
+    "original_title": "Data for: What is the real Lepidochrysops anerius (Hulstaert, 1924) (Papilionoidea: Lycaenidae: Polyommatinae)?",
+    "source_tier": "L1",
+    "primary_domain": "人文、历史与文化",
+    "published_at": "2026-11-27 15:42:51.000000",
+    "publisher": "DataCite"
+   },
+   {
+    "article_id": 1519,
+    "original_title": "1981-09-27_28_Séismes de COARRAZE-64",
+    "source_tier": "L1",
+    "primary_domain": "人口与社会趋势",
+    "published_at": "2026-11-27 15:42:54.000000",
+    "publisher": "DataCite"
+   },
+   {
+    "article_id": 1514,
+    "original_title": "Ornithogalum L.",
+    "source_tier": "L1",
+    "primary_domain": "数学与基础科学",
+    "published_at": "2019-12-31 00:00:00.000000",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1513,
+    "original_title": "ZULFIYA SHE'RIYATIDA VAFO VA MUHABBAT TALQINI",
+    "source_tier": "L1",
+    "primary_domain": "能源、资源与生态环境",
+    "published_at": "2026-11-27 00:00:00.000000",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1512,
+    "original_title": "Educação dos povos Guarani, território e identidade: análise bibliométrica da produção científica sob perspectiva decolonial",
+    "source_tier": "L1",
+    "primary_domain": "信息技术与人工智能",
+    "published_at": "2026-11-27 00:00:00.000000",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1511,
+    "original_title": "Ornithogalum boucheanum Asch.",
+    "source_tier": "L1",
+    "primary_domain": "数学与基础科学",
+    "published_at": "2019-12-31 00:00:00.000000",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1510,
+    "original_title": "Data for: Does the Leading Hazard Hold? A Weighted-Maximum Multi-Hazard Index with a Stability Test, Demonstrated on 44 Heritage Locations on Mount Hymettus, Athens",
+    "source_tier": "L1",
+    "primary_domain": "信息技术与人工智能",
+    "published_at": "2026-11-27 00:00:00.000000",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1509,
+    "original_title": "Ornithogalum nutans L.",
+    "source_tier": "L1",
+    "primary_domain": "数学与基础科学",
+    "published_at": "2019-12-31 00:00:00.000000",
+    "publisher": "Zenodo"
+   }
+  ],
+  "research_like_share": 40.0
+ },
+ "content_type": {
+  "rss": 1308,
+  "研究成果": 126,
+  "数据统计": 37,
+  "政策文件": 30,
+  "监管公告": 13,
+  "新闻发布": 8
+ },
+ "schema": {
+  "articles_has_value_tier": true,
+  "articles_has_time_state": true,
+  "articles_has_content_kind": false,
+  "articles_columns": [
+   "article_id",
+   "assess_method",
+   "assessed_at",
+   "canonical_url",
+   "ch_id",
+   "channel_domain",
+   "clean_content",
+   "collected_at",
+   "completeness",
+   "content_hash",
+   "content_kind",
+   "content_type",
+   "discovered_at",
+   "domain_confidence",
+   "domain_importance",
+   "domain_method",
+   "duplicate_of",
+   "ep_id",
+   "extraction_status",
+   "global_importance",
+   "lang_confidence",
+   "lang_method",
+   "original_language",
+   "original_title",
+   "original_url",
+   "primary_domain",
+   "processing_status",
+   "pub_id",
+   "published_at",
+   "publisher_domain",
+   "raw_content",
+   "relation_group",
+   "rule_confidence",
+   "scheduled_publish_at",
+   "secondary_domains",
+   "source_metadata",
+   "source_tier",
+   "summary_zh",
+   "time_state",
+   "time_state_reason",
+   "title_zh",
+   "topic_tags",
+   "updated_at",
+   "value_tier"
+  ]
+ }
+}

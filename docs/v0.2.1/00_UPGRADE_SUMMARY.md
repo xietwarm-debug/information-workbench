@@ -18,6 +18,15 @@
 
 ## 2. 关键数字（全部真实、可复跑）
 
+> **统计时点说明**：本文数字取自 2026-11-27 23:5x ~ 2026-11-28 00:15 的数据库快照。
+> 期间又跑了一轮真实采集（+40 条），因此最新全库为 **1 575 条**：
+> 层级 `A 58 · B 539 · C 667 · D 4 · U 307 · S 0`；内容类型
+> `OTHER 952 · PAPER 166 · ROUTINE 130 · DATASET 115 · TECH_RELEASE 81 · ECON_DATA 54 ·
+> POLICY 35 · BUSINESS 28 · EVENT_PROMO 6 · SCIENCE 5 · MARKETING 2 · MAJOR_EVENT 1`；
+> 时间状态 `BACKFILL 1 106 · NEW 320 · UPDATED 54 · UNKNOWN_DATE 81 · FUTURE_DATE 14`。
+> 比例类指标（准确率/提取率）不随这 40 条显著变化；**引用时以各文档标注的 n 为准**。
+
+
 | 指标 | v0.2.0 | v0.2.1 | 出处 |
 |---|---|---|---|
 | 文章总数 | 1 449 | **1 535** | `baseline_after.json` |

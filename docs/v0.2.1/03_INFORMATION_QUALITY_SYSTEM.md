@@ -52,6 +52,15 @@
 > 现在 3/4 的文章领域由内容决定，且每条都记录判定方式与置信度 —— 不会再出现
 > "MIT 的医学论文被算作教育"这种系统性错误（测试 `test_domain_from_content_not_publisher` 覆盖）。
 
+
+> **统计时点说明**：本文数字取自 2026-11-27 23:5x ~ 2026-11-28 00:15 的数据库快照。
+> 期间又跑了一轮真实采集（+40 条），因此最新全库为 **1 575 条**：
+> 层级 `A 58 · B 539 · C 667 · D 4 · U 307 · S 0`；内容类型
+> `OTHER 952 · PAPER 166 · ROUTINE 130 · DATASET 115 · TECH_RELEASE 81 · ECON_DATA 54 ·
+> POLICY 35 · BUSINESS 28 · EVENT_PROMO 6 · SCIENCE 5 · MARKETING 2 · MAJOR_EVENT 1`；
+> 时间状态 `BACKFILL 1 106 · NEW 320 · UPDATED 54 · UNKNOWN_DATE 81 · FUTURE_DATE 14`。
+> 比例类指标（准确率/提取率）不随这 40 条显著变化；**引用时以各文档标注的 n 为准**。
+
 ## 2. 价值分层 S/A/B/C/D/U
 
 | 层 | 含义 | 硬门槛（同时满足） |

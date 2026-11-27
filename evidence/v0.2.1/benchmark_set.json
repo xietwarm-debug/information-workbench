@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T23:47:54+08:00",
+ "generated_at": "2026-11-27T23:48:18+08:00",
  "n": 200,
  "db": "data/runtime/workbench.db",
  "sampling": {
@@ -122,7 +122,7 @@
    "正文缺失(extraction_status=failed)": 28,
    "极短正文(<200字)": 36,
    "空正文(0字)": 27,
-   "跨领域(secondary_domains≥2)": 9,
+   "跨领域(secondary_domains≥2)": 10,
    "重复组(relation_group非空)": 4,
    "duplicate_of非空": 10
   },

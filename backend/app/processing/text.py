@@ -213,6 +213,27 @@ def strip_boilerplate(text: str) -> str:
     return out.strip()
 
 
+METADATA_LINE_RE = re.compile(
+    r"^(\d{4}\s*[-:/]\s*\d{1,2}|year\s*:|published\s*:|cite\b|download\b|view\b|"
+    r"submitted on|last (modification|updated)|doi\s*:|authors?\s*[/:]|creators?\b|"
+    r"license\b|issn\b|isbn\b|volume\s+\d|vol\.\s*\d|pp\.\s*\d|citation\s*:|"
+    r"keywords?\s*:|tags?\s*:|categories\s*:|share\b|permalink|print\b)", re.I)
+
+
+def metadata_heavy(text: str) -> tuple[bool, float]:
+    """正文是否其实是"论文/数据集落地页的元数据"（Year/Cite/Download/Submitted on…）。
+
+    这类文本长度常常刚过 200 字但并没有真正的正文，必须判 partial 而不是 ok。
+    """
+    lines = [ln.strip() for ln in (text or "").split("\n") if ln.strip()]
+    if not lines:
+        return False, 0.0
+    hit_chars = sum(len(ln) for ln in lines if len(ln) <= 120 and METADATA_LINE_RE.search(ln))
+    share = hit_chars / max(1, sum(len(ln) for ln in lines))
+    hits = sum(1 for ln in lines if len(ln) <= 120 and METADATA_LINE_RE.search(ln))
+    return (hits >= 3 and share >= 0.3), round(share, 3)
+
+
 def quality_ok(text: str, min_chars: int = 200, max_link_density: float = 0.35,
                max_boilerplate_ratio: float = 0.5) -> tuple[bool, list[str]]:
     """判断"这真的是正文吗"——不只看字符数。
@@ -250,6 +271,9 @@ def quality_ok(text: str, min_chars: int = 200, max_link_density: float = 0.35,
         dup = 1.0 - len(set(ln.lower() for ln in lines)) / nlines
         if nlines >= 10 and dup > 0.4:
             reasons.append("重复行过多(%.0f%%)" % (dup * 100))
+    meta_heavy, meta_share = metadata_heavy(t)
+    if meta_heavy:
+        reasons.append("正文识别不准(元数据行占比%.0f%%)" % (meta_share * 100))
     return (not reasons), reasons
 
 
@@ -258,30 +282,50 @@ def text_paragraphs(text: str) -> int:
     return len([ln for ln in (text or "").split("\n") if len(ln.strip()) >= 40])
 
 
+PAYWALL_TEXT_MARKERS = ("subscribe to read", "subscribers only", "subscriber-only",
+                        "this content is for subscribers", "purchase this article",
+                        "for subscribers only", "to continue reading, subscribe",
+                        "登录后阅读", "付费阅读", "订阅后可见", "订阅后可读")
+AUTH_TEXT_MARKERS = ("sign in to continue", "log in to continue",
+                     "sign in to your account to continue", "请先登录", "需要登录后")
+CAPTCHA_TEXT_MARKERS = ("verify you are human", "are you a robot",
+                        "enable javascript and cookies to continue",
+                        "checking your browser", "just a moment...",
+                        "please complete the security check")
+BLOCK_TITLE_MARKERS = ("just a moment", "access denied", "403 forbidden", "attention required",
+                       "are you a robot", "security check", "captcha")
+
+
 def detect_access_barrier(html: str) -> str | None:
-    """登录/付费/验证码/阻断标记探测。命中即应跳过（不绕过），返回类型标识。"""
+    """登录/付费/验证码标记探测。命中即应跳过（不绕过），返回类型标识。
+
+    精度优先：只看**可见文本**（不扫 <script>），并要求"页面本身很短"或标题即阻断页，
+    避免把正文里偶尔出现的安全提示词误判成整页被拦。
+    """
     if not html:
         return None
-    low = html[:300000].lower()
-    paywall = ("subscribe to read", "subscribers only", "subscriber-only",
-               "this content is for subscribers", "purchase this article",
-               "already a subscriber", "登录后阅读", "付费阅读", "订阅后可见",
-               "paywall", "for subscribers only")
-    for m in paywall:
-        if m in low:
-            return "paywall"
-    auth = ("sign in to continue", "log in to continue", "please log in",
-            "请先登录", "需要登录后", "sign in to your account to continue")
-    for m in auth:
-        if m in low:
-            return "auth"
-    captcha = ("captcha", "cf-challenge", "just a moment", "verify you are human",
-               "enable javascript and cookies to continue", "are you a robot",
-               "access denied", "403 forbidden")
-    if len(html) < 200000:
-        for m in captcha:
-            if m in low:
-                return "captcha"
+    try:
+        visible = clean_html_text(html)
+    except Exception:  # noqa: BLE001
+        visible = ""
+    low = visible.lower()
+    m = re.search(r"<title[^>]*>(.*?)</title>", html[:60000], re.I | re.S)
+    title = clean_html_text(m.group(1)).lower() if m else ""
+    vis_len = len(visible)
+
+    # 结构化付费墙声明（最可靠）
+    if re.search(r'"isAccessibleForFree"\s*:\s*(false|"false")', html[:400000], re.I):
+        return "paywall"
+    # 标题即阻断页
+    if any(t in title for t in BLOCK_TITLE_MARKERS) and vis_len < 4000:
+        return "captcha"
+    # 可见文本里的付费墙/登录提示，且页面本身没有实质正文
+    if any(mk in low for mk in PAYWALL_TEXT_MARKERS) and vis_len < 4000:
+        return "paywall"
+    if any(mk in low for mk in AUTH_TEXT_MARKERS) and vis_len < 3000:
+        return "auth"
+    if any(mk in low for mk in CAPTCHA_TEXT_MARKERS) and vis_len < 3000:
+        return "captcha"
     return None
 
 
@@ -467,6 +511,55 @@ def readability_extract(html: str, url: str | None = None,
     return text, meta
 
 
+CONTAINER_SELECTORS = ("article", "main", '[role="main"]', ".article-body", ".post-content",
+                       ".entry-content", ".article__body", "#content", ".content-body")
+
+
+def structured_container_text(html: str, selectors: tuple[str, ...] = CONTAINER_SELECTORS,
+                              min_line_chars: int = 20) -> tuple[str, str]:
+    """从 <article>/<main> 等结构化容器取正文（先去噪、再按段落取，避免把导航算进正文）。
+
+    返回 (文本, 命中的选择器)。没有容器时返回 ("", "")。
+    """
+    if not html:
+        return "", ""
+    from bs4 import BeautifulSoup
+    try:
+        soup = BeautifulSoup(html, "lxml")
+    except Exception:  # noqa: BLE001
+        return "", ""
+    _prune_dom(soup)
+    for sel in selectors:
+        nodes = soup.select(sel)
+        if not nodes:
+            continue
+        best_lines: list[str] = []
+        for node in nodes[:3]:
+            lines: list[str] = []
+            last = ""
+            chunks = node.find_all(["h2", "h3", "h4", "p", "pre", "blockquote", "li", "dd",
+                                    "td", "th"])
+            if not chunks:
+                chunks = [node]
+            for el in chunks:
+                if el.find(["p", "li", "h2", "h3", "h4"]) is not None:
+                    continue
+                txt = WS_RE.sub(" ", el.get_text(" ", strip=True)).strip()
+                if len(txt) < min_line_chars and el.name not in ("h2", "h3", "h4"):
+                    continue
+                if _is_link_list(el):
+                    continue
+                if txt and txt != last:
+                    lines.append(txt)
+                    last = txt
+            if len("\n\n".join(lines)) > len("\n\n".join(best_lines)):
+                best_lines = lines
+        text = strip_boilerplate("\n\n".join(best_lines))
+        if text:
+            return text, sel
+    return "", ""
+
+
 def page_diagnose(html: str) -> dict:
     """页面级结构诊断（用于把"外部不可达"与"我们的代码问题"分开记录）。"""
     d: dict = {}
@@ -488,6 +581,8 @@ def page_diagnose(html: str) -> dict:
     d["text_chars"] = len(body)
     d["text_ratio"] = round(len(body) / max(1, len(html)), 4)
     d["js_shell"] = bool(d["script_count"] >= 12 and d["text_chars"] < 1200)
+    # JS 渲染特征：HTML 很大但可见文本占比极低，或容器存在却几乎没正文（正文由 XHR 注入）
+    d["js_likely"] = bool(d["script_count"] >= 15 and d["text_ratio"] < 0.15)
     d["pdf"] = low.lstrip()[:5] == "%pdf-" or "application/pdf" in low[:2000]
     return d
 

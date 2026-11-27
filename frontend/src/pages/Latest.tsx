@@ -140,14 +140,15 @@ export default function Latest() {
     },
   });
 
-  const commit = useCallback((next: Filters, nextQ = q, nextPage = page) => {
+  const commit = useCallback((next: Filters, nextQ = q, nextPage = 1) => {
     setFilters(next);
+    setPage(nextPage);
     setSp(filtersToParams(next, nextQ, nextPage), { replace: true });
-  }, [q, page, setSp]);
+  }, [q, setSp]);
 
   const set = (k: keyof Filters, v: string | boolean) => {
     const next = { ...filters, [k]: v } as Filters;
-    commit(next);
+    commit(next, q, 1);
   };
 
   const items = list.data?.items ?? [];

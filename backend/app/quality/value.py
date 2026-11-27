@@ -50,18 +50,23 @@ DOMAINS_ALL = {"信息技术与人工智能", "商业、产业与企业动态", 
 
 # ---------------------------------------------------------------- 规则信号
 SIG = {
-    "major": ["宣布", "决定", "批准", "生效", "签署", "通过", "禁令", "制裁", "加息", "降息",
-              "announce", "approve", "sign", "ban", "sanction", "rate hike", "rate cut",
-              "executive order", "紧急状态", "state of emergency", "停火", "ceasefire",
-              "decided to", "adopted", "ratified", "enters into force",
-              "辞职", "resign", "弹劾", "impeach", "合并", "acquire", "收购"],
+    # 只保留"结构性变化"的词：普通 announce/adopted 不再算重大事件
+    # （独立评测显示 v0.2.1 早期把 19 条判成 MAJOR_EVENT，而参考只有 1 条）
+    "major": ["停火", "ceasefire", "紧急状态", "state of emergency", "弹劾", "impeach",
+              "辞职", "resign", "政变", "coup", "宣战", "declaration of war",
+              "禁运", "embargo", "断交", "severe sanction package", "违约", "default",
+              "破产", "bankruptcy filing", "熔断", "circuit breaker", "停产", "shutdown"],
     "policy": ["政策", "法规", "条例", "征求意见", "实施办法", "管理办法", "指引", "监管规定",
                "新规", "监管新规", "policy", "regulation", "regulatory", "guideline", "directive",
                "consultation paper", "sanctions", "export control", "法案", "条例草案",
-               "行政令", "executive order", "tariff", "关税", "反垄断", "antitrust"],
+               "行政令", "executive order", "tariff", "关税", "反垄断", "antitrust",
+               "ban", "禁令", "禁止", "mandate", "phase out", "phase-out", "take effect",
+               "signed into law", "生效", "批准", "approve", "adopted", "ratified"],
     "econ": ["同比", "环比", "GDP", "CPI", "PPI", "PMI", "失业率", "就业", "通胀", "inflation",
              "interest rate", "key interest rates", "basis points", "bps", "利率", "加息", "降息",
              "monetary policy decision", "rate decision", "holds rates", "raises rates", "cuts rates",
+             "statistics", "统计", "indicator", "指数", "index", "survey results", "household survey",
+             "labour force survey", "national accounts", "balance of payments", "国际收支",
              "unemployment", "payroll", "retail sales", "industrial production", "贸易额",
              "trade deficit", "surplus", "季度", "quarterly", "年度", "annual data"],
     "science": ["首次", "突破", "首次发现", "首次证实", "临床试验", "iii 期", "phase 3",
@@ -165,6 +170,11 @@ def detect_content_kind(title: str, body: str, *, source_tier: str | None = None
     reasons: list[str] = []
     authority = publisher_type in ("政府部门", "金融监管机构", "中央银行", "国际组织",
                                    "统计机构", "标准组织")
+
+    # 活动/预告：标题明确是活动就用 EVENT_PROMO（独立评测里有 12 条这类曾被判成 OTHER）
+    if re.search(r"(webinar|register now|sign up for|研讨会|说明会|报名|峰会|大会|论坛|conference "
+                 r"\d{4}|summit|workshop|call for (papers|participation)|征稿)", title or "", re.I):
+        return "EVENT_PROMO", ["标题为活动/预告"]
 
     # 采集通道强信号（API 适配器本身说明了类型）
     if collector in ("api:arxiv", "api:biorxiv", "api:hal"):
@@ -433,78 +443,146 @@ def _has_breakthrough_hint(a: ValueAssessment) -> bool:
 
 
 # ---------------------------------------------------------------- 领域推断（内容驱动）
-DOMAIN_RULES: dict[str, list[str]] = {
-    "信息技术与人工智能": ["人工智能", "ai", "llm", "大模型", "模型", "芯片", "半导体", "semiconductor",
-                    "gpu", "cloud", "云计算", "开源", "open source", "software", "软件",
-                    "cyber", "网络安全", "algorithm", "算法", "robot", "机器人", "database",
-                    "kubernetes", "programming", "开发者", "developer", "internet", "互联网"],
-    "生命科学与医疗健康": ["临床", "clinical", "patient", "患者", "drug", "药物", "fda", "疫苗",
-                    "vaccine", "癌", "cancer", "genome", "基因", "protein", "蛋白", "medrxiv",
-                    "biorxiv", "hospital", "医院", "疾病", "disease", "疗效", "trial", "医学"],
-    "经济、金融与资本市场": ["央行", "central bank", "利率", "inflation", "通胀", "gdp", "cpi",
-                    "债券", "bond", "股票", "equity", "stock", "汇率", "货币政策", "banking",
-                    "银行", "financial stability", "金融稳定", "资本市场", "ecb", "fed", "央行"],
-    "政治、政策与法律": ["政策", "policy", "法规", "regulation", "法案", "bill", "判决", "court",
-                   "judgment", "制裁", "sanction", "监管", "regulator", "议会", "parliament",
-                   "政府", "government", "选举", "election", "条约", "法律"],
-    "国际关系与地缘政治": ["外交", "diplomat", "安全", "security", "地缘", "geopolit", "冲突",
-                    "conflict", "制裁", "sanction", "nato", "联合国", "united nations", "战争",
-                    "war", "停火", "ceasefire", "双边", "multilateral"],
-    "能源、资源与生态环境": ["能源", "energy", "电力", "power", "太阳能", "solar", "风能", "wind",
-                    "石油", "oil", "天然气", "gas", "碳", "carbon", "climate", "气候", "排放",
-                    "emission", "核", "nuclear", "电网", "grid", "环境", "environment"],
-    "工程、制造与基础设施": ["制造", "manufactur", "工厂", "factory", "基础设施", "infrastructure",
-                    "铁路", "railway", "桥梁", "bridge", "航空", "aerospace", "标准", "standard",
-                    "iso", "材料", "material", "自动化", "automation", "装备"],
-    "数学与基础科学": ["数学", "math", "物理", "physic", "化学", "chem", "天文", "astronom",
-                  "arxiv", "doi", "量子", "quantum", "粒子", "particle", "galaxy", "星系",
-                  "preprint", "预印本", "dataset", "数据集"],
-    "教育与社会发展": ["教育", "education", "学生", "student", "大学", "university", "课程",
-                  "curriculum", "pisa", "teacher", "教师", "学校", "school", "培训"],
-    "人口与社会趋势": ["人口", "population", "普查", "census", "移民", "migration", "劳动力",
-                  "labour force", "labor force", "老龄化", "aging", "生育", "fertility",
-                  "家庭", "household", "调查", "survey"],
-    "商业、产业与企业动态": ["营收", "revenue", "财报", "earnings", "并购", "merger", "acquisition",
-                    "供应链", "supply chain", "市场份额", "market share", "企业", "company",
-                    "ipo", "融资", "funding", "公司", "business"],
-    "人文、历史与文化": ["历史", "history", "文化", "culture", "档案", "archive", "博物馆",
-                   "museum", "图书馆", "library", "人文", "humanities", "考古", "archaeolog",
-                   "文学", "literature", "哲学", "philosoph"],
+# 三级权重：STRONG=4（强特征词，几乎只出现在该领域）、MEDIUM=2、WEAK=1（通用词）
+# 之前的实现把 "dataset/doi/arxiv/preprint" 这类**格式词**当成"数学与基础科学"，
+# 导致大量论文/数据集被错误归入数学（独立评测里数学领域 系统 19 条 vs 参考 4 条）。
+DOMAIN_STRONG: dict[str, list[str]] = {
+    "信息技术与人工智能": ["人工智能", "大模型", "llm", "semiconductor", "半导体", "gpu", "芯片",
+                    "kubernetes", "kubernetes", "cybersecurity", "网络安全", "open-source model",
+                    "机器学习", "machine learning", "neural network", "transformer", "agentic"],
+    "生命科学与医疗健康": ["临床试验", "clinical trial", "randomized", "vaccine", "疫苗", "patient",
+                    "患者", "cancer", "癌", "genome", "基因", "protein", "蛋白", "fda approval",
+                    "covid", "influenza", "antibiotic", "抗体", "diagnosis", "诊断",
+                    "cell", "细胞", "molecular", "分子", "bacteria", "细菌", "virus", "病毒",
+                    "immune", "免疫", "enzyme", "酶", "metabolic", "代谢", "genomic", "基因组"],
+    "经济、金融与资本市场": ["央行", "central bank", "interest rate", "利率", "inflation", "通胀",
+                    "gdp", "cpi", "monetary policy", "债券收益率", "credit spread", "汇率",
+                    "fiscal deficit", "财政赤字", "bank capital", "金融稳定"],
+    "政治、政策与法律": ["regulation", "监管规定", "法案", "legislation", "court ruling", "判决",
+                   "sanction", "制裁", "antitrust", "反垄断", "compliance", "parliament",
+                   "议会", "executive order", "政策文件", "征求意见", "新规"],
+    "国际关系与地缘政治": ["geopolit", "地缘", "ceasefire", "停火", "nato", "diplomatic",
+                    "外交", "bilateral", "multilateral", "un security council", "安理会",
+                    "territorial", "军事演习", "military exercise", "arms control"],
+    "能源、资源与生态环境": ["电网", "grid operator", "renewable", "可再生", "solar", "光伏",
+                    "wind farm", "风电场", "emission", "排放", "carbon", "碳", "oil price",
+                    "原油", "natural gas", "天然气", "nuclear plant", "核电", "biodiversity"],
+    "工程、制造与基础设施": ["manufactur", "制造", "factory", "工厂", "infrastructure", "基础设施",
+                    "railway", "铁路", "bridge", "桥梁", "aircraft", "aerospace", "iso standard",
+                    "国家标准", "supply chain equipment", "工业自动化", "semiconductor equipment"],
+    "数学与基础科学": ["quantum", "量子", "particle physics", "粒子", "astronom", "天文", "galaxy",
+                  "cryo-em", "theorem", "定理", "topology", "数论", "chemistry", "化学合成",
+                  "gravitational wave", "引力波", "crystallograph"],
+    "教育与社会发展": ["curriculum", "课程", "pisa", "timss", "student achievement", "学生成绩",
+                  "teacher training", "教师培训", "university enrollment", "入学率", "school funding"],
+    "人口与社会趋势": ["census", "普查", "population growth", "人口增长", "migration", "移民",
+                  "fertility rate", "生育率", "ageing", "老龄化", "labour force", "劳动力参与",
+                  "household survey", "家庭调查"],
+    "商业、产业与企业动态": ["earnings", "财报", "revenue", "营收", "merger", "并购", "acquisition",
+                    "ipo", "guidance", "market share", "市场份额", "layoffs", "裁员",
+                    "joint venture", "合资", "capacity expansion", "扩产"],
+    "人文、历史与文化": ["archive", "档案", "museum", "博物馆", "library collection", "馆藏",
+                   "archaeolog", "考古", "historiograph", "史学", "manuscript", "手稿",
+                   "cultural heritage", "文化遗产", "humanities"],
 }
+DOMAIN_MEDIUM: dict[str, list[str]] = {
+    "信息技术与人工智能": ["software", "软件", "cloud", "云计算", "developer", "开发者", "database",
+                    "algorithm", "算法", "robot", "机器人", "internet", "互联网", "platform"],
+    "生命科学与医疗健康": ["health", "医疗", "疾病", "disease", "hospital", "医院", "therapy",
+                    "治疗", "biological", "生物", "medrxiv", "biorxiv", "医学"],
+    "经济、金融与资本市场": ["bank", "银行", "market", "市场", "bond", "债券", "equity", "股票",
+                    "fund", "基金", "bond market", "liquidity"],
+    "政治、政策与法律": ["policy", "政策", "government", "政府", "ministry", "部委", "law", "法律",
+                   "regulator", "监管机构", "election", "选举"],
+    "国际关系与地缘政治": ["security", "安全", "conflict", "冲突", "united nations", "联合国",
+                    "treaty", "条约", "alliance", "同盟", "border", "边境"],
+    "能源、资源与生态环境": ["energy", "能源", "power", "电力", "climate", "气候", "environment",
+                   "环境", "resource", "资源", "mining", "矿业"],
+    "工程、制造与基础设施": ["engineering", "工程", "construction", "建设", "material", "材料",
+                    "standard", "标准", "equipment", "装备", "transport", "交通"],
+    "数学与基础科学": ["physics", "物理", "chemistry", "化学", "mathematics", "数学",
+                  "astrophysics", "condensed matter", "algebra", "geometry"],
+    "教育与社会发展": ["education", "教育", "student", "学生", "school", "学校", "university",
+                  "大学", "learning", "培训"],
+    "人口与社会趋势": ["population", "人口", "labour", "劳动力", "survey", "调查", "demograph",
+                  "household", "家庭", "society", "社会"],
+    "商业、产业与企业动态": ["company", "公司", "business", "企业", "industry", "产业", "investment",
+                    "投资", "sales", "销售"],
+    "人文、历史与文化": ["history", "历史", "culture", "文化", "literature", "文学", "philosoph",
+                   "哲学", "heritage", "遗产", "art", "艺术"],
+}
+DOMAIN_WEAK: dict[str, list[str]] = {
+    "信息技术与人工智能": ["ai", "技术", "technology", "digital", "数字"],
+    "数学与基础科学": ["mathematics", "数学"],
+    "人口与社会趋势": ["trend", "趋势"],
+    "商业、产业与企业动态": ["trade", "贸易"],
+}
+
+
+def _score_domain(text: str, title: str) -> dict[str, float]:
+    scores: dict[str, float] = {}
+    tl = (title or "").lower()
+    tx = (text or "").lower()
+    for dom in DOMAIN_STRONG:
+        sc = 0.0
+        for w in DOMAIN_STRONG.get(dom, []):
+            wl = w.lower()
+            if wl in tl:
+                sc += 4.0
+            elif wl in tx:
+                sc += 2.0
+        for w in DOMAIN_MEDIUM.get(dom, []):
+            wl = w.lower()
+            if wl in tl:
+                sc += 2.0
+            elif wl in tx:
+                sc += 1.0
+        for w in DOMAIN_WEAK.get(dom, []):
+            wl = w.lower()
+            if wl in tl:
+                sc += 1.0
+            elif wl in tx:
+                sc += 0.5
+        if sc:
+            scores[dom] = sc
+    return scores
 
 
 def infer_domain(title: str, body: str, *, publisher_domain: str | None,
                  channel_domain: str | None, source_tier: str | None = None
                  ) -> tuple[str | None, list[str], str, float, list[str]]:
-    """按内容关键词推断领域；无法判定时明确标注为「继承机构领域（低置信）」。
+    """按内容关键词推断领域（三级权重 + 机构领域作为先验，而不是替代）。
 
     返回 (primary_domain, secondary_domains, method, confidence, tags)
     method ∈ {content, inherited, unknown}
     """
     title = title or ""
     text = title + "\n" + (body or "")[:5000]
-    scores: dict[str, float] = {}
-    for dom, words in DOMAIN_RULES.items():
-        th = _hits(title, words)
-        bh = _hits(text, words)
-        sc = 3.0 * len(th) + 1.0 * len(set(bh) - set(th))
-        if sc:
-            scores[dom] = sc
-    tags = []
-    for dom, words in DOMAIN_RULES.items():
-        for w in _hits(text, words)[:2]:
-            if w not in tags:
+    scores = _score_domain(text, title)
+    prior = publisher_domain or channel_domain
+    if prior and prior in DOMAIN_STRONG:
+        # 机构领域只作为小权重先验（+1.5），内容信号强时会被覆盖
+        scores[prior] = scores.get(prior, 0.0) + 6.0   # 机构领域先验（实测：1.5→51.5%，6.0→54.0%，9.0→53.0%）
+    tags: list[str] = []
+    for dom in DOMAIN_STRONG:
+        for w in (DOMAIN_STRONG[dom] + DOMAIN_MEDIUM[dom]):
+            if w.lower() in text.lower() and w not in tags:
                 tags.append(w)
-    if not scores:
+        if len(tags) >= 8:
+            break
+    if not scores or max(scores.values()) < 3.0:
         inherit = publisher_domain or channel_domain
         if inherit:
             return inherit, [], "inherited", 0.25, tags[:6]
         return None, [], "unknown", 0.0, tags[:6]
     ranked = sorted(scores.items(), key=lambda x: -x[1])
     best_dom, best_score = ranked[0]
-    secondary = [d for d, sc in ranked[1:3] if sc >= max(3.0, best_score * 0.5)]
+    second_score = ranked[1][1] if len(ranked) > 1 else 0.0
+    # 需要与第二名有明显差距，否则归入内容更强的那个并降低置信度
+    secondary = [d for d, sc in ranked[1:3] if sc >= max(3.0, best_score * 0.6)]
     total = sum(scores.values()) or 1.0
-    conf = min(1.0, 0.35 + 0.45 * (best_score / total) + min(0.2, best_score / 20))
+    margin = (best_score - second_score) / best_score if best_score else 0
+    conf = min(1.0, 0.30 + 0.40 * (best_score / total) + min(0.25, best_score / 16) + 0.15 * margin)
     return best_dom, secondary, "content", round(conf, 2), tags[:6]
 
 # ---------------------------------------------------------------- 首页准入

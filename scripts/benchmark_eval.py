@@ -58,6 +58,12 @@ def load_set(path):
         return json.load(f)
 
 
+TOP10_SQL = ("select article_id, primary_domain, content_kind, value_tier, time_state, "
+             "global_importance, substr(coalesce(original_title,''),1,80) as title "
+             "from articles where value_tier in ('S','A') and time_state in ('NEW','UPDATED') "
+             "order by coalesce(global_importance,-1) desc, article_id asc limit 10")
+
+
 def load_system(db_path, ids):
     """只读取系统当前判定；失败则返回空 dict（回退快照）。"""
     if not os.path.exists(db_path):
@@ -75,17 +81,43 @@ def load_system(db_path, ids):
         return {}, f"{type(exc).__name__}: {exc}"
 
 
+def capture_system(db_path, ids):
+    """在一次只读事务里抓取"系统当前判定"快照（含全库首页前 10），结果可存盘后复跑。
+
+    数据库可能被采集/评分进程同时写入，单次事务读取可保证同一次评测看到的是同一时刻的库。
+    """
+    import datetime as _dt
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    con.execute("BEGIN")  # 只读事务：拿到一致视图
+    try:
+        q = ("select article_id, primary_domain, content_kind, value_tier, time_state, "
+             "original_language as language, global_importance from articles "
+             "where article_id in (%s)" % ",".join("?" * len(ids)))
+        rows = {r["article_id"]: dict(r) for r in con.execute(q, list(ids))}
+        top10 = [dict(r) for r in con.execute(TOP10_SQL)]
+        n_articles = con.execute("select count(*) from articles").fetchone()[0]
+        max_assessed = con.execute("select max(assessed_at) from articles").fetchone()[0]
+    finally:
+        con.rollback()
+        con.close()
+    return {
+        "captured_at": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "db": os.path.abspath(db_path),
+        "n_articles_in_db": n_articles,
+        "max_assessed_at": max_assessed,
+        "articles": {str(k): v for k, v in rows.items()},
+        "top10": top10,
+    }
+
+
 def top10_home(db_path):
     if not os.path.exists(db_path):
         return []
     try:
         con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         con.row_factory = sqlite3.Row
-        q = ("select article_id, primary_domain, content_kind, value_tier, time_state, "
-             "global_importance, substr(coalesce(original_title,''),1,80) as title "
-             "from articles where value_tier in ('S','A') and time_state in ('NEW','UPDATED') "
-             "order by coalesce(global_importance,-1) desc, article_id asc limit 10")
-        out = [dict(r) for r in con.execute(q)]
+        out = [dict(r) for r in con.execute(TOP10_SQL)]
         con.close()
         return out
     except Exception:  # noqa: BLE001
@@ -104,7 +136,9 @@ def tier_adjacent_ok(ref, sysv):
     return ref == sysv or frozenset((ref, sysv)) in ADJACENT_OK
 
 
-def evaluate(items, system_rows, use_db):
+def evaluate(items, system_rows, use_db, top10=None):
+    top10 = top10 or []
+
     rows = []
     for it in items:
         aid = it["article_id"]
@@ -179,9 +213,18 @@ def evaluate(items, system_rows, use_db):
     judged = [(r["ref_time_state"], r["sys_time_state"]) for r in rows if not r["needs_human_review"]]
     ok, n = acc(allp)
     okj, nj = acc(judged)
+
+    def merge_recent(x):
+        return "RECENT" if x in ("NEW", "UPDATED") else x
+    loose = sum(1 for r in rows if merge_recent(r["ref_time_state"]) == merge_recent(r["sys_time_state"]))
+    judged_rows = [r for r in rows if not r["needs_human_review"]]
+    loose_j = sum(1 for r in judged_rows if merge_recent(r["ref_time_state"]) == merge_recent(r["sys_time_state"]))
     res["time_state"] = {
         "accuracy_pct": pct(ok, n), "correct": ok, "n": n,
         "accuracy_pct_excluding_review": pct(okj, nj), "correct_excluding_review": okj, "n_excluding_review": nj,
+        "loose_accuracy_pct": pct(loose, n), "loose_correct": loose,
+        "loose_note": "NEW/UPDATED 合并为“近期”后的宽松准确率",
+        "loose_accuracy_pct_excluding_review": pct(loose_j, len(judged_rows)),
         "confusion": {f"{a}->{b}": c for (a, b), c in
                       sorted(collections.Counter((r["ref_time_state"], r["sys_time_state"]) for r in rows).items())},
     }
@@ -201,12 +244,15 @@ def evaluate(items, system_rows, use_db):
     }
 
     # --- 首页前 10 ---
-    top = top10_home(args_db) if use_db else []
+    top = top10
     sample_ids = {r["article_id"] for r in rows}
     by_id = {r["article_id"]: r for r in rows}
     hit = [t for t in top if t["article_id"] in sample_ids]
     valuable = [t for t in hit if by_id[t["article_id"]]["ref_value_tier"] in ("S", "A", "B")]
     res["homepage_top10"] = {
+        "scope": "db_global" if use_db else "in_sample_only",
+        "scope_note": "db_global=全库按 value_tier/global_importance 排序取前10；"
+                      "in_sample_only=无数据库，仅在本评测集内按快照排序取前10（口径不同，勿直接比较）",
         "top10_size": len(top),
         "top10_ids": [t["article_id"] for t in top],
         "in_benchmark": len(hit),
@@ -220,37 +266,78 @@ def evaluate(items, system_rows, use_db):
         } for t in hit],
     }
 
-    # --- 错误类型 Top5 ---
-    errs = collections.Counter()
+    # --- 错误类型 Top5（按大类聚合，附主要混淆对） ---
+    cat = collections.Counter()
     ex = collections.defaultdict(list)
+    exd = collections.defaultdict(list)
+    pairs = {"domain": collections.Counter(), "kind": collections.Counter(), "time": collections.Counter()}
     for r in rows:
         if r["ref_domain"] != r["sys_domain"]:
-            key = f"领域错分：{r['sys_domain']} → 应为 {r['ref_domain']}"
-            errs[key] += 1
-            if len(ex[key]) < 3:
-                ex[key].append(r["article_id"])
+            cat["领域错分"] += 1
+            pairs["domain"][f"{r['sys_domain']}→{r['ref_domain']}"] += 1
+            if len(ex["领域错分"]) < 5:
+                ex["领域错分"].append(r["article_id"])
+                exd["领域错分"].append({"article_id": r["article_id"], "system": r["sys_domain"],
+                                    "reference": r["ref_domain"], "title": r["title"][:60]})
         if r["ref_content_kind"] != r["sys_content_kind"]:
-            key = f"内容类型：系统 {r['sys_content_kind']} ≠ 参考 {r['ref_content_kind']}"
-            errs[key] += 1
-            if len(ex[key]) < 3:
-                ex[key].append(r["article_id"])
+            cat["内容类型错分"] += 1
+            pairs["kind"][f"{r['sys_content_kind']}→{r['ref_content_kind']}"] += 1
+            if len(ex["内容类型错分"]) < 5:
+                ex["内容类型错分"].append(r["article_id"])
+                exd["内容类型错分"].append({"article_id": r["article_id"], "system": r["sys_content_kind"],
+                                       "reference": r["ref_content_kind"], "title": r["title"][:60]})
         if r["sys_value_tier"] == "U" and r["ref_value_tier"] != "U":
-            key = "价值层级：系统判 U（无法判断）但正文可判"
-            errs[key] += 1
-            if len(ex[key]) < 3:
-                ex[key].append(r["article_id"])
-        if r["sys_time_state"] == "BACKFILL" and r["ref_time_state"] == "NEW":
-            key = "时间状态：发布仅数日却被判 BACKFILL"
-            errs[key] += 1
-            if len(ex[key]) < 3:
-                ex[key].append(r["article_id"])
-        if r["ref_language"].lower() != r["sys_language"].lower() and r["sys_language"].upper() == "UNKNOWN":
-            key = "语言：系统判 UNKNOWN 但文本可识别"
-            errs[key] += 1
-            if len(ex[key]) < 3:
-                ex[key].append(r["article_id"])
-    res["error_types_top5"] = [{"error_type": k, "count": c, "examples": ex[k]} for k, c in errs.most_common(5)]
-    res["error_type_all"] = [{"error_type": k, "count": c} for k, c in errs.most_common()]
+            cat["价值层级：系统判 U 但正文可判"] += 1
+            if len(ex["价值层级：系统判 U 但正文可判"]) < 5:
+                ex["价值层级：系统判 U 但正文可判"].append(r["article_id"])
+                exd["价值层级：系统判 U 但正文可判"].append({"article_id": r["article_id"], "system": "U",
+                                                   "reference": r["ref_value_tier"], "title": r["title"][:60]})
+        elif r["ref_value_tier"] != "U" and r["sys_value_tier"] != r["ref_value_tier"] \
+                and not tier_adjacent_ok(r["ref_value_tier"], (r["sys_value_tier"] or "").strip()):
+            cat["价值层级：跨档错判（非相邻）"] += 1
+            if len(ex["价值层级：跨档错判（非相邻）"]) < 5:
+                ex["价值层级：跨档错判（非相邻）"].append(r["article_id"])
+                exd["价值层级：跨档错判（非相邻）"].append({"article_id": r["article_id"],
+                                                  "system": r["sys_value_tier"],
+                                                  "reference": r["ref_value_tier"], "title": r["title"][:60]})
+        if r["ref_time_state"] != r["sys_time_state"]:
+            cat["时间状态不一致"] += 1
+            pairs["time"][f"{r['sys_time_state']}→{r['ref_time_state']}"] += 1
+            if len(ex["时间状态不一致"]) < 5:
+                ex["时间状态不一致"].append(r["article_id"])
+                exd["时间状态不一致"].append({"article_id": r["article_id"], "system": r["sys_time_state"],
+                                        "reference": r["ref_time_state"], "title": r["title"][:60]})
+        if r["ref_language"].lower() != r["sys_language"].lower():
+            cat["语言判定不一致（含 UNKNOWN）"] += 1
+            if len(ex["语言判定不一致（含 UNKNOWN）"]) < 5:
+                ex["语言判定不一致（含 UNKNOWN）"].append(r["article_id"])
+                exd["语言判定不一致（含 UNKNOWN）"].append({"article_id": r["article_id"],
+                                                    "system": r["sys_language"],
+                                                    "reference": r["ref_language"], "title": r["title"][:60]})
+    cat_order = cat.most_common()
+    pair_key = {"领域错分": "domain", "内容类型错分": "kind", "时间状态不一致": "time"}
+    res["error_types_top5"] = [{
+        "error_type": k, "count": c, "share_of_n_pct": pct(c, len(rows)), "examples": ex[k],
+        "examples_detail": exd[k],
+        "top_pairs": dict(pairs[pair_key[k]].most_common(5)) if k in pair_key else {},
+    } for k, c in cat_order[:5]]
+    res["error_type_all"] = [{"error_type": k, "count": c} for k, c in cat_order]
+
+    # --- 分布对比（参考 vs 系统） ---
+    def dist(key, ref_key, sys_key):
+        ref = collections.Counter(r[ref_key] for r in rows)
+        sysc = collections.Counter(r[sys_key] for r in rows)
+        return {k: {"ref": ref.get(k, 0), "system": sysc.get(k, 0)}
+                for k in sorted(set(ref) | set(sysc))}
+    res["distributions"] = {
+        "domain": dist("domain", "ref_domain", "sys_domain"),
+        "content_kind": dist("kind", "ref_content_kind", "sys_content_kind"),
+        "value_tier": dist("tier", "ref_value_tier", "sys_value_tier"),
+        "time_state": dist("time", "ref_time_state", "sys_time_state"),
+        "language": dist("lang", "ref_language", "sys_language"),
+    }
+    res["review_count"] = sum(1 for r in rows if r["needs_human_review"])
+    res["review_pct"] = pct(res["review_count"], len(rows))
 
     # --- 明细 ---
     res["detail"] = [{
@@ -288,10 +375,11 @@ def print_table(res):
     t = res["time_state"]
     line("时间状态准确率", f"{t['accuracy_pct']}%", f"{t['correct']}/{t['n']}")
     line("  排除需人工复核", f"{t['accuracy_pct_excluding_review']}%", f"{t['correct_excluding_review']}/{t['n_excluding_review']}")
+    line("  宽松(NEW/UPDATED合并)", f"{t['loose_accuracy_pct']}%", f"{t['loose_correct']}/{t['n']}")
     lg = res["language"]
     line("语言准确率", f"{lg['accuracy_pct']}%", f"{lg['correct']}/{lg['n']} (覆盖率 {lg['coverage_pct']}%)")
     hp = res["homepage_top10"]
-    line("首页前10落在评测集内", hp["in_benchmark"], f"参考判为A/S/B: {hp['valuable_A_S_B']} ({hp['valuable_pct_of_hit']}%)")
+    line("首页前10落在评测集内", hp["in_benchmark"], f"参考判为A/S/B: {hp['valuable_A_S_B']} ({hp['valuable_pct_of_hit']}%) [{hp['scope']}]")
     print("-" * 78)
     print("错误类型 Top5：")
     for e in res["error_types_top5"]:
@@ -299,29 +387,91 @@ def print_table(res):
     print("=" * 78)
 
 
+SUMMARY_KEYS = ("n", "system_source", "domain", "content_kind", "value_tier", "time_state",
+                "language", "homepage_top10", "error_types_top5", "error_type_all",
+                "distributions", "review_count", "review_pct")
+
+
+def top10_from_snapshot(items):
+    """按标注集内快照复算首页前 10（无数据库时使用）。"""
+    cands = [it for it in items
+             if (it.get("system_snapshot", {}).get("value_tier") in ("S", "A")
+                 and it.get("system_snapshot", {}).get("time_state") in ("NEW", "UPDATED"))]
+    cands.sort(key=lambda it: -(it["system_snapshot"].get("global_importance") or -1))
+    return [{
+        "article_id": it["article_id"],
+        "title": it["title"][:80],
+        "value_tier": it["system_snapshot"]["value_tier"],
+        "time_state": it["system_snapshot"]["time_state"],
+        "global_importance": it["system_snapshot"].get("global_importance"),
+    } for it in cands[:10]]
+
+
 def main(argv=None):
-    global args_db
     ap = argparse.ArgumentParser(description="信息质量评测集复跑")
     ap.add_argument("--set", default=DEFAULT_SET, help="benchmark_set.json 路径")
     ap.add_argument("--db", default=DEFAULT_DB, help="workbench.db 路径（只读）")
     ap.add_argument("--out", default=DEFAULT_OUT, help="输出 JSON 路径")
+    ap.add_argument("--source", choices=["auto", "db", "snapshot", "capture"], default="auto",
+                    help="系统判定来源：auto=优先数据库、db=仅数据库、snapshot=仅标注集快照、capture=读取抓取文件")
+    ap.add_argument("--capture", default=None, help="--source capture 时读取的抓取文件路径")
+    ap.add_argument("--dump-capture", default=None, metavar="PATH",
+                    help="只抓取当前系统判定（含全库首页前10）写入 PATH 后退出，便于归档与复现")
     args = ap.parse_args(argv)
-    args_db = args.db
 
     data = load_set(args.set)
     items = data["items"]
     ids = [it["article_id"] for it in items]
-    system_rows, err = load_system(args.db, ids)
-    if err:
-        print(f"[warn] 无法读取数据库判定（{err}），回退到标注集 system_snapshot 快照", file=sys.stderr)
-    res = evaluate(items, system_rows, use_db=(err is None and bool(system_rows)))
+
+    if args.dump_capture:
+        cap = capture_system(args.db, ids)
+        with open(args.dump_capture, "w", encoding="utf-8") as f:
+            json.dump(cap, f, ensure_ascii=False, indent=1)
+        print(f"已抓取系统判定快照：{args.dump_capture}（captured_at={cap['captured_at']}，"
+              f"库内文章 {cap['n_articles_in_db']} 条，命中样本 {len(cap['articles'])} 条）")
+        return 0
+
+    top10 = []
+    system_rows, err = {}, None
+    if args.source in ("auto", "db"):
+        system_rows, err = load_system(args.db, ids)
+        if err and err != "skipped":
+            print(f"[warn] 无法读取数据库判定（{err}），回退到标注集 system_snapshot 快照", file=sys.stderr)
+        top10 = top10_home(args.db)
+    elif args.source == "capture":
+        if not args.capture or not os.path.exists(args.capture):
+            raise SystemExit("--source capture 需要 --capture <已抓取文件>")
+        cap = json.load(open(args.capture, encoding="utf-8"))
+        system_rows = {int(k): v for k, v in cap["articles"].items()}
+        top10 = cap.get("top10", [])
+        print(f"[info] 使用抓取快照：{args.capture}（captured_at={cap.get('captured_at')}）")
+
+    if args.source == "snapshot" or not system_rows:
+        live = evaluate(items, {}, use_db=False, top10=top10_from_snapshot(items))
+        snapshot = live
+    else:
+        live = evaluate(items, system_rows, use_db=True, top10=top10)
+        snap_rows = {it["article_id"]: dict(it.get("system_snapshot", {})) for it in items}
+        snapshot = evaluate(items, snap_rows, use_db=False, top10=top10_from_snapshot(items))
+
+    res = dict(live)
     res["benchmark_set"] = os.path.abspath(args.set)
     res["db"] = os.path.abspath(args.db)
-    res["generated_at"] = data.get("generated_at")
+    res["ref_set_generated_at"] = data.get("generated_at")
+    res["evaluated_at"] = __import__("datetime").datetime.now().astimezone().isoformat(timespec="seconds")
+    if args.capture:
+        res["capture_file"] = os.path.abspath(args.capture)
+    # 用标注集内快照复算的结果，便于复现"参考基线"（数据库会被系统持续重算）
+    res["snapshot_recompute"] = {k: snapshot[k] for k in SUMMARY_KEYS if k in snapshot}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print_table(res)
+    if res["system_source"] == "database":
+        print(f"快照复算（可复现基线）：领域 {snapshot['domain']['accuracy_pct']}% / 内容类型 "
+              f"{snapshot['content_kind']['accuracy_pct']}% / 价值相邻 "
+              f"{snapshot['value_tier']['adjacent_accuracy_pct']}% / 时间 {snapshot['time_state']['accuracy_pct']}%"
+              f"  —— 与实时库差异说明系统在两次运行之间重算过标签")
     print(f"JSON 已写入: {args.out}")
     return 0
 

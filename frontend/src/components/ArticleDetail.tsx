@@ -293,6 +293,7 @@ export default function ArticleDetailPane({ articleId, onClose }: {
                 </div>
                 <div className="text-ink-500 leading-relaxed">
                   {tm?.time_state_reason ?? data.time_state_reason ?? "无判定原因"}
+                  {(tm?.time_state ?? data.time_state) === "BACKFILL" && "（历史补采，不进今日情报）"}
                 </div>
                 <dl className="mt-1 space-y-0.5 text-ink-400">
                   <Row k="首次发现" v={fmtDate(tm?.first_seen_at ?? null)} />

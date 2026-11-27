@@ -1,0 +1,3279 @@
+{
+ "n": 200,
+ "system_source": "database",
+ "domain": {
+  "accuracy_pct": 53.0,
+  "correct": 106,
+  "n": 200,
+  "accuracy_pct_excluding_review": 61.07,
+  "correct_excluding_review": 91,
+  "n_excluding_review": 149
+ },
+ "content_kind": {
+  "accuracy_pct": 40.5,
+  "correct": 81,
+  "n": 200,
+  "accuracy_pct_excluding_review": 39.6,
+  "correct_excluding_review": 59,
+  "n_excluding_review": 149
+ },
+ "value_tier": {
+  "n_scored": 189,
+  "strict_accuracy_pct": 32.8,
+  "strict_correct": 62,
+  "adjacent_accuracy_pct": 58.73,
+  "adjacent_correct": 111,
+  "n_excluding_review": 149,
+  "strict_accuracy_pct_excluding_review": 37.58,
+  "strict_correct_excluding_review": 56,
+  "adjacent_accuracy_pct_excluding_review": 65.77,
+  "adjacent_correct_excluding_review": 98,
+  "ref_unable_to_judge_U": 11,
+  "system_U_share_pct": 18.5,
+  "confusion": {
+   "A->A": 1,
+   "A->B": 4,
+   "A->C": 1,
+   "B->A": 9,
+   "B->B": 22,
+   "B->C": 10,
+   "B->U": 2,
+   "C->A": 4,
+   "C->B": 39,
+   "C->C": 38,
+   "C->U": 21,
+   "D->A": 4,
+   "D->B": 11,
+   "D->C": 18,
+   "D->D": 1,
+   "D->U": 4,
+   "U->C": 1,
+   "U->U": 10
+  }
+ },
+ "time_state": {
+  "accuracy_pct": 76.0,
+  "correct": 152,
+  "n": 200,
+  "accuracy_pct_excluding_review": 81.21,
+  "correct_excluding_review": 121,
+  "n_excluding_review": 149,
+  "loose_accuracy_pct": 84.0,
+  "loose_correct": 168,
+  "loose_note": "NEW/UPDATED 合并为“近期”后的宽松准确率",
+  "loose_accuracy_pct_excluding_review": 85.23,
+  "confusion": {
+   "BACKFILL->BACKFILL": 69,
+   "FUTURE_DATE->FUTURE_DATE": 8,
+   "NEW->BACKFILL": 23,
+   "NEW->NEW": 54,
+   "NEW->UPDATED": 16,
+   "UNKNOWN_DATE->BACKFILL": 8,
+   "UNKNOWN_DATE->UNKNOWN_DATE": 21,
+   "UPDATED->BACKFILL": 1
+  }
+ },
+ "language": {
+  "accuracy_pct": 99.43,
+  "correct": 174,
+  "n": 175,
+  "coverage_pct": 87.5,
+  "ref_unknown": 0,
+  "sys_unknown": 25,
+  "confusion": {
+   "en->el": 1
+  }
+ },
+ "homepage_top10": {
+  "scope": "db_global",
+  "scope_note": "db_global=全库按 value_tier/global_importance 排序取前10；in_sample_only=无数据库，仅在本评测集内按快照排序取前10（口径不同，勿直接比较）",
+  "top10_size": 10,
+  "top10_ids": [
+   1161,
+   235,
+   1385,
+   613,
+   1163,
+   850,
+   1430,
+   798,
+   1004,
+   1
+  ],
+  "in_benchmark": 6,
+  "valuable_A_S_B": 5,
+  "valuable_pct_of_hit": 83.33,
+  "detail": [
+   {
+    "article_id": 235,
+    "title": "Extending RTFO eligibility to new development fuels and seeking evidence on low ",
+    "sys_value_tier": "A",
+    "global_importance": 74.5,
+    "ref_value_tier": "B",
+    "ref_domain": "能源、资源与生态环境"
+   },
+   {
+    "article_id": 613,
+    "title": "Financial Policy Committee Record – November 2026",
+    "sys_value_tier": "A",
+    "global_importance": 74.2,
+    "ref_value_tier": "A",
+    "ref_domain": "经济、金融与资本市场"
+   },
+   {
+    "article_id": 1430,
+    "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-",
+    "sys_value_tier": "A",
+    "global_importance": 73.6,
+    "ref_value_tier": "D",
+    "ref_domain": "能源、资源与生态环境"
+   },
+   {
+    "article_id": 798,
+    "title": "Services domestic regulation disciplines enter into force for Kazakhstan",
+    "sys_value_tier": "A",
+    "global_importance": 72.3,
+    "ref_value_tier": "B",
+    "ref_domain": "国际关系与地缘政治"
+   },
+   {
+    "article_id": 1004,
+    "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+    "sys_value_tier": "A",
+    "global_importance": 72.3,
+    "ref_value_tier": "B",
+    "ref_domain": "信息技术与人工智能"
+   },
+   {
+    "article_id": 1,
+    "title": "Engineering antibiotics could expand the pool of new drug candidates",
+    "sys_value_tier": "A",
+    "global_importance": 70.7,
+    "ref_value_tier": "B",
+    "ref_domain": "生命科学与医疗健康"
+   }
+  ]
+ },
+ "error_types_top5": [
+  {
+   "error_type": "内容类型错分",
+   "count": 119,
+   "share_of_n_pct": 59.5,
+   "examples": [
+    1,
+    4,
+    16,
+    24,
+    26
+   ],
+   "examples_detail": [
+    {
+     "article_id": 1,
+     "system": "POLICY",
+     "reference": "SCIENCE",
+     "title": "Engineering antibiotics could expand the pool of new drug ca"
+    },
+    {
+     "article_id": 4,
+     "system": "OTHER",
+     "reference": "SCIENCE",
+     "title": "Agentic system personalizes physical controls to help users "
+    },
+    {
+     "article_id": 16,
+     "system": "OTHER",
+     "reference": "SCIENCE",
+     "title": "Confirmed: Numbers tell, but language sells"
+    },
+    {
+     "article_id": 24,
+     "system": "SCIENCE",
+     "reference": "OTHER",
+     "title": "Q&A: From seed funding to scientific breakthroughs"
+    },
+    {
+     "article_id": 26,
+     "system": "OTHER",
+     "reference": "SCIENCE",
+     "title": "Inspired by networks found in nature, engineers design stron"
+    }
+   ],
+   "top_pairs": {
+    "OTHER→DATASET": 11,
+    "POLICY→ROUTINE": 9,
+    "OTHER→SCIENCE": 8,
+    "OTHER→ROUTINE": 8,
+    "OTHER→POLICY": 7
+   }
+  },
+  {
+   "error_type": "领域错分",
+   "count": 94,
+   "share_of_n_pct": 47.0,
+   "examples": [
+    4,
+    9,
+    15,
+    26,
+    27
+   ],
+   "examples_detail": [
+    {
+     "article_id": 4,
+     "system": "教育与社会发展",
+     "reference": "信息技术与人工智能",
+     "title": "Agentic system personalizes physical controls to help users "
+    },
+    {
+     "article_id": 9,
+     "system": "教育与社会发展",
+     "reference": "信息技术与人工智能",
+     "title": "Q&A: Enabling more human-like interactions and understanding"
+    },
+    {
+     "article_id": 15,
+     "system": "教育与社会发展",
+     "reference": "能源、资源与生态环境",
+     "title": "Study reveals data centers’ long-distance damage to air qual"
+    },
+    {
+     "article_id": 26,
+     "system": "教育与社会发展",
+     "reference": "工程、制造与基础设施",
+     "title": "Inspired by networks found in nature, engineers design stron"
+    },
+    {
+     "article_id": 27,
+     "system": "教育与社会发展",
+     "reference": "生命科学与医疗健康",
+     "title": "MIT-led team receives funding to develop next-generation alt"
+    }
+   ],
+   "top_pairs": {
+    "数学与基础科学→生命科学与医疗健康": 12,
+    "政治、政策与法律→能源、资源与生态环境": 11,
+    "数学与基础科学→能源、资源与生态环境": 6,
+    "政治、政策与法律→国际关系与地缘政治": 5,
+    "数学与基础科学→人文、历史与文化": 4
+   }
+  },
+  {
+   "error_type": "价值层级：跨档错判（非相邻）",
+   "count": 51,
+   "share_of_n_pct": 25.5,
+   "examples": [
+    1,
+    143,
+    169,
+    173,
+    198
+   ],
+   "examples_detail": [
+    {
+     "article_id": 1,
+     "system": "A",
+     "reference": "B",
+     "title": "Engineering antibiotics could expand the pool of new drug ca"
+    },
+    {
+     "article_id": 143,
+     "system": "C",
+     "reference": "D",
+     "title": "Plan de explotación y negocio: a) Inicial"
+    },
+    {
+     "article_id": 169,
+     "system": "B",
+     "reference": "D",
+     "title": "Occurrence Download"
+    },
+    {
+     "article_id": 173,
+     "system": "B",
+     "reference": "D",
+     "title": "State of the Web: Silea (TV), Italy, November 2026: websites"
+    },
+    {
+     "article_id": 198,
+     "system": "B",
+     "reference": "A",
+     "title": "Bank of Canada raises the policy rate by 25 basis points to "
+    }
+   ],
+   "top_pairs": {}
+  },
+  {
+   "error_type": "时间状态不一致",
+   "count": 48,
+   "share_of_n_pct": 24.0,
+   "examples": [
+    9,
+    134,
+    141,
+    143,
+    146
+   ],
+   "examples_detail": [
+    {
+     "article_id": 9,
+     "system": "BACKFILL",
+     "reference": "NEW",
+     "title": "Q&A: Enabling more human-like interactions and understanding"
+    },
+    {
+     "article_id": 134,
+     "system": "UPDATED",
+     "reference": "NEW",
+     "title": "Emergent constraints reveal a weaker projected global land c"
+    },
+    {
+     "article_id": 141,
+     "system": "UPDATED",
+     "reference": "NEW",
+     "title": "IMPACTO DE LA INCORPORACIÓN DE GRATIFICACIONES Y CTS EN EL R"
+    },
+    {
+     "article_id": 143,
+     "system": "UPDATED",
+     "reference": "NEW",
+     "title": "Plan de explotación y negocio: a) Inicial"
+    },
+    {
+     "article_id": 146,
+     "system": "UPDATED",
+     "reference": "NEW",
+     "title": "A 1-km gridded dataset of modelled inorganic nitrogen storag"
+    }
+   ],
+   "top_pairs": {
+    "BACKFILL→NEW": 23,
+    "UPDATED→NEW": 16,
+    "BACKFILL→UNKNOWN_DATE": 8,
+    "BACKFILL→UPDATED": 1
+   }
+  },
+  {
+   "error_type": "价值层级：系统判 U 但正文可判",
+   "count": 27,
+   "share_of_n_pct": 13.5,
+   "examples": [
+    443,
+    452,
+    478,
+    482,
+    668
+   ],
+   "examples_detail": [
+    {
+     "article_id": 443,
+     "system": "U",
+     "reference": "C",
+     "title": "Granting of New Licences by Central Bank"
+    },
+    {
+     "article_id": 452,
+     "system": "U",
+     "reference": "C",
+     "title": "Central Bank issues notices to the Moneychangers"
+    },
+    {
+     "article_id": 478,
+     "system": "U",
+     "reference": "C",
+     "title": "5th Meeting of the Central Bank Board of Directors"
+    },
+    {
+     "article_id": 482,
+     "system": "U",
+     "reference": "B",
+     "title": "50 Billion Dirhams Central Bank Facility"
+    },
+    {
+     "article_id": 668,
+     "system": "U",
+     "reference": "C",
+     "title": "Consolidated banking statistics, 2026-Q2 / Revision"
+    }
+   ],
+   "top_pairs": {}
+  }
+ ],
+ "error_type_all": [
+  {
+   "error_type": "内容类型错分",
+   "count": 119
+  },
+  {
+   "error_type": "领域错分",
+   "count": 94
+  },
+  {
+   "error_type": "价值层级：跨档错判（非相邻）",
+   "count": 51
+  },
+  {
+   "error_type": "时间状态不一致",
+   "count": 48
+  },
+  {
+   "error_type": "价值层级：系统判 U 但正文可判",
+   "count": 27
+  },
+  {
+   "error_type": "语言判定不一致（含 UNKNOWN）",
+   "count": 26
+  }
+ ],
+ "distributions": {
+  "domain": {
+   "人口与社会趋势": {
+    "ref": 7,
+    "system": 1
+   },
+   "人文、历史与文化": {
+    "ref": 6,
+    "system": 0
+   },
+   "信息技术与人工智能": {
+    "ref": 32,
+    "system": 21
+   },
+   "商业、产业与企业动态": {
+    "ref": 2,
+    "system": 3
+   },
+   "国际关系与地缘政治": {
+    "ref": 11,
+    "system": 13
+   },
+   "工程、制造与基础设施": {
+    "ref": 8,
+    "system": 10
+   },
+   "政治、政策与法律": {
+    "ref": 16,
+    "system": 35
+   },
+   "教育与社会发展": {
+    "ref": 12,
+    "system": 13
+   },
+   "数学与基础科学": {
+    "ref": 4,
+    "system": 37
+   },
+   "生命科学与医疗健康": {
+    "ref": 34,
+    "system": 21
+   },
+   "经济、金融与资本市场": {
+    "ref": 37,
+    "system": 35
+   },
+   "能源、资源与生态环境": {
+    "ref": 31,
+    "system": 11
+   }
+  },
+  "content_kind": {
+   "BUSINESS": {
+    "ref": 3,
+    "system": 8
+   },
+   "DATASET": {
+    "ref": 34,
+    "system": 28
+   },
+   "ECON_DATA": {
+    "ref": 22,
+    "system": 18
+   },
+   "EVENT_PROMO": {
+    "ref": 12,
+    "system": 1
+   },
+   "MAJOR_EVENT": {
+    "ref": 1,
+    "system": 0
+   },
+   "MARKETING": {
+    "ref": 2,
+    "system": 2
+   },
+   "OTHER": {
+    "ref": 19,
+    "system": 63
+   },
+   "PAPER": {
+    "ref": 39,
+    "system": 27
+   },
+   "POLICY": {
+    "ref": 21,
+    "system": 27
+   },
+   "ROUTINE": {
+    "ref": 30,
+    "system": 14
+   },
+   "SCIENCE": {
+    "ref": 12,
+    "system": 4
+   },
+   "TECH_RELEASE": {
+    "ref": 5,
+    "system": 8
+   }
+  },
+  "value_tier": {
+   "A": {
+    "ref": 6,
+    "system": 18
+   },
+   "B": {
+    "ref": 43,
+    "system": 76
+   },
+   "C": {
+    "ref": 102,
+    "system": 68
+   },
+   "D": {
+    "ref": 38,
+    "system": 1
+   },
+   "U": {
+    "ref": 11,
+    "system": 37
+   }
+  },
+  "time_state": {
+   "BACKFILL": {
+    "ref": 69,
+    "system": 101
+   },
+   "FUTURE_DATE": {
+    "ref": 8,
+    "system": 8
+   },
+   "NEW": {
+    "ref": 93,
+    "system": 54
+   },
+   "UNKNOWN_DATE": {
+    "ref": 29,
+    "system": 21
+   },
+   "UPDATED": {
+    "ref": 1,
+    "system": 16
+   }
+  },
+  "language": {
+   "UNKNOWN": {
+    "ref": 0,
+    "system": 25
+   },
+   "el": {
+    "ref": 0,
+    "system": 1
+   },
+   "en": {
+    "ref": 151,
+    "system": 136
+   },
+   "es": {
+    "ref": 6,
+    "system": 6
+   },
+   "fi": {
+    "ref": 7,
+    "system": 0
+   },
+   "fr": {
+    "ref": 17,
+    "system": 15
+   },
+   "ja": {
+    "ref": 15,
+    "system": 15
+   },
+   "pl": {
+    "ref": 1,
+    "system": 0
+   },
+   "pt": {
+    "ref": 1,
+    "system": 1
+   },
+   "uz": {
+    "ref": 1,
+    "system": 0
+   },
+   "zh": {
+    "ref": 1,
+    "system": 1
+   }
+  }
+ },
+ "review_count": 51,
+ "review_pct": 25.5,
+ "detail": [
+  {
+   "article_id": 1,
+   "domain": "OK",
+   "kind": "POLICY→SCIENCE",
+   "tier": "A→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Engineering antibiotics could expand the pool of new drug candidates"
+  },
+  {
+   "article_id": 4,
+   "domain": "教育与社会发展→信息技术与人工智能",
+   "kind": "OTHER→SCIENCE",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Agentic system personalizes physical controls to help users “DJ their "
+  },
+  {
+   "article_id": 9,
+   "domain": "教育与社会发展→信息技术与人工智能",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Q&A: Enabling more human-like interactions and understanding in multim"
+  },
+  {
+   "article_id": 15,
+   "domain": "教育与社会发展→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Study reveals data centers’ long-distance damage to air quality"
+  },
+  {
+   "article_id": 16,
+   "domain": "OK",
+   "kind": "OTHER→SCIENCE",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Confirmed: Numbers tell, but language sells"
+  },
+  {
+   "article_id": 24,
+   "domain": "OK",
+   "kind": "SCIENCE→OTHER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Q&A: From seed funding to scientific breakthroughs"
+  },
+  {
+   "article_id": 26,
+   "domain": "教育与社会发展→工程、制造与基础设施",
+   "kind": "OTHER→SCIENCE",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Inspired by networks found in nature, engineers design stronger, more "
+  },
+  {
+   "article_id": 27,
+   "domain": "教育与社会发展→生命科学与医疗健康",
+   "kind": "OTHER→BUSINESS",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "MIT-led team receives funding to develop next-generation alternatives "
+  },
+  {
+   "article_id": 47,
+   "domain": "教育与社会发展→生命科学与医疗健康",
+   "kind": "BUSINESS→SCIENCE",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Implantable device uses ultrasound to improve drug delivery to the bra"
+  },
+  {
+   "article_id": 131,
+   "domain": "数学与基础科学→人文、历史与文化",
+   "kind": "DATASET→PAPER",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "UNKNOWN→pl",
+   "review": false,
+   "title": "Sprawa Jana Andrzeja Morsztyna w latach 1681-1683"
+  },
+  {
+   "article_id": 134,
+   "domain": "数学与基础科学→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "C→B",
+   "time": "UPDATED→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Emergent constraints reveal a weaker projected global land carbon sink"
+  },
+  {
+   "article_id": 141,
+   "domain": "数学与基础科学→政治、政策与法律",
+   "kind": "DATASET→PAPER",
+   "tier": "B→C",
+   "time": "UPDATED→NEW",
+   "lang": "es→es",
+   "review": false,
+   "title": "IMPACTO DE LA INCORPORACIÓN DE GRATIFICACIONES Y CTS EN EL RÉGIMEN CAS"
+  },
+  {
+   "article_id": 143,
+   "domain": "数学与基础科学→商业、产业与企业动态",
+   "kind": "DATASET→OTHER",
+   "tier": "C→D",
+   "time": "UPDATED→NEW",
+   "lang": "es→es",
+   "review": false,
+   "title": "Plan de explotación y negocio: a) Inicial"
+  },
+  {
+   "article_id": 145,
+   "domain": "数学与基础科学→人文、历史与文化",
+   "kind": "DATASET→PAPER",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "pt→pt",
+   "review": false,
+   "title": "Lei, educação e \"correção\": Enoch Cobb Wines e os Estados Unidos do sé"
+  },
+  {
+   "article_id": 146,
+   "domain": "数学与基础科学→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "UPDATED→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "A 1-km gridded dataset of modelled inorganic nitrogen storage in China"
+  },
+  {
+   "article_id": 148,
+   "domain": "数学与基础科学→教育与社会发展",
+   "kind": "DATASET→PAPER",
+   "tier": "C→C",
+   "time": "UPDATED→NEW",
+   "lang": "UNKNOWN→uz",
+   "review": true,
+   "title": "TA'LIM TASHKILOTLARIDA PEDAGOG KADRLARNI SARALASHGA TA'SIR ETUVCHI KAS"
+  },
+  {
+   "article_id": 162,
+   "domain": "数学与基础科学→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Emergent constraints reveal a weaker projected global land carbon sink"
+  },
+  {
+   "article_id": 164,
+   "domain": "数学与基础科学→经济、金融与资本市场",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Dividend Safety Scores for 1,565 U.S. Dividend Stocks (Snapstock, 2026"
+  },
+  {
+   "article_id": 165,
+   "domain": "数学与基础科学→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "C→U",
+   "time": "OK",
+   "lang": "UNKNOWN→fr",
+   "review": true,
+   "title": "1981-07-28 de VALAVOIRE-04"
+  },
+  {
+   "article_id": 169,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "B→D",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Occurrence Download"
+  },
+  {
+   "article_id": 171,
+   "domain": "数学与基础科学→教育与社会发展",
+   "kind": "DATASET→PAPER",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Explainable fuzzy feedback is associated with higher perceived procedu"
+  },
+  {
+   "article_id": 173,
+   "domain": "数学与基础科学→信息技术与人工智能",
+   "kind": "OK",
+   "tier": "B→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "State of the Web: Silea (TV), Italy, November 2026: websites of 430 bu"
+  },
+  {
+   "article_id": 174,
+   "domain": "数学与基础科学→信息技术与人工智能",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "ILWT-BC: result tables of the manuscript (v1.0.0)"
+  },
+  {
+   "article_id": 175,
+   "domain": "数学与基础科学→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "A 1-km gridded dataset of modelled inorganic nitrogen storage in China"
+  },
+  {
+   "article_id": 184,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Quad9’s withdrawal from France: A canary in the coal mine"
+  },
+  {
+   "article_id": 188,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Choosing QuePaxa, an unusual consensus algorithm"
+  },
+  {
+   "article_id": 198,
+   "domain": "OK",
+   "kind": "ECON_DATA→POLICY",
+   "tier": "B→A",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Bank of Canada raises the policy rate by 25 basis points to 21⁄2%"
+  },
+  {
+   "article_id": 213,
+   "domain": "OK",
+   "kind": "OTHER→TECH_RELEASE",
+   "tier": "B→A",
+   "time": "BACKFILL→UPDATED",
+   "lang": "en→en",
+   "review": false,
+   "title": "Git security vulnerabilities announced"
+  },
+  {
+   "article_id": 221,
+   "domain": "商业、产业与企业动态→信息技术与人工智能",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Apple TV introduces new Sign Language interpretation feature"
+  },
+  {
+   "article_id": 224,
+   "domain": "商业、产业与企业动态→信息技术与人工智能",
+   "kind": "BUSINESS→TECH_RELEASE",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Redesigned Health app expands language support"
+  },
+  {
+   "article_id": 231,
+   "domain": "商业、产业与企业动态→信息技术与人工智能",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Apple gives iPad mini its biggest update ever"
+  },
+  {
+   "article_id": 235,
+   "domain": "国际关系与地缘政治→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "A→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Extending RTFO eligibility to new development fuels and seeking eviden"
+  },
+  {
+   "article_id": 238,
+   "domain": "国际关系与地缘政治→人口与社会趋势",
+   "kind": "ECON_DATA→ROUTINE",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Guidance: Road safety statistics: user engagement"
+  },
+  {
+   "article_id": 240,
+   "domain": "国际关系与地缘政治→人口与社会趋势",
+   "kind": "ECON_DATA→OTHER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Guidance: Road safety statistics: interactive data tools"
+  },
+  {
+   "article_id": 241,
+   "domain": "国际关系与地缘政治→人口与社会趋势",
+   "kind": "ECON_DATA→ROUTINE",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Official Statistics: Reported road casualties in England: provisional "
+  },
+  {
+   "article_id": 275,
+   "domain": "国际关系与地缘政治→教育与社会发展",
+   "kind": "OTHER→POLICY",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "UK education support in Syria reaches one million children"
+  },
+  {
+   "article_id": 279,
+   "domain": "国际关系与地缘政治→政治、政策与法律",
+   "kind": "OTHER→ROUTINE",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Transparency data: Foreign, Commonwealth & Development Office: spendin"
+  },
+  {
+   "article_id": 287,
+   "domain": "国际关系与地缘政治→政治、政策与法律",
+   "kind": "BUSINESS→ROUTINE",
+   "tier": "B→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Guidance: Sweden: medical facilities and practitioners"
+  },
+  {
+   "article_id": 294,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Chemical weapons: list of designations and sanctions notices"
+  },
+  {
+   "article_id": 355,
+   "domain": "生命科学与医疗健康→信息技术与人工智能",
+   "kind": "OTHER→SCIENCE",
+   "tier": "B→A",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "GPT-6 models demonstrate intrinsic protein-design capabilities"
+  },
+  {
+   "article_id": 399,
+   "domain": "OK",
+   "kind": "BUSINESS→MARKETING",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Gondola doubles revenue as its team builds more with Codex"
+  },
+  {
+   "article_id": 408,
+   "domain": "信息技术与人工智能→教育与社会发展",
+   "kind": "BUSINESS→OTHER",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Closing the AI guidance gap in education"
+  },
+  {
+   "article_id": 420,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "UPDATED→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Reproducibility archive for \"Certifying first-action regret for slew-l"
+  },
+  {
+   "article_id": 425,
+   "domain": "OK",
+   "kind": "POLICY→EVENT_PROMO",
+   "tier": "A→D",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "en→en",
+   "review": false,
+   "title": "Seminar on Banking Supervision and Examination"
+  },
+  {
+   "article_id": 426,
+   "domain": "OK",
+   "kind": "OTHER→EVENT_PROMO",
+   "tier": "C→D",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "en→en",
+   "review": false,
+   "title": "The UAE committee for Anti Money Laundering meeting 12/9"
+  },
+  {
+   "article_id": 434,
+   "domain": "OK",
+   "kind": "OTHER→POLICY",
+   "tier": "U→U",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "Introduction of Business Risk Review Process"
+  },
+  {
+   "article_id": 443,
+   "domain": "OK",
+   "kind": "POLICY→ROUTINE",
+   "tier": "U→C",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "Granting of New Licences by Central Bank"
+  },
+  {
+   "article_id": 452,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "Central Bank issues notices to the Moneychangers"
+  },
+  {
+   "article_id": 461,
+   "domain": "OK",
+   "kind": "POLICY→BUSINESS",
+   "tier": "U→U",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "en→en",
+   "review": true,
+   "title": "Central Bank signs contract with Queen's School of Business"
+  },
+  {
+   "article_id": 478,
+   "domain": "OK",
+   "kind": "POLICY→ROUTINE",
+   "tier": "U→C",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "en→en",
+   "review": true,
+   "title": "5th Meeting of the Central Bank Board of Directors"
+  },
+  {
+   "article_id": 482,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "U→B",
+   "time": "BACKFILL→UNKNOWN_DATE",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "50 Billion Dirhams Central Bank Facility"
+  },
+  {
+   "article_id": 543,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "NIST Researchers Discover a New Way to Whisk Alloys Together With Lase"
+  },
+  {
+   "article_id": 551,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "NIST Submits Annual Report to Congress Summarizing FY 2025 Progress on"
+  },
+  {
+   "article_id": 556,
+   "domain": "OK",
+   "kind": "BUSINESS→ROUTINE",
+   "tier": "B→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Reopening the PSF Grants Program with Twice-Yearly Funding Rounds"
+  },
+  {
+   "article_id": 570,
+   "domain": "OK",
+   "kind": "OTHER→ROUTINE",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "The 2026 PSF Board Election is Open!"
+  },
+  {
+   "article_id": 581,
+   "domain": "生命科学与医疗健康→教育与社会发展",
+   "kind": "OTHER→PAPER",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "ESG reporting perceptions from lecturer perspectives: The case of Viet"
+  },
+  {
+   "article_id": 587,
+   "domain": "OK",
+   "kind": "OTHER→PAPER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Control choice and reproducibility of dataset-specific emodin expressi"
+  },
+  {
+   "article_id": 590,
+   "domain": "生命科学与医疗健康→教育与社会发展",
+   "kind": "OTHER→PAPER",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "The role of perceived employability and basic psychological needs in p"
+  },
+  {
+   "article_id": 594,
+   "domain": "OK",
+   "kind": "SCIENCE→PAPER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "CRISPR–Cas9 editing of myeloid lectins reveals target-dependent transc"
+  },
+  {
+   "article_id": 598,
+   "domain": "OK",
+   "kind": "OTHER→PAPER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "el→en",
+   "review": false,
+   "title": "Thymol attenuates bleomycin‐induced pulmonary fibrosis in mice by regu"
+  },
+  {
+   "article_id": 603,
+   "domain": "生命科学与医疗健康→人口与社会趋势",
+   "kind": "ECON_DATA→PAPER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Mapping nonordinary experiences in a representative German sample: Phe"
+  },
+  {
+   "article_id": 605,
+   "domain": "OK",
+   "kind": "POLICY→PAPER",
+   "tier": "A→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Integrated bulk, single-nucleus, spatial transcriptomic, and proteomic"
+  },
+  {
+   "article_id": 610,
+   "domain": "OK",
+   "kind": "OTHER→PAPER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Assessment of risk factors of venous infarction in cerebral venous sin"
+  },
+  {
+   "article_id": 613,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "A→A",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Financial Policy Committee Record – November 2026"
+  },
+  {
+   "article_id": 629,
+   "domain": "OK",
+   "kind": "POLICY→ROUTINE",
+   "tier": "A→D",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Banknote imagery advisory group minutes – 15 July 2026"
+  },
+  {
+   "article_id": 649,
+   "domain": "OK",
+   "kind": "POLICY→ROUTINE",
+   "tier": "A→D",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Monetary Policy Committee dates for 2027"
+  },
+  {
+   "article_id": 655,
+   "domain": "OK",
+   "kind": "ROUTINE→POLICY",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Statistical Notice 2026/08 - Changes to the criteria for monthly form "
+  },
+  {
+   "article_id": 661,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Bilateral exchange rates, 2026-10 / Daily and monthly data"
+  },
+  {
+   "article_id": 666,
+   "domain": "OK",
+   "kind": "TECH_RELEASE→ECON_DATA",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Consumer prices, 2026-10 / Release"
+  },
+  {
+   "article_id": 668,
+   "domain": "OK",
+   "kind": "POLICY→ECON_DATA",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Consolidated banking statistics, 2026-Q2 / Revision"
+  },
+  {
+   "article_id": 670,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Credit-to-GDP gaps, 2026-Q2 / Release"
+  },
+  {
+   "article_id": 671,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Debt securities statistics, 2026-Q2 / Release"
+  },
+  {
+   "article_id": 674,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Global liquidity, 2026-Q2 / Revision"
+  },
+  {
+   "article_id": 677,
+   "domain": "OK",
+   "kind": "TECH_RELEASE→ECON_DATA",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "OTC derivatives outstanding, 2026-S1 / Release"
+  },
+  {
+   "article_id": 703,
+   "domain": "OK",
+   "kind": "OTHER→ROUTINE",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Suggested IETF 125 Sessions for Getting Familiar with New Topics"
+  },
+  {
+   "article_id": 708,
+   "domain": "OK",
+   "kind": "TECH_RELEASE→EVENT_PROMO",
+   "tier": "B→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Launch of the IETF Community Survey 2025"
+  },
+  {
+   "article_id": 728,
+   "domain": "OK",
+   "kind": "OTHER→ROUTINE",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "IETF LLC Board Retreat 2025"
+  },
+  {
+   "article_id": 732,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "IETF Annual Report 2024"
+  },
+  {
+   "article_id": 798,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "A→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Services domestic regulation disciplines enter into force for Kazakhst"
+  },
+  {
+   "article_id": 801,
+   "domain": "OK",
+   "kind": "POLICY→ECON_DATA",
+   "tier": "A→B",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Trade-facilitating measures help offset rise in new G20 trade restrict"
+  },
+  {
+   "article_id": 802,
+   "domain": "OK",
+   "kind": "TECH_RELEASE→POLICY",
+   "tier": "B→B",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "EU launches safeguard investigation into certain composite input mater"
+  },
+  {
+   "article_id": 803,
+   "domain": "国际关系与地缘政治→经济、金融与资本市场",
+   "kind": "POLICY→ROUTINE",
+   "tier": "A→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": true,
+   "title": "Agriculture group meeting weighs trends in global food market trade"
+  },
+  {
+   "article_id": 806,
+   "domain": "OK",
+   "kind": "BUSINESS→EVENT_PROMO",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Applications open for WIPO-WTO Executive Programme on Intellectual Pro"
+  },
+  {
+   "article_id": 818,
+   "domain": "工程、制造与基础设施→信息技术与人工智能",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "How to Critically Analyze Literature on Autonomous Experimentation"
+  },
+  {
+   "article_id": 825,
+   "domain": "工程、制造与基础设施→教育与社会发展",
+   "kind": "OK",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Leveraging the Undergraduate Mathematics and Physics Curriculum to Str"
+  },
+  {
+   "article_id": 848,
+   "domain": "OK",
+   "kind": "OTHER→PAPER",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "(BOJ Review) Developments in JGB Market-Making Business by Securities "
+  },
+  {
+   "article_id": 854,
+   "domain": "OK",
+   "kind": "MARKETING→ECON_DATA",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Average Contract Interest Rates on Loans and Discounts (Sept.)"
+  },
+  {
+   "article_id": 859,
+   "domain": "OK",
+   "kind": "MARKETING→ECON_DATA",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Release of Latest \"Loans and Bills Discounted by Sector\" and \"Loans to"
+  },
+  {
+   "article_id": 876,
+   "domain": "OK",
+   "kind": "OTHER→PAPER",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "IMES Discussion Paper Series (2026)"
+  },
+  {
+   "article_id": 906,
+   "domain": "数学与基础科学→工程、制造与基础设施",
+   "kind": "OTHER→MAJOR_EVENT",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "ESA’s first lunar rover rolls forward"
+  },
+  {
+   "article_id": 911,
+   "domain": "OK",
+   "kind": "TECH_RELEASE→ECON_DATA",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Activities of U.S. Multinational Enterprises, 2024"
+  },
+  {
+   "article_id": 913,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "U.S. International Trade in Goods and Services, September 2026"
+  },
+  {
+   "article_id": 925,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→A",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "GDP (Advance Estimate), 4th Quarter and Year 2025"
+  },
+  {
+   "article_id": 930,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "U.S. International Transactions, 3rd Quarter 2025"
+  },
+  {
+   "article_id": 933,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Arts and Cultural Production Satellite Account, U.S. and States, 2023"
+  },
+  {
+   "article_id": 936,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Gross Domestic Product for the Commonwealth of the Northern Mariana Is"
+  },
+  {
+   "article_id": 944,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Gross Domestic Product for American Samoa, 2022"
+  },
+  {
+   "article_id": 953,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Gross Domestic Product for U.S. Virgin Islands (USVI), 2017"
+  },
+  {
+   "article_id": 955,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Travel and Tourism Satellite Accounts, 3rd quarter 2017"
+  },
+  {
+   "article_id": 958,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Summary Estimates for Multinational Companies, 2011"
+  },
+  {
+   "article_id": 959,
+   "domain": "OK",
+   "kind": "POLICY→OTHER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Murphy v Cox & Ors (Publication and Anonymisation)"
+  },
+  {
+   "article_id": 960,
+   "domain": "OK",
+   "kind": "POLICY→OTHER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Felix Ngole v Touchstone Leeds"
+  },
+  {
+   "article_id": 961,
+   "domain": "OK",
+   "kind": "POLICY→OTHER",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Peter Kent v Philip Sinel"
+  },
+  {
+   "article_id": 987,
+   "domain": "政治、政策与法律→国际关系与地缘政治",
+   "kind": "TECH_RELEASE→ROUTINE",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "U.S., Colombia Launch Joint Exercise to Strengthen Readiness, Regional"
+  },
+  {
+   "article_id": 1000,
+   "domain": "政治、政策与法律→国际关系与地缘政治",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Navy Submarine Arrives in Western Australia for Scheduled Maintenance "
+  },
+  {
+   "article_id": 1001,
+   "domain": "政治、政策与法律→国际关系与地缘政治",
+   "kind": "OTHER→ROUTINE",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Assistant Secretary Says There's 'Exceptional Interest' in the Next Gr"
+  },
+  {
+   "article_id": 1004,
+   "domain": "政治、政策与法律→信息技术与人工智能",
+   "kind": "POLICY→ROUTINE",
+   "tier": "A→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog"
+  },
+  {
+   "article_id": 1005,
+   "domain": "政治、政策与法律→信息技术与人工智能",
+   "kind": "POLICY→ROUTINE",
+   "tier": "A→B",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog"
+  },
+  {
+   "article_id": 1006,
+   "domain": "政治、政策与法律→信息技术与人工智能",
+   "kind": "POLICY→ROUTINE",
+   "tier": "A→B",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog"
+  },
+  {
+   "article_id": 1016,
+   "domain": "OK",
+   "kind": "OTHER→MARKETING",
+   "tier": "C→D",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Q&A: How Everstone Brings Where Winds Meet to Life with NVIDIA DLSS 5"
+  },
+  {
+   "article_id": 1048,
+   "domain": "OK",
+   "kind": "BUSINESS→TECH_RELEASE",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "How NVIDIA Factory Operations Blueprint Coordinates AI Agents to Inves"
+  },
+  {
+   "article_id": 1093,
+   "domain": "工程、制造与基础设施→商业、产业与企业动态",
+   "kind": "ECON_DATA→BUSINESS",
+   "tier": "A→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "CMA CGM Advances Partnership with Maritime Singapore in Maritime Talen"
+  },
+  {
+   "article_id": 1100,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "PORT MARINE NOTICE NO. 146 OF 2026 - SCHEDULED MAINTENANCE FOR ICA SYS"
+  },
+  {
+   "article_id": 1143,
+   "domain": "教育与社会发展→人文、历史与文化",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "‘Rules of engagement have changed already’"
+  },
+  {
+   "article_id": 1144,
+   "domain": "教育与社会发展→工程、制造与基础设施",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Is headlight glare getting worse?"
+  },
+  {
+   "article_id": 1147,
+   "domain": "教育与社会发展→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Why do so many people have Neanderthal DNA?"
+  },
+  {
+   "article_id": 1148,
+   "domain": "教育与社会发展→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "What gives New England fall foliage its rich palette?"
+  },
+  {
+   "article_id": 1149,
+   "domain": "教育与社会发展→人文、历史与文化",
+   "kind": "OK",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": true,
+   "title": "Hello? How the telephone transformed human connection"
+  },
+  {
+   "article_id": 1156,
+   "domain": "OK",
+   "kind": "OTHER→ECON_DATA",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Climate-related losses in the EU are rising fast: the last five years "
+  },
+  {
+   "article_id": 1159,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "D→D",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Upcoming CVF Sponsored Conferences"
+  },
+  {
+   "article_id": 1160,
+   "domain": "政治、政策与法律→国际关系与地缘政治",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Weekly Trade Focus: APEC"
+  },
+  {
+   "article_id": 1165,
+   "domain": "政治、政策与法律→国际关系与地缘政治",
+   "kind": "POLICY→OTHER",
+   "tier": "A→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Ambassador Greer Champions America First Trade Policy in Virtual Remar"
+  },
+  {
+   "article_id": 1170,
+   "domain": "OK",
+   "kind": "OTHER→SCIENCE",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "ヒト神経幹細胞の代謝と運命をつなぐ仕組みを解明-機械学習で重要遺伝子を絞り込み、細胞実験で検証-"
+  },
+  {
+   "article_id": 1171,
+   "domain": "工程、制造与基础设施→能源、资源与生态环境",
+   "kind": "OTHER→SCIENCE",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "冬までに水素を貯めるビル運用の仕組みを確立-太陽光由来水素の季節間活用を検証-"
+  },
+  {
+   "article_id": 1172,
+   "domain": "OK",
+   "kind": "OTHER→SCIENCE",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "高性能な熱電変換材料を安定して製造する鍵の一つはプロセス中の酸化制御-熱電変換デバイスの製造プロセス中に取り込まれる微量酸素の役割を明らかに"
+  },
+  {
+   "article_id": 1173,
+   "domain": "工程、制造与基础设施→数学与基础科学",
+   "kind": "OTHER→ROUTINE",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "湯浅新治上級首席研究員が2027 IEEE Magnetics Society Achievement Awardを受賞"
+  },
+  {
+   "article_id": 1174,
+   "domain": "工程、制造与基础设施→数学与基础科学",
+   "kind": "OTHER→SCIENCE",
+   "tier": "U→B",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": true,
+   "title": "結晶の中にある小さな孔の正体は「分子の抜け跡」だった!-初めて報告されてから200年、結晶内部の孔(あな)ができる仕組みを初めて実証-"
+  },
+  {
+   "article_id": 1181,
+   "domain": "OK",
+   "kind": "OTHER→POLICY",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "English Devolution and Community Empowerment Act 2026"
+  },
+  {
+   "article_id": 1183,
+   "domain": "政治、政策与法律→教育与社会发展",
+   "kind": "OTHER→POLICY",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Children’s Wellbeing and Schools Act 2026"
+  },
+  {
+   "article_id": 1185,
+   "domain": "OK",
+   "kind": "OTHER→POLICY",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Victims and Courts Act 2026"
+  },
+  {
+   "article_id": 1196,
+   "domain": "OK",
+   "kind": "ROUTINE→EVENT_PROMO",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Press release - Disability Rights Week 2026: advancing inclusion and i"
+  },
+  {
+   "article_id": 1198,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "ROUTINE→POLICY",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Press release - Methane: deal to delay reporting and monitoring obliga"
+  },
+  {
+   "article_id": 1201,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Press release - EP TODAY"
+  },
+  {
+   "article_id": 1205,
+   "domain": "政治、政策与法律→生命科学与医疗健康",
+   "kind": "ROUTINE→POLICY",
+   "tier": "C→A",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "Press release - New rules for the EU’s pharmaceutical sector"
+  },
+  {
+   "article_id": 1208,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Press release - EP TODAY"
+  },
+  {
+   "article_id": 1210,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "ROUTINE→POLICY",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Press release - MEPs support new measures to protect the EU’s organic "
+  },
+  {
+   "article_id": 1212,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "BACKFILL→NEW",
+   "lang": "UNKNOWN→en",
+   "review": false,
+   "title": "Press release - EP TODAY"
+  },
+  {
+   "article_id": 1213,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "ROUTINE→EVENT_PROMO",
+   "tier": "C→D",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Press release - Press conference by Camilla LAURETI (S&D, IT), rapport"
+  },
+  {
+   "article_id": 1218,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "B→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Phegopteris connectilis Watt"
+  },
+  {
+   "article_id": 1219,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Phegopteris Fee"
+  },
+  {
+   "article_id": 1223,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Diplazium Sw."
+  },
+  {
+   "article_id": 1224,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Athyrium filix-femina Roth"
+  },
+  {
+   "article_id": 1225,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Athyrium distentifolium Opiz"
+  },
+  {
+   "article_id": 1229,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Struthiopteris Scop."
+  },
+  {
+   "article_id": 1232,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→D",
+   "time": "OK",
+   "lang": "UNKNOWN→fi",
+   "review": true,
+   "title": "Matteuccia Tod."
+  },
+  {
+   "article_id": 1233,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "UPDATED→NEW",
+   "lang": "en→en",
+   "review": true,
+   "title": "DFT and TDDFT data related to bisindole alkaloids isolated from Pleioc"
+  },
+  {
+   "article_id": 1236,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "U→D",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "One-way SIMPER analysis of the pair-wise comparison between wild-type "
+  },
+  {
+   "article_id": 1242,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Data and code for \"From Physicians to Flagship Journals: Africa and th"
+  },
+  {
+   "article_id": 1243,
+   "domain": "数学与基础科学→人口与社会趋势",
+   "kind": "OK",
+   "tier": "C→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Hexagonal Population Surfaces for Canada (H3 Resolutions 6, 7 and 8)"
+  },
+  {
+   "article_id": 1248,
+   "domain": "数学与基础科学→人口与社会趋势",
+   "kind": "OK",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "es→es",
+   "review": true,
+   "title": "Disponibilidad de los datos sobre redes sociales y regulación emociona"
+  },
+  {
+   "article_id": 1249,
+   "domain": "数学与基础科学→人文、历史与文化",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "es→es",
+   "review": false,
+   "title": "¿Qué queda del como si no paulino? Presentismo, barroco y domesticidad"
+  },
+  {
+   "article_id": 1251,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "TIAC à Salmonella : rôle des filières avicole et porcine dans les infe"
+  },
+  {
+   "article_id": 1255,
+   "domain": "数学与基础科学→人文、历史与文化",
+   "kind": "PAPER→OTHER",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "zh→zh",
+   "review": false,
+   "title": "第二人生"
+  },
+  {
+   "article_id": 1256,
+   "domain": "数学与基础科学→教育与社会发展",
+   "kind": "PAPER→OTHER",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "Liberté de réunion à l'université"
+  },
+  {
+   "article_id": 1257,
+   "domain": "数学与基础科学→信息技术与人工智能",
+   "kind": "PAPER→OTHER",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "UNKNOWN→fr",
+   "review": true,
+   "title": "L'abus d'IA peut coûter cher"
+  },
+  {
+   "article_id": 1259,
+   "domain": "数学与基础科学→教育与社会发展",
+   "kind": "OK",
+   "tier": "U→U",
+   "time": "OK",
+   "lang": "es→es",
+   "review": true,
+   "title": "El intelectual orgánico en el Desencanto español. Manuel Sacristán com"
+  },
+  {
+   "article_id": 1265,
+   "domain": "数学与基础科学→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "es→es",
+   "review": false,
+   "title": "Análisis espacial : un caso de intervención comunitaria para controlar"
+  },
+  {
+   "article_id": 1268,
+   "domain": "数学与基础科学→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "A climatological description of atmospheric CO 2 concentrations"
+  },
+  {
+   "article_id": 1270,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "FoXSight: Facilitating Computational Hit Identification in Crystallogr"
+  },
+  {
+   "article_id": 1272,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Spatial geometry of the Hypoxic niche predicts Radiotherapy failure in"
+  },
+  {
+   "article_id": 1274,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Ultrasonic emissions of sunflower and buckwheat carry species identity"
+  },
+  {
+   "article_id": 1276,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Two copy-number forms of the Kala4/OsB2 upstream duplication in purple"
+  },
+  {
+   "article_id": 1279,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": true,
+   "title": "Unified CEBRA learns shared neural latents across recordings to map si"
+  },
+  {
+   "article_id": 1284,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "A Minimally Perturbative DARPin Probe for Quantitative Fluorescence Im"
+  },
+  {
+   "article_id": 1286,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "Population-scale immunoglobulin genomics links inherited variation to "
+  },
+  {
+   "article_id": 1289,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": false,
+   "title": "CA19-9-associated transcriptional programs in pancreatic ductal adenoc"
+  },
+  {
+   "article_id": 1290,
+   "domain": "生命科学与医疗健康→能源、资源与生态环境",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": true,
+   "title": "The use of cultured symbionts enhances the survival of reef-deployed c"
+  },
+  {
+   "article_id": 1291,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "C→C",
+   "time": "BACKFILL→NEW",
+   "lang": "en→en",
+   "review": true,
+   "title": "Apple floral attractants function across the 24-hour cycle to support "
+  },
+  {
+   "article_id": 1312,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Learning from Natural Images Untangles Number Sense"
+  },
+  {
+   "article_id": 1324,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "WhatIf: Counterfactual World Models over Action-Grounded Causal Graphs"
+  },
+  {
+   "article_id": 1328,
+   "domain": "信息技术与人工智能→生命科学与医疗健康",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": true,
+   "title": "CHD-Bench: Diagnosing Congenital Heart Disease through Interactive Exa"
+  },
+  {
+   "article_id": 1331,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-t"
+  },
+  {
+   "article_id": 1333,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Spectral Optimal Transport for Dynamics-Aware Sign Language Generation"
+  },
+  {
+   "article_id": 1347,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Letting Models Manage Their Own Context: Where We Stand"
+  },
+  {
+   "article_id": 1351,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "EXPOSURE: Explaining Sources of Uncertainty in Reinforcement Learning"
+  },
+  {
+   "article_id": 1355,
+   "domain": "OK",
+   "kind": "OTHER→ROUTINE",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "東アジア酸性雨モニタリングネットワーク(EANET)第28回政府間会合(IG28)及びEANET設立25周年記念式典の結果について"
+  },
+  {
+   "article_id": 1356,
+   "domain": "OK",
+   "kind": "OTHER→EVENT_PROMO",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "「太陽電池廃棄物の再資源化等の推進に関する法律」の下位法令の策定等に係る検討会(第3回)の開催について"
+  },
+  {
+   "article_id": 1357,
+   "domain": "OK",
+   "kind": "ECON_DATA→POLICY",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "令和8年度再生材供給サプライチェーン構築支援事業 (うち、安定的な質・量の再生材を供給するための実証事業) の公募結果について"
+  },
+  {
+   "article_id": 1358,
+   "domain": "OK",
+   "kind": "ECON_DATA→EVENT_PROMO",
+   "tier": "U→D",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "「令和8年度環境スタートアップ大賞」プレイベントの開催について"
+  },
+  {
+   "article_id": 1360,
+   "domain": "OK",
+   "kind": "OTHER→POLICY",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "むつ横浜風力発電事業に係る環境影響評価準備書に対する環境大臣意見の提出について"
+  },
+  {
+   "article_id": 1364,
+   "domain": "OK",
+   "kind": "ECON_DATA→POLICY",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "令和8年度製造業・資源循環産業の連携を通じた高品位鉄スクラップ生産に係る実証事業の採択結果について"
+  },
+  {
+   "article_id": 1365,
+   "domain": "能源、资源与生态环境→生命科学与医疗健康",
+   "kind": "OTHER→EVENT_PROMO",
+   "tier": "U→D",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "メチル水銀による健康影響にかかる疫学調査の在り方に 関する検討会(第4回)の開催について"
+  },
+  {
+   "article_id": 1366,
+   "domain": "能源、资源与生态环境→国际关系与地缘政治",
+   "kind": "POLICY→ROUTINE",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": true,
+   "title": "第9回日本・ベトナム環境政策対話の結果について"
+  },
+  {
+   "article_id": 1371,
+   "domain": "OK",
+   "kind": "ECON_DATA→EVENT_PROMO",
+   "tier": "U→D",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": false,
+   "title": "令和8年度スクラップヤード環境対策技術検討会(第4回)の開催について"
+  },
+  {
+   "article_id": 1381,
+   "domain": "OK",
+   "kind": "OTHER→ROUTINE",
+   "tier": "U→C",
+   "time": "OK",
+   "lang": "ja→ja",
+   "review": true,
+   "title": "「CAMPUR中間レポート」をASEAN加盟国と共同で作成しました"
+  },
+  {
+   "article_id": 1386,
+   "domain": "OK",
+   "kind": "OK",
+   "tier": "A→B",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "ECB Consumer Expectations Survey results – October 2026"
+  },
+  {
+   "article_id": 1404,
+   "domain": "政治、政策与法律→工程、制造与基础设施",
+   "kind": "OTHER→DATASET",
+   "tier": "B→C",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "Trains SNCF supprimés, jour par jour, avec la cause annoncée par la SN"
+  },
+  {
+   "article_id": 1406,
+   "domain": "OK",
+   "kind": "OTHER→POLICY",
+   "tier": "B→C",
+   "time": "OK",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "Servitude aéronautique de dégagement"
+  },
+  {
+   "article_id": 1410,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→B",
+   "time": "OK",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "Synthèse cartographique multisource des habitats benthiques marins de "
+  },
+  {
+   "article_id": 1420,
+   "domain": "OK",
+   "kind": "OTHER→DATASET",
+   "tier": "B→C",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Contours des départements de la région Centre-Val de Loire au format G"
+  },
+  {
+   "article_id": 1428,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1430,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "POLICY→DATASET",
+   "tier": "A→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1431,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1432,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1433,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1441,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1444,
+   "domain": "政治、政策与法律→能源、资源与生态环境",
+   "kind": "OTHER→DATASET",
+   "tier": "B→D",
+   "time": "UPDATED→NEW",
+   "lang": "fr→fr",
+   "review": true,
+   "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondat"
+  },
+  {
+   "article_id": 1447,
+   "domain": "OK",
+   "kind": "OTHER→DATASET",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "Elections - Municipales 2026 - 1erTour - conseils d'arrondissement"
+  },
+  {
+   "article_id": 1448,
+   "domain": "OK",
+   "kind": "OTHER→DATASET",
+   "tier": "C→C",
+   "time": "OK",
+   "lang": "fr→fr",
+   "review": false,
+   "title": "Elections - Municipales 2026 - 1erTour - conseil de Paris"
+  },
+  {
+   "article_id": 1458,
+   "domain": "OK",
+   "kind": "POLICY→EVENT_PROMO",
+   "tier": "A→C",
+   "time": "OK",
+   "lang": "en→en",
+   "review": false,
+   "title": "Expert group meeting on population, poverty eradication and sustainabl"
+  }
+ ],
+ "benchmark_set": "E:\\Work\\search\\information-workbench\\evidence\\v0.2.1\\benchmark_set.json",
+ "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+ "ref_set_generated_at": "2026-11-27T23:48:18+08:00",
+ "evaluated_at": "2026-11-27T23:52:07+08:00",
+ "snapshot_recompute": {
+  "n": 200,
+  "system_source": "system_snapshot",
+  "domain": {
+   "accuracy_pct": 41.5,
+   "correct": 83,
+   "n": 200,
+   "accuracy_pct_excluding_review": 48.99,
+   "correct_excluding_review": 73,
+   "n_excluding_review": 149
+  },
+  "content_kind": {
+   "accuracy_pct": 38.5,
+   "correct": 77,
+   "n": 200,
+   "accuracy_pct_excluding_review": 37.58,
+   "correct_excluding_review": 56,
+   "n_excluding_review": 149
+  },
+  "value_tier": {
+   "n_scored": 189,
+   "strict_accuracy_pct": 37.04,
+   "strict_correct": 70,
+   "adjacent_accuracy_pct": 60.32,
+   "adjacent_correct": 114,
+   "n_excluding_review": 149,
+   "strict_accuracy_pct_excluding_review": 41.61,
+   "strict_correct_excluding_review": 62,
+   "adjacent_accuracy_pct_excluding_review": 67.11,
+   "adjacent_correct_excluding_review": 100,
+   "ref_unable_to_judge_U": 11,
+   "system_U_share_pct": 18.5,
+   "confusion": {
+    "A->A": 5,
+    "A->B": 1,
+    "B->A": 10,
+    "B->B": 23,
+    "B->C": 8,
+    "B->U": 2,
+    "C->A": 4,
+    "C->B": 36,
+    "C->C": 41,
+    "C->U": 21,
+    "D->A": 7,
+    "D->B": 13,
+    "D->C": 13,
+    "D->D": 1,
+    "D->U": 4,
+    "U->C": 1,
+    "U->U": 10
+   }
+  },
+  "time_state": {
+   "accuracy_pct": 76.0,
+   "correct": 152,
+   "n": 200,
+   "accuracy_pct_excluding_review": 81.21,
+   "correct_excluding_review": 121,
+   "n_excluding_review": 149,
+   "loose_accuracy_pct": 84.0,
+   "loose_correct": 168,
+   "loose_note": "NEW/UPDATED 合并为“近期”后的宽松准确率",
+   "loose_accuracy_pct_excluding_review": 85.23,
+   "confusion": {
+    "BACKFILL->BACKFILL": 69,
+    "FUTURE_DATE->FUTURE_DATE": 8,
+    "NEW->BACKFILL": 23,
+    "NEW->NEW": 54,
+    "NEW->UPDATED": 16,
+    "UNKNOWN_DATE->BACKFILL": 8,
+    "UNKNOWN_DATE->UNKNOWN_DATE": 21,
+    "UPDATED->BACKFILL": 1
+   }
+  },
+  "language": {
+   "accuracy_pct": 99.43,
+   "correct": 174,
+   "n": 175,
+   "coverage_pct": 87.5,
+   "ref_unknown": 0,
+   "sys_unknown": 25,
+   "confusion": {
+    "en->el": 1
+   }
+  },
+  "homepage_top10": {
+   "scope": "in_sample_only",
+   "scope_note": "db_global=全库按 value_tier/global_importance 排序取前10；in_sample_only=无数据库，仅在本评测集内按快照排序取前10（口径不同，勿直接比较）",
+   "top10_size": 10,
+   "top10_ids": [
+    235,
+    613,
+    1430,
+    798,
+    1004,
+    598,
+    587,
+    605,
+    1093,
+    1205
+   ],
+   "in_benchmark": 10,
+   "valuable_A_S_B": 6,
+   "valuable_pct_of_hit": 60.0,
+   "detail": [
+    {
+     "article_id": 235,
+     "title": "Extending RTFO eligibility to new development fuels and seeking evidence on low ",
+     "sys_value_tier": "A",
+     "global_importance": 74.5,
+     "ref_value_tier": "B",
+     "ref_domain": "能源、资源与生态环境"
+    },
+    {
+     "article_id": 613,
+     "title": "Financial Policy Committee Record – November 2026",
+     "sys_value_tier": "A",
+     "global_importance": 74.2,
+     "ref_value_tier": "A",
+     "ref_domain": "经济、金融与资本市场"
+    },
+    {
+     "article_id": 1430,
+     "title": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-",
+     "sys_value_tier": "A",
+     "global_importance": 73.6,
+     "ref_value_tier": "D",
+     "ref_domain": "能源、资源与生态环境"
+    },
+    {
+     "article_id": 798,
+     "title": "Services domestic regulation disciplines enter into force for Kazakhstan",
+     "sys_value_tier": "A",
+     "global_importance": 72.3,
+     "ref_value_tier": "B",
+     "ref_domain": "国际关系与地缘政治"
+    },
+    {
+     "article_id": 1004,
+     "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+     "sys_value_tier": "A",
+     "global_importance": 72.3,
+     "ref_value_tier": "B",
+     "ref_domain": "信息技术与人工智能"
+    },
+    {
+     "article_id": 598,
+     "title": "Thymol attenuates bleomycin‐induced pulmonary fibrosis in mice by regulating the",
+     "sys_value_tier": "A",
+     "global_importance": 70.4,
+     "ref_value_tier": "C",
+     "ref_domain": "生命科学与医疗健康"
+    },
+    {
+     "article_id": 587,
+     "title": "Control choice and reproducibility of dataset-specific emodin expression signatu",
+     "sys_value_tier": "A",
+     "global_importance": 69.8,
+     "ref_value_tier": "C",
+     "ref_domain": "生命科学与医疗健康"
+    },
+    {
+     "article_id": 605,
+     "title": "Integrated bulk, single-nucleus, spatial transcriptomic, and proteomic analyses ",
+     "sys_value_tier": "A",
+     "global_importance": 69.8,
+     "ref_value_tier": "C",
+     "ref_domain": "生命科学与医疗健康"
+    },
+    {
+     "article_id": 1093,
+     "title": "CMA CGM Advances Partnership with Maritime Singapore in Maritime Talent, Innovat",
+     "sys_value_tier": "A",
+     "global_importance": 65.1,
+     "ref_value_tier": "B",
+     "ref_domain": "商业、产业与企业动态"
+    },
+    {
+     "article_id": 1205,
+     "title": "Press release - New rules for the EU’s pharmaceutical sector",
+     "sys_value_tier": "A",
+     "global_importance": 64.2,
+     "ref_value_tier": "A",
+     "ref_domain": "生命科学与医疗健康"
+    }
+   ]
+  },
+  "error_types_top5": [
+   {
+    "error_type": "内容类型错分",
+    "count": 123,
+    "share_of_n_pct": 61.5,
+    "examples": [
+     1,
+     4,
+     16,
+     24,
+     26
+    ],
+    "examples_detail": [
+     {
+      "article_id": 1,
+      "system": "OTHER",
+      "reference": "SCIENCE",
+      "title": "Engineering antibiotics could expand the pool of new drug ca"
+     },
+     {
+      "article_id": 4,
+      "system": "OTHER",
+      "reference": "SCIENCE",
+      "title": "Agentic system personalizes physical controls to help users "
+     },
+     {
+      "article_id": 16,
+      "system": "OTHER",
+      "reference": "SCIENCE",
+      "title": "Confirmed: Numbers tell, but language sells"
+     },
+     {
+      "article_id": 24,
+      "system": "SCIENCE",
+      "reference": "OTHER",
+      "title": "Q&A: From seed funding to scientific breakthroughs"
+     },
+     {
+      "article_id": 26,
+      "system": "MAJOR_EVENT",
+      "reference": "SCIENCE",
+      "title": "Inspired by networks found in nature, engineers design stron"
+     }
+    ],
+    "top_pairs": {
+     "OTHER→DATASET": 11,
+     "OTHER→ROUTINE": 9,
+     "OTHER→ECON_DATA": 8,
+     "OTHER→SCIENCE": 7,
+     "OTHER→POLICY": 7
+    }
+   },
+   {
+    "error_type": "领域错分",
+    "count": 117,
+    "share_of_n_pct": 58.5,
+    "examples": [
+     4,
+     16,
+     24,
+     27,
+     131
+    ],
+    "examples_detail": [
+     {
+      "article_id": 4,
+      "system": "数学与基础科学",
+      "reference": "信息技术与人工智能",
+      "title": "Agentic system personalizes physical controls to help users "
+     },
+     {
+      "article_id": 16,
+      "system": "政治、政策与法律",
+      "reference": "教育与社会发展",
+      "title": "Confirmed: Numbers tell, but language sells"
+     },
+     {
+      "article_id": 24,
+      "system": "生命科学与医疗健康",
+      "reference": "教育与社会发展",
+      "title": "Q&A: From seed funding to scientific breakthroughs"
+     },
+     {
+      "article_id": 27,
+      "system": "商业、产业与企业动态",
+      "reference": "生命科学与医疗健康",
+      "title": "MIT-led team receives funding to develop next-generation alt"
+     },
+     {
+      "article_id": 131,
+      "system": "数学与基础科学",
+      "reference": "人文、历史与文化",
+      "title": "Sprawa Jana Andrzeja Morsztyna w latach 1681-1683"
+     }
+    ],
+    "top_pairs": {
+     "数学与基础科学→生命科学与医疗健康": 9,
+     "工程、制造与基础设施→能源、资源与生态环境": 8,
+     "信息技术与人工智能→生命科学与医疗健康": 6,
+     "商业、产业与企业动态→信息技术与人工智能": 5,
+     "政治、政策与法律→国际关系与地缘政治": 5
+    }
+   },
+   {
+    "error_type": "时间状态不一致",
+    "count": 48,
+    "share_of_n_pct": 24.0,
+    "examples": [
+     9,
+     134,
+     141,
+     143,
+     146
+    ],
+    "examples_detail": [
+     {
+      "article_id": 9,
+      "system": "BACKFILL",
+      "reference": "NEW",
+      "title": "Q&A: Enabling more human-like interactions and understanding"
+     },
+     {
+      "article_id": 134,
+      "system": "UPDATED",
+      "reference": "NEW",
+      "title": "Emergent constraints reveal a weaker projected global land c"
+     },
+     {
+      "article_id": 141,
+      "system": "UPDATED",
+      "reference": "NEW",
+      "title": "IMPACTO DE LA INCORPORACIÓN DE GRATIFICACIONES Y CTS EN EL R"
+     },
+     {
+      "article_id": 143,
+      "system": "UPDATED",
+      "reference": "NEW",
+      "title": "Plan de explotación y negocio: a) Inicial"
+     },
+     {
+      "article_id": 146,
+      "system": "UPDATED",
+      "reference": "NEW",
+      "title": "A 1-km gridded dataset of modelled inorganic nitrogen storag"
+     }
+    ],
+    "top_pairs": {
+     "BACKFILL→NEW": 23,
+     "UPDATED→NEW": 16,
+     "BACKFILL→UNKNOWN_DATE": 8,
+     "BACKFILL→UPDATED": 1
+    }
+   },
+   {
+    "error_type": "价值层级：跨档错判（非相邻）",
+    "count": 48,
+    "share_of_n_pct": 24.0,
+    "examples": [
+     26,
+     27,
+     143,
+     169,
+     173
+    ],
+    "examples_detail": [
+     {
+      "article_id": 26,
+      "system": "A",
+      "reference": "B",
+      "title": "Inspired by networks found in nature, engineers design stron"
+     },
+     {
+      "article_id": 27,
+      "system": "A",
+      "reference": "B",
+      "title": "MIT-led team receives funding to develop next-generation alt"
+     },
+     {
+      "article_id": 143,
+      "system": "C",
+      "reference": "D",
+      "title": "Plan de explotación y negocio: a) Inicial"
+     },
+     {
+      "article_id": 169,
+      "system": "B",
+      "reference": "D",
+      "title": "Occurrence Download"
+     },
+     {
+      "article_id": 173,
+      "system": "B",
+      "reference": "D",
+      "title": "State of the Web: Silea (TV), Italy, November 2026: websites"
+     }
+    ],
+    "top_pairs": {}
+   },
+   {
+    "error_type": "价值层级：系统判 U 但正文可判",
+    "count": 27,
+    "share_of_n_pct": 13.5,
+    "examples": [
+     443,
+     452,
+     478,
+     482,
+     668
+    ],
+    "examples_detail": [
+     {
+      "article_id": 443,
+      "system": "U",
+      "reference": "C",
+      "title": "Granting of New Licences by Central Bank"
+     },
+     {
+      "article_id": 452,
+      "system": "U",
+      "reference": "C",
+      "title": "Central Bank issues notices to the Moneychangers"
+     },
+     {
+      "article_id": 478,
+      "system": "U",
+      "reference": "C",
+      "title": "5th Meeting of the Central Bank Board of Directors"
+     },
+     {
+      "article_id": 482,
+      "system": "U",
+      "reference": "B",
+      "title": "50 Billion Dirhams Central Bank Facility"
+     },
+     {
+      "article_id": 668,
+      "system": "U",
+      "reference": "C",
+      "title": "Consolidated banking statistics, 2026-Q2 / Revision"
+     }
+    ],
+    "top_pairs": {}
+   }
+  ],
+  "error_type_all": [
+   {
+    "error_type": "内容类型错分",
+    "count": 123
+   },
+   {
+    "error_type": "领域错分",
+    "count": 117
+   },
+   {
+    "error_type": "时间状态不一致",
+    "count": 48
+   },
+   {
+    "error_type": "价值层级：跨档错判（非相邻）",
+    "count": 48
+   },
+   {
+    "error_type": "价值层级：系统判 U 但正文可判",
+    "count": 27
+   },
+   {
+    "error_type": "语言判定不一致（含 UNKNOWN）",
+    "count": 26
+   }
+  ],
+  "distributions": {
+   "domain": {
+    "人口与社会趋势": {
+     "ref": 7,
+     "system": 7
+    },
+    "人文、历史与文化": {
+     "ref": 6,
+     "system": 5
+    },
+    "信息技术与人工智能": {
+     "ref": 32,
+     "system": 36
+    },
+    "商业、产业与企业动态": {
+     "ref": 2,
+     "system": 10
+    },
+    "国际关系与地缘政治": {
+     "ref": 11,
+     "system": 15
+    },
+    "工程、制造与基础设施": {
+     "ref": 8,
+     "system": 17
+    },
+    "政治、政策与法律": {
+     "ref": 16,
+     "system": 25
+    },
+    "教育与社会发展": {
+     "ref": 12,
+     "system": 10
+    },
+    "数学与基础科学": {
+     "ref": 4,
+     "system": 19
+    },
+    "生命科学与医疗健康": {
+     "ref": 34,
+     "system": 12
+    },
+    "经济、金融与资本市场": {
+     "ref": 37,
+     "system": 25
+    },
+    "能源、资源与生态环境": {
+     "ref": 31,
+     "system": 19
+    }
+   },
+   "content_kind": {
+    "BUSINESS": {
+     "ref": 3,
+     "system": 10
+    },
+    "DATASET": {
+     "ref": 34,
+     "system": 28
+    },
+    "ECON_DATA": {
+     "ref": 22,
+     "system": 11
+    },
+    "EVENT_PROMO": {
+     "ref": 12,
+     "system": 1
+    },
+    "MAJOR_EVENT": {
+     "ref": 1,
+     "system": 16
+    },
+    "MARKETING": {
+     "ref": 2,
+     "system": 2
+    },
+    "OTHER": {
+     "ref": 19,
+     "system": 63
+    },
+    "PAPER": {
+     "ref": 39,
+     "system": 27
+    },
+    "POLICY": {
+     "ref": 21,
+     "system": 13
+    },
+    "ROUTINE": {
+     "ref": 30,
+     "system": 8
+    },
+    "SCIENCE": {
+     "ref": 12,
+     "system": 4
+    },
+    "TECH_RELEASE": {
+     "ref": 5,
+     "system": 17
+    }
+   },
+   "value_tier": {
+    "A": {
+     "ref": 6,
+     "system": 26
+    },
+    "B": {
+     "ref": 43,
+     "system": 73
+    },
+    "C": {
+     "ref": 102,
+     "system": 63
+    },
+    "D": {
+     "ref": 38,
+     "system": 1
+    },
+    "U": {
+     "ref": 11,
+     "system": 37
+    }
+   },
+   "time_state": {
+    "BACKFILL": {
+     "ref": 69,
+     "system": 101
+    },
+    "FUTURE_DATE": {
+     "ref": 8,
+     "system": 8
+    },
+    "NEW": {
+     "ref": 93,
+     "system": 54
+    },
+    "UNKNOWN_DATE": {
+     "ref": 29,
+     "system": 21
+    },
+    "UPDATED": {
+     "ref": 1,
+     "system": 16
+    }
+   },
+   "language": {
+    "UNKNOWN": {
+     "ref": 0,
+     "system": 25
+    },
+    "el": {
+     "ref": 0,
+     "system": 1
+    },
+    "en": {
+     "ref": 151,
+     "system": 136
+    },
+    "es": {
+     "ref": 6,
+     "system": 6
+    },
+    "fi": {
+     "ref": 7,
+     "system": 0
+    },
+    "fr": {
+     "ref": 17,
+     "system": 15
+    },
+    "ja": {
+     "ref": 15,
+     "system": 15
+    },
+    "pl": {
+     "ref": 1,
+     "system": 0
+    },
+    "pt": {
+     "ref": 1,
+     "system": 1
+    },
+    "uz": {
+     "ref": 1,
+     "system": 0
+    },
+    "zh": {
+     "ref": 1,
+     "system": 1
+    }
+   }
+  },
+  "review_count": 51,
+  "review_pct": 25.5
+ }
+}

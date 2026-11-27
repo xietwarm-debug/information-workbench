@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import {
@@ -32,14 +33,16 @@ function RecentHighValue({ pubId }: { pubId: string }) {
               <li key={a.article_id} className="flex items-start gap-1.5">
                 <ValueTierBadge tier={a.value_tier} small />
                 <div className="min-w-0">
-                  <a className="text-[13px] leading-snug underline decoration-ink-200 hover:decoration-current"
-                    href={a.url} target="_blank" rel="noreferrer noopener">
+                  <Link className="text-[13px] leading-snug underline decoration-ink-200 hover:decoration-current"
+                    to={`/article/${a.article_id}`}>
                     {a.title_zh || a.title}
-                  </a>
+                  </Link>
                   <div className="mt-0.5 flex flex-wrap items-center gap-1 text-3xs text-ink-400">
                     <ContentKindChip kind={a.content_kind} label={a.content_kind_zh} />
                     <span>{timeAgo(a.published_at)}</span>
                     {a.domain && <span>· {a.domain}</span>}
+                    <a className="underline decoration-ink-200 hover:decoration-current"
+                      href={a.url} target="_blank" rel="noreferrer noopener">原文 ↗</a>
                   </div>
                 </div>
               </li>
@@ -97,13 +100,21 @@ function RecentCollection({ endpoints }: { endpoints: any[] }) {
 
 export default function Sources() {
   const qc = useQueryClient();
+  const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState("");
   const [domain, setDomain] = useState("");
   const [region, setRegion] = useState("");
   const [tier, setTier] = useState("");
   const [sort, setSort] = useState("score");
   const [page, setPage] = useState(1);
-  const [active, setActive] = useState<string | null>(null);
+  const [active, setActive] = useState<string | null>(sp.get("pub"));
+
+  const selectPublisher = (pubId: string | null) => {
+    setActive(pubId);
+    const next = new URLSearchParams(sp);
+    if (pubId) next.set("pub", pubId); else next.delete("pub");
+    setSp(next, { replace: true });
+  };
 
   const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets, staleTime: 300_000 });
   const list = useQuery<Page<PublisherCard>>({
@@ -166,7 +177,7 @@ export default function Sources() {
           {list.isLoading && <Loading />}
           {list.error && <ErrorBox error={list.error} />}
           {list.data?.items.map((p) => (
-            <button key={p.pub_id} onClick={() => setActive(p.pub_id)}
+            <button key={p.pub_id} onClick={() => selectPublisher(p.pub_id)}
               className={`w-full text-left px-3 py-2 border-b border-ink-100 dark:border-ink-800
                 ${active === p.pub_id ? "bg-accent-mute/60 dark:bg-accent/10" : "hover:bg-ink-50 dark:hover:bg-ink-900"}`}>
               <div className="flex items-start justify-between gap-2">
@@ -312,3 +323,5 @@ export default function Sources() {
     </div>
   );
 }
+
+

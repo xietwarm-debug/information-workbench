@@ -205,10 +205,29 @@ export default function Collect() {
 
           <div className="card p-3">
             <SectionTitle extra={<span className="text-3xs text-ink-400">未配置模型时不会调用，也不会伪造结果</span>}>
-              AI 分析队列（待处理 {queue.data?.pending ?? "—"}，已完成 {queue.data?.analyzed ?? "—"}）
+              AI 分析队列（待处理 {queue.data?.pending ?? "—"}，已完成 {queue.data?.analyzed ?? "—"}
+              ，失败 {queue.data?.failed ?? "—"}）
             </SectionTitle>
-            <div className="text-3xs text-ink-400">
-              当日用量：{JSON.stringify(c.ai.usage)}
+            <div className="flex flex-wrap items-center gap-1.5 text-2xs text-ink-500">
+              <span className={`chip ${c.ai.usage?.configured && c.ai.usage?.enabled
+                ? "text-accent border-accent/40" : "text-amber-700 border-amber-400/50"}`}>
+                {c.ai.usage?.configured
+                  ? (c.ai.usage?.enabled ? "模型可用" : "已配置未启用") : "未配置模型"}
+              </span>
+              <span className="chip">今日 tokens {c.ai.usage?.tokens_today ?? "—"}
+                <span className="text-ink-400">/{c.ai.usage?.token_limit ?? "—"}</span></span>
+              <span className="chip">今日费用 ${(c.ai.usage?.cost_usd_today ?? 0).toFixed(4)}
+                <span className="text-ink-400">/${c.ai.usage?.cost_limit_usd ?? "—"}</span></span>
+              {c.ai.analysis_rate !== undefined && <span className="chip">分析覆盖率 {c.ai.analysis_rate}%</span>}
+              {c.quality && (
+                <span className="chip">高价值 S/A {c.quality.high_value_count}（{c.quality.high_value_ratio}%）</span>
+              )}
+              {c.brief?.last_generated_at && (
+                <span className="chip">最近简报 {timeAgo(c.brief.last_generated_at)}</span>
+              )}
+            </div>
+            <div className="mt-1 text-3xs text-ink-400">
+              完整的系统状态（数据库 / 采集 / AI / 待分析 / 质量分布）在「系统设置」页顶部一屏可见。
             </div>
           </div>
         </>

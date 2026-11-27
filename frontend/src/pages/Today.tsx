@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import ArticleDetailPane from "../components/ArticleDetail";
@@ -17,9 +17,18 @@ const todayLocal = () => {
 
 export default function Today() {
   const qc = useQueryClient();
+  const [sp, setSp] = useSearchParams();
   const [selected, setSelected] = useState<number | null>(null);
-  const [day, setDay] = useState<string>(todayLocal());
+  const [day, setDay] = useState<string>(sp.get("day") || todayLocal());
   const [showAllPending, setShowAllPending] = useState(false);
+
+  const changeDay = (next: string) => {
+    setDay(next);
+    setSelected(null);
+    const p = new URLSearchParams(sp);
+    if (next === todayLocal()) p.delete("day"); else p.set("day", next);
+    setSp(p, { replace: true });
+  };
 
   const home = useQuery<HomeData>({
     queryKey: ["home", day],
@@ -61,7 +70,7 @@ export default function Today() {
           <div className="flex items-baseline justify-between gap-2">
             <h1 className="text-sm font-semibold text-ink-900 dark:text-ink-50">今日情报</h1>
             <input type="date" className="input !w-32 !py-0.5 text-2xs" value={day}
-              onChange={(e) => { setDay(e.target.value); setSelected(null); }} />
+              onChange={(e) => changeDay(e.target.value)} />
           </div>
           {/* 精简计数（不放大数字） */}
           {stats && (
@@ -79,6 +88,14 @@ export default function Today() {
             </div>
           )}
           {windowText && <div className="mt-1 text-3xs text-ink-400">窗口 {windowText}</div>}
+          {d && (
+            <div className="mt-1 flex flex-wrap items-center gap-1 text-3xs text-ink-400">
+              <span className="chip">简报 AI: {d.brief.ai_status ?? "未生成"}</span>
+              <span className="chip">
+                {d.brief.generated_at ? `生成于 ${timeAgo(d.brief.generated_at)}` : "尚未生成"}
+              </span>
+            </div>
+          )}
         </div>
 
         {home.isLoading && <Loading label="读取今日情报…" />}
@@ -86,30 +103,6 @@ export default function Today() {
 
         {d && (
           <>
-            {/* ---- 今日简报状态（真实接口字段） ---- */}
-            <div className="px-3 py-2 border-b border-ink-100 dark:border-ink-800">
-              <SectionTitle extra={
-                <button className="btn !py-0.5 !px-2 text-3xs" onClick={() => genMut.mutate()}
-                  disabled={genMut.isPending}>
-                  {genMut.isPending ? "生成中…" : d.brief.exists ? "重新生成" : "生成简报"}
-                </button>
-              }>
-                今日简报
-              </SectionTitle>
-              <div className="flex flex-wrap items-center gap-1 text-3xs text-ink-400">
-                <span className="chip">AI: {d.brief.ai_status ?? "未生成"}</span>
-                <span className="chip">
-                  {d.brief.generated_at ? `生成于 ${timeAgo(d.brief.generated_at)}` : "尚未生成"}
-                </span>
-              </div>
-              {d.brief.narrative_zh && (
-                <p className="mt-1.5 text-2xs leading-relaxed text-ink-600 dark:text-ink-300">
-                  {d.brief.narrative_zh}
-                </p>
-              )}
-              {genMut.error && <ErrorBox error={genMut.error} />}
-            </div>
-
             {/* ---- ① 今日最重要的变化 ---- */}
             <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800">
               <SectionTitle extra={
@@ -272,6 +265,30 @@ export default function Today() {
                   <span className="text-3xs text-ink-400">各领域窗口内都没有 S/A 级信息</span>
                 )}
               </div>
+            </div>
+
+            {/* ---- 今日简报（真实接口字段，生成按钮有真实行为） ---- */}
+            <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800">
+              <SectionTitle extra={
+                <button className="btn !py-0.5 !px-2 text-3xs" onClick={() => genMut.mutate()}
+                  disabled={genMut.isPending}>
+                  {genMut.isPending ? "生成中…" : d.brief.exists ? "重新生成" : "生成简报"}
+                </button>
+              }>
+                今日简报 · {d.day}
+              </SectionTitle>
+              <div className="flex flex-wrap items-center gap-1 text-3xs text-ink-400">
+                <span className="chip">AI: {d.brief.ai_status ?? "未生成"}</span>
+                <span className="chip">
+                  {d.brief.generated_at ? `生成于 ${timeAgo(d.brief.generated_at)}` : "尚未生成"}
+                </span>
+              </div>
+              {d.brief.narrative_zh && (
+                <p className="mt-1.5 text-2xs leading-relaxed text-ink-600 dark:text-ink-300">
+                  {d.brief.narrative_zh}
+                </p>
+              )}
+              {genMut.error && <ErrorBox error={genMut.error} />}
             </div>
 
             {/* ---- 尚待判断候选（独立区块，绝不混入今日重要变化） ---- */}

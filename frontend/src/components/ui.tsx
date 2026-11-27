@@ -62,7 +62,7 @@ export function ValueTierBadge({ tier, desc, small }: {
       title={`价值层级 ${tier}：${desc || VALUE_TIER_DESC[tier] || ""}`}
     >
       <span className="font-mono">{tier}</span>
-      <span className="hidden sm:inline">{tier === "U" ? "待判定" : null}</span>
+      {tier === "U" && <span className="text-3xs opacity-70">待判定</span>}
     </span>
   );
 }

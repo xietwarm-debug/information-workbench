@@ -1,0 +1,191 @@
+{
+ "checked_at": "2026-11-27T15:50:58.435302+00:00",
+ "endpoints": {
+  "home": {
+   "p50_ms": 69.0,
+   "p95_ms": 83.0,
+   "max_ms": 94.1,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "articles_first": {
+   "p50_ms": 29.5,
+   "p95_ms": 29.7,
+   "max_ms": 32.7,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "articles_deep": {
+   "p50_ms": 37.1,
+   "p95_ms": 41.7,
+   "max_ms": 45.7,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "articles_high_value": {
+   "p50_ms": 18.5,
+   "p95_ms": 30.9,
+   "max_ms": 43.6,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "quality_distribution": {
+   "p50_ms": 46.6,
+   "p95_ms": 48.0,
+   "max_ms": 48.2,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "publishers": {
+   "p50_ms": 30.6,
+   "p95_ms": 31.2,
+   "max_ms": 31.3,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "channels": {
+   "p50_ms": 7.7,
+   "p95_ms": 16.6,
+   "max_ms": 24.4,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "endpoints": {
+   "p50_ms": 28.9,
+   "p95_ms": 31.6,
+   "max_ms": 31.9,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "subscriptions": {
+   "p50_ms": 31.0,
+   "p95_ms": 31.0,
+   "max_ms": 31.2,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "collections_status": {
+   "p50_ms": 35.0,
+   "p95_ms": 49.7,
+   "max_ms": 51.8,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "jobs": {
+   "p50_ms": 16.6,
+   "p95_ms": 25.4,
+   "max_ms": 31.2,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "search_en": {
+   "p50_ms": 7.1,
+   "p95_ms": 27.4,
+   "max_ms": 31.9,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "search_zh": {
+   "p50_ms": 31.2,
+   "p95_ms": 31.4,
+   "max_ms": 41.2,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "briefs": {
+   "p50_ms": 7.2,
+   "p95_ms": 28.7,
+   "max_ms": 30.8,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "article_detail": {
+   "p50_ms": 7.9,
+   "p95_ms": 16.6,
+   "max_ms": 18.3,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  },
+  "publisher_detail": {
+   "p50_ms": 29.4,
+   "p95_ms": 30.0,
+   "max_ms": 31.7,
+   "all_ok": true,
+   "status_codes": [
+    200
+   ]
+  }
+ },
+ "batch_reassess_200": {
+  "ms": 844.2,
+  "status": 200,
+  "high_value_ratio_before": 7.7
+ },
+ "scheduler": {
+  "running": true,
+  "paused": false,
+  "jobs": [
+   {
+    "id": "collect_due",
+    "next_run": "2026-11-27 23:55:34.865097+08:00"
+   },
+   {
+    "id": "ai_batch",
+    "next_run": "2026-11-28 00:05:34.867598+08:00"
+   },
+   {
+    "id": "topic_match",
+    "next_run": "2026-11-28 00:50:34.866094+08:00"
+   },
+   {
+    "id": "daily_brief",
+    "next_run": "2026-11-28 08:10:00+08:00"
+   }
+  ],
+  "last_run": null,
+  "counts": {
+   "publishers": 1170,
+   "channels": 2830,
+   "endpoints": 2983,
+   "subscriptions": 71,
+   "articles": 1535
+  }
+ },
+ "concurrency_mixed": {
+  "n": 20,
+  "ok": 20,
+  "codes": [
+   200
+  ]
+ }
+}

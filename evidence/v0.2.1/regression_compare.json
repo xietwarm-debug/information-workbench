@@ -1,0 +1,261 @@
+{
+ "backup_used": "E:\\Work\\search\\information-workbench\\data\\runtime\\backups\\workbench_20261127_233738.db",
+ "n_benchmark": 200,
+ "v0_2_0": {
+  "n": 199,
+  "domain_accuracy_pct": 52.3,
+  "content_kind_accuracy_pct": 0.0,
+  "time_state_accuracy_pct": null,
+  "language_accuracy_pct": 86.4,
+  "tier_strict_pct": null,
+  "tier_adjacent_pct": null,
+  "tier_scored_n": 0,
+  "homepage": {
+   "size": 10,
+   "in_benchmark": 4,
+   "valuable": 0,
+   "valuable_pct_of_hit": 0.0,
+   "domain_spread": {
+    "政治、政策与法律": 2,
+    "能源、资源与生态环境": 2
+   },
+   "items": [
+    {
+     "article_id": 1448,
+     "t": "Elections - Municipales 2026 - 1erTour - conseil de Paris",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1447,
+     "t": "Elections - Municipales 2026 - 1erTour - conseils d'arrondissement",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1446,
+     "t": "État des lieux des masses d'eau 2025 en Grand Est",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1445,
+     "t": "Production et rentabilité d'un kit solaire de balcon par département, pose et orientation (France métropolitaine)",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1444,
+     "t": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de la Salle-Prunet (Lozère)",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1443,
+     "t": "Retards observés des trains SNCF, train par train et arrêt par arrêt",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1442,
+     "t": "Historique des disponibilités TGV Max (Max Jeune et Max Senior), relevé chaque jour",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1441,
+     "t": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Balsièges (Lozère)",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1438,
+     "t": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Bédouès-Cocurès (Lozère)",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 1437,
+     "t": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Bagnols-les-Bains/Chadenet (Lozère)",
+     "d": "政治、政策与法律",
+     "vt": "-",
+     "ck": "rss",
+     "gi": null,
+     "pub": "Open Government, France"
+    }
+   ]
+  },
+  "extraction": {
+   "by_status": {
+    "failed": 278,
+    "ok": 640,
+    "partial": 531
+   },
+   "full_text_pct": 44.2,
+   "total": 1449
+  },
+  "supports": {
+   "value_tier": false,
+   "time_state": false,
+   "content_kind": false,
+   "lang_confidence": false
+  }
+ },
+ "v0_2_1": {
+  "n": 200,
+  "domain_accuracy_pct": 54.0,
+  "content_kind_accuracy_pct": 40.5,
+  "time_state_accuracy_pct": 76.0,
+  "language_accuracy_pct": 99.4,
+  "tier_strict_pct": 36.0,
+  "tier_adjacent_pct": 69.5,
+  "tier_scored_n": 200,
+  "homepage": {
+   "size": 10,
+   "in_benchmark": 6,
+   "valuable": 5,
+   "valuable_pct_of_hit": 83.3,
+   "domain_spread": {
+    "能源、资源与生态环境": 2,
+    "经济、金融与资本市场": 1,
+    "国际关系与地缘政治": 1,
+    "信息技术与人工智能": 1,
+    "生命科学与医疗健康": 1
+   },
+   "items": [
+    {
+     "article_id": 1161,
+     "t": "Readout of First Meeting of the Agricultural Working Group Under the Framework of the U.S.-China Board of Trade",
+     "d": "政治、政策与法律",
+     "vt": "S",
+     "ck": "POLICY",
+     "gi": 76.5,
+     "pub": "U.S. Trade Representative"
+    },
+    {
+     "article_id": 235,
+     "t": "Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy",
+     "d": "能源、资源与生态环境",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 74.5,
+     "pub": "UK Government (GOV.UK)"
+    },
+    {
+     "article_id": 1385,
+     "t": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+     "d": "经济、金融与资本市场",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 74.3,
+     "pub": "European Central Bank"
+    },
+    {
+     "article_id": 613,
+     "t": "Financial Policy Committee Record – November 2026",
+     "d": "经济、金融与资本市场",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 74.2,
+     "pub": "Bank of England"
+    },
+    {
+     "article_id": 1163,
+     "t": "USTR Makes Determinations and Proposes Actions in 14 Section 301 Investigations Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+     "d": "政治、政策与法律",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 74.2,
+     "pub": "U.S. Trade Representative"
+    },
+    {
+     "article_id": 850,
+     "t": "Speech by Board Member TAMURA in Yamanashi (Economic Activity, Prices, and Monetary Policy in Japan)",
+     "d": "经济、金融与资本市场",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 73.6,
+     "pub": "Bank of Japan"
+    },
+    {
+     "article_id": 1430,
+     "t": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Banassac-Canilhac (Lozère)",
+     "d": "政治、政策与法律",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 73.6,
+     "pub": "Open Government, France"
+    },
+    {
+     "article_id": 798,
+     "t": "Services domestic regulation disciplines enter into force for Kazakhstan",
+     "d": "国际关系与地缘政治",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 72.3,
+     "pub": "World Trade Organization"
+    },
+    {
+     "article_id": 1004,
+     "t": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+     "d": "政治、政策与法律",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 72.3,
+     "pub": "CISA"
+    },
+    {
+     "article_id": 1,
+     "t": "Engineering antibiotics could expand the pool of new drug candidates",
+     "d": "生命科学与医疗健康",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 70.7,
+     "pub": "MIT News"
+    }
+   ]
+  },
+  "extraction": {
+   "by_status": {
+    "failed": 292,
+    "ok": 688,
+    "partial": 555
+   },
+   "full_text_pct": 44.8,
+   "total": 1535
+  },
+  "supports": {
+   "value_tier": true,
+   "time_state": true,
+   "content_kind": true,
+   "lang_confidence": true
+  }
+ }
+}

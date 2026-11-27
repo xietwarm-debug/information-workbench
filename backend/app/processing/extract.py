@@ -24,7 +24,8 @@ import trafilatura
 
 from .text import (clean_html_text, detect_access_barrier, detect_language,
                    extract_pdf_text, guess_meta, page_diagnose, parse_jsonld,
-                   quality_ok, readability_extract, sanitize_html, strip_boilerplate)
+                   quality_ok, readability_extract, sanitize_html, strip_boilerplate,
+                   structured_container_text)
 
 PAYWALL_MARKERS = ("subscribe to read", "subscribers only", "subscriber-only",
                    "this content is for subscribers", "purchase this article",
@@ -149,22 +150,9 @@ def _try_layer(layer: str, text: str | None, min_chars: int = MIN_BODY_CHARS,
     return ok, reasons
 
 
-def _soup_article(html: str) -> str:
-    """L2b：<article> / <main> 结构化容器文本（较保守，只取最长可见正文块）"""
-    if not html:
-        return ""
-    try:
-        from bs4 import BeautifulSoup
-        soup = BeautifulSoup(html, "lxml")
-    except Exception:  # noqa: BLE001
-        return ""
-    best = ""
-    for sel in ("article", "main", '[role="main"]', ".article-body", ".post-content"):
-        for node in soup.select(sel)[:3]:
-            txt = _clean(node.get_text("\n", strip=True))
-            if len(txt) > len(best):
-                best = txt
-    return best
+def _soup_article(html: str) -> tuple[str, str]:
+    """L2b：<article> / <main> 结构化容器文本（先去噪再按段落取，避免把导航当正文）"""
+    return structured_container_text(html)
 
 
 def _trafilatura(html: str, url: str | None) -> tuple[str, str]:
@@ -253,7 +241,8 @@ def extract_article(url: str = "", html: str | None = None, *,
     调用方负责抓取（fetcher 负责 SSRF 与限速）；PDF 需自行把字节流传入 pdf_bytes。
     """
     trace: list[dict] = []
-    candidates: list[tuple[str, str]] = []       # (layer, text) 未达标候选
+    candidates: list[tuple[str, str]] = []       # (layer, text) 有内容但未达全文标准
+    passing: list[tuple[str, str]] = []          # (layer, text) 通过质量判定的候选（按层序）
     meta: dict = {}
     title = title_hint
 
@@ -285,32 +274,32 @@ def extract_article(url: str = "", html: str | None = None, *,
 
         # ---- L2 结构化元数据：JSON-LD articleBody ----
         jl = parse_jsonld(html)
-        if jl.get("body"):
-            ok, reasons = _try_layer("jsonld", jl["body"], min_chars, trace)
+        jl_body = jl.get("body") or ""
+        jl_desc = jl.get("description") or meta.get("description") or ""
+        visible_len = max(1, diag.get("text_chars") or 0)
+        # 防"摘要冒充全文"：太短、与 description 相同、或只占可见文本很小比例 → 不作为 ok
+        jl_credible = bool(jl_body) and len(jl_body) >= max(MIN_BODY_CHARS, 400) and \
+            len(jl_body) >= 0.25 * visible_len and jl_body.strip()[:200] != jl_desc.strip()[:200]
+        jl_note = ""
+        if jl_credible:
+            ok, reasons = _try_layer("jsonld", jl_body, min_chars, trace)
             if ok:
-                return ExtractResult(status="ok", content=jl["body"], html="",
-                                     language=jl.get("lang") or meta.get("lang")
-                                     or detect_language(jl["body"]),
-                                     title=title or jl.get("title"),
-                                     published_hint=jl.get("published") or meta.get("published"),
-                                     note="JSON-LD articleBody", method="jsonld",
-                                     code="ok", trace=trace)
-            candidates.append(("jsonld", jl["body"]))
+                passing.append(("jsonld", jl_body))
+            else:
+                candidates.append(("jsonld", jl_body))
         else:
-            trace.append({"layer": "jsonld", "chars": 0, "ok": False,
-                          "reasons": ["无 JSON-LD articleBody"]})
+            jl_note = "无可用 articleBody" if not jl_body else "过短/疑似描述字段(%d字)" % len(jl_body)
+            trace.append({"layer": "jsonld", "chars": len(jl_body), "ok": False,
+                          "reasons": [jl_note]})
 
         # ---- L2b <article>/<main> 结构化容器 ----
-        art = _soup_article(html)
+        art, art_sel = _soup_article(html)
         if art:
             ok, reasons = _try_layer("article_tag", art, min_chars, trace)
             if ok:
-                return ExtractResult(status="ok", content=art, html="",
-                                     language=meta.get("lang") or detect_language(art),
-                                     title=title, published_hint=meta.get("published"),
-                                     note="<article>/<main> 容器", method="article_tag",
-                                     code="ok", trace=trace)
-            candidates.append(("article_tag", art))
+                passing.append(("article_tag", art))
+            else:
+                candidates.append(("article_tag", art))
         else:
             trace.append({"layer": "article_tag", "chars": 0, "ok": False,
                           "reasons": ["无 article/main 容器"]})
@@ -320,12 +309,9 @@ def extract_article(url: str = "", html: str | None = None, *,
         if traf:
             ok, reasons = _try_layer("trafilatura", traf, min_chars, trace)
             if ok:
-                return ExtractResult(status="ok", content=traf, html="",
-                                     language=meta.get("lang") or detect_language(traf),
-                                     title=title, published_hint=meta.get("published"),
-                                     note="trafilatura 网页提取", method="trafilatura",
-                                     code="ok", trace=trace)
-            candidates.append(("trafilatura", traf))
+                passing.append(("trafilatura", traf))
+            else:
+                candidates.append(("trafilatura", traf))
         else:
             trace.append({"layer": "trafilatura", "chars": 0, "ok": False,
                           "reasons": [traf_err or "trafilatura 无输出"]})
@@ -335,13 +321,9 @@ def extract_article(url: str = "", html: str | None = None, *,
         if rd_text:
             ok, reasons = _try_layer("readability", rd_text, min_chars, trace)
             if ok:
-                return ExtractResult(status="ok", content=rd_text, html="",
-                                     language=meta.get("lang") or detect_language(rd_text),
-                                     title=title, published_hint=meta.get("published"),
-                                     note="readability 兜底(score=%s, tag=%s)" % (
-                                         rd_meta.get("score"), rd_meta.get("tag")),
-                                     method="readability", code="ok", trace=trace)
-            candidates.append(("readability", rd_text))
+                passing.append(("readability", rd_text))
+            else:
+                candidates.append(("readability", rd_text))
         else:
             trace.append({"layer": "readability", "chars": 0, "ok": False,
                           "reasons": ["无候选正文块"]})
@@ -352,12 +334,8 @@ def extract_article(url: str = "", html: str | None = None, *,
             sel_text, sel_err = _site_selector_text(html, selector)
             ok, reasons = _try_layer("site_selector", sel_text, min_chars, trace)
             if ok:
-                return ExtractResult(status="ok", content=sel_text, html="",
-                                     language=meta.get("lang") or detect_language(sel_text),
-                                     title=title, published_hint=meta.get("published"),
-                                     note="站点专用选择器 %s" % selector[:60],
-                                     method="site_selector", code="ok", trace=trace)
-            if sel_text:
+                passing.append(("site_selector", sel_text))
+            elif sel_text:
                 candidates.append(("site_selector", sel_text))
             if sel_err:
                 trace.append({"layer": "site_selector", "chars": 0, "ok": False,
@@ -365,6 +343,26 @@ def extract_article(url: str = "", html: str | None = None, *,
         else:
             trace.append({"layer": "site_selector", "chars": 0, "ok": False,
                           "reasons": ["无 content_selector 配置（跳过）"]})
+
+        # ---- 选择：各层按顺序尝试，取"通过质量判定且最长"的结果（避免上层容器截断）----
+        if passing:
+            best = passing[0]
+            for layer, text in passing[1:]:
+                if len(text) > len(best[1]) * 1.05:      # 长 5% 以上才换层
+                    best = (layer, text)
+            layer, text = best
+            notes = {"jsonld": "JSON-LD articleBody",
+                     "article_tag": "结构化容器 %s" % art_sel,
+                     "trafilatura": "trafilatura 网页提取",
+                     "readability": "readability 兜底(score=%s)" % rd_meta.get("score"),
+                     "site_selector": "站点专用选择器 %s" % (selector or "")[:60]}
+            return ExtractResult(status="ok", content=text, html="",
+                                 language=(jl.get("lang") if layer == "jsonld" else None)
+                                 or meta.get("lang") or detect_language(text),
+                                 title=title or jl.get("title"),
+                                 published_hint=jl.get("published") or meta.get("published"),
+                                 note=notes.get(layer, layer), method=layer,
+                                 code="ok", trace=trace)
     else:
         trace.append({"layer": "webpage", "chars": 0, "ok": False,
                       "reasons": ["无页面 HTML"]})
@@ -410,8 +408,11 @@ def extract_article(url: str = "", html: str | None = None, *,
     # ---- L8 仅标题+链接 ----
     code = "empty"
     note = "无正文可用"
-    if diag.get("js_shell"):
-        code, note = "js_shell", "疑似动态渲染(JS)：静态 HTML 可见文本极少（%d字）" % diag.get("text_chars", 0)
+    if diag.get("js_shell") or diag.get("js_likely"):
+        code = "js_shell"
+        note = ("疑似动态渲染(JS)：静态 HTML 可见文本仅 %d 字（脚本 %d 个，文本占比 %.1f%%），"
+                "需站点专用接口/适配器" % (diag.get("text_chars", 0), diag.get("script_count", 0),
+                                  (diag.get("text_ratio") or 0) * 100))
     elif is_pdf_hint:
         code, note = "pdf_unsupported", "PDF 页面：环境无可用 PDF 提取后端或未取到字节流"
     elif html:

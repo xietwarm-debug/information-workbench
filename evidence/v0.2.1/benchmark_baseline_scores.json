@@ -1,6 +1,6 @@
 {
  "n": 200,
- "system_source": "database",
+ "system_source": "capture_file",
  "domain": {
   "accuracy_pct": 54.0,
   "correct": 108,
@@ -2623,7 +2623,7 @@
  "benchmark_set": "E:\\Work\\search\\information-workbench\\evidence\\v0.2.1\\benchmark_set.json",
  "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
  "ref_set_generated_at": "2026-11-27T23:48:18+08:00",
- "evaluated_at": "2026-11-27T23:52:38+08:00",
+ "evaluated_at": "2026-11-27T23:55:44+08:00",
  "capture_file": "E:\\Work\\search\\information-workbench\\evidence\\v0.2.1\\benchmark_system_capture.json",
  "snapshot_recompute": {
   "n": 200,

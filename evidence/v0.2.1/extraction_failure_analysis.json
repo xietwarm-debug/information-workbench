@@ -1,0 +1,8432 @@
+{
+ "generated_at": "2026-11-27T23:55:44",
+ "db_baseline": {
+  "counts": {
+   "failed": 292,
+   "ok": 688,
+   "partial": 555
+  },
+  "total": 1535,
+  "ok_rate": 44.82
+ },
+ "scope": {
+  "partial": 555,
+  "failed": 292,
+  "total_samples": 847
+ },
+ "reason_dictionary": {
+  "rss_summary_only": "RSS 只有摘要",
+  "api_summary_meta": "API 只返回摘要或元数据",
+  "fetch_network": "正文页抓取失败(网络)",
+  "parse_fail": "页面解析失败",
+  "js_render": "动态渲染(JS)",
+  "pdf": "PDF",
+  "paywall_login": "登录或付费",
+  "site_changed": "页面结构变化",
+  "body_misdetect": "正文识别不准",
+  "no_article": "本身无传统正文",
+  "other": "其他"
+ },
+ "method": {
+  "static": "只用库内证据（ep.kind / URL 扩展名 / content_kind / clean_content 长度）规则分类，覆盖全部 809 条",
+  "probe": "按端点分层抽样后真实抓取原页并用新分层策略重跑；probe=extractable_now 表示页面现在就能提取，失败根因属于采集流程（只存了摘要/没抓正文页），而不是页面不可提取",
+  "full_estimate": "全量口径 = 静态分类，若某端点探测样本中 ≥60% 落在同一原因，则该端点全部样本按该原因计（端点级多数一致才回填，避免过度外推）"
+ },
+ "probe": {
+  "sample_size": 111,
+  "counts": {
+   "rss_summary_only": 93,
+   "paywall_login": 6,
+   "api_summary_meta": 6,
+   "fetch_network": 2,
+   "no_article": 2,
+   "js_render": 2
+  },
+  "counts_labeled": {
+   "RSS 只有摘要": 93,
+   "登录或付费": 6,
+   "API 只返回摘要或元数据": 6,
+   "正文页抓取失败(网络)": 2,
+   "本身无传统正文": 2,
+   "动态渲染(JS)": 2
+  },
+  "extractable_now": 101,
+  "after_status_ok_in_probe": 101,
+  "examples": {
+   "RSS 只有摘要": [
+    {
+     "article_id": 298,
+     "ep_id": "Ed285d02973",
+     "url": "https://huggingface.co/blog/training-swarms",
+     "probe": "extractable_now",
+     "detail": "结构化容器 main"
+    },
+    {
+     "article_id": 358,
+     "ep_id": "E843a0c533a",
+     "url": "https://openai.com/business/customer-stories/ifood",
+     "probe": "extractable_now",
+     "detail": "trafilatura 网页提取"
+    },
+    {
+     "article_id": 476,
+     "ep_id": "E14976881f4",
+     "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/7th-meeting-of-the-central-bank-board-of-directors-1/",
+     "probe": "extractable_now",
+     "detail": "trafilatura 网页提取"
+    }
+   ],
+   "正文页抓取失败(网络)": [
+    {
+     "article_id": 134,
+     "ep_id": "Ee6e66feea9",
+     "url": "https://zenodo.org/records/24127922",
+     "probe": "http_error",
+     "detail": "HTTP 500"
+    },
+    {
+     "article_id": 136,
+     "ep_id": "Ee6e66feea9",
+     "url": "https://zenodo.org/records/24591946",
+     "probe": "http_error",
+     "detail": "HTTP 500"
+    }
+   ],
+   "本身无传统正文": [
+    {
+     "article_id": 851,
+     "ep_id": "E308a2b0d75",
+     "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
+     "probe": "extractable_now",
+     "detail": "readability 兜底(score=88.0)"
+    },
+    {
+     "article_id": 141,
+     "ep_id": "Ee6e66feea9",
+     "url": "https://zenodo.org/records/24591844",
+     "probe": "extractable_now",
+     "detail": "结构化容器 article"
+    }
+   ],
+   "登录或付费": [
+    {
+     "article_id": 1515,
+     "ep_id": "Ee4466d7de6",
+     "url": "https://www.gbif.org/occurrence/download/0020304-261118162104854",
+     "probe": "http_blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "article_id": 1197,
+     "ep_id": "Eb34f2e0b78",
+     "url": "https://www.europarl.europa.eu/news/en/press-room/20261126IPR49117/",
+     "probe": "http_blocked",
+     "detail": "HTTP 403"
+    },
+    {
+     "article_id": 1516,
+     "ep_id": "Ee4466d7de6",
+     "url": "https://www.gbif.org/occurrence/download/0020254-261118162104854",
+     "probe": "http_blocked",
+     "detail": "HTTP 403"
+    }
+   ],
+   "API 只返回摘要或元数据": [
+    {
+     "article_id": 1527,
+     "ep_id": "Edf4e38cd7b",
+     "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768858",
+     "probe": "extractable_now",
+     "detail": "trafilatura 网页提取"
+    },
+    {
+     "article_id": 1256,
+     "ep_id": "E75d9598604",
+     "url": "https://shs.hal.science/halshs-05885820v1",
+     "probe": "extractable_now",
+     "detail": "trafilatura 网页提取"
+    },
+    {
+     "article_id": 1528,
+     "ep_id": "Edf4e38cd7b",
+     "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768113",
+     "probe": "extractable_now",
+     "detail": "trafilatura 网页提取"
+    }
+   ],
+   "动态渲染(JS)": [
+    {
+     "article_id": 829,
+     "ep_id": "E092189e3e8",
+     "url": "https://www.war.gov/News/News-Stories/Article/Article/4660227/us-mexican-army-leaders-strengthen-bilateral-partnership/",
+     "probe": "js_shell",
+     "detail": "回退到不完整正文(summary_fallback，192字)：正文过短(192<200字)"
+    },
+    {
+     "article_id": 1488,
+     "ep_id": "Eded1ecdb4f",
+     "url": "https://www.jetro.go.jp/news/announcement/2026/731f6e97d00fc40a.html",
+     "probe": "js_shell",
+     "detail": "回退到不完整正文(trafilatura，453字)：碎片化内容(短行占比88%，行均12字)"
+    }
+   ]
+  }
+ },
+ "static_counts": {
+  "rss_summary_only": 631,
+  "no_article": 90,
+  "api_summary_meta": 56,
+  "parse_fail": 46,
+  "pdf": 24
+ },
+ "static_counts_labeled": {
+  "RSS 只有摘要": 631,
+  "本身无传统正文": 90,
+  "API 只返回摘要或元数据": 56,
+  "页面解析失败": 46,
+  "PDF": 24
+ },
+ "static_examples": {
+  "no_article": [
+   {
+    "article_id": 134,
+    "ep_id": "Ee6e66feea9",
+    "url": "https://zenodo.org/records/24127922",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   },
+   {
+    "article_id": 135,
+    "ep_id": "Ee6e66feea9",
+    "url": "https://zenodo.org/records/24591983",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   },
+   {
+    "article_id": 136,
+    "ep_id": "Ee6e66feea9",
+    "url": "https://zenodo.org/records/24591946",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   }
+  ],
+  "rss_summary_only": [
+   {
+    "article_id": 199,
+    "ep_id": "E80bf71595d",
+    "url": "https://www.bankofcanada.ca/2026/09/bank-canada-board-launches-process-fill-external-deputy-governor-position/",
+    "why": "RSS 条目只带摘要(208字)，未抓正文页"
+   },
+   {
+    "article_id": 200,
+    "ep_id": "E80bf71595d",
+    "url": "https://www.bankofcanada.ca/2026/09/bank-canada-unveils-new-vertical-20-bank-note/",
+    "why": "RSS 条目只带摘要(342字)，未抓正文页"
+   },
+   {
+    "article_id": 201,
+    "ep_id": "E80bf71595d",
+    "url": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+    "why": "RSS 条目只带摘要(131字)，未抓正文页"
+   }
+  ],
+  "parse_fail": [
+   {
+    "article_id": 821,
+    "ep_id": "E1651238d63",
+    "url": "https://www.nist.gov/publications/overcoming-configuration-bottleneck-modular-pathways-stable-semiconductor-spin-qubit",
+    "why": "列表页条目，正文页未抓取/未解析"
+   },
+   {
+    "article_id": 822,
+    "ep_id": "E1651238d63",
+    "url": "https://www.nist.gov/publications/delayed-stability-evaluation-and-experimental-validation-grid-forming-inverter-dynamic",
+    "why": "列表页条目，正文页未抓取/未解析"
+   },
+   {
+    "article_id": 823,
+    "ep_id": "E1651238d63",
+    "url": "https://www.nist.gov/publications/quantifying-uncertainty-performance-metrics-3d-imaging-systems",
+    "why": "列表页条目，正文页未抓取/未解析"
+   }
+  ],
+  "pdf": [
+   {
+    "article_id": 854,
+    "ep_id": "E308a2b0d75",
+    "url": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2609.pdf",
+    "why": "URL 即 PDF，采集时未做 PDF 文本提取"
+   },
+   {
+    "article_id": 855,
+    "ep_id": "E308a2b0d75",
+    "url": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2610.pdf",
+    "why": "URL 即 PDF，采集时未做 PDF 文本提取"
+   },
+   {
+    "article_id": 863,
+    "ep_id": "E308a2b0d75",
+    "url": "http://www.boj.or.jp/en/statistics/set/bffail/sjgb2610.pdf",
+    "why": "URL 即 PDF，采集时未做 PDF 文本提取"
+   }
+  ],
+  "api_summary_meta": [
+   {
+    "article_id": 1252,
+    "ep_id": "E75d9598604",
+    "url": "https://hal.science/hal-05885830v1",
+    "why": "API 只给摘要/元数据(0字)，未抓落地页"
+   },
+   {
+    "article_id": 1253,
+    "ep_id": "E75d9598604",
+    "url": "https://hal.science/hal-05885828v1",
+    "why": "API 只给摘要/元数据(0字)，未抓落地页"
+   },
+   {
+    "article_id": 1254,
+    "ep_id": "E75d9598604",
+    "url": "https://hal.science/hal-05885827v1",
+    "why": "API 只给摘要/元数据(0字)，未抓落地页"
+   }
+  ]
+ },
+ "full_counts": {
+  "rss_summary_only": 695,
+  "api_summary_meta": 56,
+  "fetch_network": 51,
+  "paywall_login": 45
+ },
+ "full_counts_labeled": {
+  "RSS 只有摘要": 695,
+  "API 只返回摘要或元数据": 56,
+  "正文页抓取失败(网络)": 51,
+  "登录或付费": 45
+ },
+ "full_examples": {
+  "正文页抓取失败(网络)": [
+   {
+    "article_id": 134,
+    "ep_id": "Ee6e66feea9",
+    "url": "https://zenodo.org/records/24127922",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   },
+   {
+    "article_id": 135,
+    "ep_id": "Ee6e66feea9",
+    "url": "https://zenodo.org/records/24591983",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   },
+   {
+    "article_id": 136,
+    "ep_id": "Ee6e66feea9",
+    "url": "https://zenodo.org/records/24591946",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   }
+  ],
+  "登录或付费": [
+   {
+    "article_id": 164,
+    "ep_id": "Ee4466d7de6",
+    "url": "https://zenodo.org/doi/10.5281/zenodo.24591991",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   },
+   {
+    "article_id": 165,
+    "ep_id": "Ee4466d7de6",
+    "url": "https://nakala.fr/10.34847/nkl.db18yvk1",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   },
+   {
+    "article_id": 166,
+    "ep_id": "Ee4466d7de6",
+    "url": "https://zenodo.org/doi/10.5281/zenodo.24591556",
+    "why": "API 条目是数据集/统计类(DATASET)，本身无 prose 正文"
+   }
+  ],
+  "RSS 只有摘要": [
+   {
+    "article_id": 199,
+    "ep_id": "E80bf71595d",
+    "url": "https://www.bankofcanada.ca/2026/09/bank-canada-board-launches-process-fill-external-deputy-governor-position/",
+    "why": "RSS 条目只带摘要(208字)，未抓正文页"
+   },
+   {
+    "article_id": 200,
+    "ep_id": "E80bf71595d",
+    "url": "https://www.bankofcanada.ca/2026/09/bank-canada-unveils-new-vertical-20-bank-note/",
+    "why": "RSS 条目只带摘要(342字)，未抓正文页"
+   },
+   {
+    "article_id": 201,
+    "ep_id": "E80bf71595d",
+    "url": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+    "why": "RSS 条目只带摘要(131字)，未抓正文页"
+   }
+  ],
+  "API 只返回摘要或元数据": [
+   {
+    "article_id": 1252,
+    "ep_id": "E75d9598604",
+    "url": "https://hal.science/hal-05885830v1",
+    "why": "API 只给摘要/元数据(0字)，未抓落地页"
+   },
+   {
+    "article_id": 1253,
+    "ep_id": "E75d9598604",
+    "url": "https://hal.science/hal-05885828v1",
+    "why": "API 只给摘要/元数据(0字)，未抓落地页"
+   },
+   {
+    "article_id": 1254,
+    "ep_id": "E75d9598604",
+    "url": "https://hal.science/hal-05885827v1",
+    "why": "API 只给摘要/元数据(0字)，未抓落地页"
+   }
+  ]
+ },
+ "cross_tab_static_x_probe": {
+  "RSS 只有摘要": {
+   "extractable_now": 79,
+   "http_blocked": 3,
+   "js_shell": 2
+  },
+  "本身无传统正文": {
+   "http_blocked": 3,
+   "http_error": 2,
+   "extractable_now": 2
+  },
+  "API 只返回摘要或元数据": {
+   "extractable_now": 6
+  },
+  "页面解析失败": {
+   "extractable_now": 14
+  }
+ },
+ "root_cause_summary": [
+  {
+   "static_reason": "RSS 只有摘要",
+   "probed": 84,
+   "page_extractable_now": 79,
+   "conclusion": "根因在采集流程：页面可提取，但当时只落了 feed/API 摘要（正文页未抓或受限）"
+  },
+  {
+   "static_reason": "API 只返回摘要或元数据",
+   "probed": 6,
+   "page_extractable_now": 6,
+   "conclusion": "根因在采集流程：页面可提取，但当时只落了 feed/API 摘要（正文页未抓或受限）"
+  },
+  {
+   "static_reason": "页面解析失败",
+   "probed": 14,
+   "page_extractable_now": 14,
+   "conclusion": "根因在采集流程：页面可提取，但当时只落了 feed/API 摘要（正文页未抓或受限）"
+  }
+ ],
+ "endpoints": [
+  {
+   "ep_id": "Ed285d02973",
+   "ep_url": "https://huggingface.co/blog/feed.xml",
+   "pub_name": "Hugging Face",
+   "kind": "rss",
+   "failing": 57,
+   "sample_url": "https://huggingface.co/blog/training-swarms",
+   "reasons": {
+    "rss_summary_only": 57
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E843a0c533a",
+   "ep_url": "https://openai.com/news/rss.xml",
+   "pub_name": "OpenAI",
+   "kind": "rss",
+   "failing": 57,
+   "sample_url": "https://openai.com/business/customer-stories/ifood",
+   "reasons": {
+    "rss_summary_only": 57
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E14976881f4",
+   "ep_url": "https://www.centralbank.ae/en/rss-feed/news-and-insights",
+   "pub_name": "Central Bank of the UAE",
+   "kind": "rss",
+   "failing": 57,
+   "sample_url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/press-release-regarding-the-euro/",
+   "reasons": {
+    "rss_summary_only": 57
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E38c4c2bf81",
+   "ep_url": "https://aclanthology.org/index.xml",
+   "pub_name": "ACL Anthology",
+   "kind": "rss",
+   "failing": 57,
+   "sample_url": "https://aclanthology.org/people/an-zi-yen/",
+   "reasons": {
+    "rss_summary_only": 57
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ec58d74471e",
+   "ep_url": "https://www.ietf.org/blog/feed",
+   "pub_name": "IETF",
+   "kind": "rss",
+   "failing": 55,
+   "sample_url": "http://www.ietf.org/blog/ietf127-new-topics/",
+   "reasons": {
+    "rss_summary_only": 55
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ee6e66feea9",
+   "ep_url": "https://zenodo.org/api/records",
+   "pub_name": "Zenodo",
+   "kind": "api",
+   "failing": 51,
+   "sample_url": "https://zenodo.org/records/24127922",
+   "reasons": {
+    "no_article": 51
+   },
+   "probed_ok": 1,
+   "probed": 3
+  },
+  {
+   "ep_id": "E7cbc7c8c67",
+   "ep_url": "https://www.bankofengland.co.uk/rss/news",
+   "pub_name": "Bank of England",
+   "kind": "rss",
+   "failing": 47,
+   "sample_url": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms",
+   "reasons": {
+    "rss_summary_only": 47
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E308a2b0d75",
+   "ep_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+   "pub_name": "Bank of Japan",
+   "kind": "rss",
+   "failing": 43,
+   "sample_url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
+   "reasons": {
+    "pdf": 21,
+    "rss_summary_only": 15,
+    "no_article": 7
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E3c0e7b6ef0",
+   "ep_url": "https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945",
+   "pub_name": "Pentagon",
+   "kind": "rss",
+   "failing": 40,
+   "sample_url": "https://www.war.gov/News/News-Stories/Article/Article/4649602/dow-looks-for-next-great-american-base-challenges-states-to-think-futuristically/",
+   "reasons": {
+    "rss_summary_only": 40
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E803b3fa50c",
+   "ep_url": "https://www.mpa.gov.sg/feeds/media-releases",
+   "pub_name": "Maritime and Port Authority of Singapore (MPA)",
+   "kind": "rss",
+   "failing": 38,
+   "sample_url": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-151-of-2026-soil-investigation-works-at-harbourfront-centre-area",
+   "reasons": {
+    "rss_summary_only": 38
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E6bb9c20778",
+   "ep_url": "https://www.nist.gov/news-events/news/rss.xml",
+   "pub_name": "National Institute of Standards and Technology (NIST)",
+   "kind": "rss",
+   "failing": 37,
+   "sample_url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+   "reasons": {
+    "rss_summary_only": 37
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ee4466d7de6",
+   "ep_url": "https://api.datacite.org/dois",
+   "pub_name": "DataCite",
+   "kind": "api",
+   "failing": 32,
+   "sample_url": "https://zenodo.org/doi/10.5281/zenodo.24591991",
+   "reasons": {
+    "no_article": 32
+   },
+   "probed_ok": 0,
+   "probed": 3
+  },
+  {
+   "ep_id": "Edf4e38cd7b",
+   "ep_url": "https://api.biorxiv.org/details/biorxiv/2024-01-01/2024-01-31/0",
+   "pub_name": "bioRxiv (Cold Spring Harbor Laboratory)",
+   "kind": "api",
+   "failing": 32,
+   "sample_url": "https://www.biorxiv.org/content/10.1101/2025.04.19.649627",
+   "reasons": {
+    "api_summary_meta": 32
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Eb4822cf9d5",
+   "ep_url": "https://www.env.go.jp/press",
+   "pub_name": "環境省（日本）",
+   "kind": "listing",
+   "failing": 27,
+   "sample_url": "https://www.env.go.jp/press/press_05862.html",
+   "reasons": {
+    "parse_fail": 27
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E75d9598604",
+   "ep_url": "https://api.archives-ouvertes.fr/search",
+   "pub_name": "HAL Open Archive",
+   "kind": "api",
+   "failing": 24,
+   "sample_url": "https://hal.science/hal-05885830v1",
+   "reasons": {
+    "api_summary_meta": 24
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E092189e3e8",
+   "ep_url": "https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=20",
+   "pub_name": "U.S. Department of Defense",
+   "kind": "rss",
+   "failing": 18,
+   "sample_url": "https://www.war.gov/News/News-Stories/Article/Article/4660227/us-mexican-army-leaders-strengthen-bilateral-partnership/",
+   "reasons": {
+    "rss_summary_only": 18
+   },
+   "probed_ok": 2,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ec34d361c75",
+   "ep_url": "https://www.apple.com/newsroom/rss-feed.rss",
+   "pub_name": "Apple",
+   "kind": "rss",
+   "failing": 17,
+   "sample_url": "https://www.apple.com/newsroom/2026/11/apple-podcasts-names-baby-this-is-keke-palmer-the-2026-show-of-the-year/",
+   "reasons": {
+    "rss_summary_only": 17
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ecee9c7c32c",
+   "ep_url": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+   "pub_name": "UK MOD",
+   "kind": "rss",
+   "failing": 17,
+   "sample_url": "https://www.gov.uk/government/publications/road-accidents-and-safety-statistics-user-engagement",
+   "reasons": {
+    "rss_summary_only": 17
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ebb0f342fb4",
+   "ep_url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-culture-media-and-sport",
+   "pub_name": "UK MOD",
+   "kind": "rss",
+   "failing": 17,
+   "sample_url": "https://www.gov.uk/government/news/two-trustees-terms-extended-on-the-national-lottery-heritage-fund-board",
+   "reasons": {
+    "rss_summary_only": 17
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E7b8b940387",
+   "ep_url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+   "pub_name": "UK MOD",
+   "kind": "rss",
+   "failing": 17,
+   "sample_url": "https://www.gov.uk/government/publications/foreign-commonwealth-development-office-spending-over-25000-march-2025",
+   "reasons": {
+    "rss_summary_only": 17
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Ece739f2705",
+   "ep_url": "https://data.bis.org/feed.xml",
+   "pub_name": "Bank for International Settlements",
+   "kind": "rss",
+   "failing": 15,
+   "sample_url": "https://data.bis.org/topics/EER",
+   "reasons": {
+    "rss_summary_only": 15
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E83285c942d",
+   "ep_url": "https://www.legislation.gov.uk/ukpga/data.feed",
+   "pub_name": "The National Archives (UK)",
+   "kind": "rss",
+   "failing": 13,
+   "sample_url": "http://www.legislation.gov.uk/ukpga/2026/24/2026-07-08/data.htm",
+   "reasons": {
+    "rss_summary_only": 13
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "Eb34f2e0b78",
+   "ep_url": "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml",
+   "pub_name": "European Parliament",
+   "kind": "rss",
+   "failing": 13,
+   "sample_url": "https://www.europarl.europa.eu/news/en/press-room/20261126IPR49117/",
+   "reasons": {
+    "rss_summary_only": 13
+   },
+   "probed_ok": 0,
+   "probed": 3
+  },
+  {
+   "ep_id": "Eebfc93abc4",
+   "ep_url": "https://www.ecb.europa.eu/rss/press.html",
+   "pub_name": "European Central Bank",
+   "kind": "rss",
+   "failing": 12,
+   "sample_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+   "reasons": {
+    "rss_summary_only": 9,
+    "pdf": 3
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E1651238d63",
+   "ep_url": "https://www.nist.gov/publications",
+   "pub_name": "National Institute of Standards and Technology (NIST)",
+   "kind": "listing",
+   "failing": 7,
+   "sample_url": "https://www.nist.gov/publications/overcoming-configuration-bottleneck-modular-pathways-stable-semiconductor-spin-qubit",
+   "reasons": {
+    "parse_fail": 7
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E6bcce993d1",
+   "ep_url": "https://www.ecmwf.int/rss.xml",
+   "pub_name": "European Centre for Medium-Range Weather Forecasts",
+   "kind": "rss",
+   "failing": 7,
+   "sample_url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/aifl-global-streamflow-prediction",
+   "reasons": {
+    "rss_summary_only": 7
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E80bf71595d",
+   "ep_url": "https://www.bankofcanada.ca/content_type/press-releases/feed",
+   "pub_name": "Bank of Canada",
+   "kind": "rss",
+   "failing": 6,
+   "sample_url": "https://www.bankofcanada.ca/2026/09/bank-canada-board-launches-process-fill-external-deputy-governor-position/",
+   "reasons": {
+    "rss_summary_only": 6
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E3a6adaf488",
+   "ep_url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+   "pub_name": "CISA",
+   "kind": "listing",
+   "failing": 5,
+   "sample_url": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "reasons": {
+    "parse_fail": 5
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E811887186c",
+   "ep_url": "https://news.harvard.edu/gazette/section/science-technology",
+   "pub_name": "Harvard Gazette",
+   "kind": "listing",
+   "failing": 5,
+   "sample_url": "https://news.harvard.edu/gazette/story/2026/11/how-to-reject-mediocrity/",
+   "reasons": {
+    "parse_fail": 5
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E08a9adc8cf",
+   "ep_url": "https://journals.plos.org/plosone/feed/atom",
+   "pub_name": "Public Library of Science (PLOS)",
+   "kind": "rss",
+   "failing": 3,
+   "sample_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363813",
+   "reasons": {
+    "rss_summary_only": 3
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E30b4ab07ec",
+   "ep_url": "https://www.bea.gov/rss",
+   "pub_name": "U.S. Bureau of Economic Analysis",
+   "kind": "rss",
+   "failing": 3,
+   "sample_url": "https://www.bea.gov/news/2023/personal-income-state-2nd-quarter-2023",
+   "reasons": {
+    "rss_summary_only": 3
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E81bb4d34c9",
+   "ep_url": "https://www.eea.europa.eu/en/rss.xml",
+   "pub_name": "European Environment Agency (EEA)",
+   "kind": "rss",
+   "failing": 3,
+   "sample_url": "https://www.eea.europa.eu/en/newsroom/news/changing-climate-other-environmental-factors-can-play-role-in-spread-of-antimicrobial-resistance",
+   "reasons": {
+    "rss_summary_only": 3
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E9b5a6719cd",
+   "ep_url": "https://www.aist.go.jp/ctl/module/mid/27/tid/75/rss.php",
+   "pub_name": "AIST (産業技術総合研究所)",
+   "kind": "rss",
+   "failing": 3,
+   "sample_url": "https://www.aist.go.jp/aist_j/news/prz20261124.html",
+   "reasons": {
+    "rss_summary_only": 3
+   },
+   "probed_ok": 3,
+   "probed": 3
+  },
+  {
+   "ep_id": "E37fce2c0f3",
+   "ep_url": "https://caselaw.nationalarchives.gov.uk",
+   "pub_name": "Find Case Law (The National Archives)",
+   "kind": "listing",
+   "failing": 2,
+   "sample_url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2026/1555",
+   "reasons": {
+    "parse_fail": 2
+   },
+   "probed_ok": 2,
+   "probed": 2
+  },
+  {
+   "ep_id": "Ecca825fedb",
+   "ep_url": "https://www.pewresearch.org/feed",
+   "pub_name": "Pew Research Center",
+   "kind": "rss",
+   "failing": 2,
+   "sample_url": "https://www.pewresearch.org/decoded/2026/11/24/can-ai-research-tools-help-code-data-about-restrictions-on-religion/",
+   "reasons": {
+    "rss_summary_only": 2
+   },
+   "probed_ok": 2,
+   "probed": 2
+  },
+  {
+   "ep_id": "E28d83ca021",
+   "ep_url": "https://www.jetro.go.jp/rss2/biznews.xml",
+   "pub_name": "JETRO",
+   "kind": "rss",
+   "failing": 2,
+   "sample_url": "https://www.jetro.go.jp/biznews/2026/11/c5b8875bf995b316.html",
+   "reasons": {
+    "rss_summary_only": 2
+   },
+   "probed_ok": 2,
+   "probed": 2
+  },
+  {
+   "ep_id": "E154c4b5819",
+   "ep_url": "https://www.jetro.go.jp/rss/event.xml",
+   "pub_name": "JETRO",
+   "kind": "rss",
+   "failing": 2,
+   "sample_url": "https://www.jetro.go.jp/events/gum/42fcdac2579e8931.html",
+   "reasons": {
+    "rss_summary_only": 2
+   },
+   "probed_ok": 2,
+   "probed": 2
+  },
+  {
+   "ep_id": "Eded1ecdb4f",
+   "ep_url": "https://www.jetro.go.jp/rss/news.xml",
+   "pub_name": "JETRO",
+   "kind": "rss",
+   "failing": 2,
+   "sample_url": "https://www.jetro.go.jp/news/announcement/2026/731f6e97d00fc40a.html",
+   "reasons": {
+    "rss_summary_only": 2
+   },
+   "probed_ok": 1,
+   "probed": 2
+  },
+  {
+   "ep_id": "E25a129daaa",
+   "ep_url": "https://www.esa.int/rssfeed/Our_Activities/Human_Spaceflight",
+   "pub_name": "European Space Agency (ESA)",
+   "kind": "rss",
+   "failing": 1,
+   "sample_url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/how-esa-astronauts-return-from-space",
+   "reasons": {
+    "rss_summary_only": 1
+   },
+   "probed_ok": 1,
+   "probed": 1
+  },
+  {
+   "ep_id": "Ea3c77bb427",
+   "ep_url": "https://worldsteel.org/feed",
+   "pub_name": "World Steel Association (worldsteel)",
+   "kind": "rss",
+   "failing": 1,
+   "sample_url": "https://worldsteel.org/media/press-releases/2026/september-2026-crude-steel-production/",
+   "reasons": {
+    "rss_summary_only": 1
+   },
+   "probed_ok": 1,
+   "probed": 1
+  }
+ ],
+ "probe_detail": [
+  {
+   "article_id": 298,
+   "ep_id": "Ed285d02973",
+   "url": "https://huggingface.co/blog/training-swarms",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-26 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 178689,
+   "elapsed_ms": 678,
+   "diag": {
+    "bytes": 178651,
+    "text_chars": 20633,
+    "text_ratio": 0.1155,
+    "script_count": 10,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 17148,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 17148,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 16987,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 16866,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 358,
+   "ep_id": "E843a0c533a",
+   "url": "https://openai.com/business/customer-stories/ifood",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "C",
+   "published_at": "2026-11-24 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 437476,
+   "elapsed_ms": 682,
+   "diag": {
+    "bytes": 436847,
+    "text_chars": 11926,
+    "text_ratio": 0.0273,
+    "script_count": 124,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 8446,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 8446,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 476,
+   "ep_id": "E14976881f4",
+   "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/7th-meeting-of-the-central-bank-board-of-directors-1/",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2008-01-01 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 247692,
+   "elapsed_ms": 838,
+   "diag": {
+    "bytes": 247684,
+    "text_chars": 5987,
+    "text_ratio": 0.0242,
+    "script_count": 67,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 230,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 47,
+     "ok": false,
+     "reasons": [
+      "正文过短(47<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 230,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 50,
+     "ok": false,
+     "reasons": [
+      "正文过短(50<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 741,
+   "ep_id": "E38c4c2bf81",
+   "url": "https://aclanthology.org/people/an-zi-yen/",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-13 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 83983,
+   "elapsed_ms": 1356,
+   "diag": {
+    "bytes": 83946,
+    "text_chars": 28623,
+    "text_ratio": 0.341,
+    "script_count": 6,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 20337,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 20337,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 28,
+     "ok": false,
+     "reasons": [
+      "正文过短(28<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 681,
+   "ep_id": "Ec58d74471e",
+   "url": "http://www.ietf.org/blog/ietf127-new-topics/",
+   "ep_kind": "rss",
+   "before_len": 202,
+   "tier": "C",
+   "published_at": "2026-10-30 10:44:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 131037,
+   "elapsed_ms": 321,
+   "diag": {
+    "bytes": 131019,
+    "text_chars": 31973,
+    "text_ratio": 0.244,
+    "script_count": 5,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 18178,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 18178,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 18077,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 18178,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 134,
+   "ep_id": "Ee6e66feea9",
+   "url": "https://zenodo.org/records/24127922",
+   "ep_kind": "api",
+   "before_len": 574,
+   "tier": "C",
+   "published_at": "2026-11-27 00:00:00.000000",
+   "http_status": 500,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 15335,
+   "elapsed_ms": 1172,
+   "probe": "http_error",
+   "reason": "fetch_network",
+   "detail": "HTTP 500",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 614,
+   "ep_id": "E7cbc7c8c67",
+   "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms",
+   "ep_kind": "rss",
+   "before_len": 172,
+   "tier": "C",
+   "published_at": "2026-11-25 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 77775,
+   "elapsed_ms": 1724,
+   "diag": {
+    "bytes": 77759,
+    "text_chars": 12753,
+    "text_ratio": 0.164,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3488,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3488,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 851,
+   "ep_id": "E308a2b0d75",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261120.xlsx",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 08:00:00.000000",
+   "http_status": 200,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.",
+   "bytes": 29190,
+   "elapsed_ms": 510,
+   "diag": {
+    "bytes": 27984,
+    "text_chars": 12457,
+    "text_ratio": 0.4451,
+    "script_count": 0,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "readability",
+   "after_len": 6148,
+   "after_note": "readability 兜底(score=88.0)",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "trafilatura 无输出"
+     ]
+    },
+    {
+     "layer": "readability",
+     "chars": 6148,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "no_article",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 964,
+   "ep_id": "E3c0e7b6ef0",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4649602/dow-looks-for-next-great-american-base-challenges-states-to-think-futuristically/",
+   "ep_kind": "rss",
+   "before_len": 200,
+   "tier": "C",
+   "published_at": "2026-11-17 14:28:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 173182,
+   "elapsed_ms": 1187,
+   "diag": {
+    "bytes": 173174,
+    "text_chars": 17105,
+    "text_ratio": 0.0988,
+    "script_count": 56,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2780,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2780,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1095,
+   "ep_id": "E803b3fa50c",
+   "url": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-151-of-2026-soil-investigation-works-at-harbourfront-centre-area",
+   "ep_kind": "rss",
+   "before_len": 44,
+   "tier": "C",
+   "published_at": "2026-11-25 06:24:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 230976,
+   "elapsed_ms": 1448,
+   "diag": {
+    "bytes": 230946,
+    "text_chars": 5637,
+    "text_ratio": 0.0244,
+    "script_count": 29,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 428,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 428,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 519,
+   "ep_id": "E6bb9c20778",
+   "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+   "ep_kind": "rss",
+   "before_len": 215,
+   "tier": "B",
+   "published_at": "2026-10-27 12:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 93191,
+   "elapsed_ms": 702,
+   "diag": {
+    "bytes": 93123,
+    "text_chars": 10455,
+    "text_ratio": 0.1123,
+    "script_count": 12,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 5198,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5198,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 4620,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1515,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://www.gbif.org/occurrence/download/0020304-261118162104854",
+   "ep_kind": "api",
+   "before_len": 1200,
+   "tier": "B",
+   "published_at": "2026-11-27 15:43:45.000000",
+   "http_status": 403,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 5755,
+   "elapsed_ms": 852,
+   "probe": "http_blocked",
+   "reason": "paywall_login",
+   "detail": "HTTP 403",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 1527,
+   "ep_id": "Edf4e38cd7b",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768858",
+   "ep_kind": "api",
+   "before_len": 1200,
+   "tier": "B",
+   "published_at": "2026-11-25 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 106019,
+   "elapsed_ms": 2564,
+   "diag": {
+    "bytes": 106018,
+    "text_chars": 7439,
+    "text_ratio": 0.0702,
+    "script_count": 27,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1412,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1412,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "api_summary_meta",
+   "static_reason": "api_summary_meta"
+  },
+  {
+   "article_id": 1358,
+   "ep_id": "Eb4822cf9d5",
+   "url": "https://www.env.go.jp/press/press_05862.html",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 48816,
+   "elapsed_ms": 767,
+   "diag": {
+    "bytes": 43566,
+    "text_chars": 5372,
+    "text_ratio": 0.1233,
+    "script_count": 4,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1449,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 55,
+     "ok": false,
+     "reasons": [
+      "正文过短(55<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1449,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 55,
+     "ok": false,
+     "reasons": [
+      "正文过短(55<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1256,
+   "ep_id": "E75d9598604",
+   "url": "https://shs.hal.science/halshs-05885820v1",
+   "ep_kind": "api",
+   "before_len": 102,
+   "tier": "U",
+   "published_at": "2026-11-30 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 73078,
+   "elapsed_ms": 2013,
+   "diag": {
+    "bytes": 72968,
+    "text_chars": 7331,
+    "text_ratio": 0.1005,
+    "script_count": 18,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 617,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 406,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 617,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 75,
+     "ok": false,
+     "reasons": [
+      "正文过短(75<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "api_summary_meta",
+   "static_reason": "api_summary_meta"
+  },
+  {
+   "article_id": 829,
+   "ep_id": "E092189e3e8",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4660227/us-mexican-army-leaders-strengthen-bilateral-partnership/",
+   "ep_kind": "rss",
+   "before_len": 192,
+   "tier": "U",
+   "published_at": "2026-11-25 20:50:31.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 144933,
+   "elapsed_ms": 423,
+   "diag": {
+    "bytes": 144929,
+    "text_chars": 11867,
+    "text_ratio": 0.0819,
+    "script_count": 50,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "partial",
+   "after_method": "summary_fallback",
+   "after_len": 192,
+   "after_note": "回退到不完整正文(summary_fallback，192字)：正文过短(192<200字)",
+   "after_code": "partial_summary_fallback",
+   "quality": [
+    "正文过短(192<200字)"
+   ],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "trafilatura 无输出"
+     ]
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "js_shell",
+   "reason": "js_render",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 218,
+   "ep_id": "Ec34d361c75",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-podcasts-names-baby-this-is-keke-palmer-the-2026-show-of-the-year/",
+   "ep_kind": "rss",
+   "before_len": 146,
+   "tier": "C",
+   "published_at": "2026-11-17 10:59:28.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 164450,
+   "elapsed_ms": 92,
+   "diag": {
+    "bytes": 164283,
+    "text_chars": 12183,
+    "text_ratio": 0.0742,
+    "script_count": 12,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3703,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3703,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 238,
+   "ep_id": "Ecee9c7c32c",
+   "url": "https://www.gov.uk/government/publications/road-accidents-and-safety-statistics-user-engagement",
+   "ep_kind": "rss",
+   "before_len": 82,
+   "tier": "B",
+   "published_at": "2026-11-26 09:30:18.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 76964,
+   "elapsed_ms": 351,
+   "diag": {
+    "bytes": 76958,
+    "text_chars": 5958,
+    "text_ratio": 0.0774,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 741,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 295,
+     "ok": false,
+     "reasons": [
+      "过短/疑似描述字段(295字)"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 741,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 446,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 193,
+     "ok": false,
+     "reasons": [
+      "正文过短(193<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 258,
+   "ep_id": "Ebb0f342fb4",
+   "url": "https://www.gov.uk/government/news/two-trustees-terms-extended-on-the-national-lottery-heritage-fund-board",
+   "ep_kind": "rss",
+   "before_len": 204,
+   "tier": "C",
+   "published_at": "2026-08-17 11:54:28.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 74988,
+   "elapsed_ms": 1745,
+   "diag": {
+    "bytes": 74932,
+    "text_chars": 7929,
+    "text_ratio": 0.1058,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 3046,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 2754,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "article_tag",
+     "chars": 3046,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3021,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 2722,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 278,
+   "ep_id": "E7b8b940387",
+   "url": "https://www.gov.uk/government/publications/foreign-commonwealth-development-office-spending-over-25000-march-2025",
+   "ep_kind": "rss",
+   "before_len": 51,
+   "tier": "C",
+   "published_at": "2026-11-27 12:09:19.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 68746,
+   "elapsed_ms": 2515,
+   "diag": {
+    "bytes": 68718,
+    "text_chars": 5129,
+    "text_ratio": 0.0746,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 338,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 252,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 338,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 51,
+     "ok": false,
+     "reasons": [
+      "正文过短(51<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 668,
+   "ep_id": "Ece739f2705",
+   "url": "https://data.bis.org/topics/CBS",
+   "ep_kind": "rss",
+   "before_len": 121,
+   "tier": "U",
+   "published_at": "2026-12-07 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 534806,
+   "elapsed_ms": 3501,
+   "diag": {
+    "bytes": 534432,
+    "text_chars": 43821,
+    "text_ratio": 0.082,
+    "script_count": 14,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 10861,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 10861,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1180,
+   "ep_id": "E83285c942d",
+   "url": "http://www.legislation.gov.uk/ukpga/2026/24/2026-07-08/data.htm",
+   "ep_kind": "rss",
+   "before_len": 190,
+   "tier": "C",
+   "published_at": "2026-07-08 16:54:58.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 192982,
+   "elapsed_ms": 481,
+   "diag": {
+    "bytes": 191904,
+    "text_chars": 48283,
+    "text_ratio": 0.2516,
+    "script_count": 16,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 35763,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 32523,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 35763,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 31829,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1197,
+   "ep_id": "Eb34f2e0b78",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261126IPR49117/",
+   "ep_kind": "rss",
+   "before_len": 215,
+   "tier": "C",
+   "published_at": "2026-11-26 14:33:00.000000",
+   "http_status": 403,
+   "content_type": "text/html",
+   "bytes": 919,
+   "elapsed_ms": 1242,
+   "probe": "http_blocked",
+   "reason": "paywall_login",
+   "detail": "HTTP 403",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1388,
+   "ep_id": "Eebfc93abc4",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 17:30:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 104171,
+   "elapsed_ms": 846,
+   "diag": {
+    "bytes": 104073,
+    "text_chars": 17066,
+    "text_ratio": 0.164,
+    "script_count": 6,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2596,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2398,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2596,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 2236,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 821,
+   "ep_id": "E1651238d63",
+   "url": "https://www.nist.gov/publications/overcoming-configuration-bottleneck-modular-pathways-stable-semiconductor-spin-qubit",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-16 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 82912,
+   "elapsed_ms": 1260,
+   "diag": {
+    "bytes": 82906,
+    "text_chars": 6741,
+    "text_ratio": 0.0813,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2278,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2278,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 128,
+     "ok": false,
+     "reasons": [
+      "正文过短(128<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1085,
+   "ep_id": "E6bcce993d1",
+   "url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/aifl-global-streamflow-prediction",
+   "ep_kind": "rss",
+   "before_len": 200,
+   "tier": "C",
+   "published_at": "2026-08-27 08:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 53654,
+   "elapsed_ms": 1302,
+   "diag": {
+    "bytes": 53622,
+    "text_chars": 9746,
+    "text_ratio": 0.1818,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 6920,
+   "after_note": "结构化容器 article",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 6920,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 6940,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 6920,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 199,
+   "ep_id": "E80bf71595d",
+   "url": "https://www.bankofcanada.ca/2026/09/bank-canada-board-launches-process-fill-external-deputy-governor-position/",
+   "ep_kind": "rss",
+   "before_len": 208,
+   "tier": "B",
+   "published_at": "2026-09-10 11:00:09.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 135979,
+   "elapsed_ms": 294,
+   "diag": {
+    "bytes": 135895,
+    "text_chars": 14150,
+    "text_ratio": 0.1041,
+    "script_count": 32,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2176,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 152,
+     "ok": false,
+     "reasons": [
+      "正文过短(152<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2176,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1007,
+   "ep_id": "E3a6adaf488",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-20 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 54799,
+   "elapsed_ms": 380,
+   "diag": {
+    "bytes": 54785,
+    "text_chars": 7241,
+    "text_ratio": 0.1322,
+    "script_count": 16,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2070,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2070,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1145,
+   "ep_id": "E811887186c",
+   "url": "https://news.harvard.edu/gazette/story/2026/11/how-to-reject-mediocrity/",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 151568,
+   "elapsed_ms": 729,
+   "diag": {
+    "bytes": 151415,
+    "text_chars": 11533,
+    "text_ratio": 0.0762,
+    "script_count": 29,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 7843,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 7843,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 7929,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 7843,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 586,
+   "ep_id": "E08a9adc8cf",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363813",
+   "ep_kind": "rss",
+   "before_len": 90,
+   "tier": "C",
+   "published_at": "2026-11-25 14:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 73379,
+   "elapsed_ms": 1224,
+   "diag": {
+    "bytes": 73374,
+    "text_chars": 5261,
+    "text_ratio": 0.0717,
+    "script_count": 68,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 875,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 875,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 889,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 864,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 945,
+   "ep_id": "E30b4ab07ec",
+   "url": "https://www.bea.gov/news/2023/personal-income-state-2nd-quarter-2023",
+   "ep_kind": "rss",
+   "before_len": 245,
+   "tier": "C",
+   "published_at": "2023-09-29 14:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 56755,
+   "elapsed_ms": 927,
+   "diag": {
+    "bytes": 56701,
+    "text_chars": 16472,
+    "text_ratio": 0.2905,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4570,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4570,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1154,
+   "ep_id": "E81bb4d34c9",
+   "url": "https://www.eea.europa.eu/en/newsroom/news/changing-climate-other-environmental-factors-can-play-role-in-spread-of-antimicrobial-resistance",
+   "ep_kind": "rss",
+   "before_len": 287,
+   "tier": "C",
+   "published_at": "2026-11-18 10:59:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1265688,
+   "elapsed_ms": 3157,
+   "diag": {
+    "bytes": 1264651,
+    "text_chars": 6708,
+    "text_ratio": 0.0053,
+    "script_count": 3,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 2350,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2350,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2411,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 25,
+     "ok": false,
+     "reasons": [
+      "正文过短(25<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1173,
+   "ep_id": "E9b5a6719cd",
+   "url": "https://www.aist.go.jp/aist_j/news/prz20261124.html",
+   "ep_kind": "rss",
+   "before_len": 100,
+   "tier": "C",
+   "published_at": "2026-11-23 15:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 21244,
+   "elapsed_ms": 667,
+   "diag": {
+    "bytes": 18907,
+    "text_chars": 2687,
+    "text_ratio": 0.1421,
+    "script_count": 15,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1017,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1017,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 962,
+   "ep_id": "E37fce2c0f3",
+   "url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2026/1555",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 66958,
+   "elapsed_ms": 1455,
+   "diag": {
+    "bytes": 66672,
+    "text_chars": 36295,
+    "text_ratio": 0.5444,
+    "script_count": 8,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 34157,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 31405,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 34157,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 31405,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1463,
+   "ep_id": "Ecca825fedb",
+   "url": "https://www.pewresearch.org/decoded/2026/11/24/can-ai-research-tools-help-code-data-about-restrictions-on-religion/",
+   "ep_kind": "rss",
+   "before_len": 118,
+   "tier": "C",
+   "published_at": "2026-11-24 16:57:04.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 304392,
+   "elapsed_ms": 1504,
+   "diag": {
+    "bytes": 304297,
+    "text_chars": 15005,
+    "text_ratio": 0.0493,
+    "script_count": 48,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 12019,
+   "after_note": "结构化容器 article",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 12019,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 10843,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 12019,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1478,
+   "ep_id": "E28d83ca021",
+   "url": "https://www.jetro.go.jp/biznews/2026/11/c5b8875bf995b316.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "C",
+   "published_at": "2026-11-27 07:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 152610,
+   "elapsed_ms": 674,
+   "diag": {
+    "bytes": 143082,
+    "text_chars": 7387,
+    "text_ratio": 0.0516,
+    "script_count": 32,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1684,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 1470,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1684,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1445,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1483,
+   "ep_id": "E154c4b5819",
+   "url": "https://www.jetro.go.jp/events/gum/42fcdac2579e8931.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-24 01:15:24.000000",
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 111326,
+   "elapsed_ms": 1220,
+   "diag": {
+    "bytes": 102999,
+    "text_chars": 6314,
+    "text_ratio": 0.0613,
+    "script_count": 27,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1699,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 1515,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1699,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 56,
+     "ok": false,
+     "reasons": [
+      "正文过短(56<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1488,
+   "ep_id": "Eded1ecdb4f",
+   "url": "https://www.jetro.go.jp/news/announcement/2026/731f6e97d00fc40a.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-18 02:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 84711,
+   "elapsed_ms": 1358,
+   "diag": {
+    "bytes": 79811,
+    "text_chars": 3688,
+    "text_ratio": 0.0462,
+    "script_count": 25,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "partial",
+   "after_method": "summary_fallback",
+   "after_len": 453,
+   "after_note": "回退到不完整正文(trafilatura，453字)：碎片化内容(短行占比88%，行均12字)",
+   "after_code": "partial_trafilatura",
+   "quality": [
+    "碎片化内容(短行占比88%，行均12字)"
+   ],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 115,
+     "ok": false,
+     "reasons": [
+      "正文过短(115<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 453,
+     "ok": false,
+     "reasons": [
+      "碎片化内容(短行占比88%，行均12字)"
+     ]
+    },
+    {
+     "layer": "readability",
+     "chars": 78,
+     "ok": false,
+     "reasons": [
+      "正文过短(78<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "js_shell",
+   "reason": "js_render",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 903,
+   "ep_id": "E25a129daaa",
+   "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/how-esa-astronauts-return-from-space",
+   "ep_kind": "rss",
+   "before_len": 104,
+   "tier": "C",
+   "published_at": "2026-09-27 22:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 238856,
+   "elapsed_ms": 448,
+   "diag": {
+    "bytes": 238823,
+    "text_chars": 16657,
+    "text_ratio": 0.0697,
+    "script_count": 3,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 5368,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 5368,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5363,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1540,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1469,
+   "ep_id": "Ea3c77bb427",
+   "url": "https://worldsteel.org/media/press-releases/2026/september-2026-crude-steel-production/",
+   "ep_kind": "rss",
+   "before_len": 250,
+   "tier": "C",
+   "published_at": "2026-10-23 06:02:59.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 148984,
+   "elapsed_ms": 2006,
+   "diag": {
+    "bytes": 148963,
+    "text_chars": 7138,
+    "text_ratio": 0.0479,
+    "script_count": 46,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2318,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2318,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 299,
+   "ep_id": "Ed285d02973",
+   "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 18:52:55.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 142345,
+   "elapsed_ms": 686,
+   "diag": {
+    "bytes": 142287,
+    "text_chars": 14657,
+    "text_ratio": 0.103,
+    "script_count": 10,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 11416,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 11416,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 11312,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 11255,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 359,
+   "ep_id": "E843a0c533a",
+   "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+   "ep_kind": "rss",
+   "before_len": 144,
+   "tier": "C",
+   "published_at": "2026-11-24 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 390514,
+   "elapsed_ms": 667,
+   "diag": {
+    "bytes": 389983,
+    "text_chars": 6283,
+    "text_ratio": 0.0161,
+    "script_count": 125,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3569,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3569,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 477,
+   "ep_id": "E14976881f4",
+   "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/emirates-banks-association/",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2008-01-01 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 247452,
+   "elapsed_ms": 1331,
+   "diag": {
+    "bytes": 247444,
+    "text_chars": 5927,
+    "text_ratio": 0.024,
+    "script_count": 67,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 230,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 47,
+     "ok": false,
+     "reasons": [
+      "正文过短(47<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 230,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 26,
+     "ok": false,
+     "reasons": [
+      "正文过短(26<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 742,
+   "ep_id": "E38c4c2bf81",
+   "url": "https://aclanthology.org/2026.rocling-main.3/",
+   "ep_kind": "rss",
+   "before_len": 135,
+   "tier": "C",
+   "published_at": "2026-11-13 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 44317,
+   "elapsed_ms": 1421,
+   "diag": {
+    "bytes": 44260,
+    "text_chars": 14999,
+    "text_ratio": 0.3389,
+    "script_count": 7,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2559,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2559,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 456,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 682,
+   "ep_id": "Ec58d74471e",
+   "url": "http://www.ietf.org/blog/rfc-editororg-update-202609/",
+   "ep_kind": "rss",
+   "before_len": 107,
+   "tier": "C",
+   "published_at": "2026-09-30 19:35:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 110065,
+   "elapsed_ms": 482,
+   "diag": {
+    "bytes": 110056,
+    "text_chars": 17754,
+    "text_ratio": 0.1613,
+    "script_count": 5,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 4578,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 4578,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3730,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 4578,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 136,
+   "ep_id": "Ee6e66feea9",
+   "url": "https://zenodo.org/records/24591946",
+   "ep_kind": "api",
+   "before_len": 874,
+   "tier": "C",
+   "published_at": "2026-11-27 00:00:00.000000",
+   "http_status": 500,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 15335,
+   "elapsed_ms": 1191,
+   "probe": "http_error",
+   "reason": "fetch_network",
+   "detail": "HTTP 500",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 615,
+   "ep_id": "E7cbc7c8c67",
+   "url": "https://www.bankofengland.co.uk/news/2026/november/daniel-pinto-appointment-fpc",
+   "ep_kind": "rss",
+   "before_len": 91,
+   "tier": "B",
+   "published_at": "2026-11-24 16:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 76423,
+   "elapsed_ms": 655,
+   "diag": {
+    "bytes": 76375,
+    "text_chars": 12335,
+    "text_ratio": 0.1615,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3158,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3158,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 852,
+   "ep_id": "E308a2b0d75",
+   "url": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 05:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 40977,
+   "elapsed_ms": 550,
+   "diag": {
+    "bytes": 40401,
+    "text_chars": 10655,
+    "text_ratio": 0.2637,
+    "script_count": 2,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3182,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3182,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 965,
+   "ep_id": "E3c0e7b6ef0",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4649570/americas-corps-of-cadets-will-build-patriotic-honorable-leaders-of-character/",
+   "ep_kind": "rss",
+   "before_len": 228,
+   "tier": "C",
+   "published_at": "2026-11-17 12:21:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 193094,
+   "elapsed_ms": 1018,
+   "diag": {
+    "bytes": 193089,
+    "text_chars": 21032,
+    "text_ratio": 0.1089,
+    "script_count": 58,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4829,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4829,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1096,
+   "ep_id": "E803b3fa50c",
+   "url": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-150-of-2026-supply-and-delivery-of-sand-at-changi-deposition-area",
+   "ep_kind": "rss",
+   "before_len": 44,
+   "tier": "C",
+   "published_at": "2026-11-23 08:40:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 230985,
+   "elapsed_ms": 1350,
+   "diag": {
+    "bytes": 230955,
+    "text_chars": 5640,
+    "text_ratio": 0.0244,
+    "script_count": 29,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 430,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 430,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 520,
+   "ep_id": "E6bb9c20778",
+   "url": "https://www.nist.gov/news-events/news/2026/10/new-chip-based-tape-measure-light-could-revolutionize-mobile-timekeeping",
+   "ep_kind": "rss",
+   "before_len": 109,
+   "tier": "C",
+   "published_at": "2026-10-16 12:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 89553,
+   "elapsed_ms": 953,
+   "diag": {
+    "bytes": 89505,
+    "text_chars": 7198,
+    "text_ratio": 0.0804,
+    "script_count": 12,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "readability",
+   "after_len": 1839,
+   "after_note": "readability 兜底(score=59.4)",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1631,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1839,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1516,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://www.gbif.org/occurrence/download/0020254-261118162104854",
+   "ep_kind": "api",
+   "before_len": 1165,
+   "tier": "B",
+   "published_at": "2026-11-27 15:43:28.000000",
+   "http_status": 403,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 5734,
+   "elapsed_ms": 439,
+   "probe": "http_blocked",
+   "reason": "paywall_login",
+   "detail": "HTTP 403",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 1528,
+   "ep_id": "Edf4e38cd7b",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768113",
+   "ep_kind": "api",
+   "before_len": 1200,
+   "tier": "C",
+   "published_at": "2026-11-25 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 111751,
+   "elapsed_ms": 2087,
+   "diag": {
+    "bytes": 111750,
+    "text_chars": 8204,
+    "text_ratio": 0.0734,
+    "script_count": 27,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1660,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1660,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "api_summary_meta",
+   "static_reason": "api_summary_meta"
+  },
+  {
+   "article_id": 1359,
+   "ep_id": "Eb4822cf9d5",
+   "url": "https://www.env.go.jp/press/press_05845.html",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 48709,
+   "elapsed_ms": 677,
+   "diag": {
+    "bytes": 42777,
+    "text_chars": 5364,
+    "text_ratio": 0.1254,
+    "script_count": 4,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1325,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 120,
+     "ok": false,
+     "reasons": [
+      "正文过短(120<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1325,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 120,
+     "ok": false,
+     "reasons": [
+      "正文过短(120<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1257,
+   "ep_id": "E75d9598604",
+   "url": "https://shs.hal.science/halshs-05885819v1",
+   "ep_kind": "api",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-30 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 70931,
+   "elapsed_ms": 1533,
+   "diag": {
+    "bytes": 70873,
+    "text_chars": 7038,
+    "text_ratio": 0.0993,
+    "script_count": 18,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 504,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 312,
+     "ok": false,
+     "reasons": [
+      "正文识别不准(元数据行占比39%)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 504,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 75,
+     "ok": false,
+     "reasons": [
+      "正文过短(75<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "api_summary_meta",
+   "static_reason": "api_summary_meta"
+  },
+  {
+   "article_id": 831,
+   "ep_id": "E092189e3e8",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4659988/fort-buchanan-brings-military-community-together-for-thanksgiving/",
+   "ep_kind": "rss",
+   "before_len": 218,
+   "tier": "C",
+   "published_at": "2026-11-25 17:25:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 197549,
+   "elapsed_ms": 372,
+   "diag": {
+    "bytes": 197543,
+    "text_chars": 20132,
+    "text_ratio": 0.1019,
+    "script_count": 59,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3197,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3197,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 219,
+   "ep_id": "Ec34d361c75",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/",
+   "ep_kind": "rss",
+   "before_len": 149,
+   "tier": "B",
+   "published_at": "2026-11-16 01:18:33.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 158800,
+   "elapsed_ms": 885,
+   "diag": {
+    "bytes": 158706,
+    "text_chars": 13599,
+    "text_ratio": 0.0857,
+    "script_count": 12,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4152,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4152,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 239,
+   "ep_id": "Ecee9c7c32c",
+   "url": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+   "ep_kind": "rss",
+   "before_len": 152,
+   "tier": "C",
+   "published_at": "2026-11-26 09:30:13.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 88582,
+   "elapsed_ms": 1962,
+   "diag": {
+    "bytes": 88566,
+    "text_chars": 10473,
+    "text_ratio": 0.1183,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 5191,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 5191,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5110,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 4914,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 259,
+   "ep_id": "Ebb0f342fb4",
+   "url": "https://www.gov.uk/government/news/two-members-appointed-to-the-s4c-board--2",
+   "ep_kind": "rss",
+   "before_len": 118,
+   "tier": "C",
+   "published_at": "2026-08-14 14:48:48.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 70401,
+   "elapsed_ms": 1562,
+   "diag": {
+    "bytes": 70377,
+    "text_chars": 7107,
+    "text_ratio": 0.101,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2523,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 2377,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2471,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2523,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 2351,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 279,
+   "ep_id": "E7b8b940387",
+   "url": "https://www.gov.uk/government/publications/foreign-commonwealth-development-office-spending-over-25000-february-2025",
+   "ep_kind": "rss",
+   "before_len": 51,
+   "tier": "C",
+   "published_at": "2026-11-27 12:08:42.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 68800,
+   "elapsed_ms": 1505,
+   "diag": {
+    "bytes": 68772,
+    "text_chars": 5138,
+    "text_ratio": 0.0747,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 341,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 252,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 341,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 51,
+     "ok": false,
+     "reasons": [
+      "正文过短(51<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 669,
+   "ep_id": "Ece739f2705",
+   "url": "https://data.bis.org/topics/TOTAL_CREDIT",
+   "ep_kind": "rss",
+   "before_len": 79,
+   "tier": "U",
+   "published_at": "2026-12-07 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 264335,
+   "elapsed_ms": 1358,
+   "diag": {
+    "bytes": 264278,
+    "text_chars": 12527,
+    "text_ratio": 0.0474,
+    "script_count": 14,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 9480,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 9480,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1181,
+   "ep_id": "E83285c942d",
+   "url": "http://www.legislation.gov.uk/ukpga/2026/23/2026-11-13/data.htm",
+   "ep_kind": "rss",
+   "before_len": 250,
+   "tier": "C",
+   "published_at": "2026-05-11 17:02:45.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 3557547,
+   "elapsed_ms": 521,
+   "diag": {
+    "bytes": 3539835,
+    "text_chars": 967039,
+    "text_ratio": 0.2732,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 741133,
+   "after_note": "结构化容器 #content",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 741133,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 762204,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 740754,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1198,
+   "ep_id": "Eb34f2e0b78",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261123IPR49035/",
+   "ep_kind": "rss",
+   "before_len": 298,
+   "tier": "C",
+   "published_at": "2026-11-26 11:43:49.000000",
+   "http_status": 403,
+   "content_type": "text/html",
+   "bytes": 919,
+   "elapsed_ms": 1666,
+   "probe": "http_blocked",
+   "reason": "paywall_login",
+   "detail": "HTTP 403",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1389,
+   "ep_id": "Eebfc93abc4",
+   "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125~26d1ade228.en.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 104576,
+   "elapsed_ms": 924,
+   "diag": {
+    "bytes": 104490,
+    "text_chars": 17284,
+    "text_ratio": 0.1654,
+    "script_count": 6,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2816,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2611,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2816,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 2280,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 822,
+   "ep_id": "E1651238d63",
+   "url": "https://www.nist.gov/publications/delayed-stability-evaluation-and-experimental-validation-grid-forming-inverter-dynamic",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-13 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 83210,
+   "elapsed_ms": 1080,
+   "diag": {
+    "bytes": 83204,
+    "text_chars": 6857,
+    "text_ratio": 0.0824,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2274,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2274,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 9,
+     "ok": false,
+     "reasons": [
+      "正文过短(9<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1086,
+   "ep_id": "E6bcce993d1",
+   "url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/hourglass-filling-gaps-between-forecasts",
+   "ep_kind": "rss",
+   "before_len": 114,
+   "tier": "C",
+   "published_at": "2026-08-20 09:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 51875,
+   "elapsed_ms": 1554,
+   "diag": {
+    "bytes": 51859,
+    "text_chars": 7931,
+    "text_ratio": 0.1529,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 5252,
+   "after_note": "结构化容器 article",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 5252,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5263,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 5252,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 200,
+   "ep_id": "E80bf71595d",
+   "url": "https://www.bankofcanada.ca/2026/09/bank-canada-unveils-new-vertical-20-bank-note/",
+   "ep_kind": "rss",
+   "before_len": 342,
+   "tier": "A",
+   "published_at": "2026-09-03 13:20:16.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 143893,
+   "elapsed_ms": 524,
+   "diag": {
+    "bytes": 143766,
+    "text_chars": 17385,
+    "text_ratio": 0.1209,
+    "script_count": 32,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4501,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 121,
+     "ok": false,
+     "reasons": [
+      "正文过短(121<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4501,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1008,
+   "ep_id": "E3a6adaf488",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-17 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 54236,
+   "elapsed_ms": 297,
+   "diag": {
+    "bytes": 54212,
+    "text_chars": 7439,
+    "text_ratio": 0.1372,
+    "script_count": 16,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2312,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2312,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1146,
+   "ep_id": "E811887186c",
+   "url": "https://news.harvard.edu/gazette/story/2026/11/harvard-led-team-receives-12-million-in-federal-funds-to-advance-quantum-computing-with-ai/",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 151304,
+   "elapsed_ms": 697,
+   "diag": {
+    "bytes": 151223,
+    "text_chars": 8692,
+    "text_ratio": 0.0575,
+    "script_count": 29,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 5068,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 5068,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4986,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 5068,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 607,
+   "ep_id": "E08a9adc8cf",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363504",
+   "ep_kind": "rss",
+   "before_len": 57,
+   "tier": "C",
+   "published_at": "2026-11-25 14:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 94410,
+   "elapsed_ms": 671,
+   "diag": {
+    "bytes": 94377,
+    "text_chars": 15159,
+    "text_ratio": 0.1606,
+    "script_count": 68,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 9846,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 8837,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 9846,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 8837,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 946,
+   "ep_id": "E30b4ab07ec",
+   "url": "https://www.bea.gov/news/2022/gross-domestic-product-county-2021",
+   "ep_kind": "rss",
+   "before_len": 258,
+   "tier": "C",
+   "published_at": "2022-12-08 13:30:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 49868,
+   "elapsed_ms": 1402,
+   "diag": {
+    "bytes": 49854,
+    "text_chars": 10336,
+    "text_ratio": 0.2073,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3221,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3221,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1155,
+   "ep_id": "E81bb4d34c9",
+   "url": "https://www.eea.europa.eu/en/newsroom/news/staying-green-under-pressure-what-is-the-state-of-europes-trees",
+   "ep_kind": "rss",
+   "before_len": 390,
+   "tier": "C",
+   "published_at": "2026-11-17 09:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1238132,
+   "elapsed_ms": 3701,
+   "diag": {
+    "bytes": 1237077,
+    "text_chars": 6454,
+    "text_ratio": 0.0052,
+    "script_count": 3,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 2346,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2346,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2417,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 2346,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1174,
+   "ep_id": "E9b5a6719cd",
+   "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261120/pr20261120.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-19 15:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 21082,
+   "elapsed_ms": 430,
+   "diag": {
+    "bytes": 18895,
+    "text_chars": 2036,
+    "text_ratio": 0.1078,
+    "script_count": 16,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 349,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 349,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 963,
+   "ep_id": "E37fce2c0f3",
+   "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1494",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 98812,
+   "elapsed_ms": 1337,
+   "diag": {
+    "bytes": 98265,
+    "text_chars": 58947,
+    "text_ratio": 0.5999,
+    "script_count": 8,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 54786,
+   "after_note": "结构化容器 article",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 54786,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 56168,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 44924,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1464,
+   "ep_id": "Ecca825fedb",
+   "url": "https://www.pewresearch.org/short-reads/2026/11/24/how-household-wealth-varies-by-race-and-ethnicity-in-the-us/",
+   "ep_kind": "rss",
+   "before_len": 60,
+   "tier": "C",
+   "published_at": "2026-11-24 14:53:15.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 347659,
+   "elapsed_ms": 1481,
+   "diag": {
+    "bytes": 347646,
+    "text_chars": 4842,
+    "text_ratio": 0.0139,
+    "script_count": 51,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 408,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 119,
+     "ok": false,
+     "reasons": [
+      "正文过短(119<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 408,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 60,
+     "ok": false,
+     "reasons": [
+      "正文过短(60<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1479,
+   "ep_id": "E28d83ca021",
+   "url": "https://www.jetro.go.jp/biznews/2026/11/1c9ec456609ce2ac.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "C",
+   "published_at": "2026-11-27 06:40:00.000000",
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 148587,
+   "elapsed_ms": 571,
+   "diag": {
+    "bytes": 141109,
+    "text_chars": 6343,
+    "text_ratio": 0.045,
+    "script_count": 32,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 680,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 443,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 680,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 418,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1484,
+   "ep_id": "E154c4b5819",
+   "url": "https://www.jetro.go.jp/events/nya/8863e79b3b4eb3a3.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-24 01:10:18.000000",
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 111323,
+   "elapsed_ms": 1236,
+   "diag": {
+    "bytes": 103358,
+    "text_chars": 8055,
+    "text_ratio": 0.0779,
+    "script_count": 27,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3249,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2807,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3249,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1489,
+   "ep_id": "Eded1ecdb4f",
+   "url": "https://www.jetro.go.jp/news/releases/2026/85b8f61547db5594.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "C",
+   "published_at": "2026-11-18 01:30:00.000000",
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 98008,
+   "elapsed_ms": 1469,
+   "diag": {
+    "bytes": 88002,
+    "text_chars": 7397,
+    "text_ratio": 0.0841,
+    "script_count": 25,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 2987,
+   "after_note": "结构化容器 [role=\"main\"]",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2987,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2611,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1183,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 300,
+   "ep_id": "Ed285d02973",
+   "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 10:22:09.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 282744,
+   "elapsed_ms": 734,
+   "diag": {
+    "bytes": 282637,
+    "text_chars": 26324,
+    "text_ratio": 0.0931,
+    "script_count": 10,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 7752,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 7752,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 7142,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 6964,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 360,
+   "ep_id": "E843a0c533a",
+   "url": "https://openai.com/index/introducing-shirudo",
+   "ep_kind": "rss",
+   "before_len": 137,
+   "tier": "C",
+   "published_at": "2026-11-23 21:20:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 401930,
+   "elapsed_ms": 969,
+   "diag": {
+    "bytes": 401503,
+    "text_chars": 8346,
+    "text_ratio": 0.0208,
+    "script_count": 125,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 5615,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5615,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 478,
+   "ep_id": "E14976881f4",
+   "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/5th-meeting-of-the-central-bank-board-of-directors/",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2008-01-01 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 247896,
+   "elapsed_ms": 1102,
+   "diag": {
+    "bytes": 247888,
+    "text_chars": 5987,
+    "text_ratio": 0.0242,
+    "script_count": 67,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 230,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 47,
+     "ok": false,
+     "reasons": [
+      "正文过短(47<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 230,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 50,
+     "ok": false,
+     "reasons": [
+      "正文过短(50<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 743,
+   "ep_id": "E38c4c2bf81",
+   "url": "https://aclanthology.org/2026.rocling-main.47/",
+   "ep_kind": "rss",
+   "before_len": 155,
+   "tier": "C",
+   "published_at": "2026-11-13 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 43876,
+   "elapsed_ms": 1283,
+   "diag": {
+    "bytes": 43859,
+    "text_chars": 14437,
+    "text_ratio": 0.3292,
+    "script_count": 7,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 5787,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5787,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 525,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 683,
+   "ep_id": "Ec58d74471e",
+   "url": "http://www.ietf.org/blog/email-service-transition-2026-09/",
+   "ep_kind": "rss",
+   "before_len": 207,
+   "tier": "C",
+   "published_at": "2026-09-11 20:38:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 111513,
+   "elapsed_ms": 932,
+   "diag": {
+    "bytes": 111500,
+    "text_chars": 19008,
+    "text_ratio": 0.1705,
+    "script_count": 5,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 6188,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 6188,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 5437,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 5067,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 141,
+   "ep_id": "Ee6e66feea9",
+   "url": "https://zenodo.org/records/24591844",
+   "ep_kind": "api",
+   "before_len": 1199,
+   "tier": "B",
+   "published_at": "2026-11-27 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 91659,
+   "elapsed_ms": 1373,
+   "diag": {
+    "bytes": 91598,
+    "text_chars": 7769,
+    "text_ratio": 0.0848,
+    "script_count": 52,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 2886,
+   "after_note": "结构化容器 article",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2886,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2996,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1290,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "no_article",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 616,
+   "ep_id": "E7cbc7c8c67",
+   "url": "https://www.bankofengland.co.uk/news/2026/november/general-insurance-stress-test-highlights-value-of-rehearsing-crisis-response-and-recovery",
+   "ep_kind": "rss",
+   "before_len": 132,
+   "tier": "C",
+   "published_at": "2026-11-23 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 78086,
+   "elapsed_ms": 1630,
+   "diag": {
+    "bytes": 78066,
+    "text_chars": 13452,
+    "text_ratio": 0.1723,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4171,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4171,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 853,
+   "ep_id": "E308a2b0d75",
+   "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261120.htm",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 01:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 41100,
+   "elapsed_ms": 542,
+   "diag": {
+    "bytes": 40530,
+    "text_chars": 9995,
+    "text_ratio": 0.2466,
+    "script_count": 2,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 2818,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 1790,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2818,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1790,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 966,
+   "ep_id": "E3c0e7b6ef0",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4649563/nsa-warns-about-potential-malware-hijacking-cac-enabled-computers/",
+   "ep_kind": "rss",
+   "before_len": 212,
+   "tier": "C",
+   "published_at": "2026-11-16 23:31:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 177150,
+   "elapsed_ms": 402,
+   "diag": {
+    "bytes": 177145,
+    "text_chars": 17834,
+    "text_ratio": 0.1007,
+    "script_count": 56,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3869,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3869,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1097,
+   "ep_id": "E803b3fa50c",
+   "url": "https://www.mpa.gov.sg/media-centre/details/port-marine-notice-no-149-of-2026-clearing-of-seabed-for-proposed-waterfront-development",
+   "ep_kind": "rss",
+   "before_len": 44,
+   "tier": "C",
+   "published_at": "2026-11-23 07:51:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 230988,
+   "elapsed_ms": 1143,
+   "diag": {
+    "bytes": 230958,
+    "text_chars": 5641,
+    "text_ratio": 0.0244,
+    "script_count": 29,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 430,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 430,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 46,
+     "ok": false,
+     "reasons": [
+      "正文过短(46<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 521,
+   "ep_id": "E6bb9c20778",
+   "url": "https://www.nist.gov/news-events/news/2026/10/nist-joins-white-house-effort-drive-new-golden-age-science",
+   "ep_kind": "rss",
+   "before_len": 174,
+   "tier": "C",
+   "published_at": "2026-10-08 12:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 89673,
+   "elapsed_ms": 687,
+   "diag": {
+    "bytes": 89591,
+    "text_chars": 8214,
+    "text_ratio": 0.0917,
+    "script_count": 12,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 3109,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3109,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 3228,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1517,
+   "ep_id": "Ee4466d7de6",
+   "url": "https://www.gbif.org/occurrence/download/0020247-261118162104854",
+   "ep_kind": "api",
+   "before_len": 439,
+   "tier": "C",
+   "published_at": "2026-11-27 15:43:08.000000",
+   "http_status": 403,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 5712,
+   "elapsed_ms": 360,
+   "probe": "http_blocked",
+   "reason": "paywall_login",
+   "detail": "HTTP 403",
+   "static_reason": "no_article"
+  },
+  {
+   "article_id": 1529,
+   "ep_id": "Edf4e38cd7b",
+   "url": "https://www.biorxiv.org/content/10.64898/2026.11.24.768951",
+   "ep_kind": "api",
+   "before_len": 1199,
+   "tier": "C",
+   "published_at": "2026-11-25 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 101138,
+   "elapsed_ms": 1159,
+   "diag": {
+    "bytes": 101137,
+    "text_chars": 7138,
+    "text_ratio": 0.0706,
+    "script_count": 27,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1486,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1486,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "api_summary_meta",
+   "static_reason": "api_summary_meta"
+  },
+  {
+   "article_id": 1360,
+   "ep_id": "Eb4822cf9d5",
+   "url": "https://www.env.go.jp/press/press_05841.html",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html",
+   "bytes": 49483,
+   "elapsed_ms": 824,
+   "diag": {
+    "bytes": 43265,
+    "text_chars": 5566,
+    "text_ratio": 0.1286,
+    "script_count": 4,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1485,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 120,
+     "ok": false,
+     "reasons": [
+      "正文过短(120<200字)"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1485,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 131,
+     "ok": false,
+     "reasons": [
+      "正文过短(131<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1267,
+   "ep_id": "E75d9598604",
+   "url": "https://hal.science/hal-05885797v1",
+   "ep_kind": "api",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-25 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 78945,
+   "elapsed_ms": 1576,
+   "diag": {
+    "bytes": 78796,
+    "text_chars": 8786,
+    "text_ratio": 0.1115,
+    "script_count": 18,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 656,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 456,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 656,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 72,
+     "ok": false,
+     "reasons": [
+      "正文过短(72<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "api_summary_meta",
+   "static_reason": "api_summary_meta"
+  },
+  {
+   "article_id": 832,
+   "ep_id": "E092189e3e8",
+   "url": "https://www.war.gov/News/News-Stories/Article/Article/4659247/corps-of-engineers-navigates-historic-archaeological-discoveries-in-hungary/",
+   "ep_kind": "rss",
+   "before_len": 228,
+   "tier": "C",
+   "published_at": "2026-11-24 18:18:42.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 195073,
+   "elapsed_ms": 569,
+   "diag": {
+    "bytes": 195045,
+    "text_chars": 19908,
+    "text_ratio": 0.1021,
+    "script_count": 58,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4150,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4150,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 220,
+   "ep_id": "Ec34d361c75",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-homeview-available-today/",
+   "ep_kind": "rss",
+   "before_len": 129,
+   "tier": "C",
+   "published_at": "2026-11-13 13:59:07.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 181183,
+   "elapsed_ms": 1077,
+   "diag": {
+    "bytes": 181107,
+    "text_chars": 16377,
+    "text_ratio": 0.0904,
+    "script_count": 12,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 4711,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4711,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 240,
+   "ep_id": "Ecee9c7c32c",
+   "url": "https://www.gov.uk/government/publications/road-safety-statistics-data-tools",
+   "ep_kind": "rss",
+   "before_len": 120,
+   "tier": "B",
+   "published_at": "2026-11-26 09:30:13.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 84041,
+   "elapsed_ms": 1812,
+   "diag": {
+    "bytes": 84035,
+    "text_chars": 7659,
+    "text_ratio": 0.0911,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 2291,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 1603,
+     "ok": false,
+     "reasons": [
+      "过短/疑似描述字段(1603字)"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2291,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1758,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 1543,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 260,
+   "ep_id": "Ebb0f342fb4",
+   "url": "https://www.gov.uk/government/news/two-trustees-reappointed-to-the-theatres-trust-board",
+   "ep_kind": "rss",
+   "before_len": 184,
+   "tier": "C",
+   "published_at": "2026-08-10 11:00:07.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 70415,
+   "elapsed_ms": 1702,
+   "diag": {
+    "bytes": 70403,
+    "text_chars": 7212,
+    "text_ratio": 0.1024,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 2626,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 2462,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "article_tag",
+     "chars": 2626,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 2692,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 2440,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 280,
+   "ep_id": "E7b8b940387",
+   "url": "https://www.gov.uk/government/publications/uk-and-overseas-territories-joint-ministerial-council-2026-communique",
+   "ep_kind": "rss",
+   "before_len": 177,
+   "tier": "A",
+   "published_at": "2026-11-27 11:14:15.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 67593,
+   "elapsed_ms": 695,
+   "diag": {
+    "bytes": 67565,
+    "text_chars": 5558,
+    "text_ratio": 0.0823,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 889,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 612,
+     "ok": false,
+     "reasons": [
+      "过短/疑似描述字段(612字)"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 809,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 889,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 177,
+     "ok": false,
+     "reasons": [
+      "正文过短(177<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 670,
+   "ep_id": "Ece739f2705",
+   "url": "https://data.bis.org/topics/CREDIT_GAPS",
+   "ep_kind": "rss",
+   "before_len": 84,
+   "tier": "U",
+   "published_at": "2026-12-07 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 278394,
+   "elapsed_ms": 1384,
+   "diag": {
+    "bytes": 278303,
+    "text_chars": 11534,
+    "text_ratio": 0.0414,
+    "script_count": 14,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 8759,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 8759,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1185,
+   "ep_id": "E83285c942d",
+   "url": "http://www.legislation.gov.uk/ukpga/2026/19/2026-08-13/data.htm",
+   "ep_kind": "rss",
+   "before_len": 223,
+   "tier": "C",
+   "published_at": "2026-05-08 10:28:13.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 673069,
+   "elapsed_ms": 1716,
+   "diag": {
+    "bytes": 670573,
+    "text_chars": 160983,
+    "text_ratio": 0.2401,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 105092,
+   "after_note": "结构化容器 #content",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 105092,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 106991,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 103783,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1199,
+   "ep_id": "Eb34f2e0b78",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261119IPR48974/",
+   "ep_kind": "rss",
+   "before_len": 147,
+   "tier": "C",
+   "published_at": "2026-11-26 11:27:06.000000",
+   "http_status": 403,
+   "content_type": "text/html",
+   "bytes": 919,
+   "elapsed_ms": 2089,
+   "probe": "http_blocked",
+   "reason": "paywall_login",
+   "detail": "HTTP 403",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1390,
+   "ep_id": "Eebfc93abc4",
+   "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261124~17928e5456.en.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-24 11:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 126131,
+   "elapsed_ms": 1555,
+   "diag": {
+    "bytes": 125972,
+    "text_chars": 36146,
+    "text_ratio": 0.2869,
+    "script_count": 6,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 21362,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 21362,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 21855,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 21200,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 823,
+   "ep_id": "E1651238d63",
+   "url": "https://www.nist.gov/publications/quantifying-uncertainty-performance-metrics-3d-imaging-systems",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-13 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 83147,
+   "elapsed_ms": 850,
+   "diag": {
+    "bytes": 83137,
+    "text_chars": 6530,
+    "text_ratio": 0.0785,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1925,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1925,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 169,
+     "ok": false,
+     "reasons": [
+      "正文过短(169<200字)"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1087,
+   "ep_id": "E6bcce993d1",
+   "url": "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/aifs-learns-urban-heat-island",
+   "ep_kind": "rss",
+   "before_len": 187,
+   "tier": "B",
+   "published_at": "2026-08-12 10:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 61728,
+   "elapsed_ms": 1228,
+   "diag": {
+    "bytes": 61647,
+    "text_chars": 16582,
+    "text_ratio": 0.269,
+    "script_count": 11,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": true,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 13754,
+   "after_note": "结构化容器 article",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 13754,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 13773,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 13754,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 201,
+   "ep_id": "E80bf71595d",
+   "url": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+   "ep_kind": "rss",
+   "before_len": 131,
+   "tier": "A",
+   "published_at": "2026-09-02 09:47:53.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 138678,
+   "elapsed_ms": 337,
+   "diag": {
+    "bytes": 138582,
+    "text_chars": 16044,
+    "text_ratio": 0.1158,
+    "script_count": 32,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 4026,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 4026,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3462,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 3403,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1009,
+   "ep_id": "E3a6adaf488",
+   "url": "https://www.cisa.gov/news-events/alerts/2026/11/17/cisa-adds-one-known-exploited-vulnerability-catalog",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-17 00:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 53994,
+   "elapsed_ms": 482,
+   "diag": {
+    "bytes": 53980,
+    "text_chars": 6928,
+    "text_ratio": 0.1283,
+    "script_count": 16,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 1771,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 1771,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 1147,
+   "ep_id": "E811887186c",
+   "url": "https://news.harvard.edu/gazette/story/2026/11/why-do-so-many-people-have-neanderthal-dna/",
+   "ep_kind": "listing",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": null,
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 187549,
+   "elapsed_ms": 1346,
+   "diag": {
+    "bytes": 187473,
+    "text_chars": 8747,
+    "text_ratio": 0.0467,
+    "script_count": 45,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": true,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 4287,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 4287,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 3802,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 4287,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "parse_fail"
+  },
+  {
+   "article_id": 608,
+   "ep_id": "E08a9adc8cf",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0363498",
+   "ep_kind": "rss",
+   "before_len": 23,
+   "tier": "C",
+   "published_at": "2026-11-25 14:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 71562,
+   "elapsed_ms": 696,
+   "diag": {
+    "bytes": 71557,
+    "text_chars": 4865,
+    "text_ratio": 0.068,
+    "script_count": 68,
+    "js_shell": false,
+    "js_likely": true,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 847,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 847,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 865,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 836,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 948,
+   "ep_id": "E30b4ab07ec",
+   "url": "https://www.bea.gov/news/2021/gross-domestic-product-cnmi-2019",
+   "ep_kind": "rss",
+   "before_len": 272,
+   "tier": "C",
+   "published_at": "2021-04-06 23:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 53094,
+   "elapsed_ms": 1443,
+   "diag": {
+    "bytes": 53043,
+    "text_chars": 12894,
+    "text_ratio": 0.2431,
+    "script_count": 9,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": true,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 6432,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 6432,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1157,
+   "ep_id": "E81bb4d34c9",
+   "url": "https://www.eea.europa.eu/en/newsroom/news/blood-lead-levels-have-fallen-by-60-in-europe-but-lead-exposure-still-claims-lives",
+   "ep_kind": "rss",
+   "before_len": 377,
+   "tier": "C",
+   "published_at": "2026-11-12 09:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1296521,
+   "elapsed_ms": 2768,
+   "diag": {
+    "bytes": 1295500,
+    "text_chars": 8660,
+    "text_ratio": 0.0067,
+    "script_count": 3,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "article_tag",
+   "after_len": 4519,
+   "after_note": "结构化容器 main",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 4519,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 4620,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 4519,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  },
+  {
+   "article_id": 1175,
+   "ep_id": "E9b5a6719cd",
+   "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261118/pr20261118.html",
+   "ep_kind": "rss",
+   "before_len": 0,
+   "tier": "U",
+   "published_at": "2026-11-17 15:00:00.000000",
+   "http_status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 41479,
+   "elapsed_ms": 772,
+   "diag": {
+    "bytes": 27812,
+    "text_chars": 8801,
+    "text_ratio": 0.3164,
+    "script_count": 16,
+    "js_shell": false,
+    "js_likely": false,
+    "jsonld": false,
+    "has_article_tag": false,
+    "barrier": null
+   },
+   "after_status": "ok",
+   "after_method": "trafilatura",
+   "after_len": 6755,
+   "after_note": "trafilatura 网页提取",
+   "after_code": "ok",
+   "quality": [],
+   "trace": [
+    {
+     "layer": "jsonld",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无可用 articleBody"
+     ]
+    },
+    {
+     "layer": "article_tag",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 article/main 容器"
+     ]
+    },
+    {
+     "layer": "trafilatura",
+     "chars": 6755,
+     "ok": true,
+     "reasons": null
+    },
+    {
+     "layer": "readability",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无候选正文块"
+     ]
+    },
+    {
+     "layer": "site_selector",
+     "chars": 0,
+     "ok": false,
+     "reasons": [
+      "无 content_selector 配置（跳过）"
+     ]
+    }
+   ],
+   "probe": "extractable_now",
+   "reason": "rss_summary_only",
+   "static_reason": "rss_summary_only"
+  }
+ ],
+ "env": {
+  "pdf_backend": "pypdf",
+  "trafilatura": "2.4.0",
+  "network_ok_in_probe": 111
+ }
+}

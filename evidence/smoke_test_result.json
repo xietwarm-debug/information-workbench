@@ -51,12 +51,12 @@
   {
    "check": "订阅已建立 30~70",
    "result": "PASS",
-   "detail": "61"
+   "detail": "67"
   },
   {
    "check": "包含 rss 订阅",
    "result": "PASS",
-   "detail": "50"
+   "detail": "56"
   },
   {
    "check": "包含 api 订阅",
@@ -76,17 +76,17 @@
   {
    "check": "新增或已是最新",
    "result": "PASS",
-   "detail": "1294 → 1294"
+   "detail": "1535 → 1535"
   },
   {
    "check": "重复采集不重复入库",
    "result": "PASS",
-   "detail": "第二次新增 0，总数 1294 → 1294"
+   "detail": "第二次新增 0，总数 1535 → 1535"
   },
   {
    "check": "articles 列表",
    "result": "PASS",
-   "detail": "1275"
+   "detail": "1504"
   },
   {
    "check": "详情含原文链接",
@@ -126,7 +126,7 @@
   {
    "check": "中文 2 字子串搜索",
    "result": "PASS",
-   "detail": "q=水素 hits=1 method=FTS5(trigram)"
+   "detail": "q=中東 hits=1 method=FTS5(trigram)"
   },
   {
    "check": "listing 入口不被静默接受",
@@ -146,7 +146,7 @@
   {
    "check": "主题匹配返回结构",
    "result": "PASS",
-   "detail": "matches=1255"
+   "detail": "matches=1455"
   },
   {
    "check": "生成简报",
@@ -161,12 +161,12 @@
   {
    "check": "采集状态含提取率",
    "result": "PASS",
-   "detail": "40.5%"
+   "detail": "44.8%"
   },
   {
    "check": "任务日志",
    "result": "PASS",
-   "detail": "128"
+   "detail": "199"
   },
   {
    "check": "设置不含密钥",

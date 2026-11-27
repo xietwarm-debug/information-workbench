@@ -321,6 +321,26 @@ def cmd_analyze(args) -> int:
     for d in ep_list:
         d["reasons"] = dict(d["reasons"].most_common())
 
+    # 交叉表：静态原因 × 探测结论（回答"这 631 条 RSS 摘要到底是不是真的救不回来"）
+    cross: dict[str, Counter] = defaultdict(Counter)
+    for p in probe_results:
+        cross[p["static_reason"]][p.get("probe", "?")] += 1
+    cross_tab = {REASONS.get(k, k): dict(v.most_common()) for k, v in cross.items()}
+    root_cause = []
+    for code in ("rss_summary_only", "api_summary_meta", "parse_fail", "other"):
+        sub = [p for p in probe_results if p["static_reason"] == code]
+        if not sub:
+            continue
+        okn = sum(1 for p in sub if p.get("probe") == "extractable_now")
+        root_cause.append({
+            "static_reason": REASONS[code],
+            "probed": len(sub),
+            "page_extractable_now": okn,
+            "conclusion": ("根因在采集流程：页面可提取，但当时只落了 feed/API 摘要（正文页未抓或受限）"
+                           if okn / len(sub) >= 0.6 else
+                           "根因在站点/页面本身：多数样本即使重抓也拿不到合格正文"),
+        })
+
     out = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "db_baseline": base,
@@ -350,6 +370,8 @@ def cmd_analyze(args) -> int:
         "full_counts": dict(full_counts.most_common()),
         "full_counts_labeled": {REASONS.get(k, k): v for k, v in full_counts.most_common()},
         "full_examples": {REASONS.get(k, k): v for k, v in full_examples.items()},
+        "cross_tab_static_x_probe": cross_tab,
+        "root_cause_summary": root_cause,
         "endpoints": ep_list,
         "probe_detail": [{k: v for k, v in p.items() if k != "_content"} for p in probe_results],
         "env": {"pdf_backend": _pdf_backend_name(),

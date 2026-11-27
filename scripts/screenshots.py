@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "evidence" / "screenshots"
+OUT = ROOT / "evidence" / "v0.2.1" / "screenshots_after"
 
 PAGES = [
     ("01_today", "/", "今日情报"),
@@ -24,6 +24,9 @@ PAGES = [
     ("05_notes", "/notes", "收藏与笔记"),
     ("06_collect", "/collect", "采集管理"),
     ("07_settings", "/settings", "系统设置"),
+    ("10_today_empty", "/?day=2020-01-01", "今日情报(空态/历史日)"),
+    ("11_latest_high_value", "/latest?quality=high_value", "最新信息(高价值)"),
+    ("12_latest_backfill", "/latest?quality=backfill", "最新信息(历史补采)"),
 ]
 
 
@@ -63,7 +66,20 @@ def main() -> int:
             page.screenshot(path=str(f), full_page=False)
             made.append((name, title, str(f)))
             print("  截图 %-16s %s" % (name, url))
-        # 详情页：点第一条信息后再截一张
+        # 详情页：直接走深链（v0.2.1 新增 /article/:id）
+        try:
+            import json as _json, urllib.request as _u
+            with _u.urlopen(a.base.rstrip("/") + "/api/v1/articles?size=1&quality=high_value") as r:
+                aid = _json.loads(r.read().decode())["items"][0]["article_id"]
+            page.goto(a.base.rstrip("/") + "/article/%d" % aid, wait_until="networkidle",
+                      timeout=60000)
+            page.wait_for_timeout(2500)
+            f = OUT / "08_article_detail.png"
+            page.screenshot(path=str(f), full_page=False)
+            made.append(("08_article_detail", "信息详情", str(f)))
+            print("  截图 08_article_detail (article_id=%d)" % aid)
+        except Exception as e:  # noqa: BLE001
+            print("  详情页截图失败：", str(e)[:120])
         try:
             page.goto(a.base.rstrip("/") + "/latest", wait_until="networkidle", timeout=60000)
             page.wait_for_timeout(1500)

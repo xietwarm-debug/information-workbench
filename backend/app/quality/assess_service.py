@@ -189,9 +189,18 @@ def reprocess(limit: int | None = None, only_missing: bool = True, batch: int = 
     }
 
 
-def load_candidates(window_start: datetime, window_end: datetime, limit: int = 400) -> list[dict]:
-    """取首页候选（按全球重要性降序，含门槛所需字段）"""
+def load_candidates(window_start: datetime, window_end: datetime, limit: int = 400,
+                    include_unknown_date: bool = True) -> list[dict]:
+    """取首页候选（按全球重要性降序，含门槛所需字段）
+
+    include_unknown_date：查看"今天"时把发布时间未知的内容也纳入候选（它们进"尚待判断"区）；
+    查看历史某一天时传 False —— 那一天并不包含这些内容，否则每个历史日都会出现同样的未知条目。
+    """
     with session_scope() as s:
+        cond = and_(Article.published_at >= window_start.replace(tzinfo=None),
+                    Article.published_at < window_end.replace(tzinfo=None))
+        if include_unknown_date:
+            cond = or_(cond, Article.published_at.is_(None))
         rows = s.execute(
             select(Article, Publisher)
             .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
@@ -199,9 +208,7 @@ def load_candidates(window_start: datetime, window_end: datetime, limit: int = 4
             .where(Article.processing_status != "FILTERED")
             .where(Article.time_state.in_(("NEW", "UPDATED", "BACKFILL", "UNKNOWN_DATE",
                                            "FUTURE_DATE", "DATE_CONFLICT")))
-            .where(or_(and_(Article.published_at >= window_start.replace(tzinfo=None),
-                            Article.published_at < window_end.replace(tzinfo=None)),
-                       Article.published_at.is_(None)))
+            .where(cond)
             .order_by(Article.global_importance.desc().nullslast(),
                       Article.published_at.desc().nullslast())
             .limit(limit)).all()

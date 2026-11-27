@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter
 from sqlalchemy import func, select
 
 from ..db import raw_connect, session_scope
@@ -37,7 +37,11 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
     """今日情报：{top_changes, pending, watchlist, domains, stats}"""
     tz = _tz()
     start, end, day_str = time_model.brief_window(day, tz, hours)
-    cands = assess_service.load_candidates(start, end, limit=600)
+    # 查看历史某一天时，不把发布时间未知的存量内容带进那一天
+    today_str = datetime.now(timezone.utc).astimezone().strftime('%Y-%m-%d')
+    cands = assess_service.load_candidates(
+        start, end, limit=600,
+        include_unknown_date=(day is None or day_str == today_str))
     gate = value.homepage_gate(cands)
     with session_scope() as s:
         def enrich(c: dict) -> dict:

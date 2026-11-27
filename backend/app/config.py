@@ -42,7 +42,7 @@ def _f(name: str, default: float) -> float:
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.2.0"
+    version: str = "0.2.1"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))

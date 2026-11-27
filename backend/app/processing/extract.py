@@ -236,10 +236,14 @@ def extract_article(url: str = "", html: str | None = None, *,
                     pdf_bytes: bytes | None = None,
                     content_type: str | None = None,
                     ep_id: str | None = None,
+                    dataset_like: bool = False,
                     min_chars: int = MIN_BODY_CHARS) -> ExtractResult:
     """按 L1→L8 顺序尝试提取，返回带 method/code/trace 的结果。
 
-    调用方负责抓取（fetcher 负责 SSRF 与限速）；PDF 需自行把字节流传入 pdf_bytes。
+    参数：
+      *_html / pdf_bytes   调用方负责抓取（fetcher 负责 SSRF 与限速）
+      dataset_like         条目本身是数据集/统计记录页（没有 prose 全文）→ 即使拿到完整
+                           记录描述也只能判 partial，避免"把记录页当全文"虚高完整率
     """
     trace: list[dict] = []
     candidates: list[tuple[str, str]] = []       # (layer, text) 有内容但未达全文标准
@@ -357,6 +361,14 @@ def extract_article(url: str = "", html: str | None = None, *,
                      "trafilatura": "trafilatura 网页提取",
                      "readability": "readability 兜底(score=%s)" % rd_meta.get("score"),
                      "site_selector": "站点专用选择器 %s" % (selector or "")[:60]}
+            if dataset_like:
+                # 数据集/统计记录页：拿到的是记录描述，不是文章正文 → partial（不虚高 ok）
+                return ExtractResult(status="partial", content=text, html="",
+                                     language=meta.get("lang") or detect_language(text),
+                                     title=title, published_hint=meta.get("published"),
+                                     note="数据集/统计记录页(%s)，无 prose 全文，记录描述按 partial 处理"
+                                          % layer,
+                                     method=layer, code="dataset_record", trace=trace)
             return ExtractResult(status="ok", content=text, html="",
                                  language=(jl.get("lang") if layer == "jsonld" else None)
                                  or meta.get("lang") or detect_language(text),

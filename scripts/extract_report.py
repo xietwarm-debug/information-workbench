@@ -40,12 +40,15 @@ from app.collectors.http import FetchError, fetcher            # noqa: E402
 from app.config import settings                                 # noqa: E402
 from app.db import raw_connect                                  # noqa: E402
 from app.processing import extract as ex                        # noqa: E402
-from app.processing.text import page_diagnose      # noqa: E402
+from app.processing.text import content_hash, page_diagnose      # noqa: E402
 
 EVID = ROOT / "evidence" / "v0.2.1"
 DATA_EXTS = (".pdf", ".xlsx", ".xls", ".csv", ".zip", ".json", ".xml", ".txt",
              ".doc", ".docx", ".ppt", ".pptx", ".gz", ".tar", ".nc", ".h5", ".ipynb")
 NON_ARTICLE_KINDS = {"DATASET", "数据集", "数据统计", "软件", "代码", "图像", "视频"}
+# 数据集/统计记录站（落地页只有记录描述，没有 prose 全文）
+DATASET_HOSTS = ("zenodo.org", "www.gbif.org", "nakala.fr", "figshare.com", "rs.figshare.com",
+                 "doi.nilu.no", "data.bis.org", "data.ecb.europa.eu", "api.datacite.org")
 
 # 任务书要求的失败原因分类（机器码 → 中文）
 REASONS = {
@@ -55,7 +58,7 @@ REASONS = {
     "parse_fail": "页面解析失败",
     "js_render": "动态渲染(JS)",
     "pdf": "PDF",
-    "paywall_login": "登录或付费",
+    "paywall_login": "登录、付费或站点阻断(401/403)",
     "site_changed": "页面结构变化",
     "body_misdetect": "正文识别不准",
     "no_article": "本身无传统正文",
@@ -112,6 +115,17 @@ def url_ext(url: str) -> str:
     return ""
 
 
+def is_dataset_like(row: dict) -> bool:
+    """数据集/统计记录页判定：内容类型为数据集，或 URL 落在数据集记录站。"""
+    sm = row.get("sm") or {}
+    kind = str((sm.get("value_detail") or {}).get("content_kind")
+               or sm.get("resource_type") or row.get("content_type") or "").upper()
+    host = (urlparse(row.get("original_url") or "").hostname or "").lower()
+    if kind in {k.upper() for k in NON_ARTICLE_KINDS}:
+        return True
+    return any(host == h or host.endswith("." + h) for h in DATASET_HOSTS)
+
+
 # --------------------------------------------------------------------------- #
 # 失败原因：静态规则分类（不联网，覆盖全部样本）
 # --------------------------------------------------------------------------- #
@@ -148,6 +162,7 @@ def probe_row(row: dict, f) -> dict:
            "ep_kind": row["ep_kind"], "before_len": row["clean_len"],
            "before_status": row["extraction_status"],
            "before_preview": (row.get("clean_content") or "")[:200],
+           "title": row.get("original_title") or "",
            "tier": row["value_tier"], "published_at": row["published_at"]}
     t0 = time.time()
     try:
@@ -193,7 +208,8 @@ def probe_row(row: dict, f) -> dict:
                                             "jsonld", "has_article_tag", "barrier")}
     resx = ex.extract_article(url=url, html=html, ep_id=row["ep_id"],
                               fallback_summary=row.get("clean_content") or "",
-                              title_hint=row.get("original_title"))
+                              title_hint=row.get("original_title"),
+                              dataset_like=is_dataset_like(row))
     out.update(after_status=resx.status, after_method=resx.method, after_len=len(resx.content),
                after_note=(resx.note or "")[:200], after_code=resx.code,
                after_preview=resx.content[:240],
@@ -208,6 +224,9 @@ def probe_row(row: dict, f) -> dict:
         return out
     if resx.status == "skipped":
         out.update(probe="blocked", reason="paywall_login")
+        return out
+    if is_dataset_like(row) and resx.content:
+        out.update(probe="dataset_record", reason="no_article")
         return out
     # 抓到了但没提取出合格正文
     if diag.get("js_likely"):
@@ -473,6 +492,33 @@ def cmd_backtest(args) -> int:
     avg_before = int(sum(r["before_len"] for r in records) / max(1, len(records)))
     avg_after = int(sum(all_after_len) / max(1, len(records)))
 
+    # 每种策略的真实成功率：被尝试次数 / 通过质量判定次数 / 最终被采用次数
+    layer_stats: dict[str, dict] = {}
+    for r in records:
+        for t in (r.get("trace") or []):
+            layer = t.get("layer")
+            if layer not in ("feed_fulltext", "jsonld", "article_tag", "trafilatura",
+                             "readability", "site_selector", "pdf"):
+                continue
+            d = layer_stats.setdefault(layer, {"attempted": 0, "has_output": 0,
+                                               "passed_quality": 0, "chosen_ok": 0,
+                                               "chosen_partial": 0})
+            d["attempted"] += 1
+            if (t.get("chars") or 0) > 0:
+                d["has_output"] += 1
+            if t.get("ok"):
+                d["passed_quality"] += 1
+        m = r.get("after_method")
+        if m in layer_stats:
+            st = bucket(r)
+            if st == "ok":
+                layer_stats[m]["chosen_ok"] += 1
+            elif st == "partial":
+                layer_stats[m]["chosen_partial"] += 1
+    for layer, d in layer_stats.items():
+        d["yield_rate"] = round(d["passed_quality"] / max(1, d["attempted"]) * 100, 1)
+        d["share_of_ok"] = round(d["chosen_ok"] / max(1, len(ok_recs)) * 100, 1)
+
     # 应用回写（逐条记录）
     applied = []
     if args.apply:
@@ -495,9 +541,12 @@ def cmd_backtest(args) -> int:
                            "extract_migrated_by": "v0.2.1/extract_report.py",
                            "extract_prev_status": old[0],
                            "extract_prev_chars": old[1]})
+                new_hash = content_hash(r.get("title") or "", r["_content"])
                 con.execute("update articles set clean_content=?, extraction_status='ok', "
-                            "source_metadata=? where article_id=? and extraction_status<>'ok'",
-                            (r["_content"], json.dumps(sm, ensure_ascii=False), r["article_id"]))
+                            "content_hash=?, source_metadata=? "
+                            "where article_id=? and extraction_status<>'ok'",
+                            (r["_content"], new_hash,
+                             json.dumps(sm, ensure_ascii=False), r["article_id"]))
                 applied.append({"article_id": r["article_id"], "ep_id": r["ep_id"],
                                 "url": r["url"], "before_status": old[0],
                                 "before_chars": old[1], "after_chars": r.get("after_len"),
@@ -541,6 +590,7 @@ def cmd_backtest(args) -> int:
             "avg_chars_ok_only_after": int(sum(r.get("after_len", 0) for r in ok_recs)
                                           / max(1, len(ok_recs))),
             "method_counts": dict(method_counts.most_common()),
+            "layer_stats": layer_stats,
             "reason_before": dict(reason_before.most_common()),
             "reason_after": dict(reason_after.most_common()),
             "reason_before_labeled": {REASONS.get(k, k): v for k, v in reason_before.most_common()},
@@ -567,6 +617,96 @@ def cmd_backtest(args) -> int:
                       "methods": out["sample"]["method_counts"],
                       "avg_chars": [avg_before, avg_after],
                       "db_ok_rate": [base["ok_rate"], after_db["ok_rate"]]},
+                     ensure_ascii=False, indent=1))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# recompute：不重新联网，仅从已有的 records 重算聚合指标（可复现，供审计）
+# --------------------------------------------------------------------------- #
+def cmd_recompute(args) -> int:
+    path = Path(args.file)
+    if not path.is_absolute():
+        path = ROOT / args.file
+    data = json.loads(path.read_text(encoding="utf-8"))
+    records = data.get("records") or []
+    if not records:
+        print("[recompute] %s 里没有 records" % path)
+        return 2
+
+    def bucket(rec):
+        return rec.get("after_status") or "failed"
+
+    sample = data.setdefault("sample", {})
+    before = Counter(r["before_status"] for r in records)
+    after = Counter(bucket(r) for r in records)
+    sample["n"] = len(records)
+    sample["status_before"] = dict(before)
+    sample["status_after"] = dict(after)
+    sample["ok_delta"] = after.get("ok", 0) - before.get("ok", 0)
+    sample["method_counts"] = dict(Counter(r.get("after_method") or "none"
+                                          for r in records).most_common())
+    ok_recs = [r for r in records if bucket(r) == "ok"]
+    sample["avg_chars_before"] = int(sum(r["before_len"] for r in records) / len(records))
+    sample["avg_chars_after"] = int(sum(r.get("after_len", 0) for r in records) / len(records))
+    sample["avg_chars_ok_only_after"] = int(sum(r.get("after_len", 0) for r in ok_recs)
+                                            / max(1, len(ok_recs)))
+    sample["extractable_now"] = sum(1 for r in records if r.get("probe") == "extractable_now")
+    sample["fetch_errors"] = sum(1 for r in records if r.get("probe") == "fetch_error")
+    sample["blocked"] = sum(1 for r in records if r.get("probe") in ("blocked", "http_blocked"))
+
+    layer_stats: dict[str, dict] = {}
+    for r in records:
+        for t in (r.get("trace") or []):
+            layer = t.get("layer")
+            if layer not in ("feed_fulltext", "jsonld", "article_tag", "trafilatura",
+                             "readability", "site_selector", "pdf"):
+                continue
+            d = layer_stats.setdefault(layer, {"attempted": 0, "has_output": 0,
+                                               "passed_quality": 0, "chosen_ok": 0,
+                                               "chosen_partial": 0})
+            d["attempted"] += 1
+            if (t.get("chars") or 0) > 0:
+                d["has_output"] += 1
+            if t.get("ok"):
+                d["passed_quality"] += 1
+        m = r.get("after_method")
+        if m in layer_stats:
+            if bucket(r) == "ok":
+                layer_stats[m]["chosen_ok"] += 1
+            elif bucket(r) == "partial":
+                layer_stats[m]["chosen_partial"] += 1
+    for d in layer_stats.values():
+        d["yield_rate"] = round(d["passed_quality"] / max(1, d["attempted"]) * 100, 1)
+        d["share_of_ok"] = round(d["chosen_ok"] / max(1, len(ok_recs)) * 100, 1)
+    sample["layer_stats"] = layer_stats
+
+    by_reason = {}
+    for code in REASONS:
+        sub = [r for r in records if r.get("static_reason") == code]
+        if not sub:
+            continue
+        by_reason[code] = {
+            "label": REASONS[code], "n": len(sub),
+            "before_status": dict(Counter(r["before_status"] for r in sub)),
+            "after_status": dict(Counter(bucket(r) for r in sub)),
+            "became_ok": sum(1 for r in sub if bucket(r) == "ok"),
+            "avg_before_chars": int(sum(r["before_len"] for r in sub) / len(sub)),
+            "avg_after_chars": int(sum(r.get("after_len", 0) for r in sub) / len(sub)),
+        }
+    sample["by_reason"] = by_reason
+    rb = Counter(r.get("static_reason", "other") for r in records)
+    ra = Counter(r.get("reason", "other") for r in records)
+    sample["reason_before"] = dict(rb.most_common())
+    sample["reason_after"] = dict(ra.most_common())
+    sample["reason_before_labeled"] = {REASONS.get(k, k): v for k, v in rb.most_common()}
+    sample["reason_after_labeled"] = {REASONS.get(k, k): v for k, v in ra.most_common()}
+
+    data["recomputed_at"] = datetime.now().isoformat(timespec="seconds")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("[recompute] %s 已重算" % path)
+    print(json.dumps({k: sample[k] for k in ("n", "status_before", "status_after",
+                                             "method_counts", "layer_stats")},
                      ensure_ascii=False, indent=1))
     return 0
 
@@ -790,6 +930,123 @@ def cmd_selftest(args) -> int:
 
 
 # --------------------------------------------------------------------------- #
+# recheck：用（可能变严格的）质量规则复检"本工具回写过"的文章，必要时降级
+# --------------------------------------------------------------------------- #
+def cmd_recheck(args) -> int:
+    con = raw_connect()
+    try:
+        rows = [dict(r) for r in con.execute(
+            "select article_id, ep_id, original_url, extraction_status, clean_content, "
+            "source_metadata, original_title from articles "
+            "where extraction_status='ok'")]
+    finally:
+        con.close()
+    targets = []
+    for r in rows:
+        try:
+            sm = json.loads(r["source_metadata"] or "{}")
+        except json.JSONDecodeError:
+            sm = {}
+        if sm.get("extract_migrated_by") == "v0.2.1/extract_report.py":
+            targets.append(r)
+    print("[recheck] 复检 %d 条（由本工具回写的 ok 文章）" % len(targets), flush=True)
+    f = fetcher()
+    downgraded, kept, fetch_fail = [], 0, []
+    for i, r in enumerate(targets, 1):
+        row = {"article_id": r["article_id"], "ep_id": r["ep_id"],
+               "original_url": r["original_url"], "clean_len": len(r["clean_content"] or ""),
+               "extraction_status": r["extraction_status"],
+               "clean_content": r["clean_content"], "sm": json.loads(r["source_metadata"] or "{}"),
+               "original_title": r["original_title"], "value_tier": None,
+               "published_at": None, "ep_kind": None, "content_type": None}
+        pr = probe_row(row, f)
+        if pr.get("probe") in ("fetch_error", "http_blocked", "http_error"):
+            fetch_fail.append({"article_id": r["article_id"], "probe": pr.get("probe"),
+                               "detail": (pr.get("detail") or "")[:80]})
+            continue
+        if pr.get("after_status") == "ok":
+            kept += 1
+            continue
+        # 降级：把状态与正文回退到"有证据支持的较低档位"
+        fallback = pr.get("_content") or ""
+        status = "partial" if len(fallback) >= 200 else "failed"
+        sm = json.loads(r["source_metadata"] or "{}")
+        sm.update({"extract_note": ("复检降级：%s" % (pr.get("after_note") or ""))[:300],
+                   "extract_method": pr.get("after_method"),
+                   "extract_recheck": "v0.2.1/recheck",
+                   "extract_prev_status": r["extraction_status"],
+                   "extract_prev_chars": row["clean_len"]})
+        con2 = raw_connect()
+        try:
+            con2.execute("update articles set extraction_status=?, clean_content=?, "
+                         "source_metadata=? where article_id=?",
+                         (status, fallback if fallback else r["clean_content"],
+                          json.dumps(sm, ensure_ascii=False), r["article_id"]))
+            con2.commit()
+        finally:
+            con2.close()
+        downgraded.append({"article_id": r["article_id"], "ep_id": r["ep_id"],
+                           "url": r["original_url"], "from": "ok", "to": status,
+                           "prev_chars": row["clean_len"], "new_chars": len(fallback),
+                           "reasons": pr.get("quality") or [pr.get("after_note")]})
+        if i % 25 == 0:
+            print("   ... %d/%d" % (i, len(targets)), flush=True)
+    f.close()
+    out = {"generated_at": datetime.now().isoformat(timespec="seconds"),
+           "checked": len(targets), "kept_ok": kept, "downgraded": len(downgraded),
+           "fetch_failed": len(fetch_fail), "changes": downgraded,
+           "fetch_issues": fetch_fail,
+           "db_after_recheck": db_status_counts()}
+    path = EVID / "extraction_recheck.json"
+    EVID.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("[recheck] 写出 %s  保留 %d / 降级 %d / 抓取失败 %d"
+          % (path, kept, len(downgraded), len(fetch_fail)))
+    print(json.dumps(out["db_after_recheck"], ensure_ascii=False, indent=1))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# rehash：修正在回写过程中需要更新的 content_hash（可审计、幂等）
+# --------------------------------------------------------------------------- #
+def cmd_rehash(args) -> int:
+    con = raw_connect()
+    try:
+        rows = con.execute(
+            "select article_id, original_title, clean_content, content_hash, source_metadata "
+            "from articles where extraction_status='ok'").fetchall()
+        fixed = []
+        for aid, title, body, old_hash, sm_raw in rows:
+            if not body:
+                continue
+            try:
+                sm = json.loads(sm_raw or "{}")
+            except json.JSONDecodeError:
+                sm = {}
+            if sm.get("extract_migrated_by") != "v0.2.1/extract_report.py" and not args.all:
+                continue
+            new_hash = content_hash(title or "", body)
+            if new_hash != old_hash:
+                con.execute("update articles set content_hash=? where article_id=?",
+                            (new_hash, aid))
+                fixed.append({"article_id": aid, "old": old_hash, "new": new_hash,
+                              "chars": len(body)})
+        if args.all:
+            for aid, title, body, old_hash, _sm in []:   # 预留：全量模式（当前不额外做事）
+                pass
+        con.commit()
+    finally:
+        con.close()
+    out = {"generated_at": datetime.now().isoformat(timespec="seconds"),
+           "checked": len(rows), "fixed": len(fixed), "changes": fixed}
+    path = EVID / "extraction_content_hash_fix.json"
+    EVID.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("[rehash] 写出 %s  修正 %d 条" % (path, len(fixed)))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
 def main() -> int:
     ap = argparse.ArgumentParser(description="正文提取失败分析与回测（v0.2.1）")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -805,6 +1062,17 @@ def main() -> int:
 
     a3 = sub.add_parser("selftest", help="离线夹具测试：逐层验证 L1–L8 与质量规则")
     a3.set_defaults(func=cmd_selftest)
+
+    a4 = sub.add_parser("rehash", help="为回写过的文章重算 content_hash（幂等）")
+    a4.add_argument("--all", action="store_true", help="对全部 ok 文章校验（默认只查回写过的）")
+    a4.set_defaults(func=cmd_rehash)
+
+    a5 = sub.add_parser("recompute", help="从已有 records 重算聚合指标（不联网，可复现）")
+    a5.add_argument("--file", default="evidence/v0.2.1/extraction_improvement.json")
+    a5.set_defaults(func=cmd_recompute)
+
+    a6 = sub.add_parser("recheck", help="用收紧后的质量规则复检本工具回写过的文章（联网）")
+    a6.set_defaults(func=cmd_recheck)
 
     args = ap.parse_args()
     return args.func(args)

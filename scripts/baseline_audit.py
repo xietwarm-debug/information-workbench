@@ -96,10 +96,19 @@ def audit(label: str) -> dict:
     # ---------- 语言
     langs = dict(q(con, """SELECT COALESCE(original_language,'UNKNOWN'), COUNT(*)
                           FROM articles GROUP BY 1 ORDER BY 2 DESC"""))
-    r["language"] = {"distribution": langs,
-                     "non_english": sum(v for k, v in langs.items() if k not in ("en", "UNKNOWN")),
-                     "unknown": langs.get("UNKNOWN", 0),
-                     "lang_method_recorded": "original_language 只有单一字段（无 detection method/conf）"}
+    acols = {x[1] for x in q(con, "PRAGMA table_info(articles)")}
+    has_lang_meta = {"lang_method", "lang_confidence"} <= acols
+    r["language"] = {
+        "distribution": langs,
+        "non_english": sum(v for k, v in langs.items() if k not in ("en", "UNKNOWN")),
+        "unknown": langs.get("UNKNOWN", 0),
+        "lang_method_recorded": (
+            dict(q(con, "SELECT COALESCE(lang_method,'(NULL)'), COUNT(*) FROM articles GROUP BY 1"))
+            if has_lang_meta else "无 method/confidence 字段（v0.2.0）"),
+        "lang_confidence_avg": (
+            one(con, "SELECT ROUND(AVG(lang_confidence),2) FROM articles")
+            if "lang_confidence" in acols else None),
+    }
 
     # ---------- 日期
     future = one(con, "SELECT COUNT(*) FROM articles WHERE published_at > ?",
@@ -117,7 +126,11 @@ def audit(label: str) -> dict:
         "published_within_24h": within_24h,
         "rates": {"null": pct(nulls, total), "future": pct(future, total),
                   "before_2026": pct(before_2026, total)},
-        "has_time_state_field": False,
+        "has_time_state_field": "time_state" in {x[1] for x in
+                                                 q(con, "PRAGMA table_info(articles)")},
+        "time_state_distribution": dict(q(con, """SELECT COALESCE(time_state,'(NULL)'), COUNT(*)
+                                                  FROM articles GROUP BY 1"""))
+        if "time_state" in {x[1] for x in q(con, "PRAGMA table_info(articles)")} else None,
     }
 
     # ---------- 领域
@@ -134,11 +147,17 @@ def audit(label: str) -> dict:
     # ---------- 分类继承问题（文章领域 == 机构领域 的比例）
     inherit = one(con, """SELECT COUNT(*) FROM articles a JOIN publisher p ON p.pub_id=a.pub_id
                           WHERE a.primary_domain = p.domain""")
+    dcols = {x[1] for x in q(con, "PRAGMA table_info(articles)")}
     r["classification"] = {
         "articles": total,
         "domain_equals_publisher_domain": inherit,
         "inheritance_rate": pct(inherit or 0, total),
-        "note": "v0.2.0 的文章 primary_domain 直接取自渠道/机构领域，未做内容分类",
+        "domain_method_distribution": (
+            dict(q(con, "SELECT COALESCE(domain_method,'(NULL)'), COUNT(*) FROM articles GROUP BY 1"))
+            if "domain_method" in dcols else None),
+        "content_judged_rate": (
+            pct(one(con, "SELECT COUNT(*) FROM articles WHERE domain_method='content'") or 0, total)
+            if "domain_method" in dcols else 0.0),
     }
 
     # ---------- 首页候选（当前实现：按时间或分数取前 10）
@@ -162,7 +181,7 @@ def audit(label: str) -> dict:
     r["schema"] = {
         "articles_has_value_tier": "value_tier" in cols,
         "articles_has_time_state": "time_state" in cols,
-        "articles_has_content_kind": "content_kind_v2" in cols,
+        "articles_has_content_kind": "content_kind" in cols,
         "articles_columns": sorted(cols),
     }
     con.close()

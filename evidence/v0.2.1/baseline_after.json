@@ -1,6 +1,6 @@
 {
  "label": "after",
- "generated_at": "2026-11-27T15:46:39.003910+00:00",
+ "generated_at": "2026-11-27T16:12:21.691034+00:00",
  "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
  "scale": {
   "publishers": 1170,
@@ -8,10 +8,10 @@
   "endpoints": 2983,
   "subscriptions_total": 71,
   "subscriptions_enabled": 67,
-  "articles": 1522,
+  "articles": 1535,
   "analyzed": 0,
   "topics": 0,
-  "briefs": 1,
+  "briefs": 3,
   "subscriptions_by_collector": {
    "api": 5,
    "html": 6,
@@ -20,8 +20,8 @@
  },
  "endpoint_states": {
   "NOT_VERIFIED": 2910,
-  "OK": 48,
-  "EMPTY": 19,
+  "OK": 49,
+  "EMPTY": 18,
   "NETWORK_ERROR": 3,
   "ADAPTER_NEEDED": 2,
   "PARSE_ERROR": 1
@@ -32,10 +32,10 @@
   "VERIFIED_LOW_FREQUENCY": 1
  },
  "jobs": {
-  "EMPTY": 35,
+  "EMPTY": 48,
   "FAILED": 12,
   "SKIPPED": 10,
-  "SUCCESS": 113
+  "SUCCESS": 129
  },
  "jobs_error_types": {
   "ADAPTER": 4,
@@ -46,20 +46,20 @@
  },
  "extraction": {
   "by_status": {
-   "failed": 292,
-   "ok": 684,
-   "partial": 546
+   "failed": 287,
+   "ok": 819,
+   "partial": 429
   },
-  "full_text_rate": 44.9,
-  "partial_rate": 35.9,
-  "failed_rate": 19.2,
-  "avg_chars_ok": 5367.9,
+  "full_text_rate": 53.4,
+  "partial_rate": 27.9,
+  "failed_rate": 18.7,
+  "avg_chars_ok": 5130.3,
   "raw_content_present": 125
  },
  "language": {
   "distribution": {
-   "en": 1243,
-   "UNKNOWN": 160,
+   "en": 1259,
+   "UNKNOWN": 157,
    "fr": 57,
    "ja": 51,
    "es": 6,
@@ -68,36 +68,48 @@
    "zh": 1
   },
   "non_english": 119,
-  "unknown": 160,
-  "lang_method_recorded": "original_language 只有单一字段（无 detection method/conf）"
+  "unknown": 157,
+  "lang_method_recorded": {
+   "script": 54,
+   "stopwords": 1324,
+   "unknown": 157
+  },
+  "lang_confidence_avg": 0.92
  },
  "dates": {
   "published_null": 77,
   "published_future": 14,
   "published_before_2026": 157,
   "published_equals_collected": 0,
-  "published_within_24h": 170,
+  "published_within_24h": 169,
   "rates": {
-   "null": 5.1,
+   "null": 5.0,
    "future": 0.9,
-   "before_2026": 10.3
+   "before_2026": 10.2
   },
-  "has_time_state_field": false
+  "has_time_state_field": true,
+  "time_state_distribution": {
+   "BACKFILL": 1094,
+   "FUTURE_DATE": 14,
+   "NEW": 300,
+   "UNKNOWN_DATE": 77,
+   "UPDATED": 50
+  }
  },
  "domains": {
   "article_by_domain": {
-   "信息技术与人工智能": 743,
-   "经济、金融与资本市场": 169,
-   "政治、政策与法律": 135,
-   "数学与基础科学": 104,
-   "能源、资源与生态环境": 88,
-   "工程、制造与基础设施": 83,
-   "国际关系与地缘政治": 65,
-   "生命科学与医疗健康": 44,
-   "商业、产业与企业动态": 29,
-   "教育与社会发展": 22,
-   "人口与社会趋势": 22,
-   "人文、历史与文化": 18
+   "信息技术与人工智能": 544,
+   "经济、金融与资本市场": 256,
+   "数学与基础科学": 153,
+   "政治、政策与法律": 142,
+   "工程、制造与基础设施": 121,
+   "生命科学与医疗健康": 88,
+   "国际关系与地缘政治": 66,
+   "能源、资源与生态环境": 59,
+   "商业、产业与企业动态": 49,
+   "教育与社会发展": 27,
+   "人文、历史与文化": 18,
+   "人口与社会趋势": 12
   },
   "domains_with_articles": 12,
   "domains_without_articles": [],
@@ -117,100 +129,104 @@
   }
  },
  "classification": {
-  "articles": 1522,
-  "domain_equals_publisher_domain": 879,
-  "inheritance_rate": 57.8,
-  "note": "v0.2.0 的文章 primary_domain 直接取自渠道/机构领域，未做内容分类"
+  "articles": 1535,
+  "domain_equals_publisher_domain": 1364,
+  "inheritance_rate": 88.9,
+  "domain_method_distribution": {
+   "content": 930,
+   "inherited": 605
+  },
+  "content_judged_rate": 60.6
  },
  "homepage_current": {
   "algorithm": "v0.2.0：/dashboard 的 recent 按 collected_at 排序；top_importance 需要 AI 分析（当前 0 条）",
   "top10_preview": [
    {
-    "article_id": 1522,
-    "original_title": "Boron doped diamond particles imprinting strategy for modification of 3D-printed electrodes",
-    "source_tier": "L1",
-    "primary_domain": "数学与基础科学",
-    "published_at": "2026-11-27 15:42:48.000000",
-    "publisher": "DataCite"
-   },
-   {
-    "article_id": 1521,
-    "original_title": "AlphaFold 3 Structure Predictions for the SOLO1 Study",
+    "article_id": 1535,
+    "original_title": "Mouse pup ultrasonic vocalization repertoires shift with age and behavioral context across the first postnatal week",
     "source_tier": "L1",
     "primary_domain": "生命科学与医疗健康",
-    "published_at": "2026-11-27 15:42:49.000000",
-    "publisher": "DataCite"
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1520,
-    "original_title": "Data for: What is the real Lepidochrysops anerius (Hulstaert, 1924) (Papilionoidea: Lycaenidae: Polyommatinae)?",
+    "article_id": 1534,
+    "original_title": "The computational cost of explicit strategies in force-field adaptation",
     "source_tier": "L1",
-    "primary_domain": "人文、历史与文化",
-    "published_at": "2026-11-27 15:42:51.000000",
-    "publisher": "DataCite"
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1519,
-    "original_title": "1981-09-27_28_Séismes de COARRAZE-64",
+    "article_id": 1533,
+    "original_title": "Excitation/Inhibition Balance in People at Clinical High Risk for Psychosis: A Functional MRI Study",
     "source_tier": "L1",
-    "primary_domain": "人口与社会趋势",
-    "published_at": "2026-11-27 15:42:54.000000",
-    "publisher": "DataCite"
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1514,
-    "original_title": "Ornithogalum L.",
+    "article_id": 1532,
+    "original_title": "Neuronal communication subspaces arise across prefrontal-striatal circuits prior to gaze-directed object selection and develop with learning",
     "source_tier": "L1",
-    "primary_domain": "数学与基础科学",
-    "published_at": "2019-12-31 00:00:00.000000",
-    "publisher": "Zenodo"
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1513,
-    "original_title": "ZULFIYA SHE'RIYATIDA VAFO VA MUHABBAT TALQINI",
-    "source_tier": "L1",
-    "primary_domain": "能源、资源与生态环境",
-    "published_at": "2026-11-27 00:00:00.000000",
-    "publisher": "Zenodo"
-   },
-   {
-    "article_id": 1512,
-    "original_title": "Educação dos povos Guarani, território e identidade: análise bibliométrica da produção científica sob perspectiva decolonial",
+    "article_id": 1531,
+    "original_title": "An Open, Evolving Brain and Cognitive Aging Simulator Enabled by Agentic Artificial Intelligence",
     "source_tier": "L1",
     "primary_domain": "信息技术与人工智能",
-    "published_at": "2026-11-27 00:00:00.000000",
-    "publisher": "Zenodo"
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1511,
-    "original_title": "Ornithogalum boucheanum Asch.",
+    "article_id": 1530,
+    "original_title": "Reciprocal 16p11.2 Copy Number Variants Differentially Alter Regional Brain Anatomy and Allometric Scaling",
     "source_tier": "L1",
-    "primary_domain": "数学与基础科学",
-    "published_at": "2019-12-31 00:00:00.000000",
-    "publisher": "Zenodo"
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1510,
-    "original_title": "Data for: Does the Leading Hazard Hold? A Weighted-Maximum Multi-Hazard Index with a Stability Test, Demonstrated on 44 Heritage Locations on Mount Hymettus, Athens",
+    "article_id": 1529,
+    "original_title": "Neurogenic archetypes and diversifiers configure the molecular and functional organization of corticofugal output channels",
     "source_tier": "L1",
-    "primary_domain": "信息技术与人工智能",
-    "published_at": "2026-11-27 00:00:00.000000",
-    "publisher": "Zenodo"
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    },
    {
-    "article_id": 1509,
-    "original_title": "Ornithogalum nutans L.",
+    "article_id": 1528,
+    "original_title": "Multicellular nodules form at subacute time points following closed-head diffuse traumatic brain injury in pigs",
     "source_tier": "L1",
-    "primary_domain": "数学与基础科学",
-    "published_at": "2019-12-31 00:00:00.000000",
-    "publisher": "Zenodo"
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
+   },
+   {
+    "article_id": 1527,
+    "original_title": "Methods for precise targeting and modulation of the axon initial segment",
+    "source_tier": "L1",
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
+   },
+   {
+    "article_id": 1526,
+    "original_title": "Brain pericyte lineages converge on a shared molecular profile",
+    "source_tier": "L1",
+    "primary_domain": "生命科学与医疗健康",
+    "published_at": "2026-11-25 00:00:00.000000",
+    "publisher": "bioRxiv (Cold Spring Harbor Laboratory)"
    }
   ],
-  "research_like_share": 40.0
+  "research_like_share": 0.0
  },
  "content_type": {
-  "rss": 1308,
-  "研究成果": 126,
+  "rss": 1309,
+  "研究成果": 138,
   "数据统计": 37,
   "政策文件": 30,
   "监管公告": 13,
@@ -219,7 +235,7 @@
  "schema": {
   "articles_has_value_tier": true,
   "articles_has_time_state": true,
-  "articles_has_content_kind": false,
+  "articles_has_content_kind": true,
   "articles_columns": [
    "article_id",
    "assess_method",

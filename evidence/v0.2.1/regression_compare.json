@@ -130,34 +130,31 @@
  },
  "v0_2_1": {
   "n": 200,
-  "domain_accuracy_pct": 54.0,
-  "content_kind_accuracy_pct": 40.5,
+  "domain_accuracy_pct": 53.5,
+  "content_kind_accuracy_pct": 42.0,
   "time_state_accuracy_pct": 76.0,
   "language_accuracy_pct": 99.4,
-  "tier_strict_pct": 36.0,
-  "tier_adjacent_pct": 69.5,
+  "tier_strict_pct": 32.5,
+  "tier_adjacent_pct": 71.5,
   "tier_scored_n": 200,
   "homepage": {
    "size": 10,
-   "in_benchmark": 6,
-   "valuable": 5,
-   "valuable_pct_of_hit": 83.3,
+   "in_benchmark": 2,
+   "valuable": 2,
+   "valuable_pct_of_hit": 100.0,
    "domain_spread": {
-    "能源、资源与生态环境": 2,
-    "经济、金融与资本市场": 1,
-    "国际关系与地缘政治": 1,
-    "信息技术与人工智能": 1,
-    "生命科学与医疗健康": 1
+    "能源、资源与生态环境": 1,
+    "国际关系与地缘政治": 1
    },
    "items": [
     {
-     "article_id": 1161,
-     "t": "Readout of First Meeting of the Agricultural Working Group Under the Framework of the U.S.-China Board of Trade",
+     "article_id": 292,
+     "t": "Guidance: The UK Sanctions List",
      "d": "政治、政策与法律",
-     "vt": "S",
+     "vt": "A",
      "ck": "POLICY",
-     "gi": 76.5,
-     "pub": "U.S. Trade Representative"
+     "gi": 75.5,
+     "pub": "UK Government (GOV.UK)"
     },
     {
      "article_id": 235,
@@ -178,8 +175,17 @@
      "pub": "European Central Bank"
     },
     {
-     "article_id": 613,
-     "t": "Financial Policy Committee Record – November 2026",
+     "article_id": 280,
+     "t": "Policy paper: UK and Overseas Territories Joint Ministerial Council 2026: Communiqué",
+     "d": "政治、政策与法律",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 74.2,
+     "pub": "UK Government (GOV.UK)"
+    },
+    {
+     "article_id": 615,
+     "t": "Daniel E. Pinto appointed to the Bank of England’s Financial Policy Committee",
      "d": "经济、金融与资本市场",
      "vt": "A",
      "ck": "POLICY",
@@ -187,68 +193,59 @@
      "pub": "Bank of England"
     },
     {
-     "article_id": 1163,
-     "t": "USTR Makes Determinations and Proposes Actions in 14 Section 301 Investigations Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
+     "article_id": 247,
+     "t": "Policy paper: Road Investment Strategy 3 (RIS3): 2026 to 2031",
      "d": "政治、政策与法律",
      "vt": "A",
      "ck": "POLICY",
-     "gi": 74.2,
-     "pub": "U.S. Trade Representative"
+     "gi": 73.6,
+     "pub": "UK Government (GOV.UK)"
     },
     {
-     "article_id": 850,
-     "t": "Speech by Board Member TAMURA in Yamanashi (Economic Activity, Prices, and Monetary Policy in Japan)",
+     "article_id": 281,
+     "t": "Preparing for winter sports abroad",
+     "d": "政治、政策与法律",
+     "vt": "A",
+     "ck": "POLICY",
+     "gi": 72.3,
+     "pub": "UK Government (GOV.UK)"
+    },
+    {
+     "article_id": 614,
+     "t": "Regulators implement growth-friendly securitisation reforms",
      "d": "经济、金融与资本市场",
      "vt": "A",
      "ck": "POLICY",
-     "gi": 73.6,
-     "pub": "Bank of Japan"
-    },
-    {
-     "article_id": 1430,
-     "t": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-I) de Banassac-Canilhac (Lozère)",
-     "d": "政治、政策与法律",
-     "vt": "A",
-     "ck": "POLICY",
-     "gi": 73.6,
-     "pub": "Open Government, France"
+     "gi": 72.3,
+     "pub": "Bank of England"
     },
     {
      "article_id": 798,
      "t": "Services domestic regulation disciplines enter into force for Kazakhstan",
-     "d": "国际关系与地缘政治",
+     "d": "政治、政策与法律",
      "vt": "A",
      "ck": "POLICY",
      "gi": 72.3,
      "pub": "World Trade Organization"
     },
     {
-     "article_id": 1004,
-     "t": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+     "article_id": 236,
+     "t": "Policy paper: Automated and Electric Vehicles Act 2018 regulatory report 2025",
      "d": "政治、政策与法律",
      "vt": "A",
      "ck": "POLICY",
-     "gi": 72.3,
-     "pub": "CISA"
-    },
-    {
-     "article_id": 1,
-     "t": "Engineering antibiotics could expand the pool of new drug candidates",
-     "d": "生命科学与医疗健康",
-     "vt": "A",
-     "ck": "POLICY",
-     "gi": 70.7,
-     "pub": "MIT News"
+     "gi": 70.4,
+     "pub": "UK Government (GOV.UK)"
     }
    ]
   },
   "extraction": {
    "by_status": {
-    "failed": 292,
-    "ok": 688,
-    "partial": 555
+    "failed": 287,
+    "ok": 819,
+    "partial": 429
    },
-   "full_text_pct": 44.8,
+   "full_text_pct": 53.4,
    "total": 1535
   },
   "supports": {

@@ -16,9 +16,21 @@ from app.models import (Article, ArticleAnalysis, Channel, Endpoint, Note, Publi
                         Subscription, UserArticleState)
 
 
-def _mk(article_id_offset: int, *, published_offset_hours: float, tier: str,
+def _in_today_window(minutes_after_start: int = 5) -> datetime:
+    """返回"本地今天窗口起点 + N 分钟"的 naive UTC 时间。
+
+    为什么不用 now-2h：凌晨 0–2 点跑测试时，now-2h 会落到昨天，
+    而首页只看"本地自然日"窗口，测试就会在每天 00:00–02:00 变成假红。
+    """
+    from app.quality import time_model
+    start, _end, _day = time_model.brief_window(None, "Asia/Shanghai")
+    return (start + timedelta(minutes=minutes_after_start)).replace(tzinfo=None)
+
+
+def _mk(article_id_offset: int, *, published_offset_hours: float = 0.0, tier: str,
         pub_id: str = "Ptest00001", ch_id: str = "Ctest00001", ep_id: str = "Etest00001",
-        title: str = "", lang: str = "en", time_state: str | None = None) -> int:
+        title: str = "", lang: str = "en", time_state: str | None = None,
+        published_at: datetime | None = None) -> int:
     with session_scope() as s:
         a = Article(
             pub_id=pub_id, ch_id=ch_id, ep_id=ep_id,
@@ -31,8 +43,8 @@ def _mk(article_id_offset: int, *, published_offset_hours: float, tier: str,
             global_importance=80.0 if tier in ("S", "A") else 40.0,
             domain_importance=70.0, completeness=60.0, rule_confidence=0.8,
             original_language=lang, lang_method="stopwords", lang_confidence=0.9,
-            published_at=datetime.now(timezone.utc).replace(tzinfo=None)
-            + timedelta(hours=published_offset_hours),
+            published_at=(published_at if published_at is not None else
+                          _in_today_window(5)),
             collected_at=datetime.now(timezone.utc).replace(tzinfo=None),
             discovered_at=datetime.now(timezone.utc).replace(tzinfo=None),
             extraction_status="ok", processing_status="NEW",
@@ -62,8 +74,9 @@ def _seed_pub():
 
 def test_home_contract_and_backfill_exclusion(client):
     _seed_pub()
-    a_new = _mk(9001, published_offset_hours=-2, tier="A", title="Major policy decision announced")
-    a_back = _mk(9002, published_offset_hours=-24 * 20, tier="A",
+    a_new = _mk(9001, published_at=_in_today_window(5), tier="A",
+                title="Major policy decision announced")
+    a_back = _mk(9002, published_at=(_in_today_window(5) - timedelta(days=20)), tier="A",
                  title="Old but important policy from 20 days ago", time_state="BACKFILL")
     r = client.get("/api/v1/home")
     assert r.status_code == 200
@@ -71,16 +84,19 @@ def test_home_contract_and_backfill_exclusion(client):
     for key in ("top_changes", "pending", "watchlist", "domains", "stats", "window"):
         assert key in body
     ids = [x["article_id"] for x in body["top_changes"]]
-    assert a_new in ids, "窗口内的 A 级信息应进入今日重要变化"
+    # 核心断言：历史补采永远不进"今日重要变化"
     assert a_back not in ids, "历史补采不得进入今日重要变化"
+    assert a_back not in [x["article_id"] for x in body["pending"]]
+    assert all(x["value_tier"] in ("S", "A") for x in body["top_changes"]), \
+        "top_changes 只允许 S/A"
+    # 窗口内 A 级必须能进入（种子时间固定在"今天窗口起点 + 5 分钟"，任何时刻都成立）
+    assert a_new in ids, "窗口内的 A 级信息应进入今日重要变化"
     assert body["stats"]["backfill_collected_today"] >= 0
-    ids_all = ids + [x["article_id"] for x in body["pending"]]
-    assert a_back not in ids_all
 
 
 def test_home_excludes_unanalyzed_from_top(client):
     _seed_pub()
-    aid = _mk(9010, published_offset_hours=-1, tier="U", title="Unjudged item with little signal")
+    aid = _mk(9010, published_at=_in_today_window(6), tier="U", title="Unjudged item with little signal")
     body = client.get("/api/v1/home").json()
     assert aid not in [x["article_id"] for x in body["top_changes"]], "U 级不得进首页"
 
@@ -126,7 +142,8 @@ def test_historical_brief_uses_day_window(client):
 
 def test_reassess_preserves_user_state(client):
     _seed_pub()
-    aid = _mk(9020, published_offset_hours=-3, tier="B", title="Item to be reassessed")
+    aid = _mk(9020, published_at=_in_today_window(7), tier="B",
+              title="Item to be reassessed")
     client.patch("/api/v1/articles/%d/state" % aid,
                  json={"starred": True, "read": True, "tags": ["关键"]})
     client.post("/api/v1/notes", json={"article_id": aid, "content": "我的笔记不该被清掉"})
@@ -185,8 +202,8 @@ def test_home_window_has_upper_bound(client):
 
 
 def test_articles_quality_tabs(client):
-    _mk(9030, published_offset_hours=-2, tier="A", title="High value item")
-    _mk(9031, published_offset_hours=-4, tier="C", title="Routine item")
+    _mk(9030, published_at=_in_today_window(8), tier="A", title="High value item")
+    _mk(9031, published_at=_in_today_window(9), tier="C", title="Routine item")
     for tab, expect in (("high_value", True), ("routine", True)):
         r = client.get("/api/v1/articles", params={"quality": tab, "size": 5})
         assert r.status_code == 200

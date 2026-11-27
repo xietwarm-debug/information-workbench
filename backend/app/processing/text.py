@@ -234,6 +234,25 @@ def metadata_heavy(text: str) -> tuple[bool, float]:
     return (hits >= 3 and share >= 0.3), round(share, 3)
 
 
+ATTACHMENT_RE = re.compile(
+    r"((pdf|ms excel|ms word|ms powerpoint|odt|ods|odp|csv|html)\s*,\s*[\d.]+\s*(kb|mb)"
+    r"|this file may not be suitable for users of assistive technology"
+    r"|see all updates|applies to england|applies to scotland|attachments?\b"
+    r"|download (the )?(file|document)s?\b)", re.I)
+
+
+def landing_page_heavy(text: str, max_chars: int = 1500) -> int:
+    """附件落地页特征计数（"Documents / PDF, 6.2MB / This file may not be suitable…"）。
+
+    gov.uk 这类 publication/data 页本身只有元数据 + 附件清单，真正全文在附件里。
+    这类页面即使抓到 300–1500 字也**不是**文章全文，不能判 ok。
+    """
+    t = text or ""
+    if len(t) > max_chars:
+        return 0
+    return len(ATTACHMENT_RE.findall(t))
+
+
 def quality_ok(text: str, min_chars: int = 200, max_link_density: float = 0.35,
                max_boilerplate_ratio: float = 0.5) -> tuple[bool, list[str]]:
     """判断"这真的是正文吗"——不只看字符数。
@@ -274,6 +293,8 @@ def quality_ok(text: str, min_chars: int = 200, max_link_density: float = 0.35,
     meta_heavy, meta_share = metadata_heavy(t)
     if meta_heavy:
         reasons.append("正文识别不准(元数据行占比%.0f%%)" % (meta_share * 100))
+    if landing_page_heavy(t) >= 2:
+        reasons.append("附件落地页(仅元数据+附件清单，正文在附件里)")
     return (not reasons), reasons
 
 

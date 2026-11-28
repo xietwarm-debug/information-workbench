@@ -51,7 +51,7 @@ _os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.4.0"
+    version: str = "0.4.1"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -105,6 +105,14 @@ class Settings:
     ai_event_min_interval_minutes: int = 20   # 事件识别调度间隔（分钟）
     ai_facts_interval_minutes: int = 30    # 事实提取调度间隔
     ai_fts_sync_interval_minutes: int = 60  # FTS 增量同步间隔
+    # ---- v0.4.1：调度闭环参数
+    ai_research_interval_minutes: int = 10     # 主动研究任务消费间隔
+    ai_research_batch: int = 2                 # 每次消费几个任务
+    ai_watch_interval_minutes: int = 180       # 关注对象定期搜索间隔
+    ai_watch_days: int = 1                     # 同一关注对象最少间隔天数
+    ai_watch_batch: int = 2
+    ai_verify_interval_minutes: int = 120      # 候选信源验证间隔
+    ai_verify_batch: int = 3
     ai_retries: int = _i("IW_AI_RETRIES", 2)
     ai_input_price_per_mtok: float = _f("IW_AI_PRICE_IN", 0.15)
     ai_output_price_per_mtok: float = _f("IW_AI_PRICE_OUT", 0.60)

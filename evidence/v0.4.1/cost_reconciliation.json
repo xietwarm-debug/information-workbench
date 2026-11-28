@@ -1,0 +1,9 @@
+{
+ "generated_at": "2026-11-28 11:11:20.813998",
+ "tasks_total_credits": 34.03,
+ "ledger_total_credits": 12.45,
+ "diff": 21.58,
+ "explanation": "差额来自 v0.4.1 之前创建的 65 个历史任务：它们的 AI 调用直接写 ai_usage_logs 与 search_tasks.actual_cost，没有经过 budget_ledger。本轮没有回填伪造台账，只记录口径起点：v0.4.1 之后的新任务逐笔预留/结算，差额在 report 中显式披露。",
+ "confirmed_0_rows": 244,
+ "confirmed_0_explanation": "无公示单价的搜索通道按 0 计费并标记 confirmed=0（不假装已知成本）"
+}

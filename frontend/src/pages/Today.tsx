@@ -81,8 +81,8 @@ export default function Today() {
               <CountChip label="待判断" value={stats.pending} tone="warn"
                 title="尚未通过价值判定或时间异常，不计入今日重要变化" />
               <CountChip label="新增/更新" value={stats.new_or_updated ?? 0} />
-              <CountChip label="历史补采" value={stats.backfill ?? 0}
-                title="历史补采不进今日情报" />
+              <CountChip label="历史补采" value={stats.backfill ?? stats.backfill_collected_today ?? 0}
+                title="今天采集到、但发布于更早的历史内容；历史补采不进今日情报" />
               <CountChip label="时间未知" value={stats.unknown_date ?? 0} />
               <CountChip label="未来日期" value={stats.future_date ?? 0} />
             </div>

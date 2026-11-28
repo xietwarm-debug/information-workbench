@@ -1,0 +1,874 @@
+{
+ "label": "经济金融/工程制造（统计数据）",
+ "why_selected": "任务书指定：经济金融或工程制造，检验统计类原始材料",
+ "event_id": "EV22264d4d411a8ed439",
+ "event_type": "ECON_DATA",
+ "title": "欧洲央行消费者调查：2026年10月一年期通胀预期升至3.5%",
+ "articles_before": 1,
+ "sources_before": 1,
+ "before": {
+  "event": {
+   "event_id": "EV22264d4d411a8ed439",
+   "title_zh": "欧洲央行消费者调查：2026年10月一年期通胀预期升至3.5%",
+   "summary": "欧洲央行公布2026年10月消费者预期调查结果。消费者未来一年通胀预期升至3.5%，经济增速预期改善。事件处于初步披露状态，后续数据仍待观察。",
+   "event_type": "ECON_DATA",
+   "primary_domain": "经济、金融与资本市场",
+   "event_status": "EMERGING",
+   "occurred_at": "2026-10-01 00:00:00.000000",
+   "occurred_precision": "MONTH",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 66.9
+  },
+  "articles": [
+   {
+    "article_id": 1386,
+    "title": "ECB Consumer Expectations Survey results – October 2026",
+    "published_at": "2026-11-27 09:00:00.000000",
+    "source_identity": "URL:ecb.europa.eu:16249d583c4869f7",
+    "relation_type": "PRIMARY",
+    "publisher": "European Central Bank"
+   }
+  ],
+  "claims": [
+   {
+    "id": 103,
+    "text": "欧洲央行于2026年11月27日发布2026年10月消费者预期调查结果",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[1386]",
+    "contradict_article_ids": "null"
+   },
+   {
+    "id": 104,
+    "text": "该调查显示消费者未来一年通胀预期升至3.5%",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[1386]",
+    "contradict_article_ids": "null"
+   },
+   {
+    "id": 105,
+    "text": "该调查显示消费者对经济增速的预期改善",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[1386]",
+    "contradict_article_ids": "null"
+   }
+  ],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 3,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 7,
+  "created": 7,
+  "updated": 0
+ },
+ "task_id": "RTb3dfbd1b4b6374a1b8",
+ "run": {
+  "final_status": "COMPLETED",
+  "iterations": 1,
+  "queries": 5,
+  "pages": 3,
+  "articles": 3,
+  "evidence": 1,
+  "cost": 1.45,
+  "status_sequence": [
+   "PENDING",
+   "RUNNING",
+   "COMPLETED"
+  ],
+  "waited_s": 200
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "欧洲央行消费者调查2026年10月",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "通胀预期3.5%增速预期",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "ECB CES Oct 2026",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 5
+   },
+   {
+    "query": "ECB growth outlook",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 3
+   },
+   {
+    "query": "EZB Okt 2026 Umfrage",
+    "language": "local",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 6
+   }
+  ],
+  "results": [
+   {
+    "title": "Macroeconomic Projection Database - MPD | ECB Data Portal",
+    "url": "https://data.ecb.europa.eu/data/datasets/MPD/data-information",
+    "domain": "data.ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.765,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2428
+   },
+   {
+    "title": "ECB Consumer Expectations Survey results – October 2026",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
+    "domain": "ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.709,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DONE",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK; 09_ANALYZED=OK; 10_RELEVANCE=OK; 11_NEW_INFO=OK; 13_EVIDENCE_LINKED=OK; 15_TIMELINE=OK; 14_GAP_UPDATED=OK; 16_SUMMARY=OK; 17_ALERT=FAILED",
+    "article_id": 2429
+   },
+   {
+    "title": "Consumer Expectations Survey - European Central BankCES October 2026 | EuropaWireECB Consumer Expectations Survey results – October 2026ECB meeting October 2026: 2.50% hold expected, 14:15 CETCES | ECB Data PortalECB Watch: October 2026 - Allied Irish Bank (GB)",
+    "url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/index.en.html",
+    "domain": "ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.709,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DONE",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK; 09_ANALYZED=OK; 10_RELEVANCE=OK; 11_NEW_INFO=SKIP; 13_EVIDENCE_LINKED=SKIP; 15_TIMELINE=SKIP; 14_GAP_UPDATED=SKIP; 16_SUMMARY=OK; 17_ALERT=SKIP",
+    "article_id": 2430
+   },
+   {
+    "title": "Macroeconomic projections - European Central Bank",
+    "url": "https://www.ecb.europa.eu/press/projections/html/index.en.html",
+    "domain": "ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Ergebnisse der EZB-Umfrage zu den Verbrauchererwartungen ...",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260918~295b3ab978.de.html",
+    "domain": "ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.645,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Pressemitteilung - European Central Bank",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261023~a3d201c97c.de.html",
+    "domain": "ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.645,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "CES | ECB Data Portal",
+    "url": "https://data.ecb.europa.eu/data/datasets/CES",
+    "domain": "data.ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.594,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Economic Outlook - OECD",
+    "url": "https://www.oecd.org/en/topics/economic-outlook.html",
+    "domain": "oecd.org",
+    "provider": "ddgs",
+    "quality_score": 0.594,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "ECB Consumer Expectations Survey results – October 2026",
+    "url": "https://www.einnews.com/pr_news/959389803/ecb-consumer-expectations-survey-results-october-2026",
+    "domain": "einnews.com",
+    "provider": "ddgs",
+    "quality_score": 0.577,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "ECB lifts growth, inflation projections | Reuters",
+    "url": "https://www.reuters.com/business/ecb-lifts-growth-inflation-projections-2026-09-10/",
+    "domain": "reuters.com",
+    "provider": "ddgs",
+    "quality_score": 0.577,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "EZB-Verbraucherumfrage: Inflationserwartung springt auf 3,5 ...",
+    "url": "https://aktiencheck.de/artikel/ezb-verbraucherumfrage-inflationserwartung-springt-auf-35-prozent-rechtfertigt",
+    "domain": "aktiencheck.de",
+    "provider": "ddgs",
+    "quality_score": 0.577,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "ECB meeting October 2026: 2.50% hold expected, 14:15 CET",
+    "url": "https://bullquill.com/ecb-october-2026-meeting-rate-decision-preview/",
+    "domain": "bullquill.com",
+    "provider": "ddgs",
+    "quality_score": 0.545,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "EZB-Umfrage: Inflationserwartungen im Euroraum steigen im ...",
+    "url": "https://www.indexbox.io/de/blog/euro-area-inflation-expectations-rise-in-october-2026-ecb-survey-shows/",
+    "domain": "indexbox.io",
+    "provider": "ddgs",
+    "quality_score": 0.545,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Inflationserwartung: Verbraucher rechnen mit 3,5 % - Netz Trends",
+    "url": "https://www.netz-trends.de/inflationserwartung-verbraucher-ezb-umfrage-november-2026/",
+    "domain": "netz-trends.de",
+    "provider": "ddgs",
+    "quality_score": 0.545,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "ECB Watch: October 2026 - Allied Irish Bank (GB)",
+    "url": "https://www.aibgb.co.uk/content/dam/aib/fxcentre/docs/ecb-watch/ecb-watch-october-2026.pdf",
+    "domain": "aibgb.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.515,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Ergebnisse der EZB-Umfrage zu den Verbrauchererwartungen ...",
+    "url": "https://www.bundesbank.de/resource/blob/1017178/869164de5bf4bede8a80ac9b31ad0a14/472B63F073F071307366337C94F8C870/2026-11-27-verbrauchererwartungen-download.pdf",
+    "domain": "bundesbank.de",
+    "provider": "ddgs",
+    "quality_score": 0.515,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The Conference Board Economic Forecast for the Euro Area Economy",
+    "url": "https://www.conference-board.org/publications/eur-forecast",
+    "domain": "conference-board.org",
+    "provider": "ddgs",
+    "quality_score": 0.514,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Ergebnisse der EZB-Umfrage zu den Verbrauchererwartungen ...",
+    "url": "https://www.bundesbank.de/de/presse/pressemitteilungen/ezb/ergebnisse-der-ezb-umfrage-zu-den-verbrauchererwartungen-september-2026-1012924",
+    "domain": "bundesbank.de",
+    "provider": "ddgs",
+    "quality_score": 0.514,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "ECB staff macroeconomic projections for the euro area ...",
+    "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html",
+    "domain": "ecb.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.474,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "CES October 2026 | EuropaWire",
+    "url": "https://news.europawire.eu/tag/ces-october-2026/",
+    "domain": "news.europawire.eu",
+    "provider": "ddgs",
+    "quality_score": 0.427,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "我国通货膨胀预期的形成机理及特征",
+    "url": "https://doi.org/10.54254/3049-7825/2025.26562",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "CES 2027 Registration Is Open - Register For CES 2027",
+    "url": "https://www.bing.com/aclick?ld=e85xbZhIl6J_4w9iUmZBV-zzVUCUzJr_v0o-mF2i15se2Btv18lC-_m3leg8NjBwJBqEc0aUi3XtwdkrhlJ8beUOV-_10bQJydPLX8hSGYqREQMHAa_wSnM0uN39Ir-udGa8uELAqYlT5kjZ80z89LP_DrqDRcNMi4H0f8klu4YS-WrYBTOW5fwdN3zlGGFh8PU69Vww&u=aHR0cHMlM2ElMmYlMmZyZWdpc3RyYXRpb24uZXhwZXJpZW50ZXZlbnQuY29tJTJmc2hvd0NFUzI3MSUyZldpemFyZCUyZkxhbmRpbmclM2ZtYXJrZXRpbmdjb2RlJTNkQ0VTMjdDQklORyUyNnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX21lZGl1bSUzZGNwYyUyNnV0bV9jYW1wYWlnbiUzZFJlZ2lzdHJhdGlvbkNQcmljZUluY3JlYXNlJTI2dXRtX2NvbnRlbnQlM2Ryc2ElMjZtc2Nsa2lkJTNkNDkxNDA3NWIyODAyMWI3ZGZiYWI2YzUxZTYwOTg5YWY&rlid=4914075b28021b7dfbab6c51e60989af",
+    "domain": "bing.com",
+    "provider": "ddgs",
+    "quality_score": 0.182,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Autumn 2026 Economic Forecast shows continued growth amid ...",
+    "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/economic-forecasts/autumn-2026-economic-forecast-shows-continued-growth-amid-higher-inflation_en",
+    "domain": "economy-finance.ec.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.182,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Joint Statement: EU-UK Financial Regulatory Forum, November 2026",
+    "url": "https://www.gov.uk/government/publications/joint-statement-eu-uk-financial-regulatory-forum-november-2026",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.182,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Study on the Influencing Factors of Consumer Satisfaction and Purchase Behavior of Linjiapuzi Yellow Peach Canned Food—A Survey and Analysis Based on Dalian Consumers",
+    "url": "https://doi.org/10.12677/sd.2026.164177",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "网络购物未能真正突破空间限制——西安消费者网络购物调查分析",
+    "url": "https://doi.org/10.17265/1537-1506/2006.10.009",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "From Impulsive to Mindful Consumption: Logic of E-Commerce Consumer Behavior Transformation",
+    "url": "https://doi.org/10.12677/ecl.2026.15111272",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "服务营销策划与消费者行为研究",
+    "url": "https://doi.org/10.36012/978-981-14-6610-6",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "基于问卷星调查的湖湘文化文创产品消费需求与购买行为研究",
+    "url": "https://doi.org/10.69979/3029-2700.26.02.032",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "AI个性化推荐对消费者冲动消费行为的影响研究",
+    "url": "https://doi.org/10.64649/yh.shfzykjcx.issn3078-8994.202608024",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "数字时代年轻人对非遗文化产品的态度及消费行为调查研究---基于文化传承的视角",
+    "url": "https://doi.org/10.33142/mem.v6i6.18504",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Consumer Survey on the Purchase Intention of Frozen Sausage",
+    "url": "https://doi.org/10.12677/sa.2022.113053",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Stock Market Participation, Optimism and Residents’ Inflation Expectations",
+    "url": "https://doi.org/10.12677/ass.2021.1011410",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "无创通气患者面部压力性损伤预防护理干预研究",
+    "url": "https://doi.org/10.67328/wslwpp2427",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Analysis and Prediction of China’s Inflation Cycle Based on Dynamic Probit Model",
+    "url": "https://doi.org/10.12677/mse.2014.34017",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "呼吸内科住院患者早期并发症预警与护理干预机制研究",
+    "url": "https://doi.org/10.67328/wslwpp2858",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "MiNiformer：基于 Mixer-Adapter 增强的基础 Transformer 在长期交通预测中的实践与探索",
+    "url": "https://doi.org/10.32629/acair.v3i4.17929",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "早期活动干预对ICU机械通气患者膈肌功能及脱机结局的影响",
+    "url": "https://doi.org/10.67328/wslwpp1218",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "老年卧床患者压疮预防中早期风险筛查与护理干预策略",
+    "url": "https://doi.org/10.67328/bt2282",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Estimate your Income Tax for the current year",
+    "url": "https://www.gov.uk/estimate-income-tax",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2428,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2429,
+    "cls": "NEW_FACT_EVIDENCE",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "同一官方新闻稿，补充多项具体数据，但非第二独立来源。",
+    "claim_id": "713",
+    "snippet": "increased to 4.1% from 3.6% in September"
+   },
+   {
+    "article_id": 2430,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "ECB CES通用页，未载10月结果或3.5%，无新增可验证事件事实。",
+    "claim_id": null,
+    "snippet": "Consumer Expectations Survey The Consumer Expectations Survey (CES) collects high-frequency information on the perceptions and expectations of euro area consumers about the economy, as well as their economic and financial behaviour. The survey helps us pursue our price stability mandate by improving"
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 4,
+    "est": 0.95,
+    "act": 1.45,
+    "confirmed": 4,
+    "failed": 0
+   },
+   {
+    "kind": "FETCH",
+    "calls": 3,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 3,
+    "failed": 0
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 5,
+    "est": 0.05,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 0
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2428,
+    "title": "Macroeconomic Projection Database - MPD | ECB Data Portal",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR3b6703867bad57031c",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2429,
+    "title": "ECB Consumer Expectations Survey results – October 2026",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR6dea7e20db1c801ce4",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2430,
+    "title": "Consumer Expectations Survey - European Central BankCES October 2026 | EuropaWireECB Consumer Expectations Sur",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR0ae0c609e202ce12ef",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "COMPLETED",
+    "actor": "system",
+    "reason": "完成全部轮次"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EV22264d4d411a8ed439",
+   "title_zh": "欧洲央行消费者调查：2026年10月一年期通胀预期升至3.5%",
+   "summary": "欧洲央行公布2026年10月消费者预期调查结果。消费者未来一年通胀预期升至3.5%，经济增速预期改善。事件处于初步披露状态，后续数据仍待观察。",
+   "event_type": "ECON_DATA",
+   "primary_domain": "经济、金融与资本市场",
+   "event_status": "EMERGING",
+   "occurred_at": "2026-10-01 00:00:00.000000",
+   "occurred_precision": "MONTH",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 1,
+   "global_importance": 68.4
+  },
+  "articles": [
+   {
+    "article_id": 1386,
+    "title": "ECB Consumer Expectations Survey results – October 2026",
+    "published_at": "2026-11-27 09:00:00.000000",
+    "source_identity": "URL:ecb.europa.eu:16249d583c4869f7",
+    "relation_type": "PRIMARY",
+    "publisher": "European Central Bank"
+   }
+  ],
+  "claims": [
+   {
+    "id": 103,
+    "text": "欧洲央行于2026年11月27日发布2026年10月消费者预期调查结果",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[1386]",
+    "contradict_article_ids": "null"
+   },
+   {
+    "id": 104,
+    "text": "该调查显示消费者未来一年通胀预期升至3.5%",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[1386]",
+    "contradict_article_ids": "null"
+   },
+   {
+    "id": 105,
+    "text": "该调查显示消费者对经济增速的预期改善",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[1386]",
+    "contradict_article_ids": "null"
+   },
+   {
+    "id": 713,
+    "text": "感知通胀升至4.1%",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2429]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 714,
+    "text": "一年期预期由3.1%升3.5%",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2429]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 715,
+    "text": "三年期预期升至3.0%",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2429]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 716,
+    "text": "五年期预期维持2.5%",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2429]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 717,
+    "text": "名义收入增长预期下降",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2429]",
+    "contradict_article_ids": "[]"
+   }
+  ],
+  "gaps": [
+   {
+    "gap_id": "GP3dd87b90856fcd1323",
+    "gap_type": "MISSING_INDEPENDENT_EVIDENCE",
+    "description": "只有 1 个独立原始材料，缺少第二方独立证据",
+    "status": "OPEN",
+    "priority": 1
+   },
+   {
+    "gap_id": "GP71c049799c10bad746",
+    "gap_type": "MISSING_DETAIL",
+    "description": "有 3 条主张仅单一来源陈述，缺少细节或第三方佐证",
+    "status": "RESOLVED",
+    "priority": 2
+   },
+   {
+    "gap_id": "GP36451192696ad564de",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GP8c173e33bc1fa4839a",
+    "gap_type": "MISSING_ACTOR_RESPONSE",
+    "description": "重要参与方未见到直接表态",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GPfc421e93298cb8ba22",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP5d9968d59ed2afa23a",
+    "gap_type": "UNCERTAIN_STATUS",
+    "description": "事件当前状态（是否已生效/已结束）不明确",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP88b072984a1a48ab97",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [
+   {
+    "id": 21,
+    "update_type": "NEW_EVIDENCE",
+    "is_material": 1,
+    "is_backfill": 0,
+    "title": "感知通胀升至4.1%",
+    "content": "感知通胀升至4.1%",
+    "created_at": "2026-11-28 12:51:46.547741"
+   }
+  ],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 8,
+   "gaps": 7,
+   "gaps_open": 6,
+   "material_updates": 1
+  }
+ },
+ "delta": {
+  "articles": 0,
+  "distinct_identities": 0,
+  "claims": 5,
+  "gaps": 7,
+  "gaps_open": 6,
+  "material_updates": 1
+ },
+ "effective_evidence": 1,
+ "effective_classes": [
+  "NEW_FACT_EVIDENCE"
+ ]
+}

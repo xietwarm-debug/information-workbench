@@ -34,13 +34,35 @@ _mutex = threading.Lock()
 
 
 def _pid_alive(pid: int) -> bool:
-    if pid <= 0:
-        return False
+    """判断进程是否存活。
+
+    Windows 上 `os.kill(pid, 0)` 对"非本会话/无权限"的 PID 会抛
+    OSError(WinError 87 参数错误)，被当成"不存在"→ 单实例锁失效（实测：
+    两个进程同时启动调度器，日志各打印 10 条 Added job）。
+    因此 Windows 走 OpenProcess + GetExitCodeProcess。
+    """
     try:
-        os.kill(pid, 0)
-    except OSError:
-        return False
-    return True
+        if os.name == "nt":
+            import ctypes
+            from ctypes import wintypes
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            STILL_ACTIVE = 259
+            k32 = ctypes.windll.kernel32
+            h = k32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, int(pid))
+            if not h:
+                return False
+            try:
+                code = wintypes.DWORD()
+                if not k32.GetExitCodeProcess(h, ctypes.byref(code)):
+                    return False
+                return code.value == STILL_ACTIVE
+            finally:
+                k32.CloseHandle(h)
+        os.kill(int(pid), 0)
+        return True
+    except Exception:  # noqa: BLE001
+        # 权限不足时保守认为"存活"，避免两个调度器同时跑
+        return bool(pid)
 
 
 def acquire_lock() -> bool:
@@ -214,6 +236,63 @@ def _job_brief() -> None:
         _state["last_result"] = dict(_state["last_result"] or {}, brief_error=str(e)[:200])
 
 
+
+# ============================================================ v0.4.1 新增 job
+def _job_research_worker() -> None:
+    """主动研究任务消费者：由调度器自动消费 QUEUED 任务（不依赖专项脚本）"""
+    if _state["paused"]:
+        return
+    from ..research import tasks as research_tasks
+
+    try:
+        r = research_tasks.consume_queue(max_tasks=_cfg_int("research_batch", 2))
+        _state["last_result"] = dict(_state["last_result"] or {}, research=r)
+    except Exception as e:  # noqa: BLE001
+        log.exception("research_worker failed")
+        _state["last_result"] = dict(_state["last_result"] or {},
+                                     research={"ok": False, "error": str(e)[:300]})
+
+
+def _job_watched_search() -> None:
+    """关注事件/主题的定期主动搜索：只为"到期"的关注对象建任务，不重复建"""
+    if _state["paused"]:
+        return
+    from ..research import tasks as research_tasks
+
+    try:
+        r = research_tasks.schedule_watched(days=_cfg_int("watch_days", 1),
+                                            limit=_cfg_int("watch_batch", 2))
+        _state["last_result"] = dict(_state["last_result"] or {}, watched=r)
+    except Exception as e:  # noqa: BLE001
+        log.exception("watched_search failed")
+        _state["last_result"] = dict(_state["last_result"] or {},
+                                     watched={"ok": False, "error": str(e)[:300]})
+
+
+def _job_source_verify() -> None:
+    """候选信源验证：定期验证 DISCOVERED 候选，发现真实采集入口"""
+    if _state["paused"]:
+        return
+    try:
+        from ..research import sources as src_mod
+
+        r = src_mod.verify_pending(limit=_cfg_int("verify_batch", 3))
+        _state["last_result"] = dict(_state["last_result"] or {}, verify=r)
+    except Exception as e:  # noqa: BLE001
+        log.exception("source_verify failed")
+        _state["last_result"] = dict(_state["last_result"] or {},
+                                     verify={"ok": False, "error": str(e)[:300]})
+
+
+def _cfg_int(key: str, default: int) -> int:
+    """运行时整型配置（DB 覆盖 > 环境变量 > 默认值）"""
+    try:
+        from ..services.settings_service import ai_runtime_config
+        return max(1, int(ai_runtime_config().get(key, default)))
+    except Exception:  # noqa: BLE001
+        return default
+
+
 def start(interval_minutes: int | None = None) -> dict:
     global _scheduler
     with _mutex:
@@ -229,19 +308,42 @@ def start(interval_minutes: int | None = None) -> dict:
         sch = BackgroundScheduler(timezone="Asia/Shanghai", job_defaults={
             "coalesce": True, "max_instances": 1, "misfire_grace_time": 120})
         every = int(interval_minutes or 5)
-        sch.add_job(_job_collect, IntervalTrigger(minutes=every), id="collect_due",
-                    replace_existing=True)
-        sch.add_job(_job_topics, IntervalTrigger(minutes=60), id="topic_match",
-                    replace_existing=True)
-        sch.add_job(_job_ai, IntervalTrigger(minutes=_ai_interval()), id="ai_batch",
-                    replace_existing=True)
-        sch.add_job(_job_brief, CronTrigger(hour=8, minute=10), id="daily_brief",
-                    replace_existing=True)
+        plan = [
+            # id, 函数, 触发器, 说明
+            ("collect_due", _job_collect, IntervalTrigger(minutes=every), "信息采集"),
+            ("ai_batch", _job_ai, IntervalTrigger(minutes=_ai_interval()),
+             "L2/L3 文章分析"),
+            ("event_cluster", _job_event_cluster,
+             IntervalTrigger(minutes=_cfg_int("event_interval_minutes", 20)),
+             "事件识别+候选召回+聚类"),
+            ("event_facts", _job_event_facts,
+             IntervalTrigger(minutes=_cfg_int("facts_interval_minutes", 30)),
+             "事实提取+增量更新"),
+            ("research_worker", _job_research_worker,
+             IntervalTrigger(minutes=_cfg_int("research_interval_minutes", 10)),
+             "主动搜索任务消费"),
+            ("watched_search", _job_watched_search,
+             IntervalTrigger(minutes=_cfg_int("watch_interval_minutes", 180)),
+             "关注事件/主题定期搜索"),
+            ("source_verify", _job_source_verify,
+             IntervalTrigger(minutes=_cfg_int("verify_interval_minutes", 120)),
+             "候选信源验证"),
+            ("fts_sync", _job_fts_sync,
+             IntervalTrigger(minutes=_cfg_int("fts_sync_interval_minutes", 60)),
+             "全文索引同步"),
+            ("topic_match", _job_topics, IntervalTrigger(minutes=60), "主题匹配"),
+            ("daily_brief", _job_brief, CronTrigger(hour=8, minute=10), "每日简报"),
+        ]
+        for jid, fn, trig, desc in plan:
+            sch.add_job(fn, trig, id=jid, replace_existing=True, max_instances=1,
+                        coalesce=True, misfire_grace_time=300, name=desc)
         sch.start()
         _scheduler = sch
         _state["running"] = True
         _state["paused"] = False
-        _state["jobs"] = [{"id": j.id, "next_run": str(j.next_run_time)}
+        _state["jobs"] = [{"id": j.id, "name": j.name,
+                           "next_run": str(j.next_run_time),
+                           "trigger": str(j.trigger)}
                           for j in sch.get_jobs()]
         _state["owner"] = {"pid": os.getpid(), "port": settings.port}
         return get_state()

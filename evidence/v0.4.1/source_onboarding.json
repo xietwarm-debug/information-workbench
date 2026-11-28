@@ -1,0 +1,1792 @@
+{
+ "version": "v0.4.1",
+ "generated_at": "2026-11-28T18:03:08+08:00",
+ "backend_note": "验证/接入脚本直接调用 app 代码，无需重启后端；但要让**运行中的** /api/v1/research/sources/candidates 返回新的 note/name 字段，需要重启 uvicorn（本次运行期间后端已重启，接口已返回 channels[].note 验证证据）",
+ "root_cause": {
+  "file": "backend/app/research/sources.py::verify_candidate()",
+  "problem": "v0.4 用 fetch_page() 的**正文文本**正则找 RSS 链接，HTML 已被trafilatura 剥离 → 63 个候选 0 条 source_candidate_channels、0 个 VERIFIED",
+  "fix": "新增 providers.fetch_html()（httpx 原始 HTML，UA/20s/2MB/SSRF 逐跳校验），verify_candidate() 改为从原始 HTML 抽 <link rel=alternate> / <a href> RSS 入口 + 常见 /feed,/rss,/news 等路径，并对每个入口做真实探测（HTTP 200 + feedparser 解析 item/entry>0）"
+ },
+ "verification_stats": {
+  "candidates_total": 63,
+  "candidate_status": [
+   {
+    "status": "NEEDS_ADAPTER",
+    "n": 32
+   },
+   {
+    "status": "VERIFY_FAILED",
+    "n": 14
+   },
+   {
+    "status": "VERIFIED",
+    "n": 7
+   },
+   {
+    "status": "ACCESS_RESTRICTED",
+    "n": 6
+   },
+   {
+    "status": "APPROVED",
+    "n": 4
+   }
+  ],
+  "candidate_channels_total": 271,
+  "candidate_channels_reachable": 101,
+  "candidate_channels_with_items": 16,
+  "verified_candidates": [
+   {
+    "candidate_id": "SC63ffd386d372f8ca54",
+    "name": "daily",
+    "domain": "daily.dev",
+    "source_tier": "L2",
+    "quality_score": 0.9
+   },
+   {
+    "candidate_id": "SCc18b4d331cb083251f",
+    "name": "blog",
+    "domain": "blog.python.org",
+    "source_tier": "L2",
+    "quality_score": 0.9
+   },
+   {
+    "candidate_id": "SCc4db261735d5ded57e",
+    "name": "appinventor",
+    "domain": "appinventor.mit.edu",
+    "source_tier": "L1",
+    "quality_score": 0.9
+   },
+   {
+    "candidate_id": "SC402e8c3decca5d1877",
+    "name": "ocw",
+    "domain": "ocw.mit.edu",
+    "source_tier": "L1",
+    "quality_score": 0.9
+   },
+   {
+    "candidate_id": "SC4f9763acc681ac5b66",
+    "name": "aihotradar",
+    "domain": "aihotradar.com",
+    "source_tier": "L2",
+    "quality_score": 0.9
+   },
+   {
+    "candidate_id": "SCa15454ba620b88c34a",
+    "name": "intelligenthq",
+    "domain": "intelligenthq.com",
+    "source_tier": "L2",
+    "quality_score": 0.9
+   },
+   {
+    "candidate_id": "SCfeb52787809eb075d0",
+    "name": "getai",
+    "domain": "getai.app",
+    "source_tier": "L2",
+    "quality_score": 0.9
+   }
+  ],
+  "channel_kind": [
+   {
+    "kind": "WEB",
+    "n": 253
+   },
+   {
+    "kind": "RSS",
+    "n": 18
+   }
+  ]
+ },
+ "candidates_all": [
+  {
+   "candidate_id": "SCe505acaa5d6200eb98",
+   "name": "army",
+   "domain": "army.mil",
+   "source_tier": "L1",
+   "status": "ACCESS_RESTRICTED",
+   "quality_score": 0.1,
+   "homepage": "https://army.mil/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC6f17b4d8abc58fe3da",
+   "name": "assets",
+   "domain": "assets.publishing.service.gov.uk",
+   "source_tier": "L1",
+   "status": "ACCESS_RESTRICTED",
+   "quality_score": 0.1,
+   "homepage": "https://assets.publishing.service.gov.uk/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCa8a5db9423fa36b610",
+   "name": "doi",
+   "domain": "doi.org",
+   "source_tier": "L1",
+   "status": "ACCESS_RESTRICTED",
+   "quality_score": 0.1,
+   "homepage": "https://doi.org/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC86f1580911f3b0cfa0",
+   "name": "sciencedirect",
+   "domain": "sciencedirect.com",
+   "source_tier": "L1",
+   "status": "ACCESS_RESTRICTED",
+   "quality_score": 0.1,
+   "homepage": "https://sciencedirect.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCf461f2f84978f06878",
+   "name": "govinfo",
+   "domain": "govinfo.gov",
+   "source_tier": "L1",
+   "status": "APPROVED",
+   "quality_score": 0.9,
+   "homepage": "https://govinfo.gov/",
+   "channels": 4,
+   "feeds_with_items": 1,
+   "best_feed": "https://www.govinfo.gov/rss.xml"
+  },
+  {
+   "candidate_id": "SC2299c4030ea746a13b",
+   "name": "nature",
+   "domain": "nature.com",
+   "source_tier": "L1",
+   "status": "APPROVED",
+   "quality_score": 0.9,
+   "homepage": "https://nature.com/",
+   "channels": 3,
+   "feeds_with_items": 1,
+   "best_feed": "https://www.nature.com/nature.rss"
+  },
+  {
+   "candidate_id": "SC886c3c4a4b4e64e609",
+   "name": "arxiv",
+   "domain": "arxiv.org",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://arxiv.org/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC04e555ff319b6580a8",
+   "name": "caea",
+   "domain": "caea.gov.cn",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://caea.gov.cn/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC892927c4629974d74e",
+   "name": "chinawto",
+   "domain": "chinawto.mofcom.gov.cn",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://chinawto.mofcom.gov.cn/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC5e5a44b28597afe379",
+   "name": "data",
+   "domain": "data.gouv.fr",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://data.gouv.fr/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC6fd90b39b4881ce8fb",
+   "name": "data",
+   "domain": "data.nist.gov",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://data.nist.gov/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC346d165235ac4d1244",
+   "name": "federalregister",
+   "domain": "federalregister.gov",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://federalregister.gov/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC169d5a8b25b3edd402",
+   "name": "gov",
+   "domain": "gov.uk",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://gov.uk/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC2148d6c2eb7c15ea4d",
+   "name": "ieeexplore",
+   "domain": "ieeexplore.ieee.org",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://ieeexplore.ieee.org/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC2275e80851d8bab924",
+   "name": "learn",
+   "domain": "learn.mit.edu",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://learn.mit.edu/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCb607905f66e125b0dd",
+   "name": "media",
+   "domain": "media.bis.gov",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://media.bis.gov/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC9fdb9a5e0944d5a8fc",
+   "name": "news",
+   "domain": "news.mit.edu",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://news.mit.edu/",
+   "channels": 4,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCcb197c1ce609ad05c7",
+   "name": "nist",
+   "domain": "nist.gov",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://nist.gov/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC3ca3cf782160b4f82c",
+   "name": "pages",
+   "domain": "pages.nist.gov",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://pages.nist.gov/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC55177af303118bc6ac",
+   "name": "std",
+   "domain": "std.samr.gov.cn",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://std.samr.gov.cn/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC13672a58afd8c05d7e",
+   "name": "sw",
+   "domain": "sw.beijing.gov.cn",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://sw.beijing.gov.cn/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC2269105cc64fc66609",
+   "name": "tlecms",
+   "domain": "tlecms.mit.edu",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://tlecms.mit.edu/",
+   "channels": 7,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC281d53267b1a215a95",
+   "name": "web",
+   "domain": "web.mit.edu",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://web.mit.edu/",
+   "channels": 7,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC533572c0d9a8d816e2",
+   "name": "wto",
+   "domain": "wto.org",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://wto.org/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC129cff3a0edd8017b1",
+   "name": "zfxxgk",
+   "domain": "zfxxgk.ndrc.gov.cn",
+   "source_tier": "L1",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://zfxxgk.ndrc.gov.cn/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCc4db261735d5ded57e",
+   "name": "appinventor",
+   "domain": "appinventor.mit.edu",
+   "source_tier": "L1",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://appinventor.mit.edu/",
+   "channels": 9,
+   "feeds_with_items": 1,
+   "best_feed": "https://appinventor.mit.edu/feed.xml"
+  },
+  {
+   "candidate_id": "SC402e8c3decca5d1877",
+   "name": "ocw",
+   "domain": "ocw.mit.edu",
+   "source_tier": "L1",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://ocw.mit.edu/",
+   "channels": 6,
+   "feeds_with_items": 1,
+   "best_feed": "https://ocw.mit.edu/index.xml"
+  },
+  {
+   "candidate_id": "SCac4fe0d50db713d8fb",
+   "name": "scratch",
+   "domain": "scratch.mit.edu",
+   "source_tier": "L1",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://scratch.mit.edu/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCcd6ea4e4c6aaaebea4",
+   "name": "aidata",
+   "domain": "aidata.vip",
+   "source_tier": "L2",
+   "status": "ACCESS_RESTRICTED",
+   "quality_score": 0.1,
+   "homepage": "https://aidata.vip/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC131caee994123505a2",
+   "name": "financefeeds",
+   "domain": "financefeeds.com",
+   "source_tier": "L2",
+   "status": "ACCESS_RESTRICTED",
+   "quality_score": 0.1,
+   "homepage": "https://financefeeds.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC63991756c5ea5519b9",
+   "name": "discuss",
+   "domain": "discuss.python.org",
+   "source_tier": "L2",
+   "status": "APPROVED",
+   "quality_score": 0.9,
+   "homepage": "https://discuss.python.org/",
+   "channels": 7,
+   "feeds_with_items": 1,
+   "best_feed": "https://discuss.python.org/latest.rss"
+  },
+  {
+   "candidate_id": "SCf008728016e4ebd674",
+   "name": "python",
+   "domain": "python.org",
+   "source_tier": "L2",
+   "status": "APPROVED",
+   "quality_score": 0.9,
+   "homepage": "https://python.org/",
+   "channels": 5,
+   "feeds_with_items": 4,
+   "best_feed": "https://blog.python.org/feeds/posts/default?alt=rss"
+  },
+  {
+   "candidate_id": "SC0e43e73db9164216dc",
+   "name": "163",
+   "domain": "163.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://163.com/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCe2c59971343f2963b2",
+   "name": "accesspath",
+   "domain": "accesspath.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://accesspath.com/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCef90b595f9c62aaa73",
+   "name": "build",
+   "domain": "build.nvidia.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://build.nvidia.com/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCb795b874d646797d03",
+   "name": "developer",
+   "domain": "developer.nvidia.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://developer.nvidia.com/",
+   "channels": 5,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC9d4c0f836af3b548b6",
+   "name": "django",
+   "domain": "django.news",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://django.news/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC05c2c5db2ba86ba8e0",
+   "name": "docs",
+   "domain": "docs.api.nvidia.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://docs.api.nvidia.com/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC3358af3f4ef6cf3c39",
+   "name": "finance",
+   "domain": "finance.sina.com.cn",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://finance.sina.com.cn/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCa935e808fe9614e16b",
+   "name": "forums",
+   "domain": "forums.developer.nvidia.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://forums.developer.nvidia.com/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCa983214f059d7588c4",
+   "name": "fxbrokertrust",
+   "domain": "fxbrokertrust.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://fxbrokertrust.com/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC19b0b2613ecc482c3b",
+   "name": "max",
+   "domain": "max.book118.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://max.book118.com/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC442ee107cffa68f5c5",
+   "name": "nvidia",
+   "domain": "nvidia.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://nvidia.com/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCcc0c89120d9eda4769",
+   "name": "slaughterandmay",
+   "domain": "slaughterandmay.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://slaughterandmay.com/",
+   "channels": 9,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC1dab2e4ddf4d3d63df",
+   "name": "sohu",
+   "domain": "sohu.com",
+   "source_tier": "L2",
+   "status": "NEEDS_ADAPTER",
+   "quality_score": 0.5,
+   "homepage": "https://sohu.com/",
+   "channels": 6,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC4f9763acc681ac5b66",
+   "name": "aihotradar",
+   "domain": "aihotradar.com",
+   "source_tier": "L2",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://aihotradar.com/",
+   "channels": 3,
+   "feeds_with_items": 3,
+   "best_feed": "https://aihotradar.com/api/agent/rss/all.xml"
+  },
+  {
+   "candidate_id": "SCc18b4d331cb083251f",
+   "name": "blog",
+   "domain": "blog.python.org",
+   "source_tier": "L2",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://blog.python.org/",
+   "channels": 2,
+   "feeds_with_items": 1,
+   "best_feed": "https://blog.python.org/rss.xml"
+  },
+  {
+   "candidate_id": "SC63ffd386d372f8ca54",
+   "name": "daily",
+   "domain": "daily.dev",
+   "source_tier": "L2",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://daily.dev/",
+   "channels": 2,
+   "feeds_with_items": 1,
+   "best_feed": "https://daily.dev/rss.xml"
+  },
+  {
+   "candidate_id": "SCfeb52787809eb075d0",
+   "name": "getai",
+   "domain": "getai.app",
+   "source_tier": "L2",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://getai.app/",
+   "channels": 4,
+   "feeds_with_items": 1,
+   "best_feed": "https://getai.app/rss.xml"
+  },
+  {
+   "candidate_id": "SCa15454ba620b88c34a",
+   "name": "intelligenthq",
+   "domain": "intelligenthq.com",
+   "source_tier": "L2",
+   "status": "VERIFIED",
+   "quality_score": 0.9,
+   "homepage": "https://intelligenthq.com/",
+   "channels": 8,
+   "feeds_with_items": 1,
+   "best_feed": "https://www.intelligenthq.com/feed/"
+  },
+  {
+   "candidate_id": "SC6da16a2ac5d675972c",
+   "name": "apxml",
+   "domain": "apxml.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://apxml.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC9ca2dc5b3fd5f149b8",
+   "name": "blog",
+   "domain": "blog.csdn.net",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://blog.csdn.net/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC99d8c6d47c53fab41f",
+   "name": "charlie27",
+   "domain": "charlie27.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://charlie27.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC2f2cb9017bd55f883e",
+   "name": "chwang",
+   "domain": "chwang.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://chwang.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCc4892957bb02d025eb",
+   "name": "explore",
+   "domain": "explore.n1n.ai",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://explore.n1n.ai/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCb273a4d43bc8c99869",
+   "name": "ffnews",
+   "domain": "ffnews.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://ffnews.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCc2208abde9668e8e98",
+   "name": "github",
+   "domain": "github.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://github.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCcbcdc27391fdc66c36",
+   "name": "haiai123",
+   "domain": "haiai123.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://haiai123.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCcc1bdf01d8178a97e9",
+   "name": "hotker",
+   "domain": "hotker.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://hotker.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCa8694c24aa40c72ecb",
+   "name": "huggingpeers",
+   "domain": "huggingpeers.co",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://huggingpeers.co/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SCfce7bf78c9fdc5c432",
+   "name": "pydevtools",
+   "domain": "pydevtools.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://pydevtools.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC85bf1ae8f06dcceeaa",
+   "name": "stblaw",
+   "domain": "stblaw.com",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://stblaw.com/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  },
+  {
+   "candidate_id": "SC3ca86282fe323cac56",
+   "name": "thenote",
+   "domain": "thenote.app",
+   "source_tier": "L2",
+   "status": "VERIFY_FAILED",
+   "quality_score": 0.1,
+   "homepage": "https://thenote.app/",
+   "channels": 0,
+   "feeds_with_items": 0,
+   "best_feed": null
+  }
+ ],
+ "onboarding_targets": [
+  {
+   "candidate_id": "SC2299c4030ea746a13b",
+   "feed": "https://www.nature.com/nature.rss",
+   "why": "Nature 正刊最新目录（L1 顶级学术期刊；verify_candidate 从原始 HTML 抽取到订阅入口，实测 75 条）",
+   "endpoint": {
+    "ep_id": "Ea671bc9e98",
+    "ch_id": "C6413103cd4",
+    "pub_id": "P2299c4030e",
+    "url": "https://www.nature.com/nature.rss",
+    "kind": "rss",
+    "status": "VERIFIED_ACTIVE",
+    "item_count": 75,
+    "collection_state": "EMPTY",
+    "last_run_at": "2026-11-28 09:51:39.231865",
+    "last_error": null
+   },
+   "endpoint_id": "Ea671bc9e98",
+   "channel_id": "C6413103cd4",
+   "publisher_id": "P2299c4030e",
+   "subscription": {
+    "id": 72,
+    "enabled": 1,
+    "collector": "rss",
+    "frequency_minutes": 360,
+    "priority": 40
+   },
+   "subscription_id": 72,
+   "publisher": {
+    "pub_id": "P2299c4030e",
+    "name": "Nature",
+    "tier_top": "L1",
+    "domain": "数学与基础科学",
+    "homepage": "https://nature.com"
+   },
+   "channel": {
+    "ch_id": "C6413103cd4",
+    "channel_name": "Nature",
+    "tier": "L1",
+    "status": "VERIFIED_ACTIVE"
+   },
+   "articles": {
+    "count": 25,
+    "items": [
+     {
+      "article_id": 2077,
+      "original_title": "The haunting loveliness of boglands: Books in brief",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03885-4"
+     },
+     {
+      "article_id": 2078,
+      "original_title": "Brain area’s mysterious role in speech decoded at last",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03800-x"
+     },
+     {
+      "article_id": 2079,
+      "original_title": "Life-saving cancer drug pumped out by a plant",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03801-w"
+     },
+     {
+      "article_id": 2080,
+      "original_title": "Audio long read: The world’s most precious brain samples — and what they teach us about being human",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03900-8"
+     },
+     {
+      "article_id": 2081,
+      "original_title": "Author Correction: Artificial intelligence-enabled clinical phenotyping of human brown fat",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/s41586-026-11411-9"
+     },
+     {
+      "article_id": 2082,
+      "original_title": "Want your research cited in patents? Publishing open access increases your chances",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03754-0"
+     },
+     {
+      "article_id": 2083,
+      "original_title": "Postcards from your graves",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03523-z"
+     },
+     {
+      "article_id": 2084,
+      "original_title": "Why the incoming US Congress should ban the development of self-improving AI",
+      "published_at": "2026-11-27 00:00:00.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03849-8"
+     },
+     {
+      "article_id": 2085,
+      "original_title": "Editorial Expression of Concern: Dual control of nuclear EIN3 by bifurcate MAPK cascades in C 2 H 4 signalling",
+      "published_at": "2026-11-26 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/s41586-026-11475-7"
+     },
+     {
+      "article_id": 2086,
+      "original_title": "Chromosome ‘glue’ could boost fertility by stabilizing ageing eggs",
+      "published_at": "2026-11-26 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://www.nature.com/articles/d41586-026-03874-7"
+     }
+    ],
+    "ids": [
+     2077,
+     2078,
+     2079,
+     2080,
+     2081,
+     2082,
+     2083,
+     2084,
+     2085,
+     2086,
+     2087,
+     2088,
+     2089,
+     2090,
+     2091,
+     2092,
+     2093,
+     2094,
+     2095,
+     2096,
+     2097,
+     2098,
+     2099,
+     2100,
+     2101
+    ]
+   },
+   "candidate_channel": [
+    {
+     "url": "https://www.nature.com/nature.rss",
+     "kind": "RSS",
+     "reachable": 1,
+     "items_found": 75,
+     "note": "HTTP 200｜可解析出 75 条｜v41_onboard_source 实测：Nature 正刊最新目录（L1 顶级学术期刊；verify_candidate 从原始 HTML 抽取到订阅入口，实测 75 条）"
+    }
+   ],
+   "collection_jobs": [
+    {
+     "id": 338,
+     "status": "SUCCESS",
+     "http_status": 200,
+     "fetched": 25,
+     "new_articles": 25,
+     "duplicates": 0,
+     "extracted": 25,
+     "started_at": "2026-11-28 09:50:56.874409"
+    },
+    {
+     "id": 342,
+     "status": "EMPTY",
+     "http_status": 304,
+     "fetched": 0,
+     "new_articles": 0,
+     "duplicates": 0,
+     "extracted": 0,
+     "started_at": "2026-11-28 09:51:39.230866"
+    }
+   ],
+   "api_visibility": {
+    "feed_api": {
+     "endpoint": "/api/v1/articles?pub_id=P2299c4030e",
+     "total": 25,
+     "returned_ids": [
+      2084,
+      2083,
+      2082,
+      2081,
+      2080,
+      2079,
+      2078,
+      2077,
+      2090,
+      2089
+     ],
+     "all_new_ids_present": true
+    },
+    "home": {
+     "selected_in_home": [],
+     "stats": {
+      "candidates": 346,
+      "selected": 0,
+      "rejected": 229,
+      "pending": 117,
+      "empty_reason": "没有达到 S/A 级门槛的信息",
+      "thresholds": {
+       "global_importance": 62.0,
+       "confidence": 0.5,
+       "completeness": 35.0,
+       "max_items": 10,
+       "per_publisher": 2,
+       "per_domain": 3
+      },
+      "candidates_in_window": 346,
+      "new_or_updated": 129,
+      "backfill_collected_today": 270,
+      "unknown_date": 107,
+      "future_date": 0
+     },
+     "note": "新文章已被采集并可在信息流接口读到；是否进「今日最重要变化」取决于价值判定（S/A + 门槛），不由信源本身决定"
+    }
+   },
+   "scheduler_due_now": false
+  },
+  {
+   "candidate_id": "SCf461f2f84978f06878",
+   "feed": "https://www.govinfo.gov/rss.xml",
+   "why": "美国 GPO GovInfo 官方 RSS（L1 立法一手来源；html 中 <a href=...rss.xml> 命中）",
+   "endpoint": {
+    "ep_id": "E5f8e4adbec",
+    "ch_id": "C0d8a513f6e",
+    "pub_id": "Pf461f2f849",
+    "url": "https://www.govinfo.gov/rss.xml",
+    "kind": "rss",
+    "status": "VERIFIED_ACTIVE",
+    "item_count": null,
+    "collection_state": "EMPTY",
+    "last_run_at": "2026-11-28 09:51:39.759797",
+    "last_error": null
+   },
+   "endpoint_id": "E5f8e4adbec",
+   "channel_id": "C0d8a513f6e",
+   "publisher_id": "Pf461f2f849",
+   "subscription": {
+    "id": 73,
+    "enabled": 1,
+    "collector": "rss",
+    "frequency_minutes": 360,
+    "priority": 45
+   },
+   "subscription_id": 73,
+   "publisher": {
+    "pub_id": "Pf461f2f849",
+    "name": "U.S. Government Publishing Office (GovInfo)",
+    "tier_top": "L1",
+    "domain": "政治、政策与法律",
+    "homepage": "https://www.govinfo.gov"
+   },
+   "channel": {
+    "ch_id": "C0d8a513f6e",
+    "channel_name": "GovInfo 官方 RSS（最新发布）",
+    "tier": "L1",
+    "status": "ACTIVE"
+   },
+   "articles": {
+    "count": 10,
+    "items": [
+     {
+      "article_id": 2102,
+      "original_title": "Veterans Day 2026",
+      "published_at": "2026-11-10 12:54:05.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/veterans-day-2026"
+     },
+     {
+      "article_id": 2103,
+      "original_title": "World Digital Preservation Day 2026",
+      "published_at": "2026-11-05 12:33:37.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/world-digital-preservation-day-2026"
+     },
+     {
+      "article_id": 2104,
+      "original_title": "Anniversary of the First Transcontinental Telegraph",
+      "published_at": "2026-10-21 15:48:25.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/anniversary-transcontinental-telegraph"
+     },
+     {
+      "article_id": 2105,
+      "original_title": "National Disability Employment Awareness Month 2026",
+      "published_at": "2026-10-08 11:54:38.000000",
+      "processing_status": "NEW",
+      "value_tier": "U",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/ndeam-2026"
+     },
+     {
+      "article_id": 2106,
+      "original_title": "September 2026 Release Notes",
+      "published_at": "2026-10-01 14:37:09.000000",
+      "processing_status": "NEW",
+      "value_tier": "B",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/september-2026-release-notes"
+     },
+     {
+      "article_id": 2107,
+      "original_title": "National Public Lands Day 2026",
+      "published_at": "2026-09-23 15:34:49.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/national-public-lands-day-2026"
+     },
+     {
+      "article_id": 2108,
+      "original_title": "National Preparedness Month, 2026",
+      "published_at": "2026-09-16 20:31:05.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/national-preparedness-month-2026"
+     },
+     {
+      "article_id": 2109,
+      "original_title": "Annual Reports Collection",
+      "published_at": "2026-09-15 13:20:48.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/annual-reports"
+     },
+     {
+      "article_id": 2110,
+      "original_title": "September 11, 2026, 25 Years Later",
+      "published_at": "2026-09-09 15:14:41.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/September-11-2026"
+     },
+     {
+      "article_id": 2111,
+      "original_title": "Labor Day 2026",
+      "published_at": "2026-09-04 20:05:33.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://www.govinfo.gov/features/labor-day-2026"
+     }
+    ],
+    "ids": [
+     2102,
+     2103,
+     2104,
+     2105,
+     2106,
+     2107,
+     2108,
+     2109,
+     2110,
+     2111
+    ]
+   },
+   "candidate_channel": [
+    {
+     "url": "https://www.govinfo.gov/rss.xml",
+     "kind": "RSS",
+     "reachable": 1,
+     "items_found": 10,
+     "note": "HTTP 200｜可解析出 10 条｜v41_onboard_source 实测：美国 GPO GovInfo 官方 RSS（L1 立法一手来源；html 中 <a href=...rss.xml> 命中）"
+    }
+   ],
+   "collection_jobs": [
+    {
+     "id": 339,
+     "status": "SUCCESS",
+     "http_status": 200,
+     "fetched": 10,
+     "new_articles": 10,
+     "duplicates": 0,
+     "extracted": 8,
+     "started_at": "2026-11-28 09:50:58.884515"
+    },
+    {
+     "id": 343,
+     "status": "EMPTY",
+     "http_status": 304,
+     "fetched": 0,
+     "new_articles": 0,
+     "duplicates": 0,
+     "extracted": 0,
+     "started_at": "2026-11-28 09:51:39.758790"
+    }
+   ],
+   "api_visibility": {
+    "feed_api": {
+     "endpoint": "/api/v1/articles?pub_id=Pf461f2f849",
+     "total": 10,
+     "returned_ids": [
+      2102,
+      2103,
+      2104,
+      2105,
+      2106,
+      2107,
+      2108,
+      2109,
+      2110,
+      2111
+     ],
+     "all_new_ids_present": true
+    },
+    "home": {
+     "selected_in_home": [],
+     "stats": {
+      "candidates": 346,
+      "selected": 0,
+      "rejected": 228,
+      "pending": 118,
+      "empty_reason": "没有达到 S/A 级门槛的信息",
+      "thresholds": {
+       "global_importance": 62.0,
+       "confidence": 0.5,
+       "completeness": 35.0,
+       "max_items": 10,
+       "per_publisher": 2,
+       "per_domain": 3
+      },
+      "candidates_in_window": 346,
+      "new_or_updated": 129,
+      "backfill_collected_today": 270,
+      "unknown_date": 108,
+      "future_date": 0
+     },
+     "note": "新文章已被采集并可在信息流接口读到；是否进「今日最重要变化」取决于价值判定（S/A + 门槛），不由信源本身决定"
+    }
+   },
+   "scheduler_due_now": false
+  },
+  {
+   "candidate_id": "SC63991756c5ea5519b9",
+   "feed": "https://discuss.python.org/latest.rss",
+   "why": "Python 官方社区 discuss（PEP/CPython 决策的一手现场）。主页不广告 feed，因此用 add_verified_channel() 指定官方 /latest.rss 实测接入",
+   "endpoint": {
+    "ep_id": "E93c7904b74",
+    "ch_id": "C2b919dfc74",
+    "pub_id": "P63991756c5",
+    "url": "https://discuss.python.org/latest.rss",
+    "kind": "rss",
+    "status": "VERIFIED_ACTIVE",
+    "item_count": null,
+    "collection_state": "OK",
+    "last_run_at": "2026-11-28 09:51:40.913164",
+    "last_error": null
+   },
+   "endpoint_id": "E93c7904b74",
+   "channel_id": "C2b919dfc74",
+   "publisher_id": "P63991756c5",
+   "subscription": {
+    "id": 74,
+    "enabled": 1,
+    "collector": "rss",
+    "frequency_minutes": 720,
+    "priority": 80
+   },
+   "subscription_id": 74,
+   "publisher": {
+    "pub_id": "P63991756c5",
+    "name": "Python Community (discuss.python.org)",
+    "tier_top": "L2",
+    "domain": "信息技术与人工智能",
+    "homepage": "https://discuss.python.org/"
+   },
+   "channel": {
+    "ch_id": "C2b919dfc74",
+    "channel_name": "discuss.python.org 最新话题（RSS）",
+    "tier": "L2",
+    "status": "ACTIVE"
+   },
+   "articles": {
+    "count": 25,
+    "items": [
+     {
+      "article_id": 2112,
+      "original_title": "Clarifying `ClassVar` on metaclasses",
+      "published_at": "2026-11-28 06:29:23.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/clarifying-classvar-on-metaclasses/110326"
+     },
+     {
+      "article_id": 2113,
+      "original_title": "Interest check: OpenHarmony (OHOS) as a Tier 3 supported platform",
+      "published_at": "2026-11-28 03:25:28.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "B",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/interest-check-openharmony-ohos-as-a-tier-3-supported-platform/110324"
+     },
+     {
+      "article_id": 2114,
+      "original_title": "Is there a robust, care free, high parallelism and concurrency enduring http client?",
+      "published_at": "2026-11-27 22:35:07.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/is-there-a-robust-care-free-high-parallelism-and-concurrency-enduring-http-client/110319"
+     },
+     {
+      "article_id": 2115,
+      "original_title": "Steering Council Nomination: Peter Bierma (2027 term)",
+      "published_at": "2026-11-27 17:03:12.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/steering-council-nomination-peter-bierma-2027-term/110315"
+     },
+     {
+      "article_id": 2116,
+      "original_title": "Add `PyErr_HasOccurred` to the C API",
+      "published_at": "2026-11-26 10:39:12.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/add-pyerr-hasoccurred-to-the-c-api/110299"
+     },
+     {
+      "article_id": 2117,
+      "original_title": "PEP 671: Syntax for late-bound function argument defaults",
+      "published_at": "2026-11-26 07:29:40.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "B",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/pep-671-syntax-for-late-bound-function-argument-defaults/110297"
+     },
+     {
+      "article_id": 2118,
+      "original_title": "Steering Council Nomination: Zach Ware (2027 Term)",
+      "published_at": "2026-11-25 23:22:02.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/steering-council-nomination-zach-ware-2027-term/110296"
+     },
+     {
+      "article_id": 2119,
+      "original_title": "Iterate Over Dictionary to Return Value for Key After Matching Another Key",
+      "published_at": "2026-11-25 22:49:14.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/iterate-over-dictionary-to-return-value-for-key-after-matching-another-key/110295"
+     },
+     {
+      "article_id": 2120,
+      "original_title": "Steering Council Nomination: Dino Viehland (2027 term)",
+      "published_at": "2026-11-25 17:42:44.000000",
+      "processing_status": "ANALYZED",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/steering-council-nomination-dino-viehland-2027-term/110292"
+     },
+     {
+      "article_id": 2121,
+      "original_title": "Tachyon, --async-aware issues on macOS?",
+      "published_at": "2026-11-25 15:46:21.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "NEW",
+      "original_url": "https://discuss.python.org/t/tachyon-async-aware-issues-on-macos/110289"
+     }
+    ],
+    "ids": [
+     2112,
+     2113,
+     2114,
+     2115,
+     2116,
+     2117,
+     2118,
+     2119,
+     2120,
+     2121,
+     2122,
+     2123,
+     2124,
+     2125,
+     2126,
+     2127,
+     2128,
+     2129,
+     2130,
+     2131,
+     2132,
+     2133,
+     2134,
+     2135,
+     2136
+    ]
+   },
+   "candidate_channel": [
+    {
+     "url": "https://discuss.python.org/latest.rss",
+     "kind": "RSS",
+     "reachable": 1,
+     "items_found": 30,
+     "note": "HTTP 200｜可解析出 30 条｜v41_onboard_source 实测：Python 官方社区 discuss（PEP/CPython 决策的一手现场）。主页不广告 feed，因此用 add_verified_channel() 指定官方 /latest.rss 实测接入"
+    }
+   ],
+   "collection_jobs": [
+    {
+     "id": 340,
+     "status": "SUCCESS",
+     "http_status": 200,
+     "fetched": 25,
+     "new_articles": 25,
+     "duplicates": 0,
+     "extracted": 25,
+     "started_at": "2026-11-28 09:51:00.331588"
+    },
+    {
+     "id": 344,
+     "status": "SUCCESS",
+     "http_status": 200,
+     "fetched": 25,
+     "new_articles": 0,
+     "duplicates": 25,
+     "extracted": 0,
+     "started_at": "2026-11-28 09:51:40.883646"
+    }
+   ],
+   "api_visibility": {
+    "feed_api": {
+     "endpoint": "/api/v1/articles?pub_id=P63991756c5",
+     "total": 25,
+     "returned_ids": [
+      2112,
+      2113,
+      2114,
+      2115,
+      2116,
+      2117,
+      2118,
+      2119,
+      2120,
+      2121
+     ],
+     "all_new_ids_present": true
+    },
+    "home": {
+     "selected_in_home": [
+      2113
+     ],
+     "stats": {
+      "candidates": 346,
+      "selected": 0,
+      "rejected": 228,
+      "pending": 118,
+      "empty_reason": "没有达到 S/A 级门槛的信息",
+      "thresholds": {
+       "global_importance": 62.0,
+       "confidence": 0.5,
+       "completeness": 35.0,
+       "max_items": 10,
+       "per_publisher": 2,
+       "per_domain": 3
+      },
+      "candidates_in_window": 346,
+      "new_or_updated": 129,
+      "backfill_collected_today": 270,
+      "unknown_date": 108,
+      "future_date": 0
+     },
+     "note": "新文章已被采集并可在信息流接口读到；是否进「今日最重要变化」取决于价值判定（S/A + 门槛），不由信源本身决定"
+    }
+   },
+   "scheduler_due_now": false
+  },
+  {
+   "candidate_id": "SCf008728016e4ebd674",
+   "feed": "https://peps.python.org/peps.rss",
+   "why": "Python PEP 提案流（技术标准早期信号）。PSF 机构已存在且只订阅了博客，这里新增一条独立 channel/endpoint，不重复既有订阅",
+   "endpoint": {
+    "ep_id": "E24e29477b6",
+    "ch_id": "C7c660f3989",
+    "pub_id": "Pf008728016",
+    "url": "https://peps.python.org/peps.rss",
+    "kind": "rss",
+    "status": "VERIFIED_ACTIVE",
+    "item_count": 10,
+    "collection_state": "EMPTY",
+    "last_run_at": "2026-11-28 09:51:41.085992",
+    "last_error": null
+   },
+   "endpoint_id": "E24e29477b6",
+   "channel_id": "C7c660f3989",
+   "publisher_id": "Pf008728016",
+   "subscription": {
+    "id": 75,
+    "enabled": 1,
+    "collector": "rss",
+    "frequency_minutes": 720,
+    "priority": 90
+   },
+   "subscription_id": 75,
+   "publisher": {
+    "pub_id": "Pf008728016",
+    "name": "Python Software Foundation",
+    "tier_top": "L1",
+    "domain": "信息技术与人工智能",
+    "homepage": "https://www.python.org"
+   },
+   "channel": {
+    "ch_id": "C7c660f3989",
+    "channel_name": "Python Software Foundation 官网订阅源（自动发现）",
+    "tier": "L1",
+    "status": "VERIFIED_ACTIVE"
+   },
+   "articles": {
+    "count": 10,
+    "items": [
+     {
+      "article_id": 2137,
+      "original_title": "PEP 8108: 2027 Term Steering Council election",
+      "published_at": "2026-11-09 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-8108/"
+     },
+     {
+      "article_id": 2138,
+      "original_title": "PEP 852: Asynchronous functions in the C API",
+      "published_at": "2026-11-02 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0852/"
+     },
+     {
+      "article_id": 2139,
+      "original_title": "PEP 851: Add list.discard()",
+      "published_at": "2026-10-27 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0851/"
+     },
+     {
+      "article_id": 2140,
+      "original_title": "PEP 850: Wheel Variants: Providers",
+      "published_at": "2026-10-15 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0850/"
+     },
+     {
+      "article_id": 2141,
+      "original_title": "PEP 849: More Expressive Type Expressions",
+      "published_at": "2026-09-20 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0849/"
+     },
+     {
+      "article_id": 2142,
+      "original_title": "PEP 824: None-coalescing operators",
+      "published_at": "2026-09-20 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0824/"
+     },
+     {
+      "article_id": 2143,
+      "original_title": "PEP 823: None-aware access operators",
+      "published_at": "2026-09-20 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0823/"
+     },
+     {
+      "article_id": 2144,
+      "original_title": "PEP 848: Generational Incremental Garbage Collection",
+      "published_at": "2026-09-16 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0848/"
+     },
+     {
+      "article_id": 2145,
+      "original_title": "PEP 846: Docstrings for Type Aliases",
+      "published_at": "2026-09-06 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0846/"
+     },
+     {
+      "article_id": 2146,
+      "original_title": "PEP 845: Leading-Dot Value Patterns for match statements",
+      "published_at": "2026-08-25 00:00:00.000000",
+      "processing_status": "NEW",
+      "value_tier": "C",
+      "time_state": "BACKFILL",
+      "original_url": "https://peps.python.org/pep-0845/"
+     }
+    ],
+    "ids": [
+     2137,
+     2138,
+     2139,
+     2140,
+     2141,
+     2142,
+     2143,
+     2144,
+     2145,
+     2146
+    ]
+   },
+   "candidate_channel": [
+    {
+     "url": "https://peps.python.org/peps.rss",
+     "kind": "RSS",
+     "reachable": 1,
+     "items_found": 10,
+     "note": "HTTP 200｜可解析出 10 条｜v41_onboard_source 实测：Python PEP 提案流（技术标准早期信号）。PSF 机构已存在且只订阅了博客，这里新增一条独立 channel/endpoint，不重复既有订阅"
+    }
+   ],
+   "collection_jobs": [
+    {
+     "id": 341,
+     "status": "SUCCESS",
+     "http_status": 200,
+     "fetched": 10,
+     "new_articles": 10,
+     "duplicates": 0,
+     "extracted": 10,
+     "started_at": "2026-11-28 09:51:02.493592"
+    },
+    {
+     "id": 345,
+     "status": "EMPTY",
+     "http_status": 304,
+     "fetched": 0,
+     "new_articles": 0,
+     "duplicates": 0,
+     "extracted": 0,
+     "started_at": "2026-11-28 09:51:41.085992"
+    }
+   ],
+   "api_visibility": {
+    "feed_api": {
+     "endpoint": "/api/v1/articles?pub_id=Pf008728016",
+     "total": 35,
+     "returned_ids": [
+      556,
+      557,
+      558,
+      2137,
+      559,
+      560,
+      561,
+      2138,
+      562,
+      2139
+     ],
+     "all_new_ids_present": true
+    },
+    "home": {
+     "selected_in_home": [],
+     "stats": {
+      "candidates": 346,
+      "selected": 0,
+      "rejected": 228,
+      "pending": 118,
+      "empty_reason": "没有达到 S/A 级门槛的信息",
+      "thresholds": {
+       "global_importance": 62.0,
+       "confidence": 0.5,
+       "completeness": 35.0,
+       "max_items": 10,
+       "per_publisher": 2,
+       "per_domain": 3
+      },
+      "candidates_in_window": 346,
+      "new_or_updated": 129,
+      "backfill_collected_today": 270,
+      "unknown_date": 108,
+      "future_date": 0
+     },
+     "note": "新文章已被采集并可在信息流接口读到；是否进「今日最重要变化」取决于价值判定（S/A + 门槛），不由信源本身决定"
+    }
+   },
+   "scheduler_due_now": false
+  }
+ ],
+ "onboarding_run": [],
+ "notes": [
+  "渠道状态：VERIFIED=可用 RSS/Atom 且能解析出条目；NEEDS_ADAPTER=主页可达但无 feed；ACCESS_RESTRICTED=401/402/403/429/451 或 SSRF 拦截；VERIFY_FAILED=连接/解析失败",
+  "订阅表示：subscriptions.collector='rss' + endpoint.adapter_hint='官方 RSS/Atom'，RSS 采集器不需要额外 adapter 行（与 Phase 1 既有 RSS 入口一致）",
+  "接口路径实测：POST /api/v1/research/sources/candidates/{id}/verify 返回 VERIFIED + verified_feeds；POST .../approve 走同一 onboard_candidate()（幂等，二次调用全 reused）",
+  "approve() 默认 subscribe=False（保留 v0.4「批准≠自动订阅」的产品规则，backend/tests/test_research_v040.py 有断言）；本文 4 个信源用 onboard_candidate(subscribe=True)/approve(..., subscribe=True) 完成 endpoint+订阅 的完整接入",
+  "scheduler_due_now=false 属正常：刚采过，需等 frequency_minutes（360/720）后才进到期队列",
+  "collection_state=EMPTY 表示采集成功但本轮无新条目（含 304 Not Modified / 全重复），不是失败；首次采集的新文章数与 job 记录见 collection_jobs"
+ ]
+}

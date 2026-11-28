@@ -88,6 +88,10 @@ class SearchTask(Base):
     started_at: Mapped[datetime | None] = mapped_column(DateTime)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime)
     next_run_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+    # v0.4.1 状态机
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    paused_at: Mapped[datetime | None] = mapped_column(DateTime)
+    last_heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime)
 
     __table_args__ = (Index("ix_task_status_priority", "status", "priority"),)
 
@@ -166,6 +170,8 @@ class SearchResult(Base):
     # ACCEPT / REJECT / SKIP
     reject_reason: Mapped[str | None] = mapped_column(String(200))
     article_id: Mapped[int | None] = mapped_column(Integer, index=True)
+    extraction_status: Mapped[str | None] = mapped_column(String(24))
+    failure_reason: Mapped[str | None] = mapped_column(String(300))
     extra: Mapped[dict | None] = mapped_column(JSON)
     fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
@@ -189,6 +195,9 @@ class ResearchGap(Base):
     resolved_by_article_id: Mapped[int | None] = mapped_column(Integer)
     resolution_note: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    resolution_detail: Mapped[str | None] = mapped_column(Text)
+    status_reason: Mapped[str | None] = mapped_column(String(400))
+    evidence_article_ids: Mapped[str | None] = mapped_column(Text)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     __table_args__ = (Index("ix_gap_event_status", "event_id", "status"),)
@@ -201,6 +210,12 @@ class EvidenceDiscovery(Base):
     task_id: Mapped[str | None] = mapped_column(String(32), index=True)
     article_id: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
     event_id: Mapped[str | None] = mapped_column(String(24), index=True)
+    evidence_class: Mapped[str | None] = mapped_column(String(28))
+    claim_id: Mapped[str | None] = mapped_column(String(32))
+    snippet: Mapped[str | None] = mapped_column(Text)
+    independent_group: Mapped[str | None] = mapped_column(String(64))
+    contribution_note: Mapped[str | None] = mapped_column(String(600))
+    judged_by: Mapped[str | None] = mapped_column(String(24))
     discovery_type: Mapped[str] = mapped_column(String(28), default="NEW_EVIDENCE")
     # PRIMARY_SOURCE / NEW_EVIDENCE / INDEPENDENT_EVIDENCE / CORRECTION / CONFLICT / FOLLOWUP
     independence_group: Mapped[str | None] = mapped_column(String(64), index=True)

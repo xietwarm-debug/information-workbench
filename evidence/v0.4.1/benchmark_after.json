@@ -1,0 +1,823 @@
+{
+ "schema": "clustering_benchmark/v0.4",
+ "generated_at": "2026-11-28T09:46:40.561642+00:00",
+ "run_label": "v0.4.1-after",
+ "comparability": {
+  "clustering_version": "2026-11-28.2",
+  "eval_db_path": "evidence\\v0.4.1\\evalA_after.db",
+  "eval_db_sha1": "20d0b1eb13385ee422b29e7c2e523e595882f3a3",
+  "eval_db_bytes": 65687552,
+  "reference_path": "evidence\\v0.3\\reference_events.json",
+  "reference_sha1": "a689d8eb1ed17033e04858444b6d2fcc64b7f946",
+  "model": null,
+  "order": "published_at DESC（模拟真实到达顺序）",
+  "rulebook": "v0.4（本脚本 scripts/v3_eval.py 定义的口径）",
+  "note": "任意两轮只要 reference_sha1 相同且口径同一，即可直接比较；eval_db_sha1 相同表示同一快照（数字必然相同，可用作自检）"
+ },
+ "conditions": {
+  "mode": "reuse-snapshot（只重算口径，不重跑聚类）"
+ },
+ "reference": {
+  "articles": 335,
+  "multi_article_groups": 9,
+  "grouped_articles": 41,
+  "singleton_articles": 294,
+  "hard_negatives": 54,
+  "gold_clusters_total": 303
+ },
+ "predicted": {
+  "events_created": 315,
+  "articles_clustered": 324,
+  "articles_unclustered": 11,
+  "unclustered_article_ids": [
+   151,
+   217,
+   359,
+   414,
+   558,
+   679,
+   1016,
+   1458,
+   1481,
+   1482,
+   1490
+  ],
+  "relation_type_counts": {
+   "PRIMARY": 318,
+   "SUPPORTING": 6
+  },
+  "pred_cluster_size_distribution": {
+   "1": 306,
+   "2": 9
+  },
+  "credits_cluster_jobs": 10.66,
+  "credits_ai_usage_logs": 96.5
+ },
+ "coverage": {
+  "eval_articles": 335,
+  "articles_with_prediction": 324,
+  "prediction_coverage": 0.9672,
+  "articles_with_decision": 324,
+  "decision_coverage": 0.9672,
+  "note": "所有指标的 coverage 字段都按 参与计算文章数/335 计算"
+ },
+ "method": {
+  "bcubed": "全 335 篇逐篇计算后算术平均。gold 簇：有 gold 组的取组号；gold 单例取自身独立簇（大小 1）。pred 簇：进 event_articles 的取 event_id；未聚类文章记为自身单篇簇（pred 大小 1）。precision_i=|pred_cluster(i)∩gold_cluster(i)|/|pred_cluster(i)|，recall_i=|pred_cluster(i)∩gold_cluster(i)|/|gold_cluster(i)|。因此 gold 落单文章若被并进 k 篇簇，则 precision=1/k、recall=1/1=1.0；若它保持独立则 precision=recall=1.0。v0.3 只统计'有 gold 组且有 pred'的文章（排除全部 294 个单例），故精确率恒为 1.0；v0.4 把单例的错误合并计入精确率，精确率必然下降。",
+  "same_event_pairwise": "对 C(335,2)=55945 个文章对计算。gold 正对=同 gold 组（单例不产生正对），共 162；pred 正对=同一 event_id，共 18。P=TP/|pred对|，R=TP/|gold对|，F1=2TP/(|pred对|+|gold对|)。9 篇未聚类文章无法构成预测对，已从'可比较对'中排除并单独报数；它们全是 gold 单例，不影响 recall 分母。",
+  "update_detection": "分母=162 个 gold 同事件对；对每个对取'后到文章'的 clustering_jobs.decision，'后到'按 published_at DESC 的到达序判定（与 v0.3 聚类顺序一致，不是按 article_id）。v0.4 只认 EVENT_UPDATE 或 DUPLICATE 为命中；SAME_EVENT 不再算作进展识别成功（v0.3 把它计入，虚增命中）。另给 same_event_or_update 作为v0.3 旧口径对齐参考，以及去掉'同一判定被多对重复计入'的文章级口径。",
+  "wrong_merges": "取 pred 正对中不属于 gold 正对的边，按 gold 归属分三类计数，并给例子。旧判据 `(ga or gb) and ga != gb` 会在两侧都是 gold 单例时返回假而完全漏计——本快照里 14 个错误合并全部属于这一类。",
+  "article_count_vs_sources": "多篇文章（article_count>=2）与多独立来源（independent_source_count>=2）是两个不同指标：前者只说明同一事件挂了多篇，若都来自同一 pub_id 则只是同源重复，不构成互证。两者都用本脚本从 event_articles + articles.pub_id 重算，并与快照里存储值交叉校验。"
+ },
+ "metrics": {
+  "bcubed": {
+   "n_articles": 335,
+   "coverage_articles": 335,
+   "precision": {
+    "value": 0.9851,
+    "numerator": 330.0,
+    "denominator": 335,
+    "unit": "article",
+    "coverage": 1.0,
+    "articles_involved": 335,
+    "eval_articles": 335,
+    "note": "逐篇 precision=1/pred簇大小 的平均；分子为逐篇比值之和"
+   },
+   "recall": {
+    "value": 0.9139,
+    "numerator": 306.1667,
+    "denominator": 335,
+    "unit": "article",
+    "coverage": 1.0,
+    "articles_involved": 335,
+    "eval_articles": 335,
+    "note": "逐篇 recall=1/gold簇大小 的平均；分子为逐篇比值之和"
+   },
+   "f1": {
+    "value": 0.9482,
+    "numerator": 202070.0002,
+    "denominator": 213115.833445,
+    "unit": "article",
+    "coverage": 1.0,
+    "articles_involved": 335,
+    "eval_articles": 335,
+    "note": "F1=2PR/(P+R)；分子=2*Σp*Σr，分母=n*(Σp+Σr)"
+   },
+   "grouped_only_diagnostic": {
+    "n_articles": 41,
+    "precision": 1.0,
+    "recall": 0.2967,
+    "f1": 0.4577,
+    "note": "仅 41 篇 gold 多篇组文章；v0.3 旧口径的 B-cubed 等价于此子集（294 单例被排除）"
+   },
+   "exclude_unclustered_sensitivity": {
+    "n_articles": 324,
+    "precision": 0.9846,
+    "recall": 0.911,
+    "f1": 0.9464,
+    "note": "剔除未聚类文章后的敏感性对照（未聚类文章按自身单篇簇计入正式口径）"
+   },
+   "precision_value_distribution": {
+    "0.5": 10,
+    "1.0": 325
+   },
+   "recall_value_distribution": {
+    "0.0625": 16,
+    "0.125": 8,
+    "0.25": 2,
+    "0.3333": 1,
+    "0.5": 8,
+    "0.6667": 2,
+    "1.0": 298
+   }
+  },
+  "same_event_pairwise": {
+   "precision": {
+    "value": 0.4444,
+    "numerator": 4,
+    "denominator": 9,
+    "unit": "pair",
+    "coverage": 0.1522,
+    "articles_involved": 51,
+    "eval_articles": 335,
+    "tp": 4,
+    "predicted_positive_pairs": 9
+   },
+   "recall": {
+    "value": 0.0247,
+    "numerator": 4,
+    "denominator": 162,
+    "unit": "pair",
+    "coverage": 0.1522,
+    "articles_involved": 51,
+    "eval_articles": 335,
+    "tp": 4,
+    "gold_positive_pairs": 162
+   },
+   "f1": {
+    "value": 0.0468,
+    "numerator": 8,
+    "denominator": 171,
+    "unit": "pair",
+    "coverage": 0.1522,
+    "articles_involved": 51,
+    "eval_articles": 335,
+    "note": "F1=2TP/(|pred_pairs|+|gold_pairs|)"
+   },
+   "pair_space": {
+    "all_pairs_C335_2": 55945,
+    "comparable_pairs_both_predicted": 52326,
+    "pairs_excluded_no_prediction": 3619,
+    "gold_positive_pairs": 162,
+    "predicted_positive_pairs": 9,
+    "tp": 4,
+    "fp": 5,
+    "fn": 158,
+    "note": "分母写明：全对空间 C(335,2)=55945；实际可比较对=52326（9 篇未聚类文章无法构成预测对，已从可比较对中排除，但它们全部是 gold 单例，不影响 gold 正对）"
+   }
+  },
+  "update_detection_group": {
+   "update_detection": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 162,
+    "unit": "pair",
+    "coverage": 0.1224,
+    "articles_involved": 41,
+    "eval_articles": 335,
+    "detail": {
+     "EVENT_UPDATE": 0,
+     "DUPLICATE": 0
+    },
+    "rule": "只认 EVENT_UPDATE / DUPLICATE；SAME_EVENT 不再算成功（v0.3 缺陷 3）",
+    "misses": [
+     {
+      "a": 617,
+      "b": 63,
+      "decision": "UNRELATED"
+     },
+     {
+      "a": 89,
+      "b": 90,
+      "decision": "UNRELATED"
+     },
+     {
+      "a": 89,
+      "b": 91,
+      "decision": "UNRELATED"
+     },
+     {
+      "a": 89,
+      "b": 93,
+      "decision": "RELATED_EVENT"
+     },
+     {
+      "a": 89,
+      "b": 94,
+      "decision": "SAME_TOPIC_ONLY"
+     },
+     {
+      "a": 89,
+      "b": 95,
+      "decision": "SAME_TOPIC_ONLY"
+     },
+     {
+      "a": 89,
+      "b": 96,
+      "decision": "UNRELATED"
+     },
+     {
+      "a": 89,
+      "b": 97,
+      "decision": "UNRELATED"
+     },
+     {
+      "a": 89,
+      "b": 98,
+      "decision": "RELATED_EVENT"
+     },
+     {
+      "a": 89,
+      "b": 99,
+      "decision": "SAME_TOPIC_ONLY"
+     }
+    ],
+    "note": "分母=162 个 gold 同事件对（与 v0.3 的 162 对齐，可直接比）"
+   },
+   "same_event_or_update": {
+    "value": 0.037,
+    "numerator": 6,
+    "denominator": 162,
+    "unit": "pair",
+    "coverage": 0.1224,
+    "articles_involved": 41,
+    "eval_articles": 335,
+    "detail": {
+     "SAME_EVENT": 6,
+     "EVENT_UPDATE": 0,
+     "DUPLICATE": 0
+    },
+    "note": "参考值：v0.3 的 update_detection 实际就是这个口径（SAME_EVENT 也计成功）"
+   },
+   "article_level": {
+    "update_detection": {
+     "value": 0.0,
+     "numerator": 0,
+     "denominator": 32,
+     "unit": "article",
+     "coverage": 0.1224,
+     "articles_involved": 41,
+     "eval_articles": 335,
+     "note": "同一篇后到文章的判定在多个对里会被重复计入，故另给文章级口径"
+    },
+    "same_event_or_update": {
+     "value": 0.125,
+     "numerator": 4,
+     "denominator": 32,
+     "unit": "article",
+     "coverage": 0.1224,
+     "articles_involved": 41,
+     "eval_articles": 335
+    },
+    "denominator_note": "分母=32 篇'后到文章'（41 篇 gold 组文章里每组第一篇之外的文章）"
+   }
+  },
+  "wrong_merges": {
+   "total_predicted_pairs_false": 5,
+   "total": 5,
+   "merge_two_gold_groups": {
+    "count": 0,
+    "examples": [],
+    "meaning": "两个不同 gold 组被判为同一事件（最严重的语义错误）"
+   },
+   "merge_group_with_singleton": {
+    "count": 0,
+    "examples": [],
+    "meaning": "gold 组里的一篇把一篇 gold 单例吸收进同一事件"
+   },
+   "merge_two_singletons": {
+    "count": 5,
+    "examples": [
+     {
+      "a": 567,
+      "b": 570,
+      "gold_a": null,
+      "gold_b": null,
+      "pred_event": "EVe78cca4875827fd93a",
+      "a_title": "Announcing the 2026 PSF Board Election Results!",
+      "b_title": "The 2026 PSF Board Election is Open!",
+      "a_pub": "Pf008728016",
+      "b_pub": "Pf008728016",
+      "gold_cluster_sizes": [
+       1,
+       1
+      ]
+     },
+     {
+      "a": 355,
+      "b": 1470,
+      "gold_a": null,
+      "gold_b": null,
+      "pred_event": "EVbd036b9709df4ad712",
+      "a_title": "GPT-6展现内在蛋白质设计能力",
+      "b_title": "OpenAI称GPT-6可设计蛋白质，医疗AI专家仍有优势",
+      "a_pub": "P4367ac77fb",
+      "b_pub": "P0ea610574b",
+      "gold_cluster_sizes": [
+       1,
+       1
+      ]
+     },
+     {
+      "a": 1400,
+      "b": 1420,
+      "gold_a": null,
+      "gold_b": null,
+      "pred_event": "EVa7a27df794c844a712",
+      "a_title": "法国中央-卢瓦尔河谷大区EPCI边界GeoJSON数据集",
+      "b_title": "法国中央-卢瓦尔河谷大区各省GeoJSON边界数据集",
+      "a_pub": "P5e5a44b285",
+      "b_pub": "P5e5a44b285",
+      "gold_cluster_sizes": [
+       1,
+       1
+      ]
+     },
+     {
+      "a": 1467,
+      "b": 1468,
+      "gold_a": null,
+      "gold_b": null,
+      "pred_event": "EV7a9bfdbb32ab5e2296",
+      "a_title": "World Women in Steel (WWIS)",
+      "b_title": "World Women in Steel (WWIS) Fireside Chats",
+      "a_pub": "Pa353b695ce",
+      "b_pub": "Pa353b695ce",
+      "gold_cluster_sizes": [
+       1,
+       1
+      ]
+     },
+     {
+      "a": 1216,
+      "b": 1217,
+      "gold_a": null,
+      "gold_b": null,
+      "pred_event": "EV34504eae69624d8575",
+      "a_title": "Thelypteris palustris Schott",
+      "b_title": "Thelypteris Schmidel",
+      "a_pub": "P053fcf3eae",
+      "b_pub": "P053fcf3eae",
+      "gold_cluster_sizes": [
+       1,
+       1
+      ]
+     }
+    ],
+    "meaning": "两个 gold 单例被并成同一事件（v0.3 旧口径 `(ga or gb) and ga != gb` 完全漏计）"
+   },
+   "old_rule_count": 0,
+   "old_rule_note": "old_rule_count 是 v0.3 旧判据在同一快照上的计数，用于说明漏计规模"
+  },
+  "article_count_vs_sources": {
+   "events_total": 315,
+   "events_article_count_ge2": {
+    "count": 9,
+    "value": 0.0286,
+    "denominator": 315
+   },
+   "events_independent_source_ge2": {
+    "count": 4,
+    "value": 0.0127,
+    "denominator": 315
+   },
+   "events_multi_article_single_source": {
+    "count": 5,
+    "denominator": 9,
+    "value": 0.5556,
+    "meaning": "多篇文章但只有 1 个独立来源——只是同源重复，不构成多源互证"
+   },
+   "events_multi_article_multi_source": {
+    "count": 4
+   },
+   "multi_article_to_multi_source_rate": {
+    "value": 0.4444,
+    "numerator": 4,
+    "denominator": 9,
+    "note": "多篇文章事件中真正达到 >=2 独立来源的比例"
+   },
+   "independent_source_count_distribution": {
+    "1": 311,
+    "2": 4
+   },
+   "gold_side": {
+    "gold_multi_article_groups": 9,
+    "gold_groups_with_ge2_sources": 5,
+    "gold_groups_single_source": 4,
+    "per_group": [
+     {
+      "group_id": "G001",
+      "article_count": 16,
+      "independent_source_count": 1
+     },
+     {
+      "group_id": "G002",
+      "article_count": 8,
+      "independent_source_count": 1
+     },
+     {
+      "group_id": "G003",
+      "article_count": 3,
+      "independent_source_count": 1
+     },
+     {
+      "group_id": "G004",
+      "article_count": 4,
+      "independent_source_count": 2
+     },
+     {
+      "group_id": "G005",
+      "article_count": 2,
+      "independent_source_count": 1
+     },
+     {
+      "group_id": "G006",
+      "article_count": 2,
+      "independent_source_count": 2
+     },
+     {
+      "group_id": "G007",
+      "article_count": 2,
+      "independent_source_count": 2
+     },
+     {
+      "group_id": "G008",
+      "article_count": 2,
+      "independent_source_count": 2
+     },
+     {
+      "group_id": "G009",
+      "article_count": 2,
+      "independent_source_count": 2
+     }
+    ],
+    "note": "标注侧同样只有 5/9 组真正多来源"
+   },
+   "source_independence_rule": "independent_source_count = 该事件内文章 pub_id 去重数（与 backend/app/events/cluster.py 聚合口径一致）；快照里 publisher_domain 列为空，不采用域名去重",
+   "stored_vs_recomputed_mismatch": [
+    {
+     "event_id": "EVf30f1b539f3f2fe5e1",
+     "articles": 2,
+     "sources": 2,
+     "stored_article_count": 2,
+     "stored_independent_source_count": 1
+    },
+    {
+     "event_id": "EV0ced48a2c563fdb64d",
+     "articles": 2,
+     "sources": 1,
+     "stored_article_count": 2,
+     "stored_independent_source_count": 2
+    },
+    {
+     "event_id": "EVe78cca4875827fd93a",
+     "articles": 2,
+     "sources": 1,
+     "stored_article_count": 2,
+     "stored_independent_source_count": 2
+    },
+    {
+     "event_id": "EV34504eae69624d8575",
+     "articles": 2,
+     "sources": 1,
+     "stored_article_count": 2,
+     "stored_independent_source_count": 2
+    },
+    {
+     "event_id": "EVa7a27df794c844a712",
+     "articles": 2,
+     "sources": 1,
+     "stored_article_count": 2,
+     "stored_independent_source_count": 2
+    },
+    {
+     "event_id": "EV7a9bfdbb32ab5e2296",
+     "articles": 2,
+     "sources": 1,
+     "stored_article_count": 2,
+     "stored_independent_source_count": 2
+    }
+   ],
+   "stored_vs_recomputed_mismatch_count": 6,
+   "multi_article_events_detail": [
+    {
+     "event_id": "EVe07ed4e13e7c7f6ed1",
+     "article_ids": [
+      134,
+      162
+     ],
+     "article_count": 2,
+     "independent_source_count": 2,
+     "pub_ids": [
+      "P053fcf3eae",
+      "P1b3cc23a31"
+     ],
+     "gold_groups": [
+      "G007"
+     ]
+    },
+    {
+     "event_id": "EVf30f1b539f3f2fe5e1",
+     "article_ids": [
+      146,
+      175
+     ],
+     "article_count": 2,
+     "independent_source_count": 2,
+     "pub_ids": [
+      "P053fcf3eae",
+      "P1b3cc23a31"
+     ],
+     "gold_groups": [
+      "G006"
+     ]
+    },
+    {
+     "event_id": "EVbd036b9709df4ad712",
+     "article_ids": [
+      355,
+      1470
+     ],
+     "article_count": 2,
+     "independent_source_count": 2,
+     "pub_ids": [
+      "P0ea610574b",
+      "P4367ac77fb"
+     ],
+     "gold_groups": [
+      "SINGLETON"
+     ]
+    },
+    {
+     "event_id": "EVf6de78f428f6575d8c",
+     "article_ids": [
+      844,
+      974
+     ],
+     "article_count": 2,
+     "independent_source_count": 2,
+     "pub_ids": [
+      "P097a42f246",
+      "P1b306bc2fa"
+     ],
+     "gold_groups": [
+      "G004"
+     ]
+    },
+    {
+     "event_id": "EV0ced48a2c563fdb64d",
+     "article_ids": [
+      249,
+      250
+     ],
+     "article_count": 2,
+     "independent_source_count": 1,
+     "pub_ids": [
+      "P169d5a8b25"
+     ],
+     "gold_groups": [
+      "G003"
+     ]
+    },
+    {
+     "event_id": "EVe78cca4875827fd93a",
+     "article_ids": [
+      567,
+      570
+     ],
+     "article_count": 2,
+     "independent_source_count": 1,
+     "pub_ids": [
+      "Pf008728016"
+     ],
+     "gold_groups": [
+      "SINGLETON"
+     ]
+    },
+    {
+     "event_id": "EV34504eae69624d8575",
+     "article_ids": [
+      1216,
+      1217
+     ],
+     "article_count": 2,
+     "independent_source_count": 1,
+     "pub_ids": [
+      "P053fcf3eae"
+     ],
+     "gold_groups": [
+      "SINGLETON"
+     ]
+    },
+    {
+     "event_id": "EVa7a27df794c844a712",
+     "article_ids": [
+      1400,
+      1420
+     ],
+     "article_count": 2,
+     "independent_source_count": 1,
+     "pub_ids": [
+      "P5e5a44b285"
+     ],
+     "gold_groups": [
+      "SINGLETON"
+     ]
+    },
+    {
+     "event_id": "EV7a9bfdbb32ab5e2296",
+     "article_ids": [
+      1467,
+      1468
+     ],
+     "article_count": 2,
+     "independent_source_count": 1,
+     "pub_ids": [
+      "Pa353b695ce"
+     ],
+     "gold_groups": [
+      "SINGLETON"
+     ]
+    }
+   ]
+  },
+  "candidate_recall": {
+   "value": 0.2654,
+   "numerator": 43,
+   "denominator": 162,
+   "unit": "pair",
+   "coverage": 0.1224,
+   "articles_involved": 41,
+   "eval_articles": 335,
+   "misses": [
+    {
+     "a": 89,
+     "b": 90,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "UNRELATED"
+    },
+    {
+     "a": 89,
+     "b": 91,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "UNRELATED"
+    },
+    {
+     "a": 89,
+     "b": 95,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "SAME_TOPIC_ONLY"
+    },
+    {
+     "a": 89,
+     "b": 96,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "UNRELATED"
+    },
+    {
+     "a": 89,
+     "b": 97,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "UNRELATED"
+    },
+    {
+     "a": 89,
+     "b": 98,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "RELATED_EVENT"
+    },
+    {
+     "a": 89,
+     "b": 99,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "SAME_TOPIC_ONLY"
+    },
+    {
+     "a": 89,
+     "b": 100,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "SAME_TOPIC_ONLY"
+    },
+    {
+     "a": 89,
+     "b": 101,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "SAME_TOPIC_ONLY"
+    },
+    {
+     "a": 89,
+     "b": 102,
+     "a_event": "EV7543685bd63f1e493c",
+     "b_decision": "SAME_TOPIC_ONLY"
+    }
+   ],
+   "target": 0.95
+  },
+  "timeline_accuracy": {
+   "value": 1.0,
+   "numerator": 16,
+   "denominator": 16,
+   "unit": "event",
+   "coverage": 0.0507,
+   "articles_involved": 17,
+   "eval_articles": 335,
+   "bad": [],
+   "target": 1.0
+  },
+  "evidence_coverage": {
+   "value": null,
+   "numerator": 0,
+   "denominator": 0,
+   "unit": "claim",
+   "coverage": 0.0,
+   "articles_involved": 0,
+   "eval_articles": 335,
+   "target": 1.0,
+   "note": "分母 0 说明该快照没有 event_claims（断言层未产出），非 0 分"
+  }
+ },
+ "headline": {
+  "bcubed_precision": 0.9851,
+  "bcubed_recall": 0.9139,
+  "bcubed_f1": 0.9482,
+  "pairwise_precision": 0.4444,
+  "pairwise_recall": 0.0247,
+  "pairwise_f1": 0.0468,
+  "wrong_merges_total": 5,
+  "update_detection": 0.0,
+  "same_event_or_update": 0.037,
+  "events_multi_article": 9,
+  "events_multi_source": 4,
+  "events_multi_article_single_source": 5
+ },
+ "legacy_v03_report": {
+  "available": true,
+  "source": "evidence/v0.3/clustering_benchmark.json（v0.3 旧口径原报告，同一快照）",
+  "same_snapshot_expected": true,
+  "table": {
+   "bcubed_precision": {
+    "v03_value": 1.0,
+    "v04_value": 0.9851,
+    "delta": -0.0149,
+    "why": "旧口径只在 41 篇 gold 组文章上算（294 单例被排除），而错并的 14 对全是两个 gold 单例 → 精确率恒等于 1.0；v0.4 把单例纳入分母后，28 篇文章 precision=0.5"
+   },
+   "bcubed_recall": {
+    "v03_value": 0.2967,
+    "v04_value": 0.9139,
+    "delta": 0.6172,
+    "why": "294 个 gold 单例的 recall 恒为 1.0 进入分母（它们要么独立、要么被并进簇也是 recall=1.0），把整体召回从 0.2967 抬到 0.9139；41 篇 gold 组子集仍是 0.2967（见 grouped_only_diagnostic）"
+   },
+   "bcubed_f1": {
+    "v03_value": 0.4577,
+    "v04_value": 0.9482,
+    "delta": 0.4905,
+    "why": "P/R 口径同时变化后的合成值，不可与旧值直接比较"
+   },
+   "pairwise_precision": {
+    "v03_value": 0.2222,
+    "v04_value": 0.4444,
+    "delta": 0.2222,
+    "why": "口径未变（分子分母都只涉及预测对），数值一致"
+   },
+   "pairwise_recall": {
+    "v03_value": 0.0247,
+    "v04_value": 0.0247,
+    "delta": 0.0,
+    "why": "口径未变，数值一致"
+   },
+   "pairwise_f1": {
+    "v03_value": 0.0444,
+    "v04_value": 0.0468,
+    "delta": 0.0024,
+    "why": "口径未变，数值一致"
+   },
+   "wrong_merges_total": {
+    "v03_value": 0,
+    "v04_value": 5,
+    "delta": 5,
+    "why": "旧判据 `(ga or gb) and ga != gb` 在两侧都是 gold 单例时返回假，14 个错误合并被完全漏计（旧报 0）"
+   },
+   "update_detection": {
+    "v03_value": 0.0432,
+    "v04_value": 0.0,
+    "delta": -0.0432,
+    "why": "旧口径把 SAME_EVENT 也算成功命中；v0.4 只认 EVENT_UPDATE/DUPLICATE。旧值与 v0.4 的 same_event_or_update 口径等价"
+   },
+   "candidate_recall": {
+    "v03_value": 0.7222,
+    "v04_value": 0.2654,
+    "delta": -0.4568,
+    "why": "口径未变（仅补齐分母/覆盖率），数值一致"
+   }
+  }
+ }
+}

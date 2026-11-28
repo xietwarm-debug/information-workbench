@@ -215,6 +215,12 @@ class Article(Base):
     target_event_id: Mapped[str | None] = mapped_column(String(24), index=True)
     evidence_gap_id: Mapped[str | None] = mapped_column(String(32))
     search_discovered_at: Mapped[datetime | None] = mapped_column(DateTime)
+    # ---- v0.4.1：搜索→文章→证据链路状态
+    search_result_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    published_at_source: Mapped[str | None] = mapped_column(String(24))
+    published_at_note: Mapped[str | None] = mapped_column(String(200))
+    acquisition_pipeline_state: Mapped[str | None] = mapped_column(String(24))
+    pipeline_state_note: Mapped[str | None] = mapped_column(String(300))
     # ---- v0.4：证据独立性（同一原始材料只算一个独立来源）
     source_identity: Mapped[str | None] = mapped_column(String(64), index=True)
     source_identity_kind: Mapped[str | None] = mapped_column(String(24))

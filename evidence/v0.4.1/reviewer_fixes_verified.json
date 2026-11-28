@@ -1,0 +1,38 @@
+{
+ "second_scheduler": {
+  "running": false,
+  "reason": "另一个进程已持有调度器锁（{'pid': 39564, 'started_at': '2026-11-28T11:10:42.797614+00:00', 'port': 8077}）",
+  "jobs": 0
+ },
+ "timeline": {
+  "before": 0,
+  "after": 1,
+  "write_result": {
+   "written": true,
+   "update_id": 4,
+   "note": "已写入实质进展（id=4）"
+  },
+  "latest_row": {
+   "id": 4,
+   "update_type": "NEW_EVIDENCE",
+   "is_material": 1,
+   "is_backfill": 0,
+   "t": "同题技术介绍，有具体数字但非官方独立来源，未补关键缺口",
+   "source_article_id": 2242
+  }
+ },
+ "completed_with_zero_queries": [
+  {
+   "task_id": "RT0f7cb862ae26398b4e",
+   "status": "COMPLETED",
+   "queries_used": 0
+  }
+ ],
+ "cost": {
+  "tasks_total": 34.03,
+  "ledger_total": 12.45,
+  "gap": 21.58,
+  "unconfirmed_rows": 244,
+  "note": "差额来自 v0.4.1 之前的历史任务（未经台账路径）；新任务已逐笔结算"
+ }
+}

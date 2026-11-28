@@ -15,7 +15,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-CLUSTER_VERSION = "2026-11-28.1"
+CLUSTER_VERSION = "2026-11-28.2"   # v0.4.1：版本/周期硬边界 + 发布机构不计入主体重合
 
 # ---------------------------------------------------------------- 事件类型
 EVENT_TYPES = {
@@ -84,7 +84,14 @@ _STRONG_RULES = [
 ]
 
 _TITLE_VERB_RULES = [
-    ("FINANCE_RESULTS", r"(财报|业绩|营收|净利润|earnings|revenue|quarterly results|guidance)"),
+    # v0.4.1 修复：原先裸 `guidance` 会把 GOV.UK/MoD 的 Guidance 类页面（统计说明、道路安全说明、
+    # 国防新闻标题里的 "operational guidance"）全判成"财报与业绩"，实测 7 篇 FINANCE_RESULTS 里
+    # 6 篇是误判（238/240/248/252/617/844）。改成只在"财务语境"下才算 guidedance。
+    ("FINANCE_RESULTS", r"(财报|业绩|营收|净利润|earnings|revenue|quarterly results|"
+                        r"(?:full[- ]year|fiscal[- ]year|earnings|revenue|profit|financial|"
+                        r"quarterly)[^,，。;]{0,40}guidance|"
+                        r"guidance[^,，。;]{0,30}(?:earnings|revenue|profit|fiscal|"
+                        r"full[- ]year|quarterly))"),
     ("BUSINESS_DEAL", r"(收购|并购|融资|投资|合作|合资|acquisition|merger|funding|invests|"
                        r"partnership|joint venture)"),
     ("PRODUCT_RELEASE", r"(发布|推出|上线|开源|generally available|launch|unveil|introduc|"

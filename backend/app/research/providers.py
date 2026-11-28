@@ -1630,6 +1630,111 @@ def fetch_page(url: str, timeout: int | None = None, max_bytes: int = 5_000_000,
 
 
 # --------------------------------------------------------------------------
+# fetch_html：**原始 HTML** 抓取（不做正文抽取）
+# --------------------------------------------------------------------------
+# 用途：信源验证必须看到原始 HTML（<link rel="alternate"> / <a href> 等），
+#       fetch_page() 返回的是 trafilatura 抽取后的**正文文本**，标签已被剥离，
+#       在上面用正则找 RSS 链接永远找不到（v0.4.1 审计发现的根因）。
+FEED_CONTENT_TYPES = ("application/rss+xml", "application/atom+xml",
+                      "application/rdf+xml", "application/xml", "text/xml",
+                      "application/feed+json", "application/json")
+HTML_MAX_BYTES = 2_000_000
+
+
+def fetch_html(url: str, timeout: int = 20, max_bytes: int = HTML_MAX_BYTES,
+               max_redirects: int = 4) -> dict:
+    """用 httpx 取**原始 HTML/XML 字节**并解码成文本。
+
+    安全约束与 fetch_page 一致（复用 check_url_allowed，逐跳校验）：
+      · 只允许 http/https，拒绝内网/回环/链路本地/内网域名（含 DNS 解析结果）；
+      · 超时 20s，大小上限 2MB，最多 4 次重定向；
+      · 浏览器 UA（政府站点普遍拒绝非浏览器 UA）；
+      · **永不抛异常**，返回结构固定。
+    """
+    result = {"ok": False, "url": url, "final_url": url, "status": 0,
+              "content_type": "", "html": "", "bytes": 0, "encoding": "",
+              "redirects": [], "error": None}
+    try:
+        import httpx
+    except Exception as e:                                   # noqa: BLE001
+        result["error"] = "httpx 不可用：%s" % e
+        return result
+    try:
+        current = url
+        deadline = time.time() + max(timeout, 1) * 3
+        headers = {
+            "User-Agent": BROWSER_UA,
+            "Accept": ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+                       "application/rss+xml;q=0.8,*/*;q=0.5"),
+            "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8",
+        }
+        with httpx.Client(follow_redirects=False, timeout=timeout,
+                           headers=headers, trust_env=False) as client:
+            for _hop in range(max_redirects + 1):
+                if time.time() > deadline:
+                    result["error"] = "TIMEOUT: 重定向总耗时超预算"
+                    return result
+                allowed, why = check_url_allowed(current)      # 每一跳都校验 SSRF
+                if not allowed:
+                    result.update(final_url=current,
+                                  error="BLOCKED: " + why)
+                    return result
+                _note_http(current)
+                try:
+                    with client.stream("GET", current) as resp:
+                        status = int(resp.status_code)
+                        ctype = (resp.headers.get("content-type") or "").lower()
+                        if status in (301, 302, 303, 307, 308):
+                            loc = resp.headers.get("location")
+                            if not loc:
+                                result.update(status=status, final_url=current,
+                                              error="HTTP %s 重定向但无 Location" % status)
+                                return result
+                            nxt = urllib.parse.urljoin(current, loc)
+                            result["redirects"].append({"from": current, "to": nxt,
+                                                        "status": status})
+                            current = nxt
+                            continue
+                        chunks, total = [], 0
+                        for chunk in resp.iter_bytes(65536):
+                            total += len(chunk)
+                            if total > max_bytes:
+                                result.update(ok=False, status=status, final_url=current,
+                                              content_type=ctype, bytes=total,
+                                              error="TOO_LARGE: 超过 %d 字节上限" % max_bytes)
+                                return result
+                            chunks.append(chunk)
+                        body = b"".join(chunks)
+                        enc = "utf-8"
+                        m = re.search(r"charset=([\w\-]+)", ctype)
+                        if m:
+                            enc = m.group(1)
+                        if not m:
+                            m2 = re.search(rb'charset=["\']?([\w\-]+)', body[:2048], re.I)
+                            if m2:
+                                enc = m2.group(1).decode("ascii", "ignore")
+                        try:
+                            html = body.decode(enc, errors="replace")
+                        except LookupError:
+                            enc, html = "utf-8", body.decode("utf-8", errors="replace")
+                        result.update(final_url=current, status=status, content_type=ctype,
+                                      html=html, bytes=len(body), encoding=enc,
+                                      ok=(200 <= status < 400 and bool(html)),
+                                      error=None if 200 <= status < 400
+                                      else "HTTP %s" % status)
+                        return result
+                except Exception as e:                          # noqa: BLE001
+                    result.update(final_url=current,
+                                  error="%s: %s" % (type(e).__name__, str(e)[:200]))
+                    return result
+        result.update(final_url=current, error="TOO_MANY_REDIRECTS")
+        return result
+    except Exception as e:                                      # noqa: BLE001
+        result["error"] = "%s: %s" % (type(e).__name__, str(e)[:200])
+        return result
+
+
+# --------------------------------------------------------------------------
 # 搜索路由：合并 / 去重 / 限速 / 配额 / 冷却 / 缓存 / 降级
 # --------------------------------------------------------------------------
 @dataclass

@@ -1,0 +1,767 @@
+{
+ "label": "政策法规（要求官方域名来源）",
+ "why_selected": "任务书指定：政策法规类，且必须存在官方原文入口",
+ "event_id": "EV7280a7a649709b9b95",
+ "event_type": "POLICY",
+ "title": "FCA：更智慧监管需权衡取舍，拟年减负逾3.3亿英镑",
+ "articles_before": 1,
+ "sources_before": 1,
+ "before": {
+  "event": {
+   "event_id": "EV7280a7a649709b9b95",
+   "title_zh": "FCA：更智慧监管需权衡取舍，拟年减负逾3.3亿英镑",
+   "summary": "FCA年度经济学会议讨论金融监管的成本收益与比例原则，称相关措施预计每年净减企业行政负担逾3.3亿英镑。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 52.1
+  },
+  "articles": [
+   {
+    "article_id": 56,
+    "title": "Smarter regulation means understanding the trade-offs",
+    "published_at": null,
+    "source_identity": "URL:fca.org.uk:11e796c861b7104d",
+    "relation_type": "PRIMARY",
+    "publisher": "Financial Conduct Authority"
+   }
+  ],
+  "claims": [],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 6,
+  "created": 6,
+  "updated": 0
+ },
+ "task_id": "RT41b080a3a969b83ba2",
+ "run": {
+  "final_status": "COMPLETED",
+  "iterations": 1,
+  "queries": 5,
+  "pages": 3,
+  "articles": 3,
+  "evidence": 0,
+  "cost": 0.98,
+  "status_sequence": [
+   "PENDING",
+   "RUNNING",
+   "COMPLETED"
+  ],
+  "waited_s": 140
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "FCA 3.3亿英镑",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 7
+   },
+   {
+    "query": "FCA 年度经济会议",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 2
+   },
+   {
+    "query": "FCA 监管减负",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 7
+   },
+   {
+    "query": "FCA £330m burden",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 6
+   },
+   {
+    "query": "FCA regulation costs",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 5
+   }
+  ],
+  "results": [
+   {
+    "title": "FCA consults on regulatory fees and levies 2027/28 and ...",
+    "url": "https://www.regulationtomorrow.com/2026/11/fca-consults-on-regulatory-fees-and-levies-2027-28-and-regulators-discuss-ctp-fees/",
+    "domain": "regulationtomorrow.com",
+    "provider": "ddgs",
+    "quality_score": 0.606,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2432
+   },
+   {
+    "title": "Understanding the Costs Involved in FCA Authorisation",
+    "url": "https://peakconsultants.co.uk/the-costs-involved-in-fca-authorisation/",
+    "domain": "peakconsultants.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.606,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2433
+   },
+   {
+    "title": "Carmakers scramble to plug £3bn shortfall for UK loan scandal ...",
+    "url": "https://www.theguardian.com/business/2026/apr/19/carmakers-uk-loan-scandal-payouts",
+    "domain": "theguardian.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2434
+   },
+   {
+    "title": "FCA 敲定交易报告减负新规 年省1.08亿英镑 CFD 仍在监管内 | FXBroker...",
+    "url": "https://www.fxbrokertrust.com/zh-cn/insights/1041",
+    "domain": "fxbrokertrust.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA ordered to partly suspend car finance compensation scheme",
+    "url": "https://www.theguardian.com/business/2026/jul/02/fca-ordered-partly-suspend-car-finance-compensation-scheme",
+    "domain": "theguardian.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Understanding Ongoing FCA Compliance Costs: A Detailed Breakdown",
+    "url": "https://fcaauthorisation.info/understanding-ongoing-fca-compliance-costs-a-detailed-breakdown/",
+    "domain": "fcaauthorisation.info",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA publishes policy statement on regulated fees and levies ...",
+    "url": "https://www.regulationtomorrow.com/2026/07/fca-publishes-policy-statement-on-regulated-fees-and-levies-2026-27/",
+    "domain": "regulationtomorrow.com",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA Authorisation Costs & Compliance Consultancy Fees",
+    "url": "https://cgregulatorysolutions.com/fca-authorisation-costs/",
+    "domain": "cgregulatorysolutions.com",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK FCA Calls for Stricter DeFi Regulations After $6.3 Billion ...",
+    "url": "https://www.gadgets360.com/cryptocurrency/news/uk-fca-calls-for-stricter-defi-regulations-after-usd-6-3-billion-binance-hack-crypto-hacks-regulations-crypto-law-scams-recovery-12380726",
+    "domain": "gadgets360.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK FCA pushes for tighter DeFi rules following $6.3 billion ...",
+    "url": "https://crypto.news/uk-fca-pushes-for-tighter-defi-rules-following-6-3-billion-binance-hack/",
+    "domain": "crypto.news",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA Handbook",
+    "url": "https://handbook.fca.org.uk/handbook/prin3",
+    "domain": "handbook.fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA Handbook",
+    "url": "https://handbook.fca.org.uk/handbook?entityId=fcg",
+    "domain": "handbook.fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA 年度会议 (May 2026), 美国路易斯维尔 - 会议",
+    "url": "https://10times.com/zh-CN/e1hk-2s2p-0gx7-h-fca-annual-conference",
+    "domain": "10times.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Annual Public Meeting 2026 - FCA Webinars",
+    "url": "https://webinars.fca.org.uk/annual-public-meeting-2026",
+    "domain": "webinars.fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国FCA一次性砸出加密新规，稳定币资本门槛骤降背后藏着什么信号 -区...",
+    "url": "https://blockweeks.com/view/261744",
+    "domain": "blockweeks.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA 在 2027 年 10 月监管制度实施前启动两项去中心化金融咨询 | Gate...",
+    "url": "https://www.gate.com/zh/news/detail/fca-opens-two-defi-consultations-ahead-of-october-2027-regime-25157804",
+    "domain": "gate.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国金融监管主管部门核心职能详解：英格兰银行、PRA与FCA的职责与协...",
+    "url": "https://authority.org.cn/finance/uk/functions/",
+    "domain": "authority.org.cn",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "以智能提效能，英国金管局公布新年度监管规划 - 今日头条",
+    "url": "https://www.toutiao.com/article/7623221449808953898/",
+    "domain": "toutiao.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国央行及金融监管机构2026-2026年政策更新追踪 — 全球主管部门信息...",
+    "url": "https://authority.org.cn/finance/uk/policy_update/",
+    "domain": "authority.org.cn",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA Fines 2026: £16.8m Across 9 Cases | MEMA Consultants",
+    "url": "https://memaconsultants.com/resources/insights/fca-fines-may-2026",
+    "domain": "memaconsultants.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Carmakers scramble to plug £3bn shortfall for UK loan scandal ...",
+    "url": "https://www.theguardian.com/business/2026/apr/19/carmakers-uk-loan-scandal-payouts",
+    "domain": "theguardian.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "'I sent eight letters': Drivers hope for payout from car ...",
+    "url": "https://www.bbc.com/news/articles/c20dxdy33llo",
+    "domain": "bbc.com",
+    "provider": "ddgs",
+    "quality_score": 0.537,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "‘Digital tax will cause £330m IT burden on small businesses’",
+    "url": "https://www.ft.com/content/20347c16-1304-11e7-b0c1-37e417ee6c76",
+    "domain": "ft.com",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA fines five banks £1.1 billion for FX failings and ...",
+    "url": "https://www.fca.org.uk/news/press-releases/fca-fines-five-banks-billion-fx-failings-and-announces-industry-wide-remediation-programme",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Financial Conduct Authority | FCA",
+    "url": "https://www.fca.org.uk/",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Financial Conduct Authority | FCA",
+    "url": "https://www.fca.org.uk/",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA finalises rules to cut firms' transaction reporting costs ...",
+    "url": "https://www.fca.org.uk/news/press-releases/fca-finalises-rules-cut-firms-transaction-reporting-costs-over-100m-year",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Financial Conduct Authority | FCA",
+    "url": "https://www.fca.org.uk/",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Events | FCA",
+    "url": "https://www.fca.org.uk/events",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.417,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Annual Public Meeting 2026 | FCA",
+    "url": "https://www.fca.org.uk/events/annual-public-meeting-2026",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.417,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Fees and levies | FCA",
+    "url": "https://www.fca.org.uk/firms/fees",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.408,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Authorisation and registration application fees | FCA",
+    "url": "https://www.fca.org.uk/firms/authorisation/apply/fees",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.408,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Who needs to register for money laundering supervision",
+    "url": "https://www.gov.uk/guidance/money-laundering-regulations-who-needs-to-register",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "《财经》年会2026议程_腾讯新闻",
+    "url": "https://news.qq.com/rain/a/20251217A072A000",
+    "domain": "news.qq.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "《财经》年会2026议程 - 凤凰网",
+    "url": "https://i.ifeng.com/c/8pAGHOOD67G",
+    "domain": "i.ifeng.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "《财经》年会2027：预测与战略暨2026全球财富管理论坛即将启幕_经济_...",
+    "url": "https://economy.caijing.com.cn/20261126/5194482.shtml",
+    "domain": "economy.caijing.com.cn",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The Dormant Assets Scheme",
+    "url": "https://www.gov.uk/government/publications/the-dormant-accounts-scheme",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2433,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2434,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 4,
+    "est": 0.95,
+    "act": 0.98,
+    "confirmed": 4,
+    "failed": 0
+   },
+   {
+    "kind": "FETCH",
+    "calls": 3,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 3,
+    "failed": 0
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 5,
+    "est": 0.05,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 0
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2432,
+    "title": "FCA consults on regulatory fees and levies 2027/28 and ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR70ddffb7f2cc6b4493",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2433,
+    "title": "Understanding the Costs Involved in FCA Authorisation",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SRa26ff29729c79d0994",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2434,
+    "title": "Carmakers scramble to plug £3bn shortfall for UK loan scandal ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SRbb82ca7408ab7bf2f2",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "COMPLETED",
+    "actor": "system",
+    "reason": "完成全部轮次"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EV7280a7a649709b9b95",
+   "title_zh": "FCA：更智慧监管需权衡取舍，拟年减负逾3.3亿英镑",
+   "summary": "FCA年度经济学会议讨论金融监管的成本收益与比例原则，称相关措施预计每年净减企业行政负担逾3.3亿英镑。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 52.1
+  },
+  "articles": [
+   {
+    "article_id": 56,
+    "title": "Smarter regulation means understanding the trade-offs",
+    "published_at": null,
+    "source_identity": "URL:fca.org.uk:11e796c861b7104d",
+    "relation_type": "PRIMARY",
+    "publisher": "Financial Conduct Authority"
+   }
+  ],
+  "claims": [],
+  "gaps": [
+   {
+    "gap_id": "GPad201136d06b68e442",
+    "gap_type": "MISSING_INDEPENDENT_EVIDENCE",
+    "description": "只有 1 个独立原始材料，缺少第二方独立证据",
+    "status": "OPEN",
+    "priority": 1
+   },
+   {
+    "gap_id": "GPae179803894d62cff7",
+    "gap_type": "MISSING_DATE",
+    "description": "事件发生时间未知（原文未给出可核实日期）",
+    "status": "OPEN",
+    "priority": 2
+   },
+   {
+    "gap_id": "GPa69a96d6b347d554d3",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GPda2e60a6aaaf373173",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GPde7228e916931cfad9",
+    "gap_type": "UNCERTAIN_STATUS",
+    "description": "事件当前状态（是否已生效/已结束）不明确",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GPd134ba03775a2ed4dd",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 6,
+   "gaps_open": 6,
+   "material_updates": 0
+  }
+ },
+ "delta": {
+  "articles": 0,
+  "distinct_identities": 0,
+  "claims": 0,
+  "gaps": 6,
+  "gaps_open": 6,
+  "material_updates": 0
+ },
+ "effective_evidence": 0,
+ "effective_classes": []
+}

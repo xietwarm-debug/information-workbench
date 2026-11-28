@@ -203,6 +203,8 @@ export interface HomeStats {
   candidates_in_window?: number;
   new_or_updated?: number;
   backfill?: number;
+  /** 后端真实字段：今天采集到、但发布于更早的历史内容（不进今日情报） */
+  backfill_collected_today?: number;
   unknown_date?: number;
   future_date?: number;
 }
@@ -524,6 +526,8 @@ export interface EventStats {
   events_pending_review: number; articles_clustered: number; article_links: number;
   duplicate_links: number; claims: number; claims_disputed: number; claims_corroborated: number;
   updates: number; updates_material: number; following: number;
+  /** v0.4.1：今日入库但发布于更早（BACKFILL）的进展条数，不计入实质进展 */
+  updates_backfill?: number; updates_total?: number;
   by_status: Record<string, number>; by_type: Record<string, number>;
   by_domain: Record<string, number>; clustering_credits: number; clustering_jobs: number;
 }
@@ -732,6 +736,9 @@ export interface SourceCandidateChannel {
   kind: string;
   reachable: boolean | null;
   items_found: number | null;
+  /** v0.4.1：验证证据（HTTP 状态 + 解析结果），后端返回后展示 */
+  name?: string | null;
+  note?: string | null;
 }
 
 export interface SourceCandidate {

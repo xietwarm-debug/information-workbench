@@ -12,6 +12,10 @@ export default function Watch() {
   const nav = useNavigate();
   const qc = useQueryClient();
   const [hours, setHours] = useState(168);
+  const [followId, setFollowId] = useState("");
+  // v0.4.1：本页直接支持「关注 / 暂停 / 恢复」，不必再回事件详情页。
+  // 已暂停的只是本会话里被暂停的（暂停 = following:false，事件从"我关注的事件"里消失）
+  const [paused, setPaused] = useState<{ event_id: string; title: string }[]>([]);
   const unread = useQuery({
     queryKey: ["event-unread", hours], queryFn: () => api.eventUnread(hours),
     refetchInterval: 60_000,
@@ -21,12 +25,35 @@ export default function Watch() {
     queryKey: ["events-following"],
     queryFn: () => api.events({ following_only: "true", limit: 50, sort: "recent_change" }),
   });
+  const refreshWatch = () => {
+    qc.invalidateQueries({ queryKey: ["event-unread"] });
+    qc.invalidateQueries({ queryKey: ["events-following"] });
+    qc.invalidateQueries({ queryKey: ["events-stats"] });
+  };
   const markRead = useMutation({
     mutationFn: (id: string) => api.event(id, true),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["event-unread"] });
     },
   });
+  const follow = useMutation({
+    mutationFn: (id: string) => api.eventWatch(id, "MATERIAL", true),
+    onSuccess: (_r, id) => {
+      setPaused((p) => p.filter((x) => x.event_id !== id));
+      setFollowId("");
+      refreshWatch();
+    },
+  });
+  const unfollow = useMutation({
+    mutationFn: (p: { event_id: string; title: string }) =>
+      api.eventWatch(p.event_id, "MATERIAL", false),
+    onSuccess: (_r, p) => {
+      setPaused((prev) => (prev.some((x) => x.event_id === p.event_id)
+        ? prev : [...prev, p]));
+      refreshWatch();
+    },
+  });
+  const err = follow.error || unfollow.error;
 
   return (
     <div className="p-4 space-y-3">
@@ -81,6 +108,37 @@ export default function Watch() {
       </div>
 
       <div className="card p-3">
+        <div className="text-2xs font-medium mb-1">关注新事件 / 恢复关注</div>
+        <div className="flex items-center gap-1.5">
+          <input className="input !py-1 text-3xs !w-72" placeholder="输入事件 ID（EV…）后回车"
+            value={followId} onChange={(e) => setFollowId(e.target.value.trim())}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && followId) follow.mutate(followId);
+            }} />
+          <button className="btn btn-ghost !py-0.5 text-3xs" disabled={!followId || follow.isPending}
+            onClick={() => followId && follow.mutate(followId)}>
+            {follow.isPending ? "关注中…" : "关注"}
+          </button>
+          <span className="text-3xs text-ink-400">
+            也可以在任何事件详情页点「关注此事件」
+          </span>
+        </div>
+        {err && <ErrorBox error={err} />}
+        {paused.length > 0 && (
+          <div className="mt-1.5">
+            <div className="text-3xs text-ink-400">已暂停关注（{paused.length}）</div>
+            {paused.map((p) => (
+              <div key={p.event_id} className="flex items-center justify-between gap-2 py-0.5 text-2xs">
+                <span className="truncate text-ink-500">{p.title || p.event_id}</span>
+                <button className="btn btn-ghost !py-0.5 text-3xs shrink-0"
+                  onClick={() => follow.mutate(p.event_id)}>恢复</button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="card p-3">
         <div className="text-2xs font-medium mb-1">我关注的事件（{following.data?.total ?? 0}）</div>
         {(following.data?.items || []).map((e: { event_id: string; title_zh: string;
           event_status: string; independent_source_count: number; material_update_count: number;
@@ -90,9 +148,15 @@ export default function Watch() {
             <span className="truncate cursor-pointer" onClick={() => nav(`/events/${e.event_id}`)}>
               {e.title_zh}
             </span>
-            <span className="text-3xs text-ink-400 shrink-0">
-              {e.independent_source_count} 来源 · 进展 {e.material_update_count}
-              {e.last_material_update_at ? ` · ${timeAgo(e.last_material_update_at)}` : ""}
+            <span className="flex items-center gap-1.5 shrink-0">
+              <span className="text-3xs text-ink-400">
+                {e.independent_source_count} 来源 · 进展 {e.material_update_count}
+                {e.last_material_update_at ? ` · ${timeAgo(e.last_material_update_at)}` : ""}
+              </span>
+              <button className="btn btn-ghost !py-0 !px-1.5 text-3xs"
+                onClick={() => unfollow.mutate({ event_id: e.event_id, title: e.title_zh })}>
+                暂停
+              </button>
             </span>
           </div>
         ))}

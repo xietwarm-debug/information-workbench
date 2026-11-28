@@ -418,3 +418,49 @@ RESEARCH_REPORT_USER = """写一份研究报告。
   "unresolved": ["仍未解决的问题"],
   "next_steps": ["建议的后续观察/检索"],
   "coverage_limits": ["本次研究的信息覆盖限制"]}}"""
+
+# ============================================================ v0.4.1 证据分级
+SYSTEM_EVIDENCE_CLASSIFY = (
+    "你是事实核查编辑。判断一条新材料对事件的证据价值，并给出**具体**新增事实。"
+    "禁止只写“有价值/提供了佐证”这类空话：每一条新事实都必须能在原文找到依据。"
+    "宁可判为关联材料或证据不足，也不要夸大。" + INJECTION_GUARD)
+
+EVIDENCE_CLASSIFY_USER = """判断这条材料对事件的证据价值。
+
+【事件】{event_title}
+概述：{event_summary}
+发生时间：{occurred}
+是否官方/一手域名：{a_domain}
+
+【已有结构化主张】
+{claims}
+
+【当前信息缺口】
+{gaps}
+
+【新材料】
+标题：{a_title}
+页面标注发布时间：{a_published}
+正文（截断）：
+{a_text}
+
+证据分级只能选一个：
+- NEW_FACT_EVIDENCE：含此前没有的具体事实（数字/日期/条款/结论/结果）
+- INDEPENDENT_CORROBORATION：独立来源证实已有主张（不是转载）
+- CONTRADICTING_EVIDENCE：与已有主张冲突
+- CORRECTION_EVIDENCE：证明此前信息有误需更正
+- HISTORICAL_EVIDENCE：新发现的历史材料，可补充事实但不是新发生
+- RELATED_MATERIAL：只是同主题，无新增可验证信息
+- DUPLICATE_EVIDENCE：同一原始材料的转载/镜像/重复登记
+- INSUFFICIENT_EVIDENCE：无法判断（正文缺失或与事件关系不明）
+
+只输出紧凑 JSON（数组每项 ≤20 字，不要额外解释）：
+{{"relation":"SAME_EVENT|RELATED_EVENT|DIFFERENT|UNCERTAIN",
+"evidence_class":"上述八类之一",
+"is_primary_source":true/false,"is_independent":true/false,
+"new_facts":[{{"text":"新增具体事实","quote":"原文片段(<=80字)"}}],
+"contradicts":["与哪条已有主张冲突"],
+"correction":"若需更正，写明更正内容",
+"resolved_gaps":["该材料能解决的缺口类型（用缺口代码）"],
+"still_missing":["该缺口仍缺什么"],
+"reason":"判断依据（<=60字）","confidence":0.0-1.0}}"""

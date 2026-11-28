@@ -47,9 +47,20 @@ def _similar(a: str, b: str) -> float:
 
 
 def rule_plan(event_id: str, gaps: list[dict], *, mode: str = "STANDARD") -> dict:
-    """无模型时的规则计划：按缺口类型套模板查询"""
+    """无模型时的规则计划：按缺口类型套模板查询
+
+    注意：中文查询用中文标题，英文/当地语言查询必须用**原文标题**，
+    否则会生成“英文标题 + 中文提示词”这种搜不出东西的混合串（v0.4 实测问题）。
+    """
     s = dh.summary_text(event_id)
     title = s.get("title") or ""
+    title_en = (s.get("title_original") or "").strip()
+    if not title_en:
+        arts = s.get("articles") or []
+        title_en = ((arts[0].get("title") if arts else "") or "").strip()
+    if not title_en:
+        title_en = title
+    title_en = re.sub(r"[\u4e00-\u9fff]+", " ", title_en).strip() or title
     ents = [e for e in (s.get("entities") or []) if e][:2]
     base = " ".join([title] + ents[:1])
     zh_queries, en_queries = [], []
@@ -57,22 +68,22 @@ def rule_plan(event_id: str, gaps: list[dict], *, mode: str = "STANDARD") -> dic
         hints = GAP_QUERY_HINTS.get(g["gap_type"], [])
         if g["gap_type"] in ("MISSING_PRIMARY_SOURCE", "MISSING_DOCUMENT"):
             for e in ents[:2]:
-                en_queries.append("%s official announcement %s" % (e, title[:40]))
+                en_queries.append("%s official announcement %s" % (e, title_en[:60]))
                 zh_queries.append("%s 官方公告 %s" % (e, title[:24]))
         elif g["gap_type"] == "MISSING_DATE":
-            en_queries.append("%s effective date %s" % (base[:60], hints[0]))
+            en_queries.append("%s effective date" % title_en[:70])
             zh_queries.append("%s 生效时间" % title[:30])
         elif g["gap_type"] == "MISSING_INDEPENDENT_EVIDENCE":
-            en_queries.append("%s independent analysis review" % base[:60])
+            en_queries.append("%s independent analysis review" % title_en[:60])
             zh_queries.append("%s 独立 分析" % title[:26])
         elif g["gap_type"] == "MISSING_FOLLOWUP":
-            en_queries.append("%s update follow-up" % base[:60])
+            en_queries.append("%s latest update" % title_en[:60])
             zh_queries.append("%s 最新进展" % title[:26])
         elif g["gap_type"] == "CONFLICTING_CLAIMS":
-            en_queries.append("%s correction clarification" % base[:60])
+            en_queries.append("%s correction clarification" % title_en[:60])
             zh_queries.append("%s 澄清 更正" % title[:26])
         else:
-            en_queries.append("%s %s" % (base[:60], hints[0] if hints else ""))
+            en_queries.append("%s %s" % (title_en[:60], hints[0] if hints else ""))
     def _uniq(xs: list[str], n: int) -> list[str]:
         seen, out = set(), []
         for x in xs:

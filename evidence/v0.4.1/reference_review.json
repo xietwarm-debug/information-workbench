@@ -1,0 +1,1045 @@
+{
+ "schema": "v41/reference_review",
+ "generated_at": "2026-11-28T09:47:25.314043+00:00",
+ "reference_file": "E:\\Work\\search\\information-workbench\\evidence\\v0.3\\reference_events.json",
+ "reference_sha1_before": "a689d8eb1ed17033e04858444b6d2fcc64b7f946",
+ "reference_is_unmodified": true,
+ "frozen_claim": "本脚本只读 reference_events.json；未修改、未增删任何标注。",
+ "eval_db": "E:\\Work\\search\\information-workbench\\evidence\\v0.4.1\\evalA_after.db",
+ "criteria": "按任务书『同一事件＝对象相同 + 行为相同 + 时间相容 + 变化内容相同』四项判定；『变化内容相同』要求是同一处变化，而不是同一主题下的不同变化。证据：同批次（同日/同秒级发布）、同一原始材料（source_identity/DOI 相同 或 正文 5-gram Jaccard）、组内标题与 URL 是否指向同一份材料。",
+ "groups_reviewed": 9,
+ "questionable_series_groups": [
+  "G001",
+  "G002"
+ ],
+ "questionable_series_gold_pairs": 148,
+ "questionable_all_groups": [
+  "G001",
+  "G002",
+  "G009"
+ ],
+ "questionable_all_gold_pairs": 149,
+ "total_gold_pairs": 162,
+ "groups": {
+  "G001": {
+   "group_id": "G001",
+   "label": "Kubernetes v1.37（代号 Garhwal）正式发布：官方发布公告 + 同一 Release 周期的 15 篇特性深度文章",
+   "label_confidence": 0.78,
+   "relation": "SAME_EVENT",
+   "n_articles": 16,
+   "n_gold_pairs": 120,
+   "publishers": [
+    "Kubernetes (SIG 社区)"
+   ],
+   "n_distinct_source_identity": 16,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-08-26 00:00:00",
+    "max": "2026-09-21 18:30:00"
+   },
+   "same_batch": false,
+   "content_similarity": {
+    "min": 0.0,
+    "max": 0.033
+   },
+   "verdict": "ORIGINAL_LABEL_QUESTIONABLE",
+   "series_group": true,
+   "verdict_reason": "组内只有 105 是 v1.37 的发布公告，其余 15 篇是同一版本下**各自不同**的特性文章（Metrics API 转 GA、Pod Certificates、Storage Version Migration、DRA、HPA scale-to-zero、Rootless 转 Beta、工作负载感知调度、Node Lifecycle Conditions、就地扩缩抢占、原生直方图、Memory QoS、Pod 级资源管理器、Bind Mount 加固、PVC 最后使用时间…）；组内正文 5-gram Jaccard 仅 0.000–0.033，说明它们不是同一份材料的多次发布，而是同一主题（v1.37 版本）下的**不同变化**。按任务书四项中的『变化内容相同：报道的是同一处变化，而非同一主题下的不同变化』，除 105 之外不应合并。",
+   "articles": [
+    {
+     "article_id": 105,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-08-26 00:00:00",
+     "title": "Kubernetes v1.37: Garhwal",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/",
+     "source_identity": "URL:kubernetes.io:92bf67b41b0050b2"
+    },
+    {
+     "article_id": 104,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-08-27 18:30:00",
+     "title": "Kubernetes v1.37: Metrics API graduates to stable",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/08/27/kubernetes-v1-37-metrics-api-ga/",
+     "source_identity": "URL:kubernetes.io:1523a2ff62dba732"
+    },
+    {
+     "article_id": 103,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-08-28 18:30:00",
+     "title": "Kubernetes v1.37: Pod Certificates and Cluster Trust Bundles",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/08/28/kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/",
+     "source_identity": "URL:kubernetes.io:3f9edb45db793193"
+    },
+    {
+     "article_id": 102,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-08-31 18:30:00",
+     "title": "Kubernetes v1.37: Storage Version Migration Enabled by Default",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/08/31/kubernetes-v1-37-storage-version-migration-ga/",
+     "source_identity": "URL:kubernetes.io:d783ecb1360865fe"
+    },
+    {
+     "article_id": 101,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-01 18:30:00",
+     "title": "Kubernetes v1.37: etcd RangeStream Cuts Memory Use on Large List Reads",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/01/kubernetes-v1-37-etcd-range-stream/",
+     "source_identity": "URL:kubernetes.io:810aa4c959f11010"
+    },
+    {
+     "article_id": 100,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-02 18:30:00",
+     "title": "Kubernetes v1.37: Scale Workloads to Zero with HorizontalPodAutoscaler",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/02/kubernetes-v1-37-hpa-scale-to-zero-beta/",
+     "source_identity": "URL:kubernetes.io:33d8a618fbdaa4e4"
+    },
+    {
+     "article_id": 99,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-03 18:30:00",
+     "title": "Kubernetes v1.37: DRA Updates",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/03/kubernetes-v1-37-dra-updates/",
+     "source_identity": "URL:kubernetes.io:24f90fd6b0b14b1d"
+    },
+    {
+     "article_id": 98,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-04 18:30:00",
+     "title": "Kubernetes v1.37: KubeletInUserNamespace (aka Rootless mode) Graduates to Beta",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/04/kubernetes-v1-37-rootless-beta/",
+     "source_identity": "URL:kubernetes.io:4a97d77d3bb1af9c"
+    },
+    {
+     "article_id": 97,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-08 18:30:00",
+     "title": "Kubernetes v1.37: Advancing Workload-Aware Scheduling",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/08/kubernetes-v1-37-advancing-workload-aware-scheduling/",
+     "source_identity": "URL:kubernetes.io:94822dc9f1dffcb3"
+    },
+    {
+     "article_id": 96,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-09 18:30:00",
+     "title": "Kubernetes v1.37: Introducing Node Lifecycle Conditions",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/09/kubernetes-v1-37-node-lifecycle-conditions/",
+     "source_identity": "URL:kubernetes.io:736f922a0849b48d"
+    },
+    {
+     "article_id": 95,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-10 18:30:00",
+     "title": "Kubernetes v1.37: Scheduler Preemption for In-Place Pod Resize (Alpha)",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/10/kubernetes-v1-37-scheduler-preemption-for-in-place-pod-resize-alpha/",
+     "source_identity": "URL:kubernetes.io:93ad3297e3543c9f"
+    },
+    {
+     "article_id": 94,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-11 18:30:00",
+     "title": "Kubernetes v1.37: Native Histograms Graduates to Beta",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/11/kubernetes-v1-37-native-histograms-beta/",
+     "source_identity": "URL:kubernetes.io:73b69191779355fe"
+    },
+    {
+     "article_id": 93,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-14 18:30:00",
+     "title": "Kubernetes v1.37: Memory QoS Graduates to Beta",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/14/kubernetes-v1-37-memory-qos-graduates-to-beta/",
+     "source_identity": "URL:kubernetes.io:7a70c749bb24a7a6"
+    },
+    {
+     "article_id": 91,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-15 18:30:00",
+     "title": "Kubernetes v1.37: Pod-Level Resource Managers graduated to Beta",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/15/kubernetes-v1-37-pod-level-resource-managers-beta/",
+     "source_identity": "URL:kubernetes.io:75196d65daf939c6"
+    },
+    {
+     "article_id": 90,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-16 18:30:00",
+     "title": "Kubernetes v1.37: Hardening Container Storage with Bind Mount Options and EmptyDir Permissions",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/16/kubernetes-v1-37-hardening-container-storage/",
+     "source_identity": "URL:kubernetes.io:329dc958d7589ac1"
+    },
+    {
+     "article_id": 89,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-09-21 18:30:00",
+     "title": "Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/09/21/kubernetes-v1-37-pvc-last-used-time/",
+     "source_identity": "URL:kubernetes.io:212afac07a5a753d"
+    }
+   ],
+   "pair_similarities": "省略：120 对，最小 0.000 / 最大 0.033"
+  },
+  "G002": {
+   "group_id": "G002",
+   "label": "Kubernetes v1.36 发布周官方特性系列文章（同一版本发布事件）",
+   "label_confidence": 0.72,
+   "relation": "SAME_EVENT",
+   "n_articles": 8,
+   "n_gold_pairs": 28,
+   "publishers": [
+    "Kubernetes (SIG 社区)"
+   ],
+   "n_distinct_source_identity": 8,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-05-06 18:35:00",
+    "max": "2026-05-15 18:35:00"
+   },
+   "same_batch": false,
+   "content_similarity": {
+    "min": 0.0,
+    "max": 0.001
+   },
+   "verdict": "ORIGINAL_LABEL_QUESTIONABLE",
+   "series_group": true,
+   "verdict_reason": "组内 8 篇全部是 v1.36 的特性文章，**没有**主发布公告；标题只共享『Kubernetes v1.36:』前缀（Server-Side Sharded List and Watch、DRA 新驱动、Volume Group Snapshot GA、PSI Metrics GA、工作负载感知调度、Service ExternalIPs 移除、Mixed Version Proxy Beta、CCM 路由同步指标），正文 5-gram Jaccard 0.000–0.001。『对象』层面共享版本号，但『变化内容』层面是 8 处不同变化 → 按任务书定义不应合并。",
+   "articles": [
+    {
+     "article_id": 130,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-06 18:35:00",
+     "title": "Kubernetes v1.36: Server-Side Sharded List and Watch",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/06/kubernetes-v1-36-server-side-sharded-list-and-watch/",
+     "source_identity": "URL:kubernetes.io:426392e8551aa4d9"
+    },
+    {
+     "article_id": 129,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-07 18:35:00",
+     "title": "Kubernetes v1.36: More Drivers, New Features, and the Next Era of DRA",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/07/kubernetes-v1-36-dra-136-updates/",
+     "source_identity": "URL:kubernetes.io:7b9605cdbd3fcc30"
+    },
+    {
+     "article_id": 128,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-08 18:35:00",
+     "title": "Kubernetes v1.36: Moving Volume Group Snapshots to GA",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/08/kubernetes-v1-36-volume-group-snapshot-ga/",
+     "source_identity": "URL:kubernetes.io:e2411088bc68da6b"
+    },
+    {
+     "article_id": 127,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-12 18:35:00",
+     "title": "Kubernetes v1.36: PSI Metrics for Kubernetes Graduates to GA",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/12/kubernetes-v1-36-psi-metrics-ga/",
+     "source_identity": "URL:kubernetes.io:9a17ce97e71c2b18"
+    },
+    {
+     "article_id": 126,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-13 18:35:00",
+     "title": "Kubernetes v1.36: Advancing Workload-Aware Scheduling",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/13/kubernetes-v1-36-advancing-workload-aware-scheduling/",
+     "source_identity": "URL:kubernetes.io:89278405df3f7ea1"
+    },
+    {
+     "article_id": 125,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-14 18:35:00",
+     "title": "Kubernetes v1.36: Deprecation and removal of Service ExternalIPs",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/",
+     "source_identity": "URL:kubernetes.io:e08aae33f5019dc9"
+    },
+    {
+     "article_id": 124,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-15 18:00:00",
+     "title": "Kubernetes v1.36: Mixed Version Proxy Graduates to Beta",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/15/kubernetes-1-36-feature-mixed-version-proxy-beta/",
+     "source_identity": "URL:kubernetes.io:0b62d050a2a4d075"
+    },
+    {
+     "article_id": 123,
+     "publisher": "Kubernetes (SIG 社区)",
+     "published_at": "2026-05-15 18:35:00",
+     "title": "Kubernetes v1.36: New Metric for Route Sync in the Cloud Controller Manager",
+     "title_zh": "",
+     "url": "https://kubernetes.io/blog/2026/05/15/ccm-new-metric-route-sync-total/",
+     "source_identity": "URL:kubernetes.io:39c73db006a70719"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      130,
+      129
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      130,
+      128
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      130,
+      127
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      130,
+      126
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      130,
+      125
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      130,
+      124
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      130,
+      123
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      129,
+      128
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      129,
+      127
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      129,
+      126
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      129,
+      125
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      129,
+      124
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      129,
+      123
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      128,
+      127
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      128,
+      126
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      128,
+      125
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      128,
+      124
+     ],
+     "content_5gram_jaccard": 0.001
+    },
+    {
+     "pair": [
+      128,
+      123
+     ],
+     "content_5gram_jaccard": 0.001
+    },
+    {
+     "pair": [
+      127,
+      126
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      127,
+      125
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      127,
+      124
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      127,
+      123
+     ],
+     "content_5gram_jaccard": 0.001
+    },
+    {
+     "pair": [
+      126,
+      125
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      126,
+      124
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      126,
+      123
+     ],
+     "content_5gram_jaccard": 0.001
+    },
+    {
+     "pair": [
+      125,
+      124
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      125,
+      123
+     ],
+     "content_5gram_jaccard": 0.0
+    },
+    {
+     "pair": [
+      124,
+      123
+     ],
+     "content_5gram_jaccard": 0.0
+    }
+   ]
+  },
+  "G003": {
+   "group_id": "G003",
+   "label": "英国交通部发布《电动汽车充电基础设施统计（截至 2026-10-01）》季度统计包（正文 + 数据表 + 说明页）",
+   "label_confidence": 0.9,
+   "relation": "SAME_EVENT",
+   "n_articles": 3,
+   "n_gold_pairs": 3,
+   "publishers": [
+    "UK Government (GOV.UK)"
+   ],
+   "n_distinct_source_identity": 3,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-11-25 09:30:05",
+    "max": "2026-11-25 09:30:07"
+   },
+   "same_batch": true,
+   "content_similarity": {
+    "min": 0.009,
+    "max": 0.016
+   },
+   "verdict": "ORIGINAL_LABEL_KEEP",
+   "series_group": false,
+   "verdict_reason": "同一次统计发布的三份配套材料（正文 Official Statistics / 数据表 EVCI / 说明页 Guidance），发布时间 09:30:05、09:30:05、09:30:07（秒级同刻），同一 reference date（1 October 2026），说明页自述为该统计的 supporting documents；对象、行为、时点、变化内容四项一致。",
+   "articles": [
+    {
+     "article_id": 250,
+     "publisher": "UK Government (GOV.UK)",
+     "published_at": "2026-11-25 09:30:05",
+     "title": "Official Statistics: Electric vehicle charging infrastructure statistics: 1 October 2026",
+     "title_zh": "英国公共电动汽车充电基础设施统计（2026年10月1日）",
+     "url": "https://www.gov.uk/government/statistics/electric-vehicle-charging-infrastructure-statistics-1-october-2026",
+     "source_identity": "URL:gov.uk:22917782f7de72ff"
+    },
+    {
+     "article_id": 249,
+     "publisher": "UK Government (GOV.UK)",
+     "published_at": "2026-11-25 09:30:05",
+     "title": "Electric vehicle charging infrastructure statistics: data tables (EVCI)",
+     "title_zh": "英国电动汽车充电基础设施统计数据表（截至2026年10月）",
+     "url": "https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+     "source_identity": "URL:gov.uk:2e07224d382f8a80"
+    },
+    {
+     "article_id": 248,
+     "publisher": "UK Government (GOV.UK)",
+     "published_at": "2026-11-25 09:30:07",
+     "title": "Guidance: Electric vehicle charging infrastructure statistics information",
+     "title_zh": "英国政府发布电动汽车充电基础设施统计信息指南",
+     "url": "https://www.gov.uk/government/publications/electric-vehicle-charging-device-statistics-information",
+     "source_identity": "URL:gov.uk:c1977a4b383436ab"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      250,
+      249
+     ],
+     "content_5gram_jaccard": 0.009
+    },
+    {
+     "pair": [
+      250,
+      248
+     ],
+     "content_5gram_jaccard": 0.016
+    },
+    {
+     "pair": [
+      249,
+      248
+     ],
+     "content_5gram_jaccard": 0.015
+    }
+   ]
+  },
+  "G004": {
+   "group_id": "G004",
+   "label": "美军及多国部队在夏威夷举行 JPMRC Rotation 27-01 联合战备演习（同一演习的四篇连续报道）",
+   "label_confidence": 0.7,
+   "relation": "SAME_EVENT",
+   "n_articles": 4,
+   "n_gold_pairs": 6,
+   "publishers": [
+    "Pentagon",
+    "U.S. Department of Defense"
+   ],
+   "n_distinct_source_identity": 4,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-11-06 18:29:00",
+    "max": "2026-11-18 20:51:37"
+   },
+   "same_batch": false,
+   "content_similarity": {
+    "min": 0.011,
+    "max": 0.023
+   },
+   "verdict": "ORIGINAL_LABEL_KEEP",
+   "series_group": false,
+   "verdict_reason": "同一演习 JPMRC Rotation 27-01 的 4 篇连续报道，同一站点 war.gov，2026-11-06→11-18 覆盖同一演习期（标注口径明确允许『同一演习期』作为一个连续过程）。",
+   "articles": [
+    {
+     "article_id": 982,
+     "publisher": "Pentagon",
+     "published_at": "2026-11-06 18:29:00",
+     "title": "Army, Partner Forces Begin Simulated Combat in Hawaii",
+     "title_zh": "",
+     "url": "https://www.war.gov/News/News-Stories/Article/Article/4643631/army-partner-forces-begin-simulated-combat-in-hawaii/",
+     "source_identity": "URL:war.gov:b0df00cfee148269"
+    },
+    {
+     "article_id": 974,
+     "publisher": "Pentagon",
+     "published_at": "2026-11-12 20:30:00",
+     "title": "Army, Allies Prepare for Long-Range Air Assault in Hawaii",
+     "title_zh": "",
+     "url": "https://www.war.gov/News/News-Stories/Article/Article/4647175/army-allies-prepare-for-long-range-air-assault-in-hawaii/",
+     "source_identity": "URL:war.gov:c18f215565a29676"
+    },
+    {
+     "article_id": 968,
+     "publisher": "Pentagon",
+     "published_at": "2026-11-16 18:48:00",
+     "title": "Army Infantry Division Validates Deep Strike Capabilities",
+     "title_zh": "",
+     "url": "https://www.war.gov/News/News-Stories/Article/Article/4649039/army-infantry-division-validates-deep-strike-capabilities/",
+     "source_identity": "URL:war.gov:7b2618862aa71319"
+    },
+    {
+     "article_id": 844,
+     "publisher": "U.S. Department of Defense",
+     "published_at": "2026-11-18 20:51:37",
+     "title": "3,000 Miles, No Stops: Army Airborne Division Tests New Operational Guidance",
+     "title_zh": "",
+     "url": "https://www.war.gov/News/News-Stories/Article/Article/4652602/3000-miles-no-stops-army-airborne-division-tests-new-operational-guidance/",
+     "source_identity": "URL:war.gov:c6954499169739bf"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      982,
+      974
+     ],
+     "content_5gram_jaccard": 0.023
+    },
+    {
+     "pair": [
+      982,
+      968
+     ],
+     "content_5gram_jaccard": 0.016
+    },
+    {
+     "pair": [
+      982,
+      844
+     ],
+     "content_5gram_jaccard": 0.016
+    },
+    {
+     "pair": [
+      974,
+      968
+     ],
+     "content_5gram_jaccard": 0.014
+    },
+    {
+     "pair": [
+      974,
+      844
+     ],
+     "content_5gram_jaccard": 0.016
+    },
+    {
+     "pair": [
+      968,
+      844
+     ],
+     "content_5gram_jaccard": 0.011
+    }
+   ]
+  },
+  "G005": {
+   "group_id": "G005",
+   "label": "法国 2026 年市镇选举第一轮（2026-03-15）结果数据集发布：巴黎及区级两个投票类型切分",
+   "label_confidence": 0.75,
+   "relation": "SAME_EVENT",
+   "n_articles": 2,
+   "n_gold_pairs": 1,
+   "publishers": [
+    "Open Government, France"
+   ],
+   "n_distinct_source_identity": 2,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-03-30 15:28:06",
+    "max": "2026-03-30 15:54:14"
+   },
+   "same_batch": true,
+   "content_similarity": {
+    "min": 0.871,
+    "max": 0.871
+   },
+   "verdict": "ORIGINAL_LABEL_KEEP",
+   "series_group": false,
+   "verdict_reason": "同一次结果数据集发布的两个投票类型切分，同一天相隔 26 分钟，正文 5-gram Jaccard 0.871（除投票类型外近乎逐字相同），字段清单一致。",
+   "articles": [
+    {
+     "article_id": 1447,
+     "publisher": "Open Government, France",
+     "published_at": "2026-03-30 15:28:06",
+     "title": "Elections - Municipales 2026 - 1erTour - conseils d'arrondissement",
+     "title_zh": "",
+     "url": "https://www.data.gouv.fr/datasets/elections-municipales-2026-1ertour-conseils-darrondissement",
+     "source_identity": "URL:data.gouv.fr:786ddd9c465be04b"
+    },
+    {
+     "article_id": 1448,
+     "publisher": "Open Government, France",
+     "published_at": "2026-03-30 15:54:14",
+     "title": "Elections - Municipales 2026 - 1erTour - conseil de Paris",
+     "title_zh": "",
+     "url": "https://www.data.gouv.fr/datasets/elections-municipales-2026-1ertour-conseil-de-paris",
+     "source_identity": "URL:data.gouv.fr:85f8a2c41f031440"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      1447,
+      1448
+     ],
+     "content_5gram_jaccard": 0.871
+    }
+   ]
+  },
+  "G006": {
+   "group_id": "G006",
+   "label": "研究数据集《中国农田包气带无机氮储量 1km 网格化数据集（1980s–2010s）》在 Zenodo 与 DataCite 双仓储登记发布",
+   "label_confidence": 0.95,
+   "relation": "SAME_EVENT",
+   "n_articles": 2,
+   "n_gold_pairs": 1,
+   "publishers": [
+    "DataCite",
+    "Zenodo"
+   ],
+   "n_distinct_source_identity": 1,
+   "same_source_identity_all": true,
+   "time_span": {
+    "min": "2026-11-27 00:00:00",
+    "max": "2026-11-27 14:40:56"
+   },
+   "same_batch": true,
+   "content_similarity": {
+    "min": 0.86,
+    "max": 0.86
+   },
+   "verdict": "ORIGINAL_LABEL_KEEP",
+   "series_group": false,
+   "verdict_reason": "两篇 source_identity 完全相同（同一 DOI 10.5281/zenodo.24583140），标题逐字相同，正文 Jaccard 0.86 —— 同一份原始材料的两次登记，属同一发布行为。",
+   "articles": [
+    {
+     "article_id": 146,
+     "publisher": "Zenodo",
+     "published_at": "2026-11-27 00:00:00",
+     "title": "A 1-km gridded dataset of modelled inorganic nitrogen storage in China's cropland vadose zone, 1980s–2010s",
+     "title_zh": "中国农田包气带模拟无机氮储量1 km网格数据集（1980s–2010s）",
+     "url": "https://zenodo.org/records/24583140",
+     "source_identity": "DOI:10.5281/zenodo.24583140"
+    },
+    {
+     "article_id": 175,
+     "publisher": "DataCite",
+     "published_at": "2026-11-27 14:40:56",
+     "title": "A 1-km gridded dataset of modelled inorganic nitrogen storage in China's cropland vadose zone, 1980s–2010s",
+     "title_zh": "中国农田包气带无机氮储量1 km网格数据集（1980s–2010s）",
+     "url": "https://zenodo.org/doi/10.5281/zenodo.24583140",
+     "source_identity": "DOI:10.5281/zenodo.24583140"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      146,
+      175
+     ],
+     "content_5gram_jaccard": 0.86
+    }
+   ]
+  },
+  "G007": {
+   "group_id": "G007",
+   "label": "研究数据与代码《Emergent constraints reveal a weaker projected global land carbon sink》的双仓储登记",
+   "label_confidence": 0.9,
+   "relation": "SAME_EVENT",
+   "n_articles": 2,
+   "n_gold_pairs": 1,
+   "publishers": [
+    "DataCite",
+    "Zenodo"
+   ],
+   "n_distinct_source_identity": 2,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-11-27 00:00:00",
+    "max": "2026-11-27 14:45:38"
+   },
+   "same_batch": true,
+   "content_similarity": {
+    "min": 0.559,
+    "max": 0.559
+   },
+   "verdict": "ORIGINAL_LABEL_KEEP",
+   "series_group": false,
+   "verdict_reason": "标题逐字相同，同日两次登记（DOI …24127922 与 …24127921，同一「数据与代码」包的 data/code 两个 DOI），正文 Jaccard 0.56，属同一材料的多份登记（形态 C）。",
+   "articles": [
+    {
+     "article_id": 134,
+     "publisher": "Zenodo",
+     "published_at": "2026-11-27 00:00:00",
+     "title": "Emergent constraints reveal a weaker projected global land carbon sink (data and code)",
+     "title_zh": "涌现约束显示全球陆地碳汇预估更弱（数据与代码）",
+     "url": "https://zenodo.org/records/24127922",
+     "source_identity": "DOI:10.5281/zenodo.24127922"
+    },
+    {
+     "article_id": 162,
+     "publisher": "DataCite",
+     "published_at": "2026-11-27 14:45:38",
+     "title": "Emergent constraints reveal a weaker projected global land carbon sink (data and code)",
+     "title_zh": "涌现约束揭示全球陆地碳汇预估更弱（数据与代码）",
+     "url": "https://zenodo.org/doi/10.5281/zenodo.24127921",
+     "source_identity": "DOI:10.5281/zenodo.24127921"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      134,
+      162
+     ],
+     "content_5gram_jaccard": 0.559
+    }
+   ]
+  },
+  "G008": {
+   "group_id": "G008",
+   "label": "英国央行、FCA 与 PRA 联合发布网络韧性指引咨询文件（2026-11-19）",
+   "label_confidence": 0.95,
+   "relation": "SAME_EVENT",
+   "n_articles": 2,
+   "n_gold_pairs": 1,
+   "publishers": [
+    "Bank of England",
+    "Financial Conduct Authority"
+   ],
+   "n_distinct_source_identity": 2,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-11-19 08:00:00",
+    "max": "2026-11-19 08:00:00"
+   },
+   "same_batch": true,
+   "content_similarity": {
+    "min": 0.778,
+    "max": 0.778
+   },
+   "verdict": "ORIGINAL_LABEL_KEEP",
+   "series_group": false,
+   "verdict_reason": "BoE 与 FCA 对同一份联合咨询公告（BoE/FCA/PRA 网络韧性指引）的两次发布，同日 2026-11-19，正文 Jaccard 0.778，跨信源同一公告（形态 D）。",
+   "articles": [
+    {
+     "article_id": 63,
+     "publisher": "Financial Conduct Authority",
+     "published_at": null,
+     "title": "UK financial watchdogs clarify cyber expectations as attacks rise",
+     "title_zh": "英国金融监管机构就网络风险与韧性管理发布咨询指引",
+     "url": "https://www.fca.org.uk/news/press-releases/uk-financial-watchdogs-clarify-cyber-expectations-attacks-rise",
+     "source_identity": "URL:fca.org.uk:a7b0cd82f9cfcd4c"
+    },
+    {
+     "article_id": 617,
+     "publisher": "Bank of England",
+     "published_at": "2026-11-19 08:00:00",
+     "title": "Cyber resilience guidance consultation and AI and quantum effective practices",
+     "title_zh": "",
+     "url": "https://www.bankofengland.co.uk/news/2026/november/cyber-resilience-guidance-consultation-and-ai-and-quantum-effective-practices",
+     "source_identity": "URL:bankofengland.co.uk:28354d3e70cc5a7c"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      63,
+      617
+     ],
+     "content_5gram_jaccard": 0.778
+    }
+   ]
+  },
+  "G009": {
+   "group_id": "G009",
+   "label": "eMudhra 中级 CA 弱密钥/被攻破事件（2026-10-19/20 曝光）及其利用态势与生态应对",
+   "label_confidence": 0.6,
+   "relation": "SAME_EVENT",
+   "n_articles": 2,
+   "n_gold_pairs": 1,
+   "publishers": [
+    "Cloudflare",
+    "Python Software Foundation"
+   ],
+   "n_distinct_source_identity": 2,
+   "same_source_identity_all": false,
+   "time_span": {
+    "min": "2026-10-30 17:38:50",
+    "max": "2026-11-05 14:05:46"
+   },
+   "same_batch": false,
+   "content_similarity": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "verdict": "ORIGINAL_LABEL_QUESTIONABLE",
+   "series_group": false,
+   "verdict_reason": "两篇不同信源、正文 Jaccard 0.000，相隔 6 天（2026-10-30 Cloudflare 追踪利用与修补 / 2026-11-05 PSF 记录生态应对），更接近『同一根事件的后续进展（EVENT_UPDATE）』，而非同一时间点上的同一处变化；标注自身置信度仅 0.60。",
+   "articles": [
+    {
+     "article_id": 559,
+     "publisher": "Python Software Foundation",
+     "published_at": "2026-11-05 14:05:46",
+     "title": "How the Python ecosystem responded to the eMudhra intermediate compromise",
+     "title_zh": "",
+     "url": "https://pyfound.blogspot.com/2026/11/how-python-ecosystem-responded-to.html",
+     "source_identity": "URL:pyfound.blogspot.com:6f9f6604f1205b78"
+    },
+    {
+     "article_id": 195,
+     "publisher": "Cloudflare",
+     "published_at": "2026-10-30 17:38:50",
+     "title": "4 real? Tracking exploitation and patching of eMudhra’s weak keys",
+     "title_zh": "Cloudflare追踪eMudhra弱密钥利用与修补",
+     "url": "https://blog.cloudflare.com/emudhra-patching/",
+     "source_identity": "URL:blog.cloudflare.com:19f08afc5f84dedc"
+    }
+   ],
+   "pair_similarities": [
+    {
+     "pair": [
+      559,
+      195
+     ],
+     "content_5gram_jaccard": 0.0
+    }
+   ]
+  }
+ },
+ "recall_two_calibers": {
+  "A_keep_original_labels": {
+   "gold_pairs": 162,
+   "pairwise_recall": 0.0247,
+   "pairwise_precision": 0.4444,
+   "pairwise_f1": 0.0468,
+   "bcubed_recall": 0.9139,
+   "bcubed_precision": 0.9851,
+   "candidate_recall": 0.2654,
+   "tp": 4
+  },
+  "B_series_groups_overturned": {
+   "assumption": "G001+G002 被判为『不是同一事件』，这两组的 24 篇降为单例",
+   "overturned_groups": [
+    "G001",
+    "G002"
+   ],
+   "overturned_gold_pairs": 148,
+   "gold_pairs": 14,
+   "pairwise_recall": 0.2857,
+   "pairwise_precision": 0.4444,
+   "pairwise_f1": 0.3478,
+   "bcubed_recall": 0.9796,
+   "bcubed_precision": 0.9851,
+   "candidate_recall": 0.5714,
+   "tp": 4
+  },
+  "C_all_questionable_overturned_sensitivity": {
+   "assumption": "G001+G002+G009 一并推翻（G009 只影响 1 个 gold 对）",
+   "overturned_groups": [
+    "G001",
+    "G002",
+    "G009"
+   ],
+   "overturned_gold_pairs": 149,
+   "gold_pairs": 13,
+   "pairwise_recall": 0.3077,
+   "pairwise_precision": 0.4444,
+   "pairwise_f1": 0.3636,
+   "bcubed_recall": 0.9826,
+   "bcubed_precision": 0.9851,
+   "candidate_recall": 0.6154,
+   "tp": 4
+  }
+ },
+ "recall_two_calibers_before_fix": {
+  "A_keep_original_labels": {
+   "gold_pairs": 162,
+   "pairwise_recall": 0.0247,
+   "pairwise_precision": 0.2353,
+   "pairwise_f1": 0.0447,
+   "bcubed_recall": 0.9139,
+   "bcubed_precision": 0.9612,
+   "candidate_recall": 0.7222,
+   "tp": 4
+  },
+  "B_series_groups_overturned": {
+   "assumption": "G001+G002 被判为『不是同一事件』，这两组的 24 篇降为单例",
+   "overturned_groups": [
+    "G001",
+    "G002"
+   ],
+   "overturned_gold_pairs": 148,
+   "gold_pairs": 14,
+   "pairwise_recall": 0.2857,
+   "pairwise_precision": 0.2353,
+   "pairwise_f1": 0.2581,
+   "bcubed_recall": 0.9796,
+   "bcubed_precision": 0.9612,
+   "candidate_recall": 0.7857,
+   "tp": 4
+  },
+  "C_all_questionable_overturned_sensitivity": {
+   "assumption": "G001+G002+G009 一并推翻（G009 只影响 1 个 gold 对）",
+   "overturned_groups": [
+    "G001",
+    "G002",
+    "G009"
+   ],
+   "overturned_gold_pairs": 149,
+   "gold_pairs": 13,
+   "pairwise_recall": 0.3077,
+   "pairwise_precision": 0.2353,
+   "pairwise_f1": 0.2667,
+   "bcubed_recall": 0.9826,
+   "bcubed_precision": 0.9612,
+   "candidate_recall": 0.8462,
+   "tp": 4
+  }
+ },
+ "note_on_metrics": "两种口径用的是同一份聚类结果（同一 --db 快照），只换 gold 分组；A 与 B 的差完全来自 148 个『发布系列』gold 正对被移除。B 口径不等于『算法变好』：它说明的是『若这 148 个待复核标注不成立，当前召回率应如何解读』，两把尺子都必须报。",
+ "reference_sha1_after": "a689d8eb1ed17033e04858444b6d2fcc64b7f946"
+}

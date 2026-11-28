@@ -1,0 +1,147 @@
+{
+ "generated_at": "2026-11-28T08:55:32.432613+00:00",
+ "stage": "Stage 0 audit",
+ "db": {
+  "path": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+  "size_mb": 62.6,
+  "tables": 54,
+  "alembic_head": "0007_research",
+  "articles": 2026,
+  "articles_by_method": {
+   "EVENT_SEARCH": 108,
+   "SUBSCRIPTION": 1918
+  },
+  "events": 993,
+  "events_multi_article": 20,
+  "events_multi_source": 18,
+  "claims": 124,
+  "claims_with_evidence": 124,
+  "event_updates": 3,
+  "updates_material": 3,
+  "search_tasks": 93,
+  "tasks_by_status": {
+   "COMPLETED": 65,
+   "QUEUED": 23,
+   "RUNNING": 5
+  },
+  "search_queries": 346,
+  "search_results": 2635,
+  "evidence_discoveries": 21,
+  "evidence_independent": 7,
+  "gaps": 254,
+  "gaps_by_status": {
+   "OPEN": 241,
+   "PARTIALLY_RESOLVED": 13
+  },
+  "source_candidates": 63,
+  "cand_by_status": {
+   "ACCESS_RESTRICTED": 2,
+   "DISCOVERED": 55,
+   "NEEDS_ADAPTER": 6
+  },
+  "cand_channels": 0,
+  "subscriptions": 71,
+  "topics": 0,
+  "ai_usage_today": "ERR:no such column: created_at"
+ },
+ "provenance": {
+  "discovered_articles": 108,
+  "with_task_id": 108,
+  "with_query_id": 108,
+  "with_result_id": "NO_COLUMN",
+  "with_provider": 0,
+  "with_published_at": 0,
+  "with_identity": 1823
+ },
+ "scheduler_module": {
+  "start": true,
+  "stop": true,
+  "jobs": [
+   "_job_ai",
+   "_job_brief",
+   "_job_collect",
+   "_job_event_cluster",
+   "_job_event_facts",
+   "_job_fts_sync",
+   "_job_topics"
+  ]
+ },
+ "scheduler_registered_ids_in_code": [
+  "ai_batch",
+  "collect_due",
+  "daily_brief",
+  "topic_match"
+ ],
+ "scheduler_missing_ids": [
+  "brief",
+  "collect",
+  "event_cluster",
+  "event_facts",
+  "fts_sync",
+  "research_worker",
+  "source_verify",
+  "topic_search"
+ ],
+ "ai": {
+  "runtime": {
+   "enabled": true,
+   "daily_cost_limit_usd": 12.0,
+   "daily_credit_limit": 1500.0,
+   "semantic_recall": true,
+   "event_cluster_batch": 8,
+   "event_facts_batch": 4
+  },
+  "usage": {
+   "credits_today": 595.89,
+   "remaining_credits": 904.11,
+   "calls_today": 2740,
+   "success_rate_pct": 87.0
+  }
+ },
+ "search": {
+  "searxng": {
+   "available": false,
+   "requires_credentials": false
+  },
+  "brave": {
+   "available": false,
+   "requires_credentials": true
+  },
+  "tavily": {
+   "available": false,
+   "requires_credentials": true
+  },
+  "exa": {
+   "available": false,
+   "requires_credentials": true
+  },
+  "serper": {
+   "available": false,
+   "requires_credentials": true
+  },
+  "ddgs": {
+   "available": true,
+   "requires_credentials": false
+  },
+  "official_site": {
+   "available": true,
+   "requires_credentials": false
+  },
+  "crossref": {
+   "available": true,
+   "requires_credentials": false
+  },
+  "so360": {
+   "available": true,
+   "requires_credentials": false
+  },
+  "bing_html": {
+   "available": false,
+   "requires_credentials": false
+  },
+  "jina_reader": {
+   "available": true,
+   "requires_credentials": false
+  }
+ }
+}

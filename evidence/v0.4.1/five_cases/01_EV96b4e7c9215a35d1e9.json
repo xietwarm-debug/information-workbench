@@ -1,0 +1,1404 @@
+{
+ "label": "政策法规（要求官方域名来源）",
+ "why_selected": "任务书指定：政策法规类，且必须存在官方原文入口",
+ "event_id": "EV96b4e7c9215a35d1e9",
+ "event_type": "POLICY",
+ "title": "英国贸易政策：新贸易立法指南",
+ "articles_before": 1,
+ "sources_before": 1,
+ "before": {
+  "event": {
+   "event_id": "EV96b4e7c9215a35d1e9",
+   "title_zh": "英国贸易政策：新贸易立法指南",
+   "summary": "英国政府介绍脱欧后独立贸易政策所需的新贸易立法及关税制度安排。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 67.8
+  },
+  "articles": [
+   {
+    "article_id": 2239,
+    "title": "UK trade policy: a guide to new trade legislation - GOV.UK",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:47e33998e48cd955",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   }
+  ],
+  "claims": [],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 7,
+  "created": 7,
+  "updated": 0
+ },
+ "task_id": "RT0c707f31c899758c7f",
+ "run": {
+  "final_status": "COMPLETED",
+  "iterations": 3,
+  "queries": 14,
+  "pages": 2,
+  "articles": 2,
+  "evidence": 0,
+  "cost": 0.16,
+  "status_sequence": [
+   "PENDING",
+   "RUNNING",
+   "COMPLETED"
+  ],
+  "waited_s": 610
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "英国 贸易法案 关税制度 脱欧",
+    "language": "zh",
+    "status": "EMPTY",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "英国 贸易救济局 设立",
+    "language": "zh",
+    "status": "EMPTY",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "英国 独立贸易政策 立法",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UK Trade Bill 2017-2019 legislation",
+    "language": "en",
+    "status": "EMPTY",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "UK customs tariff post-Brexit arrangements",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国贸易法案 关税制度 脱欧",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国贸易救济局 设立 职责",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UK Trade Bill 2018",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UK trade remedies authority",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 7
+   },
+   {
+    "query": "Trade Bill parliament scrutiny",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 3
+   },
+   {
+    "query": "英国贸易法案 关税",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国脱欧 贸易立法",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UK tariff regime",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   },
+   {
+    "query": "TRA establishment UK",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   }
+  ],
+  "results": [
+   {
+    "title": "Introduction to the UK's Trade Remedies Authority (TRA)",
+    "url": "https://www.gov.uk/government/publications/introduction-to-the-uks-trade-remedies-authority-tra",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "FETCH_FAILED",
+    "failure_reason": "TIMEOUT: The read operation timed out",
+    "article_id": null
+   },
+   {
+    "title": "UK Trade Remedies Authority proposes trade measures for biodiesel",
+    "url": "https://www.gov.uk/government/news/uk-trade-remedies-authority-proposes-trade-measures-for-biodiesel",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "FETCH_FAILED",
+    "failure_reason": "URLError: <urlopen error timed out>",
+    "article_id": null
+   },
+   {
+    "title": "Economic research into the circumvention of trade remedies",
+    "url": "https://www.gov.uk/government/publications/economic-research-into-the-circumvention-of-trade-remedies",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "FETCH_FAILED",
+    "failure_reason": "URLError: <urlopen error timed out>",
+    "article_id": null
+   },
+   {
+    "title": "The UK trade remedies investigations process",
+    "url": "https://www.gov.uk/government/publications/the-uk-trade-remedies-investigations-process",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "FETCH_FAILED",
+    "failure_reason": "URLError: <urlopen error timed out>",
+    "article_id": null
+   },
+   {
+    "title": "The UK trade remedies system – practical guides for businesses",
+    "url": "https://www.gov.uk/government/publications/the-uk-trade-remedies-system-practical-guides-for-small-and-medium-sized-businesses-smes",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "FETCH_FAILED",
+    "failure_reason": "URLError: <urlopen error timed out>",
+    "article_id": null
+   },
+   {
+    "title": "About us - Trade Remedies Authority",
+    "url": "https://www.gov.uk/government/organisations/trade-remedies-authority/about",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "FETCH_FAILED",
+    "failure_reason": "URLError: <urlopen error timed out>",
+    "article_id": null
+   },
+   {
+    "title": "UK reviews steel quotas for developing countries exporting to UK",
+    "url": "https://www.gov.uk/government/news/uk-reviews-steel-quotas-for-developing-countries-exporting-to-uk",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.677,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK trade policy: a guide to trade legislation",
+    "url": "https://www.gov.uk/government/publications/a-uk-trade-policy-a-guide-to-trade-legislation",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.667,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade Bill",
+    "url": "https://www.gov.uk/government/publications/trade-bill",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.637,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Australia and New Zealand Trade Bill: explainer",
+    "url": "https://www.gov.uk/government/publications/australia-and-new-zealand-trade-bill-explainer",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.637,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Post-Brexit UK-ACP Trading Arrangements",
+    "url": "https://doi.org/10.14217/5jln9q109bmr-en",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.588,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Post-Brexit extradition arrangements: the UK perspective on the TCA",
+    "url": "https://doi.org/10.22329/tclr.v3i1.8482",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.588,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The UK has announced its new tariff regime the-UK Global Tariff (UKGT)- on 19 May",
+    "url": "https://www.gov.uk/government/news/the-uk-has-announced-its-new-tariff-regime-the-uk-global-tariff-ukgt-on-19-may-2020",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.48,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "JUDGE_FAILED",
+    "failure_reason": "AI_FAILED",
+    "article_id": 2244
+   },
+   {
+    "title": "Introduction to the UK's Trade Remedies Authority (TRA)",
+    "url": "https://www.gov.uk/government/publications/introduction-to-the-uks-trade-remedies-authority-tra",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.48,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2262
+   },
+   {
+    "title": "'Cutting Costs' Bill to make doing business with Europe cheaper and easier",
+    "url": "https://www.gov.uk/government/news/cutting-costs-bill-to-make-doing-business-with-europe-cheaper-and-easier",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.468,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade Remedies Authority",
+    "url": "https://www.gov.uk/government/organisations/trade-remedies-authority",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.427,
+    "decision": "SKIP",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Trade Tariff: duty suspensions and autonomous tariff quotas",
+    "url": "https://www.gov.uk/guidance/duty-suspensions-and-tariff-quotas",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade Tariff: look up commodity codes, duty and VAT rates",
+    "url": "https://www.gov.uk/trade-tariff",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Funding for councils: Homes for Ukraine",
+    "url": "https://www.gov.uk/guidance/funding-for-councils-homes-for-ukraine",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Changes proposed to UK’s trade remedies system",
+    "url": "https://www.gov.uk/government/news/changes-proposed-to-uks-trade-remedies-system",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "TRA opens new investigation into SPVC from the USA",
+    "url": "https://www.gov.uk/government/news/tra-opens-new-investigation-into-spvc-from-the-usa",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "TRA opens first case in response to application from UK industry",
+    "url": "https://www.gov.uk/government/news/tra-opens-first-case-in-response-to-application-from-uk-industry",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "TRA reconsideration of welded tubes and pipes review upheld",
+    "url": "https://www.gov.uk/government/news/tra-reconsideration-of-welded-tubes-and-pipes-review-upheld",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "TRA announces interim conclusions on welded tubes reconsideration",
+    "url": "https://www.gov.uk/government/news/tra-announces-interim-conclusions-on-welded-tubes-reconsideration",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "TRA opens new safeguard investigation into PET",
+    "url": "https://www.gov.uk/government/news/tra-opens-new-safeguard-investigation-into-pet",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK TRA readies itself for more new remedies",
+    "url": "https://www.gov.uk/government/news/uk-tra-readies-itself-for-more-new-remedies",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易法委员会小微企业破产立法建议",
+    "url": "https://doi.org/10.18356/9789210015318c002",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.182,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "《贸易法委员会小微企业破产立法建议》评注附件",
+    "url": "https://doi.org/10.18356/9789210015318c006",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.182,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易法委员会公私伙伴关系示范立法条文",
+    "url": "https://doi.org/10.18356/9789210050210",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.182,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Economic disintegration: Brexit, Non-tariff Measures, and UK Trade",
+    "url": "https://doi.org/10.21203/rs.3.rs-4342508/v1",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Should the UK remain in the EU customs union after Brexit?",
+    "url": "https://doi.org/10.64628/ab.w3j63ghfh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Foreign Investment Protection Policy Post-Brexit",
+    "url": "https://doi.org/10.1017/9781780685953.014",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Brexit: Estimating Tariff Costs for EU Countries in a New Trade Regime with the UK",
+    "url": "https://doi.org/10.2139/ssrn.3047200",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Environmental Law Post-Brexit",
+    "url": "https://doi.org/10.1017/9781780685953.007",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Rebuilding UK-EU Trade Relations Post-Brexit",
+    "url": "https://doi.org/10.64240/8919c814e3",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "企业登记处的设立和职能",
+    "url": "https://doi.org/10.18356/9789210479295c004",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "‘Cutting Costs’ (European Partnership) Bill: Frequently Asked Questions",
+    "url": "https://www.gov.uk/government/news/cutting-costs-european-partnership-bill-frequently-asked-questions",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Guide to making legislation",
+    "url": "https://www.gov.uk/government/publications/guide-to-making-legislation",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "European Partnership Bill",
+    "url": "https://www.gov.uk/government/publications/european-partnership-bill",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.179,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210018227c005",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210479295c015",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "https://doi.org/10.1295/kobunshi.49.545a",
+    "url": "https://doi.org/10.1295/kobunshi.49.545a",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210015318c007",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易与营养：关联及政策方法",
+    "url": "https://doi.org/10.4060/cd7893zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210479295c015",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/23ae21c3-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "登记制度",
+    "url": "https://doi.org/10.18356/23a1dcaa-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "与贸易有关的投资措施",
+    "url": "https://doi.org/10.18356/9789210042048c011",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会 （贸易法委员会） 的决定",
+    "url": "https://doi.org/10.18356/e45846aa-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "&lt;div&gt; &lt;p&gt;国际贸易紧密度：关税政策对中美贸易关系的影响&amp;nbsp;&lt;span&gt;(International Trade Closeness: The Impact of Tariff Policies on U.S.-China Trade Relations)&lt;/span&gt;&lt;/p&gt; &lt;/div&gt;",
+    "url": "https://doi.org/10.2139/ssrn.5183407",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "技术性贸易壁垒",
+    "url": "https://doi.org/10.18356/9789210042048c004",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "条件性贸易保护措施",
+    "url": "https://doi.org/10.18356/9789210042048c006",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210018227c005",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "国际贸易摩擦升级周期里全球经济格局稳定性的挑战与应对",
+    "url": "https://doi.org/10.62989/jemr2025.2.3.2",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "中美贸易与中国经济发展",
+    "url": "https://doi.org/10.36012/978-981-14-5495-0",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "数字贸易背景下国际经济与贸易发展趋势与对策研究",
+    "url": "https://doi.org/10.37155/2717-5642-0702-31",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "建议",
+    "url": "https://doi.org/10.18356/9789210018227c004",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "中国与主要贸易伙伴国间的产业内贸易对经济增长的贡献分析",
+    "url": "https://doi.org/10.17265/1537-1506/2006.05.002",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210479295c015",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Imposition of Special Measure Prohibiting the Transmittal of Funds Involving MEXC Global",
+    "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22962/imposition-of-special-measure-prohibiting-the-transmittal-of-funds-involving-mexc-global",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Order Renewing Order Temporarily Denying Export Privileges",
+    "url": "https://www.federalregister.gov/documents/2026/10/27/2026-21840/order-renewing-order-temporarily-denying-export-privileges",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Proposal of Special Measure Prohibiting the Transmittal of Funds Regarding Transactions Involving the A7 Network's Sub-Agents",
+    "url": "https://www.federalregister.gov/documents/2026/10/05/2026-20371/proposal-of-special-measure-prohibiting-the-transmittal-of-funds-regarding-transactions-involving",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Global Benchmark for Efficient Drug Pricing (GLOBE) Model",
+    "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20281/global-benchmark-for-efficient-drug-pricing-globe-model",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Rescission of Rule 14a-8's Federal Regulation of Shareholder Proposals and Amendments to Rule 14a-4",
+    "url": "https://www.federalregister.gov/documents/2026/09/21/2026-19260/rescission-of-rule-14a-8s-federal-regulation-of-shareholder-proposals-and-amendments-to-rule-14a-4",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Clearing Requirement Determination Under Section 2(h) of the Commodity Exchange Act for Interest Rate Swaps To Account for CAD and MXN Interest Rate Benchmark Transitions",
+    "url": "https://www.federalregister.gov/documents/2026/09/08/2026-18212/clearing-requirement-determination-under-section-2h-of-the-commodity-exchange-act-for-interest-rate",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "9-11 Response and Biometric Entry-Exit Fee for H-1B and L-1 Visas",
+    "url": "https://www.federalregister.gov/documents/2026/08/10/2026-16231/9-11-response-and-biometric-entry-exit-fee-for-h-1b-and-l-1-visas",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Margin Requirements for Uncleared Swaps for Swap Dealers and Major Swap Participants",
+    "url": "https://www.federalregister.gov/documents/2026/07/17/2026-14509/margin-requirements-for-uncleared-swaps-for-swap-dealers-and-major-swap-participants",
+    "domain": "federalregister.gov",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Information about the UK leaving the EU",
+    "url": "https://www.gov.uk/government/news/information-about-the-uk-leaving-the-eu",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210479295c015",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/23ae21c3-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "与贸易有关的投资措施",
+    "url": "https://doi.org/10.18356/9789210042048c011",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会 （贸易法委员会） 的决定",
+    "url": "https://doi.org/10.18356/e45846aa-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "技术性贸易壁垒",
+    "url": "https://doi.org/10.18356/9789210042048c004",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "条件性贸易保护措施",
+    "url": "https://doi.org/10.18356/9789210042048c006",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210018227c005",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易与营养：关联及政策方法",
+    "url": "https://doi.org/10.4060/cd7893zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210018227c005",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210479295c015",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210015318c007",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会 （贸易法委员会） 的决定",
+    "url": "https://doi.org/10.18356/e45846aa-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易法委员会小微企业破产立法建议",
+    "url": "https://doi.org/10.18356/9789210015318c002",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "《贸易法委员会小微企业破产立法建议》评注附件",
+    "url": "https://doi.org/10.18356/9789210015318c006",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/23ae21c3-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易法委员会公私伙伴关系示范立法条文",
+    "url": "https://doi.org/10.18356/9789210050210",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "HMRC manuals",
+    "url": "https://www.gov.uk/government/collections/hmrc-manuals",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Electricity network delivery and access",
+    "url": "https://www.gov.uk/guidance/electricity-network-delivery-and-access",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Import controls",
+    "url": "https://www.gov.uk/guidance/import-controls",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "How OTSI assesses applications for trade sanctions licences",
+    "url": "https://www.gov.uk/guidance/how-otsi-assesses-applications-for-trade-sanctions-licences",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2244,
+    "cls": "INSUFFICIENT_EVIDENCE",
+    "is_independent": 0,
+    "judged_by": "RULE",
+    "note": "判断不可用：空输出（finish_reason=length, reasoning_tokens=6000）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2262,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 2,
+    "est": 0.5,
+    "act": 0.16,
+    "confirmed": 1,
+    "failed": 1
+   },
+   {
+    "kind": "FETCH",
+    "calls": 8,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 8,
+    "failed": 6
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 14,
+    "est": 0.14,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 3
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2244,
+    "title": "The UK has announced its new tariff regime the-UK Global Tariff (UKGT)- on 19 May",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "official_site",
+    "search_result_id": "SR979157ba396856430e",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2262,
+    "title": "Introduction to the UK's Trade Remedies Authority (TRA)",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "official_site",
+    "search_result_id": "SRd5e9bf6d36d39f84b3",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "COMPLETED",
+    "actor": "system",
+    "reason": "完成全部轮次"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EV96b4e7c9215a35d1e9",
+   "title_zh": "英国贸易政策：新贸易立法指南",
+   "summary": "英国政府介绍脱欧后独立贸易政策所需的新贸易立法及关税制度安排。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 67.8
+  },
+  "articles": [
+   {
+    "article_id": 2239,
+    "title": "UK trade policy: a guide to new trade legislation - GOV.UK",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:47e33998e48cd955",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   }
+  ],
+  "claims": [],
+  "gaps": [
+   {
+    "gap_id": "GP713394b19acbc5bae2",
+    "gap_type": "MISSING_INDEPENDENT_EVIDENCE",
+    "description": "只有 1 个独立原始材料，缺少第二方独立证据",
+    "status": "OPEN",
+    "priority": 1
+   },
+   {
+    "gap_id": "GP7832c11828dd116593",
+    "gap_type": "MISSING_DATE",
+    "description": "事件发生时间未知（原文未给出可核实日期）",
+    "status": "OPEN",
+    "priority": 2
+   },
+   {
+    "gap_id": "GP5ab8a8e994348d8972",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GPe8c58df34a1823f652",
+    "gap_type": "MISSING_ACTOR_RESPONSE",
+    "description": "重要参与方未见到直接表态",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GP92697e9852b306be0f",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP5f24f0d63471c6f4e4",
+    "gap_type": "UNCERTAIN_STATUS",
+    "description": "事件当前状态（是否已生效/已结束）不明确",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP1d6c5824a11530de5f",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 7,
+   "gaps_open": 7,
+   "material_updates": 0
+  }
+ },
+ "delta": {
+  "articles": 0,
+  "distinct_identities": 0,
+  "claims": 0,
+  "gaps": 7,
+  "gaps_open": 7,
+  "material_updates": 0
+ },
+ "effective_evidence": 0,
+ "effective_classes": []
+}

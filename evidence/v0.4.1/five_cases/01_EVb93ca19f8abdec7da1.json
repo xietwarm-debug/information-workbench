@@ -1,0 +1,1017 @@
+{
+ "label": "政策法规（要求官方域名来源）",
+ "why_selected": "任务书指定：政策法规类，且必须存在官方原文入口",
+ "event_id": "EVb93ca19f8abdec7da1",
+ "event_type": "POLICY",
+ "title": "英国在无贸易协定下按WTO规则贸易指南",
+ "articles_before": 1,
+ "sources_before": 1,
+ "before": {
+  "event": {
+   "event_id": "EVb93ca19f8abdec7da1",
+   "title_zh": "英国在无贸易协定下按WTO规则贸易指南",
+   "summary": "英国政府说明无双边贸易协定时如何依WTO最惠国规则开展进出口贸易。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 65.6
+  },
+  "articles": [
+   {
+    "article_id": 2190,
+    "title": "Trading under WTO rules",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:324b0d8058c61eff",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   }
+  ],
+  "claims": [],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 6,
+  "created": 6,
+  "updated": 0
+ },
+ "task_id": "RT848cf7c0bb74d8368b",
+ "run": {
+  "final_status": "TIMEOUT",
+  "status_sequence": [
+   "PENDING",
+   "RUNNING"
+  ],
+  "waited_s": 900
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "英国 WTO 最惠国 指南",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国 无贸易协定 WTO 规则",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 6
+   },
+   {
+    "query": "site:gov.uk WTO MFN",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   },
+   {
+    "query": "UK WTO MFN Feb 2023",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 6
+   },
+   {
+    "query": "UK no FTA WTO rules",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 7
+   },
+   {
+    "query": "英国 WTO 最惠国 贸易指南",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国 无协定 进出口 规则",
+    "language": "zh",
+    "status": "EMPTY",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "英国政府 2023 年 2 月 指南",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UK WTO rules trade guidance",
+    "language": "en",
+    "status": "PENDING",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "UK no trade deal MFN guidance",
+    "language": "en",
+    "status": "PENDING",
+    "results_count": 0,
+    "valid_results": 0
+   }
+  ],
+  "results": [
+   {
+    "title": "WTO举行英国首次贸易政策审议 - WTO/FTA咨询网",
+    "url": "http://chinawto.mofcom.gov.cn/article/ae/shenyi2025/202511/20251103607799.shtml",
+    "domain": "chinawto.mofcom.gov.cn",
+    "provider": "ddgs",
+    "quality_score": 0.826,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2234
+   },
+   {
+    "title": "WTO | The United Kingdom - Member information",
+    "url": "https://www.wto.org/english/thewto_e/countries_e/united_kingdom_e.htm",
+    "domain": "wto.org",
+    "provider": "ddgs",
+    "quality_score": 0.801,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2235
+   },
+   {
+    "title": "UK trade: February 2023 - Office for National Statistics",
+    "url": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/february2023",
+    "domain": "ons.gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.757,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2236
+   },
+   {
+    "title": "WTO | The United Kingdom - Member information",
+    "url": "https://www.wto.org/english/thewto_e/countries_e/united_kingdom_e.htm",
+    "domain": "wto.org",
+    "provider": "ddgs",
+    "quality_score": 0.757,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DUPLICATE",
+    "failure_reason": "canonical_url 命中已有文章",
+    "article_id": 2235
+   },
+   {
+    "title": "Trading under WTO rules - GOV.UK",
+    "url": "https://www.gov.uk/guidance/trading-under-wto-rules",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.725,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DUPLICATE",
+    "failure_reason": "canonical_url 命中已有文章",
+    "article_id": 2190
+   },
+   {
+    "title": "对外投资合作国别(地区)指南",
+    "url": "https://fdi.mofcom.gov.cn/resource/pdf/2024/11/05/a34cab6d188646ddacb820b09e55d88f.pdf",
+    "domain": "fdi.mofcom.gov.cn",
+    "provider": "ddgs",
+    "quality_score": 0.7,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "CERTIFICATION OF LIST OF ARTICLE II (MFN) EXEMPTIONS - GOV.UK",
+    "url": "https://assets.publishing.service.gov.uk/media/5c0a993ced915d0b7268ee2d/SCW381_-_UK_MFN_list_FINAL_03_12_2018.pdf",
+    "domain": "assets.publishing.service.gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.694,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK statement on World Trade Organization's review of Malaysia ...",
+    "url": "https://www.gov.uk/government/speeches/uk-statement-on-world-trade-organizations-review-of-malaysias-trade-policy-february-2023",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.681,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2237
+   },
+   {
+    "title": "Trading under WTO rules - GOV.UK",
+    "url": "https://www.gov.uk/guidance/trading-under-wto-rules",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.681,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trading under WTO rules",
+    "url": "https://www.gov.uk/guidance/trading-under-wto-rules",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.643,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK trade agreements in effect - GOV.UK",
+    "url": "https://www.gov.uk/guidance/uk-trade-agreements-in-effect",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.637,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trading under WTO rules - nibusinessinfo.co.uk",
+    "url": "https://www.nibusinessinfo.co.uk/content/trading-under-wto-rules",
+    "domain": "nibusinessinfo.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.625,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What you need to know about FTAs and WTO rules | Trade ...Trading under WTO rules - nibusinessinfo.co.ukBrexit Q&A: WTO Rules - Travers SmithTrading under WTO rules - The Trade Hub",
+    "url": "https://www.tradefinanceglobal.com/posts/ftas-and-wto-rules/",
+    "domain": "tradefinanceglobal.com",
+    "provider": "ddgs",
+    "quality_score": 0.625,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国威胁没收中企资产违反哪些国际规则？ - 今日头条",
+    "url": "https://www.toutiao.com/article/7626311810207892008/",
+    "domain": "toutiao.com",
+    "provider": "ddgs",
+    "quality_score": 0.606,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trading under WTO rules - The Trade Hub",
+    "url": "https://www.thetradehub.eu/en/reglementation/uk/document/uk-guidance-guidance-trading-under-wto-rules",
+    "domain": "thetradehub.eu",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trading under WTO rules - nibusinessinfo.co.uk",
+    "url": "https://www.nibusinessinfo.co.uk/content/trading-under-wto-rules",
+    "domain": "nibusinessinfo.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Brexit Q&A: WTO Rules - Travers Smith",
+    "url": "https://www.traverssmith.com/knowledge/knowledge-container/brexit-qa-wto-rules",
+    "domain": "traverssmith.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trading under WTO rules - The Trade Hub",
+    "url": "https://www.thetradehub.eu/en/reglementation/uk/document/uk-gov-guidance-trading-under-wto-rules",
+    "domain": "thetradehub.eu",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "WTO法律体系及主要原则 - 知乎",
+    "url": "https://zhuanlan.zhihu.com/p/23154153",
+    "domain": "zhuanlan.zhihu.com",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英欧贸易合作协定 - 维基百科，自由的百科全书",
+    "url": "https://zh.wikipedia.org/zh-hans/英欧贸易合作协定",
+    "domain": "zh.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.528,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Brexit Q&A: WTO Rules - Travers Smith",
+    "url": "https://www.traverssmith.com/knowledge/knowledge-container/brexit-qa-wto-rules",
+    "domain": "traverssmith.com",
+    "provider": "ddgs",
+    "quality_score": 0.528,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国发布白皮书促改进人工智能监管规则----中国科学院科技战略咨询研...",
+    "url": "http://casisd.cas.cn/zkcg/ydkb/kjzcyzxkb/2023/zczxkb202305/202306/t20230615_6778569.html",
+    "domain": "casisd.cas.cn",
+    "provider": "ddgs",
+    "quality_score": 0.5,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国国家网络安全中心发布《零信任：构建混合资产》指南概述 - 安全内...",
+    "url": "https://www.secrss.com/articles/52903",
+    "domain": "secrss.com",
+    "provider": "ddgs",
+    "quality_score": 0.5,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国重组科技管理体系，成立科学、创新与技术部----中国科学院科技战...",
+    "url": "http://casisd.cas.cn/zkcg/ydkb/kjzcyzxkb/2023/zczxkb202304/202305/t20230512_6753292.html",
+    "domain": "casisd.cas.cn",
+    "provider": "ddgs",
+    "quality_score": 0.5,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trading under WTO rules - GOV.UK",
+    "url": "https://www.gov.uk/guidance/trading-under-wto-rules",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.488,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "原产地规则知识手册 - wms.mofcom.gov.cn",
+    "url": "https://wms.mofcom.gov.cn/cms_files/filemanager/271034535/attach/20255/c1acd624c45e4cbcae952e687fff3bff.pdf?fileName=原产地规则知识手册（第一期）.pdf",
+    "domain": "wms.mofcom.gov.cn",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Continuing the UK's trade relationship with the Palestinian Authority: parliamentary report",
+    "url": "https://www.gov.uk/government/publications/continuing-the-uks-trade-relationship-with-the-palestinian-authority-parliamentary-report",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Continuing the UK's trade relationship with Lebanon: parliamentary report",
+    "url": "https://www.gov.uk/government/publications/continuing-the-uks-trade-relationship-with-lebanon-parliamentary-report",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Continuing the UK's trade relationship with the Pacific States: parliamentary report",
+    "url": "https://www.gov.uk/government/publications/continuing-the-uks-trade-relationship-with-the-pacific-states-parliamentary-report",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade with Mexico",
+    "url": "https://www.gov.uk/guidance/summary-of-the-uk-mexico-trade-continuity-agreement",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Preference utilisation of UK trade in goods: technical annex",
+    "url": "https://www.gov.uk/government/statistics/preference-utilisation-of-uk-trade-in-goods-technical-annex",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The UK’s Integrated Tariff Schedule",
+    "url": "https://www.gov.uk/government/publications/the-uks-integrated-tariff-schedule",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "International trade: the economic benefits",
+    "url": "https://www.gov.uk/government/publications/international-trade-the-economic-benefits",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "When someone dies in China",
+    "url": "https://www.gov.uk/guidance/when-someone-dies-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Returning to China",
+    "url": "https://www.gov.uk/government/publications/returning-to-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China: tuberculosis test clinics for a UK visa",
+    "url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "British-Irish visa scheme",
+    "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Applying for a UK visa in Hong Kong",
+    "url": "https://www.gov.uk/government/publications/applying-for-a-uk-visa-in-hong-kong",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "List of medical facilities in China",
+    "url": "https://www.gov.uk/government/publications/list-of-hospitals-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Make sure you have the facts when you decide Scotland’s future",
+    "url": "https://www.gov.uk/government/publications/make-sure-you-have-the-facts-when-you-decide-scotlands-future",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "eVisas: access and use your online immigration status",
+    "url": "https://www.gov.uk/evisa",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade barriers: what you need to know",
+    "url": "https://www.gov.uk/guidance/report-a-trade-barrier",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China: tuberculosis test clinics for a UK visa",
+    "url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Returning to China",
+    "url": "https://www.gov.uk/government/publications/returning-to-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Make sure you have the facts when you decide Scotland’s future",
+    "url": "https://www.gov.uk/government/publications/make-sure-you-have-the-facts-when-you-decide-scotlands-future",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Applying for a UK visa in Hong Kong",
+    "url": "https://www.gov.uk/government/publications/applying-for-a-uk-visa-in-hong-kong",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "List of medical facilities in China",
+    "url": "https://www.gov.uk/government/publications/list-of-hospitals-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "British Embassy and Consulates in China on social media",
+    "url": "https://www.gov.uk/government/news/british-embassy-and-consulates-in-china-on-social-media",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China - Country of Concern",
+    "url": "https://www.gov.uk/government/publications/china-country-of-concern--2",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "AI regulation: a pro-innovation approach - GOV.UK",
+    "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国 - 中华人民共和国商务部",
+    "url": "https://www.mofcom.gov.cn/dl/gbdqzn/upload/yingguo.pdf",
+    "domain": "mofcom.gov.cn",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Welcome to GOV.UK",
+    "url": "https://www.gov.uk/",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "附錄二：香港的政府及非政府 機構資源名錄",
+    "url": "https://doi.org/10.5790/9789888805341-008",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2234,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2235,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2236,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2235,
+    "cls": "DUPLICATE_EVIDENCE",
+    "is_independent": 0,
+    "judged_by": "RULE",
+    "note": "与已有文章 canonical_url 相同，不计为新增证据",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2190,
+    "cls": "DUPLICATE_EVIDENCE",
+    "is_independent": 0,
+    "judged_by": "RULE",
+    "note": "与已有文章 canonical_url 相同，不计为新增证据",
+    "claim_id": null,
+    "snippet": ""
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 4,
+    "est": 1.0,
+    "act": 1.1,
+    "confirmed": 4,
+    "failed": 0
+   },
+   {
+    "kind": "FETCH",
+    "calls": 6,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 6,
+    "failed": 0
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 8,
+    "est": 0.08,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 1
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2234,
+    "title": "WTO举行英国首次贸易政策审议 - WTO/FTA咨询网",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR624e70307e8128bdaf",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2235,
+    "title": "WTO | The United Kingdom - Member information",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SRd6abb47d1ee209763c",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2236,
+    "title": "UK trade: February 2023 - Office for National Statistics",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR80feab5f9443ce25f6",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2237,
+    "title": "UK statement on World Trade Organization's review of Malaysia ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SRdc2171c08e975373f0",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EVb93ca19f8abdec7da1",
+   "title_zh": "英国在无贸易协定下按WTO规则贸易指南",
+   "summary": "英国政府说明无双边贸易协定时如何依WTO最惠国规则开展进出口贸易。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 65.6
+  },
+  "articles": [
+   {
+    "article_id": 2190,
+    "title": "Trading under WTO rules",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:324b0d8058c61eff",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   }
+  ],
+  "claims": [],
+  "gaps": [
+   {
+    "gap_id": "GP4b5122d6d490a883f3",
+    "gap_type": "MISSING_INDEPENDENT_EVIDENCE",
+    "description": "只有 1 个独立原始材料，缺少第二方独立证据",
+    "status": "OPEN",
+    "priority": 1
+   },
+   {
+    "gap_id": "GPe6e8bf9bad1d9355a5",
+    "gap_type": "MISSING_DATE",
+    "description": "事件发生时间未知（原文未给出可核实日期）",
+    "status": "OPEN",
+    "priority": 2
+   },
+   {
+    "gap_id": "GP125c7604d703b46240",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GPe8c9c04bdfb4d3bc2b",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP24430688f670e70d89",
+    "gap_type": "UNCERTAIN_STATUS",
+    "description": "事件当前状态（是否已生效/已结束）不明确",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP250b5902a0f84645dc",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 6,
+   "gaps_open": 6,
+   "material_updates": 0
+  }
+ },
+ "delta": {
+  "articles": 0,
+  "distinct_identities": 0,
+  "claims": 0,
+  "gaps": 6,
+  "gaps_open": 6,
+  "material_updates": 0
+ },
+ "effective_evidence": 0,
+ "effective_classes": []
+}

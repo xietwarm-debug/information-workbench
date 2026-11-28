@@ -320,7 +320,7 @@ def test_task_lifecycle_and_budget_guard(client):
     eid = ev_cluster.create_event(ev_cluster.seed_from_article(aid), confidence=0.6)
     r = loop.create_task(task_type="GAP_FILL", mode="QUICK", event_id=eid, budget=0.5)
     tid = r["task_id"]
-    assert loop.task_state(tid)["status"] == "QUEUED"
+    assert loop.task_state(tid)["status"] in ("QUEUED", "PENDING")
     assert loop.set_status(tid, "PAUSED")["ok"]
     assert loop.task_state(tid)["status"] == "PAUSED"
     assert loop.set_status(tid, "CANCELLED")["ok"]

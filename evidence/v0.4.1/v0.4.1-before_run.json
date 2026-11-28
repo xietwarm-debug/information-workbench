@@ -1,0 +1,27 @@
+{
+ "label": "v0.4.1-before",
+ "articles": 335,
+ "elapsed_s": 350.0,
+ "db": "E:\\Work\\search\\information-workbench\\evidence\\v0.4.1\\evalA_before.db",
+ "benchmark": "E:\\Work\\search\\information-workbench\\evidence\\v0.4.1\\benchmark_before.json",
+ "cluster_stats": {
+  "articles": 324,
+  "created": 307,
+  "linked": 15,
+  "updates": 2,
+  "duplicates": 0,
+  "related": 24,
+  "skipped": 11,
+  "uncertain": 0,
+  "credits": 8.700000000000001,
+  "decisions": {
+   "UNRELATED": 237,
+   "SAME_EVENT": 15,
+   "RELATED_EVENT": 24,
+   "SAME_TOPIC_ONLY": 46,
+   "EVENT_UPDATE": 2
+  },
+  "elapsed_s": 350.0
+ },
+ "finished_at": "2026-11-28T09:31:57.186790+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "relabelled": 0,
+ "completed_without_articles": 18,
+ "int_crash_total": 10,
+ "int_crash_after_fix": 0,
+ "tasks_by_status": {
+  "BUDGET_EXHAUSTED": 11,
+  "CANCELLED": 23,
+  "COMPLETED": 81,
+  "FAILED": 5,
+  "PENDING": 6,
+  "RUNNING": 1
+ },
+ "generated_at": "2026-11-28T13:04:34.761223"
+}

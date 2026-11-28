@@ -1,0 +1,294 @@
+{
+ "generated_at": "2026-11-28T09:41:00.479454Z",
+ "script": "scripts/v41_repair_tasks.py",
+ "version": "v0.4.1",
+ "dry_run": false,
+ "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+ "policy": {
+  "running_stale_hours": 2.0,
+  "running_orphan_minutes": 15.0,
+  "retry_wait_cooldown_minutes": 30.0,
+  "queued_rename_target": "PENDING",
+  "actor": "v41_repair",
+  "clock": "库内所有时间戳都是 UTC（naive），本脚本一律按 UTC 比较；不要拿本地时间直接减 started_at，否则 09:02Z 会被当成 8 小时前"
+ },
+ "before": {
+  "BUDGET_EXHAUSTED": 1,
+  "COMPLETED": 65,
+  "PENDING": 19,
+  "RETRY_WAIT": 9,
+  "RUNNING": 2
+ },
+ "after": {
+  "BUDGET_EXHAUSTED": 1,
+  "COMPLETED": 65,
+  "PENDING": 19,
+  "RETRY_WAIT": 10,
+  "RUNNING": 1
+ },
+ "post_check": {
+  "RUNNING": 1,
+  "QUEUED": 0,
+  "PENDING": 19,
+  "RETRY_WAIT": 10
+ },
+ "running_total": 2,
+ "running_stale_by_age": 0,
+ "running_orphan_no_activity": 1,
+ "running_kept_alive": [
+  {
+   "task_id": "RT4a806dc341278825a9",
+   "status": "RUNNING",
+   "started_at": "2026-11-28 09:26:19.650721",
+   "created_at": "2026-11-28 07:20:06.447243",
+   "attempts": 0,
+   "next_run_at": null,
+   "started_at_parsed": "2026-11-28 09:26:19.650721",
+   "age_hours": 0.24,
+   "last_activity_at": "2026-11-28 09:40:38.015868",
+   "idle_minutes": 0.4,
+   "ledger_rows": 43
+  }
+ ],
+ "running_unknown_started_at": [],
+ "converted_to_retry_wait": [
+  {
+   "task_id": "RTd257deba7eaa087243",
+   "status": "RUNNING",
+   "started_at": "2026-11-28 09:20:32.692529",
+   "created_at": "2026-11-28 07:20:06.403142",
+   "attempts": 0,
+   "next_run_at": "2026-11-28 10:11:00.479454",
+   "started_at_parsed": "2026-11-28 09:20:32.692529",
+   "age_hours": 0.34,
+   "last_activity_at": "2026-11-28 09:24:53.651675",
+   "idle_minutes": 16.1,
+   "ledger_rows": 23,
+   "rule": "ORPHAN_NO_ACTIVITY",
+   "to": "RETRY_WAIT",
+   "set_status": {
+    "ok": true,
+    "from": "RUNNING",
+    "to": "RETRY_WAIT"
+   },
+   "reason_text": "历史残留 RUNNING（ORPHAN_NO_ACTIVITY）：started_at=2026-11-28 09:20:32.692529，最近活动=2026-11-28 09:24:53.651675（静默 16 分钟），无终态、无心跳，转重试等待（v0.4.1 修复；阈值 started_at>2.0h 或 静默>15min）"
+  }
+ ],
+ "queued_renamed_to_pending": [],
+ "failures": [],
+ "events_written_total": 1,
+ "events_by_script_actor": [
+  {
+   "task_id": "RTb1964f12df8e154e59",
+   "from_status": "RUNNING",
+   "to_status": "RETRY_WAIT",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.479117"
+  },
+  {
+   "task_id": "RTf4c8ec4b6da5e6fa0e",
+   "from_status": "RUNNING",
+   "to_status": "RETRY_WAIT",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.482009"
+  },
+  {
+   "task_id": "RT0f7cb862ae26398b4e",
+   "from_status": "RUNNING",
+   "to_status": "RETRY_WAIT",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.483014"
+  },
+  {
+   "task_id": "RT395202b2bc49d8012f",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTa808aec9eb89b7264f",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT54476ab2f37997797e",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTf0055068bb10b7b789",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTeee4fce4bb4ff8d2e5",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT36eee24ec9f8f6b5ef",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT2809b71b039bf37a9f",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT40756eb13024aa30c5",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTfcf19d1c8d70e05e7e",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTb88dabb1b720602c3d",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT7bf8751377d31caf29",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT091617e47500cd01f2",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTd90d0313801f96806f",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTa390b8b987404560e0",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT71680bb495becc1ce1",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTe83430446302b1d1b9",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RT660b9c5d39800f1ef2",
+   "from_status": "QUEUED",
+   "to_status": "PENDING",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:30:18.459529"
+  },
+  {
+   "task_id": "RTd257deba7eaa087243",
+   "from_status": "RUNNING",
+   "to_status": "RETRY_WAIT",
+   "actor": "v41_repair",
+   "at": "2026-11-28 09:41:00.501289"
+  }
+ ],
+ "runs_from_events": [
+  {
+   "run_at": "2026-11-28 09:30:18.459529",
+   "running_to_retry_wait": 0,
+   "queued_to_pending": 17,
+   "task_ids": [
+    "RT395202b2bc49d8012f",
+    "RTa808aec9eb89b7264f",
+    "RT54476ab2f37997797e",
+    "RTf0055068bb10b7b789",
+    "RTeee4fce4bb4ff8d2e5",
+    "RT36eee24ec9f8f6b5ef",
+    "RT2809b71b039bf37a9f",
+    "RT40756eb13024aa30c5",
+    "RTfcf19d1c8d70e05e7e",
+    "RTb88dabb1b720602c3d",
+    "RT7bf8751377d31caf29",
+    "RT091617e47500cd01f2",
+    "RTd90d0313801f96806f",
+    "RTa390b8b987404560e0",
+    "RT71680bb495becc1ce1",
+    "RTe83430446302b1d1b9",
+    "RT660b9c5d39800f1ef2"
+   ]
+  },
+  {
+   "run_at": "2026-11-28 09:30:18.479117",
+   "running_to_retry_wait": 1,
+   "queued_to_pending": 0,
+   "task_ids": [
+    "RTb1964f12df8e154e59"
+   ]
+  },
+  {
+   "run_at": "2026-11-28 09:30:18.482009",
+   "running_to_retry_wait": 1,
+   "queued_to_pending": 0,
+   "task_ids": [
+    "RTf4c8ec4b6da5e6fa0e"
+   ]
+  },
+  {
+   "run_at": "2026-11-28 09:30:18.483014",
+   "running_to_retry_wait": 1,
+   "queued_to_pending": 0,
+   "task_ids": [
+    "RT0f7cb862ae26398b4e"
+   ]
+  },
+  {
+   "run_at": "2026-11-28 09:41:00.501289",
+   "running_to_retry_wait": 1,
+   "queued_to_pending": 0,
+   "task_ids": [
+    "RTd257deba7eaa087243"
+   ]
+  }
+ ],
+ "notes": [
+  "tasks.set_status 内部 norm() 把 QUEUED 归一成 PENDING，所以 QUEUED→PENDING 走 set_status 只会 noop、库里的值不会变；本脚本改用显式 UPDATE + 手写审计事件。",
+  "set_status 只写状态与时间戳，不排 next_run_at；为了不让调度器在一个周期内又把同一批任务重新认领（重复失败/重复花钱），脚本补写 next_run_at 冷却窗口。",
+  "RUNNING 但 started_at 为空的任务无法判断是不是残留，按“不猜”原则原样保留并记录。",
+  "孤儿判据（ORPHAN_NO_ACTIVITY）：活着的工作者每次 SEARCH/FETCH/AI 调用都会写 budget_ledger、每次状态变更都会写 research_task_events；RUNNING 却连续 N 分钟一条都没有，说明认领它的进程已经死了（这类任务永远不会自己结束，也不会被自动重试）。落地前还会再查一次最新活动，避免误伤别的 worker 刚复活的任务。"
+ ],
+ "audit_scope_note": "Stage 0 审计快照记录 RUNNING=5 / QUEUED=23（合计 28 条残留）；修复前实际分布见 before——这期间有调度器在实时消费，QUEUED 被认领后落到 RETRY_WAIT，所以 28 条的集合没变、状态分布在变（这也是为什么脚本落地前要复核活跃度）。"
+}

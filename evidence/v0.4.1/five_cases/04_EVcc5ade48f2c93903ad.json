@@ -1,0 +1,765 @@
+{
+ "label": "商业产业（公司经营/财报）",
+ "why_selected": "任务书指定：商业产业类，检验公司公告与媒体转述的区分",
+ "event_id": "EVcc5ade48f2c93903ad",
+ "event_type": "FINANCE_RESULTS",
+ "title": "FCA创新服务观察：AI、跨行业与金融普惠",
+ "articles_before": 1,
+ "sources_before": 1,
+ "before": {
+  "event": {
+   "event_id": "EVcc5ade48f2c93903ad",
+   "title_zh": "FCA创新服务观察：AI、跨行业与金融普惠",
+   "summary": "FCA梳理创新服务申请趋势：AI应用上升、跨行业创新增多、金融普惠持续受关注。",
+   "event_type": "FINANCE_RESULTS",
+   "primary_domain": "经济、金融与资本市场",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 59.5
+  },
+  "articles": [
+   {
+    "article_id": 67,
+    "title": "What we’re learning from firms engaging with our innovation services",
+    "published_at": null,
+    "source_identity": "URL:fca.org.uk:c5f4d74531f38ec6",
+    "relation_type": "PRIMARY",
+    "publisher": "Financial Conduct Authority"
+   }
+  ],
+  "claims": [],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 7,
+  "created": 7,
+  "updated": 0
+ },
+ "task_id": "RT7dddec4814482e3339",
+ "run": {
+  "final_status": "COMPLETED",
+  "iterations": 1,
+  "queries": 5,
+  "pages": 3,
+  "articles": 3,
+  "evidence": 0,
+  "cost": 1.14,
+  "status_sequence": [
+   "PENDING",
+   "RUNNING",
+   "COMPLETED"
+  ],
+  "waited_s": 200
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "FCA创新服务AI",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "FCA创新服务日期",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "FCA金融普惠",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   },
+   {
+    "query": "FCA innovation AI",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 6
+   },
+   {
+    "query": "FCA inclusion",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 6
+   }
+  ],
+  "results": [
+   {
+    "title": "Artificial intelligence | Farm Credit Administration - fca.gov",
+    "url": "https://www.fca.gov/bank-oversight/artificial-intelligence",
+    "domain": "fca.gov",
+    "provider": "ddgs",
+    "quality_score": 0.801,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2425
+   },
+   {
+    "title": "AI features in more than a third of FCA innovation ...",
+    "url": "https://www.ftadviser.com/content/e6d59f81-3779-42e4-82d0-bc5c11c37c96",
+    "domain": "ftadviser.com",
+    "provider": "ddgs",
+    "quality_score": 0.625,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2426
+   },
+   {
+    "title": "FCA scraps plans for diversity and inclusion rules - FTAdviser",
+    "url": "https://www.ftadviser.com/content/b454b33b-9a49-4062-8016-31b760c04d41",
+    "domain": "ftadviser.com",
+    "provider": "ddgs",
+    "quality_score": 0.625,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2427
+   },
+   {
+    "title": "CP18/23 – Diversity and inclusion in PRA-regulated firms",
+    "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2023/september/diversity-and-inclusion-in-pra-regulated-firms",
+    "domain": "bankofengland.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.625,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA Issues Guidance for Firms on Their Use of AI - lw.com",
+    "url": "https://www.lw.com/en/insights/fca-issues-guidance-for-firms-on-their-use-of-ai",
+    "domain": "lw.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA Innovation",
+    "url": "https://fcainnovation.co.uk/",
+    "domain": "fcainnovation.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Culture, Conduct, and Inclusion: What FCA’s 2026 ... - LinkedIn",
+    "url": "https://www.linkedin.com/pulse/culture-conduct-inclusion-what-fcas-2026-legislation-means-barnard-23yle",
+    "domain": "linkedin.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCA and PRA shelve new rules on diversity and inclusion, with ...",
+    "url": "https://www.dacbeachcroft.com/en/What-we-think/Fca-and-pra-shelve-new-rules-on-diversity-and-inclusion-with-update-on-non-financial-misconduct",
+    "domain": "dacbeachcroft.com",
+    "provider": "ddgs",
+    "quality_score": 0.581,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "关于公布2026年中央财政支持普惠金融发展示范区名单等有关事项的通知",
+    "url": "https://www.jyg.gov.cn/czj/xwdt/tzgg/art/2026/art_964a376c043e4ba38fb5b20575a0fe56.html",
+    "domain": "jyg.gov.cn",
+    "provider": "ddgs",
+    "quality_score": 0.574,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Financial Inclusion Strategy - GOV.UK",
+    "url": "https://www.gov.uk/government/publications/financial-inclusion-strategy/financial-inclusion-strategy",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.574,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "AI Lab - FCA Onboarding",
+    "url": "https://fcainnovation.co.uk/ai-lab/",
+    "domain": "fcainnovation.co.uk",
+    "provider": "ddgs",
+    "quality_score": 0.555,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "普惠金融 - 维基百科，自由的百科全书",
+    "url": "https://zh.wikipedia.org/zh-cn/普惠金融",
+    "domain": "zh.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "普惠金融 - 維基百科，自由的百科全書",
+    "url": "https://zh.wikipedia.org/zh-hk/普惠金融",
+    "domain": "zh.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "普惠金融專區-金融監督管理委員會全球資訊網",
+    "url": "https://www.fsc.gov.tw/ch/home.jsp?id=642&parentpath=0,7",
+    "domain": "fsc.gov.tw",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "普惠金融联盟_百度百科",
+    "url": "https://baike.baidu.com/item/普惠金融联盟/67835534",
+    "domain": "baike.baidu.com",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "中国普惠金融国际论坛 - CAFI",
+    "url": "https://www.cafi.org.cn/cn/portal/list/index/id/13.html",
+    "domain": "cafi.org.cn",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "FCS Innovation Academy",
+    "url": "https://en.wikipedia.org/wiki/FCS_Innovation_Academy",
+    "domain": "en.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.494,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Financial Conduct Authority | FCA",
+    "url": "https://www.fca.org.uk/",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "AI Lab | FCA",
+    "url": "https://www.fca.org.uk/firms/innovation/ai-lab",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Diversity, equity and inclusion: How we work | FCA",
+    "url": "https://www.fca.org.uk/about/how-we-operate/diversity-equity-inclusion/how-we-work",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Diversity, equity and inclusion: our progress | FCA",
+    "url": "https://www.fca.org.uk/about/how-we-operate/diversity-equity-inclusion-progress",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.461,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Our approach to Agentic AI | FCA",
+    "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai",
+    "domain": "fca.org.uk",
+    "provider": "ddgs",
+    "quality_score": 0.435,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Returning to China",
+    "url": "https://www.gov.uk/government/publications/returning-to-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China: tuberculosis test clinics for a UK visa",
+    "url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Download the GOV.UK app",
+    "url": "https://www.gov.uk/guidance/download-the-govuk-app",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Make sure you have the facts when you decide Scotland’s future",
+    "url": "https://www.gov.uk/government/publications/make-sure-you-have-the-facts-when-you-decide-scotlands-future",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China - Country of Concern",
+    "url": "https://www.gov.uk/government/publications/china-country-of-concern--2",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Returning to China",
+    "url": "https://www.gov.uk/government/publications/returning-to-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Applying for a UK visa in Hong Kong",
+    "url": "https://www.gov.uk/government/publications/applying-for-a-uk-visa-in-hong-kong",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Cantonese (traditional Chinese) (PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-cantonese-traditional-chinese-h",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China: tuberculosis test clinics for a UK visa",
+    "url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Cantonese (traditional Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-traditional-chinese-cantonese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "British-Irish visa scheme",
+    "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Energy Companies Obligation: brokerage",
+    "url": "https://www.gov.uk/guidance/energy-companies-obligation-brokerage",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2425,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 4,
+    "est": 0.95,
+    "act": 1.14,
+    "confirmed": 4,
+    "failed": 0
+   },
+   {
+    "kind": "FETCH",
+    "calls": 3,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 3,
+    "failed": 0
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 5,
+    "est": 0.05,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 0
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2425,
+    "title": "Artificial intelligence | Farm Credit Administration - fca.gov",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SRa27a98361ce3857b29",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2426,
+    "title": "AI features in more than a third of FCA innovation ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR99c5f5173ce1756a45",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2427,
+    "title": "FCA scraps plans for diversity and inclusion rules - FTAdviser",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR9961468ea12d797bb2",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "COMPLETED",
+    "actor": "system",
+    "reason": "完成全部轮次"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EVcc5ade48f2c93903ad",
+   "title_zh": "FCA创新服务观察：AI、跨行业与金融普惠",
+   "summary": "FCA梳理创新服务申请趋势：AI应用上升、跨行业创新增多、金融普惠持续受关注。",
+   "event_type": "FINANCE_RESULTS",
+   "primary_domain": "经济、金融与资本市场",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 59.5
+  },
+  "articles": [
+   {
+    "article_id": 67,
+    "title": "What we’re learning from firms engaging with our innovation services",
+    "published_at": null,
+    "source_identity": "URL:fca.org.uk:c5f4d74531f38ec6",
+    "relation_type": "PRIMARY",
+    "publisher": "Financial Conduct Authority"
+   }
+  ],
+  "claims": [],
+  "gaps": [
+   {
+    "gap_id": "GPc3a4bdeea0d05f3f52",
+    "gap_type": "MISSING_INDEPENDENT_EVIDENCE",
+    "description": "只有 1 个独立原始材料，缺少第二方独立证据",
+    "status": "OPEN",
+    "priority": 1
+   },
+   {
+    "gap_id": "GP85f24d5fc776675a24",
+    "gap_type": "MISSING_DATE",
+    "description": "事件发生时间未知（原文未给出可核实日期）",
+    "status": "OPEN",
+    "priority": 2
+   },
+   {
+    "gap_id": "GP86d19b12cee7bf7188",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GPb1251c9ec13bbf2d35",
+    "gap_type": "MISSING_ACTOR_RESPONSE",
+    "description": "重要参与方未见到直接表态",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GP4db8fe417c8ad8ac7e",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP775f48b360380799b7",
+    "gap_type": "UNCERTAIN_STATUS",
+    "description": "事件当前状态（是否已生效/已结束）不明确",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GP040ff621bcce892ebc",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 7,
+   "gaps_open": 7,
+   "material_updates": 0
+  }
+ },
+ "delta": {
+  "articles": 0,
+  "distinct_identities": 0,
+  "claims": 0,
+  "gaps": 7,
+  "gaps_open": 7,
+  "material_updates": 0
+ },
+ "effective_evidence": 0,
+ "effective_classes": []
+}

@@ -1,0 +1,22 @@
+{
+ "articles": 2436,
+ "events": 1351,
+ "multi_article_events": 37,
+ "claims": 744,
+ "material_updates": 18,
+ "evidence_total": 130,
+ "evidence_effective": 26,
+ "gaps": 448,
+ "gaps_resolved": 39,
+ "gaps_partial": 10,
+ "tasks": 127,
+ "tasks_completed": 81,
+ "scheduler_claims": 79,
+ "ledger_rows": 750,
+ "ledger_credits": 41.08,
+ "search_articles": 227,
+ "articles_with_result_id": 227,
+ "cand_verified": 7,
+ "cand_channels": 271,
+ "subscriptions": 75
+}

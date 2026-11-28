@@ -105,7 +105,7 @@ export const api = {
   analysisStatus: () => req<any>("/analysis/status"),
   // ---- v0.3 事件
   eventsMeta: () => req<any>("/events/meta"),
-  events: (q: Record<string, unknown> = {}) => req<any>("/events?" + qs(q)),
+  events: (q: Record<string, unknown> = {}) => req<any>("/events" + qs(q)),
   eventsStats: () => req<any>("/events/stats"),
   eventDashboard: () => req<any>("/events/dashboard"),
   event: (id: string, markRead = false) => req<any>(`/events/${id}?mark_read=${markRead}`),

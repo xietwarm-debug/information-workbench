@@ -1,0 +1,308 @@
+{
+ "generated_at": "2026-11-28T09:41:24.439180Z",
+ "script": "scripts/v41_repair_provenance.py",
+ "version": "v0.4.1",
+ "dry_run": false,
+ "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+ "scope": "articles.discovery_method='EVENT_SEARCH'",
+ "total_articles": 123,
+ "articles_needing_repair": 0,
+ "articles_already_complete": 123,
+ "articles_written": 0,
+ "fields": {
+  "search_result_id": {
+   "already_present": 123
+  },
+  "search_provider": {
+   "already_present": 123
+  },
+  "search_discovered_at": {
+   "already_present": 123
+  },
+  "published_at_source": {
+   "already_present": 123
+  },
+  "published_at_note": {
+   "already_present": 123
+  },
+  "pipeline_state_note": {}
+ },
+ "matchers": {
+  "RESULT_ARTICLE_ID": 123
+ },
+ "provider_sources": {},
+ "search_queries_lookup": {
+  "NOT_FOUND_LEGACY_VALUE_IS_RESULT_ID": 108,
+  "FOUND_PROVIDER_NULL": 15
+ },
+ "no_link_reasons": {},
+ "unfixable": {
+  "search_result_id": {
+   "count": 0,
+   "reasons": {}
+  },
+  "search_provider": {
+   "count": 0,
+   "reasons": {}
+  },
+  "published_at": {
+   "count": 123,
+   "reasons": {
+    "HISTORICAL_IMPORT_NO_PUBLISH_TIME": 123
+   }
+  },
+  "search_discovered_at": {
+   "count": 0,
+   "reasons": {}
+  }
+ },
+ "legacy_note": {
+  "search_query_id_holds_result_id": 108,
+  "explain": "旧流水线把 search_results.result_id 写进了 articles.search_query_id，因此用 search_query_id 查 search_queries 查不到（provider 只能从 search_results.provider 取）。按任务书要求保留原值，不做改写。"
+ },
+ "published_at_decision": {
+  "applied": 0,
+  "search_results_had_candidate_date": 29,
+  "explain": "published_at 保持 NULL：搜索结果里的 published_at 是检索服务给的线索，不是文章页面的发布时间元数据；按“不许编造”原则不回填，统一标记 published_at_source='UNKNOWN' 并写明原因。"
+ },
+ "verification": {
+  "articles_total": 123,
+  "with_search_result_id": 123,
+  "with_search_provider": 123,
+  "with_search_discovered_at": 123,
+  "with_published_at": 0,
+  "with_published_at_source": 123,
+  "with_published_at_note": 123,
+  "marked_legacy_no_link": 0,
+  "still_missing_result_id": 0,
+  "orphan_result_id": 0,
+  "cross_checked_with_result_article_id": 123
+ },
+ "samples": [
+  {
+   "article_id": 1824,
+   "original_url": "https://arxiv.org/html/2611.33966v1",
+   "search_task_id": "RTe6a6cdfa34eeef7a21",
+   "search_query_id": "SR22f0a799d032cf9374",
+   "search_provider": "ddgs",
+   "search_result_id": "SR22f0a799d032cf9374",
+   "published_at": null,
+   "published_at_source": "UNKNOWN",
+   "published_at_note": "历史导入未记录发布时间；无法从现有数据恢复（v0.4.1 修复记录）"
+  },
+  {
+   "article_id": 1825,
+   "original_url": "https://arxiv.org/abs/2611.18514",
+   "search_task_id": "RTe6a6cdfa34eeef7a21",
+   "search_query_id": "SR7b288a357008827f4b",
+   "search_provider": "ddgs",
+   "search_result_id": "SR7b288a357008827f4b",
+   "published_at": null,
+   "published_at_source": "UNKNOWN",
+   "published_at_note": "历史导入未记录发布时间；无法从现有数据恢复（v0.4.1 修复记录）"
+  },
+  {
+   "article_id": 1853,
+   "original_url": "https://en.qstheory.cn/2025-02/13/c_1070011.htm",
+   "search_task_id": "RT9bf8d9f13bfa20c9ab",
+   "search_query_id": "SR3e90025f009b4a45f8",
+   "search_provider": "bing_html",
+   "search_result_id": "SR3e90025f009b4a45f8",
+   "published_at": null,
+   "published_at_source": "UNKNOWN",
+   "published_at_note": "历史导入未记录发布时间；无法从现有数据恢复（v0.4.1 修复记录）"
+  },
+  {
+   "article_id": 1854,
+   "original_url": "https://en.qstheory.cn/2024-02/21/c_963892.htm",
+   "search_task_id": "RT9bf8d9f13bfa20c9ab",
+   "search_query_id": "SRe6266f2a9bd41b2096",
+   "search_provider": "bing_html",
+   "search_result_id": "SRe6266f2a9bd41b2096",
+   "published_at": null,
+   "published_at_source": "UNKNOWN",
+   "published_at_note": "历史导入未记录发布时间；无法从现有数据恢复（v0.4.1 修复记录）"
+  },
+  {
+   "article_id": 1855,
+   "original_url": "https://docs.aws.amazon.com/zh_cn/",
+   "search_task_id": "RTa6210b00896e6ecb13",
+   "search_query_id": "SRd59d8a8e85fab12202",
+   "search_provider": "bing_html",
+   "search_result_id": "SRd59d8a8e85fab12202",
+   "published_at": null,
+   "published_at_source": "UNKNOWN",
+   "published_at_note": "历史导入未记录发布时间；无法从现有数据恢复（v0.4.1 修复记录）"
+  }
+ ],
+ "trail_sample": {
+  "article_id": 1824,
+  "search_result_id": "SR22f0a799d032cf9374",
+  "query_id": "SQedb5e8441aa971ce93",
+  "provider": "ddgs",
+  "task_id": "RTe6a6cdfa34eeef7a21"
+ },
+ "idempotent": "只写空列（IS NULL OR TRIM()=''），重复运行不会覆盖已有非空值",
+ "repair_summary": {
+  "run_at": "2026-11-28T09:27:05.814782Z",
+  "articles_written": 108,
+  "fields_filled": {
+   "search_result_id": 108,
+   "search_provider": 108,
+   "published_at_source": 108,
+   "published_at_note": 108
+  },
+  "matchers": {
+   "RESULT_ARTICLE_ID": 114
+  },
+  "provider_sources": {
+   "search_results.provider": 108
+  },
+  "explain": "runs[] 是逐次运行记录；本次幂等复跑 0 变更属预期（只写空列）。"
+ },
+ "runs": [
+  {
+   "run_at": "2026-11-28T09:27:05.814782Z",
+   "dry_run": false,
+   "total_articles": 114,
+   "articles_needing_repair": 108,
+   "articles_already_complete": 6,
+   "articles_written": 108,
+   "fields": {
+    "search_result_id": {
+     "filled": 108,
+     "already_present": 6
+    },
+    "search_provider": {
+     "filled": 108,
+     "already_present": 6
+    },
+    "search_discovered_at": {
+     "already_present": 114
+    },
+    "published_at_source": {
+     "filled": 108,
+     "already_present": 6
+    },
+    "published_at_note": {
+     "filled": 108,
+     "already_present": 6
+    },
+    "pipeline_state_note": {}
+   },
+   "matchers": {
+    "RESULT_ARTICLE_ID": 114
+   },
+   "provider_sources": {
+    "search_results.provider": 108
+   },
+   "search_queries_lookup": {
+    "NOT_FOUND_LEGACY_VALUE_IS_RESULT_ID": 108,
+    "FOUND_PROVIDER_NULL": 6
+   },
+   "backfilled_from_previous_file": true
+  },
+  {
+   "run_at": "2026-11-28T09:27:24.706802Z",
+   "dry_run": false,
+   "total_articles": 114,
+   "articles_needing_repair": 0,
+   "articles_already_complete": 114,
+   "articles_written": 0,
+   "fields": {
+    "search_result_id": {
+     "already_present": 114
+    },
+    "search_provider": {
+     "already_present": 114
+    },
+    "search_discovered_at": {
+     "already_present": 114
+    },
+    "published_at_source": {
+     "already_present": 114
+    },
+    "published_at_note": {
+     "already_present": 114
+    },
+    "pipeline_state_note": {}
+   },
+   "matchers": {
+    "RESULT_ARTICLE_ID": 114
+   },
+   "provider_sources": {},
+   "search_queries_lookup": {
+    "NOT_FOUND_LEGACY_VALUE_IS_RESULT_ID": 108,
+    "FOUND_PROVIDER_NULL": 6
+   }
+  },
+  {
+   "run_at": "2026-11-28T09:32:28.136445Z",
+   "dry_run": false,
+   "total_articles": 116,
+   "articles_needing_repair": 0,
+   "articles_already_complete": 116,
+   "articles_written": 0,
+   "fields": {
+    "search_result_id": {
+     "already_present": 116
+    },
+    "search_provider": {
+     "already_present": 116
+    },
+    "search_discovered_at": {
+     "already_present": 116
+    },
+    "published_at_source": {
+     "already_present": 116
+    },
+    "published_at_note": {
+     "already_present": 116
+    },
+    "pipeline_state_note": {}
+   },
+   "matchers": {
+    "RESULT_ARTICLE_ID": 116
+   },
+   "provider_sources": {},
+   "search_queries_lookup": {
+    "NOT_FOUND_LEGACY_VALUE_IS_RESULT_ID": 108,
+    "FOUND_PROVIDER_NULL": 8
+   }
+  },
+  {
+   "run_at": "2026-11-28T09:41:24.439180Z",
+   "dry_run": false,
+   "total_articles": 123,
+   "articles_needing_repair": 0,
+   "articles_already_complete": 123,
+   "articles_written": 0,
+   "fields": {
+    "search_result_id": {
+     "already_present": 123
+    },
+    "search_provider": {
+     "already_present": 123
+    },
+    "search_discovered_at": {
+     "already_present": 123
+    },
+    "published_at_source": {
+     "already_present": 123
+    },
+    "published_at_note": {
+     "already_present": 123
+    },
+    "pipeline_state_note": {}
+   },
+   "matchers": {
+    "RESULT_ARTICLE_ID": 123
+   },
+   "provider_sources": {},
+   "search_queries_lookup": {
+    "NOT_FOUND_LEGACY_VALUE_IS_RESULT_ID": 108,
+    "FOUND_PROVIDER_NULL": 15
+   }
+  }
+ ]
+}

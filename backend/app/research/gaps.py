@@ -223,7 +223,18 @@ def mark(gap_id: str, status: str, *, note: str | None = None,
         if article_id:
             g.resolved_by_article_id = int(article_id)
         if attempt:
-            atts = list(g.attempts or [])
+            raw = g.attempts
+            if isinstance(raw, list):
+                atts = list(raw)
+            elif isinstance(raw, str):
+                try:
+                    import json as _json
+                    parsed = _json.loads(raw)
+                    atts = list(parsed) if isinstance(parsed, list) else []
+                except Exception:  # noqa: BLE001
+                    atts = []
+            else:
+                atts = []
             atts.append({**attempt, "at": _now().isoformat()})
             g.attempts = atts[-20:]
         if status in ("SEARCHING",):

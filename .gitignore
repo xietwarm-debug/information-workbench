@@ -12,3 +12,13 @@ data/exports/
 .env
 .env.local
 *.log
+_work/
+backups/
+**/__pycache__/
+data/runtime/*.db
+data/runtime/*.db-*
+evidence/**/eval*_*.db
+evidence/**/db_snapshot*.db
+dist/
+events/
+*.zip

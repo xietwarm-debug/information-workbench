@@ -526,6 +526,14 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
     recall_hits = fts_hits | sem_hits
     cands = matching.recall_candidates(seed, events, fts_hits=recall_hits)
     sem = matching.semantic_rescore(seed, cands, by_id) if cands else {"used": False}
+    # v0.4.1：版本号/周期标记冲突（parts["boundary"]）与"同模板不同对象"（parts["object_slot"]）
+    # 的候选不进判定流程。这类两篇文本几乎逐字相同，交给模型反而更容易被判成同一事件
+    # （实测 etcd 3.7.0-beta/final、rustup 1.29.2/1.29.3、Rust 1.99.0/1.99.1、
+    #  DataCite 逐市镇调查、USTR 逐工厂审查都是这么错并的）。
+    boundary_cands = [c for c in cands
+                      if (c.parts or {}).get("boundary") or (c.parts or {}).get("object_slot")]
+    if boundary_cands:
+        cands = [c for c in cands if c not in boundary_cands]
     # 成本闸：如果最高分候选连"一个像样的信号"都没有（只靠同发布者/同主题凑在一起），
     # 就不必花钱问模型 —— 这类几乎必然是 UNRELATED。宁可省钱也不刷调用量。
     def _has_signal(c) -> bool:
@@ -566,7 +574,8 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                      "top_score": round(top.score, 4) if top else None,
                      "candidates": [c.as_dict() for c in cands[:3]],
                      "semantic": {k: v for k, v in (sem or {}).items() if k != "sims"}}
-    _cands_for_log = [c.as_dict() for c in cands]
+    # 审计日志里保留被边界拦截的候选（便于复核"为什么这条边没被合并"）
+    _cands_for_log = [c.as_dict() for c in cands] + [c.as_dict() for c in boundary_cands]
 
     def _is_echo_of(event_id: str) -> bool:
         with session_scope() as s:

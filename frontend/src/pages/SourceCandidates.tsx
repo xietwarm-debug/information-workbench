@@ -163,18 +163,27 @@ export default function SourceCandidates() {
                 <div className="text-3xs text-ink-400">还没有渠道记录。点「验证」会探测主页与 RSS/栏目入口。</div>
               )}
               {(c.channels || []).map((ch, i) => (
-                <div key={ch.url + i} className="text-3xs flex items-center gap-1.5 flex-wrap py-0.5">
-                  <span className="chip text-3xs">{ch.kind}</span>
-                  <a href={ch.url} target="_blank" rel="noreferrer"
-                    className="text-ink-600 dark:text-ink-300 hover:text-accent break-all">
-                    {ch.url}
-                  </a>
-                  <span className={ch.reachable === true ? "text-emerald-700 dark:text-emerald-400"
-                    : ch.reachable === false ? "text-red-600 dark:text-red-400" : "text-ink-400"}>
-                    {ch.reachable === true ? "可达" : ch.reachable === false ? "不可达" : "未探测"}
-                  </span>
-                  {ch.items_found != null && (
-                    <span className="text-ink-400">条目 {ch.items_found}</span>
+                <div key={ch.url + i} className="text-3xs py-0.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="chip text-3xs">{ch.kind}</span>
+                    <a href={ch.url} target="_blank" rel="noreferrer"
+                      className="text-ink-600 dark:text-ink-300 hover:text-accent break-all">
+                      {ch.url}
+                    </a>
+                    {ch.reachable == null
+                      ? <span className="text-ink-400">未探测</span>
+                      : ch.reachable
+                        ? <span className="text-emerald-700 dark:text-emerald-400">可达</span>
+                        : <span className="text-red-600 dark:text-red-400">不可达</span>}
+                    {ch.items_found != null && (
+                      <span className={ch.items_found > 0
+                        ? "text-emerald-700 dark:text-emerald-400" : "text-ink-400"}>
+                        条目 {ch.items_found}
+                      </span>
+                    )}
+                  </div>
+                  {ch.note && (
+                    <div className="text-ink-400 ml-4 break-all">验证证据：{ch.note}</div>
                   )}
                 </div>
               ))}

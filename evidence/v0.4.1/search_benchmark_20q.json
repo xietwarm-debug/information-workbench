@@ -1,0 +1,3143 @@
+{
+ "started_at": "2026-11-28T09:37:52.725804+00:00",
+ "providers_available": {
+  "searxng": false,
+  "brave": false,
+  "tavily": false,
+  "exa": false,
+  "serper": false,
+  "ddgs": true,
+  "official_site": true,
+  "crossref": true,
+  "so360": true,
+  "bing_html": false,
+  "jina_reader": true
+ },
+ "items": [
+  {
+   "scene": "official_announcement",
+   "query": "FCA AI Spotlight Observatory official announcement",
+   "language": "en",
+   "latency_ms": 22193,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 9,
+   "top10_rate": 0.9,
+   "primary_hits": 3,
+   "primary_rate": 0.3,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "FCA launches world-first platform giving firms new insight ...",
+     "url": "https://www.fca.org.uk/news/press-releases/fca-launches-world-first-platform-giving-firms-new-insight-ai-innovation",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "fca.org.uk"
+    },
+    {
+     "rank": 2,
+     "title": "FCA AI Spotlight Observatory",
+     "url": "https://ai-spotlight.fcainnovation.co.uk/",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "ai-spotlight.fcainnovation.co.uk"
+    },
+    {
+     "rank": 3,
+     "title": "FCA AI Spotlight",
+     "url": "https://www.fca.org.uk/publication/fca/ai-spotlight-participation-pack.pdf",
+     "provider": "ddgs",
+     "score": 0.56,
+     "decision": "ACCEPT",
+     "reasons": [
+      "疑似栏目/归档/追踪参数页",
+      "与目标事件相关（词面重合 0.40）",
+      "直接是原始文件（PDF）"
+     ],
+     "is_primary": true,
+     "domain": "fca.org.uk"
+    },
+    {
+     "rank": 4,
+     "title": "FCA launches world-first platform giving firms new insight ...",
+     "url": "https://www.regulationtomorrow.com/2026/11/fca-launches-world-first-platform-giving-firms-new-insight-into-ai-innovation/",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "regulationtomorrow.com"
+    },
+    {
+     "rank": 5,
+     "title": "FCA launches AI Spotlight Observatory | FF News",
+     "url": "https://ffnews.com/news/fca-launches-world-first-platform-giving-firms-new-insight-into-ai-innovation-2fda1632",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "ffnews.com"
+    },
+    {
+     "rank": 6,
+     "title": "FCA launches AI Spotlight Observatory to track financial ...",
+     "url": "https://www.bankingnewsai.com/issues/2026-11-21/fca-launches-ai-spotlight-observatory-track-financial",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "bankingnewsai.com"
+    },
+    {
+     "rank": 7,
+     "title": "FCA Launches AI Spotlight Observatory Showcasing Financial ...",
+     "url": "https://news.europawire.eu/fca-launches-ai-spotlight-observatory-showcasing-financial-services-innovation-across-150-activity-areas/eu-press-release/2026/11/20/21/33/03/189048/",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "news.europawire.eu"
+    },
+    {
+     "rank": 8,
+     "title": "News and communications",
+     "url": "https://www.gov.uk/search/news-and-communications",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Book your driving test",
+     "url": "https://www.gov.uk/book-driving-test",
+     "provider": "official_site",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Book your theory test",
+     "url": "https://www.gov.uk/book-theory-test",
+     "provider": "official_site",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "official_announcement",
+   "query": "NVIDIA quarterly results press release",
+   "language": "en",
+   "latency_ms": 28885,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 7,
+   "top10_rate": 0.7,
+   "primary_hits": 0,
+   "primary_rate": 0.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "NVIDIA Corporation - Financial Info - Quarterly Results",
+     "url": "https://investor.nvidia.com/financial-info/quarterly-results/default.aspx",
+     "provider": "ddgs",
+     "score": 0.8,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 1.00）"
+     ],
+     "is_primary": false,
+     "domain": "investor.nvidia.com"
+    },
+    {
+     "rank": 2,
+     "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+     "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "investor.nvidia.com"
+    },
+    {
+     "rank": 3,
+     "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal ...",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "nvidianews.nvidia.com"
+    },
+    {
+     "rank": 4,
+     "title": "Nvidia (NVDA) Q3 2027 earnings report - CNBC",
+     "url": "https://www.cnbc.com/2026/11/17/nvidia-nvda-earnings-report-q3-2027.html",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "cnbc.com"
+    },
+    {
+     "rank": 5,
+     "title": "NVIDIA (NVDA) Q3 2027 Earnings Results & Call Transcript",
+     "url": "https://www.marketbeat.com/earnings/reports/2026-11-17-nvidia-co-stock/",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "marketbeat.com"
+    },
+    {
+     "rank": 6,
+     "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal ...",
+     "url": "https://markets.businessinsider.com/news/stocks/nvidia-announces-financial-results-for-third-quarter-fiscal-2027-1036775903",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "markets.businessinsider.com"
+    },
+    {
+     "rank": 7,
+     "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal ...",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "nvidianews.nvidia.com"
+    },
+    {
+     "rank": 8,
+     "title": "News and communications",
+     "url": "https://www.gov.uk/search/news-and-communications",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Check the MOT history of a vehicle",
+     "url": "https://www.gov.uk/check-mot-history",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Book your driving test",
+     "url": "https://www.gov.uk/book-driving-test",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "policy_text",
+   "query": "EU AI Act general purpose AI obligations official text",
+   "language": "en",
+   "latency_ms": 17204,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 7,
+   "top10_rate": 0.7,
+   "primary_hits": 3,
+   "primary_rate": 0.3,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Article 53: Obligations for providers of general-purpose AI ...",
+     "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+     "provider": "ddgs",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "ai-act-service-desk.ec.europa.eu"
+    },
+    {
+     "rank": 2,
+     "title": "Chapter V: General-Purpose AI Models | EU Artificial ...",
+     "url": "https://artificialintelligenceact.eu/chapter/5/",
+     "provider": "ddgs",
+     "score": 0.625,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）"
+     ],
+     "is_primary": false,
+     "domain": "artificialintelligenceact.eu"
+    },
+    {
+     "rank": 3,
+     "title": "The General-Purpose AI Code of Practice | Shaping Europe’s ...",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+     "provider": "ddgs",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "digital-strategy.ec.europa.eu"
+    },
+    {
+     "rank": 4,
+     "title": "Artificial intelligence act - Consilium",
+     "url": "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/",
+     "provider": "ddgs",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "consilium.europa.eu"
+    },
+    {
+     "rank": 5,
+     "title": "The Act Texts | EU Artificial Intelligence Act",
+     "url": "https://artificialintelligenceact.eu/the-act/",
+     "provider": "ddgs",
+     "score": 0.625,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）"
+     ],
+     "is_primary": false,
+     "domain": "artificialintelligenceact.eu"
+    },
+    {
+     "rank": 6,
+     "title": "AI Act",
+     "url": "https://www.aiact-info.eu/",
+     "provider": "ddgs",
+     "score": 0.683,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）"
+     ],
+     "is_primary": false,
+     "domain": "aiact-info.eu"
+    },
+    {
+     "rank": 7,
+     "title": "EU AI Act in 2026: What Applies, What Was Deferred ...",
+     "url": "https://www.regulation-ai.eu/en/ai-act/",
+     "provider": "ddgs",
+     "score": 0.567,
+     "decision": "ACCEPT",
+     "reasons": [],
+     "is_primary": false,
+     "domain": "regulation-ai.eu"
+    },
+    {
+     "rank": 8,
+     "title": "Legislation.gov.uk",
+     "url": "https://www.legislation.gov.uk/",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "legislation.gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Sign in to your Universal Credit account",
+     "url": "https://www.gov.uk/sign-in-universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "DBS ID checking guidelines",
+     "url": "https://www.gov.uk/government/publications/dbs-identity-checking-guidelines",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "policy_text",
+   "query": "英国 FCA 人工智能 监管 政策 官方",
+   "language": "zh",
+   "latency_ms": 5743,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 2,
+   "top5_rate": 0.4,
+   "top10_relevant": 2,
+   "top10_rate": 0.2,
+   "primary_hits": 2,
+   "primary_rate": 0.2,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "AI and the FCA: our approach | FCA",
+     "url": "https://www.fca.org.uk/firms/innovation/ai-approach",
+     "provider": "ddgs",
+     "score": 0.508,
+     "decision": "SKIP",
+     "reasons": [],
+     "is_primary": false,
+     "domain": "fca.org.uk"
+    },
+    {
+     "rank": 2,
+     "title": "AI regulation: a pro-innovation approach - GOV.UKRegulators’ strategic approaches to AI - GOV.UKArtificial intelligence ",
+     "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach",
+     "provider": "ddgs",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 3,
+     "title": "英国《促进创新的人工智能监管方法》白皮书全文翻译 -- 国外法规 -- ...",
+     "url": "https://dsj.hainan.gov.cn/zcfg/gwfg/202304/t20230419_3401716.html",
+     "provider": "ddgs",
+     "score": 0.845,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "dsj.hainan.gov.cn"
+    },
+    {
+     "rank": 4,
+     "title": "AI in UK Financial Services: FCA Highlights Good Practice and ...",
+     "url": "https://www.gtlaw.com/en/insights/2026/11/ai-in-uk-financial-services-fca-highlights-good-practice-and-areas-for-improvement",
+     "provider": "ddgs",
+     "score": 0.508,
+     "decision": "SKIP",
+     "reasons": [],
+     "is_primary": false,
+     "domain": "gtlaw.com"
+    },
+    {
+     "rank": 5,
+     "title": "Our approach to Agentic AI | FCA",
+     "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai",
+     "provider": "ddgs",
+     "score": 0.508,
+     "decision": "SKIP",
+     "reasons": [],
+     "is_primary": false,
+     "domain": "fca.org.uk"
+    },
+    {
+     "rank": 6,
+     "title": "Regulators’ strategic approaches to AI - GOV.UK",
+     "url": "https://www.gov.uk/government/publications/regulators-strategic-approaches-to-ai/regulators-strategic-approaches-to-ai",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 7,
+     "title": "Artificial intelligence in UK financial services - 2026",
+     "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "bankofengland.co.uk"
+    },
+    {
+     "rank": 8,
+     "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+     "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+     "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Applying for a UK visa in Hong Kong",
+     "url": "https://www.gov.uk/government/publications/applying-for-a-uk-visa-in-hong-kong",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "paper",
+   "query": "retrieval augmented generation survey arxiv",
+   "language": "en",
+   "latency_ms": 15472,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 0,
+   "top5_rate": 0.0,
+   "top10_relevant": 0,
+   "top10_rate": 0.0,
+   "primary_hits": 0,
+   "primary_rate": 0.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "International Scientific Report on the Safety of Advanced AI: interim report",
+     "url": "https://www.gov.uk/government/publications/international-scientific-report-on-the-safety-of-advanced-ai",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 2,
+     "title": "Frontier AI: capabilities and risks – discussion paper",
+     "url": "https://www.gov.uk/government/publications/frontier-ai-capabilities-and-risks-discussion-paper",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 3,
+     "title": "Capturing engagement numbers - strand 1 report: annex 4",
+     "url": "https://www.gov.uk/government/publications/capturing-engagement-numbers-strand-1-report-annex-4",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 4,
+     "title": "Geospatial AI for Land Use, by The Alan Turing Institute",
+     "url": "https://www.gov.uk/government/publications/geospatial-ai-for-land-use-by-the-alan-turing-institute",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 5,
+     "title": "A study of cybersecurity literature on open-source software and AI",
+     "url": "https://www.gov.uk/government/publications/a-study-of-cybersecurity-literature-on-open-source-software-and-ai",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 6,
+     "title": "Emerging technology pairings and their effects on cyber security",
+     "url": "https://www.gov.uk/government/publications/emerging-technology-pairings-and-their-effects-on-cyber-security",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 7,
+     "title": "Evaluating the benefits of the UK’s investments in the European Space Agency",
+     "url": "https://www.gov.uk/government/publications/evaluating-the-benefits-of-the-uks-investments-in-the-european-space-agency",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 8,
+     "title": "Check someone's driving licence information",
+     "url": "https://www.gov.uk/check-driving-information",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Online Choice Architecture: How digital design can harm competition and consumers",
+     "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Self Assessment tax returns",
+     "url": "https://www.gov.uk/self-assessment-tax-returns",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "paper",
+   "query": "涌现约束 全球陆地碳汇 论文",
+   "language": "zh",
+   "latency_ms": 13420,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 2,
+   "top5_rate": 0.4,
+   "top10_relevant": 2,
+   "top10_rate": 0.2,
+   "primary_hits": 1,
+   "primary_rate": 0.1,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref",
+    "ddgs"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "JAMES | 全球陆地变绿增加生态系统碳储量的不确定性和涌现约束",
+     "url": "https://sees.ecnu.edu.cn/06/20/c41129a525856/page.htm",
+     "provider": "ddgs",
+     "score": 0.567,
+     "decision": "ACCEPT",
+     "reasons": [],
+     "is_primary": false,
+     "domain": "sees.ecnu.edu.cn"
+    },
+    {
+     "rank": 2,
+     "title": "Reducing Uncertainties in Climate Projections with Emergent ...",
+     "url": "https://link.springer.com/article/10.1007/s00376-019-9140-8",
+     "provider": "ddgs",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "link.springer.com"
+    },
+    {
+     "rank": 3,
+     "title": "夏建阳教授课题组在JAMES上发现全球陆地变绿增加生态系统碳储量的不确...",
+     "url": "http://tiantong.ecnu.edu.cn/show/1166",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "tiantong.ecnu.edu.cn"
+    },
+    {
+     "rank": 4,
+     "title": "人工智能大模型在全球陆地生态系统碳汇监测与模拟中的探索与实践",
+     "url": "https://www.hjkxyj.org.cn/article/doi/10.13198/j.issn.1001-6929.2026.06.22",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "hjkxyj.org.cn"
+    },
+    {
+     "rank": 5,
+     "title": "Global insights into carbon sequestration, biodiversity, and ...",
+     "url": "https://www.sciencedirect.com/science/article/pii/S2950509726000961",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "sciencedirect.com"
+    },
+    {
+     "rank": 6,
+     "title": "基于文献计量的陆地生态系统碳汇驱动机制研究进展",
+     "url": "https://www.ecologica.cn/stxb/article/abstract/stxb202511163070",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "ecologica.cn"
+    },
+    {
+     "rank": 7,
+     "title": "Trophic regulation constrains ecosystem carbon accumulation ...",
+     "url": "https://www.pnas.org/doi/pdf/10.1073/pnas.2610728123",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "pnas.org"
+    },
+    {
+     "rank": 8,
+     "title": "论曾侯乙编钟中的音乐文化呈现及文化交流",
+     "url": "https://doi.org/10.64216/3104-9672.25.04.030",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "全球变化水文学&amp;lt;bold&amp;gt;: &amp;lt;/bold&amp;gt;陆地水循环与全球变化",
+     "url": "https://doi.org/10.1360/sste-2019-0200",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "论隋唐音乐机构体现的音乐三交",
+     "url": "https://doi.org/10.64216/3104-9672.25.06.028",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "statistics",
+   "query": "UK public electric vehicle charging infrastructure statistics",
+   "language": "en",
+   "latency_ms": 15745,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 0,
+   "top5_rate": 0.0,
+   "top10_relevant": 1,
+   "top10_rate": 0.1,
+   "primary_hits": 1,
+   "primary_rate": 0.1,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Book your driving test",
+     "url": "https://www.gov.uk/book-driving-test",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 2,
+     "title": "Change your driving test appointment",
+     "url": "https://www.gov.uk/change-driving-test",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 3,
+     "title": "Book your theory test",
+     "url": "https://www.gov.uk/book-theory-test",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 4,
+     "title": "Pay the Dartford Crossing charge (Dart Charge)",
+     "url": "https://www.gov.uk/pay-dartford-crossing-charge",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 5,
+     "title": "Universal Credit",
+     "url": "https://www.gov.uk/universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 6,
+     "title": "Electric vehicle charging infrastructure: help for local authorities",
+     "url": "https://www.gov.uk/guidance/electric-vehicle-charging-infrastructure-help-for-local-authorities",
+     "provider": "official_site",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 7,
+     "title": "Department for Transport Statistics contact information",
+     "url": "https://www.gov.uk/guidance/department-for-transport-statistics-contact-information",
+     "provider": "official_site",
+     "score": 0.588,
+     "decision": "SKIP",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 8,
+     "title": "Check the MOT history of a vehicle",
+     "url": "https://www.gov.uk/check-mot-history",
+     "provider": "official_site",
+     "score": 0.588,
+     "decision": "SKIP",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Get an electronic travel authorisation (ETA) to visit the UK",
+     "url": "https://www.gov.uk/eta",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Drive in a clean air zone",
+     "url": "https://www.gov.uk/clean-air-zones",
+     "provider": "official_site",
+     "score": 0.588,
+     "decision": "SKIP",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "statistics",
+   "query": "美国 消费者价格指数 2026 统计",
+   "language": "zh",
+   "latency_ms": 13223,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 2,
+   "top5_rate": 0.4,
+   "top10_relevant": 4,
+   "top10_rate": 0.4,
+   "primary_hits": 4,
+   "primary_rate": 0.4,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "The Statistical Regression Model of Consumer Price Index",
+     "url": "https://doi.org/10.12677/sa.2015.41002",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "大数据背景下消费者行为统计分析的方法与应用",
+     "url": "https://doi.org/10.64216/3080-1486.26.09.039",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "An Analysis of the Causes of Structural Disparities in China’s Consumer Price Index—Based on a Comparison between the Fo",
+     "url": "https://doi.org/10.12677/sa.2026.155123",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "算法价格歧视现象中的消费者权益保护",
+     "url": "https://doi.org/10.64216/3080-1486.26.06.076",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "关于暴力侵害妇女行为指标的联合国统计委员会主席之友所确定的核心指标的建议表格",
+     "url": "https://doi.org/10.18356/311d90e8-zh",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "多元统计分析方法在我国各地区消费数据中的应用",
+     "url": "https://doi.org/10.36012/emr.v2i5.2539",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "消费者性格与品牌性格一致性对消费者购买意愿的影响",
+     "url": "https://doi.org/10.63887/fss.2025.1.4.16",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "产品设计领域的消费者审美体验",
+     "url": "https://doi.org/10.26549/cjygl.v5i4.7113",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "旨在产生关于暴力侵害妇女行为指标的联合国统计委员会主席之友所确定的核心指标统计数据的示范调查问卷",
+     "url": "https://doi.org/10.18356/74729c0d-zh",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "Analysis of China’s Aging Process and the Evolution of Consumption Structure Based on Statistical Data",
+     "url": "https://doi.org/10.12677/ar.2026.1311900",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "tech_doc",
+   "query": "Kubernetes 1.31 release notes API deprecation",
+   "language": "en",
+   "latency_ms": 7879,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 7,
+   "top10_rate": 0.7,
+   "primary_hits": 0,
+   "primary_rate": 0.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Kubernetes Removals and Major Changes In v1.31",
+     "url": "https://kubernetes.io/blog/2024/07/19/kubernetes-1-31-upcoming-changes/",
+     "provider": "ddgs",
+     "score": 0.59,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）"
+     ],
+     "is_primary": false,
+     "domain": "kubernetes.io"
+    },
+    {
+     "rank": 2,
+     "title": "Deprecated API Migration Guide | Kubernetes",
+     "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "kubernetes.io"
+    },
+    {
+     "rank": 3,
+     "title": "kubernetes/CHANGELOG/CHANGELOG-1.31.md at master - GitHub",
+     "url": "https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.31.md",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "github.com"
+    },
+    {
+     "rank": 4,
+     "title": "Kubernetes 1.31 release notes - Container Compute Service ...",
+     "url": "https://www.alibabacloud.com/help/en/cs/product-overview/kubernetes-1-31-release-notes",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "alibabacloud.com"
+    },
+    {
+     "rank": 5,
+     "title": "Deprecation Notice: Kubernetes 1.31 and earlier | New Relic ...",
+     "url": "https://docs.newrelic.com/eol/2026/10/k8s-deprecation-notice-v1.31-and-lower/",
+     "provider": "ddgs",
+     "score": 0.59,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）"
+     ],
+     "is_primary": false,
+     "domain": "docs.newrelic.com"
+    },
+    {
+     "rank": 6,
+     "title": "Changelog for Kubernetes 1.31 | Documentation",
+     "url": "https://docs.elastx.cloud/docs/kubernetes/changelog/k8s-1.31/",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "docs.elastx.cloud"
+    },
+    {
+     "rank": 7,
+     "title": "What's New in Kubernetes v1.31: Key Updates, Deprecations,and ...",
+     "url": "https://www.kloia.com/blog/whats-new-in-kubernetes-v1.31-key-updates-deprecations-and-features",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "kloia.com"
+    },
+    {
+     "rank": 8,
+     "title": "Sign in to your Universal Credit account",
+     "url": "https://www.gov.uk/sign-in-universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Change your driving test appointment",
+     "url": "https://www.gov.uk/change-driving-test",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Book your driving test",
+     "url": "https://www.gov.uk/book-driving-test",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "tech_doc",
+   "query": "PostgreSQL 17 documentation logical replication",
+   "language": "en",
+   "latency_ms": 14855,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 0,
+   "top5_rate": 0.0,
+   "top10_relevant": 0,
+   "top10_rate": 0.0,
+   "primary_hits": 0,
+   "primary_rate": 0.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Get information about a company",
+     "url": "https://www.gov.uk/get-information-about-a-company",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 2,
+     "title": "Tax your vehicle",
+     "url": "https://www.gov.uk/vehicle-tax",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 3,
+     "title": "eVisas: access and use your online immigration status",
+     "url": "https://www.gov.uk/evisa",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 4,
+     "title": "Universal Credit",
+     "url": "https://www.gov.uk/universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 5,
+     "title": "Change the address on your driving licence",
+     "url": "https://www.gov.uk/change-address-driving-licence",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 6,
+     "title": "Check a job applicant's right to work: use their share code",
+     "url": "https://www.gov.uk/view-right-to-work",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 7,
+     "title": "Renew your driving licence",
+     "url": "https://www.gov.uk/renew-driving-licence",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 8,
+     "title": "Get an electronic travel authorisation (ETA) to visit the UK",
+     "url": "https://www.gov.uk/eta",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Search for land and property information",
+     "url": "https://www.gov.uk/search-property-information-land-registry",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Check if you need a UK visa",
+     "url": "https://www.gov.uk/check-uk-visa",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "independent_review",
+   "query": "independent evaluation of AI safety institute methodology",
+   "language": "en",
+   "latency_ms": 8267,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 8,
+   "top10_rate": 0.8,
+   "primary_hits": 6,
+   "primary_rate": 0.6,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "AI Safety Institute approach to evaluations - GOV.UK",
+     "url": "https://www.gov.uk/government/publications/ai-safety-institute-approach-to-evaluations/ai-safety-institute-approach-to-evaluations",
+     "provider": "ddgs",
+     "score": 0.88,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 2,
+     "title": "AI Safety Institute approach to evaluations - GOV.UK",
+     "url": "https://www.gov.uk/government/publications/ai-safety-institute-approach-to-evaluations",
+     "provider": "ddgs",
+     "score": 0.88,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 3,
+     "title": "USIAIS — United States Institute of AI Safety",
+     "url": "https://www.usiais.org/",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "usiais.org"
+    },
+    {
+     "rank": 4,
+     "title": "The AI Security Institute (AISI)",
+     "url": "https://www.aisi.gov.uk/",
+     "provider": "ddgs",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "aisi.gov.uk"
+    },
+    {
+     "rank": 5,
+     "title": "AI Safety Evaluations: An Explainer | Center for Security and ...",
+     "url": "https://cset.georgetown.edu/article/ai-safety-evaluations-an-explainer/",
+     "provider": "ddgs",
+     "score": 0.81,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "cset.georgetown.edu"
+    },
+    {
+     "rank": 6,
+     "title": "Guide to Evaluation Perspectives on AI Safety (Version 1.10)",
+     "url": "https://aisi.go.jp/assets/pdf/ai_safety_eval_summary_v1.10_en.pdf",
+     "provider": "ddgs",
+     "score": 0.93,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）",
+      "官方/学术域名",
+      "直接是原始文件（PDF）"
+     ],
+     "is_primary": true,
+     "domain": "aisi.go.jp"
+    },
+    {
+     "rank": 7,
+     "title": "AI Safety Assessment < Our Work AISI AI Safety Institute",
+     "url": "https://aisi.re.kr/eng/contents/31",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "aisi.re.kr"
+    },
+    {
+     "rank": 8,
+     "title": "Free Al Governance Checklist - Five-Step Al Adoption Plan",
+     "url": "https://www.bing.com/aclick?ld=e86WQ84GYvCdV5mlZC9H71SzVUCUx9UQUn_XLEPVS9xPZOt_CQkZOYN0nU7hI9rewRRWx1jT-0U-tSEo5jT8tJi3ZYhYeESz1GvCEBikcLcfo9W9weO1V43LyuEdYgSjCuCMX9mYrf2xZTgNieTpC6gjRIZ_pMhpIfMV6VcDf",
+     "provider": "ddgs",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "bing.com"
+    },
+    {
+     "rank": 9,
+     "title": "From a Welfare State to a Working State: a new settlement for the next generation",
+     "url": "https://www.gov.uk/government/publications/from-a-welfare-state-to-a-working-state-a-new-settlement-for-the-next-generation",
+     "provider": "official_site",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Check the MOT history of a vehicle",
+     "url": "https://www.gov.uk/check-mot-history",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "independent_review",
+   "query": "Meta Llama independent benchmark review",
+   "language": "en",
+   "latency_ms": 15593,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 8,
+   "top10_rate": 0.8,
+   "primary_hits": 1,
+   "primary_rate": 0.1,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "ddgs",
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Llama 4 Review — The Best Open-Source LLM Yet?",
+     "url": "https://llmconfigurator.com/en/blog/llama-4-review-best-open-source-llm",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "llmconfigurator.com"
+    },
+    {
+     "rank": 2,
+     "title": "Every Llama AI Model Explained and Compared (Nov, 2026)",
+     "url": "https://www.secondtalent.com/resources/every-llama-ai-model-explained-compared/",
+     "provider": "ddgs",
+     "score": 0.52,
+     "decision": "ACCEPT",
+     "reasons": [],
+     "is_primary": false,
+     "domain": "secondtalent.com"
+    },
+    {
+     "rank": 3,
+     "title": "Llama (Meta) Review 2026: Pricing & Expert Verdict | ComparEdge",
+     "url": "https://comparedge.com/tools/llama",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "comparedge.com"
+    },
+    {
+     "rank": 4,
+     "title": "Meta Llama 4 Review 2026: Pricing, Features, Pros & Cons",
+     "url": "https://aisotools.com/blog/meta-llama-4-review-2026",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "aisotools.com"
+    },
+    {
+     "rank": 5,
+     "title": "Llama 4 Review 2026: Meta's Last Llama (Scout, Maverick) vs ...",
+     "url": "https://aitooltier.com/tools/llama",
+     "provider": "ddgs",
+     "score": 0.66,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）"
+     ],
+     "is_primary": false,
+     "domain": "aitooltier.com"
+    },
+    {
+     "rank": 6,
+     "title": "Llama 4 Review: Power, Limits, and Real AI Performance",
+     "url": "https://www.allaboutai.com/ai-reviews/llama/",
+     "provider": "ddgs",
+     "score": 0.73,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.80）"
+     ],
+     "is_primary": false,
+     "domain": "allaboutai.com"
+    },
+    {
+     "rank": 7,
+     "title": "All Meta Llama Models - Open Source LLMs (2026)",
+     "url": "https://lmmarketcap.com/meta-llama-models",
+     "provider": "ddgs",
+     "score": 0.59,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）"
+     ],
+     "is_primary": false,
+     "domain": "lmmarketcap.com"
+    },
+    {
+     "rank": 8,
+     "title": "Universal Credit",
+     "url": "https://www.gov.uk/universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "A study of cybersecurity literature on open-source software and AI",
+     "url": "https://www.gov.uk/government/publications/a-study-of-cybersecurity-literature-on-open-source-software-and-ai",
+     "provider": "official_site",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "International Scientific Report on the Safety of Advanced AI: interim report",
+     "url": "https://www.gov.uk/government/publications/international-scientific-report-on-the-safety-of-advanced-ai",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "followup",
+   "query": "OpenAI GPT-5 rollout update follow-up",
+   "language": "en",
+   "latency_ms": 14627,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 1,
+   "top5_rate": 0.2,
+   "top10_relevant": 2,
+   "top10_rate": 0.2,
+   "primary_hits": 2,
+   "primary_rate": 0.2,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "official_site"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "eVisas: access and use your online immigration status",
+     "url": "https://www.gov.uk/evisa",
+     "provider": "official_site",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 2,
+     "title": "Personal tax account: sign in or set up",
+     "url": "https://www.gov.uk/personal-tax-account",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 3,
+     "title": "Universal Credit",
+     "url": "https://www.gov.uk/universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 4,
+     "title": "Self Assessment tax returns",
+     "url": "https://www.gov.uk/self-assessment-tax-returns",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 5,
+     "title": "Sign in to your Universal Credit account",
+     "url": "https://www.gov.uk/sign-in-universal-credit",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 6,
+     "title": "Register to vote",
+     "url": "https://www.gov.uk/register-to-vote",
+     "provider": "official_site",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 7,
+     "title": "Pay the Dartford Crossing charge (Dart Charge)",
+     "url": "https://www.gov.uk/pay-dartford-crossing-charge",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 8,
+     "title": "Change the address on your driving licence",
+     "url": "https://www.gov.uk/change-address-driving-licence",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 9,
+     "title": "Get information about a company",
+     "url": "https://www.gov.uk/get-information-about-a-company",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    },
+    {
+     "rank": 10,
+     "title": "Verify your identity for Companies House",
+     "url": "https://www.gov.uk/guidance/verify-your-identity-for-companies-house",
+     "provider": "official_site",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "gov.uk"
+    }
+   ]
+  },
+  {
+   "scene": "followup",
+   "query": "欧盟 芯片法案 实施 最新进展",
+   "language": "zh",
+   "latency_ms": 12527,
+   "returned": 0,
+   "error": null,
+   "top5_relevant": 0,
+   "top5_rate": 0.0,
+   "top10_relevant": 0,
+   "top10_rate": 0.0,
+   "primary_hits": 0,
+   "primary_rate": 0.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [],
+   "results": []
+  },
+  {
+   "scene": "zh_general",
+   "query": "鸿蒙 原生 应用 生态 进展",
+   "language": "zh",
+   "latency_ms": 12847,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 3,
+   "top5_rate": 0.6,
+   "top10_relevant": 7,
+   "top10_rate": 0.7,
+   "primary_hits": 7,
+   "primary_rate": 0.7,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "浅谈改进农村生态环境促进生态农业经济发展",
+     "url": "https://doi.org/10.33142/sca.v3i1.1553",
+     "provider": "crossref",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "生成式 AI 辅助下的内蒙古生态导游词创作与教学应用研究",
+     "url": "https://doi.org/10.65285/qystyfz.v1i1.005",
+     "provider": "crossref",
+     "score": 0.81,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "Advances in molecular approach applications in microbial ecology studies",
+     "url": "https://doi.org/10.5846/stxb201506041132",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "Advances in Landscape Ecology of Typical Steppe in Mongolian Plateau",
+     "url": "https://doi.org/10.12677/gser.2019.84040",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "植原体膜蛋白及其研究进展",
+     "url": "https://doi.org/10.5376/gab.cn.2011.30.0015",
+     "provider": "crossref",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "植原体膜蛋白及其研究进展",
+     "url": "https://doi.org/10.5376/.gab.cn.2011.30.0015",
+     "provider": "crossref",
+     "score": 0.6,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "原绿球藻生态型和亚生态型分化与环境适应性研究进展",
+     "url": "https://doi.org/10.1360/sste-2020-0063",
+     "provider": "crossref",
+     "score": 0.81,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "遥感技术在区域环境监测中的应用进展与展望",
+     "url": "https://doi.org/10.32629/eep.v9i2.3076",
+     "provider": "crossref",
+     "score": 0.88,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.60）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "Unmanned Aerial Vehicle remote sensing in ecology: Advances and prospects",
+     "url": "https://doi.org/10.5846/stxb201612092538",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "湿地生态修复技术研究进展",
+     "url": "https://doi.org/10.37155/2717-5251-0624-47",
+     "provider": "crossref",
+     "score": 0.81,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "zh_general",
+   "query": "中国 新能源汽车 出口 数据",
+   "language": "zh",
+   "latency_ms": 1886,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 2,
+   "top5_rate": 0.4,
+   "top10_relevant": 6,
+   "top10_rate": 0.6,
+   "primary_hits": 6,
+   "primary_rate": 0.6,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Analysis on Export Competitiveness of China’s New Energy Vehicle",
+     "url": "https://doi.org/10.12677/ecl.2024.1341228",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "Analysis of China’s New Energy Vehicle Export to the EU Market",
+     "url": "https://doi.org/10.12677/ecl.2025.1451569",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "全球碳中和背景下中国新能源汽车出海的前景与壁垒",
+     "url": "https://doi.org/10.64216/3080-1486.26.04.017",
+     "provider": "crossref",
+     "score": 0.845,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "新能源汽车售后维修服务体系建设研究",
+     "url": "https://doi.org/10.67328/wslwpp1973",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "Research on China’s New Energy Vehicle Export Trade —Lane Change Overtaking in Traditional Industries",
+     "url": "https://doi.org/10.12677/ecl.2024.1341279",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "新能源汽车轻量化材料应用及车身结构优化分析",
+     "url": "https://doi.org/10.67328/lss007",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "A Study on China’s New Energy Vehicle Exports to Europe under Trade Barriers",
+     "url": "https://doi.org/10.12677/ecl.2026.156715",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "新能源汽车电池管理系统的设计与优化",
+     "url": "https://doi.org/10.67328/wslwpp1347",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "欧盟反补贴调查下中国新能源汽车出海研究",
+     "url": "https://doi.org/10.69979/3029-2700.25.01.023",
+     "provider": "crossref",
+     "score": 0.845,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "新质生产力视域下新能源汽车政策创新与策略选择",
+     "url": "https://doi.org/10.67328/wslwpp2130",
+     "provider": "crossref",
+     "score": 0.757,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "en_general",
+   "query": "Federal Reserve interest rate decision statement",
+   "language": "en",
+   "latency_ms": 1726,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 10,
+   "top10_rate": 1.0,
+   "primary_hits": 10,
+   "primary_rate": 1.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Federal Reserve Policy Strategy and Interest Rate Seasonality",
+     "url": "https://doi.org/10.2139/ssrn.2118834",
+     "provider": "crossref",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "Revisiting the Interest Rate Effects of Federal Debt",
+     "url": "https://doi.org/10.24149/wp2513r1",
+     "provider": "crossref",
+     "score": 0.845,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "Can Interest Rate Factors Explain Exchange Rate Fluctuations?",
+     "url": "https://doi.org/10.24149/gwp207",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "THREE ESSAYS IN POLICY REGIME CHANGES, INTEREST RATE VOLATILITY, AND FEDERAL RESERVE CREDIBILITY",
+     "url": "https://doi.org/10.12681/eadd/4062",
+     "provider": "crossref",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "Federal Reserve Policy, Interest Rate Volatility, and the U.S. Capital Raising Mechanism",
+     "url": "https://doi.org/10.3386/w0917",
+     "provider": "crossref",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "Impact of Federal Reserve Interest Rate Changes on Bank Stock Returns",
+     "url": "https://doi.org/10.2139/ssrn.6254918",
+     "provider": "crossref",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "Revisiting the Interest Rate Effects of Federal Debt",
+     "url": "https://doi.org/10.24149/wp2513",
+     "provider": "crossref",
+     "score": 0.845,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.50）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "Interest Rate Surprises: A Tale of Two Shocks",
+     "url": "https://doi.org/10.24149/wp2213",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "Federal Reserve Interest Rate Smoothing",
+     "url": "https://doi.org/10.1007/978-94-009-3277-7_12",
+     "provider": "crossref",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "Backward-Looking Interest-Rate Rules, Interest-Rate Smoothing, and Macroeconomic Instability",
+     "url": "https://doi.org/10.21799/frbp.wp.2003.04",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "en_general",
+   "query": "semiconductor export controls update",
+   "language": "en",
+   "latency_ms": 1944,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 10,
+   "top10_rate": 1.0,
+   "primary_hits": 10,
+   "primary_rate": 1.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "Export Reallocation after Semiconductor Export Controls: China, Other Markets, and Product Composition",
+     "url": "https://doi.org/10.2139/ssrn.7548420",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "U.S. Semiconductor Export Controls and Their Implications to Korea",
+     "url": "https://doi.org/10.2139/ssrn.4764043",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "The Impact of US Export Controls on Korean Semiconductor Exports",
+     "url": "https://doi.org/10.2139/ssrn.4954099",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "A Review of America's Semiconductor Export Controls",
+     "url": "https://doi.org/10.2139/ssrn.4540504",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "Export Controls and Supply Chain Reconfiguration: Evidence from the Global Semiconductor Industry",
+     "url": "https://doi.org/10.35611/jkt.2026.30.5.75",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "Geopolitical Risk, Export Controls and Equity Market Pricing: Evidence from the Semiconductor Sector",
+     "url": "https://doi.org/10.2139/ssrn.6359218",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "Geopolitical Export Controls and Nonmarket Strategies of Multinational Enterprises: Evidence from East Asian Semiconduct",
+     "url": "https://doi.org/10.2139/ssrn.7429385",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "Where Export Controls Bind: Law and Lead in the Semiconductor Supply Chain, 2018–2026",
+     "url": "https://doi.org/10.2139/ssrn.7668219",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "Investigating the Effect of the U.S. Semiconductor Export Controls on China",
+     "url": "https://doi.org/10.2139/ssrn.5033926",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "Navigating The Postassad Transition:&amp;nbsp; Update on Syria Sanctions and Export Controls (May 2025 – December 2025)&",
+     "url": "https://doi.org/10.2139/ssrn.6573938",
+     "provider": "crossref",
+     "score": 0.932,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.75）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "other_lang",
+   "query": "Bundesnetzagentur Strommarkt Daten 2026",
+   "language": "de",
+   "latency_ms": 1783,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 5,
+   "top5_rate": 1.0,
+   "top10_relevant": 10,
+   "top10_rate": 1.0,
+   "primary_hits": 10,
+   "primary_rate": 1.0,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "BGH: Bundesnetzagentur – Veröffentlichung von Daten II",
+     "url": "https://doi.org/10.9785/cr-2020-360912",
+     "provider": "crossref",
+     "score": 0.903,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.67）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "11. Kapitel: Struktur und Aufbau der Bundesnetzagentur",
+     "url": "https://doi.org/10.5771/9783748920083-343",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "Informationsbefugnisse der Bundesnetzagentur im Telekommunikationsrecht",
+     "url": "https://doi.org/10.5771/9783845236896",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "Empirische Analyse des Konsumentenverhaltens im Strommarkt",
+     "url": "https://doi.org/10.1007/978-3-322-81187-5_4",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "Aktuelle Tätigkeitsschwerpunkte der Bundesnetzagentur im Energiebereich",
+     "url": "https://doi.org/10.5771/9783845251134_9",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "Kommunikationsmittel im Strommarkt",
+     "url": "https://doi.org/10.1007/978-3-642-59528-8_6",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "Privatwirtschaftlich vereinbarte Regeln für den Strommarkt",
+     "url": "https://doi.org/10.1007/978-3-642-59528-8_8",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "9 Ausblick auf Strommarkt 2030",
+     "url": "https://doi.org/10.34157/9783648096338-481",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "Wandel der Aufgaben der Bundesnetzagentur speziell im Gassektor",
+     "url": "https://doi.org/10.5771/9783748928348-41",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "Implikationen für die Markenbildung im deregulierten Strommarkt",
+     "url": "https://doi.org/10.1007/978-3-322-81187-5_5",
+     "provider": "crossref",
+     "score": 0.787,
+     "decision": "ACCEPT",
+     "reasons": [
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    }
+   ]
+  },
+  {
+   "scene": "other_lang",
+   "query": "日本 半導体 輸出 規制 最新",
+   "language": "ja",
+   "latency_ms": 1789,
+   "returned": 10,
+   "error": null,
+   "top5_relevant": 0,
+   "top5_rate": 0.0,
+   "top10_relevant": 1,
+   "top10_rate": 0.1,
+   "primary_hits": 1,
+   "primary_rate": 0.1,
+   "duplicate_ratio": 0.0,
+   "providers_used": [
+    "crossref"
+   ],
+   "results": [
+    {
+     "rank": 1,
+     "title": "https://doi.org/10.52926/jpmjpr13k5",
+     "url": "https://doi.org/10.52926/jpmjpr13k5",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 2,
+     "title": "https://doi.org/10.52926/jpmjtm15h6",
+     "url": "https://doi.org/10.52926/jpmjtm15h6",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 3,
+     "title": "https://doi.org/10.52926/jpmjsc2110",
+     "url": "https://doi.org/10.52926/jpmjsc2110",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 4,
+     "title": "Progress of Power Semiconductor Devices. 5. Recent Development of SiC Power Device.",
+     "url": "https://doi.org/10.1541/ieejjournal.118.282",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 5,
+     "title": "美中联合研制出最小半导体激光器",
+     "url": "https://doi.org/10.3788/lop20094610.0010",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 6,
+     "title": "https://doi.org/10.52926/jpmjpr12c8",
+     "url": "https://doi.org/10.52926/jpmjpr12c8",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 7,
+     "title": "https://doi.org/10.52926/jpmjtr20ra",
+     "url": "https://doi.org/10.52926/jpmjtr20ra",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 8,
+     "title": "高出力半導体レーザーの最新動向",
+     "url": "https://doi.org/10.4325/seikeikakou.18.376",
+     "provider": "crossref",
+     "score": 0.81,
+     "decision": "ACCEPT",
+     "reasons": [
+      "与目标事件相关（词面重合 0.40）",
+      "官方/学术域名"
+     ],
+     "is_primary": true,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 9,
+     "title": "https://doi.org/10.52926/jpmjpr17r2",
+     "url": "https://doi.org/10.52926/jpmjpr17r2",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    },
+    {
+     "rank": 10,
+     "title": "https://doi.org/10.52926/jpmjpr0861",
+     "url": "https://doi.org/10.52926/jpmjpr0861",
+     "provider": "crossref",
+     "score": 0.0,
+     "decision": "REJECT",
+     "reasons": [
+      "与目标事件无词面交集（可能是同名对象）",
+      "相关性低于下限（0.00<0.12），即使官方域名也拒绝"
+     ],
+     "is_primary": false,
+     "domain": "doi.org"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "queries": 20,
+  "queries_with_results": 19,
+  "avg_top5_relevance": 0.6,
+  "avg_top10_relevance": 0.5316,
+  "avg_primary_rate": 0.3526,
+  "avg_duplicate_ratio": 0.0,
+  "avg_latency_ms": 11320,
+  "errors": 0,
+  "zero_result": 1,
+  "cost_usd": 0.0,
+  "cost_note": "无凭据通道均无公示单价，实际计费 0；若用商业 API 需按各自定价另计"
+ },
+ "fetch": {
+  "attempted": 17,
+  "ok": 10,
+  "text_ok": 10,
+  "success_rate": 0.588,
+  "text_rate": 0.588,
+  "details": [
+   {
+    "query": "FCA AI Spotlight Observatory official announcement",
+    "url": "https://www.fca.org.uk/news/press-releases/fca-launches-world-first-platform-giving-firms-new-insight-ai-innovation",
+    "ok": true,
+    "chars": 3606,
+    "error": null
+   },
+   {
+    "query": "NVIDIA quarterly results press release",
+    "url": "https://investor.nvidia.com/financial-info/quarterly-results/default.aspx",
+    "ok": true,
+    "chars": 1224,
+    "error": null
+   },
+   {
+    "query": "EU AI Act general purpose AI obligations official text",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+    "ok": true,
+    "chars": 4396,
+    "error": null
+   },
+   {
+    "query": "英国 FCA 人工智能 监管 政策 官方",
+    "url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach",
+    "ok": true,
+    "chars": 1778,
+    "error": null
+   },
+   {
+    "query": "涌现约束 全球陆地碳汇 论文",
+    "url": "https://sees.ecnu.edu.cn/06/20/c41129a525856/page.htm",
+    "ok": true,
+    "chars": 1283,
+    "error": null
+   },
+   {
+    "query": "UK public electric vehicle charging infrastructure statistics",
+    "url": "https://www.gov.uk/guidance/electric-vehicle-charging-infrastructure-help-for-local-authorities",
+    "ok": true,
+    "chars": 13890,
+    "error": null
+   },
+   {
+    "query": "美国 消费者价格指数 2026 统计",
+    "url": "https://doi.org/10.64216/3080-1486.26.09.039",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   },
+   {
+    "query": "Kubernetes 1.31 release notes API deprecation",
+    "url": "https://kubernetes.io/blog/2024/07/19/kubernetes-1-31-upcoming-changes/",
+    "ok": true,
+    "chars": 7673,
+    "error": null
+   },
+   {
+    "query": "independent evaluation of AI safety institute methodology",
+    "url": "https://www.gov.uk/government/publications/ai-safety-institute-approach-to-evaluations/ai-safety-institute-approach-to-evaluations",
+    "ok": true,
+    "chars": 24700,
+    "error": null
+   },
+   {
+    "query": "Meta Llama independent benchmark review",
+    "url": "https://llmconfigurator.com/en/blog/llama-4-review-best-open-source-llm",
+    "ok": true,
+    "chars": 6508,
+    "error": null
+   },
+   {
+    "query": "OpenAI GPT-5 rollout update follow-up",
+    "url": "https://www.gov.uk/evisa",
+    "ok": true,
+    "chars": 1266,
+    "error": null
+   },
+   {
+    "query": "鸿蒙 原生 应用 生态 进展",
+    "url": "https://doi.org/10.33142/sca.v3i1.1553",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   },
+   {
+    "query": "中国 新能源汽车 出口 数据",
+    "url": "https://doi.org/10.64216/3080-1486.26.04.017",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   },
+   {
+    "query": "Federal Reserve interest rate decision statement",
+    "url": "https://doi.org/10.2139/ssrn.2118834",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   },
+   {
+    "query": "semiconductor export controls update",
+    "url": "https://doi.org/10.2139/ssrn.7548420",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   },
+   {
+    "query": "Bundesnetzagentur Strommarkt Daten 2026",
+    "url": "https://doi.org/10.9785/cr-2020-360912",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   },
+   {
+    "query": "日本 半導体 輸出 規制 最新",
+    "url": "https://doi.org/10.4325/seikeikakou.18.376",
+    "ok": false,
+    "chars": 0,
+    "error": "HTTP 403 Forbidden"
+   }
+  ]
+ },
+ "finished_at": "2026-11-28T09:42:01.555996+00:00"
+}

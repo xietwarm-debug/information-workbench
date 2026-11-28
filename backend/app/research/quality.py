@@ -91,9 +91,16 @@ def score_result(*, title: str | None, url: str, snippet: str | None,
     elif rel >= 0.34:
         reasons.append("与目标事件相关（词面重合 %.2f）" % rel)
 
+    # 硬性相关性下限：官方域名也不能把"与查询毫无关系"的页面救回来
+    # （实测：defense 类事件曾把 gov.uk 的英国签证/ETA 页面当成结果导入）
+    if rel < 0.12:
+        return {"score": round(max(0.0, min(1.0, score - 0.3)), 3), "decision": "REJECT",
+                "reasons": reasons + ["相关性低于下限（%.2f<0.12），即使官方域名也拒绝" % rel],
+                "is_primary": False, "domain": domain}
+
     official = is_official(domain)
     if official:
-        score += 0.22
+        score += 0.22 if rel >= 0.25 else 0.08     # 相关性弱时官方加成也减弱
         reasons.append("官方/学术域名")
     if domain and known_domains and domain in known_domains:
         score -= 0.12
@@ -116,12 +123,15 @@ def score_result(*, title: str | None, url: str, snippet: str | None,
             pass
 
     score = max(0.0, min(1.0, score))
-    if score >= 0.45:
+    if score >= 0.45 and rel >= 0.2:
         decision = "ACCEPT"
     elif score >= 0.30:
         decision = "SKIP"
     else:
         decision = "REJECT"
+    if decision == "ACCEPT" and rel < 0.2:
+        decision = "SKIP"
+        reasons.append("相关性不足 0.2，降为跳过")
     return {"score": round(score, 3), "decision": decision, "reasons": reasons,
             "is_primary": is_primary, "domain": domain}
 

@@ -27,6 +27,11 @@ BATCH_DAYS = 3
 VERSION_DAYS = 30
 JUDGE_LOW = 0.42          # 0.42–0.74 交给模型判断
 ECHO_TITLE = 0.90         # 标题几乎一致 → 转载/回声
+# v0.4.1：版本号/周期标记冲突是**硬边界**——命中即压到"不关联"档，
+# 既不许规则自动合并，也不许语义信号或模型把它抬进合并档。
+# 依据：eval hard_negatives 里 rustup 1.29.2/1.29.3、Rust 1.99.0/1.99.1、etcd 3.7.0 beta/final、
+# BEA 个人收入 6 月/7 月 —— 同机构同模板不同版本/不同周期，属"必须不合并"。
+BOUNDARY_CAP = JUDGE_LOW - 0.02
 
 # 权重（可解释）
 W_TITLE, W_ENTITY, W_TIME, W_NUMBER, W_TOPIC = 0.34, 0.26, 0.16, 0.14, 0.10
@@ -63,6 +68,23 @@ def _number_score(a: list[str], b: list[str]) -> float:
     return overlap_ratio(ta, tb)
 
 
+def _object_entities(names, publisher_names: set[str]) -> set[str]:
+    """只保留"对象实体"（机构/产品/法规），剔除发布机构自身的名字。
+
+    v0.4.1 修复：发布机构名会同时进事件主体集与文章主体集，使**任何同一发布者的两篇文章**
+    的 ent_sim 直接等于 1.0，白送 W_ENTITY=0.26 分。实测：840/843（标题 Jaccard 0.06）、
+    1046/1048、1467/1468、1216/1217 都靠这 0.26 分被抬进 0.42 以上判定带。
+    "同一发布者"是事实而不是"同一事件"的证据，不应计入主体重合。
+    """
+    out: set[str] = set()
+    for x in names or ():
+        k = norm_text(x)
+        if not k or k in publisher_names:
+            continue
+        out.add(k)
+    return out
+
+
 def score_pair(seed: EventSeed, event: dict) -> Candidate:
     """对 (新文章种子, 既有事件) 打分
 
@@ -74,10 +96,14 @@ def score_pair(seed: EventSeed, event: dict) -> Candidate:
     window = TIME_WINDOW_DAYS.get(seed.event_type, 180)
 
     title_sim = jaccard(seed.token_set, event.get("token_set") or set())
-    ent_seed = set()
-    for k in ("organizations", "products", "regulations"):
-        ent_seed.update(norm_text(x) for x in (seed.entities.get(k) or []))
-    ent_ev = set(event.get("entity_set") or set())
+    pub_names = set()
+    if seed.publisher:
+        pub_names.add(norm_text(seed.publisher))
+    pub_names |= set(event.get("publisher_set") or set())
+    ent_seed = _object_entities(
+        [x for k in ("organizations", "products", "regulations")
+         for x in (seed.entities.get(k) or [])], pub_names)
+    ent_ev = _object_entities(event.get("entity_set") or set(), pub_names)
     ent_sim = overlap_ratio(ent_seed, ent_ev) if (ent_seed and ent_ev) else 0.0
 
     t_sim = _time_score(seed.occurred_at or seed.published_at,
@@ -94,6 +120,26 @@ def score_pair(seed: EventSeed, event: dict) -> Candidate:
              "numbers": num_sim, "topic": topic_sim,
              "same_type": 1.0 if type_same else 0.0}
     reasons = []
+
+    # ---- v0.4.1 硬边界：版本号 / 周期标记冲突 → 直接判"不是同一事件"
+    _t_seed = seed.title_original or seed.title_zh
+    _t_ev = event.get("title_original") or event.get("title_zh")
+    _v_conf = version_conflict(_t_seed, _t_ev)
+    _p_conf = period_conflict(_t_seed, _t_ev)
+    if _v_conf or _p_conf:
+        # parts 里的值必须是数字（Candidate.as_dict() 会统一 round），类型细节写进 reason
+        parts["boundary"] = 1.0
+        parts["boundary_version"] = 1.0 if _v_conf else 0.0
+        parts["boundary_period"] = 1.0 if _p_conf else 0.0
+        parts["raw_score"] = round(raw, 4)
+        if _v_conf:
+            _why = ("版本号不同（%s vs %s）：同产品不同版本是不同事件，禁止合并"
+                    % (sorted(versions_in(_t_seed)), sorted(versions_in(_t_ev))))
+        else:
+            _why = ("周期标记不同（%s vs %s）：同一指标的不同周期是不同事件，禁止合并"
+                    % (sorted(period_tokens(_t_seed)), sorted(period_tokens(_t_ev))))
+        return Candidate(event_id=event["event_id"], score=min(raw, BOUNDARY_CAP),
+                         parts=parts, reason=_why)
 
     # 批量发布：同发布者 + 同类型 + 标题高度接近 + 时间很近
     same_pub = bool(seed.publisher) and norm_text(seed.publisher) in (
@@ -123,25 +169,27 @@ def score_pair(seed: EventSeed, event: dict) -> Candidate:
             return Candidate(event_id=event["event_id"], score=max(raw, 0.66), parts=parts,
                              reason="；".join(reasons))
 
+    core_sim = jaccard(tokens(_core_title(_t_seed)), tokens(_core_title(_t_ev)))
+
     # 标题几乎完全一致：同一篇新闻稿/同一条公告（含不同信源转载、不同语言镜像）
-    if title_sim >= ECHO_TITLE and not version_conflict(
-            seed.title_original or seed.title_zh,
-            event.get("title_original") or event.get("title_zh")) and not period_conflict(
-            seed.title_original or seed.title_zh,
-            event.get("title_original") or event.get("title_zh")):
+    if title_sim >= ECHO_TITLE and not version_conflict(_t_seed, _t_ev) \
+            and not period_conflict(_t_seed, _t_ev):
         parts["title_rule"] = 1.0
         reasons.append("标题几乎完全一致（%.2f）" % title_sim)
         return Candidate(event_id=event["event_id"], score=max(raw, 0.86), parts=parts,
                          reason="；".join(reasons))
 
-    core_sim = jaccard(tokens(_core_title(seed.title_original or seed.title_zh)),
-                       tokens(_core_title(event.get("title_original") or
-                                          event.get("title_zh"))))
+    # v0.4.1：同模板不同对象 → 不同事件（hard_negatives 第 1 类，必须不合并）
+    _slot = object_slot_conflict(_t_seed, _t_ev, core_sim)
+    if _slot:
+        parts["object_slot"] = 1.0
+        parts["raw_score"] = round(raw, 4)
+        return Candidate(event_id=event["event_id"], score=min(raw, BOUNDARY_CAP), parts=parts,
+                         reason="%s（核心标题相似 %.2f）" % (_slot, core_sim))
+
     if type_same and same_pub and title_sim >= BATCH_TITLE and core_sim >= 0.85 and \
-            not period_conflict(seed.title_original or seed.title_zh,
-                                event.get("title_original") or event.get("title_zh")) and \
-            not version_conflict(seed.title_original or seed.title_zh,
-                                 event.get("title_original") or event.get("title_zh")) and \
+            not period_conflict(_t_seed, _t_ev) and \
+            not version_conflict(_t_seed, _t_ev) and \
             (gap_series is None or gap_series <= BATCH_DAYS + 2):
         parts["batch_rule"] = 1.0
         reasons.append("批量发布规则：同一发布者 %.3f 天内标题相似 %.2f" % (
@@ -262,17 +310,64 @@ def period_conflict(a: str | None, b: str | None) -> bool:
 
 
 def _core_title(text: str | None) -> str:
-    """去掉数字与周期词后的"核心标题"，用于判断是不是同一类文件而不是同一份文件"""
-    t = (text or "").lower()
+    """去掉数字与周期词后的"核心标题"，用于判断是不是同一类文件而不是同一份文件
+
+    v0.4.1 修复：原实现用 `[^a-z\\u4e00-\\u9fff]` 直接删非 ASCII 字母，
+    法语 é/西班牙语 ñ/日语假名/希腊语/西里尔字母全被抹掉（"Élections"→"lections"、
+    "région"→"r gion"），跨语言标题的核心相似度因此不可用，批量发布规则永远不可能触发。
+    改为先做 norm_text（NFKC + 小写 + 统一标点），再用 \\w 保留**所有文字体系**的字母。
+    """
+    t = norm_text(text)
     t = _PERIOD_RE.sub(" ", t)
     t = __import__("re").sub(r"\d+(?:\.\d+)*", " ", t)
-    t = __import__("re").sub(r"[^a-z\u4e00-\u9fff]+", " ", t)
+    t = __import__("re").sub(r"[^\w\u4e00-\u9fff]+", " ", t)
     return " ".join(t.split())
 
 
 def event_token_set(ev: dict) -> set[str]:
     ts = ev.get("token_set")
     return ts if isinstance(ts, set) else set(ts or [])
+
+
+# ---- v0.4.1：同模板不同对象（"必须不合并"第 1 类）的识别 -------------------
+_OBJ_STOP = set("""
+the a an and or of for to in on at by with from how what why when who new news update
+updates report reports announce announces announced announcing state world national global
+official guidance consultation paper statement release releases introducing introduction
+""".split())
+
+
+def _proper_tokens(text: str | None) -> set[str]:
+    """专名型 token：标题**中间**出现的首字母大写词，或全大写缩写（EPCI/EVCI/FG…）
+
+    句首词一律不算（英文标题句首大写是语法，不是专名）。
+    """
+    words = re.findall(r"[A-Za-z\u00c0-\u024f][\w\u00c0-\u024f'’\-]*", text or "")
+    out: set[str] = set()
+    for i, w in enumerate(words):
+        if i == 0:
+            continue
+        if len(w) >= 2 and w.isupper():
+            out.add(w.lower())
+        elif len(w) >= 3 and w[:1].isupper() and w.lower() not in _OBJ_STOP:
+            out.add(w.lower())
+    return out
+
+
+def object_slot_conflict(a: str | None, b: str | None, core_sim: float,
+                         min_core: float = 0.60) -> str | None:
+    """模板相同、但"对象槽"不同 → 不同事件（同模板不同市镇/物种/工厂/数据集切片）
+
+    只在核心标题高度相似（core_sim≥0.60，说明是同一模板）时才判；
+    返回两边各自独有的专名 token，供日志解释。
+    """
+    if core_sim < min_core:
+        return None
+    ta, tb = _proper_tokens(a), _proper_tokens(b)
+    only_a, only_b = ta - tb, tb - ta
+    if only_a and only_b:
+        return "对象槽不同：%s ↔ %s" % (sorted(only_a)[:3], sorted(only_b)[:3])
+    return None
 
 
 def coarse_candidates(seed: EventSeed, events: list[dict], *, limit: int = 6) -> list[Candidate]:
@@ -335,7 +430,8 @@ def semantic_rescore(seed: EventSeed, cands: list[Candidate], events_by_id: dict
     只影响"分数带"：把语义高度相似的候选推进判定带/自动合并带，
     不改变规则已经给出的强信号（版本/批量/标题规则保持优先）。
     """
-    info = {"used": False, "model": None, "boosted": 0, "sims": {}}
+    info = {"used": False, "model": None, "boosted": 0, "sims": {},
+            "boundary_skipped": 0, "semantic_only": 0}
     if not cands:
         return info
     try:
@@ -357,9 +453,32 @@ def semantic_rescore(seed: EventSeed, cands: list[Candidate], events_by_id: dict
             sim = float(sum(float(a) * float(b) for a, b in zip(base, vecs[i])))
             info["sims"][c.event_id] = round(sim, 4)
             c.parts["semantic"] = sim
-            if sim >= SEM_DUP:
+            # v0.4.1 修复 1：版本/周期硬边界、同模板不同对象的候选不受语义影响
+            # （语义高恰恰是最危险的情形：同模板不同版本/不同月份/不同市镇的两篇文本
+            # 几乎逐字相同，向量相似度 0.91–0.98）。
+            if c.parts.get("boundary") or c.parts.get("object_slot"):
+                info["boundary_skipped"] += 1
+                c.reason = (c.reason + "；语义相似(%.2f)但存在版本/周期/对象槽冲突，不合并"
+                            % sim)[:400]
+                continue
+            # v0.4.1 修复 2：语义相似**不能单独**成为"自动合并"的依据。
+            # 自动合并档必须同时有规则信号（标题/批量/版本/回声规则，或标题/主体重合达标），
+            # 否则只把候选推进"交模型判断"带 —— 宁可漏合并。
+            corroborated = (c.parts.get("title_rule", 0) >= 1.0
+                            or c.parts.get("batch_rule", 0) >= 1.0
+                            or c.parts.get("version_rule", 0) >= 1.0
+                            or c.parts.get("title", 0) >= 0.50
+                            or c.parts.get("entity", 0) >= 0.50)
+            if sim >= SEM_DUP and corroborated:
                 c.score = max(c.score, 0.82)
                 c.reason = (c.reason + "；语义几乎一致(%.2f)" % sim)[:400]
+                info["boosted"] += 1
+            elif sim >= SEM_DUP:
+                c.score = min(max(c.score, JUDGE_LOW + 0.02), AUTO_SAME - 0.01)
+                c.parts["semantic_only"] = 1.0
+                c.reason = (c.reason + "；语义极高(%.2f)但无规则信号支撑，仅交模型判断"
+                            % sim)[:400]
+                info["semantic_only"] += 1
                 info["boosted"] += 1
             elif sim >= SEM_NEAR and c.score < JUDGE_LOW:
                 c.score = max(c.score, JUDGE_LOW + 0.02)

@@ -1,0 +1,1886 @@
+{
+ "label": "政策法规（要求官方域名来源）",
+ "why_selected": "任务书指定：政策法规类，且必须存在官方原文入口",
+ "event_id": "EV852a3e15dd1e9abdbe",
+ "event_type": "POLICY",
+ "title": "英国公布全球关税制度UKGT，2021年起取代欧盟共同对外关税",
+ "articles_before": 1,
+ "sources_before": 1,
+ "before": {
+  "event": {
+   "event_id": "EV852a3e15dd1e9abdbe",
+   "title_zh": "英国公布全球关税制度UKGT，2021年起取代欧盟共同对外关税",
+   "summary": "英国5月19日公布英国全球关税制度，2021年起取代欧盟共同对外关税，并拟年底前与土耳其达成自贸协定。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "EMERGING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 1,
+   "independent_source_count": 1,
+   "material_update_count": 0,
+   "global_importance": 67.8
+  },
+  "articles": [
+   {
+    "article_id": 2244,
+    "title": "The UK has announced its new tariff regime the-UK Global Tariff (UKGT)- on 19 May",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:b3005caa1b45e3ac",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   }
+  ],
+  "claims": [],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 1,
+   "distinct_identities": 1,
+   "claims": 0,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 6,
+  "created": 6,
+  "updated": 0
+ },
+ "task_id": "RTcf52f82c3b97af516d",
+ "run": {
+  "final_status": "BUDGET_EXHAUSTED",
+  "iterations": 1,
+  "queries": 5,
+  "pages": 0,
+  "articles": 0,
+  "evidence": 0,
+  "cost": 2.42,
+  "status_sequence": [
+   "PENDING",
+   "RUNNING",
+   "RETRY_WAIT",
+   "RUNNING",
+   "BUDGET_EXHAUSTED"
+  ],
+  "waited_s": 460
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "英国全球关税制度 官方",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国 土耳其 自贸协定 2020",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UKGT 2021 gov.uk PDF",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UK Turkey FTA text",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "İngiltere UKGT 2021",
+    "language": "local",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国全球关税 UKGT",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英土自贸协定 2020",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UKGT gov.uk",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   },
+   {
+    "query": "UK Turkey FTA 2020",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   },
+   {
+    "query": "UKGT Türkiye STA",
+    "language": "local",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国全球关税制度 UKGT",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "UKGT 2021 取代 欧盟关税",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国 全球关税 英镑计价",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 2
+   },
+   {
+    "query": "英国 6000 税则 简化",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 2
+   },
+   {
+    "query": "英国 60% 贸易 免关税",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "英国全球关税制度 2021",
+    "language": "zh",
+    "status": "PENDING",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "UKGT 英镑 6000税则",
+    "language": "zh",
+    "status": "PENDING",
+    "results_count": 0,
+    "valid_results": 0
+   },
+   {
+    "query": "UK Global Tariff PDF",
+    "language": "en",
+    "status": "PENDING",
+    "results_count": 0,
+    "valid_results": 0
+   }
+  ],
+  "results": [
+   {
+    "title": "UK Global Tariff backs UK businesses and consumers",
+    "url": "https://www.gov.uk/government/news/uk-global-tariff-backs-uk-businesses-and-consumers",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.681,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DONE",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK; 09_ANALYZED=OK; 10_RELEVANCE=OK; 11_NEW_INFO=OK; 13_EVIDENCE_LINKED=OK; 15_TIMELINE=OK; 14_GAP_UPDATED=OK; 16_SUMMARY=OK; 17_ALERT=FAILED",
+    "article_id": 2275
+   },
+   {
+    "title": "The UK has announced its new tariff regime the-UK Global Tariff (UKGT)- on 19 May",
+    "url": "https://www.gov.uk/government/news/the-uk-has-announced-its-new-tariff-regime-the-uk-global-tariff-ukgt-on-19-may-2020",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.681,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The EU-UK Trade and Cooperation Agreement - European Commission",
+    "url": "https://commission.europa.eu/strategy-and-policy/relations-united-kingdom/eu-uk-trade-and-cooperation-agreement_en",
+    "domain": "commission.europa.eu",
+    "provider": "ddgs",
+    "quality_score": 0.58,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国公司进出口关税2026完整指南 | UK全球关税EORI号CDS申报进口VAT推...",
+    "url": "https://www.ukcompany.cn/news/uk-company-import-export-customs-duty-guide-2026",
+    "domain": "ukcompany.cn",
+    "provider": "ddgs",
+    "quality_score": 0.528,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2276
+   },
+   {
+    "title": "英国进口VAT计算器：关税、进口增值税与落地成本 | NWi",
+    "url": "https://www.nuozhouzhishu.com/tools/uk-import-vat/",
+    "domain": "nuozhouzhishu.com",
+    "provider": "ddgs",
+    "quality_score": 0.528,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国小公司账目豁免2026完整指南 | 规模分类标准审计豁免微型公司简化...",
+    "url": "https://www.ukcompany.cn/news/uk-company-small-company-accounts-exemption-2026",
+    "domain": "ukcompany.cn",
+    "provider": "ddgs",
+    "quality_score": 0.528,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "中国出口到英国：关税、VAT 与清关速查（2026年数据）丨世界关税网",
+    "url": "https://worldduty.cn/duty/uk/",
+    "domain": "worldduty.cn",
+    "provider": "ddgs",
+    "quality_score": 0.528,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Government announces UK Global Tariff",
+    "url": "https://www.gov.uk/government/news/government-announces-uk-global-tariff",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Using your GOV.UK One Login",
+    "url": "https://www.gov.uk/using-your-gov-uk-one-login",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Proving your identity with the GOV.UK One Login app",
+    "url": "https://www.gov.uk/guidance/proving-your-identity-with-the-govuk-one-login-app",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Raw cane sugar autonomous tariff rate quota consultation now open",
+    "url": "https://www.gov.uk/government/news/raw-cane-sugar-autonomous-tariff-rate-quota-consultation-now-open",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Overseas business risk for Turkey",
+    "url": "https://www.gov.uk/government/publications/overseas-business-risk-turkey",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK-Australia FTA: advice from Trade and Agriculture Commission",
+    "url": "https://www.gov.uk/government/publications/uk-australia-fta-advice-from-trade-and-agriculture-commission",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Update on Enhanced UK-Turkey Free Trade Agreement negotiations",
+    "url": "https://www.gov.uk/government/news/update-on-enhanced-uk-turkey-free-trade-agreement-negotiations",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.454,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "\"一带一路\"背景下土耳其与中国的外交研究",
+    "url": "https://doi.org/10.32629/9789811450518",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "自贸协定的签署对中国产业供应链的影响",
+    "url": "https://doi.org/10.61369/sssd.10229",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "土耳其",
+    "url": "https://doi.org/10.18356/e0299b42-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "贸易政策对跨国企业供应链布局的影响——基于自贸协定梯度场景的实证分析",
+    "url": "https://doi.org/10.63887/fem.2025.1.9.17",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "从汉学到中国学：土耳其中国研究的发展历程及其特征",
+    "url": "https://doi.org/10.29000/rumelide.1346625",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "National Planning Policy Framework",
+    "url": "https://www.gov.uk/guidance/national-planning-policy-framework",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Using your GOV.UK One Login",
+    "url": "https://www.gov.uk/using-your-gov-uk-one-login",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Proving your identity with the GOV.UK One Login app",
+    "url": "https://www.gov.uk/guidance/proving-your-identity-with-the-govuk-one-login-app",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade with Turkey",
+    "url": "https://www.gov.uk/guidance/summary-of-the-uk-turkey-trade-agreement",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Continuing the UK's trade relationship with the Faroe Islands: parliamentary report",
+    "url": "https://www.gov.uk/government/publications/continuing-the-uks-trade-relationship-with-the-faroe-islands-parliamentary-report",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade remedies notices: countervailing duty on ironing boards from Turkey",
+    "url": "https://www.gov.uk/government/publications/trade-remedies-notice-provisional-countervailing-duty-on-ironing-boards-from-turkiye",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Schools: statutory guidance",
+    "url": "https://www.gov.uk/government/collections/schools-statutory-guidance",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Key stage 2 tests: standard setting",
+    "url": "https://www.gov.uk/guidance/key-stage-2-tests-standard-setting",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Terms of reference: grants for moderating and monitoring primary assessments",
+    "url": "https://www.gov.uk/guidance/terms-of-reference-grants-for-moderating-primary-assessments",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国进口关税怎么算？中国到英国VAT与PVA清关实操",
+    "url": "https://www.jinkuiconnect.com/blog/articles/tariff-policy/uk-import-duty-vat-pva-clearance-guide-2026.html",
+    "domain": "jinkuiconnect.com",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国关税与 VAT：2026 年大不列颠 £135 规则",
+    "url": "https://tariffpedia.com/zh/blog/uk-import-duty-vat-2026/",
+    "domain": "tariffpedia.com",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国向节能光源领域投资1000万英镑",
+    "url": "https://doi.org/10.3788/lop20084503.0006c",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国公司首次企业税CT600申报2026完整指南 | 截止日期填报流程可抵扣...",
+    "url": "https://www.ukcompany.cn/news/uk-company-corporation-tax-ct600-first-return-guide-2026",
+    "domain": "ukcompany.cn",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "【HMRC公告】2026英国最新税法解读（公司篇）- 大数跨境",
+    "url": "https://www.10100.com/article/148680710",
+    "domain": "10100.com",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国公司报税指南及最新税收政策详解（含数字化申报新规）",
+    "url": "https://www.gtzxint.com/a/84639.html",
+    "domain": "gtzxint.com",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国税务主管部门2026-26政策更新追踪 — 全球主管部门信息汇编",
+    "url": "https://authority.org.cn/tax/uk/policy_update/",
+    "domain": "authority.org.cn",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "中企出海｜解读英国税收体系2026年最新变革|英国_新浪财经_新浪网",
+    "url": "https://finance.sina.com.cn/wm/2026-04-01/doc-inhszyea2189229.shtml",
+    "domain": "finance.sina.com.cn",
+    "provider": "ddgs",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "与贸易有关的投资措施",
+    "url": "https://doi.org/10.18356/9789210042048c011",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "技术性贸易壁垒",
+    "url": "https://doi.org/10.18356/9789210042048c004",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "条件性贸易保护措施",
+    "url": "https://doi.org/10.18356/9789210042048c006",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "&lt;div&gt; &lt;p&gt;国际贸易紧密度：关税政策对中美贸易关系的影响&amp;nbsp;&lt;span&gt;(International Trade Closeness: The Impact of Tariff Policies on U.S.-China Trade Relations)&lt;/span&gt;&lt;/p&gt; &lt;/div&gt;",
+    "url": "https://doi.org/10.2139/ssrn.5183407",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/9789210479295c015",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会的决定",
+    "url": "https://doi.org/10.18356/23ae21c3-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "联合国国际贸易法委员会 （贸易法委员会） 的决定",
+    "url": "https://doi.org/10.18356/e45846aa-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "中国与RCEP相关伙伴国的贸易分析",
+    "url": "https://doi.org/10.52288/jbi.26636204.2022.07.03",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.189,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "HMRC online services: sign in or set up an account",
+    "url": "https://www.gov.uk/log-in-register-hmrc-online-services",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Review of the UK’s raw cane sugar ATQ and related considerations",
+    "url": "https://www.gov.uk/government/consultations/review-of-the-uks-raw-cane-sugar-atq-and-related-considerations",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Verify your identity for Companies House",
+    "url": "https://www.gov.uk/guidance/verify-your-identity-for-companies-house",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Reforming the customs treatment of low value imports into the United Kingdom",
+    "url": "https://www.gov.uk/government/consultations/reforming-the-customs-treatment-of-low-value-imports-into-the-united-kingdom",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.185,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "HMRC online services: sign in or set up an account",
+    "url": "https://www.gov.uk/log-in-register-hmrc-online-services",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Verify your identity for Companies House",
+    "url": "https://www.gov.uk/guidance/verify-your-identity-for-companies-house",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Trade Tariff: duty suspensions and autonomous tariff quotas",
+    "url": "https://www.gov.uk/guidance/duty-suspensions-and-tariff-quotas",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Armed forces pensions",
+    "url": "https://www.gov.uk/guidance/pensions-and-compensation-for-veterans",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Get proof of your benefits and State Pension",
+    "url": "https://www.gov.uk/proof-benefits-state-pension",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.181,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "国际仲裁第三方资助制度",
+    "url": "https://doi.org/10.64216/3104-9672.25.07.049",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "从“离岸制衡”到“全球英国” —— 英国国家安全战略演变",
+    "url": "https://doi.org/10.61369/se.7671",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "特定目标器官毒性－重复接触",
+    "url": "https://doi.org/10.18356/64caee33-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "全球统一制度的目的 (全球统一制度)的目的、范围和适用",
+    "url": "https://doi.org/10.18356/9789210052177c002",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "民拿害民官吏制度研究",
+    "url": "https://doi.org/10.64216/3104-9672.25.06.048",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "特异性靶器官毒性反复接触",
+    "url": "https://doi.org/10.18356/9789210027830c032",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "特定目标器官毒性－单次接触",
+    "url": "https://doi.org/10.18356/63f01e6c-zh",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "特异性靶器官毒性-反复接触",
+    "url": "https://doi.org/10.18356/9789210052177c032",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The Revision of American’s Free Trade Agreement and China’s Response",
+    "url": "https://doi.org/10.12677/wer.2021.103008",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Research on the Impact of Korea-China Free Trade Agreement on Semiconductor Trade between the Two Countries",
+    "url": "https://doi.org/10.36527/kcsss.20.2.11",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "韩·中自由贸易协定（FTA）和反倾销",
+    "url": "https://doi.org/10.17926/kaolp.2014.14.4.1675",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Sign in to your Universal Credit account",
+    "url": "https://www.gov.uk/sign-in-universal-credit",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "HMRC online services: sign in or set up an account",
+    "url": "https://www.gov.uk/log-in-register-hmrc-online-services",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Universal Credit",
+    "url": "https://www.gov.uk/universal-credit",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade with Australia",
+    "url": "https://www.gov.uk/government/consultations/trade-with-australia",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Preference utilisation of UK trade in goods: technical annex",
+    "url": "https://www.gov.uk/government/statistics/preference-utilisation-of-uk-trade-in-goods-technical-annex",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade with the US",
+    "url": "https://www.gov.uk/government/consultations/trade-with-the-us",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Trade Tariff: duty suspensions and autonomous tariff quotas",
+    "url": "https://www.gov.uk/guidance/duty-suspensions-and-tariff-quotas",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Check if you need a UK visa",
+    "url": "https://www.gov.uk/check-uk-visa",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Farming businesses: working after Brexit transition",
+    "url": "https://www.gov.uk/guidance/farming-businesses-working-after-brexit-transition",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Food and drink businesses: working with the EU",
+    "url": "https://www.gov.uk/guidance/food-and-drink-businesses-working-with-the-eu",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "File your Self Assessment tax return online",
+    "url": "https://www.gov.uk/log-in-file-self-assessment-tax-return",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "The UK’s Integrated Tariff Schedule",
+    "url": "https://www.gov.uk/government/publications/the-uks-integrated-tariff-schedule",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Review of the UK’s raw cane sugar ATQ and related considerations",
+    "url": "https://www.gov.uk/government/consultations/review-of-the-uks-raw-cane-sugar-atq-and-related-considerations",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "When someone dies in China",
+    "url": "https://www.gov.uk/guidance/when-someone-dies-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Returning to China",
+    "url": "https://www.gov.uk/government/publications/returning-to-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "British-Irish visa scheme",
+    "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Make sure you have the facts when you decide Scotland’s future",
+    "url": "https://www.gov.uk/government/publications/make-sure-you-have-the-facts-when-you-decide-scotlands-future",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China: tuberculosis test clinics for a UK visa",
+    "url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英欧贸易合作协定 - 维基百科，自由的百科全书",
+    "url": "https://zh.wikipedia.org/zh-hans/英欧贸易合作协定",
+    "domain": "zh.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "速成！英日达成自由贸易协定，下一个目标：CPTPP",
+    "url": "https://www.yicai.com/news/100769624.html",
+    "domain": "yicai.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英国脱欧：BBC事实核查盘点英欧自贸协定十大看点",
+    "url": "https://www.bbc.com/zhongwen/simp/uk-55441120",
+    "domain": "bbc.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英日自贸协定：锁定英国加入CPTPP的“门票”？-经济外交-欧亚系统科学研...",
+    "url": "https://www.essra.org.cn/?news/1267",
+    "domain": "essra.org.cn",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英日自贸协定：锁定英国加入CPTPP的“门票”？ - 研究动态 - 复旦大学一...",
+    "url": "https://brgg.fudan.edu.cn/articleinfo_2913.html",
+    "domain": "brgg.fudan.edu.cn",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "英印自由贸易协定_百度百科",
+    "url": "https://baike.baidu.com/item/英印自由贸易协定/69214851",
+    "domain": "baike.baidu.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "韩·中自由贸易协定（FTA）和反倾销",
+    "url": "https://doi.org/10.17926/kaolp.2014.14.4.1675",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Check if you need a UK visa",
+    "url": "https://www.gov.uk/check-uk-visa",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Jayawardena, Ranil - Secretary of State at the Department for Environment, Food and Rural Affairs - ACOBA Advice",
+    "url": "https://www.gov.uk/government/publications/jayawardena-ranil-secretary-of-state-at-the-department-for-environment-food-and-rural-affairs-acoba-advice",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Trade remedies notices: tariff-rate quotas on steel goods (expired)",
+    "url": "https://www.gov.uk/government/publications/trade-remedies-notices-tariff-rate-quotas-on-steel-goods-expired",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Overseas Business Risk for Qatar",
+    "url": "https://www.gov.uk/government/publications/overseas-business-risk-qatar",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Tariffs on goods imported into the UK",
+    "url": "https://www.gov.uk/guidance/tariffs-on-goods-imported-into-the-uk",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Trade Tariff: duty suspensions and autonomous tariff quotas",
+    "url": "https://www.gov.uk/guidance/duty-suspensions-and-tariff-quotas",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Standards and Testing Agency",
+    "url": "https://www.gov.uk/government/organisations/standards-and-testing-agency",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "National Assessments",
+    "url": "https://www.gov.uk/government/collections/national-assessments",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "When someone dies in China",
+    "url": "https://www.gov.uk/guidance/when-someone-dies-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Returning to China",
+    "url": "https://www.gov.uk/government/publications/returning-to-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "British-Irish visa scheme",
+    "url": "https://www.gov.uk/government/publications/british-irish-visa-scheme",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China-UK high-level security dialogue: official statement",
+    "url": "https://www.gov.uk/government/publications/china-uk-high-level-security-dialogue-official-statement",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Make sure you have the facts when you decide Scotland’s future",
+    "url": "https://www.gov.uk/government/publications/make-sure-you-have-the-facts-when-you-decide-scotlands-future",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China - Country of Concern",
+    "url": "https://www.gov.uk/government/publications/china-country-of-concern--2",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-simplified-chinese-mandarin-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Notice of rights and entitlements: Mandarin Chinese (simplified Chinese PACE Code H)",
+    "url": "https://www.gov.uk/government/publications/notice-of-rights-and-entitlements-mandarin-chinese-simplified-chinese",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Check if you need a UK visa",
+    "url": "https://www.gov.uk/check-uk-visa",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "File your Self Assessment tax return online",
+    "url": "https://www.gov.uk/log-in-file-self-assessment-tax-return",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "When someone dies in China",
+    "url": "https://www.gov.uk/guidance/when-someone-dies-in-china",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "China - Country of Concern",
+    "url": "https://www.gov.uk/government/publications/china-country-of-concern--2",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "National Minimum Wage and National Living Wage rates",
+    "url": "https://www.gov.uk/national-minimum-wage-rates",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "What staying in the United Kingdom means for Scotland",
+    "url": "https://www.gov.uk/government/publications/what-staying-in-the-united-kingdom-means-for-scotland",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Tariffs on goods imported into the UK - GOV.UK",
+    "url": "https://www.gov.uk/guidance/tariffs-on-goods-imported-into-the-uk",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Customs Duty Calculator 2026 | Import Duty, VAT & Charges",
+    "url": "https://ukcalculator.com/customs-duty-calculator.html",
+    "domain": "ukcalculator.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Simplified rates for bringing personal goods into the UK",
+    "url": "https://www.gov.uk/guidance/simplified-rates-for-bringing-personal-goods-into-the-uk",
+    "domain": "gov.uk",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "《中国科学》和Science in China征稿简则",
+    "url": "https://doi.org/10.1360/zb1996-26-1-98",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2275,
+    "cls": "NEW_FACT_EVIDENCE",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "官方原文，提供日期、税率与覆盖范围等新事实",
+    "claim_id": "451",
+    "snippet": "replace the EU’s Common External Tariff on 1 January 2021"
+   },
+   {
+    "article_id": 2276,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 6,
+    "est": 1.3,
+    "act": 2.42,
+    "confirmed": 6,
+    "failed": 0
+   },
+   {
+    "kind": "FETCH",
+    "calls": 3,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 2,
+    "failed": 1
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 15,
+    "est": 0.15,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 0
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2275,
+    "title": "UK Global Tariff backs UK businesses and consumers",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "official_site",
+    "search_result_id": "SR93b33c5cc7600940f7",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2276,
+    "title": "英国公司进出口关税2026完整指南 | UK全球关税EORI号CDS申报进口VAT推...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR8494898e0fb5bb4b21",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "RETRY_WAIT",
+    "actor": "system",
+    "reason": "消费异常（第 1 次）：'int' object is not iterable"
+   },
+   {
+    "from_status": "RETRY_WAIT",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "BUDGET_EXHAUSTED",
+    "actor": "system",
+    "reason": "预算不足：预算不足：需要 0.000，剩余 -0.420"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EV852a3e15dd1e9abdbe",
+   "title_zh": "英国公布全球关税制度UKGT，2021年起取代欧盟共同对外关税",
+   "summary": "英国5月19日公布英国全球关税制度，2021年起取代欧盟共同对外关税，并拟年底前与土耳其达成自贸协定。",
+   "event_type": "POLICY",
+   "primary_domain": "政治、政策与法律",
+   "event_status": "DEVELOPING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 2,
+   "independent_source_count": 2,
+   "material_update_count": 1,
+   "global_importance": 70.7
+  },
+  "articles": [
+   {
+    "article_id": 2244,
+    "title": "The UK has announced its new tariff regime the-UK Global Tariff (UKGT)- on 19 May",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:b3005caa1b45e3ac",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   },
+   {
+    "article_id": 2275,
+    "title": "UK Global Tariff backs UK businesses and consumers",
+    "published_at": null,
+    "source_identity": "URL:gov.uk:99dbe4f56c269346",
+    "relation_type": "PRIMARY",
+    "publisher": null
+   }
+  ],
+  "claims": [
+   {
+    "id": 451,
+    "text": "2021年1月1日替代EU CET",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2275]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 452,
+    "text": "关税以英镑计价非欧元",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2275]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 453,
+    "text": "简化近6000税则条目",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2275]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 454,
+    "text": "取消低于2%的无谓关税",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2275]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 455,
+    "text": "60%贸易可免关税进入",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2275]",
+    "contradict_article_ids": "[]"
+   }
+  ],
+  "gaps": [
+   {
+    "gap_id": "GPb93983c9dafd2ab2f0",
+    "gap_type": "MISSING_INDEPENDENT_EVIDENCE",
+    "description": "只有 1 个独立原始材料，缺少第二方独立证据",
+    "status": "OPEN",
+    "priority": 1
+   },
+   {
+    "gap_id": "GPde208c6d4fb1722462",
+    "gap_type": "MISSING_DETAIL",
+    "description": "有 5 条主张仅单一来源陈述，缺少细节或第三方佐证",
+    "status": "OPEN",
+    "priority": 2
+   },
+   {
+    "gap_id": "GP58c3833e22e5cb0f63",
+    "gap_type": "MISSING_DATE",
+    "description": "事件发生时间未知（原文未给出可核实日期）",
+    "status": "RESOLVED",
+    "priority": 2
+   },
+   {
+    "gap_id": "GPa104f1892a9b1896b2",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GP5d5450822af992804f",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GPd5490293b760f68a59",
+    "gap_type": "UNCERTAIN_STATUS",
+    "description": "事件当前状态（是否已生效/已结束）不明确",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GPa44026a8f0d5d7e25c",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [
+   {
+    "id": 5,
+    "update_type": "NEW_EVIDENCE",
+    "is_material": 1,
+    "is_backfill": 0,
+    "title": "2021年1月1日替代EU CET",
+    "content": "2021年1月1日替代EU CET",
+    "created_at": "2026-11-28 11:16:21.206607"
+   }
+  ],
+  "counts": {
+   "articles": 2,
+   "distinct_identities": 2,
+   "claims": 5,
+   "gaps": 7,
+   "gaps_open": 6,
+   "material_updates": 1
+  }
+ },
+ "delta": {
+  "articles": 1,
+  "distinct_identities": 1,
+  "claims": 5,
+  "gaps": 7,
+  "gaps_open": 6,
+  "material_updates": 1
+ },
+ "effective_evidence": 1,
+ "effective_classes": [
+  "NEW_FACT_EVIDENCE"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "task_id": "RTa83bcee06ae9f8042f",
+ "event_id": "EVfb6fcc1fdf817093d1",
+ "event_title": "英国FCA推出全球首个AI Spotlight Observatory平台",
+ "timeline": [
+  {
+   "at": "2026-11-28T09:28:07.203113+00:00",
+   "tag": "claimed",
+   "status": "PENDING",
+   "queries": 0,
+   "pages": 0,
+   "articles": 0,
+   "evidence": 0,
+   "cost": 0,
+   "ledger_rows": 0
+  },
+  {
+   "at": "2026-11-28T09:28:42.207037+00:00",
+   "tag": "paused",
+   "status": "PAUSED",
+   "queries": 0,
+   "pages": 0,
+   "articles": 0,
+   "evidence": 0,
+   "cost": 0,
+   "ledger_rows": 0
+  },
+  {
+   "at": "2026-11-28T09:29:22.209177+00:00",
+   "tag": "after_pause_wait",
+   "status": "PAUSED",
+   "queries": 0,
+   "pages": 0,
+   "articles": 0,
+   "evidence": 0,
+   "cost": 0,
+   "ledger_rows": 0
+  },
+  {
+   "at": "2026-11-28T09:29:22.212085+00:00",
+   "tag": "resumed",
+   "status": "PENDING",
+   "queries": 0,
+   "pages": 0,
+   "articles": 0,
+   "evidence": 0,
+   "cost": 0,
+   "ledger_rows": 0
+  },
+  {
+   "at": "2026-11-28T09:31:22.252481+00:00",
+   "tag": "final",
+   "status": "PENDING",
+   "queries": 0,
+   "pages": 0,
+   "articles": 0,
+   "evidence": 0,
+   "cost": 0,
+   "ledger_rows": 0
+  }
+ ],
+ "started": "2026-11-28T09:25:37.157040+00:00",
+ "claimed_by_scheduler": false,
+ "no_new_external_calls_while_paused": true,
+ "pause_test_passed": true,
+ "finished_at": "2026-11-28T09:31:22.252481+00:00",
+ "state_events": [
+  {
+   "from_status": "PENDING",
+   "to_status": "PAUSED",
+   "actor": "user",
+   "reason": "验收：测试暂停"
+  },
+  {
+   "from_status": "PAUSED",
+   "to_status": "PENDING",
+   "actor": "user",
+   "reason": "用户恢复"
+  }
+ ],
+ "budget_by_kind": [],
+ "evidence": [],
+ "articles": []
+}

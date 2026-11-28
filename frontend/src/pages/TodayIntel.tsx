@@ -25,6 +25,8 @@ export default function Today() {
     },
   });
   const d = dash.data;
+  // 历史补采（今天入库但发布于更早）单独计数：来自 /events/dashboard 的 stats.updates_backfill
+  const backfillUpdates = Number(d?.stats?.updates_backfill ?? stats.data?.updates_backfill ?? 0);
   const seen = new Set<string>();
   const updates = (d?.updates || []).filter((u) => {
     if (seen.has(u.event_id)) return false;
@@ -52,10 +54,11 @@ export default function Today() {
       {dash.error && <ErrorBox error={dash.error} />}
 
       {stats.data && (
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+        <div className="grid grid-cols-3 md:grid-cols-7 gap-2">
           {[
             ["事件总数", stats.data.events], ["多来源事件", stats.data.events_multi_source],
             ["今日新事件", d?.new_events.length ?? 0], ["今日实质进展", updates.length],
+            ["历史补采进展", backfillUpdates],
             ["尚待确认", d?.unconfirmed.length ?? 0], ["关注中", stats.data.following],
           ].map(([l, v]) => (
             <div key={String(l)} className="card p-2">
@@ -63,6 +66,12 @@ export default function Today() {
               <div className="font-mono text-[15px]">{String(v)}</div>
             </div>
           ))}
+        </div>
+      )}
+      {backfillUpdates > 0 && (
+        <div className="text-3xs text-ink-400 leading-relaxed">
+          历史补采（BACKFILL）{backfillUpdates} 条：今天才入库、但发布于更早时间的进展，
+          <b>不计入「今日实质进展」</b>，也不进今日情报主列表（发布与采集两个时间分开算）。
         </div>
       )}
 

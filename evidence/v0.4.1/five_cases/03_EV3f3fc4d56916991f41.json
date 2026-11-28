@@ -1,0 +1,810 @@
+{
+ "label": "科学研究（论文/数据集）",
+ "why_selected": "任务书指定：科学研究类，检验论文/预印本原始材料",
+ "event_id": "EV3f3fc4d56916991f41",
+ "event_type": "RESEARCH",
+ "title": "肠道微生物群在人类健康中的作用及菌群失调发展机制",
+ "articles_before": 2,
+ "sources_before": 2,
+ "before": {
+  "event": {
+   "event_id": "EV3f3fc4d56916991f41",
+   "title_zh": "肠道微生物群在人类健康中的作用及菌群失调发展机制",
+   "summary": "综述肠道微生物群的组成与功能，并分析菌群失调的机制、临床表现、诊断及预防。",
+   "event_type": "RESEARCH",
+   "primary_domain": "生命科学与医疗健康",
+   "event_status": "DEVELOPING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 2,
+   "independent_source_count": 2,
+   "material_update_count": 0,
+   "global_importance": 40.4
+  },
+  "articles": [
+   {
+    "article_id": 1975,
+    "title": "ANDIJON DAVLAT TIBBIYOT INSTITUTI ICHАK MIKROBIOTASINING INSON SALOMATLIGIDAGI O'RNI VA DISBIOZNING ",
+    "published_at": "2026-11-28 00:00:00.000000",
+    "source_identity": null,
+    "relation_type": "PRIMARY",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1988,
+    "title": "ANDIJON DAVLAT TIBBIYOT INSTITUTI ICHАK MIKROBIOTASINING INSON SALOMATLIGIDAGI O'RNI VA DISBIOZNING ",
+    "published_at": "2026-11-28 07:59:49.000000",
+    "source_identity": null,
+    "relation_type": "SUPPORTING",
+    "publisher": "DataCite"
+   }
+  ],
+  "claims": [],
+  "gaps": [],
+  "updates": [],
+  "counts": {
+   "articles": 2,
+   "distinct_identities": 0,
+   "claims": 0,
+   "gaps": 0,
+   "gaps_open": 0,
+   "material_updates": 0
+  }
+ },
+ "gaps_analyzed": {
+  "detected": 4,
+  "created": 4,
+  "updated": 0
+ },
+ "task_id": "RT02b34db24844928b37",
+ "run": {
+  "final_status": "COMPLETED",
+  "iterations": 1,
+  "queries": 5,
+  "pages": 3,
+  "articles": 3,
+  "evidence": 1,
+  "cost": 1.79,
+  "status_sequence": [
+   "PENDING",
+   "RUNNING",
+   "COMPLETED"
+  ],
+  "waited_s": 300
+ },
+ "detail": {
+  "queries": [
+   {
+    "query": "肠道微生物群 菌群失调",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 0
+   },
+   {
+    "query": "菌群失调 机制 诊断",
+    "language": "zh",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 2
+   },
+   {
+    "query": "gut microbiota",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 1
+   },
+   {
+    "query": "dysbiosis mechanism",
+    "language": "en",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 5
+   },
+   {
+    "query": "ichak disbiozi",
+    "language": "local",
+    "status": "DONE",
+    "results_count": 8,
+    "valid_results": 3
+   }
+  ],
+  "results": [
+   {
+    "title": "Mechanisms of intestinal dysbiosis: new insights into tuft ...",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11268228/",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "provider": "ddgs",
+    "quality_score": 0.787,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2422
+   },
+   {
+    "title": "Dysbiosis and the modern lifestyle: Mechanisms, health ...",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2949834125000443",
+    "domain": "sciencedirect.com",
+    "provider": "ddgs",
+    "quality_score": 0.787,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "IMPORTED",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK",
+    "article_id": 2423
+   },
+   {
+    "title": "Mechanisms and consequences of intestinal dysbiosis ...",
+    "url": "https://link.springer.com/article/10.1007/s00018-017-2509-x",
+    "domain": "link.springer.com",
+    "provider": "ddgs",
+    "quality_score": 0.787,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DONE",
+    "failure_reason": "01_DISCOVERED=OK; 02_QUERY_LINKED=OK; 03_PAGE_FETCHED=OK; 04_TEXT_EXTRACTED=OK; 05_PUBLISHED_AT=SKIP; 06_PUBLISHER=OK; 07_DEDUP_EXACT=OK; 08_IDENTITY=OK; 09_ANALYZED=OK; 10_RELEVANCE=OK; 11_NEW_INFO=OK; 13_EVIDENCE_LINKED=OK; 15_TIMELINE=OK; 14_GAP_UPDATED=SKIP; 16_SUMMARY=OK; 17_ALERT=FAILED",
+    "article_id": 2424
+   },
+   {
+    "title": "Gut Microbiota Dysbiosis: Pathogenesis, Diseases, Prevention ...",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12006732/",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "provider": "ddgs",
+    "quality_score": 0.787,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Mechanisms of inflammation-driven bacterial dysbiosis in the ...",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1933021922006183",
+    "domain": "sciencedirect.com",
+    "provider": "ddgs",
+    "quality_score": 0.787,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "公共图书馆艺术空间用户价值共创行为的影响机制与失效诊断",
+    "url": "https://doi.org/10.64216/3080-1516.26.04.103",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.77,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "水利工程施工进度滞后原因诊断与动态调整机制研究",
+    "url": "https://doi.org/10.37155/2972-435x-0401-32",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.77,
+    "decision": "ACCEPT",
+    "is_primary": 1,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Dysbiosis and the immune system - Nature Reviews Immunology",
+    "url": "https://www.nature.com/articles/nri.2017.7",
+    "domain": "nature.com",
+    "provider": "ddgs",
+    "quality_score": 0.588,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "O’N IKKI BARMOQLI ICHAK YARA KASALLIGIDA ICHAK SHILLIQ QAVATIDAGI MORFOLOGIK O’ZGARISHLAR",
+    "url": "https://doi.org/10.70413/yota-v01-i09-p1-001",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.588,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "深部开采断层煤柱耦合型冲击失稳机理与能量调控机制研究",
+    "url": "https://doi.org/10.69979/3060-8767.26.04.039",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.58,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "化工机械的故障诊断与控制",
+    "url": "https://doi.org/10.37155/2717-5197-0308-17",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.58,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "西医治疗中菌群调节改善过敏性鼻炎的机制研究",
+    "url": "https://doi.org/10.37155/2717-5669-0706-8",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.58,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Gut microbiota",
+    "url": "https://grokipedia.com/page/Gut_microbiota",
+    "domain": "grokipedia.com",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Ichak disbiozi",
+    "url": "https://pediatriya.uz/patients/faq/symbiosis",
+    "domain": "pediatriya.uz",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Disbioz nima? Disbioz belgilari nimalar? – MedAll.uz",
+    "url": "https://medall.uz/disbioz-nima-disbioz-belgilari-nimalar/",
+    "domain": "medall.uz",
+    "provider": "ddgs",
+    "quality_score": 0.567,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "ИЧАК МИКРОБИОТАСИНИНГ ДИСБИОЗИ ВА КАСАЛЛИКЛАР РИВОЖЛАНИШИ ...",
+    "url": "https://bsmi.uz/articles/ichak-mikrobiotasining-disbiozi-va-kasalliklar-rivozhlanishi-ўrtasidagi-munosabatlar/",
+    "domain": "bsmi.uz",
+    "provider": "ddgs",
+    "quality_score": 0.543,
+    "decision": "ACCEPT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "肠道菌群失调 - 丁香园用药助手",
+    "url": "https://drugs.dxy.cn/pc/clinicalDecision/Nz0Ef5cRMmepepmEAqT3rZP29kQ==?ky=消化",
+    "domain": "drugs.dxy.cn",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "菌群失调——病因、症状、诊断和治疗",
+    "url": "https://www.apollohospitals.com/zh-CN/diseases-and-conditions/dysbiosis",
+    "domain": "apollohospitals.com",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "肠道菌群失调如何判断？从症状到检查的全面解析 - 知乎",
+    "url": "https://zhuanlan.zhihu.com/p/1937106575266392048",
+    "domain": "zhuanlan.zhihu.com",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "肠道菌群失调的多因素分析：从饮食到环境的全面探讨 - 知乎",
+    "url": "https://zhuanlan.zhihu.com/p/1956322531242931599",
+    "domain": "zhuanlan.zhihu.com",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "肠道菌群失调症 - 百度百科",
+    "url": "https://baike.baidu.com/item/肠道菌群失调症/5241699",
+    "domain": "baike.baidu.com",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "什么是肠道菌群失调 | 百度健康·医学科普",
+    "url": "https://health.baidu.com/m/detail/ar_6969419531698159730",
+    "domain": "health.baidu.com",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Dysbiosis - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dysbiosis",
+    "domain": "en.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Chaqaloqlarda biosenoz va disbioz - Vikipediya",
+    "url": "https://uz.wikipedia.org/wiki/Chaqaloqlarda_biosenoz_va_disbioz",
+    "domain": "uz.wikipedia.org",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Kattalardagi ichak disbiyozi - kasallik belgilari ...",
+    "url": "https://med24.uz/uz/bolezn/disbakterioz-kishechnika-u-vzroslykh",
+    "domain": "med24.uz",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Chaqaloqlarda disbioz yohud me’da ichak tizimi buzilishi ...",
+    "url": "https://avitsenna.uz/disbioz-disbakretioz",
+    "domain": "avitsenna.uz",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Ichak disbakteriozi: sabablari, simptomlari, diagnostikasi va ...",
+    "url": "https://davo.uz/articles/ichak-disbakteriozi-sabablari-simptomlari-diagnostikasi-va-davolash-usullari-227",
+    "domain": "davo.uz",
+    "provider": "ddgs",
+    "quality_score": 0.508,
+    "decision": "SKIP",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "人体微生态失调 - 百度百科",
+    "url": "https://baike.baidu.com/item/人体微生态失调/10974137",
+    "domain": "baike.baidu.com",
+    "provider": "ddgs",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Gut Microbiota and Colorectal Cancer: Research Advances in Dysbiosis Characteristics and Key Molecular Mechanisms",
+    "url": "https://doi.org/10.12677/acm.2026.163877",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Gut Microbiota and Colorectal Cancer: Research Advances in Dysbiosis Characteristics and Key Molecular Mechanisms",
+    "url": "https://doi.org/10.12677/acm.2026.163877",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Research Progress on the Pathogenesis and Treatment of Intestinal Microbiota Dysbiosis in Type 2 Diabetes Mellitus",
+    "url": "https://doi.org/10.12677/acm.2025.1592713",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Research Progress on the Mechanism of Gut Microbiota-Metabolite Axis in Regulating Bone Metabolic Imbalance in Postmenopausal Osteoporosis",
+    "url": "https://doi.org/10.12677/tcm.2026.155292",
+    "domain": "doi.org",
+    "provider": "crossref",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Microbiome manipulation",
+    "url": "https://www.gov.uk/government/publications/microbiome-manipulation",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Non-tech summaries 2016: projects on gastrointestinal system",
+    "url": "https://www.gov.uk/government/publications/non-tech-summaries-2016-projects-on-gastrointestinal-system",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Non-tech summaries 2016: projects on gastrointestinal disorders",
+    "url": "https://www.gov.uk/government/publications/non-tech-summaries-2016-projects-on-gastrointestinal-disorders",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "Non-tech. summaries 2014: projects on the endocrine system",
+    "url": "https://www.gov.uk/government/publications/non-tech-summaries-2014-projects-on-the-endocrine-system",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "UK Position Paper on Microbiome-Based Medicinal Products (MBMPs)",
+    "url": "https://www.gov.uk/government/publications/uk-position-paper-on-microbiome-based-medicinal-products-mbmps",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "New review highlights untapped potential of the vaginal microbiome in women’s health",
+    "url": "https://www.gov.uk/government/news/new-review-highlights-untapped-potential-of-the-vaginal-microbiome-in-womens-health",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "COC watching brief: the tumour microenvironment",
+    "url": "https://www.gov.uk/government/publications/coc-watching-brief-the-tumour-microenvironment",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   },
+   {
+    "title": "COC watching brief: the tumour microenvironment",
+    "url": "https://www.gov.uk/government/publications/coc-watching-brief-the-tumour-microenvironment",
+    "domain": "gov.uk",
+    "provider": "official_site",
+    "quality_score": 0.0,
+    "decision": "REJECT",
+    "is_primary": 0,
+    "extraction_status": "DISCOVERED",
+    "failure_reason": null,
+    "article_id": null
+   }
+  ],
+  "evidence": [
+   {
+    "article_id": 2422,
+    "cls": "RELATED_MATERIAL",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "与事件相关但不提供新增可验证信息（未计入有效证据）",
+    "claim_id": null,
+    "snippet": ""
+   },
+   {
+    "article_id": 2424,
+    "cls": "NEW_FACT_EVIDENCE",
+    "is_independent": 0,
+    "judged_by": "AI",
+    "note": "摘要含机制与疾病关联结论，但无日期、全文和后续影响",
+    "claim_id": "701",
+    "snippet": "Oxidative stress, bacteriophages induction and the secretion of bacterial toxins"
+   }
+  ],
+  "budget": [
+   {
+    "kind": "AI",
+    "calls": 4,
+    "est": 0.95,
+    "act": 1.79,
+    "confirmed": 4,
+    "failed": 0
+   },
+   {
+    "kind": "FETCH",
+    "calls": 3,
+    "est": 0.0,
+    "act": 0.0,
+    "confirmed": 3,
+    "failed": 0
+   },
+   {
+    "kind": "SEARCH",
+    "calls": 5,
+    "est": 0.05,
+    "act": 0.0,
+    "confirmed": 0,
+    "failed": 0
+   }
+  ],
+  "articles": [
+   {
+    "article_id": 2422,
+    "title": "Mechanisms of intestinal dysbiosis: new insights into tuft ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR0976eb98db6d469a98",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2423,
+    "title": "Dysbiosis and the modern lifestyle: Mechanisms, health ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR5dc5afa5263bc14cc2",
+    "extraction_status": "ok"
+   },
+   {
+    "article_id": 2424,
+    "title": "Mechanisms and consequences of intestinal dysbiosis ...",
+    "published_at": null,
+    "published_at_source": "UNKNOWN",
+    "search_provider": "ddgs",
+    "search_result_id": "SR09393f3827357a1633",
+    "extraction_status": "ok"
+   }
+  ],
+  "state_events": [
+   {
+    "from_status": "PENDING",
+    "to_status": "RUNNING",
+    "actor": "scheduler",
+    "reason": "调度器认领"
+   },
+   {
+    "from_status": "RUNNING",
+    "to_status": "COMPLETED",
+    "actor": "system",
+    "reason": "完成全部轮次"
+   }
+  ]
+ },
+ "after": {
+  "event": {
+   "event_id": "EV3f3fc4d56916991f41",
+   "title_zh": "肠道微生物群在人类健康中的作用及菌群失调发展机制",
+   "summary": "综述肠道微生物群的组成与功能，并分析菌群失调的机制、临床表现、诊断及预防。",
+   "event_type": "RESEARCH",
+   "primary_domain": "生命科学与医疗健康",
+   "event_status": "DEVELOPING",
+   "occurred_at": null,
+   "occurred_precision": "UNKNOWN",
+   "article_count": 2,
+   "independent_source_count": 2,
+   "material_update_count": 1,
+   "global_importance": 41.9
+  },
+  "articles": [
+   {
+    "article_id": 1975,
+    "title": "ANDIJON DAVLAT TIBBIYOT INSTITUTI ICHАK MIKROBIOTASINING INSON SALOMATLIGIDAGI O'RNI VA DISBIOZNING ",
+    "published_at": "2026-11-28 00:00:00.000000",
+    "source_identity": null,
+    "relation_type": "PRIMARY",
+    "publisher": "Zenodo"
+   },
+   {
+    "article_id": 1988,
+    "title": "ANDIJON DAVLAT TIBBIYOT INSTITUTI ICHАK MIKROBIOTASINING INSON SALOMATLIGIDAGI O'RNI VA DISBIOZNING ",
+    "published_at": "2026-11-28 07:59:49.000000",
+    "source_identity": null,
+    "relation_type": "SUPPORTING",
+    "publisher": "DataCite"
+   }
+  ],
+  "claims": [
+   {
+    "id": 701,
+    "text": "菌群失调可由氧化应激等触发",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2424]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 702,
+    "text": "菌群失调与IBD、肥胖、2型糖尿病相关",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2424]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 703,
+    "text": "机制常不明确且多因素级联",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2424]",
+    "contradict_article_ids": "[]"
+   },
+   {
+    "id": 704,
+    "text": "菌群组成受饮食药物免疫影响",
+    "status": "SOURCE_CLAIM",
+    "support_article_ids": "[2424]",
+    "contradict_article_ids": "[]"
+   }
+  ],
+  "gaps": [
+   {
+    "gap_id": "GP7ecb1d3c5f1dbfba6e",
+    "gap_type": "MISSING_DATE",
+    "description": "事件发生时间未知（原文未给出可核实日期）",
+    "status": "OPEN",
+    "priority": 2
+   },
+   {
+    "gap_id": "GPc7b2ab4f79c65a62f9",
+    "gap_type": "MISSING_FOLLOWUP",
+    "description": "事件尚无记录到的实质后续进展",
+    "status": "OPEN",
+    "priority": 3
+   },
+   {
+    "gap_id": "GPeef79f032df2669bb5",
+    "gap_type": "MISSING_IMPACT_EVIDENCE",
+    "description": "尚未见到已发生的实际影响证据",
+    "status": "OPEN",
+    "priority": 4
+   },
+   {
+    "gap_id": "GPfca8ab7367a886c1c5",
+    "gap_type": "MISSING_DOCUMENT",
+    "description": "缺少可下载的原始文件（PDF/报告/数据集）",
+    "status": "OPEN",
+    "priority": 4
+   }
+  ],
+  "updates": [
+   {
+    "id": 20,
+    "update_type": "NEW_EVIDENCE",
+    "is_material": 1,
+    "is_backfill": 0,
+    "title": "菌群失调可由氧化应激等触发",
+    "content": "菌群失调可由氧化应激等触发",
+    "created_at": "2026-11-28 12:45:30.867629"
+   }
+  ],
+  "counts": {
+   "articles": 2,
+   "distinct_identities": 0,
+   "claims": 4,
+   "gaps": 4,
+   "gaps_open": 4,
+   "material_updates": 1
+  }
+ },
+ "delta": {
+  "articles": 0,
+  "distinct_identities": 0,
+  "claims": 4,
+  "gaps": 4,
+  "gaps_open": 4,
+  "material_updates": 1
+ },
+ "effective_evidence": 1,
+ "effective_classes": [
+  "NEW_FACT_EVIDENCE"
+ ]
+}

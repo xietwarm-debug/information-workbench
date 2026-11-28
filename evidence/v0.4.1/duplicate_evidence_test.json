@@ -1,0 +1,42 @@
+{
+ "article_id": 2385,
+ "event_id": "EV6552050fcb3cb3208c",
+ "url": "https://ctcinstitute.com/articles/pentagon-acme-ai-automated-classification-pilot-guide",
+ "task_id": "RTfb7b01963150201095",
+ "before": {
+  "claims": 0,
+  "updates": 0,
+  "evidence": 0
+ },
+ "started": "2026-11-28T12:26:38.875817+00:00",
+ "final_status": "COMPLETED",
+ "waited_s": 570,
+ "after": {
+  "claims": 0,
+  "updates": 0,
+  "evidence": 2
+ },
+ "result_states": {
+  "DISCOVERED": 38,
+  "DUPLICATE": 2,
+  "FETCH_FAILED": 1
+ },
+ "evidence_rows": [
+  {
+   "article_id": 834,
+   "cls": "DUPLICATE_EVIDENCE",
+   "is_independent": 0,
+   "note": "与已有文章 canonical_url 相同，不计为新增证据"
+  },
+  {
+   "article_id": 834,
+   "cls": "DUPLICATE_EVIDENCE",
+   "is_independent": 0,
+   "note": "与已有文章 canonical_url 相同，不计为新增证据"
+  }
+ ],
+ "no_false_progress": true,
+ "duplicate_detected": true,
+ "no_new_fact_evidence": true,
+ "passed": true
+}

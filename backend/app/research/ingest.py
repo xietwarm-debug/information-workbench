@@ -45,6 +45,26 @@ def existing_article(url: str) -> int | None:
         con.close()
 
 
+def _backfill_provenance(aid: int, *, task_id: str | None, query_id: str | None,
+                         provider: str | None, result_id: str | None) -> None:
+    """已有文章缺溯源时补写（只填空值，不覆盖、不编造）"""
+    try:
+        with session_scope() as s:
+            a = s.get(Article, aid)
+            if a is None:
+                return
+            if not a.search_task_id and task_id:
+                a.search_task_id = task_id
+            if not a.search_query_id and query_id:
+                a.search_query_id = query_id
+            if not a.search_provider and provider:
+                a.search_provider = provider
+            if not getattr(a, "search_result_id", None) and result_id:
+                a.search_result_id = result_id
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def detect_language(text: str) -> tuple[str, float]:
     """极简语言识别（复用项目的 stopwords 思路，够用于分流）"""
     t = (text or "")[:1200]
@@ -68,11 +88,16 @@ def ingest_result(*, url: str, title: str | None, text: str | None, publisher: s
                   provider: str | None, reason: str, target_event_id: str | None,
                   gap_id: str | None, method: str = "EVENT_SEARCH",
                   source_identity: str | None = None,
-                  identity_kind: str | None = None) -> dict:
+                  identity_kind: str | None = None,
+                  search_result_id: str | None = None,
+                  published_at_source: str | None = None,
+                  published_at_note: str | None = None) -> dict:
     """把一条搜索材料写入 articles（幂等：同 canonical_url 只入一次）"""
     canon = canonicalize(url)
     aid = existing_article(url)
     if aid:
+        _backfill_provenance(aid, task_id=task_id, query_id=query_id,
+                             provider=provider, result_id=search_result_id)
         return {"ok": True, "duplicate": True, "article_id": aid}
     body = (text or "").strip()
     if len(body) < 200:
@@ -104,6 +129,10 @@ def ingest_result(*, url: str, title: str | None, text: str | None, publisher: s
             search_provider=provider, acquisition_reason=reason[:300],
             target_event_id=target_event_id, evidence_gap_id=gap_id,
             search_discovered_at=now,
+            search_result_id=search_result_id,
+            published_at_source=published_at_source,
+            published_at_note=published_at_note,
+            acquisition_pipeline_state="INGESTED",
             source_identity=source_identity, source_identity_kind=identity_kind,
             source_metadata={"search_domain": dom, "search_publisher": publisher},
         )

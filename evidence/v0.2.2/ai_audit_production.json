@@ -1,18 +1,18 @@
 {
  "label": "production",
- "audited_at": "2026-11-28T03:56:47.129016+00:00",
+ "audited_at": "2026-11-28T04:09:13.018810+00:00",
  "n": 64,
- "pass": 61,
- "warn": 0,
+ "pass": 60,
+ "warn": 1,
  "fail": 3,
- "pass_rate_pct": 95.3,
+ "pass_rate_pct": 93.8,
  "numeric_fabrication_articles": 0,
  "quote_grounding": {
-  "quotes": 54,
-  "verbatim": 51
+  "quotes": 72,
+  "verbatim": 69
  },
  "articles_with_suspect_small_ints": 0,
- "l3_articles": 18,
+ "l3_articles": 24,
  "items": [
   {
    "article_id": 56,
@@ -222,6 +222,88 @@
    "verdict": "PASS"
   },
   {
+   "article_id": 203,
+   "ai_level": 3,
+   "tier": "C",
+   "kind": "ROUTINE",
+   "body_chars": 1666,
+   "issues": [],
+   "suspects": [],
+   "checks": {
+    "title_zh": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "summary_zh": {
+     "generated": 3,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_1": {
+     "generated": 6,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_2": {
+     "generated": 4,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_3": {
+     "generated": 4,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 204,
+   "ai_level": 3,
+   "tier": "B",
+   "kind": "ROUTINE",
+   "body_chars": 2150,
+   "issues": [],
+   "suspects": [],
+   "checks": {
+    "title_zh": {
+     "generated": 0,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "summary_zh": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_1": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_2": {
+     "generated": 0,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_3": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
    "article_id": 235,
    "ai_level": 3,
    "tier": "A",
@@ -334,6 +416,47 @@
     },
     "fact_3": {
      "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 253,
+   "ai_level": 3,
+   "tier": "A",
+   "kind": "POLICY",
+   "body_chars": 814,
+   "issues": [],
+   "suspects": [],
+   "checks": {
+    "title_zh": {
+     "generated": 0,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "summary_zh": {
+     "generated": 3,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_1": {
+     "generated": 3,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_2": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_3": {
+     "generated": 3,
      "unmatched": [],
      "suspect_small_ints": []
     },
@@ -593,6 +716,90 @@
    "verdict": "PASS"
   },
   {
+   "article_id": 638,
+   "ai_level": 3,
+   "tier": "A",
+   "kind": "POLICY",
+   "body_chars": 3355,
+   "issues": [],
+   "suspects": [],
+   "checks": {
+    "title_zh": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "summary_zh": {
+     "generated": 2,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_1": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_2": {
+     "generated": 3,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_3": {
+     "generated": 3,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 649,
+   "ai_level": 3,
+   "tier": "D",
+   "kind": "ROUTINE",
+   "body_chars": 957,
+   "issues": [
+    "L3 缺少 why_matters"
+   ],
+   "suspects": [],
+   "checks": {
+    "title_zh": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "summary_zh": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_1": {
+     "generated": 2,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_2": {
+     "generated": 8,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_3": {
+     "generated": 4,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "WARN"
+  },
+  {
    "article_id": 798,
    "ai_level": 3,
    "tier": "B",
@@ -759,6 +966,47 @@
    "verdict": "PASS"
   },
   {
+   "article_id": 1462,
+   "ai_level": 3,
+   "tier": "U",
+   "kind": "ECON_DATA",
+   "body_chars": 712,
+   "issues": [],
+   "suspects": [],
+   "checks": {
+    "title_zh": {
+     "generated": 1,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "summary_zh": {
+     "generated": 0,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_1": {
+     "generated": 5,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_2": {
+     "generated": 0,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "fact_3": {
+     "generated": 0,
+     "unmatched": [],
+     "suspect_small_ints": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
    "article_id": 62,
    "ai_level": 2,
    "tier": "B",
@@ -912,93 +1160,6 @@
     },
     "fact_3": {
      "generated": 2,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "quotes": {
-     "total": 0,
-     "verbatim_found": 0
-    }
-   },
-   "verdict": "PASS"
-  },
-  {
-   "article_id": 203,
-   "ai_level": 2,
-   "tier": "A",
-   "kind": "ROUTINE",
-   "body_chars": 1666,
-   "issues": [],
-   "suspects": [],
-   "checks": {
-    "title_zh": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "summary_zh": {
-     "generated": 2,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_1": {
-     "generated": 7,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_2": {
-     "generated": 4,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_3": {
-     "generated": 5,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "quotes": {
-     "total": 0,
-     "verbatim_found": 0
-    }
-   },
-   "verdict": "PASS"
-  },
-  {
-   "article_id": 204,
-   "ai_level": 2,
-   "tier": "A",
-   "kind": "POLICY",
-   "body_chars": 2150,
-   "issues": [],
-   "suspects": [],
-   "checks": {
-    "title_zh": {
-     "generated": 0,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "summary_zh": {
-     "generated": 2,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_1": {
-     "generated": 0,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_2": {
-     "generated": 0,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_3": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_4": {
-     "generated": 1,
      "unmatched": [],
      "suspect_small_ints": []
     },
@@ -1420,47 +1581,6 @@
    "verdict": "PASS"
   },
   {
-   "article_id": 253,
-   "ai_level": 2,
-   "tier": "A",
-   "kind": "POLICY",
-   "body_chars": 814,
-   "issues": [],
-   "suspects": [],
-   "checks": {
-    "title_zh": {
-     "generated": 0,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "summary_zh": {
-     "generated": 4,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_1": {
-     "generated": 3,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_2": {
-     "generated": 3,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_3": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "quotes": {
-     "total": 0,
-     "verbatim_found": 0
-    }
-   },
-   "verdict": "PASS"
-  },
-  {
    "article_id": 269,
    "ai_level": 2,
    "tier": "A",
@@ -1737,88 +1857,6 @@
     },
     "fact_3": {
      "generated": 0,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "quotes": {
-     "total": 0,
-     "verbatim_found": 0
-    }
-   },
-   "verdict": "PASS"
-  },
-  {
-   "article_id": 638,
-   "ai_level": 2,
-   "tier": "A",
-   "kind": "POLICY",
-   "body_chars": 3355,
-   "issues": [],
-   "suspects": [],
-   "checks": {
-    "title_zh": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "summary_zh": {
-     "generated": 2,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_1": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_2": {
-     "generated": 2,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_3": {
-     "generated": 3,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "quotes": {
-     "total": 0,
-     "verbatim_found": 0
-    }
-   },
-   "verdict": "PASS"
-  },
-  {
-   "article_id": 649,
-   "ai_level": 2,
-   "tier": "A",
-   "kind": "ROUTINE",
-   "body_chars": 957,
-   "issues": [],
-   "suspects": [],
-   "checks": {
-    "title_zh": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "summary_zh": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_1": {
-     "generated": 2,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_2": {
-     "generated": 9,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_3": {
-     "generated": 4,
      "unmatched": [],
      "suspect_small_ints": []
     },
@@ -2557,47 +2595,6 @@
     },
     "fact_2": {
      "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_3": {
-     "generated": 0,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "quotes": {
-     "total": 0,
-     "verbatim_found": 0
-    }
-   },
-   "verdict": "PASS"
-  },
-  {
-   "article_id": 1462,
-   "ai_level": 2,
-   "tier": "A",
-   "kind": "OTHER",
-   "body_chars": 712,
-   "issues": [],
-   "suspects": [],
-   "checks": {
-    "title_zh": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "summary_zh": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_1": {
-     "generated": 1,
-     "unmatched": [],
-     "suspect_small_ints": []
-    },
-    "fact_2": {
-     "generated": 4,
      "unmatched": [],
      "suspect_small_ints": []
     },

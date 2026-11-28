@@ -215,7 +215,7 @@ def _run_stage(article_id: int, stage: int, cfg: dict, *, force: bool) -> dict:
     try:
         r = chat_json("classify" if stage == STAGE_BASIC else "score", system, user,
                       article_id=article_id, model=model,
-                      max_tokens=1500 if stage == STAGE_BASIC else 2200, stage=stage)
+                      max_tokens=1800 if stage == STAGE_BASIC else 3500, stage=stage)
     except (AiNotConfigured, AiBudgetExceeded) as e:
         _set_stage(article_id, stage, status="PENDING", error=redact(str(e))[:400])
         return {"ok": False, "fatal": True,

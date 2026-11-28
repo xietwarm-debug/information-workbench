@@ -76,7 +76,7 @@ class Settings:
     ai_daily_cost_limit_usd: float = _f("IW_AI_DAILY_COST_LIMIT_USD", 2.0)
     ai_daily_credit_limit: float = 500.0   # 反代 credit 日上限（真实成本口径）
     ai_max_input_chars: int = _i("IW_AI_MAX_INPUT_CHARS", 6000)
-    ai_max_output_tokens: int = 4096        # 单次输出上限（推理模型需要更大）
+    ai_max_output_tokens: int = 6000        # 单次输出上限（推理模型需要更大）
     ai_json_mode: str = "auto"             # auto/on/off：是否发送 response_format=json_object
     ai_retries: int = _i("IW_AI_RETRIES", 2)
     ai_input_price_per_mtok: float = _f("IW_AI_PRICE_IN", 0.15)

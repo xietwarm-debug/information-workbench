@@ -205,6 +205,19 @@ class Article(Base):
     primary_domain: Mapped[str | None] = mapped_column(String(60), index=True)
     secondary_domains: Mapped[str | None] = mapped_column(String(300))
     source_metadata: Mapped[dict | None] = mapped_column(JSON)
+    # ---- v0.4：发现溯源（主动搜索导入的文章必须能追溯来源与原因）
+    discovery_method: Mapped[str | None] = mapped_column(String(24), default="SUBSCRIPTION")
+    search_task_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    search_query_id: Mapped[str | None] = mapped_column(String(32))
+    search_provider: Mapped[str | None] = mapped_column(String(40))
+    original_source_id: Mapped[str | None] = mapped_column(String(64))
+    acquisition_reason: Mapped[str | None] = mapped_column(String(300))
+    target_event_id: Mapped[str | None] = mapped_column(String(24), index=True)
+    evidence_gap_id: Mapped[str | None] = mapped_column(String(32))
+    search_discovered_at: Mapped[datetime | None] = mapped_column(DateTime)
+    # ---- v0.4：证据独立性（同一原始材料只算一个独立来源）
+    source_identity: Mapped[str | None] = mapped_column(String(64), index=True)
+    source_identity_kind: Mapped[str | None] = mapped_column(String(24))
     extraction_status: Mapped[str] = mapped_column(String(20), default="PENDING")
     # ok / partial / failed / skipped
     processing_status: Mapped[str] = mapped_column(String(20), default="NEW")
@@ -482,3 +495,6 @@ class ImportMeta(Base):
 
 # v0.3 事件模型（导入以注册到 Base.metadata）
 from . import event_models  # noqa: E402,F401
+
+# v0.4 主动研究模型（导入以注册到 Base.metadata）
+from . import research_models  # noqa: E402,F401

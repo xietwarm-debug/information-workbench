@@ -1,0 +1,183 @@
+{
+ "started_at": "2026-11-28T08:08:29.171066+00:00",
+ "mode": "QUICK/1 round",
+ "workers": 2,
+ "items": [
+  {
+   "event_id": "EV02c5133868b14bda1a",
+   "title": "英国政府回应CMA土木工程市场研究建议",
+   "domain": "工程、制造与基础设施",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 8,
+   "task_id": "RT30bc6d2bbecf7a7180",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 0,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.09,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 8
+   }
+  },
+  {
+   "event_id": "EV7f91a610e60f2c8688",
+   "title": "部分路由：面向资源高效智能体工作流的轨迹调优委派",
+   "domain": "信息技术与人工智能",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 7,
+   "task_id": "RT09d0aac477708ee38e",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.55,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 7
+   }
+  },
+  {
+   "event_id": "EV5298d81f5e5d3abfc8",
+   "title": "NIST发布万枚全标注指纹数据集与开源质量评估软件OpenLQM",
+   "domain": "信息技术与人工智能",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 7,
+   "task_id": "RTdb63649f9d1446f163",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.77,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 5,
+    "PARTIALLY_RESOLVED": 2
+   }
+  },
+  {
+   "event_id": "EVfc4ccf0a1716bd69b5",
+   "title": "英国就RTFO扩围至新型开发燃料及低碳燃料政策征求意见",
+   "domain": "能源、资源与生态环境",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 7,
+   "task_id": "RT2b2428e4eeb331bb14",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 0,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.44,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 7
+   }
+  },
+  {
+   "event_id": "EVfb6fcc1fdf817093d1",
+   "title": "英国FCA推出全球首个AI Spotlight Observatory平台",
+   "domain": "信息技术与人工智能",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 7,
+   "task_id": "RTc58472d0c940acc586",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.33,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 7
+   }
+  },
+  {
+   "event_id": "EVcfd74676e73dc2f7e2",
+   "title": "雅可比空间中的柏拉图表示假说：视觉与语言模型近似旋转一致",
+   "domain": "信息技术与人工智能",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 7,
+   "task_id": "RT3104cfede359ec7f3c",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.63,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 7
+   }
+  },
+  {
+   "event_id": "EVfca0072944704ff783",
+   "title": "Nemotron 3.5 Parse 开放数据、微调与推理加速",
+   "domain": "信息技术与人工智能",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 8,
+   "task_id": "RT0ef5d6c86711c991f2",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.36,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 8
+   }
+  },
+  {
+   "event_id": "EV756d162c5065d0a96c",
+   "title": "法国Qualiopi质量框架33项指标生效",
+   "domain": "政治、政策与法律",
+   "articles_before": 1,
+   "sources_before": 1,
+   "gaps_detected": 7,
+   "task_id": "RT28832b9cb5437e7934",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 2,
+   "plan_source": "AI",
+   "cost": 0.61,
+   "status": "COMPLETED",
+   "gap_status_after": {
+    "OPEN": 5,
+    "PARTIALLY_RESOLVED": 2
+   }
+  }
+ ],
+ "totals": {
+  "events": 8,
+  "events_completed": 8,
+  "events_with_results": 8,
+  "events_with_evidence": 5,
+  "queries": 40,
+  "results": 320,
+  "fetched": 24,
+  "imported": 10,
+  "evidence": 6,
+  "gaps_detected": 58,
+  "credits": 3.78,
+  "elapsed_s": 448.2
+ }
+}

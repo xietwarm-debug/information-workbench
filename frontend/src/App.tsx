@@ -5,6 +5,9 @@ import Today from "./pages/Today";
 import TodayIntel from "./pages/TodayIntel";
 import EventCenter from "./pages/EventCenter";
 import EventDetail from "./pages/EventDetail";
+import Research from "./pages/Research";
+import ResearchTask from "./pages/ResearchTask";
+import SourceCandidates from "./pages/SourceCandidates";
 import Watch from "./pages/Watch";
 import Latest from "./pages/Latest";
 import Topics from "./pages/Topics";
@@ -18,6 +21,7 @@ import { Health, HomeData } from "./types";
 const NAV = [
   { to: "/", label: "今日情报", icon: "◉" },
   { to: "/events", label: "事件中心", icon: "◈" },
+  { to: "/research", label: "主动研究", icon: "◐" },
   { to: "/latest", label: "最新信息", icon: "▤" },
   { to: "/watch", label: "关注与研究", icon: "◍" },
   { to: "/sources", label: "信源库", icon: "▦" },
@@ -140,6 +144,9 @@ export default function App() {
             <Route path="/home" element={<Today />} />
             <Route path="/events" element={<EventCenter />} />
             <Route path="/events/:id" element={<EventDetail />} />
+            <Route path="/research" element={<Research />} />
+            <Route path="/research/task/:id" element={<ResearchTask />} />
+            <Route path="/sources/candidates" element={<SourceCandidates />} />
             <Route path="/watch" element={<Watch />} />
             <Route path="/latest" element={<Latest />} />
             <Route path="/article/:id" element={<ArticleDeepLink />} />

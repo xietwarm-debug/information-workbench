@@ -1,0 +1,11 @@
+{
+ "experiment": "C",
+ "research_articles": 4,
+ "linked_to_target": 1,
+ "linked_elsewhere": 0,
+ "not_linked": 3,
+ "forced_rate": 0.25,
+ "baseline_link_rate_subscription": 0.545,
+ "note": "判定逻辑：只有证据判断 relation==SAME_EVENT 才挂到目标事件；目标事件 ID 仅作为上下文传给判定，不作为结论",
+ "generated_at": "2026-11-28T07:38:49.182382+00:00"
+}

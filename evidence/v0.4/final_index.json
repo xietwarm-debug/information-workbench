@@ -1,0 +1,179 @@
+{
+ "generated_at": "2026-11-28T08:08:19.778516+00:00",
+ "db": {
+  "articles": 1934,
+  "discovered_articles": 55,
+  "events": 993,
+  "claims": 124,
+  "tasks": 65,
+  "tasks_completed": 35,
+  "queries": 211,
+  "results": 1573,
+  "accepted": 627,
+  "fetched_ok": 74,
+  "candidates": 0,
+  "cand_verified": 0
+ },
+ "batch_totals": {
+  "events": 6,
+  "events_completed": 6,
+  "events_with_results": 6,
+  "events_with_evidence": 0,
+  "queries": 30,
+  "results": 240,
+  "fetched": 15,
+  "imported": 9,
+  "evidence": 0,
+  "gaps_detected": 43,
+  "credits": 0,
+  "elapsed_s": 265.2
+ },
+ "gaps": {
+  "total": 254,
+  "by_type": {
+   "MISSING_ACTOR_RESPONSE": 18,
+   "MISSING_DATE": 35,
+   "MISSING_DETAIL": 24,
+   "MISSING_DOCUMENT": 38,
+   "MISSING_FOLLOWUP": 38,
+   "MISSING_IMPACT_EVIDENCE": 38,
+   "MISSING_INDEPENDENT_EVIDENCE": 27,
+   "UNCERTAIN_STATUS": 36
+  },
+  "by_status": {
+   "OPEN": 250,
+   "PARTIALLY_RESOLVED": 4
+  },
+  "resolved": 0,
+  "partial": 4,
+  "solvable_denominator": 254,
+  "resolution_rate": 0.016
+ },
+ "usage": {
+  "tasks": 65,
+  "tasks_completed": 35,
+  "search_results": 1573,
+  "accepted_results": 627,
+  "accepted_rate": 0.399,
+  "imported_articles": 55,
+  "evidence_discoveries": 6,
+  "independent_evidence": 1,
+  "gaps_total": 254,
+  "gaps_resolved": 0,
+  "gaps_partial": 4,
+  "gap_by_status": {
+   "OPEN": 250,
+   "PARTIALLY_RESOLVED": 4
+  },
+  "gap_resolution_rate": 0.016,
+  "candidates_total": 0,
+  "candidates_by_status": {},
+  "search_credits_spent": 5.51,
+  "credits_per_evidence": 0.918,
+  "generated_at": "2026-11-28T08:08:19.772013+00:00"
+ },
+ "usage_7d": {
+  "days": 7,
+  "by_kind": {
+   "FETCH": {
+    "kind": "FETCH",
+    "n": 101,
+    "usd": 0.0,
+    "credits": 0.0,
+    "ok_n": 74
+   },
+   "SEARCH": {
+    "kind": "SEARCH",
+    "n": 209,
+    "usd": 0.0,
+    "credits": 0.0,
+    "ok_n": 199
+   }
+  },
+  "tasks": {
+   "n": 65,
+   "credits": 5.51,
+   "articles": 52,
+   "evidence": 5,
+   "queries": 191,
+   "pages": 97
+  },
+  "credits_per_evidence": 1.102,
+  "credits_per_article": 0.106,
+  "pages_per_task": 1.49
+ },
+ "expA": {
+  "bcubed_precision": 0.9612,
+  "bcubed_recall": 0.9139,
+  "bcubed_f1": 0.937,
+  "pairwise_precision": 0.2353,
+  "pairwise_recall": 0.0247,
+  "pairwise_f1": 0.0447,
+  "wrong_merges_total": 13,
+  "update_detection": 0.0185,
+  "same_event_or_update": 0.0432,
+  "events_multi_article": 17,
+  "events_multi_source": 2,
+  "events_multi_article_single_source": 15
+ },
+ "expC": {
+  "experiment": "C",
+  "research_articles": 4,
+  "linked_to_target": 1,
+  "linked_elsewhere": 0,
+  "not_linked": 3,
+  "forced_rate": 0.25,
+  "baseline_link_rate_subscription": 0.545,
+  "note": "判定逻辑：只有证据判断 relation==SAME_EVENT 才挂到目标事件；目标事件 ID 仅作为上下文传给判定，不作为结论",
+  "generated_at": "2026-11-28T07:38:49.182382+00:00"
+ },
+ "providers_probe": {
+  "usable_providers_without_credentials": [
+   "ddgs",
+   "bing_html",
+   "crossref",
+   "official_site"
+  ],
+  "usable_official_sources": [
+   "official_site::govuk",
+   "official_site::federalregister"
+  ],
+  "usable_raw_endpoints": [
+   "bing_html",
+   "bing_rss",
+   "govuk_search_all",
+   "govuk_search_api",
+   "arxiv_api",
+   "federalregister",
+   "jina_reader"
+  ],
+  "http200_but_no_results": [
+   "searx_be",
+   "searx_baresearch",
+   "arxiv_list"
+  ],
+  "blocked_or_failed": [
+   {
+    "name": "duckduckgo_html",
+    "http_status": 0,
+    "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+   },
+   {
+    "name": "duckduckgo_lite",
+    "http_status": 0,
+    "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+   },
+   {
+    "name": "searx_tiekoetter",
+    "http_status": 429,
+    "error": "HTTP 429 Too Many Requests"
+   }
+  ],
+  "flaky_notes": [
+   "本机网络对境外搜索站点极不稳定：同一端点不同时刻会分别出现超时/连接被拒/反爬校验页/正常响应（DDG、SearXNG 公共实例、r.jina.ai、arXiv 均如此）。",
+   "ddgs 包已安装，运转时能拿到 2-8 条真实结果（3-14 秒），失败时抛 DDGSException(No results found) 或 TimeoutException。",
+   "so360 用移动 UA 可解析出 8 条真实中文结果（约 1 秒）；连续多次请求后返回反爬页（HTTP 200、零结果），冷却数十分钟后可能恢复。"
+  ],
+  "conclusion": "无凭据下真正能稳定拿到结构化结果的是：官方站点公开检索端点（gov.uk API / federalregister API / arXiv Atom；EU Cellar SPARQL 时好时坏）、Crossref；通用网页搜索只能靠 ddgs（间歇可用）与 360（中文，间歇可用）；Bing HTML/RSS 能解析但结果被降级成与查询无关的内容，site: 不生效；DuckDuckGo 直连、SearXNG 公共实例（反爬校验页）、r.jina.ai（时好时坏）在本机网络下不可依赖。"
+ }
+}

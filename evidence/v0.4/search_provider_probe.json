@@ -1,0 +1,681 @@
+{
+  "version": "v0.4",
+  "generated_at": "2026-11-28T08:03:00+00:00",
+  "probe_query": "EU AI Act implementation timeline official",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "ua_browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "network_egress": "本机直连（无代理、无 VPN）",
+    "ddgs": {
+      "installed": true,
+      "version": "9.16.1"
+    },
+    "env_keys": {
+      "IW_SEARXNG_URL": "unset",
+      "IW_BRAVE_API_KEY": "unset",
+      "BRAVE_API_KEY": "unset",
+      "IW_TAVILY_API_KEY": "unset",
+      "TAVILY_API_KEY": "unset",
+      "IW_EXA_API_KEY": "unset",
+      "EXA_API_KEY": "unset",
+      "IW_SERPER_API_KEY": "unset",
+      "SERPER_API_KEY": "unset"
+    },
+    "keyed_providers_http_requests_when_unavailable": 0
+  },
+  "summary": {
+    "usable_providers_without_credentials": [
+      "ddgs",
+      "bing_html",
+      "crossref",
+      "official_site"
+    ],
+    "usable_official_sources": [
+      "official_site::govuk",
+      "official_site::federalregister"
+    ],
+    "usable_raw_endpoints": [
+      "bing_html",
+      "bing_rss",
+      "govuk_search_all",
+      "govuk_search_api",
+      "arxiv_api",
+      "federalregister",
+      "jina_reader"
+    ],
+    "http200_but_no_results": [
+      "searx_be",
+      "searx_baresearch",
+      "arxiv_list"
+    ],
+    "blocked_or_failed": [
+      {
+        "name": "duckduckgo_html",
+        "http_status": 0,
+        "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      },
+      {
+        "name": "duckduckgo_lite",
+        "http_status": 0,
+        "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+      },
+      {
+        "name": "searx_tiekoetter",
+        "http_status": 429,
+        "error": "HTTP 429 Too Many Requests"
+      }
+    ],
+    "flaky_notes": [
+      "本机网络对境外搜索站点极不稳定：同一端点不同时刻会分别出现超时/连接被拒/反爬校验页/正常响应（DDG、SearXNG 公共实例、r.jina.ai、arXiv 均如此）。",
+      "ddgs 包已安装，运转时能拿到 2-8 条真实结果（3-14 秒），失败时抛 DDGSException(No results found) 或 TimeoutException。",
+      "so360 用移动 UA 可解析出 8 条真实中文结果（约 1 秒）；连续多次请求后返回反爬页（HTTP 200、零结果），冷却数十分钟后可能恢复。"
+    ],
+    "conclusion": "无凭据下真正能稳定拿到结构化结果的是：官方站点公开检索端点（gov.uk API / federalregister API / arXiv Atom；EU Cellar SPARQL 时好时坏）、Crossref；通用网页搜索只能靠 ddgs（间歇可用）与 360（中文，间歇可用）；Bing HTML/RSS 能解析但结果被降级成与查询无关的内容，site: 不生效；DuckDuckGo 直连、SearXNG 公共实例（反爬校验页）、r.jina.ai（时好时坏）在本机网络下不可依赖。"
+  },
+  "results": [
+    {
+      "name": "duckduckgo_html",
+      "kind": "raw_endpoint",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 10070,
+      "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
+      "sample_hit": null,
+      "endpoint": "https://duckduckgo.com/html/?q=EU%20AI%20Act%20implementation%20timeline%20official",
+      "notes": "DuckDuckGo HTML 端点；DNS=67.228.102.32"
+    },
+    {
+      "name": "duckduckgo_lite",
+      "kind": "raw_endpoint",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 10089,
+      "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
+      "sample_hit": null,
+      "endpoint": "https://lite.duckduckgo.com/lite/?q=EU%20AI%20Act%20implementation%20timeline%20official",
+      "notes": "DuckDuckGo Lite 端点；DNS=108.160.166.61"
+    },
+    {
+      "name": "bing_html",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 10,
+      "latency_ms": 314,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://www.bing.com/search?q=EU%20AI%20Act%20implementation%20timeline%20official",
+      "notes": "Bing HTML 端点；HTML 计数标记 class=\"b_algo\" x10（近似值）；DNS=202.89.233.100"
+    },
+    {
+      "name": "bing_rss",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 10,
+      "latency_ms": 249,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://www.bing.com/search?format=rss&q=EU%20AI%20Act%20implementation%20timeline%20official",
+      "notes": "Bing RSS 端点；DNS=202.89.233.100"
+    },
+    {
+      "name": "searx_be",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 0,
+      "latency_ms": 715,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://searx.be/search?q=EU%20AI%20Act%20implementation%20timeline%20official&format=json",
+      "notes": "SearXNG 公共实例 searx.be；返回的是反爬/人机校验页（HTTP 200 但无结果）；DNS=128.242.240.117"
+    },
+    {
+      "name": "searx_tiekoetter",
+      "kind": "raw_endpoint",
+      "available_without_key": false,
+      "http_status": 429,
+      "results_count": 0,
+      "latency_ms": 1077,
+      "error": "HTTP 429 Too Many Requests",
+      "sample_hit": null,
+      "endpoint": "https://searx.tiekoetter.com/search?q=EU%20AI%20Act%20implementation%20timeline%20official&format=json",
+      "notes": "SearXNG 公共实例 searx.tiekoetter.com；DNS=108.160.165.212"
+    },
+    {
+      "name": "searx_baresearch",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 0,
+      "latency_ms": 667,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://baresearch.org/search?q=EU%20AI%20Act%20implementation%20timeline%20official&format=json",
+      "notes": "SearXNG 公共实例 baresearch.org；返回的是反爬/人机校验页（HTTP 200 但无结果）；DNS=128.242.245.93"
+    },
+    {
+      "name": "govuk_search_all",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 44,
+      "latency_ms": 142,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://www.gov.uk/search/all?keywords=AI+safety",
+      "notes": "gov.uk 站内检索 HTML；HTML 计数标记 gem-c-document-list__item x44（近似值）；DNS=146.75.44.144"
+    },
+    {
+      "name": "govuk_search_api",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 137,
+      "error": null,
+      "sample_hit": {
+        "title": "AI Safety Summit 2023",
+        "url": "/government/topical-events/ai-safety-summit-2023",
+        "total": 62474
+      },
+      "endpoint": "https://www.gov.uk/api/search.json?q=AI+safety&count=5",
+      "notes": "gov.uk 公开检索 JSON API（official_site 实际使用）；DNS=146.75.44.144"
+    },
+    {
+      "name": "arxiv_list",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 0,
+      "latency_ms": 145,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://arxiv.org/list/cs.AI/recent",
+      "notes": "arXiv 列表页；HTML 计数标记 href=\"/abs/ x0（近似值）；DNS=151.101.131.42"
+    },
+    {
+      "name": "arxiv_api",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 3,
+      "latency_ms": 145,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://export.arxiv.org/api/query?search_query=all:%22AI+Act%22&max_results=3",
+      "notes": "arXiv Atom API（official_site 实际使用）；DNS=146.75.47.42"
+    },
+    {
+      "name": "federalregister",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 3,
+      "latency_ms": 729,
+      "error": null,
+      "sample_hit": {
+        "title": "American AI Exports Program",
+        "url": "https://www.federalregister.gov/documents/2025/10/28/2025-19674/american-ai-exports-program",
+        "total": 3372
+      },
+      "endpoint": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=AI&per_page=3",
+      "notes": "美国联邦公报 JSON API；DNS=75.2.36.59"
+    },
+    {
+      "name": "jina_reader",
+      "kind": "raw_endpoint",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 3308,
+      "latency_ms": 493,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://r.jina.ai/https://www.gov.uk/",
+      "notes": "Jina Reader 正文抓取；返回 Markdown 正文 3308 字符（可直接当正文用）；DNS=31.13.95.35"
+    },
+    {
+      "name": "official_site::govuk",
+      "kind": "official_source",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 168,
+      "error": null,
+      "sample_hit": {
+        "title": "Legislation.gov.uk",
+        "url": "https://www.legislation.gov.uk/",
+        "published_at": "2017-12-21T09:44:57Z"
+      },
+      "endpoint": "https://www.gov.uk/api/search.json",
+      "notes": "官方站点公开检索端点，无需任何凭据",
+      "extra": {
+        "titles": [
+          "Legislation.gov.uk",
+          "eVisas: access and use your online immigration status",
+          "Transporting goods between Great Britain and the EU by RoRo freight: guidance for hauliers"
+        ]
+      }
+    },
+    {
+      "name": "official_site::federalregister",
+      "kind": "official_source",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 724,
+      "error": null,
+      "sample_hit": {
+        "title": "Semiannual Reporting",
+        "url": "https://www.federalregister.gov/documents/2026/05/07/2026-09095/semiannual-reporting",
+        "published_at": "2026-05-07"
+      },
+      "endpoint": "https://www.federalregister.gov/api/v1/documents.json",
+      "notes": "官方站点公开检索端点，无需任何凭据",
+      "extra": {
+        "titles": [
+          "Semiannual Reporting",
+          "Space Modernization for the 21st Century",
+          "Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries"
+        ]
+      }
+    },
+    {
+      "name": "official_site::arxiv",
+      "kind": "official_source",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 0,
+      "latency_ms": 155,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": "https://export.arxiv.org/api/query",
+      "notes": "官方站点公开检索端点，无需任何凭据"
+    },
+    {
+      "name": "official_site::europa",
+      "kind": "official_source",
+      "available_without_key": true,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 13078,
+      "error": "RuntimeError: europa SPARQL 失败：TIMEOUT: The read operation timed out",
+      "sample_hit": null,
+      "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
+      "notes": "官方站点公开检索端点，无需任何凭据"
+    },
+    {
+      "name": "searxng",
+      "kind": "provider",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": null,
+      "notes": "未设置 IW_SEARXNG_URL",
+      "extra": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 0,
+            "ms": 0,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": null
+      }
+    },
+    {
+      "name": "ddgs",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 5334,
+      "error": null,
+      "sample_hit": {
+        "title": "Timeline for the Implementation of the EU AI Act",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+        "published_at": null,
+        "domain": "ai-act-service-desk.ec.europa.eu"
+      },
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "titles": [
+          "Timeline for the Implementation of the EU AI Act",
+          "Implementation Timeline | EU Artificial Intelligence Act",
+          "Historic Timeline | EU Artificial Intelligence ActTimeline - Artificial intelligence - Con"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 5,
+            "ms": 5334,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 1.0,
+        "source_status": null
+      }
+    },
+    {
+      "name": "bing_html",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 358,
+      "error": null,
+      "sample_hit": {
+        "title": "Your gateway to the EU , News, Highlights | European Union",
+        "url": "https://european-union.europa.eu/index_en",
+        "published_at": null,
+        "domain": "european-union.europa.eu"
+      },
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "titles": [
+          "Your gateway to the EU , News, Highlights | European Union",
+          "European Union - Wikipedia",
+          "유럽 연합 - 위키백과, 우리 모두의 백과사전"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 5,
+            "ms": 358,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": null
+      }
+    },
+    {
+      "name": "so360",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 0,
+      "latency_ms": 539,
+      "error": "360 搜索未解析到结果（页面结构可能变化）",
+      "sample_hit": null,
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 0,
+            "ms": 539,
+            "error": "360 搜索未解析到结果（页面结构可能变化）"
+          },
+          {
+            "attempt": 2,
+            "results": 0,
+            "ms": 574,
+            "error": "360 搜索未解析到结果（页面结构可能变化）"
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": null
+      }
+    },
+    {
+      "name": "crossref",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 885,
+      "error": null,
+      "sample_hit": {
+        "title": "Post-Market Monitoring for AI Systems: Obligations, Architecture, and Implementation Under the EU AI Act",
+        "url": "https://doi.org/10.2139/ssrn.6773119",
+        "published_at": null,
+        "domain": "doi.org"
+      },
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "titles": [
+          "Post-Market Monitoring for AI Systems: Obligations, Architecture, and Implementation Under",
+          "European AI Standards - Technical Standardization and Implementation Challenges under the ",
+          "Implementation of the EU AI act calls for interdisciplinary governance"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 5,
+            "ms": 885,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.8,
+        "source_status": null
+      }
+    },
+    {
+      "name": "official_site",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 10,
+      "latency_ms": 14115,
+      "error": null,
+      "sample_hit": {
+        "title": "Legislation.gov.uk",
+        "url": "https://www.legislation.gov.uk/",
+        "published_at": "2017-12-21T09:44:57Z",
+        "domain": "www.legislation.gov.uk"
+      },
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "titles": [
+          "Legislation.gov.uk",
+          "eVisas: access and use your online immigration status",
+          "Transporting goods between Great Britain and the EU by RoRo freight: guidance for hauliers"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 10,
+            "ms": 14115,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": {
+          "govuk": {
+            "count": 5,
+            "latency_ms": 159
+          },
+          "federalregister": {
+            "count": 5,
+            "latency_ms": 690
+          },
+          "europa": {
+            "count": 0,
+            "latency_ms": 13093
+          },
+          "arxiv": {
+            "count": 0,
+            "latency_ms": 171
+          }
+        }
+      }
+    },
+    {
+      "name": "jina_reader",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 0,
+            "ms": 0,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": null
+      }
+    },
+    {
+      "name": "brave",
+      "kind": "keyed_selfcheck",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": "未配置 API key（按设计不发送任何请求）",
+      "sample_hit": null,
+      "endpoint": "https://api.search.brave.com/res/v1/web/search",
+      "notes": "无 key：available()=False 且未发出任何网络请求",
+      "extra": {
+        "env_names": [
+          "IW_BRAVE_API_KEY",
+          "BRAVE_API_KEY"
+        ],
+        "http_requests_after_call": 0
+      }
+    },
+    {
+      "name": "tavily",
+      "kind": "keyed_selfcheck",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": "未配置 API key（按设计不发送任何请求）",
+      "sample_hit": null,
+      "endpoint": "https://api.tavily.com/search",
+      "notes": "无 key：available()=False 且未发出任何网络请求",
+      "extra": {
+        "env_names": [
+          "IW_TAVILY_API_KEY",
+          "TAVILY_API_KEY"
+        ],
+        "http_requests_after_call": 0
+      }
+    },
+    {
+      "name": "exa",
+      "kind": "keyed_selfcheck",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": "未配置 API key（按设计不发送任何请求）",
+      "sample_hit": null,
+      "endpoint": "https://api.exa.ai/search",
+      "notes": "无 key：available()=False 且未发出任何网络请求",
+      "extra": {
+        "env_names": [
+          "IW_EXA_API_KEY",
+          "EXA_API_KEY"
+        ],
+        "http_requests_after_call": 0
+      }
+    },
+    {
+      "name": "serper",
+      "kind": "keyed_selfcheck",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": "未配置 API key（按设计不发送任何请求）",
+      "sample_hit": null,
+      "endpoint": "https://google.serper.dev/search",
+      "notes": "无 key：available()=False 且未发出任何网络请求",
+      "extra": {
+        "env_names": [
+          "IW_SERPER_API_KEY",
+          "SERPER_API_KEY"
+        ],
+        "http_requests_after_call": 0
+      }
+    }
+  ],
+  "fetch_page": [
+    {
+      "label": "gov.uk 首页",
+      "url": "https://www.gov.uk/",
+      "ok": true,
+      "status": 200,
+      "chars": 1895,
+      "title": "Welcome to GOV.UK",
+      "content_type": "text/html; charset=utf-8",
+      "error": null,
+      "final_url": "https://www.gov.uk/",
+      "text_head": "The best place to find government services and information Services and information - Benefits Includes eligibility, appeals, tax credits and Universal Credit - Births, deaths, marriages and care Pare"
+    },
+    {
+      "label": "gov.uk 正文页",
+      "url": "https://www.gov.uk/government/publications/ai-safety-institute-approach-to-evaluations",
+      "ok": true,
+      "status": 200,
+      "chars": 1278,
+      "title": "AI Safety Institute approach to evaluations",
+      "content_type": "text/html; charset=utf-8",
+      "error": null,
+      "final_url": "https://www.gov.uk/government/publications/ai-safety-institute-approach-to-evaluations",
+      "text_head": "AI Safety Institute approach to evaluations AI Safety Institute (AISI) approach to evaluations and testing of advanced AI systems to better understand what each new system is capable of. Documents Det"
+    },
+    {
+      "label": "arXiv 摘要页",
+      "url": "https://arxiv.org/abs/2303.08774",
+      "ok": true,
+      "status": 200,
+      "chars": 2541,
+      "title": "GPT-4 Technical Report",
+      "content_type": "text/html; charset=utf-8",
+      "error": null,
+      "final_url": "https://arxiv.org/abs/2303.08774",
+      "text_head": "Computer Science > Computation and Language [Submitted on 15 Mar 2023 (v1), last revised 4 Mar 2024 (this version, v6)] Title:GPT-4 Technical Report View PDF HTML (experimental) Abstract:We report the"
+    },
+    {
+      "label": "欧盟 AI 法案政策页",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "ok": true,
+      "status": 200,
+      "chars": 14003,
+      "title": "AI Act",
+      "content_type": "text/html; charset=utf-8",
+      "error": null,
+      "final_url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "text_head": "The AI Act is the first-ever legal framework on AI, which addresses the risks of AI and positions Europe to play a leading role globally. The AI Act (Regulation (EU) 2024/1689 laying down harmonised r"
+    },
+    {
+      "label": "内网地址（应被 SSRF 拦截）",
+      "url": "http://127.0.0.1:8077/api/v1/home",
+      "ok": false,
+      "status": 0,
+      "chars": 0,
+      "title": "",
+      "content_type": "",
+      "error": "BLOCKED: 私有/保留 IP 被拒绝：127.0.0.1",
+      "final_url": "http://127.0.0.1:8077/api/v1/home",
+      "text_head": ""
+    }
+  ]
+}

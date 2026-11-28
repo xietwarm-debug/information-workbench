@@ -107,6 +107,72 @@ def _ai_interval() -> int:
         return 10
 
 
+
+
+def _job_event_cluster() -> None:
+    """v0.4 4.1：把事件识别/匹配真正接入调度（增量、幂等、预算内）"""
+    if _state["paused"]:
+        return
+    try:
+        from ..analysis import governor
+        from ..analysis.client import usage_snapshot
+        from ..analysis.pipeline import queue_status
+        from ..events import cluster as ev_cluster
+        from ..services.settings_service import ai_runtime_config
+
+        cfg = ai_runtime_config()
+        st = governor.state_dict()
+        if st.get("paused"):
+            _state["last_result"] = dict(_state["last_result"] or {},
+                                         event={"ok": True, "skipped": "AI_BREAKER_OPEN"})
+            return
+        u = usage_snapshot() or {}
+        left = float(u.get("remaining_credits") or 0)
+        if left < 1.0:
+            _state["last_result"] = dict(_state["last_result"] or {},
+                                         event={"ok": True, "skipped": "BUDGET_LOW"})
+            return
+        batch = int(cfg.get("event_cluster_batch", 8))
+        qs = queue_status(include_history=False)
+        # 积压越多越可以多做一些，但受配置上限约束
+        if qs.get("l2_queue", 0) > 300:
+            batch = int(batch * 0.5)      # 文章分析积压时让路（防饥饿）
+        r = ev_cluster.cluster_batch(limit=max(1, batch), use_ai=True)
+        _state["last_result"] = dict(_state["last_result"] or {}, event=r)
+    except Exception as e:  # noqa: BLE001
+        _state["last_result"] = dict(_state["last_result"] or {},
+                                     event={"ok": False, "error": str(e)[:200]})
+
+
+def _job_event_facts() -> None:
+    """v0.4 4.2：事实提取自动化（只做高价值事件，带预算）"""
+    if _state["paused"]:
+        return
+    try:
+        from ..events import facts_job
+        from ..services.settings_service import ai_runtime_config
+
+        cfg = ai_runtime_config()
+        r = facts_job.run_batch(limit=int(cfg.get("event_facts_batch", 4)),
+                                budget_credits=float(cfg.get("event_facts_budget", 3.0)),
+                                min_importance=25.0)
+        _state["last_result"] = dict(_state["last_result"] or {}, facts=r)
+    except Exception as e:  # noqa: BLE001
+        _state["last_result"] = dict(_state["last_result"] or {},
+                                     facts={"ok": False, "error": str(e)[:200]})
+
+
+def _job_fts_sync() -> None:
+    """v0.4 4.3：FTS 增量同步（中文标题/摘要写回后补索引）"""
+    try:
+        from ..search import fts_service
+        r = fts_service.sync_pending(limit=800)
+        _state["last_result"] = dict(_state["last_result"] or {}, fts=r)
+    except Exception as e:  # noqa: BLE001
+        _state["last_result"] = dict(_state["last_result"] or {},
+                                     fts={"ok": False, "error": str(e)[:200]})
+
+
 def _job_ai() -> None:
     if _state["paused"]:
         return

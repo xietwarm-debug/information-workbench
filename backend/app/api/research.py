@@ -1,0 +1,262 @@
+"""
+api/research.py —— 主动研究 API（任务书 §23/§24/§25/§27）
+
+所有数字来自真实数据库；没有结果时明确说明"没有找到实质新证据"，不生成虚构摘要。
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from pathlib import Path
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+from ..config import settings
+from ..db import raw_connect
+from ..research import gaps as gaps_mod
+from ..research import loop as loop_mod
+from ..research import sources as sources_mod
+from ..research import stats as stats_mod
+
+router = APIRouter(prefix="/research", tags=["research"])
+
+
+def _rows(sql: str, params=()) -> list[dict]:
+    con = raw_connect()
+    try:
+        return [dict(r) for r in con.execute(sql, params).fetchall()]
+    finally:
+        con.close()
+
+
+# ---------------------------------------------------------------- 首页
+@router.get("/overview")
+def overview():
+    """主动研究首页：任务、缺口、候选信源、搜索服务状态、今日预算"""
+    tasks = _rows("""SELECT task_id, task_type, mode, target_event_id, priority, status,
+                            budget_limit, actual_cost, current_iteration, max_iterations,
+                            queries_used, pages_fetched, new_articles, new_evidence,
+                            created_at, started_at, completed_at, summary
+                     FROM search_tasks ORDER BY
+                     CASE status WHEN 'RUNNING' THEN 0 WHEN 'QUEUED' THEN 1 ELSE 2 END,
+                     priority ASC, created_at DESC LIMIT 20""")
+    gap_stats = gaps_mod.stats()
+    open_gaps = _rows("""SELECT gap_id, event_id, gap_type, description, priority, status,
+                                last_searched_at FROM research_gaps
+                         WHERE status IN ('OPEN','SEARCHING','PARTIALLY_RESOLVED')
+                         ORDER BY priority ASC, id ASC LIMIT 20""")
+    cands = sources_mod.list_candidates(limit=12)
+    providers = _rows("SELECT name, kind, requires_credentials, enabled, status, daily_quota,"
+                      " used_today, cost_per_call, last_error, last_ok_at "
+                      "FROM search_providers ORDER BY name")
+    usage = _rows("""SELECT kind, COUNT(*) AS n, COALESCE(SUM(cost_usd),0) AS usd,
+                            COALESCE(SUM(credits),0) AS credits
+                     FROM search_usage_logs WHERE date(created_at) = date('now')
+                     GROUP BY kind""")
+    from ..analysis.client import usage_snapshot
+    ai = usage_snapshot()
+    return {"tasks": tasks, "gaps": gap_stats, "open_gaps": open_gaps,
+            "candidates": cands, "providers": providers,
+            "today_usage": {u["kind"]: u for u in usage},
+            "ai_usage": {k: ai.get(k) for k in ("credits_today", "credit_limit",
+                                                "remaining_credits", "calls_today",
+                                                "success_rate_pct")}}
+
+
+# ---------------------------------------------------------------- 任务
+class TaskIn(BaseModel):
+    task_type: str = "GAP_FILL"
+    mode: str = "STANDARD"
+    event_id: str | None = None
+    gap_id: str | None = None
+    question: str | None = None
+    priority: int | None = None
+    budget: float | None = None
+    run: bool = False
+
+
+@router.post("/tasks")
+def create_task(body: TaskIn):
+    """新建研究任务（可立即执行）"""
+    if body.event_id:
+        with_gaps = loop_mod.ensure_gaps_for_event(body.event_id)
+    else:
+        with_gaps = 0
+    r = loop_mod.create_task(task_type=body.task_type, mode=body.mode,
+                             event_id=body.event_id, gap_id=body.gap_id,
+                             question=body.question, priority=body.priority,
+                             budget=body.budget)
+    r["gaps_detected"] = with_gaps
+    if body.run:
+        r["run"] = loop_mod.run_task(r["task_id"], max_rounds=None)
+    return r
+
+
+@router.get("/tasks")
+def list_tasks(status: str | None = None, limit: int = 50):
+    sql = ("SELECT * FROM search_tasks" + (" WHERE status = ?" if status else "")
+           + " ORDER BY created_at DESC LIMIT %d" % int(limit))
+    return {"items": _rows(sql, (status,) if status else ())}
+
+
+@router.get("/tasks/{task_id}")
+def task_detail(task_id: str):
+    t = loop_mod.task_state(task_id)
+    if not t:
+        raise HTTPException(status_code=404, detail="任务不存在")
+    queries = _rows("SELECT * FROM search_queries WHERE task_id = ? ORDER BY id", (task_id,))
+    results = _rows("""SELECT result_id, query_id, title, url, domain, rank, quality_score,
+                              is_primary, decision, reject_reason, article_id, accessible
+                       FROM search_results WHERE task_id = ?
+                       ORDER BY quality_score DESC LIMIT 200""", (task_id,))
+    plans = _rows("SELECT * FROM search_plans WHERE task_id = ? ORDER BY id DESC", (task_id,))
+    gaps = _rows("""SELECT gap_id, gap_type, description, status, last_searched_at
+                    FROM research_gaps WHERE event_id = ? ORDER BY priority""",
+                 (t.get("target_event_id"),)) if t.get("target_event_id") else []
+    usage = _rows("""SELECT kind, COUNT(*) n, COALESCE(SUM(credits),0) credits
+                     FROM search_usage_logs WHERE task_id = ? GROUP BY kind""", (task_id,))
+    discoveries = _rows("""SELECT d.article_id, d.discovery_type, d.is_independent, d.note,
+                                  a.original_title, a.original_url
+                           FROM evidence_discoveries d JOIN articles a
+                             ON a.article_id = d.article_id
+                           WHERE d.task_id = ?""", (task_id,))
+    return {"task": t, "plans": plans, "queries": queries, "results": results,
+            "gaps": gaps, "usage": usage, "discoveries": discoveries,
+            "effective_new_info": bool(discoveries) or bool(t.get("new_articles"))}
+
+
+class RunIn(BaseModel):
+    max_rounds: int | None = None
+    do_fetch: bool = True
+
+
+@router.post("/tasks/{task_id}/run")
+def run_task(task_id: str, body: RunIn):
+    return loop_mod.run_task(task_id, max_rounds=body.max_rounds, do_fetch=body.do_fetch)
+
+
+@router.post("/tasks/{task_id}/pause")
+def pause_task(task_id: str):
+    return loop_mod.set_status(task_id, "PAUSED", summary="用户暂停")
+
+
+@router.post("/tasks/{task_id}/resume")
+def resume_task(task_id: str):
+    return loop_mod.set_status(task_id, "QUEUED")
+
+
+@router.post("/tasks/{task_id}/cancel")
+def cancel_task(task_id: str):
+    return loop_mod.set_status(task_id, "CANCELLED", summary="用户取消")
+
+
+# ---------------------------------------------------------------- 缺口
+@router.get("/gaps")
+def list_gaps(event_id: str | None = None, status: str | None = None, limit: int = 100):
+    sql = "SELECT * FROM research_gaps"
+    where, params = [], []
+    if event_id:
+        where.append("event_id = ?")
+        params.append(event_id)
+    if status:
+        where.append("status = ?")
+        params.append(status)
+    if where:
+        sql += " WHERE " + " AND ".join(where)
+    sql += " ORDER BY priority ASC, id ASC LIMIT %d" % int(limit)
+    return {"items": _rows(sql, params), "stats": gaps_mod.stats()}
+
+
+@router.post("/events/{event_id}/gaps/analyze")
+def analyze_gaps(event_id: str):
+    g = gaps_mod.analyze_event(event_id)
+    r = gaps_mod.upsert_gaps(event_id, g)
+    return {"event_id": event_id, "detected": len(g), **r,
+            "items": gaps_mod.open_gaps(event_id, limit=50)}
+
+
+class GapMarkIn(BaseModel):
+    status: str
+    note: str | None = None
+
+
+@router.post("/gaps/{gap_id}/status")
+def mark_gap(gap_id: str, body: GapMarkIn):
+    return gaps_mod.mark(gap_id, body.status, note=body.note)
+
+
+# ---------------------------------------------------------------- 信源发现
+@router.get("/sources/candidates")
+def candidates(status: str | None = None, limit: int = 50):
+    return {"items": sources_mod.list_candidates(status, limit=limit)}
+
+
+@router.post("/sources/candidates/{candidate_id}/verify")
+def verify_candidate(candidate_id: str):
+    return sources_mod.verify_candidate(candidate_id)
+
+
+@router.post("/sources/candidates/{candidate_id}/approve")
+def approve_candidate(candidate_id: str):
+    return sources_mod.approve(candidate_id)
+
+
+@router.post("/sources/candidates/{candidate_id}/reject")
+def reject_candidate(candidate_id: str, reason: str = "用户拒绝"):
+    return sources_mod.reject(candidate_id, reason)
+
+
+@router.post("/tasks/{task_id}/discover-sources")
+def discover_sources(task_id: str):
+    return sources_mod.discover_from_results(task_id)
+
+
+@router.post("/sources/quality-snapshot")
+def quality_snapshot(window_days: int = 30):
+    return sources_mod.quality_snapshot(window_days)
+
+
+# ---------------------------------------------------------------- 报告与用量
+@router.get("/reports/{report_id}")
+def get_report(report_id: str):
+    rows = _rows("SELECT * FROM research_reports WHERE report_id = ?", (report_id,))
+    if not rows:
+        raise HTTPException(status_code=404, detail="报告不存在")
+    return rows[0]
+
+
+@router.post("/tasks/{task_id}/report")
+def build_report(task_id: str):
+    from ..research import report as report_mod
+    r = report_mod.build(task_id)
+    if not r.get("ok"):
+        raise HTTPException(status_code=400, detail=r.get("error"))
+    return r
+
+
+@router.post("/reports/{report_id}/export")
+def export_report(report_id: str):
+    from ..research import report as report_mod
+    out = Path(settings.obsidian_dir) / "research"
+    return report_mod.export(report_id, out)
+
+
+@router.get("/usage")
+def usage(days: int = 7):
+    return stats_mod.usage_summary(days=days)
+
+
+@router.get("/stats")
+def stats():
+    return stats_mod.overall()
+
+
+@router.get("/providers")
+def providers():
+    return {"items": _rows("SELECT * FROM search_providers ORDER BY name")}
+
+
+@router.post("/providers/probe")
+def probe_providers():
+    from ..research import providers_probe as pp
+    return pp.probe_all()

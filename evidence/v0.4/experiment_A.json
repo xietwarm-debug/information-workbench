@@ -1,0 +1,26 @@
+{
+ "experiment": "A",
+ "articles": 335,
+ "elapsed_s": 441.0,
+ "cluster_stats": {
+  "articles": 325,
+  "created": 308,
+  "linked": 15,
+  "updates": 2,
+  "duplicates": 0,
+  "related": 28,
+  "skipped": 10,
+  "uncertain": 0,
+  "credits": 9.559999999999999,
+  "decisions": {
+   "UNRELATED": 237,
+   "SAME_EVENT": 15,
+   "RELATED_EVENT": 28,
+   "SAME_TOPIC_ONLY": 43,
+   "EVENT_UPDATE": 2
+  },
+  "elapsed_s": 441.0
+ },
+ "db": "E:\\Work\\search\\information-workbench\\evidence\\v0.4\\evalA_db.db",
+ "finished_at": "2026-11-28T07:18:55.367509+00:00"
+}

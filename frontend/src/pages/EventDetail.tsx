@@ -2,8 +2,19 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
-import { EventDetail as EvDetail, EventMeta } from "../types";
+import {
+  EventDetail as EvDetail, EventMeta, EventOtherClaim, ResearchGap,
+  RESEARCH_GAP_STATUS_LABEL, RESEARCH_GAP_TYPE_LABEL, RESEARCH_MODE_LABEL,
+} from "../types";
 import { ErrorBox, Loading, SectionTitle, timeAgo } from "../components/ui";
+
+const RESEARCH_ACTIONS: [string, string, string][] = [
+  ["查找原始来源", "PRIMARY_SOURCE", "STANDARD"],
+  ["补全缺失证据", "GAP_FILL", "STANDARD"],
+  ["搜索独立验证", "INDEPENDENT", "STANDARD"],
+  ["搜索最新进展", "FOLLOWUP", "QUICK"],
+  ["深入研究", "GAP_FILL", "DEEP"],
+];
 
 const SECTIONS = [
   ["overview", "事件概览"], ["facts", "已确认事实"], ["changes", "最新变化"],
@@ -29,13 +40,27 @@ export default function EventDetail() {
   const [mergeWith, setMergeWith] = useState("");
   const [note, setNote] = useState("");
   const [selArticles, setSelArticles] = useState<number[]>([]);
+  // v0.4 主动研究
+  const [researchTask, setResearchTask] = useState<any>(null);
+  const [analyzed, setAnalyzed] = useState<any>(null);
 
   const ev = useQuery<EvDetail>({
     queryKey: ["event", id], queryFn: () => api.event(id, true), enabled: !!id,
   });
   const meta = useQuery<EventMeta>({ queryKey: ["events-meta"], queryFn: api.eventsMeta, staleTime: 600_000 });
   const gaps = useQuery({ queryKey: ["event-gaps", id], queryFn: () => api.eventGaps(id), enabled: !!id });
+  // v0.4：事件的证据缺口（research_gaps 表）
+  const rgaps = useQuery({
+    queryKey: ["research-gaps", id],
+    queryFn: () => api.researchGaps({ event_id: id }),
+    enabled: !!id,
+  });
   const d = ev.data;
+  const otherClaims: EventOtherClaim[] =
+    ((d as unknown as { other_claims?: EventOtherClaim[] } | undefined)?.other_claims) || [];
+  const researchGapItems = (rgaps.data?.items || []) as ResearchGap[];
+  const openResearchGaps = researchGapItems.filter(
+    (g) => ["OPEN", "SEARCHING", "PARTIALLY_RESOLVED"].includes(g.status));
 
   useEffect(() => { if (d) { setEditTitle(d.title_zh || ""); setNote(d.user?.note || ""); } }, [d?.event_id]);
 
@@ -55,6 +80,24 @@ export default function EventDetail() {
   const mRemove = useMutation({ mutationFn: (aid: number) => api.eventRemoveArticle(id, aid), onSuccess: refresh });
   const mUndo = useMutation({ mutationFn: () => api.eventUndo(id), onSuccess: refresh });
   const mExport = useMutation({ mutationFn: () => api.eventExportOne(id) });
+  // v0.4：建研究任务（run:false，不自动执行）与缺口分析
+  const mResearch = useMutation({
+    mutationFn: (p: { task_type: string; mode: string }) =>
+      api.createResearchTask({ task_type: p.task_type, mode: p.mode, event_id: id, run: false }),
+    onSuccess: (r) => {
+      setResearchTask(r);
+      qc.invalidateQueries({ queryKey: ["research-overview"] });
+      qc.invalidateQueries({ queryKey: ["research-gaps", id] });
+    },
+  });
+  const mAnalyzeGaps = useMutation({
+    mutationFn: () => api.analyzeEventGaps(id),
+    onSuccess: (r) => {
+      setAnalyzed(r);
+      qc.invalidateQueries({ queryKey: ["research-gaps", id] });
+      qc.invalidateQueries({ queryKey: ["research-overview"] });
+    },
+  });
 
   const ev_meta = useMemo(() => meta.data, [meta.data]);
   const statusLabel = (v?: string) => ev_meta?.statuses.find((s) => s.value === v)?.label || v || "";
@@ -365,6 +408,100 @@ export default function EventDetail() {
             onChange={(e) => setNote(e.target.value)} placeholder="写下你的判断、待查问题…" />
           <button className="btn btn-ghost w-full !py-0.5 text-3xs mt-1"
             onClick={() => mNote.mutate()} disabled={mNote.isPending}>保存笔记</button>
+        </div>
+
+        <div className="card p-2" id="integrity">
+          <div className="text-3xs text-ink-400 mb-1">证据完整性</div>
+          <div className="grid grid-cols-2 gap-x-3">
+            <Row k="现有材料" v={`${d.article_count} 篇`} />
+            <Row k="独立原始材料" v={`${d.independent_source_count} 个`} />
+            <Row k="已确认事实" v={`${d.facts.length} 条`} />
+            <Row k="未核实主张" v={`${otherClaims.length} 条`} />
+            <Row k="争议" v={`${d.disputes.length} 条`} />
+            <Row k="未解决缺口" v={rgaps.isLoading ? "读取中…" : `${openResearchGaps.length} 个`} />
+          </div>
+          <div className="mt-1 text-3xs text-ink-400 leading-relaxed">
+            独立原始材料按 source_identity 分组计数，不等于媒体数量；转载不计入。
+          </div>
+          {otherClaims.length > 0 && (
+            <div className="mt-1 space-y-0.5">
+              {otherClaims.slice(0, 3).map((c) => (
+                <div key={c.claim_id} className="text-3xs text-ink-500 leading-snug">
+                  · {c.text}
+                  <span className="text-ink-400">
+                    （{c.status_label || c.status}{c.claimant ? "｜" + c.claimant : ""}）
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {openResearchGaps.length > 0 && (
+            <div className="mt-1 space-y-0.5">
+              {openResearchGaps.slice(0, 3).map((g) => (
+                <div key={g.gap_id} className="text-3xs text-ink-500 leading-snug">
+                  · {RESEARCH_GAP_TYPE_LABEL[g.gap_type] || g.gap_type}
+                  <span className="text-ink-400">
+                    （{RESEARCH_GAP_STATUS_LABEL[g.status] || g.status}）
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="card p-2" id="active-research">
+          <div className="text-3xs text-ink-400 mb-1">主动研究（只建任务，不自动执行）</div>
+          <div className="grid grid-cols-1 gap-1">
+            {RESEARCH_ACTIONS.map(([label, taskType, m]) => (
+              <button key={label} className="btn btn-ghost w-full !py-0.5 text-3xs"
+                onClick={() => mResearch.mutate({ task_type: taskType, mode: m })}
+                disabled={mResearch.isPending}>
+                {label}（{RESEARCH_MODE_LABEL[m] || m}）
+              </button>
+            ))}
+            <button className="btn btn-ghost w-full !py-0.5 text-3xs"
+              onClick={() => mAnalyzeGaps.mutate()} disabled={mAnalyzeGaps.isPending}>
+              {mAnalyzeGaps.isPending ? "分析中…" : "分析证据缺口"}
+            </button>
+          </div>
+          {mResearch.error && (
+            <div className="text-3xs text-red-600 dark:text-red-400 mt-1">
+              创建任务失败：{(mResearch.error as Error).message}
+            </div>
+          )}
+          {mAnalyzeGaps.error && (
+            <div className="text-3xs text-red-600 dark:text-red-400 mt-1">
+              分析失败：{(mAnalyzeGaps.error as Error).message}
+            </div>
+          )}
+          {researchTask && (
+            <div className="mt-1.5 rounded-md border border-accent/40 bg-accent-mute/50 dark:bg-accent/10 px-2 py-1">
+              <div className="text-3xs text-ink-700 dark:text-ink-200">
+                已创建任务 <span className="font-mono">{researchTask.task_id}</span>
+                {researchTask.gaps_detected != null && <> · 识别缺口 {researchTask.gaps_detected} 个</>}
+              </div>
+              <button className="text-3xs text-accent underline decoration-dotted"
+                onClick={() => nav(`/research/task/${researchTask.task_id}`)}>去任务页执行 →</button>
+            </div>
+          )}
+          {analyzed && (
+            <div className="mt-1.5">
+              <div className="text-3xs text-ink-400">
+                缺口分析：识别 {analyzed.detected ?? 0} · 新建 {analyzed.created ?? 0}
+                · 更新 {analyzed.updated ?? 0}
+              </div>
+              {(analyzed.items || []).slice(0, 8).map((g: ResearchGap) => (
+                <div key={g.gap_id} className="text-3xs py-0.5">
+                  <span className={`chip text-3xs ${g.priority <= 1 ? "text-red-600 border-red-300"
+                    : g.priority === 2 ? "text-amber-700 border-amber-400/50" : ""}`}>P{g.priority}</span>
+                  <span className="ml-1 text-ink-600 dark:text-ink-300">
+                    {RESEARCH_GAP_TYPE_LABEL[g.gap_type] || g.gap_type}
+                  </span>
+                  <div className="text-ink-400 leading-snug">{g.description}</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {gaps.data && (

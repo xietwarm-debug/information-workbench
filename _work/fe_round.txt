@@ -1,0 +1,120 @@
+﻿def run_round(task_id: str, *, model: str | None = None, do_fetch: bool = True,
+              max_fetch: int | None = None) -> dict:
+    """执行**一轮**研究（幂等：同一轮不会重复出相同查询）"""
+    task = task_state(task_id)
+    if not task:
+        return {"ok": False, "error": "TASK_NOT_FOUND"}
+    if task["status"] in ("COMPLETED", "CANCELLED", "FAILED"):
+        return {"ok": False, "error": "TASK_CLOSED", "status": task["status"]}
+    mode = task.get("mode") or "STANDARD"
+    lim = MODE_LIMITS.get(mode, MODE_LIMITS["STANDARD"])
+    rnd = (task.get("current_iteration") or 0) + 1
+    if rnd > int(task.get("max_iterations") or lim["rounds"]):
+        set_status(task_id, "COMPLETED", summary="达到最大轮数")
+        return {"ok": True, "stopped": "MAX_ROUNDS"}
+    if (task.get("actual_cost") or 0) >= (task.get("budget_limit") or lim["budget"]):
+        set_status(task_id, "BUDGET_EXHAUSTED", summary="任务预算已耗尽")
+        return {"ok": True, "stopped": "BUDGET"}
+
+    event_id = task.get("target_event_id")
+    report: dict = {"ok": True, "task_id": task_id, "round": rnd, "queries": [],
+                    "results": 0, "accepted": 0, "fetched": 0, "imported": 0,
+                    "evidence": 0, "credits": 0.0, "gaps_before": {}, "gaps_after": {}}
+
+    # 1) 缺口
+    if event_id:
+        ensure_gaps_for_event(event_id)
+        open_g = gaps_mod.open_gaps(event_id, limit=8)
+    else:
+        open_g = []
+    report["gaps_before"] = {"open": len(open_g),
+                             "types": [g["gap_type"] for g in open_g[:5]]}
+
+    # 2) 计划
+    if not event_id:
+        set_status(task_id, "FAILED", error="本版本仅支持事件定向研究（topic 见 v0.5）")
+        return {"ok": False, "error": "NO_EVENT_TARGET"}
+    plan_dict = (planner.ai_plan(event_id, open_g, mode=mode, model=model)
+                 if open_g else planner.rule_plan(event_id, open_g, mode=mode))
+    report["credits"] += float(plan_dict.get("credits") or 0.0)
+    plan_id = planner.save_plan(task_id, plan_dict)
+    report["plan_id"] = plan_id
+    report["plan_source"] = plan_dict.get("source")
+
+    # 3) 查询（与历史去重）
+    con = raw_connect()
+    try:
+        hist = [r[0] for r in con.execute(
+            "SELECT query FROM search_queries WHERE task_id = ?", (task_id,)).fetchall()]
+    finally:
+        con.close()
+    qs = planner.materialize_queries(task_id, plan_id, plan_dict, already=hist,
+                                    iteration=rnd)
+    if not qs:
+        set_status(task_id, "COMPLETED", summary="没有新的可执行查询（已覆盖）")
+        return {"ok": True, "stopped": "NO_NEW_QUERY"}
+
+    router, err = _router()
+    if router is None:
+        set_status(task_id, "FAILED", error="搜索服务不可用：%s" % err)
+        report["error"] = err
+        return report
+
+    # 4) 执行查询
+    accepted: list[dict] = []
+    summary = dh.summary_text(event_id)
+    needles = quality.needles_from(summary)
+    known_domains = {ingest.canonicalize(a.get("url") or "") and
+                     quality.domain_of(a.get("url") or "") for a in
+                     (summary.get("articles") or [])} - {""}
+    for q in qs:
+        try:
+            req = _make_request(q, plan_dict, task)
+            t0 = datetime.now(timezone.utc)
+            hits = router.search(req) or []
+            lat = int((datetime.now(timezone.utc) - t0).total_seconds() * 1000)
+            _log_usage(task_id, "SEARCH", provider=(hits[0].provider if hits else None),
+                       units=1, latency=lat, ok=bool(hits))
+        except Exception as e:  # noqa: BLE001
+            _log_usage(task_id, "SEARCH", ok=False, error=str(e)[:300])
+            hits = []
+        q_res = {"query_id": q["query_id"], "query": q["query"], "hits": len(hits),
+                 "accepted": 0}
+        for i, h in enumerate(hits):
+            sc = quality.score_result(
+                title=getattr(h, "title", None), url=getattr(h, "url", ""),
+                snippet=getattr(h, "snippet", None), needles=needles,
+                known_domains=known_domains,
+                published_at=getattr(h, "published_at", None))
+            rid = "SR" + _tid(task_id, getattr(h, "url", ""), q["query_id"])[:18]
+            with session_scope() as s:
+                if not s.execute(select(SearchResult).where(
+                        SearchResult.result_id == rid)).scalars().first():
+                    s.add(SearchResult(
+                        result_id=rid, query_id=q["query_id"], task_id=task_id,
+                        title=(getattr(h, "title", "") or "")[:400],
+                        url=getattr(h, "url", "")[:800],
+                        canonical_url=ingest.canonicalize(getattr(h, "url", ""))[:800],
+                        snippet=(getattr(h, "snippet", "") or "")[:2000],
+                        provider=getattr(h, "provider", None),
+                        rank=getattr(h, "rank", i), published_at=getattr(h, "published_at", None),
+                        date_confidence=getattr(h, "date_confidence", "UNKNOWN"),
+                        domain=sc["domain"], accessible="UNKNOWN",
+                        relevance_score=sc["score"], quality_score=sc["score"],
+                        is_primary=sc["is_primary"],
+                        decision=sc["decision"],
+                        reject_reason=(None if sc["decision"] == "ACCEPT"
+                                       else "；".join(sc["reasons"])[:190]),
+                        extra={"reasons": sc["reasons"]}, fetched_at=_now()))
+            report["results"] += 1
+            if sc["decision"] == "ACCEPT":
+                accepted.append({"result_id": rid, "url": getattr(h, "url", ""),
+                                 "title": getattr(h, "title", None),
+                                 "score": sc["score"], "is_primary": sc["is_primary"]})
+                q_res["accepted"] += 1
+        report["queries"].append(q_res)
+        with session_scope() as s:
+            row = s.execute(select(SearchQuery).where(
+                SearchQuery.query_id == q["query_id"])).scalars().first()
+            if row is not None:
+                row.stat

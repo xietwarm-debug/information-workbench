@@ -156,6 +156,64 @@ def _make_index_item(e, ent_set: set[str]) -> dict:
             "merged_into": e.merged_into, "status": e.event_status}
 
 
+_SEM_INDEX_STATE: dict = {"checked": False, "ok": False, "size": 0}
+
+
+def semantic_recall_enabled() -> bool:
+    """语义召回开关：默认开启，但必须真实可用（依赖 + 索引 + 开关配置）"""
+    if _SEM_INDEX_STATE["checked"]:
+        return _SEM_INDEX_STATE["ok"]
+    _SEM_INDEX_STATE["checked"] = True
+    try:
+        from ..services.settings_service import ai_runtime_config
+        if not bool(ai_runtime_config().get("semantic_recall", True)):
+            return False
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import embedding as emb
+        if not emb.available():
+            return False
+        size = emb.index_size() if hasattr(emb, "index_size") else 0
+        _SEM_INDEX_STATE["size"] = int(size or 0)
+        _SEM_INDEX_STATE["ok"] = int(size or 0) > 0
+    except Exception:  # noqa: BLE001
+        _SEM_INDEX_STATE["ok"] = False
+    return _SEM_INDEX_STATE["ok"]
+
+
+def _semantic_event_hits(seed: EventSeed, topk: int = 12) -> set[str]:
+    """用多语言向量找"内容相近的文章"，再映射到它们所属的事件（跨语言召回通道）"""
+    if not semantic_recall_enabled():
+        return set()
+    try:
+        from . import embedding as emb
+        text = " ".join([seed.title_zh or "", seed.title_original or "",
+                         (seed.summary or "")[:300]])[:600]
+        if not text.strip():
+            return set()
+        vec = emb.encode_texts([text])
+        if vec is None or len(vec) == 0:
+            return set()
+        hits = emb.search(vec, target_type="article", topk=topk,
+                          exclude_id=seed.article_id)
+        ids = [h.get("target_id") or h.get("article_id") for h in hits
+               if (h.get("score") or 0) >= 0.72]
+        ids = [int(i) for i in ids if i]
+        if not ids:
+            return set()
+        con = raw_connect()
+        try:
+            rows = con.execute(
+                "SELECT DISTINCT event_id FROM event_articles WHERE article_id IN (%s)"
+                % ",".join("?" * len(ids)), ids).fetchall()
+            return {r[0] for r in rows}
+        finally:
+            con.close()
+    except Exception:  # noqa: BLE001 —— 语义通道永远不能影响主流程
+        return set()
+
+
 def _fts_event_hits(seed: EventSeed, events: list[dict]) -> set[str]:
     """用 FTS5 在文章索引里找相似文章，再看它们属于哪些既有事件"""
     if not seed.token_set:
@@ -346,15 +404,19 @@ def recompute_event_stats(event_id: str) -> dict:
             return {}
         arts = s.execute(select(EventArticle).where(EventArticle.event_id == event_id)
                          ).scalars().all()
+        identities: set[str] = set()
         pubs = set()
         gis: list[float] = []
         pub_times = []
+        from .source_identity import group_of
         for ea in arts:
             a = s.get(Article, ea.article_id)
             if a is None:
                 continue
             if a.pub_id:
                 pubs.add(a.pub_id)
+            # v0.4：独立来源按"原始材料身份"计数（DOI/arXiv/转载组），不是按域名
+            identities.add(a.source_identity or group_of(a.article_id))
             gis.append(a.global_importance or 0)
             if a.published_at:
                 pub_times.append(a.published_at)
@@ -363,7 +425,8 @@ def recompute_event_stats(event_id: str) -> dict:
         claim_rows = s.execute(select(EventClaim).where(EventClaim.event_id == event_id)
                                ).scalars().all()
         e.article_count = len(arts)
-        e.independent_source_count = len(pubs)
+        # 独立来源 = 不同原始材料数（同稿转载/双仓储登记只算 1）
+        e.independent_source_count = len(identities) if identities else len(pubs)
         e.update_count = len(ups)
         e.material_update_count = sum(1 for u in ups if u.is_material and not u.is_backfill)
         e.claim_count = len(claim_rows)
@@ -459,7 +522,9 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                 "event_id": exists.event_id}
 
     fts_hits = _fts_event_hits(seed, events)
-    cands = matching.recall_candidates(seed, events, fts_hits=fts_hits)
+    sem_hits = _semantic_event_hits(seed)
+    recall_hits = fts_hits | sem_hits
+    cands = matching.recall_candidates(seed, events, fts_hits=recall_hits)
     sem = matching.semantic_rescore(seed, cands, by_id) if cands else {"used": False}
     # 成本闸：如果最高分候选连"一个像样的信号"都没有（只靠同发布者/同主题凑在一起），
     # 就不必花钱问模型 —— 这类几乎必然是 UNRELATED。宁可省钱也不刷调用量。

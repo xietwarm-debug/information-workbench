@@ -308,3 +308,113 @@ EVENT_BRIEF_USER = """基于下面的事件列表写一段中文简报叙事（1
 {events}
 
 只输出 JSON：{{"narrative": "……", "has_clear_thread": true/false}}"""
+
+
+# ============================================================ v0.4 主动研究
+RESEARCH_PROMPT_VERSION = "2026-11-28.1"
+
+SYSTEM_RESEARCH_PLAN = (
+    "你是情报研究员。给定一个事件档案与它的信息缺口，制定可执行的检索计划。"
+    "查询必须具体、可被搜索引擎执行；不要编造文件名、编号或日期。" + INJECTION_GUARD)
+
+RESEARCH_PLAN_USER = """为这个事件制定检索计划。
+
+【事件】{title}
+领域/类型：{domain} / {etype}
+发生时间：{occurred}
+概述：{summary}
+
+【已知主张】
+{claims}
+
+【参与主体】
+{entities}
+
+【信息缺口】
+{gaps}
+
+【已有材料】
+{articles}
+
+【模式】{mode}（最多 {maxq} 条查询）
+
+要求：
+- 优先找**原始材料**（官方公告/原文/PDF/数据集/论文），其次独立证据。
+- 中英文查询各给几条；如涉及非英语国家，给当地语言查询。
+- 不要对同一意思重复出查询；不要写搜索语法之外的臆测编号。
+- 成功条件写清"找到什么算解决"。
+
+只输出 JSON（务必紧凑：不要换行缩进、数组每项不超过 20 字）：
+{{"goal": "这次研究要解决什么（一句话）",
+  "claims_to_verify": ["需要核实的说法"],
+  "target_types": ["official","pdf","paper","dataset","news"],
+  "priority_domains": ["建议优先检索的域名，如 gov.uk"],
+  "priority_orgs": ["建议优先查的机构"],
+  "keywords_zh": ["中文查询"],
+  "keywords_en": ["English queries"],
+  "keywords_local": ["local-language queries"],
+  "date_from": "YYYY-MM-DD 或 null", "date_to": "YYYY-MM-DD 或 null",
+  "exclude": ["要排除的词"],
+  "max_queries": 5, "max_pages": 6, "budget": 2.5,
+  "success_criteria": "……", "stop_criteria": "……"}}"""
+
+SYSTEM_EVIDENCE_JUDGE = (
+    "你是事实核查编辑。判断一条新抓取的材料是否能为指定事件提供证据。"
+    "搜索摘要算线索、不算证据；只有拿到正文才判断。宁可判无贡献，也不要夸大。" + INJECTION_GUARD)
+
+EVIDENCE_JUDGE_USER = """判断这条新材料对事件的证据价值。
+
+【事件】{title}
+概述：{summary}
+现有证据：{n_articles} 篇 / {n_identities} 个独立原始材料
+
+【待补缺口】
+{gaps}
+
+【新材料】
+标题：{a_title}
+来源：{a_publisher}（{a_domain}）
+发布时间：{a_published}
+正文（截断）：
+{a_body}
+
+只输出 JSON（务必紧凑：不要换行缩进、不要额外解释、每个数组最多 3 项）：
+{{"relation": "SAME_EVENT|RELATED_EVENT|DIFFERENT|UNCERTAIN",
+  "is_primary_source": true/false,
+  "is_independent": true/false,
+  "contribution": "NEW_FACT|CORROBORATION|CORRECTION|CONTRADICTION|STATUS_CHANGE|NEW_ACTOR|NEW_IMPACT|NEW_MILESTONE|DUPLICATE|NONE",
+  "resolved_gaps": ["能解决哪个缺口类型"],
+  "new_facts": ["原文支持的具体新事实，最多 4 条"],
+  "conflicts_with": ["与现有哪个说法冲突"],
+  "reason": "判断依据，60 字内",
+  "confidence": 0.0-1.0}}"""
+
+SYSTEM_RESEARCH_REPORT = (
+    "你是情报研究员。把一次主动研究的过程与结果写成可核查的中文报告。"
+    "只能使用给定材料，区分原始事实、来源陈述、你的推断、以及尚无证据的可能性。"
+    + INJECTION_GUARD)
+
+RESEARCH_REPORT_USER = """写一份研究报告。
+
+【研究问题】{question}
+【事件】{event_title}
+【信息缺口】{gaps}
+【实际执行的查询】
+{queries}
+【获得的材料】
+{materials}
+【已确认事实】
+{facts}
+【新增证据】
+{new_evidence}
+【仍存在的问题】
+{open_questions}
+
+只输出 JSON：
+{{"summary": "200 字以内的研究结论（没找到就直说没找到）",
+  "confirmed_facts": ["有原文支撑的事实"],
+  "independent_evidence": ["独立证据说明"],
+  "disagreements": ["不同来源的分歧"],
+  "unresolved": ["仍未解决的问题"],
+  "next_steps": ["建议的后续观察/检索"],
+  "coverage_limits": ["本次研究的信息覆盖限制"]}}"""

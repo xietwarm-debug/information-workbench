@@ -149,4 +149,45 @@ export const api = {
   backup: () => req<any>("/backup", { method: "POST" }),
   backups: () => req<any>("/backups"),
   stats: () => req<any>("/stats"),
+  // ---- v0.4 主动研究
+  researchOverview: () => req<any>("/research/overview"),
+  researchTasks: (params: Record<string, unknown> = {}) =>
+    req<any>(`/research/tasks${qs(params)}`),
+  researchTask: (id: string) => req<any>(`/research/tasks/${id}`),
+  createResearchTask: (payload: Record<string, unknown>) =>
+    req<any>("/research/tasks", { method: "POST", body: JSON.stringify(payload) }),
+  runResearchTask: (id: string, maxRounds: number | null = null, doFetch = true) =>
+    req<any>(`/research/tasks/${id}/run`,
+      { method: "POST", body: JSON.stringify({ max_rounds: maxRounds, do_fetch: doFetch }) }),
+  pauseResearchTask: (id: string) =>
+    req<any>(`/research/tasks/${id}/pause`, { method: "POST" }),
+  resumeResearchTask: (id: string) =>
+    req<any>(`/research/tasks/${id}/resume`, { method: "POST" }),
+  cancelResearchTask: (id: string) =>
+    req<any>(`/research/tasks/${id}/cancel`, { method: "POST" }),
+  researchTaskReport: (id: string) =>
+    req<any>(`/research/tasks/${id}/report`, { method: "POST" }),
+  exportResearchReport: (reportId: string) =>
+    req<any>(`/research/reports/${reportId}/export`, { method: "POST" }),
+  discoverResearchSources: (id: string) =>
+    req<any>(`/research/tasks/${id}/discover-sources`, { method: "POST" }),
+  researchGaps: (params: Record<string, unknown> = {}) =>
+    req<any>(`/research/gaps${qs(params)}`),
+  analyzeEventGaps: (eventId: string) =>
+    req<any>(`/research/events/${eventId}/gaps/analyze`, { method: "POST" }),
+  setGapStatus: (gapId: string, status: string, note?: string) =>
+    req<any>(`/research/gaps/${gapId}/status`,
+      { method: "POST", body: JSON.stringify({ status, note }) }),
+  sourceCandidates: (params: Record<string, unknown> = {}) =>
+    req<any>(`/research/sources/candidates${qs(params)}`),
+  verifySourceCandidate: (cid: string) =>
+    req<any>(`/research/sources/candidates/${cid}/verify`, { method: "POST" }),
+  approveSourceCandidate: (cid: string) =>
+    req<any>(`/research/sources/candidates/${cid}/approve`, { method: "POST" }),
+  rejectSourceCandidate: (cid: string, reason = "用户拒绝") =>
+    req<any>(`/research/sources/candidates/${cid}/reject${qs({ reason })}`,
+      { method: "POST" }),
+  researchUsage: (days = 7) => req<any>(`/research/usage${qs({ days })}`),
+  researchStats: () => req<any>("/research/stats"),
+  researchProviders: () => req<any>("/research/providers"),
 };

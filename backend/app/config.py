@@ -39,10 +39,19 @@ def _f(name: str, default: float) -> float:
         return default
 
 
+import os as _os
+
+# 离线优先：embedding 模型若已缓存到本地，就不再去 HuggingFace 探活
+# （无外网时探活会产生 40s+ 的重试并拖慢整条流水线）
+_os.environ.setdefault("HF_HUB_OFFLINE", "1")
+_os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+_os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+
+
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.3.0"
+    version: str = "0.4.0"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -88,6 +97,14 @@ class Settings:
     ai_breaker_cooldown_minutes: int = 15  # 熔断冷却（指数退避基数）
     ai_backfill_days: int = 30             # 历史补采排队窗口（天）
     ai_expected_credits_per_call: float = 0.3   # 预算预留的单次预估消耗
+    # ---- v0.4：事件流水线自动化与语义召回
+    ai_semantic_recall: bool = True        # 是否把多语言向量作为召回通道
+    ai_event_cluster_batch: int = 8        # 每轮事件识别处理文章数
+    ai_event_facts_batch: int = 4          # 每轮事实提取处理事件数
+    ai_event_facts_budget: float = 3.0     # 每轮事实提取 credits 上限
+    ai_event_min_interval_minutes: int = 20   # 事件识别调度间隔（分钟）
+    ai_facts_interval_minutes: int = 30    # 事实提取调度间隔
+    ai_fts_sync_interval_minutes: int = 60  # FTS 增量同步间隔
     ai_retries: int = _i("IW_AI_RETRIES", 2)
     ai_input_price_per_mtok: float = _f("IW_AI_PRICE_IN", 0.15)
     ai_output_price_per_mtok: float = _f("IW_AI_PRICE_OUT", 0.60)

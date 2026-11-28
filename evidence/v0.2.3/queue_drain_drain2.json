@@ -1,0 +1,3275 @@
+{
+ "label": "drain2",
+ "started_at": "2026-11-28T05:04:35.358070+00:00",
+ "policy": {
+  "workers": 8,
+  "max_articles": 160,
+  "budget_credits": 40.0,
+  "reserve_credits": 20.0,
+  "backfill_days_guard": 30,
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "prompt_version": "2026-11-28.3",
+  "released_stale_running": 0,
+  "priority": "用户关注/收藏 > NEW/UPDATED > S>A>B>C>U>D > 发布时间新"
+ },
+ "usage_before": {
+  "tokens_today": 3301802,
+  "cost_usd_today": 1.256347,
+  "credits_today": 356.04,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 16698198,
+  "remaining_usd": 0.743653,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1143.96,
+  "calls_today": 1574,
+  "ok_calls_today": 1419,
+  "failed_calls_today": 155,
+  "failed_credits_today": 60.33,
+  "success_rate_pct": 90.2,
+  "avg_credits_per_call": 0.2262,
+  "affordable_calls_left": 5057,
+  "configured": true,
+  "enabled": true
+ },
+ "queue_before": {
+  "stage2": {
+   "DONE": 444
+  },
+  "stage3": {
+   "DONE": 220
+  },
+  "l2_queue": 483,
+  "l3_queue": 131,
+  "queue_total": 614,
+  "stale_cache_l2": 896,
+  "stale_cache_l3": 277,
+  "ai_verified": 444,
+  "ai_level2": 224,
+  "ai_level3": 220,
+  "articles_total": 1704,
+  "coverage_pct": 26.1,
+  "throughput_per_hour": 628,
+  "rate_series_10min": [
+   {
+    "t": "02:04",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:14",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:24",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:34",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:44",
+    "calls": 24,
+    "ok": 12,
+    "credits": 5.09
+   },
+   {
+    "t": "02:54",
+    "calls": 225,
+    "ok": 211,
+    "credits": 33.91
+   },
+   {
+    "t": "03:04",
+    "calls": 323,
+    "ok": 307,
+    "credits": 35.47
+   },
+   {
+    "t": "03:14",
+    "calls": 36,
+    "ok": 35,
+    "credits": 4.21
+   },
+   {
+    "t": "03:24",
+    "calls": 164,
+    "ok": 139,
+    "credits": 41.27
+   },
+   {
+    "t": "03:34",
+    "calls": 35,
+    "ok": 28,
+    "credits": 20.53
+   },
+   {
+    "t": "03:44",
+    "calls": 47,
+    "ok": 36,
+    "credits": 24.75
+   },
+   {
+    "t": "03:54",
+    "calls": 20,
+    "ok": 16,
+    "credits": 6.39
+   },
+   {
+    "t": "04:04",
+    "calls": 15,
+    "ok": 15,
+    "credits": 4.24
+   },
+   {
+    "t": "04:14",
+    "calls": 14,
+    "ok": 11,
+    "credits": 3.87
+   },
+   {
+    "t": "04:24",
+    "calls": 11,
+    "ok": 8,
+    "credits": 3.47
+   },
+   {
+    "t": "04:34",
+    "calls": 70,
+    "ok": 65,
+    "credits": 19.41
+   },
+   {
+    "t": "04:44",
+    "calls": 412,
+    "ok": 370,
+    "credits": 104.98
+   },
+   {
+    "t": "04:54",
+    "calls": 178,
+    "ok": 166,
+    "credits": 48.45
+   }
+  ],
+  "backfill_days_guard": 30,
+  "prompt_version": "2026-11-28.3",
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "history": {
+   "calls_24h": 1574,
+   "ok_24h": 1419,
+   "failed_24h": 155,
+   "credits_24h": 356.04,
+   "avg_latency_ms_24h": 7976,
+   "success_rate_24h_pct": 90.2,
+   "failure_reasons": [
+    [
+     "空输出（推理 token 吃满预算）",
+     79
+    ],
+    [
+     "输出被截断/非法 JSON",
+     68
+    ],
+    [
+     "服务端 HTTP 错误",
+     8
+    ]
+   ]
+  }
+ },
+ "cycles": [
+  {
+   "cycle": 1,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.38,
+   "started": "2026-11-28T05:04:35.434499+00:00",
+   "elapsed_s": 26.0,
+   "rate_per_min": 27.69
+  },
+  {
+   "cycle": 2,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.21,
+   "started": "2026-11-28T05:05:01.421802+00:00",
+   "elapsed_s": 19.5,
+   "rate_per_min": 36.92
+  },
+  {
+   "cycle": 3,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.39,
+   "started": "2026-11-28T05:05:20.990505+00:00",
+   "elapsed_s": 22.3,
+   "rate_per_min": 32.29
+  },
+  {
+   "cycle": 4,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.48,
+   "started": "2026-11-28T05:05:43.262917+00:00",
+   "elapsed_s": 26.8,
+   "rate_per_min": 26.87
+  },
+  {
+   "cycle": 5,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.63,
+   "started": "2026-11-28T05:06:10.037817+00:00",
+   "elapsed_s": 15.8,
+   "rate_per_min": 45.57
+  },
+  {
+   "cycle": 6,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.78,
+   "started": "2026-11-28T05:06:25.890925+00:00",
+   "elapsed_s": 15.8,
+   "rate_per_min": 45.57
+  },
+  {
+   "cycle": 7,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.86,
+   "started": "2026-11-28T05:06:41.687163+00:00",
+   "elapsed_s": 28.3,
+   "rate_per_min": 25.44
+  },
+  {
+   "cycle": 8,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 3.02,
+   "started": "2026-11-28T05:07:10.001147+00:00",
+   "elapsed_s": 23.7,
+   "rate_per_min": 30.38
+  },
+  {
+   "cycle": 9,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.31,
+   "started": "2026-11-28T05:07:33.733558+00:00",
+   "elapsed_s": 11.0,
+   "rate_per_min": 65.45
+  },
+  {
+   "cycle": 10,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.51,
+   "started": "2026-11-28T05:07:44.760990+00:00",
+   "elapsed_s": 26.0,
+   "rate_per_min": 27.69
+  },
+  {
+   "cycle": 11,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.69,
+   "started": "2026-11-28T05:08:10.785547+00:00",
+   "elapsed_s": 35.9,
+   "rate_per_min": 20.06
+  },
+  {
+   "cycle": 12,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.44,
+   "started": "2026-11-28T05:08:46.738116+00:00",
+   "elapsed_s": 17.2,
+   "rate_per_min": 41.86
+  },
+  {
+   "cycle": 13,
+   "picked": 12,
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.57,
+   "started": "2026-11-28T05:09:03.999699+00:00",
+   "elapsed_s": 15.8,
+   "rate_per_min": 45.57
+  },
+  {
+   "cycle": 14,
+   "picked": 4,
+   "ok": 4,
+   "fail": 0,
+   "skip": 0,
+   "credits": 1.06,
+   "started": "2026-11-28T05:09:19.779525+00:00",
+   "elapsed_s": 8.4,
+   "rate_per_min": 28.57
+  }
+ ],
+ "items": [
+  {
+   "article_id": 1256,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 5388,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 834,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4983,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1152,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8922,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 801,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 6836,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1493,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 4783,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 804,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7280,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1073,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 5701,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 156,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 13583,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 985,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 9483,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 987,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4275,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 192,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4621,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 556,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 20259,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 251,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5891,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 355,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3938,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 356,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5652,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 254,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 5195,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1466,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5629,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1490,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4369,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1486,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 16335,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1548,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 19538,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1292,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7412,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1290,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4711,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1289,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 6216,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1288,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 7646,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1287,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 7587,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1286,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6909,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1285,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6336,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1284,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5519,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1282,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4857,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1281,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3776,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1279,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 9229,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1278,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6951,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1277,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 18476,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1276,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 8174,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1275,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4166,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1274,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 6284,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1273,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3709,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1272,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8547,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1271,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7284,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1270,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 7156,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1269,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6559,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 799,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7940,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 359,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6671,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 358,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 20684,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 357,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6490,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 360,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3785,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 6,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4952,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 7,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 19601,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 835,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 8563,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 81,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 6670,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1451,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 6638,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 177,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 5944,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 616,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 6943,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1072,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 15800,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 8,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5639,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 802,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5022,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 800,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5674,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1494,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5730,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 911,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5396,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 180,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 4790,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1604,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5641,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 11,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 7869,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1164,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6589,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 13,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6417,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 208,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6269,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 215,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5470,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1452,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6183,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 181,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4740,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 15,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.32,
+   "elapsed_ms": 8354,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 516,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.34,
+   "elapsed_ms": 10303,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 73,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4487,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 16,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5749,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1101,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 9592,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 805,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4220,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 182,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 16256,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 17,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 9270,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 557,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 7710,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 912,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6850,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 216,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6258,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 74,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.35,
+   "elapsed_ms": 9343,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 517,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 4599,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 18,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5754,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1103,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 19019,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 184,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 20571,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 210,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.32,
+   "elapsed_ms": 8565,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 488,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7417,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 217,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8446,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1453,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4813,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 75,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5921,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1623,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5586,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 76,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 4928,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 154,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8156,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 20,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6358,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 82,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.33,
+   "elapsed_ms": 18757,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 155,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.35,
+   "elapsed_ms": 9319,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1166,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 7244,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1625,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3987,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 219,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7593,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 820,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6716,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 506,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6134,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 392,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4322,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1167,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5763,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 185,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 3484,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 186,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5187,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 187,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4445,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 558,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 7014,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 22,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 4677,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 23,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5688,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 740,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 4532,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 739,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4686,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 738,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4316,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 678,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 4556,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 24,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 18975,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 398,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5697,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 77,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5518,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 157,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 4937,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 158,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.38,
+   "elapsed_ms": 21657,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 78,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 15634,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 25,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4454,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 507,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 3299,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 490,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 3196,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 679,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5482,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 188,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 5994,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 508,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6437,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 159,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 3908,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 213,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6514,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1576,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4961,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 160,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 35920,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 221,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 5803,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 28,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7007,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 27,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.33,
+   "elapsed_ms": 11225,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 680,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 17229,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 869,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 4679,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 412,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5291,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 189,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4297,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 414,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8690,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 214,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 17231,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 31,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 7526,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 32,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5624,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 190,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6773,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1650,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4671,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1649,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5429,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 191,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5183,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 33,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 7366,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 197,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3577,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 34,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5267,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1113,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5740,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 492,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.33,
+   "elapsed_ms": 8163,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 35,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8148,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 36,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 15764,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 193,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5760,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 561,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 9476,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1082,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5772,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1169,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5128,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 37,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6453,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 194,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5423,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 518,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8359,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 38,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 7818,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 39,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 7555,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1455,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7089,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  }
+ ],
+ "stalls": [],
+ "stop_reason": "max_articles",
+ "finished_at": "2026-11-28T05:09:28.142042+00:00",
+ "elapsed_s": 292.7,
+ "processed": 160,
+ "ok": 160,
+ "failed": 0,
+ "skipped": 0,
+ "partial": 0,
+ "l3_completed": 0,
+ "credits_spent": 34.33,
+ "rate_per_min": 32.8,
+ "success_rate_pct": 100.0,
+ "latency_ms_p50": 6263,
+ "usage_after": {
+  "tokens_today": 3776740,
+  "cost_usd_today": 1.417119,
+  "credits_today": 397.71,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 16223260,
+  "remaining_usd": 0.582881,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1102.29,
+  "calls_today": 1754,
+  "ok_calls_today": 1579,
+  "failed_calls_today": 175,
+  "failed_credits_today": 67.67,
+  "success_rate_pct": 90.0,
+  "avg_credits_per_call": 0.2267,
+  "affordable_calls_left": 4861,
+  "configured": true,
+  "enabled": true
+ },
+ "queue_after": {
+  "stage2": {
+   "DONE": 592
+  },
+  "stage3": {
+   "DONE": 220
+  },
+  "l2_queue": 323,
+  "l3_queue": 278,
+  "queue_total": 601,
+  "stale_cache_l2": 896,
+  "stale_cache_l3": 424,
+  "ai_verified": 592,
+  "ai_level2": 372,
+  "ai_level3": 220,
+  "articles_total": 1704,
+  "coverage_pct": 34.7,
+  "throughput_per_hour": 776,
+  "rate_series_10min": [
+   {
+    "t": "02:09",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:19",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:29",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:39",
+    "calls": 1,
+    "ok": 1,
+    "credits": 0.01
+   },
+   {
+    "t": "02:49",
+    "calls": 77,
+    "ok": 60,
+    "credits": 15.94
+   },
+   {
+    "t": "02:59",
+    "calls": 339,
+    "ok": 323,
+    "credits": 41.6
+   },
+   {
+    "t": "03:09",
+    "calls": 191,
+    "ok": 181,
+    "credits": 21.13
+   },
+   {
+    "t": "03:19",
+    "calls": 56,
+    "ok": 48,
+    "credits": 13.87
+   },
+   {
+    "t": "03:29",
+    "calls": 134,
+    "ok": 114,
+    "credits": 37.37
+   },
+   {
+    "t": "03:39",
+    "calls": 22,
+    "ok": 13,
+    "credits": 25.38
+   },
+   {
+    "t": "03:49",
+    "calls": 43,
+    "ok": 35,
+    "credits": 13.15
+   },
+   {
+    "t": "03:59",
+    "calls": 23,
+    "ok": 21,
+    "credits": 6.62
+   },
+   {
+    "t": "04:09",
+    "calls": 17,
+    "ok": 14,
+    "credits": 4.66
+   },
+   {
+    "t": "04:19",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "04:29",
+    "calls": 11,
+    "ok": 8,
+    "credits": 3.47
+   },
+   {
+    "t": "04:39",
+    "calls": 270,
+    "ok": 237,
+    "credits": 69.26
+   },
+   {
+    "t": "04:49",
+    "calls": 387,
+    "ok": 361,
+    "credits": 103.02
+   },
+   {
+    "t": "04:59",
+    "calls": 165,
+    "ok": 146,
+    "credits": 38.11
+   }
+  ],
+  "backfill_days_guard": 30,
+  "prompt_version": "2026-11-28.3",
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "history": {
+   "calls_24h": 1754,
+   "ok_24h": 1579,
+   "failed_24h": 175,
+   "credits_24h": 397.71,
+   "avg_latency_ms_24h": 7856,
+   "success_rate_24h_pct": 90.0,
+   "failure_reasons": [
+    [
+     "空输出（推理 token 吃满预算）",
+     95
+    ],
+    [
+     "输出被截断/非法 JSON",
+     72
+    ],
+    [
+     "服务端 HTTP 错误",
+     8
+    ]
+   ]
+  }
+ }
+}

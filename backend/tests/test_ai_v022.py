@@ -205,20 +205,38 @@ def test_l3_queue_only_takes_done_l2_and_high_tier(client):
 
 
 def test_l2_queue_excludes_done(client):
+    """v0.2.3 起"已完成"的判定更严格：必须 status=DONE **且** 模型/提示词/正文都没变才算有效缓存。
+
+    旧断言只写 status=DONE 就要求不进队列 —— 那正是 v0.2.2 的 bug：
+    换了模型却仍然"缓存命中"，永远不会重新分析。
+    """
     from app.analysis import pipeline
     from app.analysis import prompts
 
+    cfg = pipeline.ai_runtime_config()
+    model_now = cfg["models"].get("classify") or "m"
     a1 = _seed_article("l2-done", tier="B")
     a2 = _seed_article("l2-new", tier="B")
+    a3 = _seed_article("l2-stale-model", tier="B")
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     with session_scope() as s:
-        s.add(ArticleAnalysisStage(article_id=a1, stage=2, status="DONE", model="m",
-                                   prompt_version=prompts.PROMPT_VERSION, content_hash="",
+        # a1：DONE + 当前模型 + 当前提示词 + 正文哈希一致 → 缓存有效，不重跑
+        s.add(ArticleAnalysisStage(article_id=a1, stage=2, status="DONE", model=model_now,
+                                   prompt_version=prompts.PROMPT_VERSION,
+                                   content_hash="h-l2-done",
+                                   tokens_in=1, tokens_out=1, credits=0.0, latency_ms=5,
+                                   attempts=1, updated_at=now))
+        # a3：DONE 但用的是旧模型 → 缓存失效，必须重跑
+        s.add(ArticleAnalysisStage(article_id=a3, stage=2, status="DONE", model="old-model",
+                                   prompt_version=prompts.PROMPT_VERSION,
+                                   content_hash="h-l2-stale-model",
                                    tokens_in=1, tokens_out=1, credits=0.0, latency_ms=5,
                                    attempts=1, updated_at=now))
         s.commit()
-    q = pipeline.pick_l2_queue(200)
-    assert a1 not in q and a2 in q
+    q = pipeline.pick_l2_queue(300)
+    assert a1 not in q, "缓存仍然有效的（模型/提示词/正文都没变）不应重跑"
+    assert a2 in q, "从未分析的必须排队"
+    assert a3 in q, "换了模型必须重新分析"
 
 
 # ---------------------------------------------------------------- AI 结果保护

@@ -1,0 +1,11221 @@
+{
+ "label": "drain520b",
+ "started_at": "2026-11-28T04:43:28.761725+00:00",
+ "policy": {
+  "workers": 8,
+  "max_articles": 560,
+  "budget_credits": 200.0,
+  "reserve_credits": 30.0,
+  "backfill_days_guard": 30,
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "prompt_version": "2026-11-28.3",
+  "priority": "用户关注/收藏 > NEW/UPDATED > S>A>B>C>U>D > 发布时间新"
+ },
+ "usage_before": {
+  "tokens_today": 1830737,
+  "cost_usd_today": 0.643287,
+  "credits_today": 197.61,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 18169263,
+  "remaining_usd": 1.356713,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1302.39,
+  "calls_today": 966,
+  "ok_calls_today": 866,
+  "failed_calls_today": 100,
+  "failed_credits_today": 41.71,
+  "success_rate_pct": 89.6,
+  "avg_credits_per_call": 0.2046,
+  "affordable_calls_left": 6366,
+  "configured": true,
+  "enabled": true
+ },
+ "queue_before": {
+  "stage2": {
+   "DONE": 83
+  },
+  "stage3": {
+   "DONE": 42,
+   "PENDING": 3
+  },
+  "l2_queue": 856,
+  "l3_queue": 38,
+  "queue_total": 894,
+  "stale_cache_l2": 897,
+  "stale_cache_l3": 54,
+  "ai_verified": 83,
+  "ai_level2": 41,
+  "ai_level3": 42,
+  "articles_total": 1704,
+  "coverage_pct": 4.9,
+  "throughput_per_hour": 92,
+  "rate_series_10min": [
+   {
+    "t": "01:43",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "01:53",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:03",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:13",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:23",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:33",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:43",
+    "calls": 22,
+    "ok": 12,
+    "credits": 3.3
+   },
+   {
+    "t": "02:53",
+    "calls": 196,
+    "ok": 183,
+    "credits": 30.71
+   },
+   {
+    "t": "03:03",
+    "calls": 322,
+    "ok": 304,
+    "credits": 37.21
+   },
+   {
+    "t": "03:13",
+    "calls": 68,
+    "ok": 66,
+    "credits": 7.46
+   },
+   {
+    "t": "03:23",
+    "calls": 147,
+    "ok": 125,
+    "credits": 36.94
+   },
+   {
+    "t": "03:33",
+    "calls": 50,
+    "ok": 41,
+    "credits": 22.36
+   },
+   {
+    "t": "03:43",
+    "calls": 44,
+    "ok": 33,
+    "credits": 25.71
+   },
+   {
+    "t": "03:53",
+    "calls": 25,
+    "ok": 20,
+    "credits": 7.93
+   },
+   {
+    "t": "04:03",
+    "calls": 15,
+    "ok": 15,
+    "credits": 4.24
+   },
+   {
+    "t": "04:13",
+    "calls": 14,
+    "ok": 11,
+    "credits": 3.87
+   },
+   {
+    "t": "04:23",
+    "calls": 5,
+    "ok": 4,
+    "credits": 1.31
+   },
+   {
+    "t": "04:33",
+    "calls": 45,
+    "ok": 41,
+    "credits": 13.14
+   }
+  ],
+  "backfill_days_guard": 30,
+  "prompt_version": "2026-11-28.3",
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "history": {
+   "calls_24h": 966,
+   "ok_24h": 866,
+   "failed_24h": 100,
+   "credits_24h": 197.61,
+   "avg_latency_ms_24h": 7926,
+   "success_rate_24h_pct": 89.6,
+   "failure_reasons": [
+    [
+     "空输出（推理 token 吃满预算）",
+     52
+    ],
+    [
+     "输出被截断/非法 JSON",
+     48
+    ]
+   ]
+  }
+ },
+ "cycles": [
+  {
+   "cycle": 1,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.76,
+   "started": "2026-11-28T04:43:28.843663+00:00",
+   "elapsed_s": 34.6,
+   "rate_per_min": 31.21
+  },
+  {
+   "cycle": 2,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.85,
+   "started": "2026-11-28T04:44:03.464139+00:00",
+   "elapsed_s": 22.9,
+   "rate_per_min": 47.16
+  },
+  {
+   "cycle": 3,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.54,
+   "started": "2026-11-28T04:44:26.444291+00:00",
+   "elapsed_s": 25.1,
+   "rate_per_min": 43.03
+  },
+  {
+   "cycle": 4,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.06,
+   "started": "2026-11-28T04:44:51.575968+00:00",
+   "elapsed_s": 25.5,
+   "rate_per_min": 42.35
+  },
+  {
+   "cycle": 5,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 3.92,
+   "started": "2026-11-28T04:45:17.089242+00:00",
+   "elapsed_s": 21.1,
+   "rate_per_min": 51.18
+  },
+  {
+   "cycle": 6,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.48,
+   "started": "2026-11-28T04:45:38.185736+00:00",
+   "elapsed_s": 24.9,
+   "rate_per_min": 43.37
+  },
+  {
+   "cycle": 7,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.19,
+   "started": "2026-11-28T04:46:03.137517+00:00",
+   "elapsed_s": 39.3,
+   "rate_per_min": 27.48
+  },
+  {
+   "cycle": 8,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.97,
+   "started": "2026-11-28T04:46:42.432568+00:00",
+   "elapsed_s": 43.5,
+   "rate_per_min": 24.83
+  },
+  {
+   "cycle": 9,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 5.23,
+   "started": "2026-11-28T04:47:25.928261+00:00",
+   "elapsed_s": 34.9,
+   "rate_per_min": 30.95
+  },
+  {
+   "cycle": 10,
+   "picked": 18,
+   "ok": 10,
+   "fail": 8,
+   "skip": 0,
+   "credits": 1.8,
+   "started": "2026-11-28T04:48:00.835148+00:00",
+   "elapsed_s": 13.0,
+   "rate_per_min": 83.08
+  },
+  {
+   "cycle": 11,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.52,
+   "started": "2026-11-28T04:48:13.873745+00:00",
+   "elapsed_s": 49.4,
+   "rate_per_min": 21.86
+  },
+  {
+   "cycle": 12,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.32,
+   "started": "2026-11-28T04:49:03.305167+00:00",
+   "elapsed_s": 21.2,
+   "rate_per_min": 50.94
+  },
+  {
+   "cycle": 13,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.95,
+   "started": "2026-11-28T04:49:24.537205+00:00",
+   "elapsed_s": 26.0,
+   "rate_per_min": 41.54
+  },
+  {
+   "cycle": 14,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.45,
+   "started": "2026-11-28T04:49:50.537894+00:00",
+   "elapsed_s": 21.9,
+   "rate_per_min": 49.32
+  },
+  {
+   "cycle": 15,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 3.8,
+   "started": "2026-11-28T04:50:12.453219+00:00",
+   "elapsed_s": 24.4,
+   "rate_per_min": 44.26
+  },
+  {
+   "cycle": 16,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.53,
+   "started": "2026-11-28T04:50:36.918071+00:00",
+   "elapsed_s": 23.6,
+   "rate_per_min": 45.76
+  },
+  {
+   "cycle": 17,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 3.99,
+   "started": "2026-11-28T04:51:00.546968+00:00",
+   "elapsed_s": 22.5,
+   "rate_per_min": 48.0
+  },
+  {
+   "cycle": 18,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 5.12,
+   "started": "2026-11-28T04:51:23.068222+00:00",
+   "elapsed_s": 26.9,
+   "rate_per_min": 40.15
+  },
+  {
+   "cycle": 19,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.72,
+   "started": "2026-11-28T04:51:50.032228+00:00",
+   "elapsed_s": 35.9,
+   "rate_per_min": 30.08
+  },
+  {
+   "cycle": 20,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.26,
+   "started": "2026-11-28T04:52:25.923676+00:00",
+   "elapsed_s": 29.7,
+   "rate_per_min": 36.36
+  },
+  {
+   "cycle": 21,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 5.02,
+   "started": "2026-11-28T04:52:55.631003+00:00",
+   "elapsed_s": 23.0,
+   "rate_per_min": 46.96
+  },
+  {
+   "cycle": 22,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.57,
+   "started": "2026-11-28T04:53:18.628869+00:00",
+   "elapsed_s": 46.7,
+   "rate_per_min": 23.13
+  },
+  {
+   "cycle": 23,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.57,
+   "started": "2026-11-28T04:54:05.371434+00:00",
+   "elapsed_s": 26.1,
+   "rate_per_min": 41.38
+  },
+  {
+   "cycle": 24,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.72,
+   "started": "2026-11-28T04:54:31.476975+00:00",
+   "elapsed_s": 35.9,
+   "rate_per_min": 30.08
+  },
+  {
+   "cycle": 25,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.62,
+   "started": "2026-11-28T04:55:07.393942+00:00",
+   "elapsed_s": 23.8,
+   "rate_per_min": 45.38
+  },
+  {
+   "cycle": 26,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 5.31,
+   "started": "2026-11-28T04:55:31.197384+00:00",
+   "elapsed_s": 31.9,
+   "rate_per_min": 33.86
+  },
+  {
+   "cycle": 27,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.52,
+   "started": "2026-11-28T04:56:03.135430+00:00",
+   "elapsed_s": 39.0,
+   "rate_per_min": 27.69
+  },
+  {
+   "cycle": 28,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.47,
+   "started": "2026-11-28T04:56:42.172545+00:00",
+   "elapsed_s": 47.8,
+   "rate_per_min": 22.59
+  },
+  {
+   "cycle": 29,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 5.27,
+   "started": "2026-11-28T04:57:30.025471+00:00",
+   "elapsed_s": 24.9,
+   "rate_per_min": 43.37
+  },
+  {
+   "cycle": 30,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 4.82,
+   "started": "2026-11-28T04:57:54.906153+00:00",
+   "elapsed_s": 42.2,
+   "rate_per_min": 25.59
+  },
+  {
+   "cycle": 31,
+   "picked": 18,
+   "ok": 18,
+   "fail": 0,
+   "skip": 0,
+   "credits": 3.9,
+   "started": "2026-11-28T04:58:37.101790+00:00",
+   "elapsed_s": 22.4,
+   "rate_per_min": 48.21
+  },
+  {
+   "cycle": 32,
+   "picked": 3,
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "credits": 0.56,
+   "started": "2026-11-28T04:58:59.522510+00:00",
+   "elapsed_s": 10.2,
+   "rate_per_min": 17.65
+  }
+ ],
+ "items": [
+  {
+   "article_id": 1247,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 7993,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 161,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4918,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 162,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4739,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 163,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5883,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 167,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4981,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 170,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8130,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 172,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5787,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 174,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5144,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 175,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5292,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 275,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 7437,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1385,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5027,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1400,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 8211,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1692,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 8860,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1557,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 28705,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1560,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.44,
+   "elapsed_ms": 15774,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1561,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.35,
+   "elapsed_ms": 11369,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1202,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.35,
+   "elapsed_ms": 11990,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 614,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.49,
+   "elapsed_ms": 15606,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 276,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5572,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 278,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4125,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1401,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6556,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 7648,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1480,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8117,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1475,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 8414,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1476,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3962,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1478,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8449,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1477,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8408,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1479,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3367,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1354,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3761,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1353,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5831,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 161,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.36,
+   "elapsed_ms": 12803,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 162,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.45,
+   "elapsed_ms": 15299,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 163,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.43,
+   "elapsed_ms": 14597,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 248,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 10185,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 250,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.28,
+   "elapsed_ms": 9526,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 249,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 12063,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1352,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4530,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1351,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3909,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1350,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5920,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1349,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3730,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1348,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 6997,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1347,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5996,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1346,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5250,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1345,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 19114,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1344,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3766,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1343,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 16491,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1342,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5995,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1341,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4303,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1688,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.46,
+   "elapsed_ms": 14663,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1690,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.44,
+   "elapsed_ms": 12706,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1691,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.33,
+   "elapsed_ms": 10612,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1519,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 8703,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1520,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.48,
+   "elapsed_ms": 15545,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1521,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 11699,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1340,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5578,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1339,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.06,
+   "elapsed_ms": 1908,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1338,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3051,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1337,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3811,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1336,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5365,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1335,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3822,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1334,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 15171,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1333,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 2824,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1332,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4515,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1331,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4741,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1330,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5249,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1329,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4278,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1242,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 8368,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1244,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 10648,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1247,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.38,
+   "elapsed_ms": 12179,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 167,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.44,
+   "elapsed_ms": 15034,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 170,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.49,
+   "elapsed_ms": 16678,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 172,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.54,
+   "elapsed_ms": 17390,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1328,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 7847,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1327,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3805,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1326,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 12676,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1325,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3868,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1324,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3761,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1323,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.07,
+   "elapsed_ms": 1966,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1322,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 14306,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1321,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4156,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1320,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.07,
+   "elapsed_ms": 2132,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1319,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 2930,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1318,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 2470,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1317,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3941,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 174,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 9032,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 175,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 12861,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 275,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.52,
+   "elapsed_ms": 14459,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1385,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 11969,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1400,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.38,
+   "elapsed_ms": 11482,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 276,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.4,
+   "elapsed_ms": 13213,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1316,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5305,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1315,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6526,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1314,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6425,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1313,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3531,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1312,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 5138,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1311,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3925,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1310,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4652,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1309,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 6145,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1308,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.07,
+   "elapsed_ms": 2393,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1307,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5195,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1306,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6684,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1305,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8416,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 278,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 9162,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1401,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 7809,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.54,
+   "elapsed_ms": 15728,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1480,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 8869,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1475,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.58,
+   "elapsed_ms": 18393,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1476,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 13126,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1304,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.07,
+   "elapsed_ms": 2414,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1303,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4473,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1302,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3743,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1301,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8536,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1300,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5153,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1299,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4278,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1298,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.09,
+   "elapsed_ms": 3096,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1297,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 15134,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1296,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4696,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1295,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5186,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 848,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3908,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1481,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 16467,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1478,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 34784,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1477,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 9171,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1479,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.57,
+   "elapsed_ms": 18049,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1354,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.41,
+   "elapsed_ms": 12957,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1353,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 11013,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1352,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 9196,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1482,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.34,
+   "elapsed_ms": 8151,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 295,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 4188,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1405,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 8348,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 828,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7587,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 283,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5278,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1421,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 8238,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 284,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5540,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 285,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7608,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1171,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 16595,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1170,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 4667,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1422,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5172,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 286,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5435,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1351,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.45,
+   "elapsed_ms": 14002,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1350,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 10428,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1349,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.48,
+   "elapsed_ms": 35219,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1348,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.35,
+   "elapsed_ms": 11021,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1347,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.44,
+   "elapsed_ms": 14543,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1346,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 9559,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 287,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4414,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 288,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 8458,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1413,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 19972,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 289,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5297,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 290,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 14443,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 291,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6114,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1423,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 17572,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1415,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 9404,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1416,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4904,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1417,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 16787,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1418,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.34,
+   "elapsed_ms": 22477,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1419,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 20009,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1345,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 9114,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1344,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.45,
+   "elapsed_ms": 13257,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1343,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 10609,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1342,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.51,
+   "elapsed_ms": 16433,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1341,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.51,
+   "elapsed_ms": 16129,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1340,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.49,
+   "elapsed_ms": 14896,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1426,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 8921,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 667,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3831,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 666,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3766,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 665,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5605,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 245,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6483,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 246,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4779,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 297,
+   "level": 2,
+   "ok": false,
+   "skipped": false,
+   "credits": 0.0,
+   "elapsed_ms": 11776,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 151,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3591,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1685,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3973,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1684,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 7316,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1683,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6164,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1682,
+   "level": 2,
+   "ok": false,
+   "skipped": false,
+   "credits": 0.0,
+   "elapsed_ms": 7043,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 1339,
+   "level": 3,
+   "ok": false,
+   "skipped": true,
+   "credits": 0.0,
+   "elapsed_ms": 6202,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 1338,
+   "level": 3,
+   "ok": false,
+   "skipped": true,
+   "credits": 0.0,
+   "elapsed_ms": 5296,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 1337,
+   "level": 3,
+   "ok": false,
+   "skipped": true,
+   "credits": 0.0,
+   "elapsed_ms": 4208,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 1336,
+   "level": 3,
+   "ok": false,
+   "skipped": true,
+   "credits": 0.0,
+   "elapsed_ms": 2850,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 1335,
+   "level": 3,
+   "ok": false,
+   "skipped": true,
+   "credits": 0.0,
+   "elapsed_ms": 1797,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 1334,
+   "level": 3,
+   "ok": false,
+   "skipped": true,
+   "credits": 0.0,
+   "elapsed_ms": 1915,
+   "reason": "CALL_FAILED",
+   "message": "模型服务返回 HTTP 502",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": false,
+     "skipped": null,
+     "reason": "CALL_FAILED"
+    }
+   }
+  },
+  {
+   "article_id": 297,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 7867,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1682,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 12308,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1681,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4146,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1680,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 7481,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1679,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3800,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1676,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4714,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1675,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3474,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1674,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5399,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1601,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 9603,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1599,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7948,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1597,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5933,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1596,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8804,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1339,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 9336,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1338,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 8617,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1337,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 11158,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1336,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.68,
+   "elapsed_ms": 39309,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1335,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 10432,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1334,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 28947,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1595,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4136,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1594,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3581,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1592,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5571,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1591,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3525,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1590,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6463,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1412,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4125,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1406,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5995,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1470,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6459,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1436,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5087,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1445,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6837,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1471,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 6220,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1460,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4409,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1333,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 11835,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1332,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 10746,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1331,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 12869,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1330,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.48,
+   "elapsed_ms": 14732,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1329,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.2,
+   "elapsed_ms": 6610,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1328,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.36,
+   "elapsed_ms": 11026,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 830,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4574,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 152,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.34,
+   "elapsed_ms": 7606,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 831,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8605,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 205,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.54,
+   "elapsed_ms": 25961,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 2,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 7538,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1172,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 15272,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 206,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6688,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 809,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3681,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1450,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4692,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 610,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.08,
+   "elapsed_ms": 3203,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 609,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 13537,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 607,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.32,
+   "elapsed_ms": 9016,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1327,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.33,
+   "elapsed_ms": 9676,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1326,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.41,
+   "elapsed_ms": 12303,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1325,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.48,
+   "elapsed_ms": 14090,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1324,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 10407,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1323,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 10150,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1322,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 8184,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 606,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 6112,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 605,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 6662,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 604,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5604,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 603,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 8290,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 602,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8240,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 601,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3378,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 600,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6493,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 599,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5058,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 598,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8104,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 597,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4553,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 596,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 14503,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 595,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6710,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1321,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.23,
+   "elapsed_ms": 7633,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1320,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 7003,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1319,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 7868,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1318,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.4,
+   "elapsed_ms": 11427,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1317,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 12261,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1316,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 9136,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 594,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4427,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 593,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.08,
+   "elapsed_ms": 12870,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 592,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 13980,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 591,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3882,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 589,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4752,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 588,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 6013,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 587,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3713,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 586,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5808,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 585,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3676,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 584,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 14442,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 583,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4762,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 582,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6771,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1315,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 11462,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1314,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 7595,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1313,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.38,
+   "elapsed_ms": 12502,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1312,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 10024,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1311,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 8148,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1310,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 11531,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 176,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 3785,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 910,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4256,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 909,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4513,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 71,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 6402,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1162,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 4607,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1163,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3491,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1151,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 17504,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1485,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 5772,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1575,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7404,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1573,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6447,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1570,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4189,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1568,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4186,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1309,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.41,
+   "elapsed_ms": 12926,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1308,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 12643,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1307,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 7851,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1306,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.51,
+   "elapsed_ms": 15145,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1305,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.36,
+   "elapsed_ms": 12125,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1304,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 11232,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1567,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 8476,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1566,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4339,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1565,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3668,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1564,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4457,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1535,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3730,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1534,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4004,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1533,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4157,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1531,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 3591,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1530,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5970,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1528,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3524,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1527,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5865,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1526,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4821,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1303,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 8042,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1302,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 8466,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1301,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 10969,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1300,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 10087,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1299,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.45,
+   "elapsed_ms": 14004,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1298,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 11997,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1525,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4611,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1524,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5307,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1446,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 7189,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 798,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6528,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 301,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 4289,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 3,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 5572,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 153,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.33,
+   "elapsed_ms": 15768,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1461,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5835,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 4,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8989,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 832,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 16273,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 833,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6890,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1463,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 4772,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1297,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 12967,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1296,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 9537,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1295,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 7913,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 848,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 13487,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1481,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.49,
+   "elapsed_ms": 14545,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1482,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.48,
+   "elapsed_ms": 13643,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 5,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5101,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 615,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 3678,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 207,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5887,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1689,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4377,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1693,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5310,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1603,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 8040,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1562,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6513,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1523,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6801,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1240,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5661,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1243,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3831,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1246,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5202,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 164,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4211,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 295,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.58,
+   "elapsed_ms": 17056,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1405,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 29339,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 828,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.51,
+   "elapsed_ms": 16662,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 283,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.36,
+   "elapsed_ms": 12350,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1421,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 8913,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 284,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.5,
+   "elapsed_ms": 16004,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 166,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4424,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 280,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4992,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1196,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3747,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 808,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7721,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 849,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6234,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 281,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 17964,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 282,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4998,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 611,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7473,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1197,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3812,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1414,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7748,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 293,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 8274,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 294,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5806,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1689,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 7961,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1693,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.28,
+   "elapsed_ms": 9087,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1562,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 11757,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1240,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 10604,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1243,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 10209,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1246,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.49,
+   "elapsed_ms": 17504,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 612,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7512,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1198,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3669,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 296,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8151,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1199,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 8799,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1150,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 9017,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 613,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4091,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1092,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3866,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 241,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 5567,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 244,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7395,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1200,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4386,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1201,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3890,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 850,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 6785,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 164,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 10096,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 166,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.44,
+   "elapsed_ms": 14983,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 285,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.36,
+   "elapsed_ms": 11399,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1171,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.59,
+   "elapsed_ms": 13804,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1170,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.56,
+   "elapsed_ms": 13719,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1422,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 11735,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1678,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4289,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1677,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4556,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1600,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4495,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1598,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6385,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1593,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5168,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1012,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 18804,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1472,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 6187,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1161,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7955,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1473,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5729,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1474,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 9461,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 608,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3360,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 590,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5176,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 286,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 12848,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 287,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.35,
+   "elapsed_ms": 11714,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 288,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 12954,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1413,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.62,
+   "elapsed_ms": 38757,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 289,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 10966,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 290,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 10983,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 581,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6751,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1203,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 5066,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1204,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 4320,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1205,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.09,
+   "elapsed_ms": 3310,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1206,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5820,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1207,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3304,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1465,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 8501,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1094,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4622,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1095,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5295,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1574,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4254,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1572,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3714,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1571,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 13378,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 291,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 10290,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1423,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 12191,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1415,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.54,
+   "elapsed_ms": 16854,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1416,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.56,
+   "elapsed_ms": 18510,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1417,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.58,
+   "elapsed_ms": 16816,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1418,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 9536,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1569,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5008,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1532,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4600,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1529,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5492,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1004,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.32,
+   "elapsed_ms": 9568,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1013,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3626,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1209,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4376,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1015,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 6337,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1014,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4033,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 486,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 6922,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 236,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 6230,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1539,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 7541,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1536,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.33,
+   "elapsed_ms": 21676,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1419,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 30880,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1426,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.38,
+   "elapsed_ms": 12116,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 667,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 12952,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 666,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 8653,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 665,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.52,
+   "elapsed_ms": 17809,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 245,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.46,
+   "elapsed_ms": 14702,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1512,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6701,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1510,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 5214,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1234,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 7117,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1222,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 6091,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 422,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6069,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 421,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 6800,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 420,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7058,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 419,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 9104,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 149,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4768,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 146,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 9167,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 141,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5975,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 133,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4737,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 246,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.23,
+   "elapsed_ms": 7683,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 297,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.44,
+   "elapsed_ms": 11688,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 151,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.35,
+   "elapsed_ms": 10859,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1685,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 7616,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1684,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.43,
+   "elapsed_ms": 13599,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1683,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 12333,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 132,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 6906,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1402,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7216,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1403,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6181,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1404,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 7898,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1420,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 6026,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1424,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 7318,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1425,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 7605,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1427,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8737,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1430,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 17238,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1433,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.53,
+   "elapsed_ms": 25727,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1434,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 5721,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1437,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.4,
+   "elapsed_ms": 22683,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1682,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.52,
+   "elapsed_ms": 16678,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1681,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 8749,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1680,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 7497,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1679,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 9965,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1676,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 11239,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1675,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 10011,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1438,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.29,
+   "elapsed_ms": 8030,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1441,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.31,
+   "elapsed_ms": 8674,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1444,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 16375,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1605,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5337,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1442,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4793,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1443,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5733,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1541,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 20320,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1513,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3953,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 416,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5976,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 150,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3664,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 148,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4781,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 147,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4472,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1674,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.39,
+   "elapsed_ms": 30977,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1601,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 9407,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1599,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.41,
+   "elapsed_ms": 13543,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1597,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.47,
+   "elapsed_ms": 15554,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1596,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 8313,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1595,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.37,
+   "elapsed_ms": 12343,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 136,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4351,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 134,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4619,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 143,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 18939,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1581,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 6333,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1357,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 5057,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1355,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6995,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1144,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7672,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1143,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 3926,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1142,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 5911,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 960,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.28,
+   "elapsed_ms": 7097,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 961,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 4676,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 959,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5153,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1594,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.23,
+   "elapsed_ms": 7805,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1592,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.3,
+   "elapsed_ms": 9465,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1591,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 7712,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1590,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.61,
+   "elapsed_ms": 38521,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1412,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.24,
+   "elapsed_ms": 8005,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1406,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.48,
+   "elapsed_ms": 16198,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 70,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.26,
+   "elapsed_ms": 7369,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 69,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 6710,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 68,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6016,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 67,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 6100,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 63,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 4568,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 61,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6236,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 59,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7056,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 60,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4372,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 58,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5554,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 57,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 7759,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 56,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.21,
+   "elapsed_ms": 5883,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 55,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5818,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1470,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.52,
+   "elapsed_ms": 16284,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1436,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.59,
+   "elapsed_ms": 18139,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1445,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.34,
+   "elapsed_ms": 10033,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1471,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.53,
+   "elapsed_ms": 16253,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1460,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 13782,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 830,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.29,
+   "elapsed_ms": 9907,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 54,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5836,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 53,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5814,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 51,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5540,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1611,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.19,
+   "elapsed_ms": 5991,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1547,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.11,
+   "elapsed_ms": 3539,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1497,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3828,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1496,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4036,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1495,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 8300,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1356,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.27,
+   "elapsed_ms": 7043,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1265,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4252,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1249,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.22,
+   "elapsed_ms": 5959,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 66,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4505,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 152,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.57,
+   "elapsed_ms": 15617,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 831,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.32,
+   "elapsed_ms": 9985,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 205,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.53,
+   "elapsed_ms": 16127,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 2,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.51,
+   "elapsed_ms": 14903,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1172,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.46,
+   "elapsed_ms": 33862,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 206,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.33,
+   "elapsed_ms": 9739,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 65,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 5902,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 64,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3626,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 52,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.16,
+   "elapsed_ms": 4916,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1609,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.18,
+   "elapsed_ms": 5889,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 676,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5620,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 675,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 3463,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 674,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 4352,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 673,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.17,
+   "elapsed_ms": 5110,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 672,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3679,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 671,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.09,
+   "elapsed_ms": 3733,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 670,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.12,
+   "elapsed_ms": 3457,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 669,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.13,
+   "elapsed_ms": 4284,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 809,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.25,
+   "elapsed_ms": 8487,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1450,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.38,
+   "elapsed_ms": 13103,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 610,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.42,
+   "elapsed_ms": 13570,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 609,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.26,
+   "elapsed_ms": 8160,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 607,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.47,
+   "elapsed_ms": 14379,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 606,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.46,
+   "elapsed_ms": 15026,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 668,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.1,
+   "elapsed_ms": 4145,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 818,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.15,
+   "elapsed_ms": 4673,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 605,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.31,
+   "elapsed_ms": 10235,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  }
+ ],
+ "stalls": [],
+ "stop_reason": "max_articles",
+ "finished_at": "2026-11-28T04:59:09.761901+00:00",
+ "elapsed_s": 940.9,
+ "processed": 561,
+ "ok": 553,
+ "failed": 8,
+ "skipped": 0,
+ "partial": 0,
+ "l3_completed": 181,
+ "credits_spent": 139.81,
+ "rate_per_min": 35.77,
+ "success_rate_pct": 98.6,
+ "latency_ms_p50": 7117,
+ "usage_after": {
+  "tokens_today": 3301802,
+  "cost_usd_today": 1.256347,
+  "credits_today": 356.04,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 16698198,
+  "remaining_usd": 0.743653,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1143.96,
+  "calls_today": 1574,
+  "ok_calls_today": 1419,
+  "failed_calls_today": 155,
+  "failed_credits_today": 60.33,
+  "success_rate_pct": 90.2,
+  "avg_credits_per_call": 0.2262,
+  "affordable_calls_left": 5057,
+  "configured": true,
+  "enabled": true
+ },
+ "queue_after": {
+  "stage2": {
+   "DONE": 444
+  },
+  "stage3": {
+   "DONE": 220
+  },
+  "l2_queue": 484,
+  "l3_queue": 131,
+  "queue_total": 615,
+  "stale_cache_l2": 897,
+  "stale_cache_l3": 277,
+  "ai_verified": 444,
+  "ai_level2": 224,
+  "ai_level3": 220,
+  "articles_total": 1704,
+  "coverage_pct": 26.1,
+  "throughput_per_hour": 628,
+  "rate_series_10min": [
+   {
+    "t": "01:59",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:09",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:19",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:29",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "02:39",
+    "calls": 1,
+    "ok": 1,
+    "credits": 0.01
+   },
+   {
+    "t": "02:49",
+    "calls": 77,
+    "ok": 60,
+    "credits": 15.94
+   },
+   {
+    "t": "02:59",
+    "calls": 339,
+    "ok": 323,
+    "credits": 41.6
+   },
+   {
+    "t": "03:09",
+    "calls": 191,
+    "ok": 181,
+    "credits": 21.13
+   },
+   {
+    "t": "03:19",
+    "calls": 56,
+    "ok": 48,
+    "credits": 13.87
+   },
+   {
+    "t": "03:29",
+    "calls": 134,
+    "ok": 114,
+    "credits": 37.37
+   },
+   {
+    "t": "03:39",
+    "calls": 22,
+    "ok": 13,
+    "credits": 25.38
+   },
+   {
+    "t": "03:49",
+    "calls": 43,
+    "ok": 35,
+    "credits": 13.15
+   },
+   {
+    "t": "03:59",
+    "calls": 23,
+    "ok": 21,
+    "credits": 6.62
+   },
+   {
+    "t": "04:09",
+    "calls": 17,
+    "ok": 14,
+    "credits": 4.66
+   },
+   {
+    "t": "04:19",
+    "calls": 0,
+    "ok": 0,
+    "credits": 0.0
+   },
+   {
+    "t": "04:29",
+    "calls": 11,
+    "ok": 8,
+    "credits": 3.47
+   },
+   {
+    "t": "04:39",
+    "calls": 270,
+    "ok": 237,
+    "credits": 69.26
+   },
+   {
+    "t": "04:49",
+    "calls": 387,
+    "ok": 361,
+    "credits": 103.02
+   }
+  ],
+  "backfill_days_guard": 30,
+  "prompt_version": "2026-11-28.3",
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "history": {
+   "calls_24h": 1574,
+   "ok_24h": 1419,
+   "failed_24h": 155,
+   "credits_24h": 356.04,
+   "avg_latency_ms_24h": 7976,
+   "success_rate_24h_pct": 90.2,
+   "failure_reasons": [
+    [
+     "空输出（推理 token 吃满预算）",
+     79
+    ],
+    [
+     "输出被截断/非法 JSON",
+     68
+    ],
+    [
+     "服务端 HTTP 错误",
+     8
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "label": "smoke2",
+ "started_at": "2026-11-28T04:40:57.020780+00:00",
+ "policy": {
+  "workers": 2,
+  "max_articles": 6,
+  "budget_credits": 1294.61,
+  "reserve_credits": 20.0,
+  "backfill_days_guard": 30,
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "prompt_version": "2026-11-28.3",
+  "priority": "用户关注/收藏 > NEW/UPDATED > S>A>B>C>U>D > 发布时间新"
+ },
+ "usage_before": {
+  "tokens_today": 1718212,
+  "cost_usd_today": 0.596368,
+  "credits_today": 185.39,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 18281788,
+  "remaining_usd": 1.403632,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1314.61,
+  "calls_today": 921,
+  "ok_calls_today": 824,
+  "failed_calls_today": 97,
+  "failed_credits_today": 40.73,
+  "success_rate_pct": 89.5,
+  "avg_credits_per_call": 0.2013,
+  "affordable_calls_left": 6530,
+  "configured": true,
+  "enabled": true
+ },
+ "queue_before": {
+  "stage2": {
+   "DONE": 69
+  },
+  "stage3": {
+   "DONE": 32
+  },
+  "l2_queue": 886,
+  "l3_queue": 37,
+  "queue_total": 923,
+  "stale_cache_l2": 897,
+  "stale_cache_l3": 44,
+  "ai_verified": 69,
+  "ai_level2": 37,
+  "ai_level3": 32,
+  "articles_total": 1704,
+  "coverage_pct": 4.0,
+  "throughput_per_hour": 60,
+  "backfill_days_guard": 30,
+  "prompt_version": "2026-11-28.3",
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "history": {
+   "calls_24h": 921,
+   "ok_24h": 824,
+   "failed_24h": 97,
+   "credits_24h": 185.39,
+   "avg_latency_ms_24h": 7896,
+   "success_rate_24h_pct": 89.5,
+   "failure_reasons": [
+    [
+     "空输出（推理 token 吃满预算）",
+     50
+    ],
+    [
+     "输出被截断/非法 JSON",
+     47
+    ]
+   ]
+  }
+ },
+ "cycles": [
+  {
+   "cycle": 1,
+   "picked": 9,
+   "ok": 9,
+   "fail": 0,
+   "skip": 0,
+   "credits": 2.67,
+   "started": "2026-11-28T04:40:57.096450+00:00",
+   "elapsed_s": 48.4,
+   "rate_per_min": 11.16
+  }
+ ],
+ "items": [
+  {
+   "article_id": 292,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.25,
+   "elapsed_ms": 7256,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1387,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.3,
+   "elapsed_ms": 9619,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 237,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.23,
+   "elapsed_ms": 8052,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 664,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.14,
+   "elapsed_ms": 4812,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 238,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.2,
+   "elapsed_ms": 6884,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 240,
+   "level": 2,
+   "ok": true,
+   "skipped": false,
+   "credits": 0.24,
+   "elapsed_ms": 7819,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 292,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.57,
+   "elapsed_ms": 17450,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 1387,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.38,
+   "elapsed_ms": 11542,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  },
+  {
+   "article_id": 237,
+   "level": 3,
+   "ok": true,
+   "skipped": true,
+   "credits": 0.36,
+   "elapsed_ms": 13686,
+   "reason": null,
+   "message": "",
+   "stages": {
+    "basic": {
+     "ok": true,
+     "skipped": true,
+     "reason": "缓存命中（content_hash+prompt_version+model 均未变）"
+    },
+    "deep": {
+     "ok": true,
+     "skipped": null,
+     "reason": ""
+    }
+   }
+  }
+ ],
+ "stalls": [],
+ "stop_reason": "max_articles",
+ "finished_at": "2026-11-28T04:41:45.454610+00:00",
+ "elapsed_s": 48.4,
+ "processed": 9,
+ "ok": 9,
+ "failed": 0,
+ "skipped": 0,
+ "partial": 0,
+ "l3_completed": 3,
+ "credits_spent": 2.67,
+ "rate_per_min": 11.16,
+ "success_rate_pct": 100.0,
+ "latency_ms_p50": 8052,
+ "usage_after": {
+  "tokens_today": 1742845,
+  "cost_usd_today": 0.60651,
+  "credits_today": 188.06,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 18257155,
+  "remaining_usd": 1.39349,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1311.94,
+  "calls_today": 930,
+  "ok_calls_today": 833,
+  "failed_calls_today": 97,
+  "failed_credits_today": 40.73,
+  "success_rate_pct": 89.6,
+  "avg_credits_per_call": 0.2022,
+  "affordable_calls_left": 6487,
+  "configured": true,
+  "enabled": true
+ },
+ "queue_after": {
+  "stage2": {
+   "DONE": 69
+  },
+  "stage3": {
+   "DONE": 34
+  },
+  "l2_queue": 880,
+  "l3_queue": 34,
+  "queue_total": 914,
+  "stale_cache_l2": 897,
+  "stale_cache_l3": 43,
+  "ai_verified": 69,
+  "ai_level2": 35,
+  "ai_level3": 34,
+  "articles_total": 1704,
+  "coverage_pct": 4.0,
+  "throughput_per_hour": 66,
+  "backfill_days_guard": 30,
+  "prompt_version": "2026-11-28.3",
+  "models": {
+   "classify": "cn:deepseek-v4-flash",
+   "translate": "cn:deepseek-v4-flash",
+   "summarize": "cn:deepseek-v4-flash",
+   "score": "cn:deepseek-v4-flash",
+   "brief": "cn:deepseek-v4-flash"
+  },
+  "history": {
+   "calls_24h": 930,
+   "ok_24h": 833,
+   "failed_24h": 97,
+   "credits_24h": 188.06,
+   "avg_latency_ms_24h": 7913,
+   "success_rate_24h_pct": 89.6,
+   "failure_reasons": [
+    [
+     "空输出（推理 token 吃满预算）",
+     50
+    ],
+    [
+     "输出被截断/非法 JSON",
+     47
+    ]
+   ]
+  }
+ }
+}

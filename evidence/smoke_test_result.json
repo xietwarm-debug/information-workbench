@@ -76,22 +76,22 @@
   {
    "check": "新增或已是最新",
    "result": "PASS",
-   "detail": "1575 → 1575"
+   "detail": "1704 → 1704"
   },
   {
    "check": "重复采集不重复入库",
    "result": "PASS",
-   "detail": "第二次新增 0，总数 1575 → 1575"
+   "detail": "第二次新增 0，总数 1704 → 1704"
   },
   {
    "check": "articles 列表",
    "result": "PASS",
-   "detail": "1542"
+   "detail": "1668"
   },
   {
    "check": "详情含原文链接",
    "result": "PASS",
-   "detail": "https://normandie-univ.hal.science/hal-05885837v1"
+   "detail": "https://shs.hal.science/halshs-05886166v1"
   },
   {
    "check": "详情含来源等级",
@@ -116,17 +116,17 @@
   {
    "check": "Markdown 导出",
    "result": "PASS",
-   "detail": "written=0 conflicts=1"
+   "detail": "written=1 conflicts=0"
   },
   {
    "check": "英文搜索命中自身",
    "result": "PASS",
-   "detail": "q=Horse hits=2"
+   "detail": "q=Dimensioning hits=1"
   },
   {
    "check": "中文 2 字子串搜索",
    "result": "PASS",
-   "detail": "q=欧洲 hits=4 method=LIKE 回退（FTS 未命中）"
+   "detail": "q=海绵 hits=1 method=LIKE 回退（FTS 未命中）"
   },
   {
    "check": "listing 入口不被静默接受",
@@ -146,7 +146,7 @@
   {
    "check": "主题匹配返回结构",
    "result": "PASS",
-   "detail": "matches=1495"
+   "detail": "matches=1621"
   },
   {
    "check": "生成简报",
@@ -161,12 +161,12 @@
   {
    "check": "采集状态含提取率",
    "result": "PASS",
-   "detail": "61.2%"
+   "detail": "59.3%"
   },
   {
    "check": "任务日志",
    "result": "PASS",
-   "detail": "248"
+   "detail": "288"
   },
   {
    "check": "设置不含密钥",

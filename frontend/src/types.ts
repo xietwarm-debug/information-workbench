@@ -327,6 +327,38 @@ export interface AnalysisUsage {
   remaining_usd: number;
   configured: boolean;
   enabled: boolean;
+  // v0.2.3
+  credits_today?: number;
+  credit_limit?: number | null;
+  remaining_credits?: number | null;
+  calls_today?: number;
+  ok_calls_today?: number;
+  failed_calls_today?: number;
+  failed_credits_today?: number;
+  success_rate_pct?: number | null;
+  avg_credits_per_call?: number;
+  affordable_calls_left?: number | null;
+  base_url?: string;
+}
+
+/** GET /analysis/status（v0.2.3 运行状态总览） */
+export interface AnalysisStatus {
+  queue: {
+    l2_queue: number; l3_queue: number; queue_total: number;
+    stale_cache_l2: number; stale_cache_l3: number;
+    stage2: Record<string, number>; stage3: Record<string, number>;
+    ai_verified: number; ai_level2: number; ai_level3: number;
+    articles_total: number; coverage_pct: number; throughput_per_hour: number;
+    backfill_days_guard: number; prompt_version: string;
+    models: Record<string, string | null>;
+  };
+  rate_series_10min: { t: string; calls: number; ok: number; credits: number }[];
+  history: {
+    calls_24h?: number; ok_24h?: number; failed_24h?: number; credits_24h?: number;
+    avg_latency_ms_24h?: number; success_rate_24h_pct?: number | null;
+    failure_reasons?: [string, number][];
+  };
+  usage: AnalysisUsage;
 }
 
 /** GET /analysis/queue */

@@ -3,7 +3,7 @@
 """
 package.py —— 生成 v0.2.1 交付包（排除临时/缓存/本地数据）
 
-用法：python scripts/package.py [--out D:\\path] [--name information-workbench-v0.2.2.zip]
+用法：python scripts/package.py [--out D:\\path] [--name information-workbench-v0.2.3.zip]
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def included(p: Path) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT.parent))
-    ap.add_argument("--name", default="information-workbench-v0.2.2.zip")
+    ap.add_argument("--name", default="information-workbench-v0.2.3.zip")
     a = ap.parse_args()
     out = Path(a.out) / a.name
     if out.exists():
@@ -70,13 +70,15 @@ def main() -> int:
     print("打包完成：%s" % out)
     print("文件数 %d，原始 %.2f MB，压缩后 %.2f MB" % (n, total / 1024 / 1024, size_mb))
     # 自检：关键文件必须在包里
-    need = ["docs/v0.2.2/00_UPGRADE_SUMMARY.md", "docs/v0.2.2/07_KNOWN_ISSUES.md",
+    need = ["docs/v0.2.3/00_UPGRADE_SUMMARY.md", "docs/v0.2.3/05_KNOWN_ISSUES.md",
+            "docs/v0.2.3/01_FIXES.md", "docs/v0.2.3/04_VALIDATION_500.md",
             "docs/v0.2.2/01_AI_ACCESS_AND_SECURITY.md",
             "docs/v0.2.2/03_MODEL_EVALUATION_200.md",
             "backend/migrations/versions/0003_value_time_lang.py",
             "backend/migrations/versions/0005_ai_stages.py",
             "backend/app/quality/numcheck.py",
             "backend/app/analysis/pipeline.py",
+            "scripts/queue_drain.py", "backend/tests/test_stability_v023.py",
             "scripts/ai_setup.py", "scripts/ai_benchmark.py",
             "scripts/ai_audit.py", "scripts/ai_production_run.py",
             "backend/migrations/versions/0004_domain_method.py",
@@ -85,6 +87,8 @@ def main() -> int:
             "scripts/source_optimization.py", "scripts/ai_eval.py",
             "backend/app/quality/value.py", "backend/app/quality/time_model.py",
             "backend/app/quality/lang.py", "backend/app/api/homepage.py",
+            "evidence/v0.2.3/final_snapshot.json",
+            "evidence/v0.2.3/queue_drain_drain520b.json",
             "evidence/v0.2.2/ai_benchmark_summary.json",
             "evidence/v0.2.2/ai_audit_production.json",
             "evidence/v0.2.2/ai_briefs.json",

@@ -48,29 +48,64 @@ def _today_usage() -> tuple[int, float]:
     return tok, cost
 
 
-def _today_usage_full() -> tuple[int, float, float]:
-    from sqlalchemy import func, select
+def _today_usage_detail() -> dict:
+    """当日用量明细。
+
+    v0.2.3 修复：**失败调用也可能真实扣费**（模型已返回但 JSON 被截断/为空时，
+    反代照样计 credit）。v0.2.2 只统计 ok=True 的行，导致预算被低估、实际花费超出闸门。
+    现在 tokens/credits 一律统计全部调用，同时把成功/失败分列出来。
+    """
+    from sqlalchemy import case, func, select
     from ..models import AiUsageLog as L
     day_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     with session_scope() as s:
-        rows = s.execute(select(func.coalesce(func.sum(L.tokens_in), 0),
-                                func.coalesce(func.sum(L.tokens_out), 0),
-                                func.coalesce(func.sum(L.cost_usd), 0.0),
-                                func.coalesce(func.sum(L.credits), 0.0))
-                         .where(L.called_at >= day_start, L.ok.is_(True))).one()
-    return int(rows[0] or 0) + int(rows[1] or 0), float(rows[2] or 0.0), float(rows[3] or 0.0)
+        row = s.execute(
+            select(func.coalesce(func.sum(L.tokens_in), 0),
+                   func.coalesce(func.sum(L.tokens_out), 0),
+                   func.coalesce(func.sum(L.cost_usd), 0.0),
+                   func.coalesce(func.sum(L.credits), 0.0),
+                   func.count(),
+                   func.coalesce(func.sum(case((L.ok.is_(True), 1), else_=0)), 0),
+                   func.coalesce(func.sum(case((L.ok.is_(False), 1), else_=0)), 0),
+                   func.coalesce(func.sum(case((L.ok.is_(False), L.credits), else_=0.0)), 0.0))
+            .where(L.called_at >= day_start)).one()
+    return {
+        "tokens": int(row[0] or 0) + int(row[1] or 0),
+        "cost_usd": float(row[2] or 0.0),
+        "credits": float(row[3] or 0.0),
+        "calls": int(row[4] or 0),
+        "ok_calls": int(row[5] or 0),
+        "failed_calls": int(row[6] or 0),
+        "failed_credits": float(row[7] or 0.0),
+    }
+
+
+def _today_usage_full() -> tuple[int, float, float]:
+    d = _today_usage_detail()
+    return d["tokens"], d["cost_usd"], d["credits"]
 
 
 def usage_snapshot() -> dict:
     cfg = ai_runtime_config()
-    tokens, cost, credits = _today_usage_full()
+    d = _today_usage_detail()
+    tokens, cost, credits = d["tokens"], d["cost_usd"], d["credits"]
+    remaining_credits = max(0.0, cfg.get("daily_credit_limit", 0) - credits)
+    avg_per_call = (credits / d["calls"]) if d["calls"] else 0.0
+    success_rate = round(100.0 * d["ok_calls"] / d["calls"], 1) if d["calls"] else None
     return {"tokens_today": tokens, "cost_usd_today": round(cost, 6),
             "credits_today": round(credits, 4), "base_url": cfg["base_url"],
             "token_limit": cfg["daily_token_limit"], "cost_limit_usd": cfg["daily_cost_limit_usd"],
             "remaining_tokens": max(0, cfg["daily_token_limit"] - tokens),
             "remaining_usd": round(max(0.0, cfg["daily_cost_limit_usd"] - cost), 6),
             "credit_limit": cfg.get("daily_credit_limit"),
-            "remaining_credits": round(max(0.0, cfg.get("daily_credit_limit", 0) - credits), 2),
+            "remaining_credits": round(remaining_credits, 2),
+            "calls_today": d["calls"], "ok_calls_today": d["ok_calls"],
+            "failed_calls_today": d["failed_calls"],
+            "failed_credits_today": round(d["failed_credits"], 4),
+            "success_rate_pct": success_rate,
+            "avg_credits_per_call": round(avg_per_call, 4),
+            "affordable_calls_left": (int(remaining_credits / avg_per_call)
+                                      if avg_per_call > 0 else None),
             "configured": cfg["configured"], "enabled": cfg["enabled"]}
 
 
@@ -89,25 +124,18 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
               max_tokens: int | None = None, stage: int | None = None) -> dict:
     """调用模型并解析 JSON；失败抛异常（绝不返回假数据）
 
-    v0.2.2 适配"推理型模型"的三个现实问题：
-    1. 推理 token 会吃掉 max_tokens，导致 content 为空且 finish_reason=length
-       → 自动放大预算重试（最多 2 次，上限 cfg.max_output_tokens）；
-    2. 部分反代的 `response_format=json_object` 会导致空 content
-       → 先按配置决定是否带；带上了仍为空则**去掉**再试一次；
-    3. 思考内容在 `reasoning_content` 里，绝不当作答案使用（避免伪造/半截 JSON）。
+    v0.2.3 修复三个记账/预算缺陷：
+    1. **一次尝试只写一条账**：v0.2.2 在校验 JSON 之前就写了 ok=True，解析失败后又写一条
+       ok=False，同一次调用被记两遍（成本重复计入）。
+    2. **失败调用也计花费**：模型已返回但内容为空/被截断时，反代照样扣 credit，
+       这条账必须带 credits 落库，否则预算被低估。
+    3. **重试之间复查预算**：v0.2.2 只在函数入口检查一次，重试循环可以把预算打穿。
     """
     cfg = ai_runtime_config()
     if not cfg["configured"]:
         raise AiNotConfigured("未配置模型 API（缺少 IW_AI_API_KEY）")
     if not cfg["enabled"]:
         raise AiNotConfigured("AI 未启用（IW_AI_ENABLED=false 或设置中关闭）")
-    tokens_today, cost_today, credits_today = _today_usage_full()
-    if tokens_today >= cfg["daily_token_limit"]:
-        raise AiBudgetExceeded("已达当日 token 上限（%d）" % cfg["daily_token_limit"])
-    if cost_today >= cfg["daily_cost_limit_usd"]:
-        raise AiBudgetExceeded("已达当日费用上限（%.2f USD）" % cfg["daily_cost_limit_usd"])
-    if credits_today >= cfg.get("daily_credit_limit", 1e9):
-        raise AiBudgetExceeded("已达当日 credit 上限（%.1f）" % cfg["daily_credit_limit"])
 
     model = model or cfg["models"].get(task) or cfg["models"]["classify"]
     url = cfg["base_url"].rstrip("/") + "/chat/completions"
@@ -117,9 +145,22 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
     headers = {"Authorization": "Bearer %s" % settings.ai_api_key,
                "Content-Type": "application/json"}
 
+    def _check_budget(extra_credits: float = 0.0) -> None:
+        tokens_today, cost_today, credits_today = _today_usage_full()
+        if tokens_today >= cfg["daily_token_limit"]:
+            raise AiBudgetExceeded("已达当日 token 上限（%d）" % cfg["daily_token_limit"])
+        if cost_today >= cfg["daily_cost_limit_usd"]:
+            raise AiBudgetExceeded("已达当日费用上限（%.2f USD）" % cfg["daily_cost_limit_usd"])
+        if credits_today + extra_credits >= cfg.get("daily_credit_limit", 1e9):
+            raise AiBudgetExceeded("已达当日 credit 上限（%.1f）"
+                                   % cfg["daily_credit_limit"])
+
+    _check_budget()
     last_err = None
     grow = 0
+    spent_credits = 0.0
     for attempt in range(cfg["retries"] + 3):
+        _check_budget(spent_credits)
         payload = {
             "model": model,
             "messages": [{"role": "system", "content": system},
@@ -134,6 +175,7 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             with httpx.Client(timeout=cfg["timeout"]) as c:
                 r = c.post(url, json=payload, headers=headers)
             latency = int((time.time() - t0) * 1000)
+
             if r.status_code >= 400:
                 body = redact(r.text[:400])
                 _log(task, model, article_id, 0, 0, 0.0, latency, False,
@@ -157,38 +199,37 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             credits = float(usage.get("credit") or usage.get("credits") or 0.0)
             cost = (tin / 1_000_000) * cfg["price_in_per_mtok"] + \
                    (tout / 1_000_000) * cfg["price_out_per_mtok"]
+            spent_credits += credits
 
-            # 空输出 + 被截断：推理吃掉了预算 → 放大预算重试（并去掉 json_object 再试）
+            # 先解析，再决定这条账是成功还是失败（一次尝试只落一条）
+            parsed = None
+            parse_err = None
             if not content.strip():
-                _log(task, model, article_id, tin, tout, cost, latency, False,
-                     "空输出（finish_reason=%s, reasoning_tokens=%s）"
-                     % (finish, usage.get("completion_thinking_tokens")),
-                     credits=credits, stage=stage)
-                grow += 1
-                budget = min(ceiling, max(budget * 2, 1024))
-                if grow >= 2:
-                    payload.pop("response_format", None)
-                last_err = "模型返回空内容（finish_reason=%s）" % finish
-                continue
+                parse_err = "空输出（finish_reason=%s, reasoning_tokens=%s）" % (
+                    finish, usage.get("completion_thinking_tokens"))
+            else:
+                try:
+                    parsed = json.loads(_extract_json(content))
+                except json.JSONDecodeError as e:
+                    parse_err = "输出不是合法 JSON（%s，finish=%s）" % (e, finish)
 
-            _log(task, model, article_id, tin, tout, cost, latency, True, None,
-                 credits=credits, stage=stage)
-            try:
-                parsed = json.loads(_extract_json(content))
-            except json.JSONDecodeError as e:
-                # 截断或非法 JSON 都再试一次（放大预算 + 去掉 json_object）
-                if grow < 2:
-                    grow += 1
-                    budget = min(ceiling, max(budget * 2, 1024))
-                    last_err = "输出不是合法 JSON（%s，finish=%s）" % (e, finish)
-                    _log(task, model, article_id, tin, tout, cost, latency, False,
-                         last_err, credits=credits, stage=stage)
-                    continue
-                raise AiCallError("模型输出不是合法 JSON：%s" % e)
-            return {"data": parsed, "model": model, "tokens_in": tin, "tokens_out": tout,
-                    "cost_usd": cost, "credits": credits, "latency_ms": latency,
-                    "finish_reason": finish,
-                    "reasoning_tokens": int(usage.get("completion_thinking_tokens") or 0)}
+            _log(task, model, article_id, tin, tout, cost, latency,
+                 parsed is not None, parse_err, credits=credits, stage=stage)
+
+            if parsed is not None:
+                return {"data": parsed, "model": model, "tokens_in": tin, "tokens_out": tout,
+                        "cost_usd": cost, "credits": credits, "latency_ms": latency,
+                        "finish_reason": finish, "attempts": attempt + 1,
+                        "reasoning_tokens": int(usage.get("completion_thinking_tokens") or 0)}
+
+            last_err = parse_err
+            grow += 1
+            budget = min(ceiling, max(budget * 2, 1500))
+            if grow >= 2:
+                payload.pop("response_format", None)
+            if grow >= 3:
+                break
+            continue
         except AiCallError:
             raise
         except (httpx.HTTPError, json.JSONDecodeError) as e:

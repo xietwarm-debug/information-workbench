@@ -35,11 +35,11 @@ import httpx                                     # noqa: E402
 
 OUT = ROOT / "evidence" / "v0.2.2"
 
-# 默认只探测**本机**常见 OpenAI 兼容端口。
-# v0.2.1 曾把 https://api.openai.com/v1 放进候选列表，一旦配置了密钥，
-# 探测就会把 Bearer 令牌发给第三方主机 —— 这是凭据泄漏，v0.2.2 已彻底移除。
-LOCAL_CANDIDATES = ["http://127.0.0.1:7863/v1", "http://127.0.0.1:7863",
-                    "http://127.0.0.1:11434/v1", "http://127.0.0.1:8080/v1"]
+# v0.2.3：**不再有候选列表**。
+# v0.2.1 把 api.openai.com 放进候选 → 会把 Bearer 发给第三方；
+# v0.2.2 改成"本机白名单循环探测 4 个端口" → 仍会把密钥发给用户没有指定的本机服务。
+# 现在只认用户配置的 IW_AI_BASE_URL 这一个地址；要探测别的地址必须显式 --base，
+# 且非本机地址还要再显式 --allow-remote。
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
 
 
@@ -118,10 +118,16 @@ def probe_one(base: str, key: str | None, *, allow_remote: bool = False) -> dict
 
 
 def probe(base: str | None = None, *, allow_remote: bool = False) -> dict:
+    """只探测**一个**地址：默认是用户配置的 IW_AI_BASE_URL。
+
+    - 没有候选列表、没有自动发现、没有对多个服务广播凭据；
+    - 传入 `base` 覆盖时必须与配置不同 → 视为"用户显式指定"，仍按本机/远程规则决定是否带凭据。
+    """
     from app.config import settings
     key = settings.ai_api_key or None
-    targets = [base] if base else list(dict.fromkeys(
-        [settings.ai_base_url] + LOCAL_CANDIDATES))
+    configured = (settings.ai_base_url or "").rstrip("/")
+    target = (base or configured).rstrip("/")
+    targets = [target] if target else []
     results = [probe_one(b, key, allow_remote=allow_remote) for b in targets if b]
     sent_to = [r["base"] for r in results if r.get("credentials_sent")]
     reachable = [r for r in results if r["status"] is not None]
@@ -130,6 +136,8 @@ def probe(base: str | None = None, *, allow_remote: bool = False) -> dict:
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "api_key_present": bool(key), "api_key_masked": _mask(key),
         "current_base_url": settings.ai_base_url,
+        "targets_probed": targets,
+        "policy": "仅探测 IW_AI_BASE_URL 指定的单一地址；不存在候选列表",
         "results": results,
         "reachable_count": len(reachable), "usable_count": len(usable),
         "credential_policy": ("仅本机/私网地址携带 API Key；远程地址需 --allow-remote 显式开启"
@@ -183,7 +191,6 @@ def _load_ref() -> dict[int, dict]:
 def evaluate(limit: int = 30, level: int = 2, allow_remote: bool = False) -> dict:
     from app.analysis import pipeline
     from app.analysis.client import usage_snapshot
-    from app.config import settings
     from app.db import raw_connect
     from app.services.settings_service import ai_runtime_config
 

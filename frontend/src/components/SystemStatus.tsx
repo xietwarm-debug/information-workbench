@@ -2,7 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import { ErrorBox, Loading, SectionTitle, timeAgo } from "./ui";
 import {
-  AnalysisQueue, AnalysisUsage, BriefListItem, CollectionStatus, Health, QualityDistribution,
+  AnalysisQueue, AnalysisStatus, AnalysisUsage, BriefListItem, CollectionStatus, Health,
+  QualityDistribution,
 } from "../types";
 
 /**
@@ -25,6 +26,9 @@ export default function SystemStatus() {
   });
   const queue = useQuery<AnalysisQueue>({
     queryKey: ["analysis-queue"], queryFn: api.analysisQueue, refetchInterval: 60_000,
+  });
+  const aiStatus = useQuery<AnalysisStatus>({
+    queryKey: ["analysis-status"], queryFn: api.analysisStatus, refetchInterval: 30_000,
   });
   const briefs = useQuery<{ items: BriefListItem[] }>({
     queryKey: ["briefs"], queryFn: () => api.briefs(3), refetchInterval: 120_000,
@@ -51,6 +55,7 @@ export default function SystemStatus() {
   const c = col.data;
   const u = usage.data;
   const q = queue.data;
+  const aS = aiStatus.data;
   const lastBrief = briefs.data?.items?.[0];
 
   return (
@@ -60,7 +65,7 @@ export default function SystemStatus() {
           <button className="btn btn-ghost !py-0.5 !px-2 text-3xs"
             onClick={() => {
               health.refetch(); col.refetch(); usage.refetch();
-              queue.refetch(); briefs.refetch(); dist.refetch();
+              queue.refetch(); briefs.refetch(); dist.refetch(); aiStatus.refetch();
             }}>
             刷新
           </button>
@@ -126,7 +131,7 @@ export default function SystemStatus() {
           )}
         </div>
 
-        {/* AI 连接状态 */}
+        {/* AI 运行状态（v0.2.3：队列速度 / 成功率 / credits / 失败原因） */}
         <div className="card p-3">
           <SectionTitle extra={
             <span className={`chip ${h?.ai?.configured && h?.ai?.enabled
@@ -134,16 +139,109 @@ export default function SystemStatus() {
               {h?.ai?.configured ? (h.ai.enabled ? "可用" : "已配置但未启用") : "未配置"}
             </span>
           }>
-            AI 连接状态
+            AI 运行状态
           </SectionTitle>
-          {usage.isLoading && <Loading label="读取用量…" />}
-          {usage.error && <ErrorBox error={usage.error} />}
-          {u && (
+          {aiStatus.isLoading && <Loading label="读取运行状态…" />}
+          {aiStatus.error && <ErrorBox error={aiStatus.error} />}
+          {aS && (
+            <div className="space-y-2 text-2xs">
+              {/* 队列 */}
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <Row k="L2 待分析" v={String(aS.queue.l2_queue)} />
+                <Row k="L3 待深度" v={String(aS.queue.l3_queue)} />
+                <Row k="队列合计" v={String(aS.queue.queue_total)} />
+                <Row k="处理速度" v={`${aS.queue.throughput_per_hour} 条/小时`} />
+                <Row k="已分析" v={`${aS.queue.ai_verified}（L2 ${aS.queue.ai_level2} / L3 ${aS.queue.ai_level3}）`} />
+                <Row k="覆盖率" v={`${aS.queue.coverage_pct}%`} />
+                <Row k="缓存失效待重跑" v={`L2 ${aS.queue.stale_cache_l2} · L3 ${aS.queue.stale_cache_l3}`} />
+                <Row k="补采保护" v={`超过 ${aS.queue.backfill_days_guard} 天不排队`} />
+              </div>
+
+              {/* 10 分钟速率条 */}
+              {aS.rate_series_10min?.length > 0 && (
+                <div>
+                  <div className="text-3xs text-ink-400 mb-1">
+                    最近 3 小时调用量（每 10 分钟，绿=成功 / 红=失败）
+                  </div>
+                  <div className="flex items-end gap-[2px] h-10">
+                    {(() => {
+                      const max = Math.max(
+                        1, ...aS.rate_series_10min.map((b) => b.calls));
+                      return aS.rate_series_10min.map((b, i) => {
+                        const bad = Math.max(0, b.calls - b.ok);
+                        return (
+                          <div key={i} className="flex-1 flex flex-col justify-end"
+                            title={`${b.t} 调用 ${b.calls}（成功 ${b.ok}，失败 ${bad}），${b.credits} credits`}>
+                            {bad > 0 && (
+                              <div className="bg-red-500/60 rounded-t-sm"
+                                style={{ height: `${Math.max(2, (bad / max) * 40)}px` }} />
+                            )}
+                            {b.ok > 0 && (
+                              <div className="bg-accent/70 rounded-sm"
+                                style={{ height: `${Math.max(2, (b.ok / max) * 40)}px` }} />
+                            )}
+                            {b.calls === 0 && (
+                              <div className="bg-ink-200 dark:bg-ink-700 rounded-sm" style={{ height: "2px" }} />
+                            )}
+                          </div>
+                        );
+                      });
+                    })()}
+                  </div>
+                  <div className="flex justify-between text-3xs text-ink-400 mt-0.5">
+                    <span>{aS.rate_series_10min[0]?.t}</span>
+                    <span>{aS.rate_series_10min[aS.rate_series_10min.length - 1]?.t}</span>
+                  </div>
+                </div>
+              )}
+
+              {/* 成功率与成本 */}
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-ink-200/60 dark:border-ink-700/60 pt-1.5">
+                <Row k="今日成功率" v={aS.usage.success_rate_pct != null
+                  ? `${aS.usage.success_rate_pct}%（${aS.usage.ok_calls_today}/${aS.usage.calls_today}）`
+                  : "—"} />
+                <Row k="24h 成功率" v={aS.history.success_rate_24h_pct != null
+                  ? `${aS.history.success_rate_24h_pct}%（${aS.history.ok_24h}/${aS.history.calls_24h}）`
+                  : "—"} />
+                <Row k="今日 credits" v={aS.usage.credit_limit
+                  ? `${aS.usage.credits_today} / ${aS.usage.credit_limit}`
+                  : String(aS.usage.credits_today ?? 0)} />
+                <Row k="剩余 credits" v={String(aS.usage.remaining_credits ?? "—")} />
+                <Row k="平均每调用" v={`${aS.usage.avg_credits_per_call ?? 0} credits`} />
+                <Row k="还可处理" v={aS.usage.affordable_calls_left != null
+                  ? `约 ${aS.usage.affordable_calls_left} 次调用` : "—"} />
+                <Row k="失败调用" v={`${aS.usage.failed_calls_today ?? 0} 次`} />
+                <Row k="失败已花费" v={`${aS.usage.failed_credits_today ?? 0} credits`} />
+                <Row k="今日 tokens" v={`${aS.usage.tokens_today}（上限 ${aS.usage.token_limit}）`} />
+                <Row k="24h credits" v={String(aS.history.credits_24h ?? "—")} />
+              </div>
+
+              {/* 失败原因 */}
+              {aS.history.failure_reasons && aS.history.failure_reasons.length > 0 && (
+                <div className="border-t border-ink-200/60 dark:border-ink-700/60 pt-1.5">
+                  <div className="text-3xs text-ink-400 mb-1">失败原因（24h Top 5）</div>
+                  <ul className="space-y-0.5">
+                    {aS.history.failure_reasons.map(([reason, n]) => (
+                      <li key={reason} className="flex justify-between gap-2 text-3xs">
+                        <span className="truncate">{reason}</span>
+                        <span className="font-mono text-ink-400">{n}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="text-3xs text-ink-400 leading-relaxed border-t border-ink-200/60 dark:border-ink-700/60 pt-1.5">
+                模型 <span className="font-mono">{aS.queue.models.classify}</span> ·
+                提示词 <span className="font-mono">{aS.queue.prompt_version}</span> ·
+                地址 <span className="font-mono">{aS.usage.base_url}</span>
+              </div>
+            </div>
+          )}
+          {!aS && u && (
             <div className="space-y-1 text-2xs">
               <Row k="configured / enabled" v={`${u.configured} / ${u.enabled}`} mono />
               <Row k="今日 tokens" v={`${u.tokens_today}（上限 ${u.token_limit}）`} />
-              <Row k="今日费用" v={`$${u.cost_usd_today.toFixed(4)}（上限 $${u.cost_limit_usd}）`} />
-              <Row k="剩余额度" v={`${u.remaining_tokens} tokens · $${u.remaining_usd.toFixed(2)}`} />
               {!u.configured && (
                 <div className="text-3xs text-ink-400 leading-relaxed">
                   未配置模型：分析与简报只走规则，不会调用外部 API，也不会伪造内容。

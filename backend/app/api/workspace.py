@@ -355,6 +355,21 @@ def analysis_usage():
     return usage_snapshot()
 
 
+@router.get("/analysis/status")
+def analysis_status():
+    """AI 运行状态总览：队列/速度/成功率/credits/失败原因（前端状态面板用）"""
+    status = ai_pipeline.queue_status()
+    usage = usage_snapshot()
+    return {"queue": {k: status[k] for k in (
+                "l2_queue", "l3_queue", "queue_total", "stale_cache_l2", "stale_cache_l3",
+                "stage2", "stage3", "ai_verified", "ai_level2", "ai_level3",
+                "articles_total", "coverage_pct", "throughput_per_hour",
+                "backfill_days_guard", "prompt_version", "models")},
+            "rate_series_10min": status.get("rate_series_10min") or [],
+            "history": status.get("history") or {},
+            "usage": usage}
+
+
 @router.get("/analysis/stages")
 def analysis_stages(limit: int = Query(30, ge=1, le=200), stage: int | None = None):
     """L2/L3 分阶段状态明细（用于验收与排障）"""

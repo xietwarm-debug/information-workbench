@@ -61,6 +61,9 @@ def host_is_local(base_url: str) -> bool:
     return True
 
 
+settings_probe = type("P", (), {"allow_remote": False})()
+
+
 def probe(base_url: str) -> dict:
     from app.config import settings
     key = settings.ai_api_key
@@ -69,9 +72,9 @@ def probe(base_url: str) -> dict:
     if not key:
         out["error"] = "IW_AI_API_KEY 为空：请在 .env 里填写"
         return out
-    if not host_is_local(base_url):
-        out["error"] = ("拒绝把 API Key 发往非本地地址（%s）。如需远程服务，"
-                        "请显式使用 --allow-remote。" % base_url)
+    if not host_is_local(base_url) and not getattr(settings_probe, "allow_remote", False):
+        out["error"] = ("拒绝把 API Key 发往非本地地址（%s）。"
+                        "若你确实配置了远程服务，请显式加 --allow-remote。" % base_url)
         return out
     try:
         r = httpx.get(base_url.rstrip("/") + "/models",
@@ -139,7 +142,10 @@ def main() -> int:
     ap.add_argument("--budget-credits", type=float, default=None)
     ap.add_argument("--budget-usd", type=float, default=None)
     ap.add_argument("--apply-models", nargs="*")
+    ap.add_argument("--allow-remote", action="store_true",
+                    help="允许向非本机地址发送 API Key（默认禁止）")
     a = ap.parse_args()
+    settings_probe.allow_remote = bool(a.allow_remote)
     from app.config import settings
     result: dict = {"base_url": settings.ai_base_url}
     if a.probe or not (a.enable or a.apply_models):

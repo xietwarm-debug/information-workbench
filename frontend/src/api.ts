@@ -101,6 +101,7 @@ export const api = {
     req<any>("/analysis/run", { method: "POST", body: JSON.stringify(payload) }),
   analysisUsage: () => req<any>("/analysis/usage"),
   analysisQueue: () => req<any>("/analysis/queue"),
+  analysisStatus: () => req<any>("/analysis/status"),
   health: () => req<any>("/health"),
   settings: () => req<any>("/settings"),
   saveSettings: (payload: Record<string, unknown>) =>

@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## v0.3.0 — 2026-11-28
+
+> 主题：**从文章聚合升级为事件驱动的信息工作台**。新增事件识别、跨信源聚类、事件档案、
+> 时间线、事实与证据、持续追踪、事件级简报与 Obsidian 归档；同时修掉 v0.2.3 遗留的
+> 5 个稳定性缺陷（调度吞吐、停滞检测不可达、预算并发、补采窗口、模型熔断）。
+
+### 新增：事件系统
+- 13 张新表（迁移 `0006_events`，**纯新增，不改旧表**）：events / event_articles /
+  event_updates / event_claims / entities / event_entities / event_relations /
+  event_watchlist / event_history / clustering_jobs / user_event_state /
+  event_embeddings / ai_service_state
+- 五阶段聚类：资格判断 → 事件种子（复用 L2，零成本）→ 四路召回 → 可解释打分 → AI 边界判断
+- 6 类判定：SAME_EVENT / EVENT_UPDATE / RELATED_EVENT / SAME_TOPIC_ONLY / UNRELATED / UNCERTAIN
+- 两条高精度规则短路：标题几乎一致（≥0.90）、批量发布（同发布者+同类型+3 天+标题≥0.60）、
+  版本系列（同发布者+同版本号+14 天）
+- 时间窗口按事件类型动态（产品 45 天 … 科研 900 天）
+- 事实主张 7 态（DIRECTLY_SUPPORTED / CORROBORATED / SOURCE_CLAIM / DISPUTED /
+  INSUFFICIENT_EVIDENCE / CORRECTED / RETRACTED），转载不计独立证据
+- 事件状态机 7 态 + 实质变化检测 11 类 contribution_type（转载/补采不触发提醒）
+- 事件重要性独立计算（前 3 篇均值 + 证据加分 + 进展加分，**不取文章最大值**）
+- 人工干预：合并/拆分/增删证据/改标题锁定/撤销，全部写 `event_history`
+- 多语言语义检索：`embedding.py`（MiniLM 多语言 384 维，CPU 7.4ms/条，跨语言 top1 0.450→0.930）
+- 事件级简报 6 板块 + Obsidian 事件档案导出（**不覆盖用户手写笔记**）
+- 前端：今日情报（事件优先）、事件中心、事件详情（三栏研究工作台）、关注与更新中心
+- v0.4 交接契约：`GET /events/{id}/gaps`、`POST /events/{id}/import-evidence`
+
+### 修复（v0.2.3 遗留）
+- **停滞检测不可达分支**：`queue_drain.py` 先 `queue_empty; break` 再判 `STALL`，第二段永远不可执行
+  → 抽出 `stall_decision()` 纯函数并加回归测试
+- **调度吞吐写死**：`auto_run(6,3)` 每 15 分钟 → 9 个参数全部可配置 + `adaptive_plan()` 按积压/
+  健康度/预算动态调节（不盲目提高并发）
+- **并发预算越过上限**：新增 `governor.acquire_slot()`（已花费 + 在途预留 + 预估 > 上限即拒绝）
+- **补采窗口写死 30 天**：改为 `IW_AI_BACKFILL_DAYS` 可配置 + 测试
+- **模型服务无熔断**：新增连续失败检测/自动暂停/指数退避冷却/试探恢复/手动恢复/7 类失败统计
+
+### 测试
+- 新增 `backend/tests/test_events_v030.py`（25 项）：停滞判据、补采配置、失败分类、熔断、
+  预算预留、自适应批次、日期不编造、类型推断、时间窗、跨类型降权、批量规则、事件落地、
+  同事件合并、转载不产生进展、补采不算进展、重要性非最大值、人工锁定、合并/拆分/撤销、
+  增删文章、关注未读、档案八段、导出保留记、简报去重、API 契约
+- 全量：**82 passed**
+
+
 ## v0.2.3 — 2026-11-28
 
 > 主题：**运行稳定性专项**。不新增产品功能、不重新选型、不动信源；只让"自动采集→分析→筛选→展示"

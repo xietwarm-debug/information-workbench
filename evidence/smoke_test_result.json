@@ -76,17 +76,17 @@
   {
    "check": "新增或已是最新",
    "result": "PASS",
-   "detail": "1704 → 1704"
+   "detail": "1762 → 1762"
   },
   {
    "check": "重复采集不重复入库",
    "result": "PASS",
-   "detail": "第二次新增 0，总数 1704 → 1704"
+   "detail": "第二次新增 0，总数 1762 → 1762"
   },
   {
    "check": "articles 列表",
    "result": "PASS",
-   "detail": "1668"
+   "detail": "1722"
   },
   {
    "check": "详情含原文链接",
@@ -116,7 +116,7 @@
   {
    "check": "Markdown 导出",
    "result": "PASS",
-   "detail": "written=1 conflicts=0"
+   "detail": "written=0 conflicts=1"
   },
   {
    "check": "英文搜索命中自身",
@@ -146,7 +146,7 @@
   {
    "check": "主题匹配返回结构",
    "result": "PASS",
-   "detail": "matches=1621"
+   "detail": "matches=1675"
   },
   {
    "check": "生成简报",
@@ -161,12 +161,12 @@
   {
    "check": "采集状态含提取率",
    "result": "PASS",
-   "detail": "59.3%"
+   "detail": "58.3%"
   },
   {
    "check": "任务日志",
    "result": "PASS",
-   "detail": "288"
+   "detail": "298"
   },
   {
    "check": "设置不含密钥",

@@ -99,7 +99,16 @@ def _existing_analysis(s, article_id: int) -> ArticleAnalysis | None:
 
 # ---------------------------------------------------------------- 队列
 STALE_RUNNING_MIN = 15          # RUNNING 超过这么久没更新，视为僵死可重取
-BACKFILL_DAYS = 30              # 超过这么久的历史补采默认不排队（避免无差别分析旧内容）
+BACKFILL_DAYS = 30              # 默认值；实际以配置 ai.backfill_days 为准（见 backfill_days()）
+
+
+def backfill_days() -> int:
+    """历史补采排队窗口（天）—— 读用户配置，不再写死（任务书 4.4）"""
+    try:
+        v = int(ai_runtime_config().get("backfill_days", BACKFILL_DAYS))
+    except (TypeError, ValueError):
+        v = BACKFILL_DAYS
+    return max(0, v)
 TIER_RANK = {"S": 0, "A": 1, "B": 2, "C": 3, "U": 4, "D": 6}
 FRESH_RANK = {"NEW": 0, "UPDATED": 1, "UNKNOWN_DATE": 3, "FUTURE_DATE": 4, "BACKFILL": 5}
 
@@ -162,7 +171,7 @@ def _priority_clause():
 def _backfill_guard():
     """历史补采保护：太旧的内容默认不排队（除非用户收藏过或命中关注主题）"""
     from ..models import TopicMatch, UserArticleState
-    cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=BACKFILL_DAYS)
+    cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=backfill_days())
     topic_hit = select(TopicMatch.id).where(TopicMatch.article_id == Article.article_id).exists()
     starred = select(UserArticleState.article_id).where(
         UserArticleState.article_id == Article.article_id,
@@ -747,7 +756,7 @@ def queue_status(include_history: bool = True) -> dict:
             "coverage_pct": round(100.0 * ai_verified / total_articles, 1) if total_articles else 0.0,
             "throughput_per_hour": done_1h,
             "rate_series_10min": series,
-            "backfill_days_guard": BACKFILL_DAYS,
+            "backfill_days_guard": backfill_days(),
             "prompt_version": prompts.PROMPT_VERSION,
             "models": cfg["models"],
             "history": history,

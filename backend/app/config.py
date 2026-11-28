@@ -42,7 +42,7 @@ def _f(name: str, default: float) -> float:
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.2.3"
+    version: str = "0.3.0"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -78,6 +78,16 @@ class Settings:
     ai_max_input_chars: int = _i("IW_AI_MAX_INPUT_CHARS", 6000)
     ai_max_output_tokens: int = 6000        # 单次输出上限（推理模型需要更大）
     ai_json_mode: str = "auto"             # auto/on/off：是否发送 response_format=json_object
+    # ---- v0.3 P0：自动调度吞吐与治理（全部可配置，见 docs/v0.3/01）
+    ai_l2_batch: int = 12                  # 每轮 L2 批次上限
+    ai_l3_batch: int = 6                   # 每轮 L3 批次上限
+    ai_schedule_minutes: int = 10          # 分析调度间隔（分钟）
+    ai_max_concurrency: int = 4            # 分析最大并发
+    ai_max_queue: int = 5000               # 队列超过此长度视为积压告警
+    ai_breaker_threshold: int = 6          # 连续失败多少次触发熔断
+    ai_breaker_cooldown_minutes: int = 15  # 熔断冷却（指数退避基数）
+    ai_backfill_days: int = 30             # 历史补采排队窗口（天）
+    ai_expected_credits_per_call: float = 0.3   # 预算预留的单次预估消耗
     ai_retries: int = _i("IW_AI_RETRIES", 2)
     ai_input_price_per_mtok: float = _f("IW_AI_PRICE_IN", 0.15)
     ai_output_price_per_mtok: float = _f("IW_AI_PRICE_OUT", 0.60)

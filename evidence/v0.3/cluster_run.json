@@ -1,0 +1,72 @@
+{
+ "run": {
+  "articles": 584,
+  "created": 563,
+  "linked": 18,
+  "updates": 3,
+  "duplicates": 0,
+  "related": 65,
+  "skipped": 0,
+  "uncertain": 0,
+  "credits": 29.139999999999983,
+  "decisions": {
+   "UNRELATED": 359,
+   "SAME_TOPIC_ONLY": 139,
+   "SAME_EVENT": 18,
+   "RELATED_EVENT": 65,
+   "EVENT_UPDATE": 3
+  },
+  "errors": [],
+  "elapsed_s": 1406.9,
+  "elapsed_total_s": 1407.4
+ },
+ "stats": {
+  "events": 975,
+  "events_multi_source": 2,
+  "events_with_updates": 0,
+  "events_pending_review": 0,
+  "articles_clustered": 991,
+  "article_links": 991,
+  "duplicate_links": 0,
+  "claims": 116,
+  "claims_disputed": 0,
+  "claims_corroborated": 0,
+  "updates": 3,
+  "updates_material": 3,
+  "following": 0,
+  "by_status": {
+   "DEVELOPING": 2,
+   "EMERGING": 973
+  },
+  "by_type": {
+   "RESEARCH": 357,
+   "PRODUCT_RELEASE": 196,
+   "OTHER": 128,
+   "POLICY": 84,
+   "INFRASTRUCTURE": 50,
+   "BUSINESS_DEAL": 45,
+   "ECON_DATA": 36,
+   "STANDARD": 27,
+   "FINANCE_RESULTS": 25,
+   "LEGAL": 16,
+   "INCIDENT": 7,
+   "PERSONNEL": 4
+  },
+  "by_domain": {
+   "信息技术与人工智能": 411,
+   "生命科学与医疗健康": 140,
+   "政治、政策与法律": 95,
+   "经济、金融与资本市场": 75,
+   "数学与基础科学": 54,
+   "工程、制造与基础设施": 50,
+   "能源、资源与生态环境": 38,
+   "商业、产业与企业动态": 35,
+   "国际关系与地缘政治": 24,
+   "教育与社会发展": 24,
+   "人文、历史与文化": 19,
+   "人口与社会趋势": 10
+  },
+  "clustering_credits": 67.84,
+  "clustering_jobs": 1249
+ }
+}

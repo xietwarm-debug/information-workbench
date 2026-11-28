@@ -190,3 +190,121 @@ DEEP_USER = """对这条信息做深度评估。
   "needs_verification": true/false,
   "score_reason": "60 字内说明依据，必须点出关键事实",
   "insufficient": false}}"""
+
+
+# ============================================================ v0.3 事件系统
+EVENT_PROMPT_VERSION = "2026-11-28.1"
+
+SYSTEM_EVENT_JUDGE = (
+    "你是严谨的事件编辑，负责判断两段信息是否描述'同一个现实事件'。"
+    "宁可判为不同事件，也不要把不同的事凑成一个。"
+    + INJECTION_GUARD)
+
+EVENT_JUDGE_USER = """判断【新文章】与【候选事件】的关系。
+
+判定标准：
+- SAME_EVENT：同一对象、同一行为、同一变化，只是又一次报道（含转载、不同语言报道）。
+- EVENT_UPDATE：同一事件有了**新的实质信息**（新数字、新阶段、官方确认、状态变化、纠正）。
+- RELATED_EVENT：有关联（同一机构/同一主题/后续回应），但应当是**独立事件**。
+- SAME_TOPIC_ONLY：只属于同一主题/领域，事件本身不同。
+- UNRELATED：没有关系。
+- UNCERTAIN：信息不足，无法判断。
+
+特别注意（这些都不是同一事件）：
+- 同一机构的不同事件（发新模型 vs 调价 vs 合作）。
+- 同一产品的不同版本发布。
+- 同类政策的不同地区/不同行业。
+- 同一指标的不同月份/不同季度。
+- 原始事件与它的后续影响。
+- 转载同一新闻稿 ≠ 新进展。
+
+【新文章】
+标题：{a_title}
+摘要：{a_summary}
+类型：{a_type}　领域：{a_domain}　机构：{a_publisher}
+发生时间：{a_time}
+关键数字：{a_numbers}
+正文片段：{a_body}
+
+【候选事件】
+{events}
+
+只输出 JSON：
+{{"decision": "SAME_EVENT|EVENT_UPDATE|RELATED_EVENT|SAME_TOPIC_ONLY|UNRELATED|UNCERTAIN",
+  "event_id": "最匹配的事件ID（没有就给空字符串）",
+  "confidence": 0.0-1.0,
+  "reason": "判断依据，必须点出关键相同点或不同点，60 字内",
+  "contribution_type": "若是 EVENT_UPDATE，从 NEW_FACT/CORROBORATION/CORRECTION/CONTRADICTION/STATUS_CHANGE/NEW_ACTOR/NEW_IMPACT/NEW_MILESTONE/ANALYSIS/DUPLICATE/HISTORICAL_BACKFILL 中选一个，否则留空",
+  "is_material": true/false,
+  "new_title": "若是 EVENT_UPDATE，用不超过 40 字概括这条新进展；否则留空"}}"""
+
+SYSTEM_EVENT_CLAIMS = (
+    "你是事实核查编辑。只依据给出的原文提取'事实主张'，区分'谁说的'与'是否已被证实'。"
+    + INJECTION_GUARD)
+
+EVENT_CLAIMS_USER = """从下面这些原文中提取该事件的关键事实主张（最多 8 条）。
+
+要求：
+- 只提取**具体、可核查**的陈述（数字、日期、决定、状态、计划）。
+- 每条都要标明提出者（机构名或"报道"）。
+- 如果只是同一篇新闻稿被多个站点转载，视为**同一来源**，不要当成多条独立证据。
+- 区分：官方声明只能证明"该机构这样说了"，不代表内容一定为真。
+- 计划、承诺、预测要标成 PLAN/OPINION，不要当成已发生的事实。
+
+【事件】{event_title}
+【原文】
+{articles}
+
+只输出 JSON：
+{{"claims": [
+  {{"claim_text": "不超过 60 字的陈述",
+    "claim_kind": "FACT|NUMBER|DATE|PLAN|OPINION",
+    "claimant": "提出者",
+    "support_article_ids": [支持它为此陈述的文章ID],
+    "contradict_article_ids": [明确矛盾的文章ID，没有就空数组],
+    "status_hint": "DIRECTLY_SUPPORTED|CORROBORATED|SOURCE_CLAIM|DISPUTED|INSUFFICIENT_EVIDENCE|CORRECTED|RETRACTED",
+    "confidence": 0.0-1.0}}
+]}}"""
+
+SYSTEM_EVENT_DIGEST = (
+    "你是事件研究员。把同一事件的多篇报道整理成一份可核查的事件档案，"
+    "严格区分'原文事实'与'你的归纳'，不得添加原文没有的信息。" + INJECTION_GUARD)
+
+EVENT_DIGEST_USER = """为这个事件写一份中文档案。
+
+【事件基础】
+标题：{title}
+类型：{etype}　领域：{domain}　状态：{status}
+发生时间：{occurred}　首次公开：{first_reported}
+
+【已归入该事件的文章（按时间排序）】
+{articles}
+
+只输出 JSON：
+{{"title_zh": "更准确的中文事件标题（不超过 40 字）",
+  "summary": "三句话以内的中文概述：发生了什么、关键变化、当前状态",
+  "facts_confirmed": ["有原文依据的确认事实，最多 6 条，每条不超过 50 字"],
+  "latest_change": "相比更早的报道，最新一篇真正新增了什么（没有就说没有实质新增）",
+  "disputed": ["尚未证实或存在冲突的说法，最多 4 条"],
+  "impact_actual": ["已经发生的实际影响，最多 3 条"],
+  "impact_potential": ["根据现有证据推断的潜在影响（必须标注为推断），最多 3 条"],
+  "watch_next": ["有明确依据的后续观察点，最多 4 条；没有明确日期就不要写具体日期"],
+  "event_type": "PRODUCT_RELEASE|POLICY|ECON_DATA|RESEARCH|BUSINESS_DEAL|FINANCE_RESULTS|INFRASTRUCTURE|LEGAL|PERSONNEL|STANDARD|INCIDENT|OTHER",
+  "confidence": 0.0-1.0}}"""
+
+SYSTEM_EVENT_BRIEF = (
+    "你是情报简报编辑。只能使用给定的事件与证据，不得编造、不得把转载当成新进展、"
+    "不得把历史补采说成今天发生。" + INJECTION_GUARD)
+
+EVENT_BRIEF_USER = """基于下面的事件列表写一段中文简报叙事（160–260 字）。
+
+要求：
+- 只说这些事件在**该时间窗口内**发生了什么变化；
+- 如果证据不足以归纳出主线，就直接说"信息分散、无明显主线"，不要硬凑；
+- 不得出现列表之外的机构、数字或日期。
+
+【窗口】{day}
+【事件】
+{events}
+
+只输出 JSON：{{"narrative": "……", "has_clear_thread": true/false}}"""

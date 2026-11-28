@@ -1,0 +1,125 @@
+{
+ "generated_at": "2026-11-28T06:30:01.128957+00:00",
+ "items": [
+  {
+   "event_id": "EV3c2a5bfd42e84796fc",
+   "title": "Banassac-Canilhac 洪水风险预防规划（PPRN-I）数据集",
+   "articles": 5,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 5,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV83b8b76a2b71278348",
+   "title": "中国农田包气带无机氮储量1 km网格数据集（1980s–2010s）",
+   "articles": 2,
+   "sources": 2,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 2,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV9c41dddf98ad96f76e",
+   "title": "涌现约束揭示全球陆地碳汇预估更弱（数据与代码）",
+   "articles": 2,
+   "sources": 2,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 2,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV1a01dada6b3e85f91e",
+   "title": "R:FR从1.2到0.1：植物在遮荫前感知邻株",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 2,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV7713d06a1a49405027",
+   "title": "AWS Continuum for code vulnerabilities is now generally available",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 2,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV50dedf6c02eee15c1e",
+   "title": "During Milestone Visit, Hegseth Champions U.S.-Venezuelan Partnership",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 3,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV88338778f7d67d8e42",
+   "title": "Army, Allies Prepare for Long-Range Air Assault in Hawaii",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 3,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EVd49469a180d1716992",
+   "title": "Announcing the 2026 Python Packaging Council Election Results!",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 3,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV7fcf23f6f8b7425c1b",
+   "title": "法国中央-卢瓦尔河谷大区各省GeoJSON边界数据集",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 2,
+   "occurred_precision": "UNKNOWN"
+  },
+  {
+   "event_id": "EV968fa9323ef005cf4b",
+   "title": "英国公共电动汽车充电基础设施统计（2026年10月1日）",
+   "articles": 2,
+   "sources": 1,
+   "updates": 0,
+   "claims": 0,
+   "facts_shown": 0,
+   "disputes": 0,
+   "timeline_nodes": 3,
+   "occurred_precision": "DATE"
+  }
+ ]
+}

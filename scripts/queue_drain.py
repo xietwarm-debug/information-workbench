@@ -51,6 +51,23 @@ def _titles(ids: list[int]) -> dict[int, str]:
         return {r.article_id: (r.original_title or "")[:90] for r in rows}
 
 
+def stall_decision(picked: int, backlog: int) -> tuple[str | None, str]:
+    """本轮取不到作业时该判定什么（纯函数，便于测试）
+
+    返回 (stop_reason, message)。stop_reason 为 None 表示继续跑。
+
+    v0.2.3 的 bug：先写 `if not l2 and not l3: stop_reason='queue_empty'; break`，
+    紧接着又写 `if not l2 and not l3 and count_queue()>0: STALL` —— 第二段永远不可达，
+    于是"队列非空却取不到"会被误报成"队列已空"，停滞检测形同虚设。
+    """
+    if picked > 0:
+        return None, ""
+    if backlog > 0:
+        return "STALL", ("队列非空（%d 条）但本轮取不到作业：可能是优先级/缓存失效/"
+                         "补采保护/僵死 RUNNING 挡住了全部候选" % backlog)
+    return "queue_empty", "队列已空（确实没有待处理项）"
+
+
 def run(args) -> dict:
     cfg = ai_runtime_config()
     if not (cfg["configured"] and cfg["enabled"]):
@@ -68,7 +85,7 @@ def run(args) -> dict:
         "policy": {
             "workers": args.workers, "max_articles": args.max_articles,
             "budget_credits": round(budget, 2), "reserve_credits": args.reserve_credits,
-            "backfill_days_guard": pipeline.BACKFILL_DAYS,
+            "backfill_days_guard": pipeline.backfill_days(),
             "models": cfg["models"], "prompt_version": pipeline.prompts.PROMPT_VERSION,
             "released_stale_running": released,
             "priority": "用户关注/收藏 > NEW/UPDATED > S>A>B>C>U>D > 发布时间新",
@@ -104,11 +121,18 @@ def run(args) -> dict:
         l2_ids = [] if args.l3_only else pipeline.pick_l2_queue(batch)
         l3_ids = [] if args.l2_only else pipeline.pick_l3_queue(max(1, batch // 2))
         if not l2_ids and not l3_ids:
-            report["stop_reason"] = "queue_empty"
-            break
-        if not l2_ids and not l3_ids and pipeline.count_queue(2) + pipeline.count_queue(3) > 0:
-            report["stalls"].append({"cycle": cycle, "reason": "queue_nonempty_but_pick_returned_0"})
-            report["stop_reason"] = "STALL"
+            # 关键：先判断"是不是真的空了"。
+            # v0.2.3 的写法是 `if not l2 and not l3: stop_reason='queue_empty'; break`
+            # 紧接着又写 `if not l2 and not l3 and count_queue()>0: STALL` —— 第二段永远不可达，
+            # 于是"队列非空却取不到"会被误报为"队列已空"，停滞检测形同虚设。
+            backlog = pipeline.count_queue(2) + pipeline.count_queue(3)
+            reason, msg = stall_decision(0, backlog)
+            if reason == "STALL":
+                report["stalls"].append({
+                    "cycle": cycle, "reason": "queue_nonempty_but_pick_returned_0",
+                    "backlog": backlog, "hint": msg})
+            report["stop_reason"] = reason
+            print("停止：%s —— %s" % (reason, msg))
             break
 
         jobs = [(aid, 2) for aid in l2_ids] + [(aid, 3) for aid in l3_ids]

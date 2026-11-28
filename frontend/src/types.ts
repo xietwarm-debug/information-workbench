@@ -423,3 +423,145 @@ export interface Job {
   duplicates: number; extracted: number; error_type: string | null;
   error_message: string | null; duration_ms: number | null;
 }
+
+
+// ============================================================ v0.3 事件
+export interface EventListItem {
+  event_id: string;
+  title_zh: string | null;
+  summary: string | null;
+  event_type: string;
+  event_status: string;
+  primary_domain: string | null;
+  significance_level: string | null;
+  global_importance: number | null;
+  personal_relevance: number | null;
+  occurred_at: string | null;
+  occurred_precision: string;
+  first_reported_at: string | null;
+  last_updated_at: string | null;
+  last_material_update_at: string | null;
+  article_count: number;
+  independent_source_count: number;
+  update_count: number;
+  material_update_count: number;
+  claim_count: number;
+  review_status: string;
+  following: boolean;
+  starred: boolean;
+}
+
+export interface EventClaimView {
+  claim_id: number; text: string; kind: string; claimant: string | null; status: string;
+  status_label: string; support_article_ids: number[]; contradict_article_ids: number[];
+  independent_support_count: number; confidence: number | null;
+  is_corrected: boolean; is_retracted: boolean; correction_note: string | null;
+}
+
+export interface EventTimelineNode {
+  at: string; kind: string; label: string; precision?: string; title: string | null;
+  source?: string | null; article_id?: number | null; is_backfill?: boolean;
+  is_material?: boolean; evidence?: number[];
+}
+
+export interface EventArticleView {
+  article_id: number; title: string | null; title_zh: string | null; summary: string | null;
+  url: string | null; publisher: string | null; source_tier: string | null;
+  published_at: string | null; collected_at: string | null; time_state: string | null;
+  value_tier: string | null; content_kind: string | null; relation_type: string;
+  relation_label: string; contribution_type: string | null;
+  match_confidence: number | null; match_reason: string | null; is_manual: boolean;
+  body_chars: number;
+}
+
+export interface EventDetail {
+  event_id: string; title_zh: string | null; title_original: string | null;
+  summary: string | null; event_type: string; event_status: string;
+  primary_domain: string | null; secondary_domains: string[];
+  significance_level: string | null; global_importance: number | null;
+  personal_relevance: number | null; confidence: number | null;
+  occurred_at: string | null; occurred_end_at: string | null; occurred_precision: string;
+  first_reported_at: string | null; last_updated_at: string | null;
+  last_material_update_at: string | null;
+  article_count: number; independent_source_count: number; update_count: number;
+  material_update_count: number; claim_count: number;
+  review_status: string; locked_by_user: boolean; clustering_version: string | null;
+  overview: {
+    title: string | null; one_liner: string | null; domain: string | null;
+    event_type_label: string; status: string; importance: number | null;
+    personal_relevance: number | null; occurred_at: string | null;
+    occurred_precision: string; last_material_update_at: string | null;
+    entities: { name: string; type: string; role: string | null; is_primary: boolean }[];
+  };
+  facts: EventClaimView[];
+  latest_changes: {
+    id: number; title: string; content: string | null; type: string; at: string | null;
+    is_material: boolean; is_backfill: boolean; article_id: number | null;
+    confidence: number | null;
+  }[];
+  timeline: EventTimelineNode[];
+  sources: {
+    publisher: string; roles: string[]; unique_value: string | null;
+    articles: { article_id: number; title: string | null; published_at: string | null }[];
+  }[];
+  disputes: {
+    claim_id: number; text: string; status: string; status_label: string;
+    support: number[]; contradict: number[]; note: string | null;
+  }[];
+  impact: {
+    actual: { text: string; article_id: number | null }[];
+    potential: { text: string; kind: string }[];
+    no_evidence_yet: string[];
+  };
+  watch_next: { text: string; kind: string; claimed_at: string | null }[];
+  articles: EventArticleView[];
+  relations: { event_id: string; type: string; confidence: number | null; reason: string | null }[];
+  user: { starred: boolean; following: boolean; read_at: string | null; tags: string[]; note: string | null };
+}
+
+export interface EventStats {
+  events: number; events_multi_source: number; events_with_updates: number;
+  events_pending_review: number; articles_clustered: number; article_links: number;
+  duplicate_links: number; claims: number; claims_disputed: number; claims_corroborated: number;
+  updates: number; updates_material: number; following: number;
+  by_status: Record<string, number>; by_type: Record<string, number>;
+  by_domain: Record<string, number>; clustering_credits: number; clustering_jobs: number;
+}
+
+export interface EventDashboard {
+  day: string;
+  stats: EventStats;
+  new_events: {
+    event_id: string; title_zh: string; summary: string | null; event_type: string;
+    primary_domain: string | null; global_importance: number | null;
+    significance_level: string | null; independent_source_count: number;
+    article_count: number; first_reported_at: string | null; occurred_at: string | null;
+    event_status: string;
+  }[];
+  updates: {
+    update_id: number; event_id: string; update_title: string; content: string | null;
+    update_type: string; is_material: boolean; discovered_at: string | null;
+    occurred_at: string | null; event_title: string; event_status: string;
+    global_importance: number | null; primary_domain: string | null;
+    independent_source_count: number;
+  }[];
+  domains: { domain: string; n: number; high: number }[];
+  personal: { event_id: string; title_zh: string; event_status: string;
+    global_importance: number | null; last_material_update_at: string | null;
+    last_update: string | null }[];
+  unconfirmed: { claim_id: number; event_id: string; claim_text: string;
+    claimant: string | null; status: string; event_title: string;
+    global_importance: number | null }[];
+  watch_next: { claim_id: number; event_id: string; claim_text: string;
+    claim_kind: string; claimed_at: string | null; event_title: string }[];
+}
+
+export interface EventMeta {
+  event_types: { value: string; label: string }[];
+  statuses: { value: string; label: string }[];
+  claim_statuses: Record<string, string>;
+  sorts: string[];
+  notify_levels: { value: string; label: string }[];
+  clustering_version: string;
+  time_windows: Record<string, number>;
+}

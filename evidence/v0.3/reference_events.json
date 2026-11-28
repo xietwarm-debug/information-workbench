@@ -1,0 +1,842 @@
+{
+ "meta": {
+  "n_articles": 335,
+  "n_groups": 9,
+  "n_multi_article_groups": 9,
+  "n_grouped_articles": 41,
+  "n_singletons": 294,
+  "n_hard_negatives": 54,
+  "labeled_by": "independent-labeler",
+  "labeled_at": "2026-11-28T13:44:33",
+  "db": "data/runtime/workbench.db (read-only)",
+  "target_groups": 100,
+  "note": "语料以一手/官方信源为主（arXiv、bioRxiv/medRxiv、Zenodo/DataCite、OpenAI、NVIDIA、GOV.UK、BoE、BEA 等），既无通讯社转载链也无跨媒体复述，跨信源同一事件的样本在全部 1003 篇候选文章中仅 3 对（已全部收为 G006–G008 类组）。因此 100 个多篇文章组在该语料上不可达；实际给出 9 组（覆盖 41 篇），并如实标注 54 组困难负样本。"
+ },
+ "groups": [
+  {
+   "group_id": "G001",
+   "event_label": "Kubernetes v1.37（代号 Garhwal）正式发布：官方发布公告 + 同一 Release 周期的 15 篇特性深度文章",
+   "article_ids": [
+    105,
+    104,
+    103,
+    102,
+    101,
+    100,
+    99,
+    98,
+    97,
+    96,
+    95,
+    94,
+    93,
+    91,
+    90,
+    89
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一发布方（Kubernetes SIG 博客，kubernetes.io/blog）；同一对象（Kubernetes v1.37）；同一行为/时间（2026-08-26 版本发布，配套文章集中在 08-26 至 09-21 的发布宣传窗口）；105 主公告明确列出该版本 67 项增强，其余 15 篇标题均以 \"Kubernetes v1.37:\" 开头，逐篇解读本版本的 Stable/Beta/Alpha 特性，属同一发布事件的多份官方材料。",
+   "confidence": 0.78
+  },
+  {
+   "group_id": "G002",
+   "event_label": "Kubernetes v1.36 发布周官方特性系列文章（同一版本发布事件）",
+   "article_ids": [
+    130,
+    129,
+    128,
+    127,
+    126,
+    125,
+    124,
+    123
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一发布方；8 篇标题全部为 \"Kubernetes v1.36: ...\"，时间为 2026-05-06 至 05-15 连续发布，内容均为 v1.36 版本内的新特性/毕业项（DRA、Volume Group Snapshot、PSI Metrics、工作负载感知调度、Service ExternalIPs 移除、Mixed Version Proxy 等），属同一版本发布事件的多篇配套文章。",
+   "confidence": 0.72
+  },
+  {
+   "group_id": "G003",
+   "event_label": "英国交通部发布《电动汽车充电基础设施统计（截至 2026-10-01）》季度统计包（正文 + 数据表 + 说明页）",
+   "article_ids": [
+    250,
+    249,
+    248
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一发布方；同一统计发布批次：三篇发布时间为 2026-11-25 09:30:05 / 09:30:05 / 09:30:07（秒级相邻）。250 为统计正文（\"Official Statistics: ... 1 October 2026\"），249 为配套数据表集 EVCI（同一 reference date），248 为该统计发布的说明/方法学页，页面自述是 \"Supporting documents for the electric vehicle charging infrastructure statistics collection\" 并与该次发布同步更新。对象、时点、变化内容完全一致。",
+   "confidence": 0.9
+  },
+  {
+   "group_id": "G004",
+   "event_label": "美军及多国部队在夏威夷举行 JPMRC Rotation 27-01 联合战备演习（同一演习的四篇连续报道）",
+   "article_ids": [
+    982,
+    974,
+    968,
+    844
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一事件：Joint Pacific Multinational Readiness Center Rotation 27-01（2026-11-04 开始、为期约两周、约 7000 人）。四篇均来自 war.gov 新闻条目（Pentagon 与 U.S. Department of Defense 两个发布条目，同一站点），分别报道演习开始（982）、3000 英里跨洋空降与远程空中突击（974、844）、25 步兵师 HIMARS 深度打击（968）。对象、时间、行为一致，变化内容为同一演习不同阶段的进展。",
+   "confidence": 0.7
+  },
+  {
+   "group_id": "G005",
+   "event_label": "法国 2026 年市镇选举第一轮（2026-03-15）结果数据集发布：巴黎及区级两个投票类型切分",
+   "article_ids": [
+    1447,
+    1448
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一发布方（data.gouv.fr）；同一对象（2026-03-15 市镇选举第一轮结果，按投票站/街区/区/选区统计）；同一时间（2026-03-30 15:28 与 15:54，相隔 26 分钟）；两篇正文首段除投票类型（\"Conseil d'arrondissement\" / \"Conseil de Paris\"）外逐字相同，字段清单一致，属同一次结果发布的两个数据切分。",
+   "confidence": 0.75
+  },
+  {
+   "group_id": "G006",
+   "event_label": "研究数据集《中国农田包气带无机氮储量 1km 网格化数据集（1980s–2010s）》在 Zenodo 与 DataCite 双仓储登记发布",
+   "article_ids": [
+    146,
+    175
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一份数据集（标题逐字相同）同一天（2026-11-27）在 Zenodo 与 DataCite 两个仓储登记，正文近乎相同（内容 5-gram Jaccard≈0.96），属同一发布行为的多平台登记/多份材料，而非两个不同事件。",
+   "confidence": 0.95
+  },
+  {
+   "group_id": "G007",
+   "event_label": "研究数据与代码《Emergent constraints reveal a weaker projected global land carbon sink》的双仓储登记",
+   "article_ids": [
+    134,
+    162
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一份数据与代码包（标题逐字相同）同一天（2026-11-27）分别由 Zenodo 与 DataCite 登记，正文高度重合，属同一研究成果数据材料的两次登记。",
+   "confidence": 0.9
+  },
+  {
+   "group_id": "G008",
+   "event_label": "英国央行、FCA 与 PRA 联合发布网络韧性指引咨询文件（2026-11-19）",
+   "article_ids": [
+    63,
+    617
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "跨信源同一公告：FCA 新闻稿（63）与英格兰银行新闻稿（617）正文几乎逐字相同（内容 5-gram Jaccard≈0.90），同为 BoE/FCA/PRA 三家提出的网络韧性指引咨询；同一对象（拟议指引）、同一时间（2026-11-19）、同一变化（把既有要求与监管经验整合为可执行期望，并配套 AI 与量子相关有效实践）。",
+   "confidence": 0.95
+  },
+  {
+   "group_id": "G009",
+   "event_label": "eMudhra 中级 CA 弱密钥/被攻破事件（2026-10-19/20 曝光）及其利用态势与生态应对",
+   "article_ids": [
+    559,
+    195
+   ],
+   "relation": "SAME_EVENT",
+   "reason": "同一根事件的两个独立信源报道：Cloudflare（195，2026-10-30）追踪 eMudhra 八个极弱密钥被利用的证据与客户修补进展，Python 软件基金会（559，2026-11-05）记录 Python 生态（pip/PyPI 等）对该中级 CA 妥协的响应与修复；对象（eMudhra Intermediate CA 妥协）、时间窗（2026-10）、变化内容一致，仅报道角度不同，故置信度中等。",
+   "confidence": 0.6
+  }
+ ],
+ "singletons": [
+  6,
+  9,
+  15,
+  16,
+  17,
+  20,
+  23,
+  24,
+  27,
+  28,
+  33,
+  35,
+  36,
+  41,
+  47,
+  48,
+  58,
+  60,
+  72,
+  77,
+  82,
+  108,
+  113,
+  115,
+  117,
+  122,
+  143,
+  145,
+  151,
+  154,
+  158,
+  163,
+  170,
+  172,
+  178,
+  179,
+  180,
+  183,
+  196,
+  198,
+  199,
+  200,
+  201,
+  204,
+  215,
+  217,
+  219,
+  221,
+  223,
+  226,
+  227,
+  228,
+  231,
+  235,
+  238,
+  239,
+  240,
+  241,
+  243,
+  246,
+  247,
+  252,
+  253,
+  255,
+  256,
+  257,
+  269,
+  276,
+  282,
+  293,
+  294,
+  355,
+  356,
+  359,
+  363,
+  367,
+  379,
+  381,
+  384,
+  386,
+  392,
+  399,
+  413,
+  414,
+  489,
+  490,
+  498,
+  499,
+  502,
+  507,
+  509,
+  511,
+  512,
+  514,
+  517,
+  538,
+  539,
+  541,
+  543,
+  550,
+  554,
+  556,
+  557,
+  558,
+  567,
+  568,
+  570,
+  573,
+  574,
+  575,
+  582,
+  584,
+  585,
+  598,
+  610,
+  613,
+  614,
+  615,
+  621,
+  658,
+  661,
+  662,
+  679,
+  708,
+  710,
+  712,
+  715,
+  717,
+  723,
+  738,
+  743,
+  777,
+  787,
+  799,
+  801,
+  803,
+  814,
+  832,
+  833,
+  835,
+  840,
+  841,
+  843,
+  846,
+  848,
+  869,
+  879,
+  897,
+  898,
+  900,
+  912,
+  916,
+  917,
+  918,
+  923,
+  924,
+  929,
+  931,
+  933,
+  936,
+  937,
+  942,
+  947,
+  949,
+  955,
+  958,
+  959,
+  960,
+  971,
+  972,
+  978,
+  984,
+  985,
+  987,
+  1004,
+  1005,
+  1015,
+  1016,
+  1021,
+  1024,
+  1029,
+  1030,
+  1038,
+  1039,
+  1040,
+  1046,
+  1048,
+  1071,
+  1073,
+  1093,
+  1094,
+  1095,
+  1096,
+  1097,
+  1098,
+  1100,
+  1110,
+  1119,
+  1143,
+  1150,
+  1155,
+  1158,
+  1160,
+  1161,
+  1164,
+  1166,
+  1167,
+  1168,
+  1169,
+  1170,
+  1171,
+  1172,
+  1173,
+  1177,
+  1178,
+  1179,
+  1183,
+  1216,
+  1217,
+  1258,
+  1261,
+  1263,
+  1268,
+  1291,
+  1292,
+  1329,
+  1338,
+  1339,
+  1347,
+  1355,
+  1357,
+  1385,
+  1387,
+  1400,
+  1401,
+  1402,
+  1403,
+  1404,
+  1407,
+  1410,
+  1411,
+  1412,
+  1414,
+  1418,
+  1420,
+  1423,
+  1425,
+  1426,
+  1427,
+  1434,
+  1441,
+  1442,
+  1443,
+  1454,
+  1455,
+  1458,
+  1460,
+  1466,
+  1467,
+  1468,
+  1470,
+  1477,
+  1478,
+  1481,
+  1482,
+  1485,
+  1486,
+  1489,
+  1490,
+  1491,
+  1493,
+  1496,
+  1521,
+  1532,
+  1536,
+  1539,
+  1546,
+  1548,
+  1549,
+  1568,
+  1577,
+  1593,
+  1603,
+  1604,
+  1605,
+  1616,
+  1675,
+  1677,
+  1692,
+  1706,
+  1709,
+  1712,
+  1713,
+  1716
+ ],
+ "hard_negatives": [
+  {
+   "article_ids": [
+    1029,
+    1030
+   ],
+   "why_not_same": "同一厂商、同一天（2026-11-16 16:00）、同一平台 Vera Rubin NVL72，但分别是 MLPerf Endpoints v1.0（推理/智能体负载）与 MLPerf Training v6.1（训练）两套基准的两次独立结果发布。"
+  },
+  {
+   "article_ids": [
+    1038,
+    1039,
+    1040
+   ],
+   "why_not_same": "NVIDIA 同日（2026-11-10 15:00）连发的三个不同产品公告：Agent Substrate、NVIDIA Snapshot、NVIDIA Kubernetes Engine。同厂商、同时刻，但对象不同。"
+  },
+  {
+   "article_ids": [
+    1046,
+    1048
+   ],
+   "why_not_same": "同一天、同厂商、标题都含 \"Factory Operations\"：1046 是 NVIDIA 自用的 AI Factory Operations Agent（DGX SuperPOD 运维），1048 是面向制造业的 Factory Operations Blueprint——同主题、不同产品与用途。"
+  },
+  {
+   "article_ids": [
+    113,
+    122
+   ],
+   "why_not_same": "同一产品 etcd v3.7 的两个不同发布里程碑：2026-07-08 的正式版 v3.7.0 与 2026-05-20 的 v3.7.0-beta.0 测试版。"
+  },
+  {
+   "article_ids": [
+    105,
+    108
+   ],
+   "why_not_same": "同属 Kubernetes v1.37 但行为不同：105 是 2026-08-26 的正式发布公告，108 是 2026-07-31 的发布前 Sneak Peek（预告弃用与移除项）。"
+  },
+  {
+   "article_ids": [
+    126,
+    97
+   ],
+   "why_not_same": "同名特性 \"Advancing Workload-Aware Scheduling\" 分别出现在 v1.36 与 v1.37 两个版本的发布文章中，属不同版本的两个不同变更。"
+  },
+  {
+   "article_ids": [
+    115,
+    117
+   ],
+   "why_not_same": "Kubernetes 博客同日（2026-06-25）介绍两个不同的 Headlamp 插件：Cluster API 插件与 Knative 插件。"
+  },
+  {
+   "article_ids": [
+    514,
+    512,
+    507,
+    511,
+    509
+   ],
+   "why_not_same": "Rust 生态的多次独立发布：Rust 1.99.0 / 1.99.1 / 1.100.0 是三个不同版本发布，rustup 1.29.2 / 1.29.3 是两次不同工具的补丁发布。模板相同但对象与变更不同。"
+  },
+  {
+   "article_ids": [
+    1004,
+    1005
+   ],
+   "why_not_same": "CISA 连续两天更新 KEV 目录，但新增漏洞集合不同（2026-11-24 三项 vs 11-25 十项），是两次不同的目录更新。"
+  },
+  {
+   "article_ids": [
+    178,
+    179,
+    183
+   ],
+   "why_not_same": "同一 \"How Cloudflare WAF helps protect against ...\" 模板，但对象是三个不同漏洞：ruby2shell（CVE-2026-132825）、phpAfterShell 等 PHP 缺陷、Java4Shell（CVE-2026-114938）。"
+  },
+  {
+   "article_ids": [
+    243,
+    241
+   ],
+   "why_not_same": "同日（2026-11-26 09:30）发布但口径不同的两份统计：大不列颠（GB）年度临时估计 与 英格兰（England）月度试发布数据，覆盖范围与周期均不同。"
+  },
+  {
+   "article_ids": [
+    239,
+    240,
+    238
+   ],
+   "why_not_same": "同属道路安全统计的同一次更新批次，但性质不同：原始开放数据文件集（239）、交互式工具指引（240）、STATS19 数据审查与用户参与（238），是长期维护的支撑页而非同一条统计发布事件。"
+  },
+  {
+   "article_ids": [
+    1426,
+    1423,
+    1420,
+    1400
+   ],
+   "why_not_same": "法国中央-卢瓦尔河谷大区的四个不同数据集：市镇属性清单（1426）、市镇边界 GeoJSON（1423）、省界 GeoJSON（1420）、EPCI 界 GeoJSON（1400）。同一天发布、同一大区，但图层/内容/对象不同。"
+  },
+  {
+   "article_ids": [
+    1425,
+    1427,
+    1434,
+    1441
+   ],
+   "why_not_same": "同一 Géostandards Risques 系列下的不同规划图数据集：风险类型不同（PPRN 地面运动 vs PPRN 洪水）且覆盖市镇不同（Meyrueis、Balsièges 等）。"
+  },
+  {
+   "article_ids": [
+    1402,
+    1403,
+    1404,
+    1443,
+    1442
+   ],
+   "why_not_same": "同一数据生产者的多个不同 SNCF 数据集：站内电梯/扶梯状态变更（1402）、逐日预警与扰动文本（1403）、逐日取消列车与原因（1404）、逐站晚点记录（1443）、TGV Max 余票历史（1442）。主题相近但为不同数据集。"
+  },
+  {
+   "article_ids": [
+    1414,
+    1418
+   ],
+   "why_not_same": "同一 NGO（ADN'R）的两个不同数据集：机构活动事件流 vs 关键数字与网络概况。"
+  },
+  {
+   "article_ids": [
+    170,
+    172
+   ],
+   "why_not_same": "同一 \"State of the Web\" 系列，但对象是不同市镇（Arzignano 与 Dolo）的网站测评数据集。"
+  },
+  {
+   "article_ids": [
+    1216,
+    1217
+   ],
+   "why_not_same": "Zenodo 同一日登记的两个植物分类学条目，对象是不同分类单元（Thelypteris palustris 物种 vs Thelypteris 属）。"
+  },
+  {
+   "article_ids": [
+    1536,
+    1539
+   ],
+   "why_not_same": "Zenodo 同日上传的两篇西班牙语植物光信号论文：一篇记录 Ballaré 1990 经典实验的引述，一篇梳理 R:FR 信号尺度，主题相近但为不同文献/不同研究。"
+  },
+  {
+   "article_ids": [
+    1477,
+    1478
+   ],
+   "why_not_same": "JETRO 同日发布的 COP31 相关报道，但分别是罗马尼亚立场与特朗普政府/加州动向，属不同国家/不同事件。"
+  },
+  {
+   "article_ids": [
+    1164,
+    1167,
+    1169
+   ],
+   "why_not_same": "USTR 依同一 USMCA 快速反应机制（RRM）提出的三次请求，针对不同工厂、不同州：Polygroup（奇瓦瓦）、Industrias FG（莫雷洛斯）、Madobox（米却肯）。"
+  },
+  {
+   "article_ids": [
+    984,
+    982
+   ],
+   "why_not_same": "同为美军演习通稿但为不同演习与地点：Fort Drum 的 Exercise Mountain Peak 与夏威夷的 JPMRC 27-01。"
+  },
+  {
+   "article_ids": [
+    987,
+    971
+   ],
+   "why_not_same": "同一地区伙伴关系的两个不同事件：Exercise Southern Vanguard 2027 演习启动（2026-11-02）与第 17 轮美哥参谋会谈（2026-11-10）。"
+  },
+  {
+   "article_ids": [
+    567,
+    568,
+    570
+   ],
+   "why_not_same": "PSF 三个不同事件：2026 理事会选举投票开启（09-01）、PSF 理事会选举结果（09-17）、新设 Python 打包理事会选举结果（同日但不同机构）。"
+  },
+  {
+   "article_ids": [
+    573,
+    574,
+    575
+   ],
+   "why_not_same": "同一选举的候选人访谈系列，但对象是不同候选人（Ramya Ravi / Petr Andreev / Nina Zakharenko），每篇讲一个人的经历与主张。"
+  },
+  {
+   "article_ids": [
+    916,
+    917,
+    923,
+    924
+   ],
+   "why_not_same": "BEA 同一月度指标的多次发布：\"Personal Income and Outlays\" 的 2025-12、2026-01、06、07 月各一期，模板与结构相同但参考期不同，属不同事件。"
+  },
+  {
+   "article_ids": [
+    912,
+    937
+   ],
+   "why_not_same": "同一卫星账户的两次发布，参考年不同：Outdoor Recreation Economic Statistics 2025 vs 户外休闲卫星账户 2023。"
+  },
+  {
+   "article_ids": [
+    947,
+    949
+   ],
+   "why_not_same": "同一州级收入序列的不同参考年发布：2020 年 vs 2019 年。"
+  },
+  {
+   "article_ids": [
+    661,
+    662
+   ],
+   "why_not_same": "BIS 同月两个不同数据发布：双边汇率 vs 央行政策利率。"
+  },
+  {
+   "article_ids": [
+    621,
+    613
+   ],
+   "why_not_same": "英格兰银行同期两份不同文件：11 月货币政策摘要与纪要（利率决定） vs 金融政策委员会会议记录。"
+  },
+  {
+   "article_ids": [
+    869,
+    879
+   ],
+   "why_not_same": "日本央行两次不同会议的记录：2026-10-29/30 会议意见摘要 vs 2026-09-17/18 会议纪要。"
+  },
+  {
+   "article_ids": [
+    201,
+    198
+   ],
+   "why_not_same": "加拿大央行两次不同的利率决定：9 月维持 2.25% vs 10 月加息 25bp 至 2.5%。"
+  },
+  {
+   "article_ids": [
+    1385,
+    1387
+   ],
+   "why_not_same": "欧洲央行两份不同出版物：理事会除利率外的决定清单 vs 2026-10-28/29 会议的会议纪要。"
+  },
+  {
+   "article_ids": [
+    897,
+    898
+   ],
+   "why_not_same": "ESA 同一任务前的两次不同地面试验：Rosalind Franklin 双胞胎模型 Amalia 的下车（egress）演练 vs 原型车 Charlie 在西班牙 Tabernas 沙漠的八天野外演练，时间、对象、行为均不同。"
+  },
+  {
+   "article_ids": [
+    226,
+    227,
+    228,
+    231
+   ],
+   "why_not_same": "Apple 两周内的四次不同产品发布（均为独立新闻稿）：14 英寸 MacBook Pro M6（10-27）、MacBook Pro PROLED XDR 显示屏（10-28）、iMac M6（10-27）、iPad mini（10-26）。同厂商、相邻日期，但产品与事件不同。"
+  },
+  {
+   "article_ids": [
+    384,
+    386
+   ],
+   "why_not_same": "OpenAI 同日（2026-11-16）两件不同的事：扩大 ChatGPT for Academic Researchers 的免费名额（含申请安排） vs 发布科学家如何使用 ChatGPT 的研究报告。"
+  },
+  {
+   "article_ids": [
+    379,
+    355
+   ],
+   "why_not_same": "同一模型家族但不同事件：GPT-6.2 Astra/Sol 的发布公告 vs GPT-6 蛋白质设计能力的科研结果披露。"
+  },
+  {
+   "article_ids": [
+    490,
+    489
+   ],
+   "why_not_same": "AWS 同一功能的两种文体：490 是 AWS Emulator 的发布公告，489 是该周 Weekly Roundup 中对该功能的一句话摘要——周报是聚合摘要，不是同一事件的发布。"
+  },
+  {
+   "article_ids": [
+    502,
+    499
+   ],
+   "why_not_same": "AWS 连续两期 Weekly Roundup 覆盖不同周的不同功能清单，属例行聚合摘要，彼此不是同一事件。"
+  },
+  {
+   "article_ids": [
+    294,
+    293
+   ],
+   "why_not_same": "英国制裁名单的两个不同对象：化学武器相关指定 vs 利比亚相关指定，同日更新但对象与内容不同。"
+  },
+  {
+   "article_ids": [
+    282,
+    1603
+   ],
+   "why_not_same": "GOV.UK 旅行建议的两个不同国家的更新：毛里求斯 vs 波兰。"
+  },
+  {
+   "article_ids": [
+    255,
+    256
+   ],
+   "why_not_same": "CMA 同日（2026-10-16）发布的两封 \"Letters to parties\"，但涉及不同并购交易：RedBird IMI 与 DMGT，结论同为不干预但对象不同。"
+  },
+  {
+   "article_ids": [
+    743,
+    777,
+    787
+   ],
+   "why_not_same": "ACL Anthology 同一天收录的多篇论文：两篇 ROCLING-2026 共享任务的系统描述（不同团队 aoff123 / CYUT）与一篇自动评分应用研究——同会场模板但为不同研究。"
+  },
+  {
+   "article_ids": [
+    1177,
+    1178,
+    1179
+   ],
+   "why_not_same": "同日（2026-07-15/16）生效或公布的三部不同法令：钢铁行业国有化法、能源与车辆税制法、主要概算拨款法。"
+  },
+  {
+   "article_ids": [
+    582,
+    584,
+    585
+   ],
+   "why_not_same": "PLOS 同日发布的多份 Correction 声明，分别对应不同论文（乌干达卒中负担、HIV 虚拟医疗、茵栀黄注射液研究）。"
+  },
+  {
+   "article_ids": [
+    1675,
+    1677
+   ],
+   "why_not_same": "bioRxiv 同日两篇单细胞/空间组学工具论文：心脏类器官转录组图谱 vs 图谱整合与去污染方法。"
+  },
+  {
+   "article_ids": [
+    1338,
+    1339
+   ],
+   "why_not_same": "arXiv 同日两篇医学推理智能体框架论文（EATS 与 EGSE），主题相近但为两个独立研究。"
+  },
+  {
+   "article_ids": [
+    1467,
+    1468
+   ],
+   "why_not_same": "worldsteel 同日两个不同页面：WWIS 项目介绍页 vs 2026-12-03 具体 Fireside Chat 场次公告。"
+  },
+  {
+   "article_ids": [
+    843,
+    840
+   ],
+   "why_not_same": "同一部长同一次拉美出访的不同站点/不同主题通稿（委内瑞拉伙伴关系表态 vs 结束出访时的反卡特尔表态），是同一出访的不同进展而非同一篇报道。"
+  },
+  {
+   "article_ids": [
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1100
+   ],
+   "why_not_same": "MPA 连续发布的六份不同港口海事通告（No.146/148/149/150/151/152），分别针对不同工程（ICA 系统维护、Sentosa Cove 防波堤修复、海底清理、Changi 供砂、HarbourFront 地质勘察、水下噪声传感器布放）。"
+  },
+  {
+   "article_ids": [
+    931,
+    936
+   ],
+   "why_not_same": "BEA 同日/邻近发布的两个不同属地 GDP 估算：波多黎各（2023）与北马里亚纳群岛（2021 与 2022），模板相同但对象不同。"
+  },
+  {
+   "article_ids": [
+    196,
+    199
+   ],
+   "why_not_same": "加拿大银行同日前后两条人事信息，但对象不同：行长 Macklem 将于 2027 年 6 月卸任 vs 启动外部副行长招聘程序。"
+  },
+  {
+   "article_ids": [
+    982,
+    987
+   ],
+   "why_not_same": "美方同期两条军事通稿，但对象不同：夏威夷 JPMRC 27-01 演习（982）与哥伦比亚 Southern Vanguard 2027 演习启动（987）。"
+  },
+  {
+   "article_ids": [
+    1016,
+    1015
+   ],
+   "why_not_same": "NVIDIA 同一游戏主题的两件不同事：第三方工作室使用 DLSS 5 的案例访谈 vs 面向游戏开发者的 AI 动画与 RTX 工具更新汇总。"
+  }
+ ]
+}

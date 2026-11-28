@@ -1,0 +1,722 @@
+{
+  "generated_at": "2026-11-28 05:46:23",
+  "module": "backend/app/events/embedding.py",
+  "ok": true,
+  "error": "",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_only": true,
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "sentence_transformers": "6.3.0",
+    "psutil": "未安装（RSS 用 ctypes GetProcessMemoryInfo 读取）",
+    "cuda_available": false,
+    "db_path": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db"
+  },
+  "model": {
+    "available": true,
+    "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "version": "st6.3.0+e8f8c211",
+    "dim": 384,
+    "device": "cpu",
+    "load_seconds": 2.33,
+    "file_size_mb": 457.5,
+    "candidates_tried": [
+      {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "ok": true,
+        "error": ""
+      }
+    ],
+    "candidates_config": [
+      {
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "dim": 384,
+        "approx_mb": 470,
+        "note": "小、快，50+ 语言，CPU 可跑；v0.3 默认"
+      },
+      {
+        "model": "BAAI/bge-m3",
+        "dim": 1024,
+        "approx_mb": 2300,
+        "note": "多语言/长文本最强之一，CPU 上明显慢"
+      },
+      {
+        "model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+        "dim": 768,
+        "approx_mb": 1100,
+        "note": "质量居中，体积中等"
+      },
+      {
+        "model": "intfloat/multilingual-e5-small",
+        "dim": 384,
+        "approx_mb": 470,
+        "note": "需加 query:/passage: 前缀，默认不加"
+      }
+    ]
+  },
+  "encode": {
+    "n": 200,
+    "dim": 384,
+    "total_seconds": 1.471,
+    "per_item_ms": 7.36,
+    "items_per_second": 135.9,
+    "rss_before_process_mb": 416.8,
+    "rss_after_model_load_mb": 1128.2,
+    "model_load_rss_delta_mb": 711.4,
+    "rss_after_warmup_mb": 1136.9,
+    "rss_after_encode_mb": 1239.4,
+    "encode_rss_delta_mb": 102.5,
+    "note": "CPU（torch 2.15.0+cpu）；RSS 为进程工作集，含 Python/模型/中间张量"
+  },
+  "crosslingual": {
+    "ok": true,
+    "task": "中文标题 → 原文标题（同一篇文章为正确答案，标签来自数据库，无需人工标注）",
+    "n_queries": 200,
+    "candidate_docs": 200,
+    "langs": {
+      "en": 155,
+      "fr": 26,
+      "ja": 13,
+      "es": 4,
+      "ru": 1,
+      "pt": 1
+    },
+    "methods": {
+      "A_rules_title_jaccard": {
+        "n": 200,
+        "top1": 0.45,
+        "top5": 0.53,
+        "mrr_at_10": 0.4863,
+        "recall_at_10": 0.56,
+        "median_rank": 3
+      },
+      "A_rules_no_digits": {
+        "n": 200,
+        "top1": 0.36,
+        "top5": 0.435,
+        "mrr_at_10": 0.3943,
+        "recall_at_10": 0.455,
+        "median_rank": 36
+      },
+      "B_embedding_cosine": {
+        "n": 200,
+        "top1": 0.93,
+        "top5": 0.985,
+        "mrr_at_10": 0.9553,
+        "recall_at_10": 0.99,
+        "median_rank": 1
+      },
+      "C_hybrid": {
+        "n": 200,
+        "top1": 0.935,
+        "top5": 0.98,
+        "mrr_at_10": 0.9546,
+        "recall_at_10": 0.99,
+        "median_rank": 1
+      }
+    },
+    "note": "规则基线（标题 Jaccard）靠标题里的年份/数字/型号与自身重合才能命中，去掉纯数字后 top1 明显下降；这正是规则/词面检索在跨语言场景失效的证据。",
+    "examples": [
+      {
+        "lang": "en",
+        "query_zh": "如何批判性分析自主实验文献",
+        "gold_original": "How to Critically Analyze Literature on Autonomous Experimentation",
+        "embedding_top1": "How to Critically Analyze Literature on Autonomous Experimentation",
+        "top1_correct": true
+      },
+      {
+        "lang": "fr",
+        "query_zh": "法国中央-卢瓦尔河谷大区EPCI边界GeoJSON数据集",
+        "gold_original": "Contours des EPCI de la région Centre-Val de Loire au format GeoJSON",
+        "embedding_top1": "Contours des EPCI de la région Centre-Val de Loire au format GeoJSON",
+        "top1_correct": true
+      },
+      {
+        "lang": "ja",
+        "query_zh": "网络研讨会：中东最新动态与商业环境变化解读",
+        "gold_original": "【ウェビナー】今、中東で何が起きているのか ―最新動向とビジネス環境の変化を読み解く―",
+        "embedding_top1": "【ウェビナー】今、中東で何が起きているのか ―最新動向とビジネス環境の変化を読み解く―",
+        "top1_correct": true
+      },
+      {
+        "lang": "ru",
+        "query_zh": "医学高校学生俄语学习困难：语言与心理语言学视角",
+        "gold_original": "ТРУДНОСТИ ПРИ ИЗУЧЕНИИ РУССКОГО ЯЗЫКА СТУДЕНТАМИ МЕДВУЗОВ (ЛИНГВИСТИЧЕСКИЙ И ПСИХОЛИНГВИСТ",
+        "embedding_top1": "ТРУДНОСТИ ПРИ ИЗУЧЕНИИ РУССКОГО ЯЗЫКА СТУДЕНТАМИ МЕДВУЗОВ (ЛИНГВИСТИЧЕСКИЙ И ПСИХОЛИНГВИСТ",
+        "top1_correct": true
+      },
+      {
+        "lang": "es",
+        "query_zh": "秘鲁CAS制度纳入奖金和CTS对劳动所得税认定的影响",
+        "gold_original": "IMPACTO DE LA INCORPORACIÓN DE GRATIFICACIONES Y CTS EN EL RÉGIMEN CAS (D. LEG. 1057) EN L",
+        "embedding_top1": "IMPACTO DE LA INCORPORACIÓN DE GRATIFICACIONES Y CTS EN EL RÉGIMEN CAS (D. LEG. 1057) EN L",
+        "top1_correct": true
+      }
+    ],
+    "cjk_title_subset": {
+      "n": 200,
+      "note": "title_zh 含中文（排除标题未翻译、直接用英文原题的样本）——才是真正的跨语言检索子集",
+      "methods": {
+        "A_rules_title_jaccard": {
+          "n": 200,
+          "top1": 0.45,
+          "top5": 0.53,
+          "mrr_at_10": 0.4863,
+          "recall_at_10": 0.56,
+          "median_rank": 3
+        },
+        "A_rules_no_digits": {
+          "n": 200,
+          "top1": 0.36,
+          "top5": 0.435,
+          "mrr_at_10": 0.3943,
+          "recall_at_10": 0.455,
+          "median_rank": 36
+        },
+        "B_embedding_cosine": {
+          "n": 200,
+          "top1": 0.93,
+          "top5": 0.985,
+          "mrr_at_10": 0.9553,
+          "recall_at_10": 0.99,
+          "median_rank": 1
+        },
+        "C_hybrid": {
+          "n": 200,
+          "top1": 0.935,
+          "top5": 0.98,
+          "mrr_at_10": 0.9546,
+          "recall_at_10": 0.99,
+          "median_rank": 1
+        }
+      },
+      "langs": {
+        "en": 155,
+        "fr": 26,
+        "ja": 13,
+        "es": 4,
+        "ru": 1,
+        "pt": 1
+      }
+    }
+  },
+  "retrieval": {
+    "universe": "同一批 200 篇真实文章（三种方法共用同一候选宇宙）",
+    "topk": 10,
+    "fts": {
+      "seconds_all_queries": 0.21,
+      "ms_per_query": 1.03,
+      "queries_with_hit": 189,
+      "index_diagnosis": {
+        "rows": 1732,
+        "rows_with_title_zh": 0,
+        "articles_with_title_zh": 608,
+        "note": "articles_fts 的 title_zh 列全空——本库 FTS 只索引了原文 title/summary/content，因此纯中文关键词在 FTS5(trigram) 里查不到；A 基线的 FTS 命中率天然偏低，主要靠池内词面 Jaccard 兜底。这是环境事实，不代表 FTS5 本身的上限。"
+      },
+      "note": "FTS5(trigram)：中文按 3-gram、英文按整词，多词 OR 召回（limit 120）；命中不足 topk*2 时用池内词面 Jaccard 兜底补足"
+    },
+    "methods": {
+      "A_FTS5_rules": {
+        "method": "A_FTS5_rules",
+        "queries_with_positive": 164,
+        "recall_at_10_any": 0.7988,
+        "recall_at_10_macro": 0.4771,
+        "recall_at_10_capped": 0.4885,
+        "avg_candidates": 182.9,
+        "top10_items": 1640,
+        "false_recall_rate": 0.453,
+        "false_recall_items": 743,
+        "seconds": 1.4431,
+        "total_ms": 1443.08,
+        "ms_per_query": 8.799
+      },
+      "B_embedding": {
+        "method": "B_embedding",
+        "queries_with_positive": 164,
+        "recall_at_10_any": 0.8049,
+        "recall_at_10_macro": 0.4759,
+        "recall_at_10_capped": 0.4919,
+        "avg_candidates": 199.0,
+        "top10_items": 1640,
+        "false_recall_rate": 0.4524,
+        "false_recall_items": 742,
+        "seconds": 0.0051,
+        "total_ms": 5.07,
+        "ms_per_query": 0.031
+      },
+      "C_hybrid": {
+        "method": "C_hybrid",
+        "queries_with_positive": 164,
+        "recall_at_10_any": 0.872,
+        "recall_at_10_macro": 0.5492,
+        "recall_at_10_capped": 0.5651,
+        "avg_candidates": 16.9,
+        "top10_items": 1640,
+        "false_recall_rate": 0.4085,
+        "false_recall_items": 670,
+        "seconds": 0.073,
+        "total_ms": 73.02,
+        "ms_per_query": 0.445
+      }
+    },
+    "method_notes": {
+      "A_FTS5_rules": "评分=0.55*标题Jaccard+0.25*正文Jaccard+0.20*实体Jaccard（纯规则，无向量）",
+      "B_embedding": "纯余弦 top-k；候选=全池 199 篇",
+      "C_hybrid": "候选=规则 top10 ∪ 向量 top10，按 0.5*归一化cos + 0.5*归一化规则分重排"
+    },
+    "gain_vs_A": {
+      "recall_any_delta": 0.0061,
+      "recall_macro_delta": -0.0012,
+      "false_recall_delta": -0.0006,
+      "hybrid_recall_any_delta_vs_A": 0.0732
+    }
+  },
+  "manual_check": {
+    "n_pairs": 20,
+    "n_judged": 20,
+    "n_same_event": 1,
+    "precision_estimate": 0.05,
+    "method": "对 20 对弱标注样本逐对阅读中文标题/摘要后人工判断是否同一事件",
+    "pairs": [
+      {
+        "key": "1295:1296",
+        "a": 1295,
+        "b": 1296,
+        "pub_id": "P43dde3ac2a",
+        "domain": "信息技术与人工智能",
+        "day_gap": 0.0,
+        "title_a": "上下文扩展：AI扩展的新前沿",
+        "title_b": "面向LLM/VLM候选选择的约束感知测试时评分",
+        "same_event": false,
+        "note": "arXiv 同日两篇不同论文：上下文扩展 vs 约束感知测试时评分"
+      },
+      {
+        "key": "238:239",
+        "a": 238,
+        "b": 239,
+        "pub_id": "P169d5a8b25",
+        "domain": "工程、制造与基础设施",
+        "day_gap": 0.0,
+        "title_a": "指南：道路安全统计 STATS19 数据审查与用户参与",
+        "title_b": "英国道路安全开放数据（1979年至今）",
+        "same_event": true,
+        "note": "同属英国道路安全统计发布包（用户参与指南 + 开放数据，相隔 5 秒发布）"
+      },
+      {
+        "key": "161:167",
+        "a": 161,
+        "b": 167,
+        "pub_id": "P1b3cc23a31",
+        "domain": "生命科学与医疗健康",
+        "day_gap": 0.0,
+        "title_a": "感染宿主RNA生物标志物糖皮质激素敏感性的可重复性数据与代码",
+        "title_b": "GBIF 英国蟾蜍 2010–2025 年分布记录数据集下载",
+        "same_event": false,
+        "note": "DataCite 同日两条无关数据集：糖皮质激素敏感性复现代码 vs GBIF 蟾蜍分布记录"
+      },
+      {
+        "key": "1402:1404",
+        "a": 1402,
+        "b": 1404,
+        "pub_id": "P5e5a44b285",
+        "domain": "工程、制造与基础设施",
+        "day_gap": 0.0,
+        "title_a": "SNCF车站电梯与自动扶梯状态变化历史数据集",
+        "title_b": "SNCF每日取消列车数据集及原因（CSV/JSON）",
+        "same_event": false,
+        "note": "SNCF 开放数据同日两个不同数据集：车站电梯状态 vs 每日取消列车"
+      },
+      {
+        "key": "133:416",
+        "a": 133,
+        "b": 416,
+        "pub_id": "P053fcf3eae",
+        "domain": "教育与社会发展",
+        "day_gap": 0.0,
+        "title_a": "超越静态评估：在快速演变的AI增强环境中评价学科能力",
+        "title_b": "欢迎加入 Apprendre Genève 基金会：新参与者实用指南",
+        "same_event": false,
+        "note": "Zenodo 同日两条无关条目：AI 教育评估论文 vs 基金会加入指南"
+      },
+      {
+        "key": "1475:1480",
+        "a": 1475,
+        "b": 1480,
+        "pub_id": "P49b3ae8f6b",
+        "domain": "商业、产业与企业动态",
+        "day_gap": 0.0,
+        "title_a": "法国“选择法国”国内版举行，273个投资项目总额425亿欧元",
+        "title_b": "网络研讨会：中东最新动态与商业环境变化解读",
+        "same_event": false,
+        "note": "JETRO 同日两条无关：选择法国投资发布 vs 中东局势网络研讨会"
+      },
+      {
+        "key": "611:612",
+        "a": 611,
+        "b": 612,
+        "pub_id": "P8db0239dee",
+        "domain": "经济、金融与资本市场",
+        "day_gap": 0.1,
+        "title_a": "英国监管机构完成2026年支付系统谅解备忘录审查",
+        "title_b": "英国央行2026/09统计通知：更新账户分类指南",
+        "same_event": false,
+        "note": "英国央行同日两份不同文件：支付系统 MoU 审查 vs 统计通知 2026/09"
+      },
+      {
+        "key": "1452:1453",
+        "a": 1452,
+        "b": 1453,
+        "pub_id": "Pe236a76b07",
+        "domain": "人文、历史与文化",
+        "day_gap": 1.9,
+        "title_a": "美国国会图书馆藏露西尔·鲍尔与德西·阿纳兹食谱档案",
+        "title_b": "斯坦利·库布里克如何起步：从《Look》杂志摄影师到电影导演",
+        "same_event": false,
+        "note": "国会图书馆博客两篇不同主题：露西尔·鲍尔食谱档案 vs 库布里克早年摄影"
+      },
+      {
+        "key": "1590:1591",
+        "a": 1590,
+        "b": 1591,
+        "pub_id": "P352daec983",
+        "domain": "生命科学与医疗健康",
+        "day_gap": 0.0,
+        "title_a": "光学相干断层扫描揭示受照癌球体的三维网络拓扑",
+        "title_b": "APC截短型结直肠癌的胆固醇成瘾形成阿喀琉斯之踵",
+        "same_event": false,
+        "note": "medRxiv 同日两篇不同论文：OCT 癌球体拓扑 vs 结直肠癌胆固醇成瘾"
+      },
+      {
+        "key": "909:910",
+        "a": 909,
+        "b": 910,
+        "pub_id": "P5f446ce676",
+        "domain": "经济、金融与资本市场",
+        "day_gap": 0.0,
+        "title_a": "美国2026年三季度实际GDP年化增长4.3%（第二次估算）",
+        "title_b": "2026年10月美国个人收入与支出数据发布",
+        "same_event": false,
+        "note": "BEA 同日两份不同统计发布：GDP 二次估算 vs 个人收入与支出"
+      },
+      {
+        "key": "1472:1473",
+        "a": 1472,
+        "b": 1473,
+        "pub_id": "P0ea610574b",
+        "domain": "商业、产业与企业动态",
+        "day_gap": 0.0,
+        "title_a": "CEO访谈：Scalata",
+        "title_b": "CEO访谈：SwiftVEE",
+        "same_event": false,
+        "note": "CB Insights 同日两篇不同公司的 CEO 访谈（Scalata vs SwiftVEE）"
+      },
+      {
+        "key": "848:850",
+        "a": 848,
+        "b": 850,
+        "pub_id": "P482e96183a",
+        "domain": "经济、金融与资本市场",
+        "day_gap": 1.2,
+        "title_a": "日本国债做市业务发展：证券公司的利率风险与市场流动性",
+        "title_b": "日本央行委员田村在山梨发表经济、物价与货币政策演讲",
+        "same_event": false,
+        "note": "日本央行同日两份不同文件：国债做市业务回顾 vs 委员田村演讲"
+      },
+      {
+        "key": "216:217",
+        "a": 216,
+        "b": 217,
+        "pub_id": "Pde740f90f5",
+        "domain": "商业、产业与企业动态",
+        "day_gap": 0.9,
+        "title_a": "苹果公布2026 App Store Awards 45个入围者",
+        "title_b": "Apple TV 本周末在美国免费直播 F1 拉斯维加斯大奖赛",
+        "same_event": false,
+        "note": "Apple Newsroom 同日两条不同消息：App Store 奖入围 vs F1 拉斯维加斯直播"
+      },
+      {
+        "key": "1385:1386",
+        "a": 1385,
+        "b": 1386,
+        "pub_id": "Pec336d4df8",
+        "domain": "经济、金融与资本市场",
+        "day_gap": 0.2,
+        "title_a": "欧洲央行理事会2026年11月决定汇总",
+        "title_b": "欧洲央行消费者预期调查：2026年10月通胀预期上升",
+        "same_event": false,
+        "note": "欧洲央行同日两份不同发布：理事会决定汇总 vs 消费者预期调查"
+      },
+      {
+        "key": "581:590",
+        "a": 581,
+        "b": 590,
+        "pub_id": "P3a74307b34",
+        "domain": "教育与社会发展",
+        "day_gap": 0.0,
+        "title_a": "越南高校讲师对ESG报告认知的实证研究",
+        "title_b": "感知就业能力与基本心理需求预测学业成果：半参数SEM方法",
+        "same_event": false,
+        "note": "PLOS 同日两篇不同教育研究论文（越南高校 ESG vs 就业能力与学业成果）"
+      },
+      {
+        "key": "2:3",
+        "a": 2,
+        "b": 3,
+        "pub_id": "P8dc7737ef0",
+        "domain": "能源、资源与生态环境",
+        "day_gap": 0.7,
+        "title_a": "泥炭地排水贡献约2.7%的当今人为变暖",
+        "title_b": "MIT能源倡议20周年：回顾研究资助与未来能源挑战",
+        "same_event": false,
+        "note": "MIT News 同日两篇不同内容：泥炭地排水致暖 vs 能源倡议 20 周年"
+      },
+      {
+        "key": "832:835",
+        "a": 832,
+        "b": 835,
+        "pub_id": "P097a42f246",
+        "domain": "人文、历史与文化",
+        "day_gap": 0.9,
+        "title_a": "美陆军工程兵团匈牙利凯奇凯梅特基地扩建发现考古遗址",
+        "title_b": "纽约一家三口同场宣誓，父母再入伍儿子入伍",
+        "same_event": false,
+        "note": "美军方同日两条无关消息：匈牙利考古遗址 vs 海军家庭入伍宣誓"
+      },
+      {
+        "key": "1460:1462",
+        "a": 1460,
+        "b": 1462,
+        "pub_id": "P177e67083e",
+        "domain": "人口与社会趋势",
+        "day_gap": 1.0,
+        "title_a": "皮尤调查：多数美国人感恩节餐桌上有祈祷或感恩表达",
+        "title_b": "皮尤：美国人对2026年经济政策的看法",
+        "same_event": false,
+        "note": "皮尤同日两份不同调查：感恩节祈祷 vs 2026 经济政策看法"
+      },
+      {
+        "key": "1150:1151",
+        "a": 1150,
+        "b": 1151,
+        "pub_id": "P2322caddf4",
+        "domain": "能源、资源与生态环境",
+        "day_gap": 1.0,
+        "title_a": "欧洲电动卡车销量增长，充电设施与电网须同步",
+        "title_b": "气候韧性与节能建筑投资最惠及低收入家庭",
+        "same_event": false,
+        "note": "EEA 同日两篇不同主题：电动卡车充电设施 vs 节能建筑投资"
+      },
+      {
+        "key": "1094:1095",
+        "a": 1094,
+        "b": 1095,
+        "pub_id": "P2d90ef6869",
+        "domain": "工程、制造与基础设施",
+        "day_gap": 0.0,
+        "title_a": "MPA 2026年第152号港口海事通告：水下噪声传感器布设与撤除",
+        "title_b": "MPA发布Harbourfront Centre土壤调查通告",
+        "same_event": false,
+        "note": "MPA 同日两则不同港口海事通告（152 水下噪声传感器 vs 151 土壤调查）"
+      }
+    ],
+    "recall_on_judged_pairs": {
+      "A_FTS5_rules": {
+        "hits": 13,
+        "n": 20,
+        "rate": 0.65
+      },
+      "B_embedding": {
+        "hits": 12,
+        "n": 20,
+        "rate": 0.6
+      },
+      "C_hybrid": {
+        "hits": 13,
+        "n": 20,
+        "rate": 0.65
+      }
+    }
+  },
+  "limitations": [
+    "【弱标注不可信】「同 pub_id + 同领域 + ±45 天」在本语料上精度很低：20 对人工抽检仅 1 对真是同一事件；原因是数据源以机构稿件流为主（arXiv/PLOS/bioRxiv/Zenodo/GOV.UK/BEA/ECB 等每天连发多条不同主题），弱正样本会把同一机构同一天的无关条目当成正样本。",
+    "【检索口径】三种方法共用同一批 200 篇文章作为候选宇宙（不是全库），因此 recall 数字只反映「在这 200 篇里能否找到弱正样本」，不代表生产环境的绝对召回率。",
+    "【误召回率定义】仅统计「发布机构与领域都不同于查询」的条目占比；同机构同领域的硬负样本不计入误召回。",
+    "【语料本身缺真值】库内 events 表 208 个事件各只挂 1 篇文章，duplicate_of 的 38 条全是同机构重复，因此语料内**不存在**可用的「跨机构同一事件」标注；跨语言同指检索（中文标题→原文标题）是本报告里唯一由数据库自动构造的真实标签任务。",
+    "【模型】torch 为 CPU 轮子（2.15.0+cpu，CUDA 不可用），耗时是 CPU 数字；GPU 上会快一个量级。"
+  ],
+  "conclusion": {
+    "verdict": "引入（作为混合召回的补充通道）",
+    "decision_rule": "跨语言真实标签 top1 相对规则基线提升 >= 30 个百分点，且弱标注下混合召回不劣于纯规则",
+    "benefit": [
+      "跨语言检索从「几乎不可用」变为「可用」：真实标签 top1 0.930 vs 规则 0.450（去掉数字 0.360）",
+      "混合召回（规则∪向量）弱标注 recall@10 提升 7.2 个百分点（0.477→0.549），误召回率下降 4.5 个百分点",
+      "纯向量单独用与规则基本持平（0.476 vs 0.477）——价值在「补规则召不到的跨语言/改述」，不在取代规则"
+    ],
+    "cost": [
+      "磁盘 458MB（模型）+ 库内向量行（384 维 float，每行约 3KB JSON）",
+      "常驻内存 +711MB（模型权重，CPU）；单条编码 7.4ms，全库 1191 篇重建 8.9s",
+      "在线检索 <1ms/查询（内存矩阵点积），无外部服务依赖"
+    ],
+    "integration_advice": [
+      "只在事件候选召回阶段作为第三路候选（与 FTS5/实体并列），union 后再用现有打分融合，不建议替换规则",
+      "索引离线建（enqueue/定时任务里 build_index(rebuild=False) 增量写），查询路径只读 event_embeddings",
+      "阈值：本语料弱标注下余弦 top-10 分界约 0.55~0.65 可作为初筛，最终以人工抽检校准",
+      "升级路径：model_name 换 BAAI/bge-m3 即可并存（唯一键含 model_name），A/B 对比后再决定是否切默认"
+    ],
+    "evidence": [
+      "【真实标签·跨语言同指检索】中文标题→原文标题 top1：规则 0.450（去掉纯数字仅 0.360）/ 纯向量 0.930 / 混合 0.935（n=200，仅统计 title_zh 确实为中文的样本）",
+      "【弱标注 recall@10 macro】A 规则 0.477 / B 纯向量 0.476 / C 混合 0.549",
+      "【误召回率】A 0.453 / B 0.452 / C 0.408",
+      "【弱标注精度】20 对人工抽检判定同事件 1/20，弱正样本精度≈5% —— 说明弱标注下 recall 数字主要衡量「同机构同领域同时段」而非「真同事件」",
+      "【成本】384 维，200 篇编码 1.47s（单条 7.4ms），模型 458MB，加载 2.3s，编码期 RSS 增量 102MB"
+    ]
+  },
+  "sample": {
+    "requested": 200,
+    "actual": 200,
+    "criteria": "title_zh 非空 + clean_content>=400 + 非重复 + pub_id/published_at 非空；按领域轮转取样",
+    "domains": {
+      "信息技术与人工智能": 22,
+      "生命科学与医疗健康": 22,
+      "政治、政策与法律": 22,
+      "工程、制造与基础设施": 22,
+      "能源、资源与生态环境": 21,
+      "经济、金融与资本市场": 21,
+      "数学与基础科学": 16,
+      "商业、产业与企业动态": 14,
+      "教育与社会发展": 12,
+      "人文、历史与文化": 11,
+      "国际关系与地缘政治": 11,
+      "人口与社会趋势": 6
+    },
+    "languages": {
+      "en": 155,
+      "fr": 26,
+      "ja": 13,
+      "es": 4,
+      "ru": 1,
+      "pt": 1
+    },
+    "publishers": 31,
+    "body_chars_median": 1684
+  },
+  "weak_labels": {
+    "rule": "同 pub_id + 同 primary_domain + |Δtime| <= 45 天 ⇒ 视为可能同事件（弱正样本）",
+    "pairs": 399,
+    "articles_with_positive": 164,
+    "articles_without_positive": 36,
+    "caveat": "弱标注只保证「同机构+同领域+时间近」，同一机构连发多篇不同主题的文章会被误当正样本（例如 arXiv/bioRxiv 同一天多篇论文）；因此另做 20 对人工抽检估计正样本精度。"
+  },
+  "index": {
+    "build_rebuild": {
+      "ok": true,
+      "target_type": "article",
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "model_version": "st6.3.0+e8f8c211",
+      "dim": 384,
+      "candidates": 1191,
+      "encoded": 1191,
+      "skipped_unchanged": 0,
+      "deleted": 1191,
+      "written": 1191,
+      "seconds": 8.9,
+      "per_item_ms": 7.45,
+      "error": "",
+      "encode_seconds": 8.87
+    },
+    "build_incremental": {
+      "ok": true,
+      "target_type": "article",
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "model_version": "st6.3.0+e8f8c211",
+      "dim": 384,
+      "candidates": 1191,
+      "encoded": 0,
+      "skipped_unchanged": 1191,
+      "deleted": 0,
+      "written": 0,
+      "seconds": 0.02,
+      "per_item_ms": 0.0,
+      "error": "",
+      "encode_seconds": 0.0
+    },
+    "rows_after": 1191,
+    "search_smoke": {
+      "query_article_id": 818,
+      "query_title": "如何批判性分析自主实验文献",
+      "top5": [
+        {
+          "target_id": "820",
+          "score": 0.921459,
+          "title_zh": "ANSI/NIST-ITL 1-2025机器可读规范技术框架与实现",
+          "pub_id": "Pcb197c1ce6",
+          "primary_domain": "信息技术与人工智能",
+          "published_at": "2026-11-16 00:00:00.000000"
+        },
+        {
+          "target_id": "733",
+          "score": 0.461192,
+          "title_zh": "Highlighting Technical Community Involvement in Internet Governance",
+          "pub_id": "P7c3d700dd9",
+          "primary_domain": "信息技术与人工智能",
+          "published_at": "2025-05-22 13:21:00.000000"
+        },
+        {
+          "target_id": "51",
+          "score": 0.459171,
+          "title_zh": "网络韧性：在威胁演变中建立信心",
+          "pub_id": "P9dcbb8ebcc",
+          "primary_domain": "信息技术与人工智能",
+          "published_at": null
+        },
+        {
+          "target_id": "966",
+          "score": 0.453737,
+          "title_zh": "NSA Warns About Potential Malware Hijacking CAC-Enabled Computers",
+          "pub_id": "P1b306bc2fa",
+          "primary_domain": "政治、政策与法律",
+          "published_at": "2026-11-16 23:31:00.000000"
+        },
+        {
+          "target_id": "193",
+          "score": 0.429156,
+          "title_zh": "Cloudflare推出Zero Wire关键互联网漏洞情报中心",
+          "pub_id": "P8067b67c41",
+          "primary_domain": "信息技术与人工智能",
+          "published_at": "2026-11-03 14:00:00.000000"
+        }
+      ]
+    },
+    "note": "向量以 JSON 数组字符串存 event_embeddings.vector，唯一键 (target_type,target_id,model_name)"
+  },
+  "verification": {
+    "vector_l2_norm": 1.0,
+    "vector_dim_in_db": 384,
+    "multi_model_coexist": true,
+    "multi_model_note": "同一 target_id 在唯一键 (target_type,target_id,model_name) 下可同时存在多个模型的向量行（已用临时 model_name 验证并清理）",
+    "search_ok": true,
+    "search_top1": "8",
+    "exclude_id_works": true,
+    "empty_vector_returns_empty": true,
+    "dim_mismatch_returns_empty": true,
+    "empty_texts_shape": [
+      0,
+      384
+    ],
+    "similarity_diag_unit": true,
+    "similarity_related_pair": 0.978,
+    "similarity_unrelated_pair": 0.072,
+    "degrade_available": false,
+    "degrade_model_name": "",
+    "degrade_encode_shape": [
+      0,
+      0
+    ],
+    "degrade_search_empty": true,
+    "degrade_build_index_ok": false,
+    "degrade_no_exception": true
+  },
+  "total_seconds": 20.0
+}

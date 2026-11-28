@@ -2,6 +2,10 @@ import { NavLink, Route, Routes, useLocation, useNavigate, useParams } from "rea
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import Today from "./pages/Today";
+import TodayIntel from "./pages/TodayIntel";
+import EventCenter from "./pages/EventCenter";
+import EventDetail from "./pages/EventDetail";
+import Watch from "./pages/Watch";
 import Latest from "./pages/Latest";
 import Topics from "./pages/Topics";
 import Sources from "./pages/Sources";
@@ -13,11 +17,12 @@ import { Health, HomeData } from "./types";
 
 const NAV = [
   { to: "/", label: "今日情报", icon: "◉" },
+  { to: "/events", label: "事件中心", icon: "◈" },
   { to: "/latest", label: "最新信息", icon: "▤" },
-  { to: "/topics", label: "关注主题", icon: "◇" },
+  { to: "/watch", label: "关注与研究", icon: "◍" },
   { to: "/sources", label: "信源库", icon: "▦" },
   { to: "/notes", label: "收藏与笔记", icon: "★" },
-  { to: "/collect", label: "采集管理", icon: "⚙" },
+  { to: "/collect", label: "采集与分析", icon: "⚙" },
   { to: "/settings", label: "系统设置", icon: "⋯" },
 ];
 
@@ -131,7 +136,11 @@ export default function App() {
         <TopBar />
         <main className="min-h-0 flex-1 overflow-hidden">
           <Routes>
-            <Route path="/" element={<Today />} />
+            <Route path="/" element={<TodayIntel />} />
+            <Route path="/home" element={<Today />} />
+            <Route path="/events" element={<EventCenter />} />
+            <Route path="/events/:id" element={<EventDetail />} />
+            <Route path="/watch" element={<Watch />} />
             <Route path="/latest" element={<Latest />} />
             <Route path="/article/:id" element={<ArticleDeepLink />} />
             <Route path="/topics" element={<Topics />} />

@@ -98,15 +98,38 @@ def _job_topics() -> None:
                                      topics_error=str(e)[:200])
 
 
+def _ai_interval() -> int:
+    """分析调度间隔（分钟）—— 用户可配置（任务书 4.1）"""
+    try:
+        from ..services.settings_service import ai_runtime_config
+        return max(2, int(ai_runtime_config().get("schedule_minutes", 10)))
+    except Exception:  # noqa: BLE001
+        return 10
+
+
 def _job_ai() -> None:
     if _state["paused"]:
         return
     from ..analysis.client import usage_snapshot
     from ..analysis.pipeline import auto_run
+    from ..analysis import governor
     if not usage_snapshot()["configured"]:
         return
     try:
-        r = auto_run(limit_l2=6, limit_l3=3)
+        # v0.3：批次大小与并发由"积压 / 健康度 / 预算余量"动态决定（任务书 4.1）
+        from ..analysis import pipeline as _pl
+        status = _pl.queue_status(include_history=False)
+        u = usage_snapshot() or {}
+        plan = governor.adaptive_plan(
+            l2_queue=status.get("l2_queue", 0), l3_queue=status.get("l3_queue", 0),
+            credits_left=float(u.get("remaining_credits") or 1e9))
+        _state["last_plan"] = plan
+        if plan.get("health") == "PAUSED":
+            _state["last_result"] = dict(_state["last_result"] or {},
+                                         ai={"ok": True, "skipped": "AI_BREAKER_OPEN",
+                                             "plan": plan})
+            return
+        r = auto_run(limit_l2=plan["l2"], limit_l3=plan["l3"])
         _state["last_result"] = dict(_state["last_result"] or {}, ai=r)
     except Exception as e:  # noqa: BLE001
         _state["last_result"] = dict(_state["last_result"] or {}, ai_error=str(e)[:200])
@@ -144,7 +167,8 @@ def start(interval_minutes: int | None = None) -> dict:
                     replace_existing=True)
         sch.add_job(_job_topics, IntervalTrigger(minutes=60), id="topic_match",
                     replace_existing=True)
-        sch.add_job(_job_ai, IntervalTrigger(minutes=15), id="ai_batch", replace_existing=True)
+        sch.add_job(_job_ai, IntervalTrigger(minutes=_ai_interval()), id="ai_batch",
+                    replace_existing=True)
         sch.add_job(_job_brief, CronTrigger(hour=8, minute=10), id="daily_brief",
                     replace_existing=True)
         sch.start()

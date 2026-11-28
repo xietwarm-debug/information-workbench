@@ -21,6 +21,7 @@ from ..config import settings
 from ..db import session_scope
 from ..models import AiUsageLog
 from ..services.settings_service import ai_runtime_config
+from . import governor
 
 SECRET_RE = re.compile(r"(sk-[A-Za-z0-9_\-]{8,}|Bearer\s+[A-Za-z0-9._\-]{8,})")
 
@@ -159,8 +160,15 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
     last_err = None
     grow = 0
     spent_credits = 0.0
+    expect = float(cfg.get("expected_credits_per_call", 0.3))
     for attempt in range(cfg["retries"] + 3):
         _check_budget(spent_credits)
+        # v0.3：熔断 + 并发感知的预算预留（并发请求不会同时越过上限）
+        ok_slot, why = governor.acquire_slot(expected_credits=expect)
+        if not ok_slot:
+            if why.startswith("熔断"):
+                raise AiCallError("模型服务熔断中：%s" % why, None)
+            raise AiBudgetExceeded(why)
         payload = {
             "model": model,
             "messages": [{"role": "system", "content": system},
@@ -180,6 +188,9 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
                 body = redact(r.text[:400])
                 _log(task, model, article_id, 0, 0, 0.0, latency, False,
                      "HTTP %s: %s" % (r.status_code, body), stage=stage)
+                governor.release_slot(expect)
+                governor.record_result(ok=False, error="HTTP %s: %s" % (r.status_code, body),
+                                       status=r.status_code, latency_ms=latency)
                 if r.status_code in (401, 403):
                     raise AiCallError("模型服务鉴权失败（HTTP %s）" % r.status_code, r.status_code)
                 if r.status_code == 429:
@@ -216,6 +227,9 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             _log(task, model, article_id, tin, tout, cost, latency,
                  parsed is not None, parse_err, credits=credits, stage=stage)
 
+            governor.release_slot(expect, credits)
+            governor.record_result(ok=parsed is not None, error=parse_err,
+                                   credits=credits, latency_ms=latency)
             if parsed is not None:
                 return {"data": parsed, "model": model, "tokens_in": tin, "tokens_out": tout,
                         "cost_usd": cost, "credits": credits, "latency_ms": latency,
@@ -231,11 +245,14 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
                 break
             continue
         except AiCallError:
+            governor.release_slot(expect)
             raise
         except (httpx.HTTPError, json.JSONDecodeError) as e:
             latency = int((time.time() - t0) * 1000)
             last_err = "%s: %s" % (type(e).__name__, redact(str(e))[:200])
             _log(task, model, article_id, 0, 0, 0.0, latency, False, last_err, stage=stage)
+            governor.release_slot(expect)
+            governor.record_result(ok=False, error=last_err, latency_ms=latency)
             time.sleep(1.5 * (attempt + 1))
     raise AiCallError(last_err or "模型调用失败")
 

@@ -1,0 +1,97 @@
+{
+ "predicted_pairs": 14,
+ "tp": 4,
+ "fp": 10,
+ "examples": [
+  {
+   "a": 113,
+   "b": 122,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EVd8adc4d2a1f0bb27eb",
+   "title_a": "Announcing etcd v3.7.0",
+   "title_b": "Announcing etcd 3.7.0-beta.0"
+  },
+  {
+   "a": 512,
+   "b": 514,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EVf0b11debd549d5e2e2",
+   "title_a": "Announcing Rust 1.99.1",
+   "title_b": "Announcing Rust 1.99.0"
+  },
+  {
+   "a": 840,
+   "b": 843,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EV0f7168ae9fb5c28b45",
+   "title_a": "Hegseth Wraps Central, South American Trip by Delivering Anti-Cartel Message",
+   "title_b": "During Milestone Visit, Hegseth Champions U.S.-Venezuelan Partnership"
+  },
+  {
+   "a": 916,
+   "b": 917,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EV7e89eba354676a2410",
+   "title_a": "Personal Income and Outlays, July 2026",
+   "title_b": "Personal Income and Outlays, June 2026"
+  },
+  {
+   "a": 923,
+   "b": 924,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EVd0d563eafe399fe6ad",
+   "title_a": "Personal Income and Outlays, January 2026",
+   "title_b": "Personal Income and Outlays, December 2025"
+  },
+  {
+   "a": 1046,
+   "b": 1048,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EVd15d92573dda9254a4",
+   "title_a": "How NVIDIA Uses AI Agents to Streamline AI Factory Operations",
+   "title_b": "How NVIDIA Factory Operations Blueprint Coordinates AI Agents to Investigate Pro"
+  },
+  {
+   "a": 1400,
+   "b": 1420,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EV9d76ece497b34b263c",
+   "title_a": "Contours des EPCI de la région Centre-Val de Loire au format GeoJSON",
+   "title_b": "Contours des départements de la région Centre-Val de Loire au format GeoJSON"
+  },
+  {
+   "a": 1400,
+   "b": 1423,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EV9d76ece497b34b263c",
+   "title_a": "Contours des EPCI de la région Centre-Val de Loire au format GeoJSON",
+   "title_b": "Contours des communes de la région Centre-Val de Loire au format GeoJSON"
+  },
+  {
+   "a": 1420,
+   "b": 1423,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EV9d76ece497b34b263c",
+   "title_a": "Contours des départements de la région Centre-Val de Loire au format GeoJSON",
+   "title_b": "Contours des communes de la région Centre-Val de Loire au format GeoJSON"
+  },
+  {
+   "a": 1434,
+   "b": 1441,
+   "gold_a": null,
+   "gold_b": null,
+   "pred_event": "EV29ed4376757bb2254a",
+   "title_a": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-",
+   "title_b": "Géostandards Risques - Plan de Prévention des Risques Naturels Inondation (PPRN-"
+  }
+ ]
+}

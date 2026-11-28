@@ -1,5 +1,6 @@
 const BASE = "/api/v1";
 
+
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -102,6 +103,45 @@ export const api = {
   analysisUsage: () => req<any>("/analysis/usage"),
   analysisQueue: () => req<any>("/analysis/queue"),
   analysisStatus: () => req<any>("/analysis/status"),
+  // ---- v0.3 事件
+  eventsMeta: () => req<any>("/events/meta"),
+  events: (q: Record<string, unknown> = {}) => req<any>("/events?" + qs(q)),
+  eventsStats: () => req<any>("/events/stats"),
+  eventDashboard: () => req<any>("/events/dashboard"),
+  event: (id: string, markRead = false) => req<any>(`/events/${id}?mark_read=${markRead}`),
+  eventGaps: (id: string) => req<any>(`/events/${id}/gaps`),
+  eventPatch: (id: string, payload: Record<string, unknown>) =>
+    req<any>(`/events/${id}`, { method: "PATCH", body: JSON.stringify(payload) }),
+  eventMerge: (id: string, sourceIds: string[], reason = "用户手动合并") =>
+    req<any>(`/events/${id}/merge`, { method: "POST", body: JSON.stringify({ source_ids: sourceIds, reason }) }),
+  eventSplit: (id: string, articleIds: number[], newTitle?: string) =>
+    req<any>(`/events/${id}/split`, { method: "POST", body: JSON.stringify({ article_ids: articleIds, new_title: newTitle }) }),
+  eventRemoveArticle: (id: string, articleId: number, reason = "用户移除错误关联") =>
+    req<any>(`/events/${id}/articles/remove`, { method: "POST", body: JSON.stringify({ article_id: articleId, reason }) }),
+  eventAddArticle: (id: string, articleId: number, reason = "用户补充遗漏文章") =>
+    req<any>(`/events/${id}/articles/add`, { method: "POST", body: JSON.stringify({ article_id: articleId, reason }) }),
+  eventUndo: (id: string) => req<any>(`/events/${id}/undo`, { method: "POST" }),
+  eventWatch: (id: string, notifyLevel = "MATERIAL", following = true) =>
+    req<any>(`/events/${id}/watch`, { method: "POST", body: JSON.stringify({ notify_level: notifyLevel, following }) }),
+  eventStar: (id: string, starred = true) =>
+    req<any>(`/events/${id}/star`, { method: "POST", body: JSON.stringify({ starred }) }),
+  eventNote: (id: string, note: string | null, tags?: string[]) =>
+    req<any>(`/events/${id}/note`, { method: "POST", body: JSON.stringify({ note, tags }) }),
+  eventCluster: (payload: Record<string, unknown>) =>
+    req<any>("/events/cluster", { method: "POST", body: JSON.stringify(payload) }),
+  eventClaims: (id: string) => req<any>(`/events/${id}/claims`, { method: "POST" }),
+  eventDigest: (id: string) => req<any>(`/events/${id}/digest`, { method: "POST" }),
+  eventBrief: (payload: Record<string, unknown>) =>
+    req<any>("/events/brief/build", { method: "POST", body: JSON.stringify(payload) }),
+  eventExport: (payload: Record<string, unknown>) =>
+    req<any>("/events/export", { method: "POST", body: JSON.stringify(payload) }),
+  eventExportOne: (id: string) => req<any>(`/events/${id}/export`, { method: "POST" }),
+  eventUnread: (hours = 168) => req<any>(`/events/unread?hours=${hours}`),
+  eventReviewQueue: () => req<any>("/events/review-queue"),
+  eventSystemHealth: () => req<any>("/events/system/health"),
+  eventPause: (minutes = 30, reason = "手动暂停") =>
+    req<any>("/events/system/pause", { method: "POST", body: JSON.stringify({ minutes, reason }) }),
+  eventResume: () => req<any>("/events/system/resume", { method: "POST" }),
   health: () => req<any>("/health"),
   settings: () => req<any>("/settings"),
   saveSettings: (payload: Record<string, unknown>) =>

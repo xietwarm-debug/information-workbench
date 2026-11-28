@@ -3,7 +3,7 @@
 """
 package.py —— 生成 v0.2.1 交付包（排除临时/缓存/本地数据）
 
-用法：python scripts/package.py [--out D:\\path] [--name information-workbench-v0.2.3.zip]
+用法：python scripts/package.py [--out D:\\path] [--name information-workbench-v0.3.zip]
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ EXCLUDE_GLOBS = [
     # 本地私密与运行时文件，绝不进交付包
     ".env", ".env.local", "**/scheduler.lock", "**/*.pid",
     "data/runtime/exports/**", "data/runtime/backups/**", "**/__pycache__/**",
+    "evidence/v0.3/eval_db.db",   # 评测库副本（含真实内容）→ 用脱敏快照代替
     "evidence/collected_sample.json", "config/adapters/_*.yaml",
 ]
 KEEP = ["data/runtime/.gitkeep", "data/runtime/README.md", "frontend/dist/index.html"]
@@ -49,7 +50,7 @@ def included(p: Path) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT.parent))
-    ap.add_argument("--name", default="information-workbench-v0.2.3.zip")
+    ap.add_argument("--name", default="information-workbench-v0.3.zip")
     a = ap.parse_args()
     out = Path(a.out) / a.name
     if out.exists():
@@ -70,7 +71,10 @@ def main() -> int:
     print("打包完成：%s" % out)
     print("文件数 %d，原始 %.2f MB，压缩后 %.2f MB" % (n, total / 1024 / 1024, size_mb))
     # 自检：关键文件必须在包里
-    need = ["docs/v0.2.3/00_UPGRADE_SUMMARY.md", "docs/v0.2.3/05_KNOWN_ISSUES.md",
+    need = ["docs/v0.3/00_RELEASE_SUMMARY.md", "docs/v0.3/16_KNOWN_LIMITATIONS.md",
+            "docs/v0.3/04_EVENT_CLUSTERING_ARCHITECTURE.md",
+            "docs/v0.3/11_CLUSTERING_BENCHMARK.md",
+            "docs/v0.3/12_REAL_WORLD_EVENT_CASES.md",
             "docs/v0.2.3/01_FIXES.md", "docs/v0.2.3/04_VALIDATION_500.md",
             "docs/v0.2.2/01_AI_ACCESS_AND_SECURITY.md",
             "docs/v0.2.2/03_MODEL_EVALUATION_200.md",
@@ -78,7 +82,10 @@ def main() -> int:
             "backend/migrations/versions/0005_ai_stages.py",
             "backend/app/quality/numcheck.py",
             "backend/app/analysis/pipeline.py",
-            "scripts/queue_drain.py", "backend/tests/test_stability_v023.py",
+            "scripts/queue_drain.py", "scripts/v3_cluster_run.py", "scripts/v3_real_run.py",
+            "scripts/v3_eval.py", "scripts/v3_repair.py", "scripts/v3_revalidate.py",
+            "scripts/v3_finalize.py", "backend/tests/test_stability_v023.py",
+            "backend/tests/test_events_v030.py",
             "scripts/ai_setup.py", "scripts/ai_benchmark.py",
             "scripts/ai_audit.py", "scripts/ai_production_run.py",
             "backend/migrations/versions/0004_domain_method.py",
@@ -87,6 +94,14 @@ def main() -> int:
             "scripts/source_optimization.py", "scripts/ai_eval.py",
             "backend/app/quality/value.py", "backend/app/quality/time_model.py",
             "backend/app/quality/lang.py", "backend/app/api/homepage.py",
+            "evidence/v0.3/clustering_benchmark.json",
+            "evidence/v0.3/reference_events.json",
+            "evidence/v0.3/real_run.json",
+            "evidence/v0.3/embedding_eval.json",
+            "evidence/v0.3/eval_set.json",
+            "evidence/v0.3/independent_review.md",
+            "evidence/v0.3/event_review_10.md",
+            "evidence/v0.3/false_positive_pairs.json",
             "evidence/v0.2.3/final_snapshot.json",
             "evidence/v0.2.3/queue_drain_drain520b.json",
             "evidence/v0.2.2/ai_benchmark_summary.json",

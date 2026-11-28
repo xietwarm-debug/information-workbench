@@ -479,3 +479,6 @@ class ImportMeta(Base):
     rows_imported: Mapped[int] = mapped_column(Integer, default=0)
     source_checksum: Mapped[str | None] = mapped_column(String(64))
     imported_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+# v0.3 事件模型（导入以注册到 Base.metadata）
+from . import event_models  # noqa: E402,F401

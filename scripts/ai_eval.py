@@ -33,9 +33,46 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 import httpx                                     # noqa: E402
 
-OUT = ROOT / "evidence" / "v0.2.1"
-CANDIDATES = ["http://127.0.0.1:7863/v1", "http://127.0.0.1:7863",
-              "http://127.0.0.1:11434/v1", "https://api.openai.com/v1"]
+OUT = ROOT / "evidence" / "v0.2.2"
+
+# 默认只探测**本机**常见 OpenAI 兼容端口。
+# v0.2.1 曾把 https://api.openai.com/v1 放进候选列表，一旦配置了密钥，
+# 探测就会把 Bearer 令牌发给第三方主机 —— 这是凭据泄漏，v0.2.2 已彻底移除。
+LOCAL_CANDIDATES = ["http://127.0.0.1:7863/v1", "http://127.0.0.1:7863",
+                    "http://127.0.0.1:11434/v1", "http://127.0.0.1:8080/v1"]
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
+
+
+def host_is_local(url: str) -> bool:
+    """判断是否本机/私网地址；只有这类地址才允许携带 API Key。"""
+    import ipaddress
+    import socket
+    from urllib.parse import urlparse
+    try:
+        host = (urlparse(url).hostname or "").strip().lower()
+    except ValueError:
+        return False
+    if not host:
+        return False
+    if host in LOCAL_HOSTS:
+        return True
+    try:
+        ip = ipaddress.ip_address(host)
+        return ip.is_loopback or ip.is_private or ip.is_link_local
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError:
+        return False
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(info[4][0])
+        except ValueError:
+            continue
+        if not (ip.is_loopback or ip.is_private):
+            return False
+    return True
 
 
 def _mask(k: str | None) -> str:
@@ -44,10 +81,13 @@ def _mask(k: str | None) -> str:
     return k[:4] + "…" + k[-2:] if len(k) > 8 else "(短)"
 
 
-def probe_one(base: str, key: str | None) -> dict:
+def probe_one(base: str, key: str | None, *, allow_remote: bool = False) -> dict:
     base = base.rstrip("/")
     url = base + "/models"
-    headers = {"Authorization": "Bearer %s" % key} if key else {}
+    # 安全闸门：非本机地址默认**不发送**任何凭据
+    may_send = bool(key) and (allow_remote or host_is_local(base))
+    headers = {"Authorization": "Bearer %s" % key} if may_send else {}
+    withheld = bool(key) and not may_send
     t0 = time.time()
     try:
         with httpx.Client(timeout=10) as c:
@@ -64,21 +104,26 @@ def probe_one(base: str, key: str | None) -> dict:
             except json.JSONDecodeError:
                 pass
         return {"base": base, "status": r.status_code, "ok": ok, "latency_ms": ms,
-                "models": models, "body": body,
+                "models": models, "body": body, "credentials_sent": may_send,
+                "credentials_withheld": withheld,
                 "needs_key": r.status_code in (401, 403),
                 "error": None if ok else ("需要有效的 API 密钥" if r.status_code in (401, 403)
                                           else body[:200])}
     except Exception as e:  # noqa: BLE001
-        return {"base": base, "status": None, "ok": False, "latency_ms": int((time.time() - t0) * 1000),
-                "models": [], "needs_key": None, "error": str(e)[:200]}
+        return {"base": base, "status": None, "ok": False,
+                "latency_ms": int((time.time() - t0) * 1000),
+                "models": [], "credentials_sent": may_send,
+                "credentials_withheld": withheld,
+                "needs_key": None, "error": str(e)[:200]}
 
 
-def probe(base: str | None = None) -> dict:
+def probe(base: str | None = None, *, allow_remote: bool = False) -> dict:
     from app.config import settings
     key = settings.ai_api_key or None
     targets = [base] if base else list(dict.fromkeys(
-        [settings.ai_base_url] + CANDIDATES))
-    results = [probe_one(b, key) for b in targets if b]
+        [settings.ai_base_url] + LOCAL_CANDIDATES))
+    results = [probe_one(b, key, allow_remote=allow_remote) for b in targets if b]
+    sent_to = [r["base"] for r in results if r.get("credentials_sent")]
     reachable = [r for r in results if r["status"] is not None]
     usable = [r for r in results if r["ok"] and r["models"]]
     out = {
@@ -87,6 +132,9 @@ def probe(base: str | None = None) -> dict:
         "current_base_url": settings.ai_base_url,
         "results": results,
         "reachable_count": len(reachable), "usable_count": len(usable),
+        "credential_policy": ("仅本机/私网地址携带 API Key；远程地址需 --allow-remote 显式开启"
+                             if not allow_remote else "已允许远程地址携带凭据（--allow-remote）"),
+        "credentials_sent_to": sent_to,
         "diagnosis": None, "how_to_configure": None,
     }
     if usable:
@@ -132,7 +180,7 @@ def _load_ref() -> dict[int, dict]:
     return {i["article_id"]: i for i in d.get("items", [])}
 
 
-def evaluate(limit: int = 30, level: int = 2) -> dict:
+def evaluate(limit: int = 30, level: int = 2, allow_remote: bool = False) -> dict:
     from app.analysis import pipeline
     from app.analysis.client import usage_snapshot
     from app.config import settings
@@ -144,6 +192,11 @@ def evaluate(limit: int = 30, level: int = 2) -> dict:
         return {"ok": False, "reason": "AI_NOT_CONFIGURED",
                 "message": "未配置 IW_AI_API_KEY，未执行评测（不生成伪造结果）",
                 "probe": probe()}
+    if not (allow_remote or host_is_local(cfg["base_url"])):
+        return {"ok": False, "reason": "REMOTE_BASE_BLOCKED",
+                "message": "IW_AI_BASE_URL 指向非本地地址（%s）。为避免凭据外发，"
+                           "已拒绝评测；确认要连接远程服务请加 --allow-remote。"
+                           % cfg["base_url"]}
     ref = _load_ref()
     con = raw_connect()
     try:
@@ -245,14 +298,17 @@ def main() -> int:
     ap.add_argument("--base")
     ap.add_argument("--limit", type=int, default=30)
     ap.add_argument("--level", type=int, default=2)
+    ap.add_argument("--allow-remote", action="store_true",
+                    help="允许向非本机地址发送 API Key（默认禁止）")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.probe or not a.eval:
-        p = probe(a.base)
+        p = probe(a.base, allow_remote=a.allow_remote)
         (OUT / "ai_probe.json").write_text(json.dumps(p, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
         print(json.dumps({k: p[k] for k in ("current_base_url", "api_key_present",
-                                            "usable_count", "diagnosis")},
+                                            "usable_count", "credential_policy",
+                                            "credentials_sent_to", "diagnosis")},
                          ensure_ascii=False, indent=1))
         for r in p["results"]:
             print("  %-32s status=%-4s models=%s" % (r["base"], r["status"],
@@ -260,7 +316,7 @@ def main() -> int:
         print("\n如何配置：\n" + (p["how_to_configure"] or ""))
         print("\n结果：", OUT / "ai_probe.json")
     if a.eval:
-        s = evaluate(limit=a.limit, level=a.level)
+        s = evaluate(limit=a.limit, level=a.level, allow_remote=a.allow_remote)
         print(json.dumps(s, ensure_ascii=False, indent=1)[:1500])
     return 0
 

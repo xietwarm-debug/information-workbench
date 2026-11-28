@@ -1,0 +1,233 @@
+{
+ "generated_at": "2026-11-28T04:01:22.444809+00:00",
+ "benchmark_set": "E:\\Work\\search\\information-workbench\\evidence\\v0.2.1\\benchmark_set.json",
+ "raw_records": 652,
+ "models": {
+  "cn:deepseek-v4-flash": {
+   "basic": {
+    "n_total": 200,
+    "n_ok": 200,
+    "n_fail": 0,
+    "json_ok_rate": 100.0,
+    "body_missing_n": 48,
+    "body_ok_n": 152,
+    "domain": {
+     "hit": 157,
+     "denom": 200,
+     "pct": 78.5,
+     "pct_body_ok": 80.9
+    },
+    "content_kind": {
+     "hit": 160,
+     "denom": 200,
+     "pct": 80.0
+    },
+    "title_zh": {
+     "produced": 200,
+     "denom": 200,
+     "pct": 100.0,
+     "cjk_pct": 99.5,
+     "num_checked": 136,
+     "num_fabricated": 0,
+     "num_fidelity_pct": 100.0
+    },
+    "summary": {
+     "produced": 200,
+     "pct": 100.0,
+     "num_checked": 224,
+     "num_fabricated": 0,
+     "num_fidelity_pct": 100.0
+    },
+    "key_facts": {
+     "rows_with_facts": 200,
+     "facts_total": 582,
+     "facts_with_unverified_numbers": 9,
+     "num_tokens": 641,
+     "num_fidelity_pct": 98.0
+    },
+    "latency_ms_p50": 6029,
+    "latency_ms_p95": 9996,
+    "credits_total": 38.22,
+    "credits_per_article": 0.1911,
+    "tokens_per_article": 1977,
+    "reasoning_tokens_per_article": 822,
+    "errors_sample": []
+   },
+   "deep": {
+    "n_total": 24,
+    "n_ok": 24,
+    "tier_strict": {
+     "hit": 18,
+     "denom": 24,
+     "pct": 75.0
+    },
+    "tier_adjacent": {
+     "hit": 19,
+     "denom": 24,
+     "pct": 79.2
+    },
+    "quote_grounding": {
+     "hit": 60,
+     "denom": 72,
+     "pct": 83.3
+    },
+    "latency_ms_p50": 11823,
+    "credits_per_article": 0.3696,
+    "errors_sample": []
+   }
+  },
+  "cn:deepseek-v4-pro": {
+   "deep": {
+    "n_total": 12,
+    "n_ok": 12,
+    "tier_strict": {
+     "hit": 9,
+     "denom": 12,
+     "pct": 75.0
+    },
+    "tier_adjacent": {
+     "hit": 9,
+     "denom": 12,
+     "pct": 75.0
+    },
+    "quote_grounding": {
+     "hit": 27,
+     "denom": 36,
+     "pct": 75.0
+    },
+    "latency_ms_p50": 29369,
+    "credits_per_article": 1.1975,
+    "errors_sample": []
+   }
+  },
+  "cn:glm-5.3-flash": {
+   "basic": {
+    "n_total": 190,
+    "n_ok": 189,
+    "n_fail": 1,
+    "json_ok_rate": 99.5,
+    "body_missing_n": 48,
+    "body_ok_n": 141,
+    "domain": {
+     "hit": 109,
+     "denom": 189,
+     "pct": 57.7,
+     "pct_body_ok": 59.6
+    },
+    "content_kind": {
+     "hit": 137,
+     "denom": 189,
+     "pct": 72.5
+    },
+    "title_zh": {
+     "produced": 189,
+     "denom": 189,
+     "pct": 100.0,
+     "cjk_pct": 99.5,
+     "num_checked": 134,
+     "num_fabricated": 0,
+     "num_fidelity_pct": 100.0
+    },
+    "summary": {
+     "produced": 189,
+     "pct": 100.0,
+     "num_checked": 245,
+     "num_fabricated": 0,
+     "num_fidelity_pct": 100.0
+    },
+    "key_facts": {
+     "rows_with_facts": 189,
+     "facts_total": 530,
+     "facts_with_unverified_numbers": 7,
+     "num_tokens": 632,
+     "num_fidelity_pct": 98.4
+    },
+    "latency_ms_p50": 5268,
+    "latency_ms_p95": 8553,
+    "credits_total": 4.86,
+    "credits_per_article": 0.0257,
+    "tokens_per_article": 1131,
+    "reasoning_tokens_per_article": 3,
+    "errors_sample": [
+     "BUDGET: 已达当日 token 上限（800000）"
+    ]
+   }
+  },
+  "cn:mimo-v2.6-pro": {
+   "basic": {
+    "n_total": 190,
+    "n_ok": 188,
+    "n_fail": 2,
+    "json_ok_rate": 98.9,
+    "body_missing_n": 48,
+    "body_ok_n": 141,
+    "domain": {
+     "hit": 151,
+     "denom": 188,
+     "pct": 80.3,
+     "pct_body_ok": 78.7
+    },
+    "content_kind": {
+     "hit": 129,
+     "denom": 188,
+     "pct": 68.6
+    },
+    "title_zh": {
+     "produced": 188,
+     "denom": 188,
+     "pct": 100.0,
+     "cjk_pct": 100.0,
+     "num_checked": 118,
+     "num_fabricated": 0,
+     "num_fidelity_pct": 100.0
+    },
+    "summary": {
+     "produced": 188,
+     "pct": 100.0,
+     "num_checked": 229,
+     "num_fabricated": 2,
+     "num_fidelity_pct": 99.1
+    },
+    "key_facts": {
+     "rows_with_facts": 188,
+     "facts_total": 534,
+     "facts_with_unverified_numbers": 8,
+     "num_tokens": 635,
+     "num_fidelity_pct": 98.4
+    },
+    "latency_ms_p50": 5129,
+    "latency_ms_p95": 7487,
+    "credits_total": 22.48,
+    "credits_per_article": 0.1196,
+    "tokens_per_article": 1185,
+    "reasoning_tokens_per_article": 0,
+    "errors_sample": [
+     "模型输出不是合法 JSON：Expecting ',' delimiter: line 1 column 181 (char 180)",
+     "BUDGET: 已达当日 token 上限（800000）"
+    ]
+   },
+   "deep": {
+    "n_total": 24,
+    "n_ok": 24,
+    "tier_strict": {
+     "hit": 14,
+     "denom": 24,
+     "pct": 58.3
+    },
+    "tier_adjacent": {
+     "hit": 17,
+     "denom": 24,
+     "pct": 70.8
+    },
+    "quote_grounding": {
+     "hit": 56,
+     "denom": 72,
+     "pct": 77.8
+    },
+    "latency_ms_p50": 11100,
+    "credits_per_article": 0.225,
+    "errors_sample": []
+   }
+  }
+ }
+}

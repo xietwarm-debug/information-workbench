@@ -102,11 +102,11 @@ def _job_ai() -> None:
     if _state["paused"]:
         return
     from ..analysis.client import usage_snapshot
-    from ..analysis.pipeline import analyze_batch
+    from ..analysis.pipeline import auto_run
     if not usage_snapshot()["configured"]:
         return
     try:
-        r = analyze_batch(limit=3)
+        r = auto_run(limit_l2=6, limit_l3=3)
         _state["last_result"] = dict(_state["last_result"] or {}, ai=r)
     except Exception as e:  # noqa: BLE001
         _state["last_result"] = dict(_state["last_result"] or {}, ai_error=str(e)[:200])

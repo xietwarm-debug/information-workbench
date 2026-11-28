@@ -42,7 +42,7 @@ def _f(name: str, default: float) -> float:
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.2.1"
+    version: str = "0.2.2"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -74,7 +74,10 @@ class Settings:
     ai_max_concurrency: int = _i("IW_AI_MAX_CONCURRENCY", 2)
     ai_daily_token_limit: int = _i("IW_AI_DAILY_TOKEN_LIMIT", 800_000)
     ai_daily_cost_limit_usd: float = _f("IW_AI_DAILY_COST_LIMIT_USD", 2.0)
+    ai_daily_credit_limit: float = 500.0   # 反代 credit 日上限（真实成本口径）
     ai_max_input_chars: int = _i("IW_AI_MAX_INPUT_CHARS", 6000)
+    ai_max_output_tokens: int = 4096        # 单次输出上限（推理模型需要更大）
+    ai_json_mode: str = "auto"             # auto/on/off：是否发送 response_format=json_object
     ai_retries: int = _i("IW_AI_RETRIES", 2)
     ai_input_price_per_mtok: float = _f("IW_AI_PRICE_IN", 0.15)
     ai_output_price_per_mtok: float = _f("IW_AI_PRICE_OUT", 0.60)

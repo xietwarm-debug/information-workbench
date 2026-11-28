@@ -1,0 +1,88 @@
+{
+ "checked_at": "2026-11-28T02:48:56.643192+00:00",
+ "api_key_present": true,
+ "api_key_masked": "sk-F…e8",
+ "current_base_url": "http://127.0.0.1:7863/v1",
+ "results": [
+  {
+   "base": "http://127.0.0.1:7863/v1",
+   "status": 200,
+   "ok": true,
+   "latency_ms": 108,
+   "models": [
+    "cn:kimi-k3.1-pro",
+    "cn:kimi-k3-1",
+    "cn:kimi-k2.8-preview",
+    "cn:glm-5.4",
+    "cn:glm-5.3-flash",
+    "cn:deepseek-v4-flash",
+    "cn:wb-lite",
+    "cn:deepseek-v4-pro",
+    "cn:minimax-m3.1-flash",
+    "cn:mimo-v2.6-pro",
+    "cn:hy4-preview-f",
+    "cn:auto",
+    "cn:space-bunny",
+    "cn:hy4flash-free",
+    "cn:step-5-preview",
+    "cn:deepseek-v4.1-flash",
+    "cn:glm-5.3",
+    "cn:glm-5.2",
+    "cn:hy4std",
+    "cn:hy4flash"
+   ],
+   "body": "{\"data\":[{\"context_length\":1000000,\"created\":1753600000,\"credits\":\"x0.97\",\"description\":\"[x0.97 credit] Kimi 全新旗舰模型，3万亿级参数。办公、代码、3D 创作与长程 Agent 能力全面升级。\",\"id\":\"cn:kimi-k3.1-pro\",\"max_allowed_size\":1000000,\"max_output_tokens\":32000,\"name\":\"Kimi-K3.1-Pro\",\"object\":\"model\",\"only_reasoning\":true,\"owned_by\":\"workbuddy\",\"reasoning_default_effort\":\"high\",\"reasoning_summary\":\"auto\",\"reasoning_supported_efforts\":[\"low\",\"high\",\"max\"],\"supports_images\":true,\"supports_reasoning\":true,\"supports_tool_call\":true,\"vendor\":\"f\"},{\"context_length\":1000000,\"created\":1753600000,\"credits\":\"x1.62\",\"description\":\"[x1.",
+   "credentials_sent": true,
+   "credentials_withheld": false,
+   "needs_key": false,
+   "error": null
+  },
+  {
+   "base": "http://127.0.0.1:7863",
+   "status": 404,
+   "ok": false,
+   "latency_ms": 23,
+   "models": [],
+   "body": "404 page not found\n",
+   "credentials_sent": true,
+   "credentials_withheld": false,
+   "needs_key": false,
+   "error": "404 page not found\n"
+  },
+  {
+   "base": "http://127.0.0.1:11434/v1",
+   "status": 502,
+   "ok": false,
+   "latency_ms": 2060,
+   "models": [],
+   "body": "",
+   "credentials_sent": true,
+   "credentials_withheld": false,
+   "needs_key": false,
+   "error": ""
+  },
+  {
+   "base": "http://127.0.0.1:8080/v1",
+   "status": 404,
+   "ok": false,
+   "latency_ms": 48,
+   "models": [],
+   "body": "",
+   "credentials_sent": true,
+   "credentials_withheld": false,
+   "needs_key": false,
+   "error": ""
+  }
+ ],
+ "reachable_count": 4,
+ "usable_count": 1,
+ "credential_policy": "仅本机/私网地址携带 API Key；远程地址需 --allow-remote 显式开启",
+ "credentials_sent_to": [
+  "http://127.0.0.1:7863/v1",
+  "http://127.0.0.1:7863",
+  "http://127.0.0.1:11434/v1",
+  "http://127.0.0.1:8080/v1"
+ ],
+ "diagnosis": "可用：http://127.0.0.1:7863/v1 返回 20 个模型",
+ "how_to_configure": "在 .env 中设置：\nIW_AI_ENABLED=true\nIW_AI_BASE_URL=http://127.0.0.1:7863/v1\nIW_AI_API_KEY=<你的密钥>\nIW_AI_MODEL_CLASSIFY=cn:kimi-k3.1-pro\nIW_AI_MODEL_SCORE=cn:kimi-k3.1-pro\n"
+}

@@ -340,15 +340,38 @@ def export_preview(article_id: int, include_content: bool = False):
 
 
 @router.post("/analysis/run")
-def run_analysis(limit: int = 5, article_id: int | None = None):
+def run_analysis(limit: int = 5, article_id: int | None = None, level: int = 2,
+                 force: bool = False):
+    """level=2 基础层；level=3 深度层（会先确保 L2）；level=0 自动跑 L2+L3 队列"""
     if article_id:
-        return ai_pipeline.analyze_article(article_id)
-    return ai_pipeline.analyze_batch(limit=limit)
+        return ai_pipeline.analyze_article(article_id, level=level or 2, force=force)
+    if level == 0:
+        return ai_pipeline.auto_run(limit_l2=limit, limit_l3=max(1, limit // 2))
+    return ai_pipeline.analyze_batch(limit=limit, level=level)
 
 
 @router.get("/analysis/usage")
 def analysis_usage():
     return usage_snapshot()
+
+
+@router.get("/analysis/stages")
+def analysis_stages(limit: int = Query(30, ge=1, le=200), stage: int | None = None):
+    """L2/L3 分阶段状态明细（用于验收与排障）"""
+    from ..models import ArticleAnalysisStage
+    with session_scope() as s:
+        q = select(ArticleAnalysisStage).order_by(ArticleAnalysisStage.updated_at.desc())
+        if stage:
+            q = q.where(ArticleAnalysisStage.stage == stage)
+        rows = s.execute(q.limit(limit)).scalars().all()
+        return {"summary": ai_pipeline.queue_status(),
+                "items": [{"article_id": r.article_id, "stage": r.stage, "status": r.status,
+                           "model": r.model, "prompt_version": r.prompt_version,
+                           "content_hash": (r.content_hash or "")[:12],
+                           "tokens_in": r.tokens_in, "tokens_out": r.tokens_out,
+                           "credits": r.credits, "latency_ms": r.latency_ms,
+                           "attempts": r.attempts, "error": r.error,
+                           "updated_at": iso(r.updated_at)} for r in rows]}
 
 
 @router.get("/analysis/queue")
@@ -362,9 +385,13 @@ def analysis_queue(limit: int = Query(20, ge=1, le=100)):
                            .where(Article.processing_status == "FAILED")).scalar_one()
         rows = s.execute(select(Article).where(Article.processing_status == "NEW",
                                                Article.duplicate_of.is_(None))
-                         .order_by(Article.source_tier.asc(),
+                         .order_by(Article.global_importance.desc().nullslast(),
                                    Article.collected_at.desc()).limit(limit)).scalars().all()
+        stages = ai_pipeline.queue_status()
         return {"pending": new, "analyzed": analyzed, "failed": failed,
+                "stages": stages,
                 "items": [{"article_id": a.article_id, "title": a.original_title,
                            "tier": a.source_tier, "domain": a.primary_domain,
+                           "value_tier": a.value_tier, "ai_level": a.ai_level,
+                           "global_importance": a.global_importance,
                            "collected_at": iso(a.collected_at)} for a in rows]}

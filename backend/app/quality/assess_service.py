@@ -23,6 +23,20 @@ from . import time_model, value
 
 PROGRESS_FILE = None  # 由 reprocess() 注入（settings.data_dir / reprocess_progress.json）
 
+# 规则重评估**永远不覆盖**的字段集合（AI 深度/基础分析写入后会被锁定）
+AI_PROTECTED_FIELDS = {"content_kind", "value_tier", "primary_domain", "secondary_domains",
+                       "topic_tags", "global_importance", "domain_importance",
+                       "title_zh", "summary_zh"}
+
+
+def _ai_locked(art) -> set[str]:
+    """返回该文章被 AI 锁定、规则层不得改写的字段名"""
+    if not getattr(art, "ai_verified", False):
+        return set()
+    raw = getattr(art, "ai_fields_locked", None) or ""
+    locked = {x.strip() for x in raw.split(",") if x.strip()}
+    return locked & AI_PROTECTED_FIELDS
+
 
 def _publisher_info(s: Session, pub_id: str | None) -> tuple[str | None, str | None, float | None,
                                                            str | None]:
@@ -121,10 +135,16 @@ def assess_article_id(article_id: int, now: datetime | None = None) -> dict | No
                             channel_domain=cdom, collector=col,
                             relation_group_size=sizes.get(art.relation_group or "", 1), now=now)
         detail = fields.pop("_value_detail")
+        locked = _ai_locked(art)
+        kept = [k for k in fields if k in locked]
         for k, v in fields.items():
+            if k in locked:
+                continue          # AI 已验证过的字段，规则重算不得覆盖
             setattr(art, k, v)
         art.source_metadata = dict(art.source_metadata or {}, value_detail=detail)
-        return {"article_id": article_id, **{k: v for k, v in fields.items() if k != "assessed_at"}}
+        return {"article_id": article_id,
+                "ai_locked_skipped": kept,
+                **{k: v for k, v in fields.items() if k != "assessed_at" and k not in locked}}
 
 
 def reprocess(limit: int | None = None, only_missing: bool = True, batch: int = 200,
@@ -164,10 +184,13 @@ def reprocess(limit: int | None = None, only_missing: bool = True, batch: int = 
                     collector=_collector_of(s, art.ep_id),
                     relation_group_size=sizes.get(art.relation_group or "", 1))
                 detail = fields.pop("_value_detail")
+                locked = _ai_locked(art)
                 for k, v in fields.items():
+                    if k in locked:
+                        continue      # 已被 AI 验证的结论不覆盖
                     setattr(art, k, v)
                 art.source_metadata = dict(art.source_metadata or {}, value_detail=detail)
-                tier_counter[fields["value_tier"]] += 1
+                tier_counter[art.value_tier] += 1
                 state_counter[fields["time_state"]] += 1
                 lang_counter[fields["original_language"]] += 1
                 updated += 1

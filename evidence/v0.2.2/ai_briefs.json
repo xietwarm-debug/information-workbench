@@ -1,0 +1,146 @@
+[
+ {
+  "day": "2026-11-27",
+  "ai_status": "AI_ENHANCED",
+  "model": "cn:deepseek-v4-flash",
+  "window": {
+   "start": "2026-11-26T16:00:00+00:00",
+   "end": "2026-11-27T16:00:00+00:00"
+  },
+  "narrative_zh": "今日信息较为分散，两条条目分别涉及不同地区和政策领域，未形成可归纳的共同趋势。英国就扩大RTFO资格范围及低碳燃料政策征求意见，属于交通低碳燃料监管框架的可能调整；欧洲央行公布2026年10月消费者预期调查结果，属于欧元区通胀与消费预期的经济数据发布。二者在主体、地域和政策工具上均无直接关联，没有哪几条构成同一个变化，因此不宜将二者视为同一变化，也暂无足够信息支撑单一主线。",
+  "top_changes": [
+   {
+    "article_id": 235,
+    "tier": "A",
+    "title_zh": "英国就扩大RTFO资格范围及低碳燃料政策征求意见",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-27T12:00:04+00:00"
+   },
+   {
+    "article_id": 1386,
+    "tier": "A",
+    "title_zh": "欧洲央行2026年10月消费者预期调查结果",
+    "publisher": "European Central Bank",
+    "published_at": "2026-11-27T09:00:00+00:00"
+   }
+  ],
+  "stats": {
+   "window_hours": 24,
+   "timezone": "Asia/Shanghai",
+   "published_in_window": 148,
+   "backfill_in_window": 0,
+   "tier_counts": {
+    "S": 0,
+    "A": 2,
+    "B": 113,
+    "C": 22,
+    "D": 0,
+    "U": 11
+   },
+   "domains_with_updates": 11,
+   "analyzed": 5,
+   "rebuild_from_backfill": true,
+   "data_gap_note": null
+  }
+ },
+ {
+  "day": "2026-11-26",
+  "ai_status": "AI_ENHANCED",
+  "model": "cn:deepseek-v4-flash",
+  "window": {
+   "start": "2026-11-25T16:00:00+00:00",
+   "end": "2026-11-26T16:00:00+00:00"
+  },
+  "narrative_zh": "今日信息较为分散，未形成单一主线，也没有条目构成同一变化。仅可按主题归类：英国发布第三期道路投资战略（2026—2031）与2025年10月至2026年9月道路临时交通量估算，同属英国道路政策与交通统计，但前者是投资规划、后者是流量数据，不能视为同一因果变化；欧洲央行会议纪要与国际清算银行各国央行总资产数据同属央行及货币金融信息，也只是同一领域的两类发布；达飞集团与新加坡海事合作则独立属于航运产业动态。整体看，政策、货币金融与航运信息并行，关联有限。",
+  "top_changes": [
+   {
+    "article_id": 247,
+    "tier": "A",
+    "title_zh": "英国发布第三期道路投资战略（2026—2031）",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T07:00:05+00:00"
+   },
+   {
+    "article_id": 1387,
+    "tier": "A",
+    "title_zh": "欧洲央行2026年10月28-29日货币政策会议纪要",
+    "publisher": "European Central Bank",
+    "published_at": "2026-11-26T12:30:00+00:00"
+   },
+   {
+    "article_id": 1093,
+    "tier": "A",
+    "title_zh": "达飞集团深化与新加坡海事合作，聚焦人才、创新与可持续航运",
+    "publisher": "Maritime and Port Authority of Singapore (MPA)",
+    "published_at": "2026-11-26T03:00:00+00:00"
+   },
+   {
+    "article_id": 664,
+    "tier": "A",
+    "title_zh": "各国央行总资产：2026年9月数据发布",
+    "publisher": "Bank for International Settlements",
+    "published_at": "2026-11-26T10:00:00+00:00"
+   },
+   {
+    "article_id": 237,
+    "tier": "A",
+    "title_zh": "英国大不列颠2025年10月至2026年9月道路临时交通量估算",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T12:00:39+00:00"
+   },
+   {
+    "article_id": 238,
+    "tier": "A",
+    "title_zh": "英国发布道路安全统计用户参与及STATS19评审信息",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T09:30:18+00:00"
+   },
+   {
+    "article_id": 239,
+    "tier": "A",
+    "title_zh": "英国发布1979年至今道路安全开放数据",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T09:30:13+00:00"
+   },
+   {
+    "article_id": 240,
+    "tier": "A",
+    "title_zh": "英国发布道路安全统计交互式数据工具指南",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T09:30:13+00:00"
+   },
+   {
+    "article_id": 242,
+    "tier": "A",
+    "title_zh": "英格兰和威尔士犯罪调查：自我报告驾驶行为",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T09:30:08+00:00"
+   },
+   {
+    "article_id": 243,
+    "tier": "A",
+    "title_zh": "英国截至2026年6月年度道路伤亡临时估计",
+    "publisher": "UK Government (GOV.UK)",
+    "published_at": "2026-11-26T09:30:08+00:00"
+   }
+  ],
+  "stats": {
+   "window_hours": 24,
+   "timezone": "Asia/Shanghai",
+   "published_in_window": 90,
+   "backfill_in_window": 0,
+   "tier_counts": {
+    "S": 0,
+    "A": 11,
+    "B": 51,
+    "C": 22,
+    "D": 0,
+    "U": 6
+   },
+   "domains_with_updates": 10,
+   "analyzed": 12,
+   "rebuild_from_backfill": true,
+   "data_gap_note": null
+  }
+ }
+]

@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## v0.2.2 — 2026-11-28
+
+> 主题：**AI 真正接通 + 质量验收**。不新增产品功能，只做接通、修复与验收。
+
+### 安全修复
+- **`scripts/ai_eval.py` 凭据外发风险**：v0.2.1 的候选地址里含 `https://api.openai.com/v1`，
+  一旦配置密钥，探测会把 `Authorization: Bearer` 发给第三方主机。
+  v0.2.2 改为**本机/私网白名单**：只有 loopback/私网地址携带凭据；远程地址必须显式 `--allow-remote`，
+  并在输出里记录 `credentials_sent_to` / `credentials_withheld`。
+  `scripts/ai_setup.py` 采用同一策略，且**不会**把密钥写进日志或报告。
+
+### AI 接通
+- 本地 OpenAI 兼容反代（`IW_AI_BASE_URL=http://127.0.0.1:7863/v1`）接通，凭据只从 `.env` 读取
+- `scripts/ai_setup.py`：探测本机模型清单、打开数据库 `ai.enabled`、设置 credits 预算
+- **真实成本记账**：每次调用记录反代返回的 `usage.credit`（`ai_usage_logs.credits`），
+  并有 `IW_AI_DAILY_CREDIT_LIMIT` 硬闸（默认 500）
+- 适配**推理型模型**：自动放大输出预算、空输出重试、非法 JSON 重试、`reasoning_content` 与答案分离
+
+### 调度与阶段分离
+- 新增 `article_analysis_stage` 表：L2（基础）与 L3（深度）**各自**记录
+  status / model / prompt_version / content_hash / tokens / credits / latency / error
+- **修复 L3 饥饿**：v0.2.1 里 L2 完成会把 `processing_status` 改成 `ANALYZED`，
+  L3 的候选选择条件永远选不到 → 深度分析实际上从未自动执行。
+  现在 `pick_l2_queue()` / `pick_l3_queue()` 分开选，调度器 `auto_run()` 先补 L2 再对 S/A/B 做 L3
+- L2/L3 缓存键分别为 (stage, content_hash, prompt_version, model)，换 L3 模型不会让 L2 失效
+
+### AI 结果保护
+- `articles.ai_verified` / `ai_verified_at` / `ai_fields_locked`：AI 写入后锁定字段
+- 规则重评估（`reprocess` / `/quality/reassess`）**不再覆盖**被锁定的字段
+  （content_kind / value_tier / primary_domain / secondary_domains / topic_tags /
+  global_importance / domain_importance / title_zh / summary_zh）
+
+### 评测与验收
+- `scripts/ai_benchmark.py`：用**现有 200 条冻结评测集**逐条跑真实模型，
+  报告每项指标的**真实分母**，支持多模型对比、断点续跑、每模型独立原始文件
+- `scripts/ai_audit.py`：逐条核查 AI 输出的**原文依据**（数字可归因、引用可逐字核对）
+- 新增 `backend/tests/test_ai_v022.py`（9 项）：凭据安全、阶段缓存独立、队列不饥饿、
+  AI 锁定不被覆盖
+
+### 迁移
+- `0005_ai_stages`：`article_analysis_stage` 新表；`articles` +4 列；`ai_usage_logs` +2 列
+
+
 ## v0.2.1 — 2026-11-28
 
 ### 新增（信息质量）

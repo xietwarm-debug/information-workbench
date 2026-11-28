@@ -1,0 +1,52 @@
+{
+ "label": "batch2",
+ "started_at": "2026-11-28T04:01:48.789246+00:00",
+ "base_url": "http://127.0.0.1:7863/v1",
+ "models": {
+  "classify": "cn:deepseek-v4-flash",
+  "translate": "cn:deepseek-v4-flash",
+  "summarize": "cn:deepseek-v4-flash",
+  "score": "cn:deepseek-v4-flash",
+  "brief": "cn:deepseek-v4-flash"
+ },
+ "configured": true,
+ "enabled": true,
+ "brief": {
+  "brief_date": "2026-11-28",
+  "ai_status": "RULE_ONLY",
+  "model": null,
+  "narrative_chars": 0,
+  "top_changes": 0,
+  "seconds": 0
+ },
+ "coverage": {
+  "articles_total": 1575,
+  "ai_verified": 64,
+  "ai_level2": 46,
+  "ai_level3": 18,
+  "analysis_rows": 64,
+  "stages": {
+   "2": 64,
+   "3": 18
+  },
+  "stage_status": {
+   "2:DONE": 64,
+   "3:DONE": 18
+  }
+ },
+ "usage_after": {
+  "tokens_today": 1356486,
+  "cost_usd_today": 0.445437,
+  "credits_today": 133.32,
+  "base_url": "http://127.0.0.1:7863/v1",
+  "token_limit": 20000000,
+  "cost_limit_usd": 2.0,
+  "remaining_tokens": 18643514,
+  "remaining_usd": 1.554563,
+  "credit_limit": 1500.0,
+  "remaining_credits": 1366.68,
+  "configured": true,
+  "enabled": true
+ },
+ "finished_at": "2026-11-28T04:01:48.828772+00:00"
+}

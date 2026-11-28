@@ -242,6 +242,12 @@ class Article(Base):
     domain_confidence: Mapped[float | None] = mapped_column(Float)
     topic_tags: Mapped[str | None] = mapped_column(String(300))
 
+    # ---------------- v0.2.2：AI 分析层级与"已核实"标记
+    ai_level: Mapped[int | None] = mapped_column(Integer, default=0)     # 0 / 2 / 3
+    ai_verified: Mapped[bool | None] = mapped_column(Boolean, index=True)
+    ai_verified_at: Mapped[datetime | None] = mapped_column(DateTime)
+    ai_fields_locked: Mapped[str | None] = mapped_column(String(200))
+
     __table_args__ = (UniqueConstraint("ep_id", "original_url", name="uq_article_ep_url"),
                       Index("ix_article_time", "published_at", "collected_at"))
 
@@ -414,9 +420,36 @@ class AiUsageLog(Base):
     tokens_in: Mapped[int | None] = mapped_column(Integer)
     tokens_out: Mapped[int | None] = mapped_column(Integer)
     cost_usd: Mapped[float | None] = mapped_column(Float)
+    credits: Mapped[float | None] = mapped_column(Float)      # 反代真实 credit（非估算）
+    stage: Mapped[int | None] = mapped_column(Integer)        # 2=L2 基础 / 3=L3 深度 / 4=简报
     latency_ms: Mapped[int | None] = mapped_column(Integer)
     ok: Mapped[bool] = mapped_column(Boolean, default=True)
     error: Mapped[str | None] = mapped_column(Text)
+
+
+class ArticleAnalysisStage(Base):
+    """L2 / L3 分阶段的分析状态与缓存元数据（两者互不影响）"""
+    __tablename__ = "article_analysis_stage"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    article_id: Mapped[int] = mapped_column(ForeignKey("articles.article_id", ondelete="CASCADE"),
+                                            nullable=False, index=True)
+    stage: Mapped[int] = mapped_column(Integer, nullable=False)     # 2 / 3
+    status: Mapped[str] = mapped_column(String(16), default="PENDING", nullable=False)
+    # PENDING / RUNNING / DONE / FAILED / SKIPPED（SKIPPED = 不值得跑，例如 D 级不跑 L3）
+    model: Mapped[str | None] = mapped_column(String(80))
+    prompt_version: Mapped[str | None] = mapped_column(String(32))
+    content_hash: Mapped[str | None] = mapped_column(String(64))
+    tokens_in: Mapped[int] = mapped_column(Integer, default=0)
+    tokens_out: Mapped[int] = mapped_column(Integer, default=0)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+    credits: Mapped[float] = mapped_column(Float, default=0.0)
+    latency_ms: Mapped[int | None] = mapped_column(Integer)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    error: Mapped[str | None] = mapped_column(String(400))
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, default=utcnow)
+
+    __table_args__ = (UniqueConstraint("article_id", "stage", name="uq_analysis_stage"),
+                      Index("ix_analysis_stage_status", "stage", "status"))
 
 
 class CandidatePublisher(Base):

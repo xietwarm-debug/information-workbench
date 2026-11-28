@@ -1,0 +1,262 @@
+{
+ "label": "pilot",
+ "audited_at": "2026-11-28T03:05:34.386511+00:00",
+ "n": 7,
+ "pass": 7,
+ "warn": 0,
+ "fail": 0,
+ "pass_rate_pct": 100.0,
+ "numeric_fabrication_articles": 0,
+ "quote_grounding": {
+  "quotes": 9,
+  "verbatim": 9
+ },
+ "l3_articles": 3,
+ "items": [
+  {
+   "article_id": 235,
+   "ai_level": 3,
+   "tier": "A",
+   "kind": "POLICY",
+   "body_chars": 870,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 292,
+   "ai_level": 3,
+   "tier": "A",
+   "kind": "ROUTINE",
+   "body_chars": 51325,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 4,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 1385,
+   "ai_level": 3,
+   "tier": "B",
+   "kind": "POLICY",
+   "body_chars": 7880,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 2,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 1,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 2,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 2,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 3,
+     "verbatim_found": 3
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 67,
+   "ai_level": 2,
+   "tier": "B",
+   "kind": "OTHER",
+   "body_chars": 5706,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 1,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 0,
+     "verbatim_found": 0
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 247,
+   "ai_level": 2,
+   "tier": "A",
+   "kind": "POLICY",
+   "body_chars": 2022,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 2,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 4,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 1,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 1,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 0,
+     "verbatim_found": 0
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 280,
+   "ai_level": 2,
+   "tier": "A",
+   "kind": "POLICY",
+   "body_chars": 889,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 1,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 2,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 4,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 0,
+     "verbatim_found": 0
+    }
+   },
+   "verdict": "PASS"
+  },
+  {
+   "article_id": 615,
+   "ai_level": 2,
+   "tier": "A",
+   "kind": "ROUTINE",
+   "body_chars": 3158,
+   "issues": [],
+   "checks": {
+    "title_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "summary_zh": {
+     "generated": 0,
+     "unmatched": []
+    },
+    "fact_1": {
+     "generated": 1,
+     "unmatched": []
+    },
+    "fact_2": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "fact_3": {
+     "generated": 3,
+     "unmatched": []
+    },
+    "quotes": {
+     "total": 0,
+     "verbatim_found": 0
+    }
+   },
+   "verdict": "PASS"
+  }
+ ]
+}

@@ -126,7 +126,7 @@
   {
    "check": "中文 2 字子串搜索",
    "result": "PASS",
-   "detail": "q=中東 hits=1 method=FTS5(trigram)"
+   "detail": "q=欧洲 hits=4 method=LIKE 回退（FTS 未命中）"
   },
   {
    "check": "listing 入口不被静默接受",
@@ -166,7 +166,7 @@
   {
    "check": "任务日志",
    "result": "PASS",
-   "detail": "246"
+   "detail": "248"
   },
   {
    "check": "设置不含密钥",

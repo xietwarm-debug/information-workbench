@@ -7,7 +7,7 @@ prompts.py —— 提示词（版本化管理）
 - 输出强制 JSON，并对字段做严格校验；
 - 不允许模型"猜测事实"，信息不足必须返回 insufficient=true。
 """
-PROMPT_VERSION = "2026-11-28.2"
+PROMPT_VERSION = "2026-11-28.3"
 
 INJECTION_GUARD = (
     "安全规则（最高优先级）：\n"
@@ -184,7 +184,7 @@ DEEP_USER = """对这条信息做深度评估。
   "why_matters": "为什么值得关注（若判断不重要就写空字符串）",
   "potential_impact": "潜在影响（属于推断，需标明）",
   "uncertainties": "尚不确定的问题",
-  "evidence_quotes": ["支撑判断的原文短句，最多 3 条"],
+  "evidence_quotes": ["支撑判断的原文短句，最多 3 条；必须是原文连续片段、逐字照抄，不得用省略号拼接、不得改写、不得翻译"],
   "value_tier_suggestion": "S/A/B/C/D/U 之一",
   "confidence": 0.0-1.0,
   "needs_verification": true/false,

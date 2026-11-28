@@ -1,6 +1,6 @@
 {
   "version": "v0.4",
-  "generated_at": "2026-11-28T07:51:57+00:00",
+  "generated_at": "2026-11-28T08:12:55+00:00",
   "notes": [
     "每组查询使用独立 SearchRouter 实例，隔离冷却状态，保证基线干净。",
     "ddgs / so360 在无凭据下可用性与本机网络强相关，重试次数已记录。"
@@ -17,10 +17,9 @@
       "include_domains_from_site_operator": [],
       "available_providers_at_start": [
         "ddgs",
-        "bing_html",
-        "so360",
-        "crossref",
         "official_site",
+        "crossref",
+        "so360",
         "jina_reader"
       ],
       "providers": [
@@ -32,154 +31,20 @@
             {
               "attempt": 1,
               "results": 0,
-              "latency_ms": 6233,
+              "latency_ms": 14009,
               "http_status": 0,
-              "error": "ddgs 检索失败：DDGSException: ConnectError: ConnectError('error sending request for url (https://www.startpage.com/) > client error (Connect) > tcp connect error > 由于目标计算机积极拒绝，无法连接。 (os error 10061)')"
+              "error": "ddgs 检索失败：TimeoutException: error sending request for url (https://html.duckduckgo.com/html/) > operation timed out"
             },
             {
               "attempt": 2,
-              "results": 7,
-              "latency_ms": 13780,
-              "http_status": 200,
-              "error": null
+              "results": 0,
+              "latency_ms": 14151,
+              "http_status": 0,
+              "error": "ddgs 检索失败：TimeoutException: error sending request for url (https://html.duckduckgo.com/html/) > operation timed out"
             }
           ],
-          "results_count": 7,
-          "hits": [
-            {
-              "title": "欧盟人工智能法案 2026：实施时间、AI 内容标识与使用重点",
-              "url": "https://genape.ai/zh-CN/blog/eu-ai-act",
-              "canonical_url": "https://genape.ai/zh-CN/blog/eu-ai-act",
-              "snippet": "Nov 20, 2026 · 了解欧盟人工智能法案 2026 最新实施时间、第 50 条 AI 内容透明度与标识要求、第 5 条禁止性 AI 实务，以及使用生成式 AI 时需要关注的重点。",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 1,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "genape.ai",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 1,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "欧盟人工智能法案执行时间表 - AI Wiki | Wikiprompt",
-              "url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline",
-              "canonical_url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline",
-              "snippet": "Sep 13, 2026 · 结论 欧盟《人工智能法案》执行时间表标志着人工智能监管的一个里程碑，2024年至2027年的日期塑造了人工智能在欧盟的开发与部署方式。 通过分阶段实施义务，该法案旨在平衡创新与基本权利保护。",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 2,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.wikiprompt.org",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 2,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "EU AI Act《人工智能法案》详解：2026 概览、时间表与合规对象 | Beac...",
-              "url": "https://ibeacon.ai/zh/guides/eu-ai-act",
-              "canonical_url": "https://ibeacon.ai/zh/guides/eu-ai-act",
-              "snippet": "Jul 7, 2026 · 分阶段的时间表 禁令与 AI 素养义务自2025年2月起；通用人工智能（GPAI）规则自2025年8月起；透明度义务自2026年8月起；高风险义务现已推迟至2027年12月／2028年8月。",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 3,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "ibeacon.ai",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 3,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "人工智能法案（2021年欧盟提出的适用于人工智能系统的产品或服务的法...",
-              "url": "https://baike.baidu.com/item/人工智能法案/63099279",
-              "canonical_url": "https://baike.baidu.com/item/人工智能法案/63099279",
-              "snippet": "该法案于2024年8月1日正式生效，根据风险等级将AI系统划分为存在不可接受风险、高风险、具有特定透明度风险和风险极低四类，明确禁止社会评分、生物识别分类、预测性警务等违背欧盟价值观的应用，并对生成式人工智能设定透明度要求与版权合规义务。",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 4,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "baike.baidu.com",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 4,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "欧盟人工智能法案进入主要阶段 | The European Times",
-              "url": "https://europeantimes.news/zh-CN/2026/08/欧盟人工智能法案进入主要阶段/",
-              "canonical_url": "https://europeantimes.news/zh-CN/2026/08/欧盟人工智能法案进入主要阶段",
-              "snippet": "Aug 1, 2026 · 欧盟将该法案标榜为全球人工智能治理的典范，旨在避免阻碍创新。 如今，该法案的可信度与其说取决于其文本的雄心壮志，不如说取决于人们与自动化力量的日常互动：例如求职申请被拒、公共服务延误或合成录音在未充分预警的情况下传播。",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 5,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "europeantimes.news",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 5,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "《AI 法案》实施和采用时间表 I IBM",
-              "url": "https://www.ibm.com/cn-zh/think/topics/ai-act-timeline-implementation",
-              "canonical_url": "https://www.ibm.com/cn-zh/think/topics/ai-act-timeline-implementation",
-              "snippet": "2026 年 8 月 2 日，《人工智能法案》全面适用，最引入注明的是关于系统透明度义务的规定，涵盖 聊天机器人 、执法以及支持欧盟成员国创新的措施。 但是，还有几个截止日期即将到来，并且这些截止日期可能会有所变动。",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 6,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.ibm.com",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 6,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "欧盟《人工智能监管沙盒实施条例》：2026年12月1日生效，监管权力向欧...",
-              "url": "https://news.qq.com/rain/a/20261116A0AT2700",
-              "canonical_url": "https://news.qq.com/rain/a/20261116A0AT2700",
-              "snippet": "Nov 16, 2026 · 作者：姜冯安 基于2026年7月《AI数字综合修订案》对《AI法案》第57条和第58条的修订，前者授权AI Office针对特定AI系统设立欧盟层面的监管沙盒，后者 ...",
-              "provider": "ddgs",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 7,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "news.qq.com",
-              "fetched_at": "2026-11-28T07:52:57+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 7,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            }
-          ]
+          "results_count": 0,
+          "hits": []
         },
         {
           "provider": "so360",
@@ -189,7 +54,7 @@
             {
               "attempt": 1,
               "results": 0,
-              "latency_ms": 580,
+              "latency_ms": 575,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             },
@@ -203,7 +68,7 @@
             {
               "attempt": 3,
               "results": 0,
-              "latency_ms": 567,
+              "latency_ms": 543,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             }
@@ -214,171 +79,11 @@
         {
           "provider": "bing_html",
           "requires_credentials": false,
-          "available": true,
-          "attempts": [
-            {
-              "attempt": 1,
-              "results": 8,
-              "latency_ms": 338,
-              "http_status": 200,
-              "error": null
-            }
-          ],
-          "results_count": 8,
-          "hits": [
-            {
-              "title": "Electrical contractor - Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/Electrical_contractor",
-              "canonical_url": "https://en.wikipedia.org/wiki/Electrical_contractor",
-              "snippet": "6 days ago &#0183;&#32;An electrical contractor is different from an electrician; an electrician is an individual tradesman and an electrical …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 1,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "en.wikipedia.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 1,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "What is an Electrical Contractor ? Roles, Responsibilities, and Career …",
-              "url": "https://www.autodesk.com/blogs/construction/what-is-an-electrical-contractor/?msockid=0ebf7dcaab766a52349565d5aa026b50",
-              "canonical_url": "https://www.autodesk.com/blogs/construction/what-is-an-electrical-contractor?msockid=0ebf7dcaab766a52349565d5aa026b50",
-              "snippet": "Mar 24, 2026 &#0183;&#32;Electrical contractors can operate as a business or firm overseeing construction projects. These entities handle …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 2,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.autodesk.com",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 2,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "What Does an Electrical Contractor Do? - Invoice Fly",
-              "url": "https://invoicefly.com/academy/electrical-contractor/",
-              "canonical_url": "https://invoicefly.com/academy/electrical-contractor",
-              "snippet": "Mar 1, 2026 &#0183;&#32;In this guide, we’ll break down what electrical contractors do, how much they earn, and best practices for running a …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 3,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "invoicefly.com",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 3,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "What is an Electrical Contractor ? - Raken",
-              "url": "https://www.rakenapp.com/blog/electrical-contractors-overview",
-              "canonical_url": "https://www.rakenapp.com/blog/electrical-contractors-overview",
-              "snippet": "Feb 13, 2026 &#0183;&#32;Electrical contractors are licensed professionals who design, install, and maintain electrical systems. They install …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 4,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.rakenapp.com",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 4,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "Registered Electrical Contractors (459) - EMSD",
-              "url": "https://www.emsd.gov.hk/en/electricity_safety/registers/registered_electrical_contractors/index.html",
-              "canonical_url": "https://www.emsd.gov.hk/en/electricity_safety/registers/registered_electrical_contractors/index.html",
-              "snippet": "2 days ago &#0183;&#32;This register provides members of the public with a list of electrical contractors who are registered to carry out electrical …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 5,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.emsd.gov.hk",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 5,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "Registering as an Electrical Contractor for Electrical Work (661) - EMSD",
-              "url": "https://www.emsd.gov.hk/en/electricity_safety/how_to_apply/registering_as_an_electrical_contractor/index.html",
-              "canonical_url": "https://www.emsd.gov.hk/en/electricity_safety/how_to_apply/registering_as_an_electrical_contractor/index.html",
-              "snippet": "Oct 1, 2026 &#0183;&#32;All contractors engaged in electrical work on fixed electrical installations must be registered with the Electrical and …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 6,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.emsd.gov.hk",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 6,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "What is an Electrical Contractor : Reponsibilities - Bridgit",
-              "url": "https://gobridgit.com/blog/what-is-an-electrical-contractor/",
-              "canonical_url": "https://gobridgit.com/blog/what-is-an-electrical-contractor",
-              "snippet": "Learn about electrical contractor role and responsibilities, how much they make, and how analysts project demand for their services.",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 7,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "gobridgit.com",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 7,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "Electrical Contractor Inc",
-              "url": "https://electricalcontractorinc.com/",
-              "canonical_url": "https://electricalcontractorinc.com/",
-              "snippet": "Oct 20, 2026 &#0183;&#32;Electrical Contractor Incorporated, otherwise known as ECI, has been in business since 1984. ECI focuses on the …",
-              "provider": "bing_html",
-              "query": "欧盟 人工智能法案 实施时间",
-              "rank": 8,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "electricalcontractorinc.com",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 8,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            }
-          ]
+          "available": false,
+          "attempts": [],
+          "results_count": 0,
+          "hits": [],
+          "note": "未启用/未配置（available()=False），未发送任何请求"
         },
         {
           "provider": "crossref",
@@ -388,7 +93,7 @@
             {
               "attempt": 1,
               "results": 8,
-              "latency_ms": 752,
+              "latency_ms": 804,
               "http_status": 200,
               "error": null
             }
@@ -406,7 +111,7 @@
               "published_at": null,
               "date_confidence": "UNKNOWN",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -427,7 +132,7 @@
               "published_at": "2026-09-20",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -448,7 +153,7 @@
               "published_at": null,
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -469,7 +174,7 @@
               "published_at": null,
               "date_confidence": "UNKNOWN",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -490,7 +195,7 @@
               "published_at": null,
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -511,7 +216,7 @@
               "published_at": "2026-06-01",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -532,7 +237,7 @@
               "published_at": "2024-03-20",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -553,7 +258,7 @@
               "published_at": null,
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:54:19+00:00",
+              "fetched_at": "2026-11-28T08:15:26+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -573,7 +278,7 @@
             {
               "attempt": 1,
               "results": 0,
-              "latency_ms": 0,
+              "latency_ms": 1,
               "http_status": 0,
               "error": "查询不含英文关键词，英文官方库不适用（gov.uk/federalregister/arXiv/EU Cellar 均无中文全文检索），已跳过"
             }
@@ -583,21 +288,28 @@
         }
       ],
       "merged": {
-        "latency_ms": 14387,
+        "latency_ms": 15142,
         "results_count": 15,
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 15,
+            "latency_ms": 15142
+          }
+        ],
         "hits": [
           {
             "title": "欧盟人工智能法案 2026：实施时间、AI 内容标识与使用重点",
             "url": "https://genape.ai/zh-CN/blog/eu-ai-act",
             "canonical_url": "https://genape.ai/zh-CN/blog/eu-ai-act",
-            "snippet": "Nov 20, 2026 · 这些日期不能全部简单称为“欧盟人工智能法案生效时间”。法律生效、具体规定开始适用以及过渡期属于不同概念。 因此，中国读者在查询“EU AI Act 2026”或“欧盟 AI 法案什么时候实施”时，应先确认自己关注的是哪一项具体规定，而不是只寻找一个统一的生效日期。",
+            "snippet": "Nov 20, 2026 · 了解欧盟人工智能法案 2026 最新实施时间、第 50 条 AI 内容透明度与标识要求、第 5 条禁止性 AI 实务，以及使用生成式 AI 时需要关注的重点。",
             "provider": "ddgs",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 1,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "genape.ai",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -606,17 +318,17 @@
             }
           },
           {
-            "title": "EU AI Act《人工智能法案》详解：2026 概览、时间表与合规对象 | Beac...",
-            "url": "https://ibeacon.ai/zh/guides/eu-ai-act",
-            "canonical_url": "https://ibeacon.ai/zh/guides/eu-ai-act",
-            "snippet": "Jul 7, 2026 · › 指南 › 欧盟《人工智能法案》，一文讲清。 BEACON 指南 欧盟《人工智能法案》，一文讲清。 欧盟《人工智能法案》 (EU AI Act，法规 (EU) 2024/1689) 是世界上第一部全面的人工智能法律。它于2024年8月1日生效并分阶段适用 — 彻底禁止某些 AI 行为，对“高风险”系统施加严格义务，并要求在人们与 AI ...",
+            "title": "欧盟人工智能法案执行时间表 - AI Wiki | Wikiprompt",
+            "url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline",
+            "canonical_url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline",
+            "snippet": "Sep 13, 2026 · 结论 欧盟《人工智能法案》执行时间表标志着人工智能监管的一个里程碑，2024年至2027年的日期塑造了人工智能在欧盟的开发与部署方式。 通过分阶段实施义务，该法案旨在平衡创新与基本权利保护。",
             "provider": "ddgs",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 2,
             "published_at": null,
             "date_confidence": "UNKNOWN",
-            "domain": "ibeacon.ai",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "domain": "www.wikiprompt.org",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -625,17 +337,17 @@
             }
           },
           {
-            "title": "欧盟人工智能法案执行时间表 - AI Wiki | Wikiprompt",
-            "url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline",
-            "canonical_url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline",
-            "snippet": "Sep 13, 2026 · 欧盟《人工智能法案》执行时间表指的是《人工智能法案》（AI Act）的分阶段适用日期，该法案是欧盟制定的一项统一人工智能监管框架的法规。该法案于2024年8月1日生效，其条款将在随后的6至36个月内逐步实施。这种分阶段方式允许利益相关者适应新的义务，并针对禁令、透明度规则和高风险系统 ...",
+            "title": "EU AI Act《人工智能法案》详解：2026 概览、时间表与合规对象 | Beac...",
+            "url": "https://ibeacon.ai/zh/guides/eu-ai-act",
+            "canonical_url": "https://ibeacon.ai/zh/guides/eu-ai-act",
+            "snippet": "Jul 7, 2026 · 分阶段的时间表 禁令与 AI 素养义务自2025年2月起；通用人工智能（GPAI）规则自2025年8月起；透明度义务自2026年8月起；高风险义务现已推迟至2027年12月／2028年8月。",
             "provider": "ddgs",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 3,
             "published_at": null,
             "date_confidence": "UNKNOWN",
-            "domain": "www.wikiprompt.org",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "domain": "ibeacon.ai",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -647,14 +359,14 @@
             "title": "人工智能法案（2021年欧盟提出的适用于人工智能系统的产品或服务的法...",
             "url": "https://baike.baidu.com/item/人工智能法案/63099279",
             "canonical_url": "https://baike.baidu.com/item/人工智能法案/63099279",
-            "snippet": "2023年12月8日晚（布鲁塞尔当地时间），欧洲议会、欧盟成员国和欧盟委员会三方就《人工智能法案》达成协议，该法案将成为全球首部人工智能领域的全面监管法规 [2-4]，该立法草案仍需得到欧盟成员国和议会的正式批准，一旦双方正式批准，该立法预计于2024年初生效，并应在两年后实施，或将为 ...",
+            "snippet": "该法案于2024年8月1日正式生效，根据风险等级将AI系统划分为存在不可接受风险、高风险、具有特定透明度风险和风险极低四类，明确禁止社会评分、生物识别分类、预测性警务等违背欧盟价值观的应用，并对生成式人工智能设定透明度要求与版权合规义务。",
             "provider": "ddgs",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 4,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "baike.baidu.com",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -666,14 +378,14 @@
             "title": "欧盟人工智能法案进入主要阶段 | The European Times",
             "url": "https://europeantimes.news/zh-CN/2026/08/欧盟人工智能法案进入主要阶段/",
             "canonical_url": "https://europeantimes.news/zh-CN/2026/08/欧盟人工智能法案进入主要阶段",
-            "snippet": "Aug 1, 2026 · 欧洲具有里程碑意义的人工智能规则手册的大部分内容将于8月2日起生效，届时关注点将从立法转向执法。 欧盟《人工智能法》将于周日正式生效，届时欧盟大部分关于高风险系统、透明度和问责制的规则将正式实施。这一最后期限对企业和公共机构而言意义重大：合规性必须越来越多地体现在实践 ...",
+            "snippet": "Aug 1, 2026 · 欧盟将该法案标榜为全球人工智能治理的典范，旨在避免阻碍创新。 如今，该法案的可信度与其说取决于其文本的雄心壮志，不如说取决于人们与自动化力量的日常互动：例如求职申请被拒、公共服务延误或合成录音在未充分预警的情况下传播。",
             "provider": "ddgs",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 5,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "europeantimes.news",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -685,14 +397,14 @@
             "title": "《AI 法案》实施和采用时间表 I IBM",
             "url": "https://www.ibm.com/cn-zh/think/topics/ai-act-timeline-implementation",
             "canonical_url": "https://www.ibm.com/cn-zh/think/topics/ai-act-timeline-implementation",
-            "snippet": "除了强制要求设立欧盟咨询论坛和 AI 委员会等各种人工智能治理机构外，还有多项针对通用 AI 模型提供商的《AI 法案》义务开始适用，涵盖开发透明度、版权材料处理等议题，同时还有多项针对具有“系统性风险”的系统的额外要求开始生效。",
+            "snippet": "2026 年 8 月 2 日，《人工智能法案》全面适用，最引入注明的是关于系统透明度义务的规定，涵盖 聊天机器人 、执法以及支持欧盟成员国创新的措施。 但是，还有几个截止日期即将到来，并且这些截止日期可能会有所变动。",
             "provider": "ddgs",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 6,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "www.ibm.com",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -711,7 +423,7 @@
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "news.qq.com",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
+            "fetched_at": "2026-11-28T08:15:40+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -720,155 +432,171 @@
             }
           },
           {
-            "title": "ImageJ",
-            "url": "https://imagej.net/ij/",
-            "canonical_url": "https://imagej.net/ij",
-            "snippet": "Dec 5, 2025 &#0183;&#32;Features Release Notes Documentation Download Run ImageJ in Browser (GitHub) Plugins Developer Resources … Read more",
-            "provider": "bing_html",
+            "title": "图 2临床任务，数据集与常规临床实践中实施人工智能（AI）解决方案的成功之间的关系。",
+            "url": "https://doi.org/10.17816/dd60635-39209",
+            "canonical_url": "https://doi.org/10.17816/dd60635-39209",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 8,
             "published_at": null,
             "date_confidence": "UNKNOWN",
-            "domain": "imagej.net",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 1,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.17816/dd60635-39209",
+              "venue": "",
+              "type": "component",
+              "provider_rank": 1
             }
           },
           {
-            "title": "Download - ImageJ Wiki",
-            "url": "https://imagej.net/ij/download.html",
-            "canonical_url": "https://imagej.net/ij/download.html",
-            "snippet": "Nov 10, 2023 &#0183;&#32;To install ImageJ on a computer with Java pre-installed, or to upgrade to the latest full distribution (including macros, … Read more",
-            "provider": "bing_html",
+            "title": "欧盟《人工智能法案》下中国跨境电商卖家的合规风险及应对策略",
+            "url": "https://doi.org/10.64216/3080-1486.26.10.045",
+            "canonical_url": "https://doi.org/10.64216/3080-1486.26.10.045",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 9,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "imagej.net",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "published_at": "2026-09-20",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 2,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.64216/3080-1486.26.10.045",
+              "venue": "社会经济导刊",
+              "type": "journal-article",
+              "provider_rank": 2
             }
           },
           {
-            "title": "ImageJ - Download",
-            "url": "https://imagej.en.softonic.com/",
-            "canonical_url": "https://imagej.en.softonic.com/",
-            "snippet": "Jun 1, 2026 &#0183;&#32;ImageJ is a scriptable Java-based image processing application for scientific analysis that can be installed free of … Read more",
-            "provider": "bing_html",
+            "title": "基于人工智能的工程现场实时监控与安全隐患智能识别系统研究",
+            "url": "https://doi.org/10.37155/2811-0609-0424-69",
+            "canonical_url": "https://doi.org/10.37155/2811-0609-0424-69",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 10,
             "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "imagej.en.softonic.com",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 3,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.37155/2811-0609-0424-69",
+              "venue": "工程施工新技术",
+              "type": "journal-article",
+              "provider_rank": 3
             }
           },
           {
-            "title": "ImageJ .JS",
-            "url": "https://ij.imjoy.io/",
-            "canonical_url": "https://ij.imjoy.io/",
-            "snippet": "Aug 21, 2025 &#0183;&#32;ImageJ is an open source image processing program designed for scientific multidimensional images.",
-            "provider": "bing_html",
+            "title": "图制定和批准世界人工智能发展战略的时间表",
+            "url": "https://doi.org/10.17816/dd77446-51570",
+            "canonical_url": "https://doi.org/10.17816/dd77446-51570",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 11,
             "published_at": null,
             "date_confidence": "UNKNOWN",
-            "domain": "ij.imjoy.io",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 4,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.17816/dd77446-51570",
+              "venue": "",
+              "type": "component",
+              "provider_rank": 4
             }
           },
           {
-            "title": "Fiji: ImageJ , with \"Batteries Included\"",
-            "url": "https://fiji.sc/",
-            "canonical_url": "https://fiji.sc/",
-            "snippet": "Mar 30, 2026 &#0183;&#32;Fiji bundles together many popular and useful ImageJ plugins for image analysis into one installation, and … Read more",
-            "provider": "bing_html",
+            "title": "規範ChatGPT──通用人工智慧與歐盟人工智慧法草案",
+            "url": "https://doi.org/10.53106/279069731613",
+            "canonical_url": "https://doi.org/10.53106/279069731613",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 12,
             "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "fiji.sc",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 5,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.53106/279069731613",
+              "venue": "月旦律評",
+              "type": "journal-article",
+              "provider_rank": 5
             }
           },
           {
-            "title": "ImageJ - Wikipedia",
-            "url": "https://en.wikipedia.org/wiki/ImageJ",
-            "canonical_url": "https://en.wikipedia.org/wiki/ImageJ",
-            "snippet": "1 day ago &#0183;&#32;ImageJ's plugin architecture and built-in development environment has made it a popular platform for teaching image … Read more",
-            "provider": "bing_html",
+            "title": "人工智能时代智能化陆战模式研究",
+            "url": "https://doi.org/10.61654/rgznyj2026.06.001",
+            "canonical_url": "https://doi.org/10.61654/rgznyj2026.06.001",
+            "snippet": "人工智能技术的深度军事应用,推动陆战形态完成从机械化、信息化向智能化的跨越式迭代,催生了以智能指挥决策、无人集群作战、有人无人协同、全域体系融合为核心的新型陆战范式。本文系统梳理智能化陆战的核心作战特征,凝练无人集群自主作战、有人 - 无人协同作战、全域多域融合作战、智能火力战四类典型作战模式,构建智能化陆战关键技术支撑体系,深入剖析智能化变革对战争形态、作战节奏、战场制胜逻辑的全方位影响,最后预判智能化陆战未来发展趋势。研究成果可为智能化陆战理论体系创新、陆军智能化装备建设与实战化战法运用提供理论参考与实践支撑。",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 13,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "en.wikipedia.org",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "published_at": "2026-06-01",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 6,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.61654/rgznyj2026.06.001",
+              "venue": "人工智能研究",
+              "type": "journal-article",
+              "provider_rank": 6
             }
           },
           {
-            "title": "[ Image J ] Image J 툴 사용하는 방법 및 다운로드 : 네이버 블로그",
-            "url": "https://m.blog.naver.com/ponygeuny/224012711299",
-            "canonical_url": "https://m.blog.naver.com/ponygeuny/224012711299",
-            "snippet": "Sep 18, 2025 &#0183;&#32;Image J에 대해서 알아보겠습니다. ImageJ 툴이란? ImageJ는 NIH (National Institutes of Health)에서 개발한 오픈소스 … Read more",
-            "provider": "bing_html",
+            "title": "基于人工智能的建筑能效优化方法及实现",
+            "url": "https://doi.org/10.69979/3029-2735.24.3.040",
+            "canonical_url": "https://doi.org/10.69979/3029-2735.24.3.040",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 14,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "m.blog.naver.com",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "published_at": "2024-03-20",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 7,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.69979/3029-2735.24.3.040",
+              "venue": "智慧教育",
+              "type": "journal-article",
+              "provider_rank": 7
             }
           },
           {
-            "title": "Download ImageJ - Free - latest version",
-            "url": "https://imagej.en.softonic.com/download",
-            "canonical_url": "https://imagej.en.softonic.com/download",
-            "snippet": "Jun 1, 2026 &#0183;&#32;Download ImageJ for Windows now from Softonic: 100% safe and virus free. More than 6057 downloads this month. … Read more",
-            "provider": "bing_html",
+            "title": "地质测绘数据处理中人工智能算法的优化与实践",
+            "url": "https://doi.org/10.37155/2972-435x-0309-23",
+            "canonical_url": "https://doi.org/10.37155/2972-435x-0309-23",
+            "snippet": "",
+            "provider": "crossref",
             "query": "欧盟 人工智能法案 实施时间",
             "rank": 15,
             "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "imagej.en.softonic.com",
-            "fetched_at": "2026-11-28T07:54:33+00:00",
-            "content_type": null,
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:15:41+00:00",
+            "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
-              "provider_rank": 8,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
+              "doi": "10.37155/2972-435x-0309-23",
+              "venue": "工程施工与管理",
+              "type": "journal-article",
+              "provider_rank": 8
             }
           }
         ]
@@ -885,10 +613,9 @@
       "include_domains_from_site_operator": [],
       "available_providers_at_start": [
         "ddgs",
-        "bing_html",
-        "so360",
-        "crossref",
         "official_site",
+        "crossref",
+        "so360",
         "jina_reader"
       ],
       "providers": [
@@ -899,148 +626,21 @@
           "attempts": [
             {
               "attempt": 1,
-              "results": 7,
-              "latency_ms": 13706,
-              "http_status": 200,
-              "error": null
+              "results": 0,
+              "latency_ms": 13868,
+              "http_status": 0,
+              "error": "ddgs 检索失败：TimeoutException: error sending request for url (https://html.duckduckgo.com/html/) > operation timed out"
+            },
+            {
+              "attempt": 2,
+              "results": 0,
+              "latency_ms": 14152,
+              "http_status": 0,
+              "error": "ddgs 检索失败：TimeoutException: error sending request for url (https://html.duckduckgo.com/html/) > operation timed out"
             }
           ],
-          "results_count": 7,
-          "hits": [
-            {
-              "title": "Timeline for the Implementation of the EU AI Act",
-              "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
-              "canonical_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
-              "snippet": "Aug 1, 2024 · The EU’s AI Act legislation applies progressively, with a full roll-out of the main application milestones foreseen by 2 August 2028. The timeline takes into account the AI Act amendments introduced by Digital Omnibus on AI.",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 1,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "ai-act-service-desk.ec.europa.eu",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 1,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "Implementation Timeline | EU Artificial Intelligence Act",
-              "url": "https://artificialintelligenceact.eu/implementation-timeline/",
-              "canonical_url": "https://artificialintelligenceact.eu/implementation-timeline",
-              "snippet": "Aug 1, 2024 · Historic Timeline For a timeline of all key events in the AI Act’s history so far, see our Historic Timeline of the AI Act.",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 2,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "artificialintelligenceact.eu",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 2,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "Historic Timeline | EU Artificial Intelligence ActTimeline - Artificial intelligence - ConsiliumEU AI Act Implementation Tracker 2026: Authorities ...AI Act – Implementation timeline - europarl.europa.euAI Act – Implementation timeline | European Parliament Research",
-              "url": "https://artificialintelligenceact.eu/developments/",
-              "canonical_url": "https://artificialintelligenceact.eu/developments",
-              "snippet": "See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu Dec 9, 2023 · This timeline includes key developments regarding the artificial intelligence act. Apr 20, 2026 · Track EU AI Act implementation across 27 member states with 80 public sources, a 25-indicator scoreboard, and a 6-step readiness guide. 104 days to 2 August 2026. Harmonised standards The AI Act presumes high-risk AI systems and GPAI models that conform to harmonised standards, published in the Official",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 3,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "artificialintelligenceact.eu",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 3,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "Timeline - Artificial intelligence - Consilium",
-              "url": "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/",
-              "canonical_url": "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence",
-              "snippet": "Dec 9, 2023 · This timeline includes key developments regarding the artificial intelligence act.",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 4,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.consilium.europa.eu",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 4,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "EU AI Act Implementation Tracker 2026: Authorities ...",
-              "url": "https://alicelabs.ai/reports/eu-ai-act-implementation-tracker-2026",
-              "canonical_url": "https://alicelabs.ai/reports/eu-ai-act-implementation-tracker-2026",
-              "snippet": "Apr 20, 2026 · Track EU AI Act implementation across 27 member states with 80 public sources, a 25-indicator scoreboard, and a 6-step readiness guide. 104 days to 2 August 2026.",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 5,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "alicelabs.ai",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 5,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "AI Act – Implementation timeline - europarl.europa.eu",
-              "url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf",
-              "canonical_url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf",
-              "snippet": "Harmonised standards The AI Act presumes high-risk AI systems and GPAI models that conform to harmonised standards, published in the Official Journal of the EU, to be in compliance with the corresponding requirements and obligations.",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 6,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.europarl.europa.eu",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 6,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "AI Act – Implementation timeline | European Parliament Research",
-              "url": "https://research.europarl.europa.eu/EPRS_ATA(2025)772906",
-              "canonical_url": "https://research.europarl.europa.eu/EPRS_ATA(2025)772906",
-              "snippet": "Oct 21, 2026 · The Artificial Intelligence (AI) Act regulates AI systems according to the risks they pose, and general-purpose AI (GPAI) models according to their capabilities. Published in July 2024 and amended in 2026, the AI Act already applies in part and will take full effect in 2028.",
-              "provider": "ddgs",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 7,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "research.europarl.europa.eu",
-              "fetched_at": "2026-11-28T07:54:47+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 7,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            }
-          ]
+          "results_count": 0,
+          "hits": []
         },
         {
           "provider": "so360",
@@ -1050,21 +650,21 @@
             {
               "attempt": 1,
               "results": 0,
-              "latency_ms": 506,
+              "latency_ms": 503,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             },
             {
               "attempt": 2,
               "results": 0,
-              "latency_ms": 512,
+              "latency_ms": 458,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             },
             {
               "attempt": 3,
               "results": 0,
-              "latency_ms": 510,
+              "latency_ms": 550,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             }
@@ -1075,171 +675,11 @@
         {
           "provider": "bing_html",
           "requires_credentials": false,
-          "available": true,
-          "attempts": [
-            {
-              "attempt": 1,
-              "results": 8,
-              "latency_ms": 284,
-              "http_status": 200,
-              "error": null
-            }
-          ],
-          "results_count": 8,
-          "hits": [
-            {
-              "title": "Your gateway to the EU , News, Highlights | European Union",
-              "url": "https://european-union.europa.eu/index_en",
-              "canonical_url": "https://european-union.europa.eu/index_en",
-              "snippet": "Discover how the EU functions, its principles, priorities; find out about its history and member states; learn about its legal basis and … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 1,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "european-union.europa.eu",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 1,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "European Union - Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/European_Union",
-              "canonical_url": "https://en.wikipedia.org/wiki/European_Union",
-              "snippet": "2 days ago &#0183;&#32;These increasingly amalgamated bodies grew, with their legal successor, the EU, both in size through the accessions of … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 2,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "en.wikipedia.org",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 2,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "유럽 연합 - 위키백과, 우리 모두의 백과사전",
-              "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%9F%BD_%EC%97%B0%ED%95%A9",
-              "canonical_url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%9F%BD_%EC%97%B0%ED%95%A9",
-              "snippet": "Nov 21, 2026 &#0183;&#32;이사회 회의에는 EU 외교&#183;안보 정책 고위대표도 참석하며, 상임의장 이 의사 진행을 한다. 입법 권한은 주어지지 … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 3,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "ko.wikipedia.org",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 3,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "EU countries - European Union",
-              "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
-              "canonical_url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
-              "snippet": "Find out more about EU countries, their government and economy, their role in the EU, use of the euro, membership of the … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 4,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "european-union.europa.eu",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 4,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "EU 뜻과 회원국 27개국 총정리, 유럽연합이란 무엇일까? : 네이버 ...",
-              "url": "https://blog.naver.com/earthjisung/224492257557",
-              "canonical_url": "https://blog.naver.com/earthjisung/224492257557",
-              "snippet": "Jun 26, 2025 &#0183;&#32;EU는 European Union의 약자로, 우리나라에서는 유럽연합이라고 부릅니다. European : 유럽의 Union : 연합, 결합 … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 5,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "blog.naver.com",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 5,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "European Commission, official website - European Commission",
-              "url": "https://commission.europa.eu/index_en",
-              "canonical_url": "https://commission.europa.eu/index_en",
-              "snippet": "2 days ago &#0183;&#32;It proposes legislation, upholds EU treaties and ensures Member States apply EU law and policies. The Commission … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 6,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "commission.europa.eu",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 6,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "주한 EU 대표부 소개 | EEAS",
-              "url": "https://www.eeas.europa.eu/south-korea/juhan-eu-daepyobu-sogae_ko?s=179",
-              "canonical_url": "https://www.eeas.europa.eu/south-korea/juhan-eu-daepyobu-sogae_ko?s=179",
-              "snippet": "Jul 21, 2026 &#0183;&#32;주한 유럽연합 (European Union, EU)대표부의 공식 웹사이트에 오신 것을 환영합니다. 주한EU대표부는 대한민국에서 … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 7,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.eeas.europa.eu",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 7,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            },
-            {
-              "title": "유럽연합( EU )이란 무엇인가요?",
-              "url": "https://etias-visa.kr/%EA%B8%B0%EC%82%AC/%EC%9C%A0%EB%9F%BD%EC%97%B0%ED%95%A9(eu)%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94",
-              "canonical_url": "https://etias-visa.kr/%EA%B8%B0%EC%82%AC/%EC%9C%A0%EB%9F%BD%EC%97%B0%ED%95%A9(eu)%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94",
-              "snippet": "유럽연합 (EU)은 약 4억 5천만 명의 인구를 가진 27개국이 참여하는 정치적&#183;경제적 협력체입니다. EU의 영토는 유럽 대륙과 쉥겐 … Read more",
-              "provider": "bing_html",
-              "query": "EU AI Act implementation timeline official",
-              "rank": 8,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "etias-visa.kr",
-              "fetched_at": "2026-11-28T07:56:09+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 8,
-                "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-              }
-            }
-          ]
+          "available": false,
+          "attempts": [],
+          "results_count": 0,
+          "hits": [],
+          "note": "未启用/未配置（available()=False），未发送任何请求"
         },
         {
           "provider": "crossref",
@@ -1249,7 +689,7 @@
             {
               "attempt": 1,
               "results": 8,
-              "latency_ms": 1018,
+              "latency_ms": 867,
               "http_status": 200,
               "error": null
             }
@@ -1267,7 +707,7 @@
               "published_at": null,
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1288,7 +728,7 @@
               "published_at": null,
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1309,7 +749,7 @@
               "published_at": "2024-07-19",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1330,7 +770,7 @@
               "published_at": "2025-02-02",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1351,7 +791,7 @@
               "published_at": "2025-05-29",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1372,7 +812,7 @@
               "published_at": null,
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1393,7 +833,7 @@
               "published_at": "2026-05-09",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1414,7 +854,7 @@
               "published_at": "2026-11-23",
               "date_confidence": "HIGH",
               "domain": "doi.org",
-              "fetched_at": "2026-11-28T07:56:10+00:00",
+              "fetched_at": "2026-11-28T08:18:12+00:00",
               "content_type": "paper",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1434,7 +874,7 @@
             {
               "attempt": 1,
               "results": 16,
-              "latency_ms": 15135,
+              "latency_ms": 15042,
               "http_status": 200,
               "error": null
             }
@@ -1452,7 +892,7 @@
               "published_at": "2017-12-21T09:44:57Z",
               "date_confidence": "HIGH",
               "domain": "www.legislation.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1472,7 +912,7 @@
               "published_at": "2025-07-15T09:07:02Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1492,7 +932,7 @@
               "published_at": "2024-04-29T23:01:03Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1502,17 +942,17 @@
               }
             },
             {
-              "title": "Local government reorganisation in Oxfordshire: further representations",
-              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
-              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
-              "snippet": "We invite further representations on the minded to decision for local government reorganisation in Oxfordshire.",
+              "title": "Local government reorganisation in East Sussex and Brighton and Hove: further representations",
+              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-east-sussex-and-brighton-and-hove-further-representations",
+              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-east-sussex-and-brighton-and-hove-further-representations",
+              "snippet": "We invite further representations on the minded to decision for local government reorganisation in East Sussex and Brighton and Hove.",
               "provider": "official_site",
               "query": "EU AI Act implementation timeline official",
               "rank": 4,
               "published_at": "2026-11-23T14:20:03Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1522,17 +962,17 @@
               }
             },
             {
-              "title": "Local government reorganisation in East Sussex and Brighton and Hove: further representations",
-              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-east-sussex-and-brighton-and-hove-further-representations",
-              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-east-sussex-and-brighton-and-hove-further-representations",
-              "snippet": "We invite further representations on the minded to decision for local government reorganisation in East Sussex and Brighton and Hove.",
+              "title": "Local government reorganisation in Oxfordshire: further representations",
+              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
+              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
+              "snippet": "We invite further representations on the minded to decision for local government reorganisation in Oxfordshire.",
               "provider": "official_site",
               "query": "EU AI Act implementation timeline official",
               "rank": 5,
               "published_at": "2026-11-23T14:20:03Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1542,17 +982,17 @@
               }
             },
             {
-              "title": "Local government reorganisation in Warwickshire: further representations",
-              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
-              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
-              "snippet": "We invite further representations on the minded to decision for local government reorganisation in Warwickshire.",
+              "title": "Local government reorganisation in Worcestershire: further representations",
+              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-worcestershire-further-representations",
+              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-worcestershire-further-representations",
+              "snippet": "We invite further representations on the minded to decision for local government reorganisation in Worcestershire.",
               "provider": "official_site",
               "query": "EU AI Act implementation timeline official",
               "rank": 6,
               "published_at": "2026-11-23T14:20:03Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1562,17 +1002,17 @@
               }
             },
             {
-              "title": "Local government reorganisation in Worcestershire: further representations",
-              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-worcestershire-further-representations",
-              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-worcestershire-further-representations",
-              "snippet": "We invite further representations on the minded to decision for local government reorganisation in Worcestershire.",
+              "title": "Local government reorganisation in Warwickshire: further representations",
+              "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
+              "canonical_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
+              "snippet": "We invite further representations on the minded to decision for local government reorganisation in Warwickshire.",
               "provider": "official_site",
               "query": "EU AI Act implementation timeline official",
               "rank": 7,
               "published_at": "2026-11-23T14:20:03Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1592,7 +1032,7 @@
               "published_at": "2026-11-23T14:20:03Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1612,7 +1052,7 @@
               "published_at": "2026-05-07",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1633,7 +1073,7 @@
               "published_at": "2025-12-05",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1654,7 +1094,7 @@
               "published_at": "2025-01-08",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1675,7 +1115,7 @@
               "published_at": "2024-05-09",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1696,7 +1136,7 @@
               "published_at": "2024-05-02",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1717,7 +1157,7 @@
               "published_at": "2024-04-22",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1738,7 +1178,7 @@
               "published_at": "2024-04-18",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1759,7 +1199,7 @@
               "published_at": "2024-03-28",
               "date_confidence": "HIGH",
               "domain": "www.federalregister.gov",
-              "fetched_at": "2026-11-28T07:56:12+00:00",
+              "fetched_at": "2026-11-28T08:18:13+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -1773,8 +1213,15 @@
         }
       ],
       "merged": {
-        "latency_ms": 29966,
+        "latency_ms": 21971,
         "results_count": 16,
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 16,
+            "latency_ms": 21971
+          }
+        ],
         "hits": [
           {
             "title": "Timeline for the Implementation of the EU AI Act",
@@ -1787,7 +1234,7 @@
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "ai-act-service-desk.ec.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -1799,14 +1246,14 @@
             "title": "Implementation Timeline | EU Artificial Intelligence Act",
             "url": "https://artificialintelligenceact.eu/implementation-timeline/",
             "canonical_url": "https://artificialintelligenceact.eu/implementation-timeline",
-            "snippet": "Aug 1, 2024 · Historic Timeline For a timeline of all key events in the AI Act’s history so far, see our Historic Timeline of the AI Act.",
+            "snippet": "Aug 1, 2024 · EU AI Act Newsletter If you want to be notified about significant updates to the Act and its implementation, subscribe to the EU AI Act Newsletter, a biweekly newsletter by the Future of Life Institute.",
             "provider": "ddgs",
             "query": "EU AI Act implementation timeline official",
             "rank": 2,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "artificialintelligenceact.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -1815,17 +1262,17 @@
             }
           },
           {
-            "title": "Historic Timeline | EU Artificial Intelligence ActTimeline - Artificial intelligence - ConsiliumEU AI Act Implementation Tracker 2026: Authorities ...AI Act – Implementation timeline - europarl.europa.euAI Act – Implementation timeline | European Parliament Research",
+            "title": "Historic Timeline | EU Artificial Intelligence ActTimeline - Artificial intelligence - ConsiliumAI Act – Implementation timeline - europarl.europa.euEU AI Act Implementation Tracker 2026: Authorities ...AI Act – Implementation timeline | European Parliament Research",
             "url": "https://artificialintelligenceact.eu/developments/",
             "canonical_url": "https://artificialintelligenceact.eu/developments",
-            "snippet": "See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu Dec 9, 2023 · This timeline includes key developments regarding the artificial intelligence act. Apr 20, 2026 · Track EU AI Act implementation across 27 member states with 80 public sources, a 25-indicator scoreboard, and a 6-step readiness guide. 104 days to 2 August 2026. Harmonised standards The AI Act presumes high-risk AI systems and GPAI models that conform to harmonised standards, published in the Official",
+            "snippet": "See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu See full list on artificialintelligenceact.eu Dec 9, 2023 · The majority of rules of the AI act came into force and enforcement started for applicable rules. The Council gave its final green light on a new regulation aiming to streamline and simplify certain rules regarding artificial intelligence (AI). On the interplay of AI rules with sectoral legislation ... The AI Act presumes high-risk AI systems and GPAI models that conform to harmonised standards, pub",
             "provider": "ddgs",
             "query": "EU AI Act implementation timeline official",
             "rank": 3,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "artificialintelligenceact.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -1837,18 +1284,37 @@
             "title": "Timeline - Artificial intelligence - Consilium",
             "url": "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/",
             "canonical_url": "https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence",
-            "snippet": "Dec 9, 2023 · This timeline includes key developments regarding the artificial intelligence act.",
+            "snippet": "Dec 9, 2023 · The majority of rules of the AI act came into force and enforcement started for applicable rules. The Council gave its final green light on a new regulation aiming to streamline and simplify certain rules regarding artificial intelligence (AI). On the interplay of AI rules with sectoral legislation ...",
             "provider": "ddgs",
             "query": "EU AI Act implementation timeline official",
             "rank": 4,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "www.consilium.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
               "provider_rank": 4,
+              "note": "ddgs 不返回发布时间，日期不可用"
+            }
+          },
+          {
+            "title": "AI Act – Implementation timeline - europarl.europa.eu",
+            "url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf",
+            "canonical_url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf",
+            "snippet": "The AI Act presumes high-risk AI systems and GPAI models that conform to harmonised standards, published in the Official Journal of the EU, to be in compliance with the corresponding requirements and obligations.",
+            "provider": "ddgs",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 5,
+            "published_at": null,
+            "date_confidence": "UNKNOWN",
+            "domain": "www.europarl.europa.eu",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
+            "content_type": null,
+            "accessible": "UNKNOWN",
+            "extra": {
+              "provider_rank": 5,
               "note": "ddgs 不返回发布时间，日期不可用"
             }
           },
@@ -1859,30 +1325,11 @@
             "snippet": "Apr 20, 2026 · Track EU AI Act implementation across 27 member states with 80 public sources, a 25-indicator scoreboard, and a 6-step readiness guide. 104 days to 2 August 2026.",
             "provider": "ddgs",
             "query": "EU AI Act implementation timeline official",
-            "rank": 5,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "alicelabs.ai",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 5,
-              "note": "ddgs 不返回发布时间，日期不可用"
-            }
-          },
-          {
-            "title": "AI Act – Implementation timeline - europarl.europa.eu",
-            "url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf",
-            "canonical_url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2025/772906/EPRS_ATA(2025)772906_EN.pdf",
-            "snippet": "Harmonised standards The AI Act presumes high-risk AI systems and GPAI models that conform to harmonised standards, published in the Official Journal of the EU, to be in compliance with the corresponding requirements and obligations.",
-            "provider": "ddgs",
-            "query": "EU AI Act implementation timeline official",
             "rank": 6,
             "published_at": null,
             "date_confidence": "UNKNOWN",
-            "domain": "www.europarl.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
+            "domain": "alicelabs.ai",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
@@ -1894,171 +1341,19 @@
             "title": "AI Act – Implementation timeline | European Parliament Research",
             "url": "https://research.europarl.europa.eu/EPRS_ATA(2025)772906",
             "canonical_url": "https://research.europarl.europa.eu/EPRS_ATA(2025)772906",
-            "snippet": "Oct 21, 2026 · The Artificial Intelligence (AI) Act regulates AI systems according to the risks they pose, and general-purpose AI (GPAI) models according to their capabilities. Published in July 2024 and amended in 2026, the AI Act already applies in part and will take full effect in 2028.",
+            "snippet": "Oct 21, 2026 · The AI Act presumes high‑risk AI systems and GPAI models that conform to harmonised standards, published in the Official Journal of the EU, to be in compliance with the corresponding requirements and obligations.",
             "provider": "ddgs",
             "query": "EU AI Act implementation timeline official",
             "rank": 7,
             "published_at": null,
             "date_confidence": "UNKNOWN",
             "domain": "research.europarl.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
+            "fetched_at": "2026-11-28T08:18:34+00:00",
             "content_type": null,
             "accessible": "UNKNOWN",
             "extra": {
               "provider_rank": 7,
               "note": "ddgs 不返回发布时间，日期不可用"
-            }
-          },
-          {
-            "title": "Your gateway to the EU , News, Highlights | European Union",
-            "url": "https://european-union.europa.eu/index_en",
-            "canonical_url": "https://european-union.europa.eu/index_en",
-            "snippet": "Discover how the EU functions, its principles, priorities; find out about its history and member states; learn about its legal basis and …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 8,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "european-union.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 1,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "European Union - Wikipedia",
-            "url": "https://en.wikipedia.org/wiki/European_Union",
-            "canonical_url": "https://en.wikipedia.org/wiki/European_Union",
-            "snippet": "2 days ago &#0183;&#32;These increasingly amalgamated bodies grew, with their legal successor, the EU, both in size through the accessions of …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 9,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "en.wikipedia.org",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 2,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "유럽 연합 - 위키백과, 우리 모두의 백과사전",
-            "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%9F%BD_%EC%97%B0%ED%95%A9",
-            "canonical_url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%9F%BD_%EC%97%B0%ED%95%A9",
-            "snippet": "Nov 21, 2026 &#0183;&#32;이사회 회의에는 EU 외교&#183;안보 정책 고위대표도 참석하며, 상임의장 이 의사 진행을 한다. 입법 권한은 주어지지 …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 10,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "ko.wikipedia.org",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 3,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "EU countries - European Union",
-            "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
-            "canonical_url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
-            "snippet": "Find out more about EU countries, their government and economy, their role in the EU, use of the euro, membership of the …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 11,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "european-union.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 4,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "EU 뜻과 회원국 27개국 총정리, 유럽연합이란 무엇일까? : 네이버 ...",
-            "url": "https://blog.naver.com/earthjisung/224492257557",
-            "canonical_url": "https://blog.naver.com/earthjisung/224492257557",
-            "snippet": "Jun 26, 2025 &#0183;&#32;EU는 European Union의 약자로, 우리나라에서는 유럽연합이라고 부릅니다. European : 유럽의 Union : 연합, 결합 …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 12,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "blog.naver.com",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 5,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "European Commission, official website - European Commission",
-            "url": "https://commission.europa.eu/index_en",
-            "canonical_url": "https://commission.europa.eu/index_en",
-            "snippet": "2 days ago &#0183;&#32;It proposes legislation, upholds EU treaties and ensures Member States apply EU law and policies. The Commission …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 13,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "commission.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 6,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "주한 EU 대표부 소개 | EEAS",
-            "url": "https://www.eeas.europa.eu/south-korea/juhan-eu-daepyobu-sogae_ko?s=179",
-            "canonical_url": "https://www.eeas.europa.eu/south-korea/juhan-eu-daepyobu-sogae_ko?s=179",
-            "snippet": "Jul 21, 2026 &#0183;&#32;주한 유럽연합 (European Union, EU)대표부의 공식 웹사이트에 오신 것을 환영합니다. 주한EU대표부는 대한민국에서 …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 14,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "www.eeas.europa.eu",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 7,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
-            }
-          },
-          {
-            "title": "유럽연합( EU )이란 무엇인가요?",
-            "url": "https://etias-visa.kr/%EA%B8%B0%EC%82%AC/%EC%9C%A0%EB%9F%BD%EC%97%B0%ED%95%A9(eu)%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94",
-            "canonical_url": "https://etias-visa.kr/%EA%B8%B0%EC%82%AC/%EC%9C%A0%EB%9F%BD%EC%97%B0%ED%95%A9(eu)%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80%EC%9A%94",
-            "snippet": "유럽연합 (EU)은 약 4억 5천만 명의 인구를 가진 27개국이 참여하는 정치적&#183;경제적 협력체입니다. EU의 영토는 유럽 대륙과 쉥겐 …",
-            "provider": "bing_html",
-            "query": "EU AI Act implementation timeline official",
-            "rank": 15,
-            "published_at": null,
-            "date_confidence": "UNKNOWN",
-            "domain": "etias-visa.kr",
-            "fetched_at": "2026-11-28T07:56:40+00:00",
-            "content_type": null,
-            "accessible": "UNKNOWN",
-            "extra": {
-              "provider_rank": 8,
-              "note": "Bing HTML 端点：无凭据可用，但高级运算符/相关性受限"
             }
           },
           {
@@ -2068,17 +1363,184 @@
             "snippet": "Artificial intelligence systems are not static artefacts. Their performance profiles shift across the deployment lifetime in response to evolving input distributions, environmental feedback, operational fine-tuning, and the dynamics of the contexts in which they are used. The EU AI Act's post-market monitoring obligations-codified principally in Article 72, Annex IV, and Articles 26 and 73-represent the most prescriptive attempt yet made in any jurisdiction to address this characteristic through binding regulatory requirements applicable from 2 August 2026. This paper examines those obligation",
             "provider": "crossref",
             "query": "EU AI Act implementation timeline official",
-            "rank": 16,
+            "rank": 8,
             "published_at": null,
             "date_confidence": "HIGH",
             "domain": "doi.org",
-            "fetched_at": "2026-11-28T07:56:41+00:00",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
             "content_type": "paper",
             "accessible": "UNKNOWN",
             "extra": {
               "doi": "10.2139/ssrn.6773119",
               "venue": "",
               "type": "posted-content",
+              "provider_rank": 1
+            }
+          },
+          {
+            "title": "European AI Standards - Technical Standardization and Implementation Challenges under the EU AI Act",
+            "url": "https://doi.org/10.2139/ssrn.5155591",
+            "canonical_url": "https://doi.org/10.2139/ssrn.5155591",
+            "snippet": "",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 9,
+            "published_at": null,
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.2139/ssrn.5155591",
+              "venue": "",
+              "type": "posted-content",
+              "provider_rank": 2
+            }
+          },
+          {
+            "title": "Implementation of the EU AI act calls for interdisciplinary governance",
+            "url": "https://doi.org/10.1002/aaai.12183",
+            "canonical_url": "https://doi.org/10.1002/aaai.12183",
+            "snippet": "Abstract The European Union Parliament passed the EU AI Act in 2024, which is an important milestone towards the world's first comprehensive AI law to formally take effect. Although this is a significant achievement, the real work begins with putting these rules into action, a journey filled with challenges and opportunities. This perspective article reviews recent interdisciplinary research aimed at facilitating the implementation of the prohibited AI practices outlined in the EU AI Act. It also explores the necessary future efforts to effectively enforce the banning of those prohibited pract",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 10,
+            "published_at": "2024-07-19",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.1002/aaai.12183",
+              "venue": "AI Magazine",
+              "type": "journal-article",
+              "provider_rank": 3
+            }
+          },
+          {
+            "title": "EU AI Act (2024/1689) and EU MDR (2017/745): Breaking the Expensive Myth: Why AI-Powered Medical Devices Under EU MDR Don’t Need EU AI Act Certification – A Detailed Analysis of Regulatory Requirements and Compliance",
+            "url": "https://doi.org/10.70317/2025.02rw02",
+            "canonical_url": "https://doi.org/10.70317/2025.02rw02",
+            "snippet": "The Growing Fear of Regulatory Overlap in AI-Driven Healthcare The EU AI Act (Regulation (EU) 2024/1689) has ignited discussions across the healthcare industry, especially among manufacturers of AI-powered medical devices. A major concern is whether these devices, already scrutinized under the EU Medical Device Regulation (MDR) 2017/745, will now face an additional regulatory burden—a second certification under the AI Act. This would mean double the compliance costs, twice the paperwork, and unnecessary delays for market entry. This paper shows that double certification is redundant and is not",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 11,
+            "published_at": "2025-02-02",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.70317/2025.02rw02",
+              "venue": "",
+              "type": "report",
+              "provider_rank": 4
+            }
+          },
+          {
+            "title": "Semantic Frameworks to Support Implementation of the EU AI Act",
+            "url": "https://doi.org/10.31219/osf.io/43rq2_v1",
+            "canonical_url": "https://doi.org/10.31219/osf.io/43rq2_v1",
+            "snippet": "Compliance with the EU AI Act requires practical tools and mechanisms that enable maintaining, querying, checking, and sharing information about AI systems and their associated risks in a Findable, Accessible, Interoperable, and Reusable (FAIR) manner. Addressing the existing absence of such tools, we leverage Semantic Web technologies to assist with AI Act compliance tasks related to risk management, documentation, and registration. Building upon the AI Risk Ontology (AIRO) and the Vocabulary of AI Risks (VAIR), we provide a novel set of open, standardised, and extensible artefacts, consistin",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 12,
+            "published_at": "2025-05-29",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.31219/osf.io/43rq2_v1",
+              "venue": "",
+              "type": "posted-content",
+              "provider_rank": 5
+            }
+          },
+          {
+            "title": "EU AI Act Article 50 Compliance for Generative AI Systems: Six Open Implementation Questions from a Developer's Formal Submission to the European Commission (June 2026)",
+            "url": "https://doi.org/10.2139/ssrn.6933339",
+            "canonical_url": "https://doi.org/10.2139/ssrn.6933339",
+            "snippet": "<p>The EU AI Act's Article 50 transparency obligations apply from 2 August 2026. Most published guidance addresses single-model chatbots. It does not address the dominant commercial architecture for generative AI: API-based deployment where a provider generates outputs that downstream developers consume, transform, and surface to end users through interfaces the original provider does not control.</p> <p>This paper identifies six engineering questions that current Article 50 guidance leaves unanswered for generative AI API providers and proposes six concrete architectural approaches implementa",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 13,
+            "published_at": null,
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.2139/ssrn.6933339",
+              "venue": "",
+              "type": "posted-content",
+              "provider_rank": 6
+            }
+          },
+          {
+            "title": "Is the EU AI Act future proof?",
+            "url": "https://doi.org/10.26512/lstr.v18i2.62431",
+            "canonical_url": "https://doi.org/10.26512/lstr.v18i2.62431",
+            "snippet": "[Purpose] The EU AI Act, adopted in March 2024 and largely effective by 2026, represents the world's first comprehensive horizontal AI regulation. Building on the EU's experience with the GDPR, it employs a risk-based approach, broad definitions for AI systems and General-Purpose AI Models (GPAI) and asserts extensive extraterritorial reach. This article critically examines whether the AI Act is truly “future-proof” against AI’s rapid evolution. [Methodology/approach/design] The article employs doctrinal legal analysis of the EU AI Act's provisions, particularly its risk-based classification f",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 14,
+            "published_at": "2026-05-09",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.26512/lstr.v18i2.62431",
+              "venue": "Law, State and Telecommunications Review",
+              "type": "journal-article",
+              "provider_rank": 7
+            }
+          },
+          {
+            "title": "REGULATING ARTIFICIAL INTELLIGENCE UNDER THE EU AI ACT: LEGAL OBLIGATIONS, ENFORCEMENT AND IMPLEMENTATION CHALLENGES",
+            "url": "https://doi.org/10.62792/ut.icfra.y2026.i2.pp35",
+            "canonical_url": "https://doi.org/10.62792/ut.icfra.y2026.i2.pp35",
+            "snippet": "This article examined the European Union Artificial Intelligence Act (Regulation (EU) 2024/1689) as a legal framework for the governance of artificial intelligence and assessed its implications for regulatory accountability, fundamental rights and innovation. Using a doctrinal and analytical approach, the study reviewed the legislative background of the Act, its risk-based classification of AI systems, the obligations imposed on providers and deployers, and the institutional arrangements for supervision and enforcement. Particular attention was paid to prohibited practices, high-risk systems,",
+            "provider": "crossref",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 15,
+            "published_at": "2026-11-23",
+            "date_confidence": "HIGH",
+            "domain": "doi.org",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "paper",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "doi": "10.62792/ut.icfra.y2026.i2.pp35",
+              "venue": "INTERNATIONAL CONGRESS FROM RESEARCH TO APPLICATION",
+              "type": "proceedings-article",
+              "provider_rank": 8
+            }
+          },
+          {
+            "title": "Legislation.gov.uk",
+            "url": "https://www.legislation.gov.uk/",
+            "canonical_url": "https://www.legislation.gov.uk/",
+            "snippet": "Find UK legislation from 1267 to the present day, and stay up to date with changes and new legislation.",
+            "provider": "official_site",
+            "query": "EU AI Act implementation timeline official",
+            "rank": 16,
+            "published_at": "2017-12-21T09:44:57Z",
+            "date_confidence": "HIGH",
+            "domain": "www.legislation.gov.uk",
+            "fetched_at": "2026-11-28T08:18:35+00:00",
+            "content_type": "official",
+            "accessible": "UNKNOWN",
+            "extra": {
+              "source": "govuk",
+              "doc_type": "external_content",
               "provider_rank": 1
             }
           }
@@ -2098,10 +1560,9 @@
       ],
       "available_providers_at_start": [
         "ddgs",
-        "bing_html",
-        "so360",
-        "crossref",
         "official_site",
+        "crossref",
+        "so360",
         "jina_reader"
       ],
       "providers": [
@@ -2112,53 +1573,21 @@
           "attempts": [
             {
               "attempt": 1,
-              "results": 2,
-              "latency_ms": 11942,
+              "results": 0,
+              "latency_ms": 13702,
+              "http_status": 200,
+              "error": null
+            },
+            {
+              "attempt": 2,
+              "results": 0,
+              "latency_ms": 14420,
               "http_status": 200,
               "error": null
             }
           ],
-          "results_count": 2,
-          "hits": [
-            {
-              "title": "AI Safety Institute - GOV.UK",
-              "url": "https://www.gov.uk/government/organisations/ai-safety-institute",
-              "canonical_url": "https://www.gov.uk/government/organisations/ai-safety-institute",
-              "snippet": "The AI Safety Institute’s mission is to minimise surprise to the UK and humanity from rapid and unexpected advances in AI.",
-              "provider": "ddgs",
-              "query": "AI safety institute",
-              "rank": 3,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:57:07+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 3,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            },
-            {
-              "title": "The AI Security Institute (AISI)",
-              "url": "https://www.aisi.gov.uk/",
-              "canonical_url": "https://www.aisi.gov.uk/",
-              "snippet": "The AI Security Institute is a directorate of the Department of Science, Innovation, and Technology that facilitates rigorous research to enable advanced AI governance.",
-              "provider": "ddgs",
-              "query": "AI safety institute",
-              "rank": 5,
-              "published_at": null,
-              "date_confidence": "UNKNOWN",
-              "domain": "www.aisi.gov.uk",
-              "fetched_at": "2026-11-28T07:57:07+00:00",
-              "content_type": null,
-              "accessible": "UNKNOWN",
-              "extra": {
-                "provider_rank": 5,
-                "note": "ddgs 不返回发布时间，日期不可用"
-              }
-            }
-          ]
+          "results_count": 0,
+          "hits": []
         },
         {
           "provider": "so360",
@@ -2168,21 +1597,21 @@
             {
               "attempt": 1,
               "results": 0,
-              "latency_ms": 599,
+              "latency_ms": 549,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             },
             {
               "attempt": 2,
               "results": 0,
-              "latency_ms": 496,
+              "latency_ms": 512,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             },
             {
               "attempt": 3,
               "results": 0,
-              "latency_ms": 450,
+              "latency_ms": 526,
               "http_status": 200,
               "error": "360 搜索未解析到结果（页面结构可能变化）"
             }
@@ -2193,18 +1622,11 @@
         {
           "provider": "bing_html",
           "requires_credentials": false,
-          "available": true,
-          "attempts": [
-            {
-              "attempt": 1,
-              "results": 0,
-              "latency_ms": 353,
-              "http_status": 200,
-              "error": "Bing HTML 未解析到结果（页面结构可能变化或触发反爬）"
-            }
-          ],
+          "available": false,
+          "attempts": [],
           "results_count": 0,
-          "hits": []
+          "hits": [],
+          "note": "未启用/未配置（available()=False），未发送任何请求"
         },
         {
           "provider": "crossref",
@@ -2214,7 +1636,7 @@
             {
               "attempt": 1,
               "results": 0,
-              "latency_ms": 833,
+              "latency_ms": 903,
               "http_status": 200,
               "error": null
             }
@@ -2230,7 +1652,7 @@
             {
               "attempt": 1,
               "results": 8,
-              "latency_ms": 1115,
+              "latency_ms": 1020,
               "http_status": 200,
               "error": null
             }
@@ -2248,7 +1670,7 @@
               "published_at": "2024-02-09T00:00:00Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2268,7 +1690,7 @@
               "published_at": "2024-02-05T00:00:00Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2288,7 +1710,7 @@
               "published_at": "2024-01-17T08:17:25Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2308,7 +1730,7 @@
               "published_at": "2025-02-14T09:14:36Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2328,7 +1750,7 @@
               "published_at": "2024-01-17T08:24:49Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2348,7 +1770,7 @@
               "published_at": "2024-05-10T12:08:13Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2368,7 +1790,7 @@
               "published_at": "2023-11-02T16:47:14Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2388,7 +1810,7 @@
               "published_at": "2024-05-19T23:00:00Z",
               "date_confidence": "HIGH",
               "domain": "www.gov.uk",
-              "fetched_at": "2026-11-28T07:58:31+00:00",
+              "fetched_at": "2026-11-28T08:21:20+00:00",
               "content_type": "official",
               "accessible": "UNKNOWN",
               "extra": {
@@ -2401,9 +1823,38 @@
         }
       ],
       "merged": {
-        "latency_ms": 16681,
+        "latency_ms": 15591,
         "results_count": 8,
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 8,
+            "latency_ms": 15591
+          }
+        ],
         "hits": [
+          {
+            "title": "AI Safety Institute - GOV.UKArtificial intelligence safety institute - WikipediaAustralia's AI Safety Institute | Department of Industry ...AI Security Institute - WikipediaCanadian Artificial Intelligence Safety InstituteInternational Network of AI Safety Institutes",
+            "url": "https://www.gov.uk/government/organisations/ai-safety-institute",
+            "canonical_url": "https://www.gov.uk/government/organisations/ai-safety-institute",
+            "snippet": "UK AI Safety Institute: third progress report — Independent reportThird progress report by Ian Hogarth, Chair of UK’s AI Safety Institute. Jobs at the AI Safety Institute — News storyJob adverts published by AI Safety Institute (AISI) and how to submit an Expression of Interest if you’re interested in joining the AISI. See full list on gov.uk •AI Safety Institute approach to evaluations •UK AI Safety Institute: third progress report See full list on gov.uk Follow us The following links open in a new tab Follow on Twitter (opens in new tab) Follow on LinkedIn (opens in new tab) Follow on Facebo",
+            "provider": "ddgs",
+            "query": "AI safety institute",
+            "rank": 1,
+            "published_at": null,
+            "date_confidence": "UNKNOWN",
+            "domain": "www.gov.uk",
+            "fetched_at": "2026-11-28T08:21:35+00:00",
+            "content_type": null,
+            "accessible": "UNKNOWN",
+            "extra": {
+              "provider_rank": 6,
+              "note": "ddgs 不返回发布时间，日期不可用",
+              "also_seen_in": [
+                "official_site"
+              ]
+            }
+          },
           {
             "title": "AI Safety Institute approach to evaluations",
             "url": "https://www.gov.uk/government/publications/ai-safety-institute-approach-to-evaluations",
@@ -2411,11 +1862,11 @@
             "snippet": "AI Safety Institute (AISI) approach to evaluations and testing of advanced AI systems to better understand what each new system is capable of.",
             "provider": "official_site",
             "query": "AI safety institute",
-            "rank": 1,
+            "rank": 2,
             "published_at": "2024-02-09T00:00:00Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
@@ -2431,11 +1882,11 @@
             "snippet": "Third progress report by Ian Hogarth, Chair of UK's AI Safety Institute.",
             "provider": "official_site",
             "query": "AI safety institute",
-            "rank": 2,
+            "rank": 3,
             "published_at": "2024-02-05T00:00:00Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
@@ -2451,37 +1902,17 @@
             "snippet": "The AI Safety Institute’s mission is to minimise surprise to the UK and humanity from rapid and unexpected advances in AI.",
             "provider": "official_site",
             "query": "AI safety institute",
-            "rank": 3,
+            "rank": 4,
             "published_at": "2024-01-17T08:17:25Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
               "source": "govuk",
               "doc_type": "about",
               "provider_rank": 3
-            }
-          },
-          {
-            "title": "AI Safety Institute",
-            "url": "https://www.gov.uk/government/organisations/ai-safety-institute",
-            "canonical_url": "https://www.gov.uk/government/organisations/ai-safety-institute",
-            "snippet": "The AI Safety Institute’s mission is to minimise surprise to the UK and humanity from rapid and unexpected advances in AI.",
-            "provider": "official_site",
-            "query": "AI safety institute",
-            "rank": 4,
-            "published_at": "2025-02-14T09:14:36Z",
-            "date_confidence": "HIGH",
-            "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
-            "content_type": "official",
-            "accessible": "UNKNOWN",
-            "extra": {
-              "source": "govuk",
-              "doc_type": "organisation",
-              "provider_rank": 4
             }
           },
           {
@@ -2495,7 +1926,7 @@
             "published_at": "2024-01-17T08:24:49Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
@@ -2515,7 +1946,7 @@
             "published_at": "2024-05-10T12:08:13Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
@@ -2535,7 +1966,7 @@
             "published_at": "2023-11-02T16:47:14Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
@@ -2555,7 +1986,7 @@
             "published_at": "2024-05-19T23:00:00Z",
             "date_confidence": "HIGH",
             "domain": "www.gov.uk",
-            "fetched_at": "2026-11-28T07:58:48+00:00",
+            "fetched_at": "2026-11-28T08:21:36+00:00",
             "content_type": "official",
             "accessible": "UNKNOWN",
             "extra": {
@@ -2608,18 +2039,6 @@
     {
       "query": "EU AI Act implementation timeline official",
       "source_provider": "official_site",
-      "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
-      "final_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
-      "ok": true,
-      "status": 200,
-      "chars": 1144,
-      "title": "Local government reorganisation in Oxfordshire: further representations",
-      "error": null,
-      "text_head": "Local government reorganisation in Oxfordshire: further representations Applies to England Call for evidence description Councils have been invited to submit further representations and evidence on the provisional conclusions and reasoning set out in the ‘minded to’ decision letter in Oxfordshire. O"
-    },
-    {
-      "query": "EU AI Act implementation timeline official",
-      "source_provider": "official_site",
       "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-east-sussex-and-brighton-and-hove-further-representations",
       "final_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-east-sussex-and-brighton-and-hove-further-representations",
       "ok": true,
@@ -2632,14 +2051,14 @@
     {
       "query": "EU AI Act implementation timeline official",
       "source_provider": "official_site",
-      "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
-      "final_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
+      "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
+      "final_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations",
       "ok": true,
       "status": 200,
-      "chars": 1147,
-      "title": "Local government reorganisation in Warwickshire: further representations",
+      "chars": 1144,
+      "title": "Local government reorganisation in Oxfordshire: further representations",
       "error": null,
-      "text_head": "Local government reorganisation in Warwickshire: further representations Applies to England Call for evidence description Councils have been invited to submit further representations and evidence on the provisional conclusions and reasoning set out in the ‘minded to’ decision letter in Warwickshire."
+      "text_head": "Local government reorganisation in Oxfordshire: further representations Applies to England Call for evidence description Councils have been invited to submit further representations and evidence on the provisional conclusions and reasoning set out in the ‘minded to’ decision letter in Oxfordshire. O"
     },
     {
       "query": "EU AI Act implementation timeline official",
@@ -2648,10 +2067,22 @@
       "final_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-worcestershire-further-representations",
       "ok": true,
       "status": 200,
-      "chars": 628,
+      "chars": 1153,
       "title": "Local government reorganisation in Worcestershire: further representations",
       "error": null,
       "text_head": "Local government reorganisation in Worcestershire: further representations Applies to England Call for evidence description Councils have been invited to submit further representations and evidence on the provisional conclusions and reasoning set out in the ‘minded to’ decision letter in Worcestersh"
+    },
+    {
+      "query": "EU AI Act implementation timeline official",
+      "source_provider": "official_site",
+      "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
+      "final_url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-warwickshire-further-representations",
+      "ok": true,
+      "status": 200,
+      "chars": 622,
+      "title": "Local government reorganisation in Warwickshire: further representations",
+      "error": null,
+      "text_head": "Local government reorganisation in Warwickshire: further representations Applies to England Call for evidence description Councils have been invited to submit further representations and evidence on the provisional conclusions and reasoning set out in the ‘minded to’ decision letter in Warwickshire."
     },
     {
       "query": "EU AI Act implementation timeline official",
@@ -2669,7 +2100,7 @@
   "supplementary": {
     "name": "so360_retest",
     "note": "在样本采集后单独复测，用于说明 360 的限流波动（有时 8 条、有时反爬页零结果）",
-    "latency_ms": 479,
+    "latency_ms": 457,
     "http_status": 200,
     "results_count": 0,
     "error": "360 搜索未解析到结果（页面结构可能变化）",

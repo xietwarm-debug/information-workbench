@@ -1,0 +1,437 @@
+{
+ "started_at": "2026-11-28T08:45:55.490108+00:00",
+ "note": "通道修正后重跑（bing_html 关闭，ddgs/official_site/crossref 为主）",
+ "items": [
+  {
+   "event_id": "EV3c2a5bfd42e84796fc",
+   "title": "Banassac-Canilhac 洪水风险预防规划（PPRN-I）数据集",
+   "gaps_detected": 6,
+   "task_id": "RT8a4e72daebc9eb9c0b",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.5,
+   "status": "COMPLETED",
+   "query_list": [
+    "巴纳萨克洪水风险预防规划",
+    "洛泽尔省PPRN-I数据集",
+    "巴纳萨克PPRN-I原文",
+    "Banassac PPRN-I",
+    "Banassac flood data"
+   ]
+  },
+  {
+   "event_id": "EVfb6fcc1fdf817093d1",
+   "title": "英国FCA推出全球首个AI Spotlight Observatory平台",
+   "gaps_detected": 6,
+   "task_id": "RT7360344c11ce009ebc",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 3,
+   "plan_source": "AI",
+   "cost": 0.65,
+   "status": "COMPLETED",
+   "query_list": [
+    "FCA AI观察平台发布",
+    "英国FCA 200家AI案例",
+    "AI Spotlight 上线时间",
+    "FCA AI Spotlight Observatory",
+    "AI Spotlight Observatory launch"
+   ]
+  },
+  {
+   "event_id": "EV5298d81f5e5d3abfc8",
+   "title": "NIST发布万枚全标注指纹数据集与开源质量评估软件OpenLQM",
+   "gaps_detected": 6,
+   "task_id": "RT25f6000f4f7f9aad10",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.95,
+   "status": "COMPLETED",
+   "query_list": [
+    "NIST万枚指纹数据集",
+    "OpenLQM指纹质量评估",
+    "NIST指纹开源数据集",
+    "OpenLQM开源许可",
+    "NIST OpenLQM"
+   ]
+  },
+  {
+   "event_id": "EV756d162c5065d0a96c",
+   "title": "法国Qualiopi质量框架33项指标生效",
+   "gaps_detected": 6,
+   "task_id": "RTebef4a26f93ec39994",
+   "queries": 5,
+   "results": 32,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.82,
+   "status": "COMPLETED",
+   "query_list": [
+    "Qualiopi 33项指标",
+    "Qualiopi 33 indicators 2026",
+    "Qualiopi 33 indicateurs",
+    "Qualiopi V10 2026",
+    "JORFTEXT000054608509"
+   ]
+  },
+  {
+   "event_id": "EV9c41dddf98ad96f76e",
+   "title": "涌现约束揭示全球陆地碳汇预估更弱（数据与代码）",
+   "gaps_detected": 5,
+   "task_id": "RTa2a098a5e662c91be2",
+   "queries": 5,
+   "results": 39,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.49,
+   "status": "COMPLETED",
+   "query_list": [
+    "涌现约束 陆地碳汇",
+    "全球陆地碳汇 预估 更弱",
+    "涌现约束 数据与代码",
+    "CMIP6 陆地碳汇 约束",
+    "emergent constraint land carbon sink"
+   ]
+  },
+  {
+   "event_id": "EV7713d06a1a49405027",
+   "title": "AWS Continuum for code vulnerabilities is now generally available",
+   "gaps_detected": 5,
+   "task_id": "RTf63d1802f1ffe2db60",
+   "queries": 4,
+   "results": 32,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.6,
+   "status": "COMPLETED",
+   "query_list": [
+    "AWS Continuum 代码漏洞 发布",
+    "AWS Continuum 正式可用",
+    "AWS Continuum code vulnerabilities GA",
+    "site:aws.amazon.com Continuum vulnerabilities"
+   ]
+  },
+  {
+   "event_id": "EV50dedf6c02eee15c1e",
+   "title": "During Milestone Visit, Hegseth Champions U.S.-Venezuelan Partnership",
+   "gaps_detected": 5,
+   "task_id": "RT47ead4d4b91dba7648",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.24,
+   "status": "COMPLETED",
+   "query_list": [
+    "赫格塞思 委内瑞拉 访问",
+    "美委 防务合作 反毒",
+    "Hegseth Venezuela partnership visit",
+    "Hegseth South America anti-cartel trip",
+    "Hegseth Venezuela visita asociación"
+   ]
+  },
+  {
+   "event_id": "EV88338778f7d67d8e42",
+   "title": "Army, Allies Prepare for Long-Range Air Assault in Hawaii",
+   "gaps_detected": 6,
+   "task_id": "RT42040dd0431f2ce70a",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.36,
+   "status": "COMPLETED",
+   "query_list": [
+    "夏威夷 远程空中突击 美军",
+    "Rotation 27 夏威夷 演习",
+    "Surge 6 陆军 演习",
+    "Army Allies Long-Range Air Assault Hawaii",
+    "Rotation 27 Hawaii air assault"
+   ]
+  },
+  {
+   "event_id": "EVd49469a180d1716992",
+   "title": "Announcing the 2026 Python Packaging Council Election Results!",
+   "gaps_detected": 6,
+   "task_id": "RTcb7aef7b9b5f98fa47",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.14,
+   "status": "COMPLETED",
+   "query_list": [
+    "2026 Python 包装委员会 选举结果",
+    "Python 软件基金会 包装委员会 当选",
+    "2026 Python Packaging Council election results",
+    "PSF packaging council elected members 2026",
+    "PEP 772 packaging council election"
+   ]
+  },
+  {
+   "event_id": "EV7fcf23f6f8b7425c1b",
+   "title": "法国中央-卢瓦尔河谷大区各省GeoJSON边界数据集",
+   "gaps_detected": 6,
+   "task_id": "RT3a16f0dbd914df420e",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.59,
+   "status": "COMPLETED",
+   "query_list": [
+    "中央-卢瓦尔河谷 省界 GeoJSON",
+    "法国 省界 50米 数据集",
+    "INSEE 24 边界数据",
+    "Centre-Val de Loire departments GeoJSON",
+    "France boundaries 50m dataset"
+   ]
+  },
+  {
+   "event_id": "EV968fa9323ef005cf4b",
+   "title": "英国公共电动汽车充电基础设施统计（2026年10月1日）",
+   "gaps_detected": 5,
+   "task_id": "RT0f82fd95f8fe643091",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.27,
+   "status": "COMPLETED",
+   "query_list": [
+    "英国公共充电桩统计2026年10月",
+    "英国电动汽车充电基础设施季度统计",
+    "英国充电资助计划统计",
+    "英国充电桩数据集2026",
+    "UK EV charging statistics Oct 2026"
+   ]
+  },
+  {
+   "event_id": "EVd15d92573dda9254a4",
+   "title": "How NVIDIA Uses AI Agents to Streamline AI Factory Operations",
+   "gaps_detected": 5,
+   "task_id": "RT84482ccd55a2d88731",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.73,
+   "status": "COMPLETED",
+   "query_list": [
+    "英伟达 AI智能体 工厂运营",
+    "NVIDIA AI工厂 智能体",
+    "英伟达 工厂运营蓝图",
+    "英伟达 AI工厂 智能体 调查",
+    "NVIDIA AI agents factory operations"
+   ]
+  },
+  {
+   "event_id": "EV4e5f0de5626eaa7c46",
+   "title": "Amazon S3 Tables 支持 Hive 表托管迁移至 Iceberg",
+   "gaps_detected": 5,
+   "task_id": "RT9798666f13f18311b1",
+   "queries": 4,
+   "results": 32,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 2,
+   "plan_source": "AI",
+   "cost": 0.96,
+   "status": "COMPLETED",
+   "query_list": [
+    "S3 Tables Hive迁移",
+    "Hive表托管迁移Iceberg",
+    "S3 Tables Hive migration",
+    "AWS Hive Iceberg migration"
+   ]
+  },
+  {
+   "event_id": "EV110b1d8aecc15da478",
+   "title": "PatternMiner：LLM引导小模型实现自动数学发现",
+   "gaps_detected": 6,
+   "task_id": "RT92a70e810e7b93ab7f",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.62,
+   "status": "COMPLETED",
+   "query_list": [
+    "PatternMiner数学发现",
+    "PatternMiner代数组合",
+    "PatternMiner小模型",
+    "PatternMiner定理证明",
+    "PatternMiner arXiv"
+   ]
+  },
+  {
+   "event_id": "EV7f91a610e60f2c8688",
+   "title": "部分路由：面向资源高效智能体工作流的轨迹调优委派",
+   "gaps_detected": 6,
+   "task_id": "RT47301d68764ec6c2c3",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.53,
+   "status": "COMPLETED",
+   "query_list": [
+    "部分路由 论文",
+    "部分路由 成本 评测",
+    "Partial Routing arxiv",
+    "trajectory-tuned delegation",
+    "Partial Routing independent evaluation"
+   ]
+  },
+  {
+   "event_id": "EVcfd74676e73dc2f7e2",
+   "title": "雅可比空间中的柏拉图表示假说：视觉与语言模型近似旋转一致",
+   "gaps_detected": 6,
+   "task_id": "RT3b025e7e2b4eae8b36",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.29,
+   "status": "COMPLETED",
+   "query_list": [
+    "雅可比空间 柏拉图表示 假说",
+    "视觉 语言 模型 旋转 一致",
+    "J空间 近似收敛 论文",
+    "Jacobi space Platonic representation hypothesis",
+    "vision language models rotational alignment arXiv"
+   ]
+  },
+  {
+   "event_id": "EV5be389ad7c3d7b117f",
+   "title": "AWS周报：Lambda超时增至30分钟，波哥大Local Zone上线",
+   "gaps_detected": 6,
+   "task_id": "RT8d9e3f07c7940fc2ac",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.55,
+   "status": "COMPLETED",
+   "query_list": [
+    "AWS Lambda 30分钟超时",
+    "波哥大Local Zone上线",
+    "AWS Lambda 30min GPU",
+    "Bogota Local Zone",
+    "Zona Local Bogotá"
+   ]
+  },
+  {
+   "event_id": "EV83b8b76a2b71278348",
+   "title": "中国农田包气带无机氮储量1 km网格数据集（1980s–2010s）",
+   "gaps_detected": 5,
+   "task_id": "RTc99b070c3286b4e46d",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.4,
+   "status": "COMPLETED",
+   "query_list": [
+    "农田包气带无机氮1km数据集",
+    "中国农田包气带无机氮储量",
+    "国家农业科学数据中心 无机氮",
+    "包气带无机氮 网格 论文",
+    "China vadose N 1km dataset"
+   ]
+  },
+  {
+   "event_id": "EV1a01dada6b3e85f91e",
+   "title": "R:FR从1.2到0.1：植物在遮荫前感知邻株",
+   "gaps_detected": 7,
+   "task_id": "RTbfe193d297ccab08e8",
+   "queries": 4,
+   "results": 32,
+   "fetched": 0,
+   "imported": 0,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.4,
+   "status": "COMPLETED",
+   "query_list": [
+    "R:FR 1.2 0.1 邻株",
+    "遮荫前远红光感知",
+    "far-red neighbor",
+    "Ballaré 1990"
+   ]
+  },
+  {
+   "event_id": "EVf88eea46bab51be62d",
+   "title": "WTO报告：G20贸易便利化措施抵消新增贸易限制上升",
+   "gaps_detected": 8,
+   "task_id": "RT30fe2a81ab3ab159b7",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.66,
+   "status": "COMPLETED",
+   "query_list": [
+    "WTO G20贸易限制2026",
+    "G20贸易便利化2026",
+    "WTO贸易监测报告2026",
+    "G20贸易措施抵消影响",
+    "WTO原始报告PDF"
+   ]
+  }
+ ],
+ "totals": {
+  "events": 20,
+  "events_completed": 20,
+  "events_with_results": 20,
+  "events_with_evidence": 8,
+  "queries": 97,
+  "results": 767,
+  "fetched": 57,
+  "imported": 39,
+  "evidence": 11,
+  "gaps_detected": 116,
+  "credits": 10.75,
+  "elapsed_s": 831.0
+ }
+}

@@ -1,19 +1,20 @@
 {
  "facts": {
-  "tasks": 65,
-  "tasks_completed": 37,
-  "queries": 211,
-  "results": 1573,
-  "accepted": 627,
-  "fetched_ok": 74,
-  "imported": 55,
-  "evidence": 7,
-  "independent_evidence": 2,
-  "judge_ok": 13,
-  "judge_failed": 2,
-  "plan_ok": 18,
-  "candidates": 0,
-  "events_with_evidence_now": 6
+  "tasks": 93,
+  "tasks_completed": 65,
+  "queries": 346,
+  "results": 2635,
+  "accepted": 1121,
+  "fetched_ok": 142,
+  "imported": 108,
+  "evidence": 21,
+  "independent_evidence": 7,
+  "events_with_evidence": 10,
+  "judge_ok": 66,
+  "judge_failed": 6,
+  "candidates": 63,
+  "cand_l1": 28,
+  "primary_evidence": 8
  },
  "gaps": {
   "total": 254,
@@ -28,12 +29,27 @@
    "UNCERTAIN_STATUS": 36
   },
   "by_status": {
-   "OPEN": 250,
-   "PARTIALLY_RESOLVED": 4
+   "OPEN": 241,
+   "PARTIALLY_RESOLVED": 13
   },
   "resolved": 0,
-  "partial": 4,
+  "partial": 13,
   "solvable_denominator": 254,
-  "resolution_rate": 0.016
- }
+  "resolution_rate": 0.051
+ },
+ "v2_totals": {
+  "events": 20,
+  "events_completed": 20,
+  "events_with_results": 20,
+  "events_with_evidence": 8,
+  "queries": 97,
+  "results": 767,
+  "fetched": 57,
+  "imported": 39,
+  "evidence": 11,
+  "gaps_detected": 116,
+  "credits": 10.75,
+  "elapsed_s": 831.0
+ },
+ "generated_at": "2026-11-28T08:47:29.230232+00:00"
 }

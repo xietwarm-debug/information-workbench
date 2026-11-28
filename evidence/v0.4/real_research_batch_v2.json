@@ -1,0 +1,186 @@
+{
+ "started_at": "2026-11-28T08:32:55.823046+00:00",
+ "note": "通道修正后重跑（bing_html 关闭，ddgs/official_site/crossref 为主）",
+ "items": [
+  {
+   "event_id": "EV02c5133868b14bda1a",
+   "title": "英国政府回应CMA土木工程市场研究建议",
+   "gaps_detected": 8,
+   "task_id": "RTbe1adabd80913f87cf",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 0,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.53,
+   "status": "COMPLETED",
+   "query_list": [
+    "英国政府CMA土木工程回应",
+    "CMA土木工程建议实施",
+    "CMA civil eng study",
+    "CMA civil response",
+    "gov.uk CMA response"
+   ]
+  },
+  {
+   "event_id": "EV7f91a610e60f2c8688",
+   "title": "部分路由：面向资源高效智能体工作流的轨迹调优委派",
+   "gaps_detected": 6,
+   "task_id": "RT2b8e2485297d923275",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 3,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.44,
+   "status": "COMPLETED",
+   "query_list": [
+    "部分路由 轨迹调优 委派",
+    "ArXiv 1304 论文",
+    "无需训练 路由 降本",
+    "Bench 4.0 评测",
+    "Partial Routing trajectory-tuned delegation"
+   ]
+  },
+  {
+   "event_id": "EV5298d81f5e5d3abfc8",
+   "title": "NIST发布万枚全标注指纹数据集与开源质量评估软件OpenLQM",
+   "gaps_detected": 6,
+   "task_id": "RT44efea4db83094a56e",
+   "queries": 5,
+   "results": 32,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 1,
+   "plan_source": "AI",
+   "cost": 0.83,
+   "status": "COMPLETED",
+   "query_list": [
+    "NIST万枚指纹数据集OpenLQM",
+    "OpenLQM指纹质量评估开源",
+    "NIST指纹数据集许可获取",
+    "site:nist.gov OpenLQM",
+    "OpenLQM GitHub"
+   ]
+  },
+  {
+   "event_id": "EVfc4ccf0a1716bd69b5",
+   "title": "英国就RTFO扩围至新型开发燃料及低碳燃料政策征求意见",
+   "gaps_detected": 7,
+   "task_id": "RTdca58aaabdc85ec6ed",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 1,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.51,
+   "status": "COMPLETED",
+   "query_list": [
+    "英国RTFO咨询",
+    "RTFO核能氢",
+    "RTFO 2026-11-27",
+    "RTFO consultation",
+    "RTFO low carbon fuel"
+   ]
+  },
+  {
+   "event_id": "EVfb6fcc1fdf817093d1",
+   "title": "英国FCA推出全球首个AI Spotlight Observatory平台",
+   "gaps_detected": 6,
+   "task_id": "RT9d29ad3e00c4753b8d",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 2,
+   "plan_source": "AI",
+   "cost": 0.52,
+   "status": "COMPLETED",
+   "query_list": [
+    "FCA AI观察平台",
+    "FCA 人工智能 观察站",
+    "英国金管局 AI平台",
+    "FCA 200家机构 AI案例",
+    "FCA AI Spotlight"
+   ]
+  },
+  {
+   "event_id": "EVcfd74676e73dc2f7e2",
+   "title": "雅可比空间中的柏拉图表示假说：视觉与语言模型近似旋转一致",
+   "gaps_detected": 6,
+   "task_id": "RT4d5c6096dd345b9b08",
+   "queries": 5,
+   "results": 40,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.45,
+   "status": "COMPLETED",
+   "query_list": [
+    "雅可比空间 柏拉图表示 假说",
+    "视觉语言模型 旋转一致 论文",
+    "Jacobi space Platonic representation hypothesis",
+    "vision language models rotation alignment arXiv",
+    "arXiv 1301 Platonic Jacobian representation"
+   ]
+  },
+  {
+   "event_id": "EVfca0072944704ff783",
+   "title": "Nemotron 3.5 Parse 开放数据、微调与推理加速",
+   "gaps_detected": 8,
+   "task_id": "RT098d7e3cede229925c",
+   "queries": 3,
+   "results": 24,
+   "fetched": 2,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.32,
+   "status": "COMPLETED",
+   "query_list": [
+    "Nemotron 3.5 Parse 官方",
+    "Nemotron 3.5 Parse Hugging Face",
+    "DFlash2 inference acceleration"
+   ]
+  },
+  {
+   "event_id": "EV756d162c5065d0a96c",
+   "title": "法国Qualiopi质量框架33项指标生效",
+   "gaps_detected": 6,
+   "task_id": "RT2cb9845e329b5ff335",
+   "queries": 5,
+   "results": 39,
+   "fetched": 3,
+   "imported": 2,
+   "evidence": 0,
+   "plan_source": "AI",
+   "cost": 0.75,
+   "status": "COMPLETED",
+   "query_list": [
+    "法国 Qualiopi 33项指标 2026",
+    "Qualiopi 33 indicators November 2026",
+    "Qualiopi v10 new indicator 2026",
+    "Qualiopi 33 indicateurs arrêté 2026",
+    "JORFTEXT000054608509 Qualiopi"
+   ]
+  }
+ ],
+ "totals": {
+  "events": 8,
+  "events_completed": 8,
+  "events_with_results": 8,
+  "events_with_evidence": 2,
+  "queries": 38,
+  "results": 295,
+  "fetched": 23,
+  "imported": 14,
+  "evidence": 3,
+  "gaps_detected": 53,
+  "credits": 4.35,
+  "elapsed_s": 393.6
+ }
+}

@@ -70,6 +70,14 @@ for spec in QUERIES:
         p = router.provider(name)
         if p is None:
             continue
+        if not p.available():
+            entry["providers"].append({
+                "provider": name, "requires_credentials": p.requires_credentials,
+                "available": False, "attempts": [], "results_count": 0, "hits": [],
+                "note": "未启用/未配置（available()=False），未发送任何请求",
+            })
+            print("  %-14s 未启用（available()=False），跳过" % name)
+            continue
         attempts, hits = [], []
         for attempt in range(1, MAX_ATTEMPTS.get(name, 1) + 1):
             t0 = time.time()
@@ -89,13 +97,23 @@ for spec in QUERIES:
             "results_count": len(hits), "hits": [h.as_dict() for h in hits],
         })
 
-    t0 = time.time()
-    merged = router.search(req, providers=PROVIDERS, use_cache=False,
-                           limit=spec["max_results"] * 2)
-    entry["merged"] = {"latency_ms": int((time.time() - t0) * 1000),
+    # 合并检索：结果不满额时再试一次（ddgs 波动会直接体现在合并结果里）
+    merged_attempts = []
+    merged = []
+    for attempt in range(1, 3):
+        t0 = time.time()
+        merged = router.search(req, providers=PROVIDERS, use_cache=False,
+                               limit=spec["max_results"] * 2)
+        ms = int((time.time() - t0) * 1000)
+        merged_attempts.append({"attempt": attempt, "results": len(merged), "latency_ms": ms})
+        print("  merged attempt%d: %d 条 (%dms)" % (attempt, len(merged), ms))
+        if len(merged) >= spec["max_results"] or attempt == 2:
+            break
+        time.sleep(15)
+    entry["merged"] = {"latency_ms": merged_attempts[-1]["latency_ms"],
                        "results_count": len(merged),
+                       "attempts": merged_attempts,
                        "hits": [h.as_dict() for h in merged]}
-    print("  merged: %d 条 (%dms)" % (len(merged), entry["merged"]["latency_ms"]))
     result["queries"].append(entry)
 
 # ---- 抽样抓正文：优先抓官方/学术的真实页面

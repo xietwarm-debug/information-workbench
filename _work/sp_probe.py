@@ -220,7 +220,8 @@ for p in router.providers:
         error=p.last_error,
         sample_hit=sample,
         endpoint=None,
-        notes=(p.notes or ""),
+        notes=(p.notes or ("未启用（available()=False，例如 bing_html 默认关闭）"
+                           if not avail else "")),
         extra={"titles": [h.title[:90] for h in hits[:3]],
                "attempts": attempts,
                "relevance_ratio": relevance(hits, PROBE_QUERY),

@@ -872,7 +872,8 @@ class BingHtmlProvider(SearchProvider):
     - 结果相关性被明显降级：中文查询"欧盟 人工智能法案 实施时间"返回的是
       Docker 教程 / 机器学习入门页，与查询无关；
     - 结果链接常被包装成 ``bing.com/ck/a?...`` 点击统计链，需要解开。
-    因此本适配器只作兜底，且不保证相关性；实际可用的通用检索靠 ddgs 或官方 API。
+    因此本适配器只作兜底：``available()`` 默认返回 False，需要显式
+    ``IW_ENABLE_BING_HTML=1`` 才启用（避免把无关结果混进检索结果）。
     """
 
     name = "bing_html"
@@ -880,6 +881,13 @@ class BingHtmlProvider(SearchProvider):
     min_interval_sec = 2.0
     per_minute_limit = 15
     daily_quota = 500
+
+    def available(self) -> bool:
+        """默认**关闭**：实测能解析出 9-10 条结果，但内容与查询无关
+        （中文查询返回 Docker 教程/韩国税务网站），site: 也不生效。
+        留着代码是为了可复现、可对比；要用请显式设置 IW_ENABLE_BING_HTML=1。
+        """
+        return _env("IW_ENABLE_BING_HTML").lower() in ("1", "true", "yes", "on")
 
     _ITEM_RE = re.compile(r'<li class="b_algo".*?</li>', re.S)
     _A_RE = re.compile(r'<h2[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S)
@@ -1706,7 +1714,9 @@ class SearchRouter:
 
     # ---- 缓存 ----
     def _cache_path(self, key: str) -> Path:
-        return self.cache_dir / (key + ".json")
+        # key 里含 "|"、"," 等字符，Windows 文件名不允许，必须再哈希一次
+        safe = hashlib.sha1(key.encode("utf-8")).hexdigest()
+        return self.cache_dir / (safe + ".json")
 
     def _cache_get(self, key: str) -> list[dict] | None:
         if not self.enable_cache:

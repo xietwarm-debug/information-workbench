@@ -1,6 +1,6 @@
 {
   "version": "v0.4",
-  "generated_at": "2026-11-28T08:03:00+00:00",
+  "generated_at": "2026-11-28T08:24:32+00:00",
   "probe_query": "EU AI Act implementation timeline official",
   "environment": {
     "python": "3.12.14",
@@ -27,9 +27,8 @@
   "summary": {
     "usable_providers_without_credentials": [
       "ddgs",
-      "bing_html",
-      "crossref",
-      "official_site"
+      "official_site",
+      "crossref"
     ],
     "usable_official_sources": [
       "official_site::govuk",
@@ -80,11 +79,11 @@
       "available_without_key": false,
       "http_status": 0,
       "results_count": 0,
-      "latency_ms": 10070,
+      "latency_ms": 10069,
       "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
       "sample_hit": null,
       "endpoint": "https://duckduckgo.com/html/?q=EU%20AI%20Act%20implementation%20timeline%20official",
-      "notes": "DuckDuckGo HTML 端点；DNS=67.228.102.32"
+      "notes": "DuckDuckGo HTML 端点；DNS=124.11.210.175"
     },
     {
       "name": "duckduckgo_lite",
@@ -92,11 +91,11 @@
       "available_without_key": false,
       "http_status": 0,
       "results_count": 0,
-      "latency_ms": 10089,
+      "latency_ms": 10080,
       "error": "NETWORK: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)",
       "sample_hit": null,
       "endpoint": "https://lite.duckduckgo.com/lite/?q=EU%20AI%20Act%20implementation%20timeline%20official",
-      "notes": "DuckDuckGo Lite 端点；DNS=108.160.166.61"
+      "notes": "DuckDuckGo Lite 端点；DNS=199.16.156.103"
     },
     {
       "name": "bing_html",
@@ -104,11 +103,11 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 10,
-      "latency_ms": 314,
+      "latency_ms": 391,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://www.bing.com/search?q=EU%20AI%20Act%20implementation%20timeline%20official",
-      "notes": "Bing HTML 端点；HTML 计数标记 class=\"b_algo\" x10（近似值）；DNS=202.89.233.100"
+      "notes": "Bing HTML 端点；HTML 计数标记 class=\"b_algo\" x10（近似值）；DNS=202.89.233.101"
     },
     {
       "name": "bing_rss",
@@ -116,11 +115,11 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 10,
-      "latency_ms": 249,
+      "latency_ms": 255,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://www.bing.com/search?format=rss&q=EU%20AI%20Act%20implementation%20timeline%20official",
-      "notes": "Bing RSS 端点；DNS=202.89.233.100"
+      "notes": "Bing RSS 端点；DNS=202.89.233.101"
     },
     {
       "name": "searx_be",
@@ -128,11 +127,11 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 0,
-      "latency_ms": 715,
+      "latency_ms": 713,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://searx.be/search?q=EU%20AI%20Act%20implementation%20timeline%20official&format=json",
-      "notes": "SearXNG 公共实例 searx.be；返回的是反爬/人机校验页（HTTP 200 但无结果）；DNS=128.242.240.117"
+      "notes": "SearXNG 公共实例 searx.be；返回的是反爬/人机校验页（HTTP 200 但无结果）；DNS=108.160.170.39"
     },
     {
       "name": "searx_tiekoetter",
@@ -140,11 +139,11 @@
       "available_without_key": false,
       "http_status": 429,
       "results_count": 0,
-      "latency_ms": 1077,
+      "latency_ms": 1080,
       "error": "HTTP 429 Too Many Requests",
       "sample_hit": null,
       "endpoint": "https://searx.tiekoetter.com/search?q=EU%20AI%20Act%20implementation%20timeline%20official&format=json",
-      "notes": "SearXNG 公共实例 searx.tiekoetter.com；DNS=108.160.165.212"
+      "notes": "SearXNG 公共实例 searx.tiekoetter.com；DNS=31.13.80.169"
     },
     {
       "name": "searx_baresearch",
@@ -152,11 +151,11 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 0,
-      "latency_ms": 667,
+      "latency_ms": 698,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://baresearch.org/search?q=EU%20AI%20Act%20implementation%20timeline%20official&format=json",
-      "notes": "SearXNG 公共实例 baresearch.org；返回的是反爬/人机校验页（HTTP 200 但无结果）；DNS=128.242.245.93"
+      "notes": "SearXNG 公共实例 baresearch.org；返回的是反爬/人机校验页（HTTP 200 但无结果）；DNS=108.160.169.181"
     },
     {
       "name": "govuk_search_all",
@@ -164,7 +163,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 44,
-      "latency_ms": 142,
+      "latency_ms": 2463,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://www.gov.uk/search/all?keywords=AI+safety",
@@ -176,7 +175,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 5,
-      "latency_ms": 137,
+      "latency_ms": 473,
       "error": null,
       "sample_hit": {
         "title": "AI Safety Summit 2023",
@@ -192,11 +191,11 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 0,
-      "latency_ms": 145,
+      "latency_ms": 155,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://arxiv.org/list/cs.AI/recent",
-      "notes": "arXiv 列表页；HTML 计数标记 href=\"/abs/ x0（近似值）；DNS=151.101.131.42"
+      "notes": "arXiv 列表页；HTML 计数标记 href=\"/abs/ x0（近似值）；DNS=151.101.67.42"
     },
     {
       "name": "arxiv_api",
@@ -204,7 +203,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 3,
-      "latency_ms": 145,
+      "latency_ms": 206,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://export.arxiv.org/api/query?search_query=all:%22AI+Act%22&max_results=3",
@@ -216,7 +215,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 3,
-      "latency_ms": 729,
+      "latency_ms": 699,
       "error": null,
       "sample_hit": {
         "title": "American AI Exports Program",
@@ -232,11 +231,11 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 3308,
-      "latency_ms": 493,
+      "latency_ms": 473,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://r.jina.ai/https://www.gov.uk/",
-      "notes": "Jina Reader 正文抓取；返回 Markdown 正文 3308 字符（可直接当正文用）；DNS=31.13.95.35"
+      "notes": "Jina Reader 正文抓取；返回 Markdown 正文 3308 字符（可直接当正文用）；DNS=128.121.146.101"
     },
     {
       "name": "official_site::govuk",
@@ -244,7 +243,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 5,
-      "latency_ms": 168,
+      "latency_ms": 1162,
       "error": null,
       "sample_hit": {
         "title": "Legislation.gov.uk",
@@ -267,7 +266,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 5,
-      "latency_ms": 724,
+      "latency_ms": 770,
       "error": null,
       "sample_hit": {
         "title": "Semiannual Reporting",
@@ -290,7 +289,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 0,
-      "latency_ms": 155,
+      "latency_ms": 175,
       "error": null,
       "sample_hit": null,
       "endpoint": "https://export.arxiv.org/api/query",
@@ -302,7 +301,7 @@
       "available_without_key": true,
       "http_status": 0,
       "results_count": 0,
-      "latency_ms": 13078,
+      "latency_ms": 13113,
       "error": "RuntimeError: europa SPARQL 失败：TIMEOUT: The read operation timed out",
       "sample_hit": null,
       "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
@@ -338,7 +337,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 5,
-      "latency_ms": 5334,
+      "latency_ms": 5215,
       "error": null,
       "sample_hit": {
         "title": "Timeline for the Implementation of the EU AI Act",
@@ -357,110 +356,18 @@
         "attempts": [
           {
             "attempt": 1,
+            "results": 0,
+            "ms": 13770,
+            "error": "ddgs 检索失败：DDGSException: ConnectError: ConnectError('error sending request for url (https://www.startpage.com/) > client error (Connect) > tcp connect error > 由于目标计算机积极拒绝，无法连接。 (os error 10061)')"
+          },
+          {
+            "attempt": 2,
             "results": 5,
-            "ms": 5334,
+            "ms": 5215,
             "error": null
           }
         ],
         "relevance_ratio": 1.0,
-        "source_status": null
-      }
-    },
-    {
-      "name": "bing_html",
-      "kind": "provider",
-      "available_without_key": true,
-      "http_status": 200,
-      "results_count": 5,
-      "latency_ms": 358,
-      "error": null,
-      "sample_hit": {
-        "title": "Your gateway to the EU , News, Highlights | European Union",
-        "url": "https://european-union.europa.eu/index_en",
-        "published_at": null,
-        "domain": "european-union.europa.eu"
-      },
-      "endpoint": null,
-      "notes": "",
-      "extra": {
-        "titles": [
-          "Your gateway to the EU , News, Highlights | European Union",
-          "European Union - Wikipedia",
-          "유럽 연합 - 위키백과, 우리 모두의 백과사전"
-        ],
-        "attempts": [
-          {
-            "attempt": 1,
-            "results": 5,
-            "ms": 358,
-            "error": null
-          }
-        ],
-        "relevance_ratio": 0.0,
-        "source_status": null
-      }
-    },
-    {
-      "name": "so360",
-      "kind": "provider",
-      "available_without_key": true,
-      "http_status": 200,
-      "results_count": 0,
-      "latency_ms": 539,
-      "error": "360 搜索未解析到结果（页面结构可能变化）",
-      "sample_hit": null,
-      "endpoint": null,
-      "notes": "",
-      "extra": {
-        "attempts": [
-          {
-            "attempt": 1,
-            "results": 0,
-            "ms": 539,
-            "error": "360 搜索未解析到结果（页面结构可能变化）"
-          },
-          {
-            "attempt": 2,
-            "results": 0,
-            "ms": 574,
-            "error": "360 搜索未解析到结果（页面结构可能变化）"
-          }
-        ],
-        "relevance_ratio": 0.0,
-        "source_status": null
-      }
-    },
-    {
-      "name": "crossref",
-      "kind": "provider",
-      "available_without_key": true,
-      "http_status": 200,
-      "results_count": 5,
-      "latency_ms": 885,
-      "error": null,
-      "sample_hit": {
-        "title": "Post-Market Monitoring for AI Systems: Obligations, Architecture, and Implementation Under the EU AI Act",
-        "url": "https://doi.org/10.2139/ssrn.6773119",
-        "published_at": null,
-        "domain": "doi.org"
-      },
-      "endpoint": null,
-      "notes": "",
-      "extra": {
-        "titles": [
-          "Post-Market Monitoring for AI Systems: Obligations, Architecture, and Implementation Under",
-          "European AI Standards - Technical Standardization and Implementation Challenges under the ",
-          "Implementation of the EU AI act calls for interdisciplinary governance"
-        ],
-        "attempts": [
-          {
-            "attempt": 1,
-            "results": 5,
-            "ms": 885,
-            "error": null
-          }
-        ],
-        "relevance_ratio": 0.8,
         "source_status": null
       }
     },
@@ -470,7 +377,7 @@
       "available_without_key": true,
       "http_status": 200,
       "results_count": 10,
-      "latency_ms": 14115,
+      "latency_ms": 14146,
       "error": null,
       "sample_hit": {
         "title": "Legislation.gov.uk",
@@ -490,7 +397,7 @@
           {
             "attempt": 1,
             "results": 10,
-            "ms": 14115,
+            "ms": 14146,
             "error": null
           }
         ],
@@ -498,21 +405,109 @@
         "source_status": {
           "govuk": {
             "count": 5,
-            "latency_ms": 159
+            "latency_ms": 177
           },
           "federalregister": {
             "count": 5,
-            "latency_ms": 690
+            "latency_ms": 754
           },
           "europa": {
             "count": 0,
-            "latency_ms": 13093
+            "latency_ms": 13055
           },
           "arxiv": {
             "count": 0,
-            "latency_ms": 171
+            "latency_ms": 158
           }
         }
+      }
+    },
+    {
+      "name": "crossref",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 5,
+      "latency_ms": 777,
+      "error": null,
+      "sample_hit": {
+        "title": "Post-Market Monitoring for AI Systems: Obligations, Architecture, and Implementation Under the EU AI Act",
+        "url": "https://doi.org/10.2139/ssrn.6773119",
+        "published_at": null,
+        "domain": "doi.org"
+      },
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "titles": [
+          "Post-Market Monitoring for AI Systems: Obligations, Architecture, and Implementation Under",
+          "European AI Standards - Technical Standardization and Implementation Challenges under the ",
+          "Implementation of the EU AI act calls for interdisciplinary governance"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 5,
+            "ms": 777,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.8,
+        "source_status": null
+      }
+    },
+    {
+      "name": "so360",
+      "kind": "provider",
+      "available_without_key": true,
+      "http_status": 200,
+      "results_count": 0,
+      "latency_ms": 575,
+      "error": "360 搜索未解析到结果（页面结构可能变化）",
+      "sample_hit": null,
+      "endpoint": null,
+      "notes": "",
+      "extra": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 0,
+            "ms": 575,
+            "error": "360 搜索未解析到结果（页面结构可能变化）"
+          },
+          {
+            "attempt": 2,
+            "results": 0,
+            "ms": 561,
+            "error": "360 搜索未解析到结果（页面结构可能变化）"
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": null
+      }
+    },
+    {
+      "name": "bing_html",
+      "kind": "provider",
+      "available_without_key": false,
+      "http_status": 0,
+      "results_count": 0,
+      "latency_ms": 0,
+      "error": null,
+      "sample_hit": null,
+      "endpoint": null,
+      "notes": "未启用（available()=False，例如 bing_html 默认关闭）",
+      "extra": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "results": 0,
+            "ms": 0,
+            "error": null
+          }
+        ],
+        "relevance_ratio": 0.0,
+        "source_status": null
       }
     },
     {
@@ -676,6 +671,61 @@
       "error": "BLOCKED: 私有/保留 IP 被拒绝：127.0.0.1",
       "final_url": "http://127.0.0.1:8077/api/v1/home",
       "text_head": ""
+    }
+  ],
+  "flaky_supplementary_observations": [
+    {
+      "provider": "so360",
+      "observed_at": "2026-11-28T15:39:00+08:00",
+      "query": "欧盟 人工智能法案 实施时间",
+      "results_count": 8,
+      "latency_ms": 1000,
+      "http_status": 200,
+      "note": "桌面 UA 被判为异常流量（返回“访问异常页面”），改用移动 UA 后单次调用成功返回 8 条。此后在同一 IP 上连续探测均被限流为 0 条（HTTP 200 + 反爬页），说明 360 无凭据可用但会限流。",
+      "sample_hits": [
+        {
+          "title": "欧盟《人工智能法》新增透明度要求,8月2日起正式执行 ZAKER新闻",
+          "url": "https://app.myzaker.com/news/article.php?pk=6a6c8bd88e9f094caa0aad3d"
+        },
+        {
+          "title": "欧盟《人工智能法案》实施框架",
+          "url": "https://chinawto.mofcom.gov.cn/article/jsbl/zcfg/202608/20260803640094.shtml"
+        },
+        {
+          "title": "欧盟《人工智能法案》8月1日起生效!",
+          "url": "https://www.bilibili.com/read/mobile?id=36569192"
+        },
+        {
+          "title": "欧盟 拟将高风险 人工智能 系统 法案 生效日期推迟至2027年底",
+          "url": "http://milan.mofcom.gov.cn/scdy/art/2025/art_78ae5b56b63b4f21a9af637c27e94cea.html"
+        },
+        {
+          "title": "欧盟 公布《人工智能法案》分阶段时间表,启动头部 AI 企业合规核查 网易订阅",
+          "url": "https://www.163.com/dy/article/L98QBA81055358JA.html"
+        },
+        {
+          "title": "欧盟《人工智能法案》正式生效",
+          "url": "http://www.xinhuanet.com/world/20240801/da84aeeccbce40169be202f4be20edc9/c.html"
+        }
+      ]
+    },
+    {
+      "provider": "ddgs",
+      "observed_at": "2026-11-28T16:22:00+08:00",
+      "query": "欧盟 人工智能法案 实施时间",
+      "results_count": 7,
+      "latency_ms": 5978,
+      "note": "ddgs 在同一时段内时通时不通：多数尝试 13-14 秒后 TimeoutException，但成功时 6 秒内即可返回 7 条高度相关的中文结果。",
+      "sample_hits": [
+        {
+          "title": "欧盟人工智能法案 2026：实施时间、AI 内容标识与使用重点",
+          "url": "https://genape.ai/zh-CN/blog/eu-ai-act"
+        },
+        {
+          "title": "欧盟人工智能法案执行时间表 - AI Wiki | Wikiprompt",
+          "url": "https://www.wikiprompt.org/zh/wiki/eu-ai-act-enforcement-timeline"
+        }
+      ]
     }
   ]
 }

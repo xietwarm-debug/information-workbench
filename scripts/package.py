@@ -27,7 +27,8 @@ EXCLUDE_GLOBS = [
     # 本地私密与运行时文件，绝不进交付包
     ".env", ".env.local", "**/scheduler.lock", "**/*.pid",
     "data/runtime/exports/**", "data/runtime/backups/**", "**/__pycache__/**",
-    "evidence/v0.3/eval_db.db",   # 评测库副本（含真实内容）→ 用脱敏快照代替
+    "evidence/v0.3/eval_db.db",
+    "evidence/v0.4/evalA_db.db",   # 实验 A 用的库副本（含真实内容）→ 不打包   # 评测库副本（含真实内容）→ 用脱敏快照代替
     "evidence/collected_sample.json", "config/adapters/_*.yaml",
 ]
 KEEP = ["data/runtime/.gitkeep", "data/runtime/README.md", "frontend/dist/index.html"]
@@ -99,6 +100,7 @@ def main() -> int:
             "scripts/source_optimization.py", "scripts/ai_eval.py",
             "backend/app/quality/value.py", "backend/app/quality/time_model.py",
             "backend/app/quality/lang.py", "backend/app/api/homepage.py",
+            "evidence/v0.4/db_snapshot_desensitized.db",
             "evidence/v0.4/real_research_batch.json",
             "evidence/v0.4/clustering_benchmark_v03_baseline.json",
             "evidence/v0.4/clustering_benchmark_v04_A.json",

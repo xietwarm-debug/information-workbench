@@ -49,6 +49,24 @@ def overview():
     providers = _rows("SELECT name, kind, requires_credentials, enabled, status, daily_quota,"
                       " used_today, cost_per_call, last_error, last_ok_at "
                       "FROM search_providers ORDER BY name")
+    if not providers:
+        # search_providers 表为空时，直接用路由器实时探测（不写库，避免与实际状态不一致）
+        try:
+            from ..research import providers as prov_mod
+            r = prov_mod.SearchRouter()
+            providers = [{"name": pr.name,
+                          "kind": getattr(pr, "kind", "unknown"),
+                          "requires_credentials": bool(pr.requires_credentials),
+                          "enabled": True,
+                          "status": ("READY" if pr.available() else "UNAVAILABLE"),
+                          "daily_quota": getattr(pr, "daily_quota", None),
+                          "used_today": getattr(pr, "used_today", 0),
+                          "cost_per_call": getattr(pr, "cost_per_call", 0),
+                          "last_error": getattr(pr, "last_error", None),
+                          "last_ok_at": None}
+                         for pr in getattr(r, "providers", [])]
+        except Exception:  # noqa: BLE001
+            providers = []
     usage = _rows("""SELECT kind, COUNT(*) AS n, COALESCE(SUM(cost_usd),0) AS usd,
                             COALESCE(SUM(credits),0) AS credits
                      FROM search_usage_logs WHERE date(created_at) = date('now')

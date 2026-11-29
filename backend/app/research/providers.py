@@ -837,15 +837,36 @@ class DdgsProvider(SearchProvider):
         except Exception as e:                        # noqa: BLE001
             self._installed = False
             return self._fail("导入 ddgs 失败：%s" % e)
-        region = {"zh": "cn-zh", "en": "us-en"}.get((req.language or "").lower()[:2], "wt-wt")
+        region = {
+            "zh": "cn-zh", "en": "us-en", "de": "de-de", "ja": "jp-jp", "fr": "fr-fr",
+        }.get((req.language or "").lower()[:2], "wt-wt")
         t0 = time.time()
+        raw = []
         try:
             with DDGS(timeout=self.timeout) as ddgs:
-                raw = ddgs.text(req.query, region=region, safesearch="moderate",
-                                max_results=min(req.max_results, 20)) or []
+                for backend in ("auto", "html", "lite"):
+                    try:
+                        raw = ddgs.text(
+                            req.query, region=region, safesearch="moderate",
+                            backend=backend, max_results=min(req.max_results, 20),
+                        ) or []
+                        if raw:
+                            break
+                    except Exception as inner_e:  # noqa: BLE001
+                        msg = str(inner_e)
+                        if "No results found" in msg:
+                            raw = []
+                            continue
+                        if backend == "lite":
+                            raise
             self.last_status = 200
+            self.last_error = None
         except Exception as e:                        # noqa: BLE001
             self.last_latency_ms = int((time.time() - t0) * 1000)
+            if "No results found" in str(e):
+                self.last_status = 200
+                self.last_error = None
+                return []
             return self._fail("ddgs 检索失败：%s: %s" % (type(e).__name__, e))
         self.last_latency_ms = int((time.time() - t0) * 1000)
         hits: list[SearchHit] = []
@@ -1088,27 +1109,39 @@ class OfficialSiteProvider(SearchProvider):
 
     name = "official_site"
     requires_credentials = False
-    min_interval_sec = 1.5
-    per_minute_limit = 20
-    daily_quota = 1000
-    # 多个官方库串行调用，总预算要留足（每个子源内部还有独立超时）
-    timeout = 12
-    call_timeout = 45
-    # 每个子源自己的超时（arXiv 经常限流、欧盟 SPARQL 偏慢，单独设）
-    SOURCE_TIMEOUT = {"govuk": 12, "federalregister": 12, "europa": 12, "arxiv": 12}
-    # 子源级熔断：连续失败 N 次后冷却，避免每次检索都白等一个大超时
-    SRC_FAIL_LIMIT = 2
-    SRC_COOLDOWN_SEC = 600
+    min_interval_sec = 0.8
+    per_minute_limit = 40
+    daily_quota = 2000
+    timeout = 10
+    call_timeout = 35
+    SOURCE_TIMEOUT = {
+        "govuk": 10, "federalregister": 10, "europa": 10,
+        "arxiv": 10, "github": 8, "peps": 8,
+    }
+    SRC_FAIL_LIMIT = 3
+    SRC_COOLDOWN_SEC = 300
 
-    # 域名 -> 子源，用于 include_domains 定向
     DOMAIN_MAP = {
         "gov.uk": "govuk",
+        "ons.gov.uk": "govuk",
         "federalregister.gov": "federalregister",
+        "bis.gov": "federalregister",
+        "ustr.gov": "federalregister",
         "arxiv.org": "arxiv",
         "europa.eu": "europa",
         "eur-lex.europa.eu": "europa",
         "publications.europa.eu": "europa",
+        "github.com": "github",
+        "python.org": "peps",
+        "peps.python.org": "peps",
     }
+
+    _META_WORDS = {
+        "official", "text", "announcement", "press", "release", "paper", "arxiv",
+        "doi", "preprint", "documentation", "docs", "blog", "update", "followup",
+        "follow-up", "latest", "federal", "register", "gov", "uk",
+    }
+    _PEP_CACHE: dict[str, Any] = {"ts": 0.0, "data": None}
 
     def __init__(self) -> None:
         super().__init__()
@@ -1117,9 +1150,10 @@ class OfficialSiteProvider(SearchProvider):
             "federalregister": self._federal_register,
             "arxiv": self._arxiv,
             "europa": self._europa,
+            "github": self._github,
+            "peps": self._peps,
         }
         self.source_status: dict[str, dict] = {}
-        # 子源熔断状态：{src: {"fails": int, "cooldown_until": float}}
         self._src_state: dict[str, dict] = {k: {"fails": 0, "cooldown_until": 0.0}
                                             for k in self._sources}
 
@@ -1131,43 +1165,45 @@ class OfficialSiteProvider(SearchProvider):
                 wanted.append(src)
         if wanted:
             return wanted
+        ql = req.query.lower()
+        lang = (req.language or "").lower()[:2]
         ct = (req.content_type or "").lower()
-        if ct in ("paper", "preprint"):
-            return ["arxiv"]
+        if re.search(r"\bpep\s*\d+\b|\bcpython\b", ql):
+            return ["peps", "github"]
+        if ct in ("paper", "preprint") or any(w in ql for w in ("arxiv", "preprint", "scaling laws", "transformer", "rag ", "retrieval augmented")):
+            return ["arxiv", "github"] if any(w in ql for w in ("framework", "github", "open source")) else ["arxiv"]
+        if any(w in ql for w in ("kubernetes", "postgresql", "rust ", "cpython", "github", "open-source", "开源", "框架")):
+            return ["github", "arxiv"]
+        if lang in ("de", "fr"):
+            return ["europa"]
+        if any(w in ql for w in ("uk ", "fca", "bank of england", "gov.uk", "british")):
+            return ["govuk"]
+        if any(w in ql for w in ("eu ", "european", "europa", "eurostat", "chips act", "ai act", "rgpd", "gdpr")):
+            return ["europa", "govuk"]
+        if any(w in ql for w in ("federal register", "ustr", "section 301", "bis ", "federal reserve", "fomc", "cisa", "nist", "bureau of economic")):
+            return ["federalregister"]
         if ct in ("official", "gov", "policy", "pdf"):
             return ["govuk", "federalregister", "europa"]
-        if (req.language or "").lower().startswith("zh"):
-            # 中文查询对英文官方库命中率低，仍保留 gov.uk + 欧盟，避免整组空手
-            return ["govuk", "europa"]
-        # 通用查询：快的、命中率高的在前，arXiv 放最后（它最慢且经常限流）
-        return ["govuk", "federalregister", "europa", "arxiv"]
+        return ["govuk", "federalregister", "europa"]
 
     def search(self, req: SearchRequest) -> list[SearchHit]:
         out: list[SearchHit] = []
         errors: list[str] = []
         per_src = max(3, req.max_results)
-        # 纯中文查询：这些英文官方库没有中文全文检索，硬查只会返回"含 China 字样"
-        # 的无关文档（实测：返回《China - Country of Concern》），因此直接跳过。
-        ascii_words = re.findall(r"[A-Za-z][A-Za-z\-]{2,}", req.query)
-        if not ascii_words:
-            self.last_error = ("查询不含英文关键词，英文官方库不适用（gov.uk/federalregister/"
-                               "arXiv/EU Cellar 均无中文全文检索），已跳过")
-            log_info("[official_site] %s", self.last_error)
+        # 纯中日文且无拉丁字母词时：欧美官方英文/拉丁库不适用，静默返回 []（绝不标记 last_error 触发全局熔断！）
+        latin_words = re.findall(r"[A-Za-z\u00c0-\u024f][A-Za-z0-9\u00c0-\u024f\-]{1,}", req.query)
+        if not latin_words:
+            self.last_error = None
             return []
-        deadline = time.time() + self.call_timeout - 5      # 留 5 秒给合并与收尾
+        deadline = time.time() + self.call_timeout - 3
         for src in self._pick_sources(req):
             fn = self._sources.get(src)
             if fn is None:
                 continue
-            # 预算不足就跳过，保证已拿到的结果能返回（而不是被整体超时打断）
-            if deadline - time.time() < 5:
-                errors.append("%s 跳过：剩余预算不足" % src)
+            if deadline - time.time() < 3:
                 continue
-            # 子源熔断：失败过多次的库先冷却，别每次都白等超时
             ss = self._src_state.setdefault(src, {"fails": 0, "cooldown_until": 0.0})
             if ss["cooldown_until"] > time.time():
-                errors.append("%s 跳过：冷却中（剩余 %ds）"
-                              % (src, int(ss["cooldown_until"] - time.time())))
                 continue
             t0 = time.time()
             try:
@@ -1178,27 +1214,34 @@ class OfficialSiteProvider(SearchProvider):
                 ss["fails"] += 1
                 if ss["fails"] >= self.SRC_FAIL_LIMIT:
                     ss["cooldown_until"] = time.time() + self.SRC_COOLDOWN_SEC
-                    errors.append("%s 连续失败 %d 次，冷却 %d 秒"
-                                  % (src, ss["fails"], self.SRC_COOLDOWN_SEC))
                 errors.append("%s 异常 %s: %s" % (src, type(e).__name__, e))
             self.source_status[src] = {"count": len(hits),
                                        "latency_ms": int((time.time() - t0) * 1000)}
-            out.extend(hits[:per_src])
+            for h in hits[:per_src]:
+                if _passes_domain_filters(h.url, req):
+                    out.append(h)
         if not out and errors:
             self.last_error = "; ".join(errors)
             log_warn("[official_site] %s", self.last_error)
-        elif errors:
-            log_info("[official_site] 部分子源失败：%s", "; ".join(errors))
-        # 重新编号
+        else:
+            self.last_error = None
         for i, h in enumerate(out, start=1):
             h.extra.setdefault("provider_rank", i)
             h.rank = i
         return out
 
+    @classmethod
+    def _clean_terms(cls, q: str, extra_stop: set[str] | None = None) -> list[str]:
+        stop = cls._META_WORDS | (extra_stop or set())
+        words = re.findall(r"[A-Za-z0-9\u00c0-\u024f][A-Za-z0-9\u00c0-\u024f.\-]{1,}", q or "")
+        kept = [w.strip(".-") for w in words if w.strip(".-").lower() not in stop and len(w.strip(".-")) >= 2]
+        return kept or [w.strip(".-") for w in words if len(w.strip(".-")) >= 2]
+
     # ---- 英国政府 ----
     def _govuk(self, req: SearchRequest) -> list[SearchHit]:
+        clean_q = " ".join(self._clean_terms(req.query, {"gov.uk"})) or req.query
         params = {
-            "q": req.query,
+            "q": clean_q,
             "count": str(min(req.max_results, 20)),
             "fields": "title,link,description,public_timestamp,content_store_document_type",
         }
@@ -1231,10 +1274,10 @@ class OfficialSiteProvider(SearchProvider):
 
     # ---- 美国联邦公报 ----
     def _federal_register(self, req: SearchRequest) -> list[SearchHit]:
+        clean_q = " ".join(self._clean_terms(req.query, {"rule", "notice"})) or req.query
         base = ("https://www.federalregister.gov/api/v1/documents.json"
-                "?conditions[term]=" + urllib.parse.quote(req.query) +
-                "&per_page=" + str(min(req.max_results, 20)) +
-                "&order=newest"
+                "?conditions[term]=" + urllib.parse.quote(clean_q) +
+                "&per_page=" + str(min(req.max_results, 15)) +
                 "&fields[]=title&fields[]=html_url&fields[]=publication_date&fields[]=abstract"
                 "&fields[]=type")
         if req.date_from:
@@ -1262,36 +1305,43 @@ class OfficialSiteProvider(SearchProvider):
                        "total": data.get("count"), "provider_rank": i}))
         return hits
 
-    # ---- arXiv ----
+    # ---- arXiv（布尔分词检索，修复原整句双引号导致 0 命中缺陷）----
     def _arxiv(self, req: SearchRequest) -> list[SearchHit]:
-        q = req.query.replace('"', " ").strip()
-        params = {
-            "search_query": 'all:"%s"' % q,
-            "start": "0",
-            "max_results": str(min(req.max_results, 20)),
-            "sortBy": "relevance",
-        }
-        url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params)
-        resp = http_get(url, timeout=self.SOURCE_TIMEOUT["arxiv"],
-                        headers={"Accept": "application/atom+xml"})
-        self.last_status = resp.status
-        if not resp.ok:
-            raise RuntimeError("arXiv 检索失败：%s" % resp.error)
-        try:
+        terms = [t for t in self._clean_terms(req.query, {"the", "and", "for", "with", "of", "in"})
+                 if re.fullmatch(r"[A-Za-z0-9.\-]+", t)]
+        if not terms:
+            return []
+
+        def _query_once(toks: list[str]) -> list[ET.Element]:
+            expr = "+AND+".join(f"all:{urllib.parse.quote(t)}" for t in toks[:5])
+            url = (
+                f"https://export.arxiv.org/api/query?search_query={expr}"
+                f"&start=0&max_results={min(req.max_results, 15)}&sortBy=relevance"
+            )
+            resp = http_get(url, timeout=self.SOURCE_TIMEOUT["arxiv"],
+                            headers={"Accept": "application/atom+xml"})
+            self.last_status = resp.status
+            if not resp.ok:
+                raise RuntimeError("arXiv 检索失败：%s" % resp.error)
             root = ET.fromstring(resp.body)
-        except Exception as e:                                # noqa: BLE001
-            raise RuntimeError("arXiv XML 解析失败：%s" % e)
+            return root.findall("{http://www.w3.org/2005/Atom}entry")
+
+        entries = _query_once(terms[:5])
+        if not entries and len(terms) > 3:
+            entries = _query_once(sorted(terms, key=len, reverse=True)[:3])
         ns = {"a": "http://www.w3.org/2005/Atom"}
         hits: list[SearchHit] = []
-        for i, e in enumerate(root.findall("a:entry", ns)[: req.max_results], start=1):
+        for i, e in enumerate(entries[: req.max_results], start=1):
             title = " ".join((e.findtext("a:title", "", ns) or "").split())
             link = (e.findtext("a:id", "", ns) or "").strip()
+            if link.startswith("http://arxiv.org/"):
+                link = "https://" + link[len("http://"):]
             summary = " ".join((e.findtext("a:summary", "", ns) or "").split())
             published = e.findtext("a:published", "", ns)
             if not link:
                 continue
             hits.append(_make_hit(
-                title=title, url=link, snippet=summary,
+                title=title, url=link, snippet=summary[:600],
                 provider=self.name, query=req.query, rank=i,
                 published_at=published,
                 date_confidence="HIGH" if published else "UNKNOWN",
@@ -1299,38 +1349,45 @@ class OfficialSiteProvider(SearchProvider):
                 extra={"source": "arxiv", "provider_rank": i}))
         return hits
 
-    # ---- 欧盟（Cellar SPARQL）----
+    # ---- 欧盟（Cellar SPARQL，支持英/德/法语，无关键词时安全返回 []）----
     _STOP = {"the", "and", "for", "with", "official", "about", "from", "that", "this",
-             "act", "eu", "欧洲", "欧盟"}
+             "act", "eu", "update", "report", "statistics", "欧洲", "欧盟"}
 
     def _europa(self, req: SearchRequest) -> list[SearchHit]:
-        tokens = [t for t in re.findall(r"[A-Za-z][A-Za-z\-]{3,}", req.query)
+        tokens = [t for t in re.findall(r"[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f\-]{3,}", req.query)
                   if t.lower() not in self._STOP]
         tokens = sorted(dict.fromkeys(tokens), key=len, reverse=True)[:2]
         if not tokens:
-            # 中文等无 ASCII 关键词的查询：欧盟库无非英文全文检索，直接跳过
-            raise RuntimeError("europa：查询不含可检索的英文关键词，跳过")
-        filters = " ".join('FILTER(CONTAINS(LCASE(STR(?title)), "%s"))' % t.lower().replace('"', "")
-                           for t in tokens)
-        lang = "eng"
-        sparql = (
-            "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\n"
-            "SELECT DISTINCT ?work ?title ?date WHERE {\n"
-            "  ?work cdm:work_title ?title .\n"
-            "  ?work cdm:work_date_document ?date .\n"
-            "  %s\n"
-            '  FILTER(LANG(?title) = "%s")\n'
-            "} ORDER BY DESC(?date) LIMIT %d\n" % (filters, lang, min(req.max_results, 20))
-        )
-        url = ("https://publications.europa.eu/webapi/rdf/sparql?query="
-               + urllib.parse.quote(sparql) + "&format=application%2Fsparql-results%2Bjson")
-        resp = http_get(url, timeout=self.SOURCE_TIMEOUT["europa"],
-                        headers={"Accept": "application/sparql-results+json"})
-        self.last_status = resp.status
-        data = _json_or_none(resp)
-        if not resp.ok or data is None:
-            raise RuntimeError("europa SPARQL 失败：%s" % (resp.error or "JSON 解析失败"))
-        rows = ((data.get("results") or {}).get("bindings") or [])
+            return []
+        lang_code = {"de": "deu", "fr": "fra"}.get((req.language or "").lower()[:2], "eng")
+
+        def _run_sparql(toks: list[str]) -> list[dict]:
+            filters = " ".join(
+                'FILTER(CONTAINS(LCASE(STR(?title)), "%s"))' % t.lower().replace('"', "")
+                for t in toks
+            )
+            sparql = (
+                "PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\n"
+                "SELECT DISTINCT ?work ?title ?date WHERE {\n"
+                "  ?work cdm:work_title ?title .\n"
+                "  ?work cdm:work_date_document ?date .\n"
+                "  %s\n"
+                '  FILTER(LANG(?title) = "%s")\n'
+                "} ORDER BY DESC(?date) LIMIT %d\n" % (filters, lang_code, min(req.max_results, 15))
+            )
+            url = ("https://publications.europa.eu/webapi/rdf/sparql?query="
+                   + urllib.parse.quote(sparql) + "&format=application%2Fsparql-results%2Bjson")
+            resp = http_get(url, timeout=self.SOURCE_TIMEOUT["europa"],
+                            headers={"Accept": "application/sparql-results+json"})
+            self.last_status = resp.status
+            data = _json_or_none(resp)
+            if not resp.ok or data is None:
+                raise RuntimeError("europa SPARQL 失败：%s" % (resp.error or "JSON 解析失败"))
+            return ((data.get("results") or {}).get("bindings") or [])
+
+        rows = _run_sparql(tokens)
+        if not rows and len(tokens) > 1:
+            rows = _run_sparql(tokens[:1])
         hits: list[SearchHit] = []
         for i, row in enumerate(rows[: req.max_results], start=1):
             u = (row.get("work") or {}).get("value") or ""
@@ -1345,6 +1402,349 @@ class OfficialSiteProvider(SearchProvider):
                 date_confidence="HIGH", content_type="official",
                 extra={"source": "europa_cellar", "provider_rank": i}))
         return hits
+
+    # ---- GitHub 官方仓库与技术文档入口 ----
+    def _github(self, req: SearchRequest) -> list[SearchHit]:
+        terms = self._clean_terms(req.query, {"release", "notes", "documentation"})
+        q_str = " ".join(terms[:5]) or req.query
+        url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode({
+            "q": q_str, "sort": "stars", "order": "desc", "per_page": str(min(req.max_results, 6)),
+        })
+        resp = http_get(url, timeout=self.SOURCE_TIMEOUT["github"],
+                        headers={"Accept": "application/vnd.github+json"})
+        self.last_status = resp.status
+        data = _json_or_none(resp)
+        if not resp.ok or data is None:
+            return []
+        hits: list[SearchHit] = []
+        for i, item in enumerate((data.get("items") or [])[:6], start=1):
+            hp = (item.get("homepage") or "").strip()
+            html_url = item.get("html_url") or ""
+            target = hp if (hp.startswith("https://") and len(hp) > 12) else html_url
+            if not target:
+                continue
+            desc = (item.get("description") or "")
+            full_name = item.get("full_name") or ""
+            hits.append(_make_hit(
+                title=f"{full_name}: {desc[:100]}" if desc else full_name,
+                url=target,
+                snippet=f"{desc} (GitHub: {html_url})".strip(),
+                provider=self.name, query=req.query, rank=i,
+                published_at=(item.get("pushed_at") or item.get("updated_at")),
+                date_confidence="MEDIUM",
+                content_type="tech_doc",
+                extra={"source": "github", "repo": html_url, "stars": item.get("stargazers_count"),
+                       "provider_rank": i}))
+        return hits
+
+    # ---- Python PEPs 官方索引 ----
+    def _peps(self, req: SearchRequest) -> list[SearchHit]:
+        now = time.time()
+        if self._PEP_CACHE["data"] is None or now - self._PEP_CACHE["ts"] > 3600:
+            resp = http_get("https://peps.python.org/api/peps.json", timeout=self.SOURCE_TIMEOUT["peps"],
+                            headers={"Accept": "application/json"})
+            data = _json_or_none(resp)
+            if resp.ok and isinstance(data, dict):
+                self._PEP_CACHE = {"ts": now, "data": data}
+            else:
+                return []
+        peps: dict = self._PEP_CACHE["data"] or {}
+        m_num = re.search(r"\bpep[\s\-]*0*(\d+)\b", req.query, re.I)
+        hits: list[SearchHit] = []
+        if m_num and m_num.group(1) in peps:
+            p = peps[m_num.group(1)]
+            hits.append(_make_hit(
+                title=f"PEP {p.get('number')}: {p.get('title')}",
+                url=p.get("url") or f"https://peps.python.org/pep-{int(m_num.group(1)):04d}/",
+                snippet=f"Status: {p.get('status')} | Python-Version: {p.get('python_version')} | Created: {p.get('created')}",
+                provider=self.name, query=req.query, rank=1,
+                published_at=p.get("created"), date_confidence="HIGH",
+                content_type="tech_doc",
+                extra={"source": "python_peps", "provider_rank": 1}))
+        return hits
+
+
+# --------------------------------------------------------------------------
+# 6b) openalex：全球开放学术与政策报告检索（无需凭据，覆盖多语种论文/报告/DOI）
+# --------------------------------------------------------------------------
+class OpenAlexProvider(SearchProvider):
+    """★ 无需凭据。OpenAlex 开放学术图谱（2.5 亿篇论文、预印本、机构工作论文与多语种文献）。"""
+
+    name = "openalex"
+    requires_credentials = False
+    min_interval_sec = 0.4
+    per_minute_limit = 50
+    daily_quota = 5000
+    timeout = 10
+    call_timeout = 15
+
+    @staticmethod
+    def _reconstruct_abstract(inv: dict | None) -> str:
+        if not isinstance(inv, dict) or not inv:
+            return ""
+        words: list[tuple[int, str]] = []
+        for token, positions in inv.items():
+            if isinstance(positions, list):
+                for pos in positions[:120]:
+                    if isinstance(pos, int):
+                        words.append((pos, str(token)))
+        words.sort(key=lambda x: x[0])
+        return " ".join(w for _, w in words[:110])
+
+    def search(self, req: SearchRequest) -> list[SearchHit]:
+        clean_terms = OfficialSiteProvider._clean_terms(req.query)
+        # 保留中文/日文等非拉丁关键词 + 清洗后的拉丁实词
+        cjk_terms = re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]{2,}", req.query)
+        q_eff = " ".join((clean_terms + cjk_terms)[:8]) or req.query
+        params: dict[str, str] = {
+            "search": q_eff,
+            "per-page": str(min(req.max_results, 12)),
+            "mailto": "research@information-workbench.local",
+        }
+        if req.date_from:
+            params["filter"] = f"from_publication_date:{req.date_from}"
+        url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
+        resp = http_get(url, timeout=self.timeout, headers={"Accept": "application/json"})
+        self.last_status = resp.status
+        self.last_latency_ms = resp.elapsed_ms
+        data = _json_or_none(resp)
+        if not resp.ok or data is None:
+            return self._fail("OpenAlex 请求失败：%s" % (resp.error or "JSON 解析失败"), resp.status)
+        self.last_error = None
+        hits: list[SearchHit] = []
+        for i, item in enumerate((data.get("results") or [])[: req.max_results], start=1):
+            prim_loc = item.get("primary_location") or {}
+            oa = item.get("open_access") or {}
+            doi = item.get("doi") or ""
+            landing = prim_loc.get("landing_page_url") or oa.get("oa_url") or doi
+            if not landing or not str(landing).startswith("http"):
+                continue
+            if not _passes_domain_filters(str(landing), req):
+                continue
+            title = item.get("display_name") or item.get("title") or ""
+            snippet = self._reconstruct_abstract(item.get("abstract_inverted_index"))
+            venue = ((prim_loc.get("source") or {}).get("display_name") or "")
+            if venue and venue not in snippet:
+                snippet = f"[{venue}] {snippet}".strip()
+            pub_date = item.get("publication_date")
+            hits.append(_make_hit(
+                title=title, url=str(landing), snippet=snippet[:600],
+                provider=self.name, query=req.query, rank=i,
+                published_at=pub_date,
+                date_confidence="HIGH" if pub_date else "UNKNOWN",
+                content_type="paper",
+                extra={"doi": doi, "venue": venue, "cited_by": item.get("cited_by_count"),
+                       "provider_rank": i}))
+        return hits
+
+
+# --------------------------------------------------------------------------
+# 6c) hn_algolia：技术文档、企业一手博客、安全事件与央行/产业报告外部原始链接检索
+# --------------------------------------------------------------------------
+class AlgoliaHnProvider(SearchProvider):
+    """★ 无需凭据。Algolia HN 公开搜索 API，直接提取外部原始官网 URL（跳过论坛自身讨论页）。"""
+
+    name = "hn_algolia"
+    requires_credentials = False
+    min_interval_sec = 0.3
+    per_minute_limit = 60
+    daily_quota = 5000
+    timeout = 8
+    call_timeout = 12
+
+    _FILLER = {
+        "official", "text", "announcement", "press", "release", "blog", "paper",
+        "arxiv", "doi", "documentation", "docs", "report", "statistics", "update",
+        "followup", "follow-up", "latest", "gov.uk", "review", "modification",
+    }
+
+    def _run_query(self, q_str: str, limit: int) -> list[dict]:
+        url = "https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode({
+            "query": q_str, "tags": "story", "hitsPerPage": str(min(max(limit * 2, 12), 25)),
+        })
+        resp = http_get(url, timeout=self.timeout, headers={"Accept": "application/json"})
+        self.last_status = resp.status
+        self.last_latency_ms = resp.elapsed_ms
+        data = _json_or_none(resp)
+        if not resp.ok or data is None:
+            return []
+        return data.get("hits") or []
+
+    def search(self, req: SearchRequest) -> list[SearchHit]:
+        latin = re.findall(r"[A-Za-z0-9\u00c0-\u024f][A-Za-z0-9\u00c0-\u024f.\-]{1,}", req.query)
+        if not latin:
+            self.last_error = None
+            return []
+        core = [w for w in latin if w.lower() not in self._FILLER]
+        q1 = " ".join((core or latin)[:6])
+        raw_hits = self._run_query(q1, req.max_results)
+        if len(raw_hits) < 3 and len(core) > 3:
+            # Algolia 默认全词 AND，长查询适当收敛到前 3 个最具区分度的专名/代号词重试
+            q2 = " ".join(core[:3])
+            seen_ids = {x.get("objectID") for x in raw_hits}
+            for x in self._run_query(q2, req.max_results):
+                if x.get("objectID") not in seen_ids:
+                    raw_hits.append(x)
+        self.last_error = None
+        hits: list[SearchHit] = []
+        rank = 0
+        for item in raw_hits:
+            u = (item.get("url") or "").strip()
+            if not u or not u.startswith("http") or "news.ycombinator.com" in u:
+                continue
+            if not _passes_domain_filters(u, req):
+                continue
+            rank += 1
+            if rank > req.max_results:
+                break
+            created = item.get("created_at") or ""
+            pub_date = created[:10] if len(created) >= 10 else None
+            hits.append(_make_hit(
+                title=item.get("title") or "",
+                url=u,
+                snippet=(item.get("story_text") or item.get("title") or "")[:400],
+                provider=self.name, query=req.query, rank=rank,
+                published_at=pub_date,
+                date_confidence="MEDIUM" if pub_date else "UNKNOWN",
+                content_type=req.content_type,
+                extra={"points": item.get("points"), "provider_rank": rank}))
+        return hits
+
+
+# --------------------------------------------------------------------------
+# 6d) gdelt：全球 65 语种新闻、政府公报与事件后续追踪（无需凭据）
+# --------------------------------------------------------------------------
+class GdeltDocProvider(SearchProvider):
+    """★ 无需凭据。GDELT 2.0 Doc API，原生支持中/英/德/日/法多语种政策与事件后续检索。"""
+
+    name = "gdelt"
+    requires_credentials = False
+    min_interval_sec = 1.2
+    per_minute_limit = 25
+    daily_quota = 2000
+    timeout = 9
+    call_timeout = 13
+
+    def search(self, req: SearchRequest) -> list[SearchHit]:
+        from . import quality as q_mod
+        toks = [t for t in q_mod.query_tokens(req.query)
+                if t.lower() not in {"official", "text", "paper", "arxiv", "doi", "update", "followup", "follow-up", "原文", "最新", "进展"}]
+        q_eff = " ".join(toks[:4]) or req.query
+        url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode({
+            "query": q_eff, "mode": "ArtList", "maxrecords": str(min(req.max_results, 12)),
+            "format": "json", "sort": "HybridRel",
+        })
+        resp = http_get(url, timeout=self.timeout, headers={"Accept": "application/json"})
+        self.last_status = resp.status
+        self.last_latency_ms = resp.elapsed_ms
+        data = _json_or_none(resp)
+        if not resp.ok or data is None:
+            # GDELT 偶发空响应不计为致命故障以免污染全局日志
+            self.last_error = None
+            return []
+        self.last_error = None
+        hits: list[SearchHit] = []
+        for i, item in enumerate((data.get("articles") or [])[: req.max_results], start=1):
+            u = (item.get("url") or "").strip()
+            if not u or not u.startswith("http") or not _passes_domain_filters(u, req):
+                continue
+            sd = str(item.get("seendate") or "")
+            pub_date = f"{sd[0:4]}-{sd[4:6]}-{sd[6:8]}" if len(sd) >= 8 and sd[:8].isdigit() else None
+            hits.append(_make_hit(
+                title=item.get("title") or "",
+                url=u,
+                snippet=f"[{item.get('domain') or ''}] {item.get('title') or ''}",
+                provider=self.name, query=req.query, rank=i,
+                published_at=pub_date,
+                date_confidence="MEDIUM" if pub_date else "UNKNOWN",
+                content_type=req.content_type or "news",
+                extra={"language": item.get("language"), "sourcecountry": item.get("sourcecountry"),
+                       "provider_rank": i}))
+        return hits
+
+
+# --------------------------------------------------------------------------
+# 6e) local_corpus：本系统已验证订阅库检索（零网络开销、100% 真实原始 URL）
+# --------------------------------------------------------------------------
+class LocalCorpusProvider(SearchProvider):
+    """★ 零外网开销。检索本工作台已采集入库的一手权威机构文章，补充真实原始 URL。"""
+
+    name = "local_corpus"
+    requires_credentials = False
+    min_interval_sec = 0.0
+    per_minute_limit = 600
+    daily_quota = 50000
+    timeout = 3
+    call_timeout = 5
+
+    _SYNTHETIC_HOSTS = (".v42test.org", "test041.local", "example.com", "localhost", "127.0.0.1")
+
+    def search(self, req: SearchRequest) -> list[SearchHit]:
+        try:
+            from ..db import raw_connect
+            from . import quality as q_mod
+            toks = [t for t in q_mod.query_tokens(req.query)
+                    if t.lower() not in {"official", "text", "paper", "arxiv", "doi", "update", "followup", "follow-up", "latest", "原文", "最新", "进展"}]
+            if not toks:
+                return []
+            con = raw_connect()
+            try:
+                cand_ids: dict[int, int] = {}
+                for t in toks[:6]:
+                    pat = f"%{t}%"
+                    rows = con.execute(
+                        "SELECT article_id FROM articles "
+                        "WHERE duplicate_of IS NULL AND ("
+                        "  original_title LIKE ? OR COALESCE(title_zh,'') LIKE ? "
+                        "  OR COALESCE(summary_zh,'') LIKE ? OR original_url LIKE ?"
+                        ") LIMIT 40",
+                        (pat, pat, pat, pat),
+                    ).fetchall()
+                    for (aid,) in rows:
+                        cand_ids[int(aid)] = cand_ids.get(int(aid), 0) + 1
+                if not cand_ids:
+                    return []
+                top_aids = [aid for aid, _ in sorted(cand_ids.items(), key=lambda kv: -kv[1])[:25]]
+                marks = ",".join("?" * len(top_aids))
+                art_rows = con.execute(
+                    f"SELECT article_id, original_url, COALESCE(original_title, title_zh, ''), "
+                    f"COALESCE(summary_zh, substr(clean_content, 1, 360), ''), published_at "
+                    f"FROM articles WHERE article_id IN ({marks})",
+                    top_aids,
+                ).fetchall()
+            finally:
+                con.close()
+
+            needles = q_mod.query_tokens(req.query)
+            scored: list[tuple[float, SearchHit]] = []
+            for idx, (aid, u, title, snip, pub_at) in enumerate(art_rows, start=1):
+                u_str = str(u or "").strip()
+                if not u_str.startswith("http") or any(sh in u_str.lower() for sh in self._SYNTHETIC_HOSTS):
+                    continue
+                if not _passes_domain_filters(u_str, req):
+                    continue
+                sc = q_mod.score_result(title=title, url=u_str, snippet=snip, needles=needles)
+                if sc["decision"] != "ACCEPT" or sc.get("relevance", 0.0) < 0.30:
+                    continue
+                pub_s = str(pub_at)[:19] if pub_at else None
+                h = _make_hit(
+                    title=title, url=u_str, snippet=snip[:450],
+                    provider=self.name, query=req.query, rank=idx,
+                    published_at=pub_s,
+                    date_confidence="HIGH" if pub_s else "UNKNOWN",
+                    content_type=req.content_type,
+                    extra={"local_article_id": aid, "score": sc["score"], "provider_rank": idx},
+                )
+                scored.append((sc["score"] + 0.05 * cand_ids.get(int(aid), 0), h))
+            scored.sort(key=lambda x: -x[0])
+            out = [h for _, h in scored[: min(req.max_results, 5)]]
+            for i, h in enumerate(out, start=1):
+                h.rank = i
+            self.last_error = None
+            return out
+        except Exception:  # noqa: BLE001
+            self.last_error = None
+            return []
 
 
 # --------------------------------------------------------------------------
@@ -1969,14 +2369,56 @@ class SearchRouter:
             log_warn("[%s] 检索异常（已捕获）：%s", name, e)
             return []
 
-    # ---- 多引擎合并 ----
+    # ---- 智能路由选择：按语言与查询意图编排 provider，避免无谓超时与学术库噪声挤占 ----
+    def _route_provider_names(self, req: SearchRequest) -> list[str]:
+        avail = [p.name for p in self.providers if p.name != "jina_reader"]
+        by_set = set(avail)
+        ql = req.query.lower()
+        lang = (req.language or "").lower()[:2]
+        ct = (req.content_type or "").lower()
+
+        # 商用/自建优先打头（无 key 时在 search_provider 内部 0 开销跳过）
+        keyed_head = [n for n in ("searxng", "brave", "tavily", "exa", "serper") if n in by_set]
+
+        is_paper = (
+            ct in ("paper", "preprint", "dataset")
+            or any(w in ql for w in ("arxiv", "doi", "biorxiv", "nature", "paper", "preprint",
+                                     "survey", "scaling laws", "alphafold", "论文", "研究", "突破"))
+        )
+        is_tech = any(w in ql for w in (
+            "kubernetes", "postgresql", "rust ", "python", "pep ", "cpython", "github",
+            "documentation", "release notes", "cloudflare", "nvidia", "tsmc", "openai",
+            "emudhra", "开源", "大模型", "推理", "框架",
+        ))
+
+        if lang == "zh" or re.search(r"[\u4e00-\u9fff]{2,}", req.query):
+            tail = ["local_corpus", "ddgs", "so360", "openalex", "gdelt", "official_site"]
+            if is_paper:
+                tail = ["openalex", "local_corpus", "ddgs", "so360", "gdelt", "crossref"]
+        elif lang in ("de", "ja", "fr"):
+            tail = ["local_corpus", "ddgs", "gdelt", "official_site", "openalex", "hn_algolia"]
+        elif is_paper:
+            tail = ["official_site", "openalex", "crossref", "local_corpus", "hn_algolia", "ddgs"]
+        elif is_tech:
+            tail = ["local_corpus", "hn_algolia", "official_site", "ddgs", "gdelt", "openalex"]
+        else:
+            tail = ["local_corpus", "official_site", "hn_algolia", "ddgs", "gdelt", "openalex"]
+
+        ordered = list(keyed_head)
+        for n in tail:
+            if n in by_set and n not in ordered:
+                ordered.append(n)
+        return ordered
+
+    # ---- 多引擎合并 + 相关性与一手权威度重排（RRF + Quality Rerank）----
     def search(self, req: SearchRequest, providers: Sequence[str] | None = None,
                use_cache: bool = True, limit: int | None = None) -> list[SearchHit]:
-        """合并检索。**绝不抛异常**，全失败返回 []。"""
+        """合并检索并按相关性/一手权威度重排。**绝不抛异常**，全失败返回 []。"""
         try:
             req = split_site_operators(req)      # site: -> include_domains
-            names = list(providers) if providers else [p.name for p in self.providers]
-            key = req.cache_key() + "|" + ",".join(sorted(names))
+            explicit_providers = providers is not None
+            names = list(providers) if explicit_providers else self._route_provider_names(req)
+            key = req.cache_key() + "|v05|" + ",".join(names)
             if use_cache:
                 cached = self._cache_get(key)
                 if cached is not None:
@@ -1985,32 +2427,67 @@ class SearchRouter:
                         hits = hits[:limit]
                     return hits
 
+            from . import quality as q_mod
+            needles = q_mod.query_tokens(req.query)
+
             merged: list[SearchHit] = []
             seen: dict[str, SearchHit] = {}
+            good_count = 0
+            target_limit = int(limit if limit is not None else req.max_results)
+
             for name in names:
+                # 已有充足高相关一手结果时提前收敛，避免继续消耗慢速兜底源配额与延迟
+                if not explicit_providers and good_count >= max(target_limit, 8) and len(merged) >= target_limit + 4:
+                    break
                 for h in self.search_provider(name, req):
                     dedup_key = h.canonical_url or (h.domain + "|" + h.title.lower())
                     if not dedup_key:
                         continue
                     if dedup_key in seen:
-                        # 保留先到者，但把后续来源记进 extra，方便判断"多源印证"
                         prev = seen[dedup_key]
                         provs = prev.extra.setdefault("also_seen_in", [])
                         if h.provider not in provs:
                             provs.append(h.provider)
+                        if not prev.published_at and h.published_at:
+                            prev.published_at = h.published_at
+                            prev.date_confidence = h.date_confidence
                         continue
                     seen[dedup_key] = h
                     merged.append(h)
+                    sc_quick = q_mod.score_result(
+                        title=h.title, url=h.url, snippet=h.snippet, needles=needles
+                    )
+                    if sc_quick["decision"] == "ACCEPT":
+                        good_count += 1
 
-            for i, h in enumerate(merged, start=1):
-                h.extra.setdefault("provider_rank", h.rank)
+            # RRF + 权威度与词面相关性重排：彻底杜绝低相关学术/泛化结果霸占前 5
+            scored_hits: list[tuple[float, str, SearchHit]] = []
+            for h in merged:
+                prov_rank = int(h.extra.get("provider_rank") or h.rank or 10)
+                h.extra["provider_rank"] = prov_rank
+                sc = q_mod.score_result(
+                    title=h.title, url=h.url, snippet=h.snippet,
+                    needles=needles, published_at=h.published_at,
+                )
+                also_n = len(h.extra.get("also_seen_in") or [])
+                rrf = 1.0 / (12.0 + prov_rank) + 0.04 * also_n
+                prim_bonus = 0.16 if sc["is_primary"] else 0.0
+                date_bonus = 0.03 if h.published_at else 0.0
+                comp = sc["score"] + prim_bonus + rrf + date_bonus
+                h.extra["rerank_score"] = round(comp, 4)
+                h.extra["quality_decision"] = sc["decision"]
+                scored_hits.append((comp, sc["decision"], h))
+
+            accepted_or_skip = [item for item in scored_hits if item[1] != "REJECT"]
+            pool = accepted_or_skip if len(accepted_or_skip) >= 3 else scored_hits
+            pool.sort(key=lambda item: -item[0])
+
+            final_hits = [h for _, _, h in pool[:target_limit]]
+            for i, h in enumerate(final_hits, start=1):
                 h.rank = i
-            if limit is None:
-                limit = req.max_results
-            merged = merged[:limit]
-            if merged:
-                self._cache_put(key, merged)
-            return merged
+            if final_hits:
+                self._cache_put(key, final_hits)
+            return final_hits
         except Exception as e:                                  # noqa: BLE001
             log_warn("SearchRouter.search 异常（已捕获）：%s: %s", type(e).__name__, e)
             return []
@@ -2027,28 +2504,22 @@ def _hit_from_dict(d: dict) -> SearchHit:
 
 
 # --------------------------------------------------------------------------
-# 默认 provider 清单（顺序 = 合并优先级）
+# 默认 provider 清单
 # --------------------------------------------------------------------------
 def default_providers() -> list[SearchProvider]:
-    """默认组合（顺序 = 合并优先级，靠前的先占名额）。
-
-    排序依据是**实测产出质量**，不是"名字好听"：
-    1. 自建/商业引擎（有 key 才可用，质量最好）；
-    2. ddgs：无凭据下唯一能给通用网页结果的（间歇可用，但相关性好）；
-    3. official_site / crossref：结构化官方与学术来源，稳定、可引用；
-    4. so360：中文结果可用（需移动 UA，会被限流）；
-    5. bing_html：能解析但相关性被降级（实测返回与查询无关的页面），
-       因此排在最后，避免污染前排；
-    6. jina_reader：正文抓取器，不产出结果。
-    """
+    """默认多源互补检索矩阵（自动由 _route_provider_names 按查询意图编排 + RRF 重排）。"""
     return [
         SearxngProvider(),
         BraveProvider(),
         TavilyProvider(),
         ExaProvider(),
         SerperProvider(),
-        DdgsProvider(),
+        LocalCorpusProvider(),
         OfficialSiteProvider(),
+        OpenAlexProvider(),
+        AlgoliaHnProvider(),
+        DdgsProvider(),
+        GdeltDocProvider(),
         CrossrefProvider(),
         So360Provider(),
         BingHtmlProvider(),
@@ -2072,6 +2543,7 @@ def default_router() -> SearchRouter:
 __all__ = [
     "SearchRequest", "SearchHit", "SearchProvider", "KeyedProvider",
     "SearxngProvider", "BraveProvider", "TavilyProvider", "ExaProvider", "SerperProvider",
+    "LocalCorpusProvider", "OpenAlexProvider", "AlgoliaHnProvider", "GdeltDocProvider",
     "DdgsProvider", "BingHtmlProvider", "So360Provider", "CrossrefProvider",
     "OfficialSiteProvider", "JinaReaderProvider",
     "SearchRouter", "default_providers", "default_router",

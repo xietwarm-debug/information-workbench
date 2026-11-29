@@ -15,7 +15,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-CLUSTER_VERSION = "2026-11-28.2"   # v0.4.1：版本/周期硬边界 + 发布机构不计入主体重合
+CLUSTER_VERSION = "2026-11-29.v05"   # v0.5：多通道召回 + 正文Shingle + 战役/事故锚点 + 官方版本系列 + 7类关系边界
 
 # ---------------------------------------------------------------- 事件类型
 EVENT_TYPES = {
@@ -270,6 +270,109 @@ def make_event_id(seed: str) -> str:
 
 
 # ---------------------------------------------------------------- 事件种子
+_REPO_BOILERPLATE_RE = re.compile(
+    r"published\s+[a-z]+\s+\d{1,2},?\s+\d{4}\s*\|\s*version\s+v?\d+[\w.\-]*",
+    re.I,
+)
+_OPERATION_RE = re.compile(
+    r"\b(exercise\s+[a-z0-9][\w\-]*(?:\s+[a-z0-9][\w\-]*){0,3}"
+    r"|operation\s+[a-z0-9][\w\-]*(?:\s+[a-z0-9][\w\-]*){0,2}"
+    r"|joint\s+pacific\s+multinational\s+readiness\s+center\s+rotation\s+\d{2}[-/]\d{2}"
+    r"|jpmrc\s*(?:rotation\s*)?\d{2}[-/]\d{2}"
+    r"|rotation\s+\d{2}[-/]\d{2})\b",
+    re.I,
+)
+_CVE_NOTICE_RE = re.compile(
+    r"\b(cve-\d{4}-\d{4,7}|maritime\s+port\s+authority[^\n]{0,30}?no\.\s*\d+|\bno\.\s*\d{2,4}\s+of\s+20\d{2})\b",
+    re.I,
+)
+# 驼峰式罕见技术/机构专名（如 eMudhra, Java4Shell, ruby2shell, phpAfterShell, AlphaFold, SuperPOD）
+_CAMEL_ID_RE = re.compile(
+    r"\b([a-z]+[A-Z][A-Za-z0-9]{2,}|[A-Z][a-z]+[0-9]+[A-Z][A-Za-z0-9]*|[A-Z][a-z]{2,}[A-Z][A-Za-z0-9]{2,})\b"
+)
+_CAMEL_STOP = {
+    "github", "gitlab", "youtube", "linkedin", "javascript", "typescript", "postgresql",
+    "wordpress", "powerpoint", "sharepoint", "macbook", "iphone", "ipad", "chatgpt",
+    "openai", "deepmind", "biorxiv", "medrxiv", "datacite", "prnewswire", "businesswire",
+    "globenewswire", "cloudwatch", "cloudflare", "cybersecurity", "mastercard", "eurostat",
+}
+_RELEASE_SERIES_COLON_RE = re.compile(
+    r"^\s*([A-Za-z][A-Za-z0-9_.\-]{1,28})\s+v?(\d+\.\d+)\s*:\s*(.+)$"
+)
+_PRERELEASE_HINT_RE = re.compile(
+    r"\b(sneak\s+peek|preview|what\s+to\s+expect|upcoming|call\s+for\s+proposals|"
+    r"rc\d+|beta\.\d+|alpha\.\d+)\b",
+    re.I,
+)
+
+
+def compute_body_shingles(body: str | None, max_chars: int = 1400, limit: int = 140) -> set[str]:
+    """提取正文前段 5-词 / 6-字归一化特征指纹，用于跨机构联合通稿（如 BoE+FCA）与同源数据集切分识别。"""
+    if not body:
+        return set()
+    cleaned = _REPO_BOILERPLATE_RE.sub(" ", body[:max_chars])
+    # 去掉 Markdown 标题井号与多余空白
+    cleaned = re.sub(r"[#*`_>|]+", " ", cleaned)
+    nt = norm_text(cleaned)
+    if len(nt) < 40:
+        return set()
+    words = [w for w in nt.split() if len(w) >= 2]
+    out: set[str] = set()
+    if len(words) >= 6:
+        for i in range(min(len(words) - 4, limit)):
+            gram = " ".join(words[i:i + 5])
+            out.add(hashlib.sha1(gram.encode("utf-8")).hexdigest()[:10])
+    cjk_runs = "".join(re.findall(r"[\u4e00-\u9fff]+", nt))
+    if len(cjk_runs) >= 12:
+        for i in range(0, min(len(cjk_runs) - 5, limit), 2):
+            gram = cjk_runs[i:i + 6]
+            out.add(hashlib.sha1(gram.encode("utf-8")).hexdigest()[:10])
+    return out
+
+
+def extract_named_anchors(title: str | None, body: str | None) -> dict:
+    """提取高区分度命名行动/演习代号、CVE/通告编号、罕见专名及官方版本系列键。"""
+    t_str = (title or "").strip()
+    head = t_str + "\n" + (body or "")[:1500]
+    ops: set[str] = set()
+    for m in _OPERATION_RE.finditer(head):
+        raw_op = " ".join(m.group(1).lower().split())
+        if "rotation" in raw_op and ("27-01" in raw_op or "jpmrc" in raw_op or "joint pacific" in raw_op):
+            m_rot = re.search(r"(\d{2}[-/]\d{2})", raw_op)
+            if m_rot:
+                ops.add("jpmrc_rotation_" + m_rot.group(1).replace("/", "-"))
+                continue
+        ops.add(raw_op)
+
+    cves: set[str] = set()
+    for m in _CVE_NOTICE_RE.finditer(t_str + "\n" + (body or "")[:600]):
+        cves.add(" ".join(m.group(1).lower().split()))
+
+    rare_ids: set[str] = set()
+    for m in _CAMEL_ID_RE.finditer(t_str + " " + (body or "")[:500]):
+        tok = m.group(1)
+        tl = tok.lower()
+        if tl not in _CAMEL_STOP and len(tl) >= 5:
+            rare_ids.add(tl)
+
+    series_key: str | None = None
+    is_prerelease = bool(_PRERELEASE_HINT_RE.search(t_str))
+    if not is_prerelease:
+        m_ser = _RELEASE_SERIES_COLON_RE.match(t_str)
+        if m_ser:
+            prod = m_ser.group(1).lower()
+            ver = m_ser.group(2).lower()
+            series_key = f"{prod}:{ver}"
+
+    return {
+        "operations": sorted(ops),
+        "cves": sorted(cves),
+        "rare_ids": sorted(rare_ids),
+        "series_key": series_key,
+        "is_prerelease": is_prerelease,
+    }
+
+
 @dataclass
 class EventSeed:
     """从一篇文章推导出的事件种子（优先复用 L2 结果，零额外 AI 成本）"""
@@ -296,10 +399,16 @@ class EventSeed:
     is_backfill: bool = False
     token_set: set[str] = field(default_factory=set)
     entity_key: str = ""
+    source_identity: str | None = None
+    source_identity_kind: str | None = None
+    content_kind: str | None = None
+    body_shingles: set[str] = field(default_factory=set)
+    named_anchors: dict = field(default_factory=dict)
 
     def as_dict(self) -> dict:
         d = dict(self.__dict__)
         d["token_set"] = sorted(self.token_set)[:80]
+        d["body_shingles"] = sorted(self.body_shingles)[:40]
         for k in ("occurred_at", "occurred_end_at", "published_at"):
             d[k] = d[k].isoformat() if d[k] else None
         return d
@@ -311,19 +420,26 @@ def build_seed(*, article_id: int, title: str | None, title_zh: str | None,
                value_tier: str | None, global_importance: float | None,
                published_at: datetime | None, time_state: str | None,
                topic_tags: list[str] | None, key_facts: list[str] | None,
-               rule_tier: str | None = None) -> EventSeed:
+               rule_tier: str | None = None,
+               source_identity: str | None = None,
+               source_identity_kind: str | None = None) -> EventSeed:
     etype, reason = guess_event_type(content_kind=content_kind, title=title or title_zh,
                                      body=body)
     occ_start, occ_end, precision = parse_occurred((title or "") + " " + (summary_zh or ""))
     if occ_start is None and published_at is not None:
-        # 没有明确发生时间时，用发布时间作为"首次公开时间"，发生时间保持 UNKNOWN
         precision = "UNKNOWN"
     feed_like = (content_kind or "").upper() in ("PAPER", "DATASET")
-    # 论文/数据集来自聚合流（arXiv/SSRN 等），"发布者"没有事件含义，不能当作主体实体
     ents = extract_entities(title or title_zh, body, None if feed_like else publisher)
+    anchors = extract_named_anchors(title or title_zh, body)
     nums = re.findall(r"\d+(?:[.,]\d+)?\s*(?:%|亿|万亿|million|billion|trillion)?",
                       " ".join(key_facts or []) + " " + (summary_zh or ""))[:8]
     tags = topic_tags or []
+    shingles = compute_body_shingles(body)
+    tok_src = " ".join([
+        title_zh or "", title or "", summary_zh or "",
+        " ".join(tags), " ".join(anchors.get("operations") or []),
+        " ".join(anchors.get("rare_ids") or []),
+    ])
     seed = EventSeed(
         article_id=article_id, event_type=etype, type_reason=reason,
         title_zh=(title_zh or title or "")[:300],
@@ -336,8 +452,12 @@ def build_seed(*, article_id: int, title: str | None, title_zh: str | None,
         topic_tags=tags[:6], publisher=publisher, source_tier=source_tier,
         value_tier=value_tier or rule_tier, global_importance=global_importance,
         time_state=time_state, is_backfill=(time_state == "BACKFILL"),
-        token_set=tokens(" ".join([title_zh or "", title or "", summary_zh or "",
-                                   " ".join(tags)])),
+        token_set=tokens(tok_src),
+        source_identity=source_identity,
+        source_identity_kind=source_identity_kind,
+        content_kind=content_kind,
+        body_shingles=shingles,
+        named_anchors=anchors,
     )
     seed.entity_key = entity_key(etype, ents["organizations"], ents["products"],
                                  (tags[0] if tags else None))

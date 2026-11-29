@@ -192,37 +192,42 @@ DEEP_USER = """对这条信息做深度评估。
   "insufficient": false}}"""
 
 
-# ============================================================ v0.3 事件系统
-EVENT_PROMPT_VERSION = "2026-11-28.1"
+# ============================================================ v0.5 事件系统（7 类关系严格区分）
+EVENT_PROMPT_VERSION = "2026-11-29.v05"
 
 SYSTEM_EVENT_JUDGE = (
-    "你是严谨的事件编辑，负责判断两段信息是否描述'同一个现实事件'。"
-    "宁可判为不同事件，也不要把不同的事凑成一个。"
+    "你是严谨的情报事件总编，负责精确区分 7 种信息关系：同一事件(SAME_EVENT)、同一事件的实质后续进展(EVENT_UPDATE)、"
+    "同一原始材料转载/镜像(DUPLICATE)、相关但独立的事件(RELATED_EVENT)、同产品不同版本/同机构不同活动/同长期主题(SAME_TOPIC_ONLY)、"
+    "无关(UNRELATED)、信息不足(UNCERTAIN)。宁可判为 RELATED_EVENT 或 SAME_TOPIC_ONLY，也绝不错误合并独立事件。"
     + INJECTION_GUARD)
 
-EVENT_JUDGE_USER = """判断【新文章】与【候选事件】的关系。
+EVENT_JUDGE_USER = """判断【新文章】与【候选事件】的精确关系。
 
-判定标准：
-- SAME_EVENT：同一对象、同一行为、同一变化，只是又一次报道（含转载、不同语言报道）。
-- EVENT_UPDATE：同一事件有了**新的实质信息**（新数字、新阶段、官方确认、状态变化、纠正）。
-- RELATED_EVENT：有关联（同一机构/同一主题/后续回应），但应当是**独立事件**。
-- SAME_TOPIC_ONLY：只属于同一主题/领域，事件本身不同。
-- UNRELATED：没有关系。
-- UNCERTAIN：信息不足，无法判断。
-
-特别注意（这些都不是同一事件）：
-- 同一机构的不同事件（发新模型 vs 调价 vs 合作）。
-- 同一产品的不同版本发布。
-- 同类政策的不同地区/不同行业。
-- 同一指标的不同月份/不同季度。
-- 原始事件与它的后续影响。
-- 转载同一新闻稿 ≠ 新进展。
+核心判定准则：
+1. SAME_EVENT：同一具体现实对象、同一次发布/决定/研究包、同一时间点，例如：
+   - 多家监管机构同步联合发布的同一份政策/咨询文件；
+   - 同一次官方统计或选举结果发布包中的主公报、配套数据表与当期方法说明；
+   - 同一份研究数据集在 Zenodo 与 DataCite 的双仓储同步登记。
+2. EVENT_UPDATE：锚定在**同一个具体根事件/特定演习代号/特定安全漏洞事故/同一版本号正式发布系列**上的新阶段或实质进展：
+   - 例如同一命名的军事演习（如 JPMRC Rotation 27-01）在两周内的启动、跨洋投送、实弹检验各阶段报道；
+   - 同一具体安全事故（如 eMudhra 中级 CA 弱密钥泄露）的利用追踪与下游生态修补响应；
+   - 同一软件正式版本号（如 Kubernetes v1.37: ...）发布窗口期内的官方配套特性发布公告（注意：跨版本如 v1.36 与 v1.37 绝不能合并，发布前数周的 Sneak Peek 预告也绝不能合并！）。
+3. DUPLICATE：对同一篇新闻稿/公告的逐字转载或跨语种镜像，无实质增量。
+4. RELATED_EVENT（关联但必须独立建档，**禁止判为 SAME_EVENT 或 EVENT_UPDATE**）：
+   - 第三方媒体/研究机构对某公司发布的行业评论或竞争格局分析（例如某公司发了技术报告，外部机构写评论"X says ... why specialists still have an edge"）；
+   - 投票/征集开启公告（Election is Open）与数周后的选举结果公布（Election Results）属于两个独立里程碑事件；
+   - 长期项目主页介绍（如 WWIS 项目主页）与某场具体活动通知（如 WWIS Fireside Chats）；
+   - 周报/月度汇总（Weekly Roundup）与单功能发布公告。
+5. SAME_TOPIC_ONLY（同主题/同模板不同对象，**严禁合并**）：
+   - 同一产品的不同版本（如 1.99.0 vs 1.99.1、3.7.0-beta.0 vs 3.7.0）；
+   - 同一机构同日发布的不同产品、不同漏洞（不同 CVE）、不同并购案、不同市镇/不同地理图层数据集（如 EPCI vs 省界 vs 市镇边界）、不同物种分类条目；
+   - 同一统计指标的不同月份/季度/年份。
 
 【新文章】
 标题：{a_title}
 摘要：{a_summary}
 类型：{a_type}　领域：{a_domain}　机构：{a_publisher}
-发生时间：{a_time}
+发生/发布时间：{a_time}
 关键数字：{a_numbers}
 正文片段：{a_body}
 
@@ -230,10 +235,10 @@ EVENT_JUDGE_USER = """判断【新文章】与【候选事件】的关系。
 {events}
 
 只输出 JSON：
-{{"decision": "SAME_EVENT|EVENT_UPDATE|RELATED_EVENT|SAME_TOPIC_ONLY|UNRELATED|UNCERTAIN",
+{{"decision": "SAME_EVENT|EVENT_UPDATE|DUPLICATE|RELATED_EVENT|SAME_TOPIC_ONLY|UNRELATED|UNCERTAIN",
   "event_id": "最匹配的事件ID（没有就给空字符串）",
   "confidence": 0.0-1.0,
-  "reason": "判断依据，必须点出关键相同点或不同点，60 字内",
+  "reason": "判断依据，必须点出关键相同点或边界差异，60 字内",
   "contribution_type": "若是 EVENT_UPDATE，从 NEW_FACT/CORROBORATION/CORRECTION/CONTRADICTION/STATUS_CHANGE/NEW_ACTOR/NEW_IMPACT/NEW_MILESTONE/ANALYSIS/DUPLICATE/HISTORICAL_BACKFILL 中选一个，否则留空",
   "is_material": true/false,
   "new_title": "若是 EVENT_UPDATE，用不超过 40 字概括这条新进展；否则留空"}}"""

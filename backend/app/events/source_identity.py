@@ -26,6 +26,7 @@ from ..db import raw_connect, session_scope
 from ..models import Article
 
 _DOI_RE = re.compile(r"\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)", re.I)
+_ZENODO_REC_RE = re.compile(r"zenodo\.org/(?:records?|api/records)/(\d+)", re.I)
 _ARXIV_RE = re.compile(r"\b(?:arxiv[:/\s]*|arxiv\.org/(?:abs|pdf|html)/)(\d{4}\.\d{4,5})(?:v\d+)?\b", re.I)
 _ISSN_RE = re.compile(r"\b(\d{4}-\d{3}[\dXx])\b")
 _PRESS_HINTS = re.compile(
@@ -140,11 +141,15 @@ def compute_identity(
     meta: dict | None = None,
 ) -> tuple[str, str]:
     """返回 `(source_identity, source_identity_kind)`。"""
-    text = " ".join([(url or ""), (canonical_url or ""), (title or ""), (body or "")[:3000]])
-    m = _DOI_RE.search(text)
+    # 1) 优先从 URL / canonical_url / 标题 / 结构化 meta 提取自身编号（防止误抓正文参考文献里的他人 DOI！）
+    header_text = " ".join([(url or ""), (canonical_url or ""), (title or "")])
+    mz = _ZENODO_REC_RE.search(header_text)
+    if mz:
+        return f"DOI:10.5281/zenodo.{mz.group(1)}", "DOI"
+    m = _DOI_RE.search(header_text)
     if m:
         return "DOI:" + m.group(1).lower().rstrip(".,;)"), "DOI"
-    m = _ARXIV_RE.search(text)
+    m = _ARXIV_RE.search(header_text)
     if m:
         return "ARXIV:" + m.group(1), "ARXIV"
     if meta and isinstance(meta, dict):
@@ -154,6 +159,14 @@ def compute_identity(
         aid = str(meta.get("arxiv_id") or "").strip()
         if aid:
             return "ARXIV:" + aid, "ARXIV"
+    # 2) 仅在正文前 450 字符（文头元数据区，不含后文引用）查找自身 DOI / arXiv
+    lead_meta = (body or "")[:450]
+    m = _DOI_RE.search(lead_meta)
+    if m:
+        return "DOI:" + m.group(1).lower().rstrip(".,;)"), "DOI"
+    m = _ARXIV_RE.search(lead_meta)
+    if m:
+        return "ARXIV:" + m.group(1), "ARXIV"
 
     host = ""
     path = ""

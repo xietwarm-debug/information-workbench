@@ -20,5 +20,5 @@ data/runtime/*.db-*
 evidence/**/eval*_*.db
 evidence/**/db_snapshot*.db
 dist/
-events/
+/events/
 *.zip

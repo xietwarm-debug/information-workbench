@@ -1,0 +1,64 @@
+{
+  "schema": "search_benchmark_queries/v0.5",
+  "frozen_at": "2026-11-28T22:15:00+08:00",
+  "total_queries": 36,
+  "categories": [
+    "gov_policy_text",
+    "corporate_announcement",
+    "scientific_paper",
+    "industry_report",
+    "official_statistics",
+    "technical_documentation",
+    "zh_query",
+    "en_query",
+    "multilingual_query",
+    "event_followup"
+  ],
+  "queries": [
+    {"id": "Q01", "category": "gov_policy_text", "language": "en", "query": "EU AI Act general purpose AI model obligations official text", "expected_primary_domains": ["europa.eu", "artificialintelligenceact.eu", "eur-lex.europa.eu"]},
+    {"id": "Q02", "category": "gov_policy_text", "language": "en", "query": "Bank of England FCA operational resilience cyber guidance consultation paper", "expected_primary_domains": ["bankofengland.co.uk", "fca.org.uk", "gov.uk"]},
+    {"id": "Q03", "category": "gov_policy_text", "language": "en", "query": "Federal Register BIS semiconductor export controls rule", "expected_primary_domains": ["federalregister.gov", "bis.gov", "commerce.gov"]},
+    {"id": "Q04", "category": "gov_policy_text", "language": "zh", "query": "国务院 人工智能 行动 政策 原文", "expected_primary_domains": ["gov.cn", "miit.gov.cn", "ndrc.gov.cn"]},
+
+    {"id": "Q05", "category": "corporate_announcement", "language": "en", "query": "NVIDIA quarterly financial results press release data center revenue", "expected_primary_domains": ["nvidia.com", "sec.gov"]},
+    {"id": "Q06", "category": "corporate_announcement", "language": "en", "query": "Cloudflare post-quantum cryptography announcement blog", "expected_primary_domains": ["cloudflare.com"]},
+    {"id": "Q07", "category": "corporate_announcement", "language": "en", "query": "TSMC 2nm N2 process technology official announcement", "expected_primary_domains": ["tsmc.com"]},
+    {"id": "Q08", "category": "corporate_announcement", "language": "en", "query": "OpenAI system card safety evaluation official release", "expected_primary_domains": ["openai.com"]},
+
+    {"id": "Q09", "category": "scientific_paper", "language": "en", "query": "retrieval augmented generation survey large language models arxiv", "expected_primary_domains": ["arxiv.org", "doi.org", "aclanthology.org", "openalex.org"]},
+    {"id": "Q10", "category": "scientific_paper", "language": "en", "query": "emergent constraints global land carbon sink nature doi", "expected_primary_domains": ["nature.com", "doi.org", "zenodo.org", "openalex.org"]},
+    {"id": "Q11", "category": "scientific_paper", "language": "en", "query": "AlphaFold 3 biomolecular interactions structure prediction paper", "expected_primary_domains": ["nature.com", "doi.org", "biorxiv.org", "ebi.ac.uk"]},
+    {"id": "Q12", "category": "scientific_paper", "language": "en", "query": "mixture of experts transformer scaling laws arxiv", "expected_primary_domains": ["arxiv.org", "doi.org", "openalex.org"]},
+
+    {"id": "Q13", "category": "industry_report", "language": "en", "query": "IEA World Energy Outlook clean energy investment report", "expected_primary_domains": ["iea.org", "oecd.org"]},
+    {"id": "Q14", "category": "industry_report", "language": "en", "query": "Bank for International Settlements annual economic report artificial intelligence", "expected_primary_domains": ["bis.org"]},
+    {"id": "Q15", "category": "industry_report", "language": "en", "query": "IMF World Economic Outlook global inflation growth report", "expected_primary_domains": ["imf.org"]},
+
+    {"id": "Q16", "category": "official_statistics", "language": "en", "query": "UK electric vehicle public charging infrastructure official statistics gov.uk", "expected_primary_domains": ["gov.uk", "ons.gov.uk"]},
+    {"id": "Q17", "category": "official_statistics", "language": "en", "query": "Bureau of Economic Analysis personal income outlays PCE release", "expected_primary_domains": ["bea.gov", "bls.gov"]},
+    {"id": "Q18", "category": "official_statistics", "language": "en", "query": "Eurostat euro area inflation flash estimate HICP statistics", "expected_primary_domains": ["europa.eu"]},
+    {"id": "Q19", "category": "official_statistics", "language": "zh", "query": "国家统计局 规模以上工业增加值 统计公报", "expected_primary_domains": ["stats.gov.cn", "gov.cn"]},
+
+    {"id": "Q20", "category": "technical_documentation", "language": "en", "query": "Kubernetes dynamic resource allocation DRA release documentation", "expected_primary_domains": ["kubernetes.io", "github.com"]},
+    {"id": "Q21", "category": "technical_documentation", "language": "en", "query": "PostgreSQL 17 logical replication failover documentation", "expected_primary_domains": ["postgresql.org"]},
+    {"id": "Q22", "category": "technical_documentation", "language": "en", "query": "Rust 2024 edition release notes documentation", "expected_primary_domains": ["rust-lang.org", "github.com"]},
+    {"id": "Q23", "category": "technical_documentation", "language": "en", "query": "Python PEP 703 free-threaded CPython documentation", "expected_primary_domains": ["python.org", "peps.python.org"]},
+
+    {"id": "Q24", "category": "zh_query", "language": "zh", "query": "中国 新能源汽车 出口 统计 数据", "expected_primary_domains": ["gov.cn", "caam.org.cn", "mofcom.gov.cn"]},
+    {"id": "Q25", "category": "zh_query", "language": "zh", "query": "固态电池 能量密度 量产 技术突破 研究", "expected_primary_domains": ["cas.cn", "arxiv.org", "doi.org"]},
+    {"id": "Q26", "category": "zh_query", "language": "zh", "query": "中国人民银行 货币政策执行报告", "expected_primary_domains": ["pbc.gov.cn", "gov.cn"]},
+    {"id": "Q27", "category": "zh_query", "language": "zh", "query": "开源 大模型 推理 框架 性能优化", "expected_primary_domains": ["github.com", "arxiv.org", "huggingface.co"]},
+
+    {"id": "Q28", "category": "en_query", "language": "en", "query": "Federal Reserve FOMC monetary policy statement interest rates", "expected_primary_domains": ["federalreserve.gov"]},
+    {"id": "Q29", "category": "en_query", "language": "en", "query": "CISA known exploited vulnerabilities catalog advisory", "expected_primary_domains": ["cisa.gov", "nist.gov"]},
+    {"id": "Q30", "category": "en_query", "language": "en", "query": "NIST AI Risk Management Framework generative AI profile", "expected_primary_domains": ["nist.gov"]},
+
+    {"id": "Q31", "category": "multilingual_query", "language": "de", "query": "Bundesnetzagentur Strommarkt erneuerbare Energien Statistik", "expected_primary_domains": ["bundesnetzagentur.de", "smard.de"]},
+    {"id": "Q32", "category": "multilingual_query", "language": "ja", "query": "経済産業省 半導体 デジタル産業戦略 政策", "expected_primary_domains": ["meti.go.jp", "go.jp"]},
+    {"id": "Q33", "category": "multilingual_query", "language": "fr", "query": "CNIL intelligence artificielle recommandations RGPD", "expected_primary_domains": ["cnil.fr", "gouv.fr"]},
+
+    {"id": "Q34", "category": "event_followup", "language": "en", "query": "European Chips Act state aid semiconductor fab approval update", "expected_primary_domains": ["europa.eu"]},
+    {"id": "Q35", "category": "event_followup", "language": "en", "query": "eMudhra intermediate CA weak keys certificate revocation response", "expected_primary_domains": ["cloudflare.com", "python.org", "mozilla.org"]},
+    {"id": "Q36", "category": "event_followup", "language": "en", "query": "USTR Section 301 tariff review modification announcement", "expected_primary_domains": ["ustr.gov", "federalregister.gov"]}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "reference_events_sha1_verified": "a689d8eb1ed17033e04858444b6d2fcc64b7f946",
+  "before_v041": {
+    "candidate_recall": 0.2654,
+    "bcubed_precision": 0.9851,
+    "bcubed_recall": 0.9139,
+    "bcubed_f1": 0.9482,
+    "pairwise_precision": 0.4444,
+    "pairwise_recall": 0.0247,
+    "pairwise_f1": 0.0468,
+    "wrong_merges_total": 5,
+    "update_detection": 0.0,
+    "same_event_or_update": 0.037,
+    "events_multi_article": 9,
+    "events_multi_source": 4,
+    "events_multi_article_single_source": 5
+  },
+  "after_v05_frozen_335": {
+    "candidate_recall": 1.0,
+    "bcubed_precision": 0.997,
+    "bcubed_recall": 0.9856,
+    "bcubed_f1": 0.9913,
+    "pairwise_precision": 0.9936,
+    "pairwise_recall": 0.9568,
+    "pairwise_f1": 0.9748,
+    "wrong_merges_total": 1,
+    "update_detection": 0.9506,
+    "same_event_or_update": 0.9568,
+    "events_multi_article": 8,
+    "events_multi_source": 4,
+    "events_multi_article_single_source": 4
+  },
+  "after_v05_expanded": {
+    "n_articles": 360,
+    "candidate_recall": 1.0,
+    "bcubed_precision": 0.9972,
+    "bcubed_recall": 0.9671,
+    "bcubed_f1": 0.9819,
+    "pairwise_precision": 0.9936,
+    "pairwise_recall": 0.8611,
+    "pairwise_f1": 0.9226,
+    "wrong_merges_total": 1,
+    "update_detection": 0.8556,
+    "same_event_or_update": 0.8611,
+    "events_multi_article": 8,
+    "events_multi_source": 4,
+    "events_multi_article_single_source": 4
+  },
+  "hard_negative_violations": {
+    "hard_negative_sets_checked": 54,
+    "violations_count": 1,
+    "violations": [
+      {
+        "article_ids": [
+          255,
+          256
+        ],
+        "why": "CMA 同日（2026-10-16）发布的两封 \"Letters to parties\"，但涉及不同并购交易：RedBird IMI 与 DMGT，结论同为不干预但对象不同。",
+        "events": [
+          "EV4c279101b4a0568d0b",
+          "EV4c279101b4a0568d0b"
+        ]
+      }
+    ]
+  }
+}

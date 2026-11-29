@@ -84,22 +84,63 @@ def eligible_article_ids(*, limit: int = 0, days: int = 0, tiers: tuple = ELIGIB
 
 
 # ---------------------------------------------------------------- 索引
-def _event_publishers_topics(event_id: str) -> tuple[set[str], set[str]]:
-    """事件已关联文章的发布者名与主题（用于粗粒度召回）"""
+def _event_index_extras(event_id: str) -> dict:
+    """聚拢事件关联文章的发布者、主题、原始材料标识、正文指纹与命名锚点，支撑多通道高召回与边界判定。"""
+    from .core import compute_body_shingles, extract_named_anchors
+    from .matching import _OFFICIAL_STAT_ANCHOR_RE
+
     con = raw_connect()
     try:
         rows = con.execute("""
-            SELECT p.name, a.topic_tags FROM event_articles ea
+            SELECT p.name, a.topic_tags, a.source_identity, a.original_title,
+                   substr(COALESCE(a.clean_content,''), 1, 1500)
+            FROM event_articles ea
             JOIN articles a ON a.article_id = ea.article_id
             LEFT JOIN publisher p ON p.pub_id = a.pub_id
             WHERE ea.event_id = ?""", (event_id,)).fetchall()
         pubs = {norm_text(r[0]) for r in rows if r[0]}
         topics: set[str] = set()
+        idents: set[str] = set()
+        shingles: set[str] = set()
+        ops: set[str] = set()
+        cves: set[str] = set()
+        rare_ids: set[str] = set()
+        series_key: str | None = None
+        has_stat_anchor = False
+
         for r in rows:
             for t in (r[1] or "").split(","):
                 if t.strip():
                     topics.add(norm_text(t))
-        return pubs, topics
+            if r[2]:
+                idents.add(str(r[2]))
+            t_orig = r[3] or ""
+            b_snip = r[4] or ""
+            if _OFFICIAL_STAT_ANCHOR_RE.search(t_orig):
+                has_stat_anchor = True
+            if len(shingles) < 220:
+                shingles |= compute_body_shingles(b_snip)
+            anc = extract_named_anchors(t_orig, b_snip)
+            ops.update(anc.get("operations") or [])
+            cves.update(anc.get("cves") or [])
+            rare_ids.update(anc.get("rare_ids") or [])
+            if not series_key and anc.get("series_key"):
+                series_key = anc["series_key"]
+
+        return {
+            "pubs": pubs,
+            "topics": topics,
+            "idents": idents,
+            "shingles": shingles,
+            "anchors": {
+                "operations": sorted(ops),
+                "cves": sorted(cves),
+                "rare_ids": sorted(rare_ids),
+                "series_key": series_key,
+            },
+            "series_key": series_key,
+            "has_official_stat_anchor": has_stat_anchor,
+        }
     finally:
         con.close()
 
@@ -142,18 +183,38 @@ def _event_last_evidence_at(event_id: str) -> datetime | None:
 
 
 def _make_index_item(e, ent_set: set[str]) -> dict:
-    pubs, topics = _event_publishers_topics(e.event_id)
-    return {"event_id": e.event_id, "event_type": e.event_type, "title_zh": e.title_zh,
-            "title_original": e.title_original,
-            "summary": e.summary, "primary_domain": e.primary_domain,
-            "occurred_at": e.occurred_at, "first_reported_at": e.first_reported_at,
-            "last_evidence_at": _event_last_evidence_at(e.event_id),
-            "entity_set": ent_set,
-            "token_set": tokens(" ".join([e.title_zh or "", e.title_original or "",
-                                          e.summary or ""])),
-            "publisher_set": pubs, "topic_norm": topics,
-            "numbers": [], "topic_tags": [], "entity_key": e.entity_key,
-            "merged_into": e.merged_into, "status": e.event_status}
+    ext = _event_index_extras(e.event_id)
+    anc = ext["anchors"]
+    extra_toks = " ".join(
+        list(anc.get("operations") or []) + list(anc.get("rare_ids") or [])
+    )
+    return {
+        "event_id": e.event_id,
+        "event_type": e.event_type,
+        "title_zh": e.title_zh,
+        "title_original": e.title_original,
+        "summary": e.summary,
+        "primary_domain": e.primary_domain,
+        "occurred_at": e.occurred_at,
+        "first_reported_at": e.first_reported_at,
+        "last_evidence_at": _event_last_evidence_at(e.event_id),
+        "entity_set": ent_set,
+        "token_set": tokens(" ".join([
+            e.title_zh or "", e.title_original or "", e.summary or "", extra_toks
+        ])),
+        "publisher_set": ext["pubs"],
+        "topic_norm": ext["topics"],
+        "identity_set": ext["idents"],
+        "body_shingles": ext["shingles"],
+        "named_anchors": anc,
+        "series_key": getattr(e, "series_key", None) or ext["series_key"],
+        "has_official_stat_anchor": ext["has_official_stat_anchor"],
+        "numbers": [],
+        "topic_tags": [],
+        "entity_key": e.entity_key,
+        "merged_into": e.merged_into,
+        "status": e.event_status,
+    }
 
 
 _SEM_INDEX_STATE: dict = {"checked": False, "ok": False, "size": 0}
@@ -264,7 +325,9 @@ def seed_from_article(article_id: int) -> EventSeed | None:
             publisher=(pub.name if pub else None), source_tier=a.source_tier,
             value_tier=a.value_tier, global_importance=a.global_importance,
             published_at=a.published_at, time_state=a.time_state, topic_tags=tags,
-            key_facts=facts, rule_tier=a.value_tier)
+            key_facts=facts, rule_tier=a.value_tier,
+            source_identity=a.source_identity,
+            source_identity_kind=a.source_identity_kind)
 
 
 # ---------------------------------------------------------------- 落地
@@ -276,6 +339,7 @@ def create_event(seed: EventSeed, *, review_status: str = "AUTO", confidence: fl
         exists = s.execute(select(Event).where(Event.event_id == ev_id)).scalars().first()
         if exists:
             return exists.event_id
+        s_key = (seed.named_anchors or {}).get("series_key")
         e = Event(
             event_id=ev_id, title_zh=seed.title_zh, title_original=seed.title_original,
             summary=seed.summary, event_type=seed.event_type, event_status="EMERGING",
@@ -287,10 +351,10 @@ def create_event(seed: EventSeed, *, review_status: str = "AUTO", confidence: fl
             occurred_precision=seed.occurred_precision,
             first_reported_at=seed.published_at, first_discovered_at=now,
             last_updated_at=now,
-            # 刚建事件时没有"实质进展"，这里留空；否则生命周期与"最新变化"都会失真
             last_material_update_at=None,
             review_status=review_status, clustering_version=CLUSTER_VERSION,
-            entity_key=seed.entity_key, created_at=now, updated_at=now)
+            entity_key=seed.entity_key, series_key=s_key,
+            created_at=now, updated_at=now)
         s.add(e)
         _link_article(s, ev_id, seed.article_id, relation_type="PRIMARY",
                       confidence=confidence, reason=reason or "事件首篇证据",
@@ -397,26 +461,21 @@ def add_update(event_id: str, *, title: str, content: str | None, update_type: s
 
 
 def recompute_event_stats(event_id: str) -> dict:
-    """重算文章数、独立来源数、进展数、主张数、重要性（不取文章最大值）"""
+    """重算四维来源计数（文章数、原始材料数、独立来源数、核实证据数）、进展数、主张数与重要性"""
+    from .source_identity import compute_event_counts
+    counts4d = compute_event_counts(event_id, persist=True)
     with session_scope() as s:
         e = s.execute(select(Event).where(Event.event_id == event_id)).scalars().first()
         if e is None:
             return {}
         arts = s.execute(select(EventArticle).where(EventArticle.event_id == event_id)
                          ).scalars().all()
-        identities: set[str] = set()
-        pubs = set()
         gis: list[float] = []
         pub_times = []
-        from .source_identity import group_of
         for ea in arts:
             a = s.get(Article, ea.article_id)
             if a is None:
                 continue
-            if a.pub_id:
-                pubs.add(a.pub_id)
-            # v0.4：独立来源按"原始材料身份"计数（DOI/arXiv/转载组），不是按域名
-            identities.add(a.source_identity or group_of(a.article_id))
             gis.append(a.global_importance or 0)
             if a.published_at:
                 pub_times.append(a.published_at)
@@ -424,9 +483,10 @@ def recompute_event_stats(event_id: str) -> dict:
                         ).scalars().all()
         claim_rows = s.execute(select(EventClaim).where(EventClaim.event_id == event_id)
                                ).scalars().all()
-        e.article_count = len(arts)
-        # 独立来源 = 不同原始材料数（同稿转载/双仓储登记只算 1）
-        e.independent_source_count = len(identities) if identities else len(pubs)
+        e.article_count = counts4d["article_count"]
+        e.primary_material_count = counts4d["primary_material_count"]
+        e.independent_source_count = counts4d["independent_source_count"]
+        e.verified_evidence_count = counts4d["verified_evidence_count"]
         e.update_count = len(ups)
         e.material_update_count = sum(1 for u in ups if u.is_material and not u.is_backfill)
         e.claim_count = len(claim_rows)
@@ -441,9 +501,15 @@ def recompute_event_stats(event_id: str) -> dict:
             e.first_reported_at = min(pub_times)
         e.updated_at = datetime.now(timezone.utc)
         s.flush()
-        return {"article_count": e.article_count, "sources": e.independent_source_count,
-                "updates": e.update_count, "material": e.material_update_count,
-                "importance": e.global_importance}
+        return {
+            "article_count": e.article_count,
+            "primary_material_count": e.primary_material_count,
+            "sources": e.independent_source_count,
+            "verified_evidence_count": e.verified_evidence_count,
+            "updates": e.update_count,
+            "material": e.material_update_count,
+            "importance": e.global_importance,
+        }
 
 
 # ---------------------------------------------------------------- 生命周期
@@ -522,25 +588,40 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                 "event_id": exists.event_id}
 
     fts_hits = _fts_event_hits(seed, events)
-    sem_hits = _semantic_event_hits(seed)
+    sem_hits = _semantic_event_hits(seed, topk=20)
     recall_hits = fts_hits | sem_hits
-    cands = matching.recall_candidates(seed, events, fts_hits=recall_hits)
-    sem = matching.semantic_rescore(seed, cands, by_id) if cands else {"used": False}
-    # v0.4.1：版本号/周期标记冲突（parts["boundary"]）与"同模板不同对象"（parts["object_slot"]）
-    # 的候选不进判定流程。这类两篇文本几乎逐字相同，交给模型反而更容易被判成同一事件
-    # （实测 etcd 3.7.0-beta/final、rustup 1.29.2/1.29.3、Rust 1.99.0/1.99.1、
-    #  DataCite 逐市镇调查、USTR 逐工厂审查都是这么错并的）。
+    cands = matching.recall_candidates(seed, events, limit=20, fts_hits=recall_hits)
+    sem = matching.semantic_rescore(seed, cands, by_id, topn=5) if cands else {"used": False}
+
+    # 保留完整 Stage-1 召回列表（最多 12 个）写入聚类审计表，真实反映候选召回率
+    all_recalled_dicts = [c.as_dict() for c in cands[:12]]
+
     boundary_cands = [c for c in cands
                       if (c.parts or {}).get("boundary") or (c.parts or {}).get("object_slot")]
     if boundary_cands:
         cands = [c for c in cands if c not in boundary_cands]
-    # 成本闸：如果最高分候选连"一个像样的信号"都没有（只靠同发布者/同主题凑在一起），
-    # 就不必花钱问模型 —— 这类几乎必然是 UNRELATED。宁可省钱也不刷调用量。
+
+    # 成本闸（v0.5 修复：补齐 version_rule / series_rule / named_operation / incident_anchor /
+    # companion_pkg / joint_or_mirror_body / identity_match / body_shingle / semantic 等真实强信号！）
     def _has_signal(c) -> bool:
         p = c.parts or {}
-        return (p.get("batch_rule", 0) >= 1.0 or p.get("title", 0) >= 0.25
-                or p.get("entity", 0) >= 0.5 or p.get("numbers", 0) >= 0.5
-                or p.get("topic", 0) >= 0.5)
+        return (
+            bool(c.suggested_decision)
+            or p.get("identity_match", 0) >= 1.0
+            or p.get("joint_or_mirror_body", 0) >= 1.0
+            or p.get("companion_pkg", 0) >= 1.0
+            or p.get("series_rule", 0) >= 1.0
+            or p.get("version_rule", 0) >= 1.0
+            or p.get("named_operation", 0) >= 1.0
+            or p.get("incident_anchor", 0) >= 1.0
+            or p.get("batch_rule", 0) >= 1.0
+            or p.get("body_shingle", 0) >= 0.25
+            or p.get("semantic", 0) >= 0.78
+            or p.get("title", 0) >= 0.22
+            or p.get("entity", 0) >= 0.5
+            or p.get("numbers", 0) >= 0.5
+            or p.get("topic", 0) >= 0.5
+        )
     weak = bool(cands) and not _has_signal(cands[0])
     cands = [c for c in cands if _has_signal(c)]
     top = cands[0] if cands else None
@@ -554,11 +635,17 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                                   "候选信号太弱（仅同发布者/同主题），不调用模型"
                                   if weak else "召回阶段没有候选事件")
     elif suggested == "AUTO_SAME":
-        decision = "SAME_EVENT"
-        conf, reason, ev_id = (top.score,
-                               "规则高分自动合并（%.2f）：%s" % (top.score, top.reason),
-                               top.event_id)
-        contrib, material = "CORROBORATION", False
+        decision = top.suggested_decision or "SAME_EVENT"
+        conf, reason, ev_id = (
+            top.score,
+            "结构化高置信归并（%.2f）：%s" % (top.score, top.reason),
+            top.event_id,
+        )
+        if decision == "EVENT_UPDATE":
+            contrib, material = "NEW_FACT", True
+            new_title = (seed.title_zh or seed.title_original or "新进展")[:120]
+        else:
+            contrib, material = "CORROBORATION", False
     elif suggested == "NEED_JUDGE" and use_ai:
         j = judge(seed, cands, by_id, body=body)
         credits = j.get("credits", 0.0)
@@ -572,10 +659,9 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
     outcome: dict = {"article_id": article_id, "decision": decision, "confidence": conf,
                      "reason": reason, "credits": credits, "article_type": seed.event_type,
                      "top_score": round(top.score, 4) if top else None,
-                     "candidates": [c.as_dict() for c in cands[:3]],
+                     "candidates": [c.as_dict() for c in cands[:5]],
                      "semantic": {k: v for k, v in (sem or {}).items() if k != "sims"}}
-    # 审计日志里保留被边界拦截的候选（便于复核"为什么这条边没被合并"）
-    _cands_for_log = [c.as_dict() for c in cands] + [c.as_dict() for c in boundary_cands]
+    _cands_for_log = all_recalled_dicts
 
     def _is_echo_of(event_id: str) -> bool:
         with session_scope() as s:
@@ -592,7 +678,7 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                     return True
         return False
 
-    if decision in ("SAME_EVENT", "EVENT_UPDATE") and ev_id:
+    if decision in ("SAME_EVENT", "EVENT_UPDATE", "DUPLICATE") and ev_id:
         with session_scope() as s:
             tgt = s.execute(select(Event).where(Event.event_id == ev_id)).scalars().first()
             locked = bool(tgt and tgt.locked_by_user)
@@ -619,10 +705,10 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                          event_id=new_id, credits=credits)
             return outcome
 
-        echo = _is_echo_of(ev_id)
+        echo = (decision == "DUPLICATE") or _is_echo_of(ev_id)
         with session_scope() as s:
             a = s.get(Article, article_id)
-            rel = "ECHO" if (echo and decision == "SAME_EVENT") else (
+            rel = "ECHO" if (echo and decision in ("SAME_EVENT", "DUPLICATE")) else (
                 "PRIMARY" if (not echo and decision == "SAME_EVENT" and conf >= 0.85)
                 else "SUPPORTING")
             _link_article(s, ev_id, article_id, relation_type=rel, confidence=conf,
@@ -747,7 +833,7 @@ def cluster_batch(article_ids: list[int] | None = None, *, limit: int = 50,
             stats["created"] += 1
         else:
             stats["created"] += 1
-        if r.get("event_id") and r["event_id"] not in by_id:
+        if r.get("event_id"):
             events, by_id = _reindex_event(r["event_id"], events, by_id)
         if progress and i % 20 == 0:
             progress(i, len(ids), stats)

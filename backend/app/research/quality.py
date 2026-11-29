@@ -82,7 +82,8 @@ def _phase1_domains() -> set[str]:
             con = raw_connect()
             try:
                 rows = con.execute(
-                    "SELECT homepage FROM publisher WHERE homepage IS NOT NULL AND homepage <> ''"
+                    "SELECT homepage FROM publisher "
+                    "WHERE tier_top = 'L1' AND homepage IS NOT NULL AND homepage <> ''"
                 ).fetchall()
                 for (hp,) in rows:
                     d = domain_of(str(hp))
@@ -124,6 +125,14 @@ def _norm(s: str | None) -> str:
     return unicodedata.normalize("NFKC", s or "").lower()
 
 
+def _token_in_hay(nl: str, hay_n: str) -> bool:
+    """拉丁/数字词严格使用词边界匹配（防止 'ai'/'eu'/'act' 命中 'trainium'/'lineup'/'interactive'），中日韩用子串。"""
+    if re.fullmatch(r"[a-z0-9\u00c0-\u024f.\-]+", nl):
+        pat = r"(?<![a-z0-9\u00c0-\u024f])" + re.escape(nl) + r"(?![a-z0-9\u00c0-\u024f])"
+        return bool(re.search(pat, hay_n))
+    return nl in hay_n
+
+
 def _overlap(needles: list[str], hay: str) -> float:
     hay_n = _norm(hay)
     if not needles or not hay_n:
@@ -138,7 +147,7 @@ def _overlap(needles: list[str], hay: str) -> float:
         nl = _norm(n)
         if not nl:
             continue
-        if nl in hay_n:
+        if _token_in_hay(nl, hay_n):
             hits += 1.0
         elif len(nl) >= 4 and re.fullmatch(r"[\u4e00-\u9fff]+", nl):
             # 中文长词允许 2-gram 局部命中折算（例如 "新能源汽车" 命中 "新能源乘用车"）

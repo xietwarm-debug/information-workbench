@@ -444,7 +444,9 @@ export interface EventListItem {
   last_updated_at: string | null;
   last_material_update_at: string | null;
   article_count: number;
+  primary_material_count?: number;
   independent_source_count: number;
+  verified_evidence_count?: number;
   update_count: number;
   material_update_count: number;
   claim_count: number;
@@ -458,6 +460,12 @@ export interface EventClaimView {
   status_label: string; support_article_ids: number[]; contradict_article_ids: number[];
   independent_support_count: number; confidence: number | null;
   is_corrected: boolean; is_retracted: boolean; correction_note: string | null;
+  quote_match_kind?: string | null;
+  quote_verified?: boolean | null;
+  raw_quote?: string | null;
+  snippet?: string | null;
+  char_start?: number | null;
+  char_end?: number | null;
 }
 
 export interface EventTimelineNode {
@@ -483,9 +491,11 @@ export interface EventDetail {
   significance_level: string | null; global_importance: number | null;
   personal_relevance: number | null; confidence: number | null;
   occurred_at: string | null; occurred_end_at: string | null; occurred_precision: string;
-  first_reported_at: string | null; last_updated_at: string | null;
+  first_reported_at: string | null; first_discovered_at?: string | null; last_updated_at: string | null;
   last_material_update_at: string | null;
-  article_count: number; independent_source_count: number; update_count: number;
+  article_count: number; primary_material_count?: number; independent_source_count: number;
+  verified_evidence_count?: number;
+  update_count: number;
   material_update_count: number; claim_count: number;
   review_status: string; locked_by_user: boolean; clustering_version: string | null;
   overview: {
@@ -493,6 +503,8 @@ export interface EventDetail {
     event_type_label: string; status: string; importance: number | null;
     personal_relevance: number | null; occurred_at: string | null;
     occurred_precision: string; last_material_update_at: string | null;
+    article_count?: number; primary_material_count?: number;
+    independent_source_count?: number; verified_evidence_count?: number;
     entities: { name: string; type: string; role: string | null; is_primary: boolean }[];
   };
   facts: EventClaimView[];
@@ -582,12 +594,35 @@ export type ResearchTaskStatus =
   | "QUEUED" | "RUNNING" | "PAUSED" | "COMPLETED" | "FAILED"
   | "CANCELLED" | "BUDGET_EXHAUSTED";
 
+export interface TaskBudgetSummary {
+  task_id?: string;
+  budget_limit: number;
+  spent: number;
+  confirmed_spent?: number;
+  reserved_now?: number;
+  remaining?: number;
+  unconfirmed_calls?: number;
+  failed_calls?: number;
+  unsettled_calls?: number;
+  has_unconfirmed_cost?: boolean;
+  cost_status?: "CONFIRMED" | "PARTIAL_UNCONFIRMED" | string;
+  by_kind?: Record<string, {
+    calls: number;
+    estimated: number;
+    actual: number;
+    released: number;
+    failed: number;
+    unconfirmed: number;
+  }>;
+}
+
 /** search_tasks 一行（原样返回；时间字段是 sqlite 的字符串） */
 export interface ResearchTask {
   task_id: string;
   task_type: string;
   mode: string;
   target_event_id: string | null;
+  event_title?: string | null;
   target_topic_id: number | null;
   target_gap_id: string | null;
   question: string | null;
@@ -595,6 +630,9 @@ export interface ResearchTask {
   status: string;
   budget_limit: number;
   actual_cost: number;
+  budget?: TaskBudgetSummary | null;
+  partial_failure?: boolean;
+  failed_steps?: string[];
   max_iterations: number;
   current_iteration: number;
   queries_used: number;
@@ -615,12 +653,15 @@ export interface ResearchGap {
   id?: number;
   gap_id: string;
   event_id: string | null;
+  event_title?: string | null;
   topic_id?: number | null;
   gap_type: string;
   description: string;
   why_matters?: string | null;
   priority: number;
   status: string;
+  status_reason?: string | null;
+  resolution_detail?: unknown;
   last_searched_at: string | null;
   resolved_by_article_id?: number | null;
   resolution_note?: string | null;
@@ -687,19 +728,38 @@ export interface SearchResultRow {
   reject_reason: string | null;
   article_id: number | null;
   accessible: string | null;
+  published_at?: string | null;
+  date_confidence?: string | null;
+  extraction_status?: string | null;
+  failure_reason?: string | null;
+  steps?: unknown;
 }
 
 export interface EvidenceDiscovery {
+  id?: number;
   article_id: number;
   discovery_type: string;
+  evidence_class?: string | null;
+  final_evidence_class?: string | null;
+  effective_class?: string | null;
   is_independent: boolean;
   note: string | null;
+  raw_quote?: string | null;
+  snippet?: string | null;
+  quote_verified?: boolean | null;
+  quote_match_kind?: string | null;
+  char_start?: number | null;
+  char_end?: number | null;
   original_title: string | null;
   original_url: string | null;
 }
 
 export interface ResearchTaskDetail {
   task: ResearchTask;
+  event_title?: string | null;
+  partial_failure?: boolean;
+  failed_steps?: string[];
+  budget?: TaskBudgetSummary | null;
   plans: SearchPlan[];
   queries: SearchQueryRow[];
   results: SearchResultRow[];
@@ -878,3 +938,91 @@ export const RESEARCH_DISCOVERY_TYPE_LABEL: Record<string, string> = {
   INDEPENDENT_EVIDENCE: "独立证据", CORRECTION: "更正",
   CONFLICT: "冲突", FOLLOWUP: "后续进展",
 };
+
+// ============================================================ v0.5 弱信号与机会实验室
+export interface SignalDimensionScore {
+  key: string;
+  label: string;
+  score: number;
+  max_score?: number;
+  explanation?: string | null;
+}
+
+export interface SignalCounterEvidenceItem {
+  id?: string | number;
+  title?: string | null;
+  summary: string;
+  source?: string | null;
+  article_id?: number | null;
+  url?: string | null;
+  published_at?: string | null;
+  verified?: boolean;
+}
+
+export interface OpportunityHypothesis {
+  hypothesis_id?: string;
+  title?: string | null;
+  pain_points: string[];
+  target_users: string[];
+  existing_solutions: string[];
+  evidence_gaps: string[];
+  risks: string[];
+  falsification_conditions: string[];
+  followup_questions: string[];
+  updated_at?: string | null;
+}
+
+export interface WeakSignalItem {
+  signal_id: string;
+  title: string;
+  summary?: string | null;
+  domain?: string | null;
+  signal_kind?: string | null;
+  state: string;
+  confidence?: number | null;
+  score_total?: number | null;
+  dimensions?: SignalDimensionScore[] | Record<string, number> | null;
+  supporting_evidence_count?: number;
+  counter_evidence_count?: number;
+  independent_source_count?: number;
+  primary_material_count?: number;
+  first_detected_at?: string | null;
+  last_updated_at?: string | null;
+  linked_event_ids?: string[];
+  linked_article_ids?: number[];
+  falsification_notes?: string | null;
+  counter_evidences?: SignalCounterEvidenceItem[];
+  hypothesis?: OpportunityHypothesis | null;
+}
+
+export interface WeakSignalDetail extends WeakSignalItem {
+  linked_events?: {
+    event_id: string;
+    title_zh: string | null;
+    event_status: string;
+    independent_source_count?: number;
+    occurred_at?: string | null;
+  }[];
+  linked_articles?: {
+    article_id: number;
+    title: string | null;
+    title_zh?: string | null;
+    publisher?: string | null;
+    source_tier?: string | null;
+    published_at?: string | null;
+    url?: string | null;
+    quote?: string | null;
+  }[];
+  linked_claims?: {
+    claim_id: number;
+    text: string;
+    status: string;
+    independent_support_count?: number;
+  }[];
+  debiasing_check?: {
+    passed: boolean;
+    reasons?: string[];
+    min_independent_sources?: number;
+    actual_independent_sources?: number;
+  } | null;
+}

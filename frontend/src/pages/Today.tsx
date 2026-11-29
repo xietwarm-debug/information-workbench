@@ -1,12 +1,27 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import clsx from "clsx";
 import { api } from "../api";
 import ArticleDetailPane from "../components/ArticleDetail";
 import {
-  ContentKindChip, CountChip, Empty, ErrorBox, Loading, SectionTitle, TimeStateChip,
-  ValueTierBadge, timeAgo,
+  ContentKindChip,
+  CountChip,
+  Empty,
+  ErrorBox,
+  Loading,
+  SectionTitle,
+  TimeStateChip,
+  ValueTierBadge,
 } from "../components/ui";
+import {
+  TABULAR_NUM_CLASS,
+  cleanSummary,
+  cleanTitle,
+  formatPrecisionDate,
+  formatRelativeShanghai,
+} from "../lib/format";
+import { BRIEF_AI_STATUS_META, getEnumMeta } from "../lib/labels";
 import { ArticleCard, HomeData } from "../types";
 
 const todayLocal = () => {
@@ -26,7 +41,8 @@ export default function Today() {
     setDay(next);
     setSelected(null);
     const p = new URLSearchParams(sp);
-    if (next === todayLocal()) p.delete("day"); else p.set("day", next);
+    if (next === todayLocal()) p.delete("day");
+    else p.set("day", next);
     setSp(p, { replace: true });
   };
 
@@ -54,297 +70,242 @@ export default function Today() {
   const domains = d?.domains ?? [];
   const watch = d?.watchlist ?? [];
 
+  // 自动定位首条有效文章，避免右侧空白
+  useEffect(() => {
+    if (selected !== null) return;
+    const first = top[0] ?? personal[0] ?? watch[0] ?? pending[0];
+    if (first) setSelected(first.article_id);
+  }, [selected, top, personal, watch, pending]);
+
   const windowText = useMemo(() => {
     if (!d) return "";
-    const f = (s: string) => new Date(s).toLocaleString("zh-CN", {
-      month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
-    });
-    return `${f(d.window.start)} → ${f(d.window.end)}（${d.timezone}）`;
+    return `${formatPrecisionDate(d.window.start, "EXACT")} → ${formatPrecisionDate(d.window.end, "EXACT")}（UTC+8）`;
   }, [d]);
+
+  const briefMeta = d?.brief.ai_status
+    ? getEnumMeta(BRIEF_AI_STATUS_META, d.brief.ai_status, "已生成")
+    : null;
 
   return (
     <div className="flex h-full min-h-0">
-      {/* ---------------- 左：今日情报（/home 的真实准入结果） ---------------- */}
-      <div className="w-[400px] shrink-0 border-r border-ink-200 dark:border-ink-800 overflow-y-auto">
-        <div className="px-3 py-2 border-b border-ink-100 dark:border-ink-800">
-          <div className="flex items-baseline justify-between gap-2">
-            <h1 className="text-sm font-semibold text-ink-900 dark:text-ink-50">今日情报</h1>
-            <input type="date" className="input !w-32 !py-0.5 text-2xs" value={day}
-              onChange={(e) => changeDay(e.target.value)} />
+      {/* 左：今日文章准入与简报 */}
+      <div className="w-[410px] shrink-0 overflow-y-auto border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+              文章版今日准入与简报
+            </h1>
+            <input
+              type="date"
+              className="input !w-36 !py-0.5 text-xs font-mono"
+              value={day}
+              onChange={(e) => changeDay(e.target.value)}
+            />
           </div>
-          {/* 精简计数（不放大数字） */}
+
           {stats && (
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              <CountChip label="窗口内候选" value={stats.candidates} />
-              <CountChip label="入选" value={stats.selected} tone="accent"
-                title="通过 S/A + 门槛 + 配额的真实入选条数" />
-              <CountChip label="待判断" value={stats.pending} tone="warn"
-                title="尚未通过价值判定或时间异常，不计入今日重要变化" />
-              <CountChip label="新增/更新" value={stats.new_or_updated ?? 0} />
-              <CountChip label="历史补采" value={stats.backfill ?? stats.backfill_collected_today ?? 0}
-                title="今天采集到、但发布于更早的历史内容；历史补采不进今日情报" />
-              <CountChip label="时间未知" value={stats.unknown_date ?? 0} />
-              <CountChip label="未来日期" value={stats.future_date ?? 0} />
+            <div className="mt-2 flex flex-wrap gap-1">
+              <CountChip label="候选" value={stats.candidates} />
+              <CountChip label="入选" value={stats.selected} tone="accent" />
+              <CountChip label="待判断" value={stats.pending} tone="warn" />
+              <CountChip label="新/更新" value={stats.new_or_updated ?? 0} />
+              <CountChip
+                label="历史补采"
+                value={stats.backfill ?? stats.backfill_collected_today ?? 0}
+                title="历史补采不进今日情报"
+              />
+              <CountChip label="日期未载明" value={stats.unknown_date ?? 0} />
             </div>
           )}
-          {windowText && <div className="mt-1 text-3xs text-ink-400">窗口 {windowText}</div>}
+
+          {windowText && (
+            <div className={clsx("mt-1.5 text-[10px] text-slate-400", TABULAR_NUM_CLASS)}>
+              窗口：{windowText}
+            </div>
+          )}
           {d && (
-            <div className="mt-1 flex flex-wrap items-center gap-1 text-3xs text-ink-400">
-              <span className="chip">简报 AI: {d.brief.ai_status ?? "未生成"}</span>
+            <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px] text-slate-400">
+              <span className="chip">{briefMeta ? briefMeta.label : "简报尚未生成"}</span>
               <span className="chip">
-                {d.brief.generated_at ? `生成于 ${timeAgo(d.brief.generated_at)}` : "尚未生成"}
+                {d.brief.generated_at ? formatRelativeShanghai(d.brief.generated_at) : "未生成"}
               </span>
             </div>
           )}
         </div>
 
-        {home.isLoading && <Loading label="读取今日情报…" />}
+        {home.isLoading && <Loading label="读取今日文章准入…" />}
         {home.error && <ErrorBox error={home.error} />}
 
         {d && (
           <>
-            {/* ---- ① 今日最重要的变化 ---- */}
-            <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800">
-              <SectionTitle extra={
-                <span className="text-3xs text-ink-400">
-                  已过 S/A + 门槛 + 配额（每机构≤{th?.per_publisher}、每领域≤{th?.per_domain}、同事件一条）
-                </span>
-              }>
+            <div className="border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
+              <SectionTitle
+                extra={
+                  <span className={clsx("text-[10px] text-slate-400", TABULAR_NUM_CLASS)}>
+                    同机构 ≤ {th?.per_publisher} · 同领域 ≤ {th?.per_domain}
+                  </span>
+                }
+              >
                 今日最重要的变化
               </SectionTitle>
 
               {top.length === 0 ? (
-                <div className="rounded-md border border-dashed border-ink-300 dark:border-ink-700 px-2.5 py-2.5 space-y-1.5">
-                  <div className="text-[13px] font-medium text-ink-600 dark:text-ink-300">
-                    今天没有达到首页门槛的重要变化
+                <div className="space-y-1.5 rounded-md border border-dashed border-slate-300 px-3 py-2.5 dark:border-slate-700">
+                  <div className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                    今日暂无达到 S/A 准入门槛的重要文章
                   </div>
-                  <div className="text-2xs text-ink-500 dark:text-ink-400 leading-relaxed">
-                    原因（接口返回）：{stats?.empty_reason ?? "未说明"}
+                  <div className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    原因：{stats?.empty_reason ?? "窗口内暂无符合全部阈值的高价值变化"}
                   </div>
-                  {th && (
-                    <div className="text-3xs text-ink-400 leading-relaxed">
-                      门限说明：{th.tier ?? "只收 S / A 级"}；全球重要性 ≥ {th.global_importance}；
-                      置信度 ≥ {Math.round(th.confidence * 100)}%；完整性 ≥ {th.completeness}；
-                      同机构 ≤ {th.per_publisher} 条、同领域 ≤ {th.per_domain} 条；最多 {th.max_items} 条。
-                    </div>
-                  )}
-                  <div className="text-3xs text-ink-400">
-                    这里不会用最新列表硬凑。想看全部信息请到{" "}
-                    <Link className="underline" to="/latest">最新信息</Link>，或看下方「尚待判断候选」。
+                  <div className="text-[11px] text-slate-400">
+                    可前往{" "}
+                    <Link className="text-emerald-700 underline dark:text-emerald-400" to="/stream">
+                      全球信息流
+                    </Link>{" "}
+                    浏览全部文章。
                   </div>
                 </div>
               ) : (
                 <ul className="space-y-1.5">
-                  {top.map((a, i) => (
-                    <li key={a.article_id}>
-                      <button
-                        className={`w-full text-left rounded px-1.5 py-1.5 transition-colors
-                          ${selected === a.article_id
-                            ? "bg-accent-mute/70 dark:bg-accent/10"
-                            : "hover:bg-ink-50 dark:hover:bg-ink-900"}`}
-                        onClick={() => setSelected(a.article_id)}>
-                        <div className="flex items-start gap-1.5">
-                          <span className="text-3xs font-mono text-ink-400 mt-0.5 w-3 shrink-0">{i + 1}</span>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-[13px] font-medium leading-snug text-ink-800 dark:text-ink-100">
-                              {a.title_zh || a.title}
-                            </div>
-                            <div className="mt-1 flex flex-wrap items-center gap-1">
-                              <ValueTierBadge tier={a.value_tier} small />
-                              <ContentKindChip kind={a.content_kind} label={a.content_kind_zh} />
-                              <TimeStateChip state={a.time_state} reason={a.time_state_reason} />
-                            </div>
-                            {a.summary && (
-                              <div className="mt-1 text-2xs leading-relaxed text-ink-500 dark:text-ink-400">
-                                {a.summary}
+                  {top.map((a, i) => {
+                    const t = cleanTitle(a.title_zh || a.title);
+                    const s = cleanSummary(a.summary, 160);
+                    const showS = Boolean(s) && s !== t;
+                    return (
+                      <li key={a.article_id}>
+                        <button
+                          type="button"
+                          className={clsx(
+                            "w-full rounded-md px-2 py-2 text-left transition-colors",
+                            selected === a.article_id
+                              ? "bg-emerald-500/10 dark:bg-emerald-500/15"
+                              : "hover:bg-slate-50 dark:hover:bg-slate-800/60",
+                          )}
+                          onClick={() => setSelected(a.article_id)}
+                        >
+                          <div className="flex items-start gap-2">
+                            <span className={clsx("mt-0.5 w-4 shrink-0 font-mono text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
+                              {i + 1}.
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[13px] font-medium leading-snug text-slate-900 dark:text-slate-50">
+                                {t}
                               </div>
-                            )}
-                            <ReasonLine card={a} />
-                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-3xs text-ink-400">
-                              <span className="font-medium text-ink-500 dark:text-ink-300">
-                                {a.publisher ?? "未知机构"}
-                              </span>
-                              <span>·</span>
-                              <span title={a.published_at ?? ""}>{timeAgo(a.published_at)}</span>
-                              {a.domain && (<><span>·</span><span>{a.domain}</span></>)}
-                              <a className="underline decoration-ink-300 hover:decoration-current"
-                                href={a.url} target="_blank" rel="noreferrer noopener"
-                                onClick={(e) => e.stopPropagation()}>
-                                原文 ↗
-                              </a>
+                              <div className="mt-1 flex flex-wrap items-center gap-1">
+                                <ValueTierBadge tier={a.value_tier} small />
+                                <ContentKindChip kind={a.content_kind} label={a.content_kind_zh} />
+                                <TimeStateChip state={a.time_state} reason={a.time_state_reason} />
+                              </div>
+                              {showS && (
+                                <div className="mt-1 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+                                  {s}
+                                </div>
+                              )}
+                              <ReasonLine card={a} />
+                              <div className={clsx("mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400", TABULAR_NUM_CLASS)}>
+                                <span className="font-medium text-slate-600 dark:text-slate-300">
+                                  {a.publisher ?? "未知机构"}
+                                </span>
+                                <span>·</span>
+                                <span>
+                                  {a.published_at ? formatRelativeShanghai(a.published_at) : "发布日期未载明"}
+                                </span>
+                                {a.domain && <span>· {a.domain}</span>}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </button>
-                    </li>
-                  ))}
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
 
-            {/* ---- ② 你的重点关注 ---- */}
-            <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800">
-              <SectionTitle extra={<span className="text-3xs text-ink-400">关注主题命中</span>}>
-                你的重点关注
+            <div className="border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
+              <SectionTitle
+                extra={
+                  <button
+                    type="button"
+                    className="btn !py-0.5 !px-2 text-[11px]"
+                    onClick={() => genMut.mutate()}
+                    disabled={genMut.isPending}
+                  >
+                    {genMut.isPending ? "生成中…" : d.brief.exists ? "重新生成" : "生成简报"}
+                  </button>
+                }
+              >
+                每日综述 · {d.day}
               </SectionTitle>
-              {personal.length === 0 ? (
-                <div className="text-2xs text-ink-400 leading-relaxed">
-                  当前窗口内没有命中你的关注主题。<Link className="underline" to="/topics">去「关注主题」</Link>
-                  新建或运行一次主题匹配后，这里会显示命中的信息。
-                </div>
-              ) : (
-                <ul className="space-y-1">
-                  {personal.map((a) => (
-                    <li key={`${a.article_id}-${a.topic ?? ""}`}>
-                      <button className="w-full text-left rounded px-1.5 py-1 hover:bg-ink-50 dark:hover:bg-ink-900"
-                        onClick={() => setSelected(a.article_id)}>
-                        <div className="flex items-center gap-1 text-3xs text-ink-400">
-                          {a.topic && <span className="chip text-accent border-accent/40">{a.topic}</span>}
-                          <ValueTierBadge tier={a.value_tier} small />
-                          <span>{timeAgo(a.published_at)}</span>
-                        </div>
-                        <div className="mt-0.5 text-[13px] leading-snug">{a.title_zh || a.title}</div>
-                        {a.match_reason && (
-                          <div className="text-3xs text-ink-400 line-clamp-1">命中理由：{a.match_reason}</div>
-                        )}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {/* ---- ③ 十二领域动态 ---- */}
-            <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800">
-              <SectionTitle extra={<span className="text-3xs text-ink-400">窗口内 NEW/UPDATED</span>}>
-                十二领域动态
-              </SectionTitle>
-              {domains.length === 0 ? (
-                <div className="text-2xs text-ink-400">窗口内没有任何领域的新信息。</div>
-              ) : (
-                <table className="w-full text-3xs">
-                  <thead className="text-ink-400">
-                    <tr>
-                      <th className="text-left font-medium py-0.5">领域</th>
-                      <th className="text-right font-medium">总</th>
-                      <th className="text-right font-medium text-signal-high">S</th>
-                      <th className="text-right font-medium text-accent">A</th>
-                      <th className="text-right font-medium">B</th>
-                      <th className="text-right font-medium">C</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {domains.map((row) => (
-                      <tr key={row.domain}
-                        className="border-t border-ink-100 dark:border-ink-800 hover:bg-ink-50 dark:hover:bg-ink-900">
-                        <td className="py-0.5 pr-1 truncate max-w-[150px]">
-                          <Link className="hover:underline" to={`/latest?domain=${encodeURIComponent(row.domain)}`}
-                            title={`查看「${row.domain}」的全部信息`}>
-                            {row.domain}
-                          </Link>
-                        </td>
-                        <td className="text-right font-mono">{row.total}</td>
-                        <td className="text-right font-mono">{row.S || ""}</td>
-                        <td className="text-right font-mono">{row.A || ""}</td>
-                        <td className="text-right font-mono">{row.B || ""}</td>
-                        <td className="text-right font-mono">{row.C || ""}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              <div className="mt-1 flex flex-wrap gap-1">
-                {domains.filter((x) => x.S + x.A > 0).map((row) => (
-                  <span key={row.domain} className="chip">
-                    {row.domain}
-                    {row.S > 0 && <span className="font-mono text-signal-high">S{row.S}</span>}
-                    {row.A > 0 && <span className="font-mono text-accent">A{row.A}</span>}
-                  </span>
-                ))}
-                {domains.every((x) => x.S + x.A === 0) && (
-                  <span className="text-3xs text-ink-400">各领域窗口内都没有 S/A 级信息</span>
-                )}
-              </div>
-            </div>
-
-            {/* ---- 今日简报（真实接口字段，生成按钮有真实行为） ---- */}
-            <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800">
-              <SectionTitle extra={
-                <button className="btn !py-0.5 !px-2 text-3xs" onClick={() => genMut.mutate()}
-                  disabled={genMut.isPending}>
-                  {genMut.isPending ? "生成中…" : d.brief.exists ? "重新生成" : "生成简报"}
-                </button>
-              }>
-                今日简报 · {d.day}
-              </SectionTitle>
-              <div className="flex flex-wrap items-center gap-1 text-3xs text-ink-400">
-                <span className="chip">AI: {d.brief.ai_status ?? "未生成"}</span>
-                <span className="chip">
-                  {d.brief.generated_at ? `生成于 ${timeAgo(d.brief.generated_at)}` : "尚未生成"}
-                </span>
-              </div>
-              {d.brief.narrative_zh && (
-                <p className="mt-1.5 text-2xs leading-relaxed text-ink-600 dark:text-ink-300">
-                  {d.brief.narrative_zh}
+              {d.brief.narrative_zh ? (
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {cleanSummary(d.brief.narrative_zh)}
                 </p>
+              ) : (
+                <div className="text-xs text-slate-400">尚未生成当日综述文本。</div>
               )}
               {genMut.error && <ErrorBox error={genMut.error} />}
             </div>
 
-            {/* ---- 尚待判断候选（独立区块，绝不混入今日重要变化） ---- */}
-            <div className="px-3 py-2.5 border-b border-ink-100 dark:border-ink-800 bg-amber-50/40 dark:bg-amber-950/10">
-              <SectionTitle extra={
-                pending.length > 8 ? (
-                  <button className="btn btn-ghost !py-0.5 !px-1.5 text-3xs"
-                    onClick={() => setShowAllPending((v) => !v)}>
-                    {showAllPending ? "收起" : `展开全部 ${pending.length} 条`}
-                  </button>
-                ) : undefined
-              }>
-                尚待判断候选（{pending.length}）
-              </SectionTitle>
-              <div className="mb-1.5 text-3xs text-amber-800 dark:text-amber-300 leading-relaxed">
-                这些还没通过价值判定（U 级未分析 / 时间状态异常），<b>不是重大事件</b>，
-                所以不计入上面的「今日最重要的变化」。
+            {domains.length > 0 && (
+              <div className="border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
+                <SectionTitle>十二领域窗口动态</SectionTitle>
+                <div className="space-y-1">
+                  {domains.map((row) => (
+                    <div
+                      key={row.domain}
+                      className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300"
+                    >
+                      <Link
+                        className="truncate hover:underline"
+                        to={`/stream?domain=${encodeURIComponent(row.domain)}`}
+                      >
+                        {row.domain}
+                      </Link>
+                      <span className={clsx("font-mono text-slate-400", TABULAR_NUM_CLASS)}>
+                        总 {row.total} {row.S > 0 ? `· S${row.S}` : ""} {row.A > 0 ? `· A${row.A}` : ""}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              {pending.length === 0 ? (
-                <div className="text-2xs text-ink-400">窗口内没有进入待判断区的候选。</div>
-              ) : (
-                <ul className="space-y-0.5">
+            )}
+
+            {pending.length > 0 && (
+              <div className="bg-amber-50/40 px-3.5 py-2.5 dark:bg-amber-950/15">
+                <SectionTitle
+                  extra={
+                    pending.length > 8 ? (
+                      <button
+                        type="button"
+                        className="btn btn-ghost !py-0.5 !px-1.5 text-[10px]"
+                        onClick={() => setShowAllPending((v) => !v)}
+                      >
+                        {showAllPending ? "收起" : `展开全部 ${pending.length}`}
+                      </button>
+                    ) : undefined
+                  }
+                >
+                  尚待判断候选（{pending.length}）
+                </SectionTitle>
+                <ul className="space-y-1">
                   {pendingShown.map((a) => (
                     <li key={a.article_id}>
-                      <button className="w-full text-left rounded px-1 py-0.5 hover:bg-ink-50 dark:hover:bg-ink-900"
-                        onClick={() => setSelected(a.article_id)}>
-                        <div className="text-2xs leading-snug text-ink-600 dark:text-ink-300 line-clamp-2">
-                          {a.title_zh || a.title}
+                      <button
+                        type="button"
+                        className="w-full rounded px-1.5 py-1 text-left hover:bg-white/70 dark:hover:bg-slate-800/60"
+                        onClick={() => setSelected(a.article_id)}
+                      >
+                        <div className="line-clamp-2 text-xs text-slate-700 dark:text-slate-200">
+                          {cleanTitle(a.title_zh || a.title)}
                         </div>
-                        <div className="flex flex-wrap items-center gap-1 text-3xs text-ink-400">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1">
                           <ValueTierBadge tier={a.value_tier} small />
                           <TimeStateChip state={a.time_state} reason={a.time_state_reason} />
-                          <span className="truncate max-w-[110px]">{a.publisher ?? "未知机构"}</span>
+                          <span className="truncate text-[10px] text-slate-400">
+                            {a.publisher ?? "未知机构"}
+                          </span>
                         </div>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {/* ---- 值得继续观察（B 级、影响未明） ---- */}
-            {watch.length > 0 && (
-              <div className="px-3 py-2.5">
-                <SectionTitle extra={<span className="text-3xs text-ink-400">B 级但证据强、影响未明</span>}>
-                  值得继续观察
-                </SectionTitle>
-                <ul className="space-y-0.5">
-                  {watch.slice(0, 6).map((a) => (
-                    <li key={a.article_id}>
-                      <button className="w-full text-left text-2xs leading-snug rounded px-1 py-0.5
-                        hover:bg-ink-50 dark:hover:bg-ink-900"
-                        onClick={() => setSelected(a.article_id)}>
-                        <ValueTierBadge tier={a.value_tier} small />
-                        <span className="ml-1">{a.title_zh || a.title}</span>
-                        <span className="ml-1 text-ink-400">· {a.publisher}</span>
                       </button>
                     </li>
                   ))}
@@ -355,26 +316,27 @@ export default function Today() {
         )}
       </div>
 
-      {/* ---------------- 右：详情 ---------------- */}
-      <div className="min-w-0 flex-1 bg-ink-50 dark:bg-ink-950">
+      {/* 右：详情阅读窗格 */}
+      <div className="min-w-0 flex-1 bg-slate-50 dark:bg-[#0B0F17]">
         {selected ? (
           <ArticleDetailPane articleId={selected} onClose={() => setSelected(null)} />
         ) : (
-          <Empty title="选择一条信息开始阅读"
-            hint="今日重要变化按价值层级与门限选出；点开后右侧显示判定依据、原文证据与完整正文。" />
+          <Empty
+            title="选择一条信息开始阅读"
+            hint="今日重要变化按 S/A 价值层级与门限选出；点击左侧任意条目即可展开证据与正文。"
+          />
         )}
       </div>
     </div>
   );
 }
 
-/** 推荐理由：来自规则的 value_detail.reasons（真实字段，不编造） */
 function ReasonLine({ card }: { card: ArticleCard }) {
   const reasons = card.value_detail?.reasons ?? [];
   if (!reasons.length) return null;
   return (
-    <div className="mt-1 text-3xs leading-relaxed text-ink-400">
-      <span className="text-ink-500 dark:text-ink-400">推荐理由：</span>
+    <div className="mt-1 text-[10.5px] leading-relaxed text-slate-400">
+      <span>准入依据：</span>
       {reasons.slice(0, 3).join("；")}
     </div>
   );

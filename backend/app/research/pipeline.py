@@ -1333,10 +1333,18 @@ def _update_gaps(event_id: str, j: dict, aid: int, open_gaps: list[dict],
             req_status = str(item.get("resolution") or item.get("status") or "RESOLVED").strip().upper()
             if item.get("basis"):
                 basis = str(item["basis"])[:300]
-            if isinstance(item.get("_verification"), dict) and item["_verification"].get("quote_verified"):
+            if isinstance(item.get("_verification"), dict):
+                if not item["_verification"].get("quote_verified"):
+                    # D-2 修复：若该缺口自带的引文核验失败，绝不允许借用同篇其他事实的引文蒙混过关
+                    continue
                 quote = item["_verification"].get("snippet") or quote
-            elif item.get("quote") and not default_quote:
-                quote = str(item["quote"])[:400]
+            elif item.get("quote"):
+                # 若调用方直接传入未预核验的 quote，拒绝未经原文核实的字面引用（除非与已核实 default_quote 一致）
+                raw_item_q = str(item["quote"]).strip()
+                if default_quote and raw_item_q in default_quote:
+                    quote = default_quote
+                else:
+                    continue
             if isinstance(item.get("still_missing"), list):
                 item_missing = [str(x).strip() for x in item["still_missing"] if str(x).strip()]
         elif isinstance(item, str):

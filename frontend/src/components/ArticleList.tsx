@@ -1,10 +1,23 @@
+import clsx from "clsx";
 import { ArticleCard } from "../types";
-import { ContentKindChip, Highlight, TimeStateChip, ValueTierBadge, timeAgo } from "./ui";
+import { ContentKindChip, Highlight, TimeStateChip, ValueTierBadge } from "./ui";
+import {
+  TABULAR_NUM_CLASS,
+  cleanSummary,
+  cleanTitle,
+  formatPrecisionDate,
+  formatRelativeShanghai,
+} from "../lib/format";
+import { sourceTierMeta } from "../lib/labels";
 
 export type Density = "compact" | "summary";
 
 export default function ArticleList({
-  items, selectedId, onSelect, query, density = "summary",
+  items,
+  selectedId,
+  onSelect,
+  query,
+  density = "summary",
 }: {
   items: ArticleCard[];
   selectedId?: number | null;
@@ -14,50 +27,104 @@ export default function ArticleList({
 }) {
   if (!items.length) return null;
   const compact = density === "compact";
+
   return (
-    <ul className="divide-y divide-ink-100 dark:divide-ink-800">
+    <ul className="divide-y divide-slate-200/70 dark:divide-slate-800">
       {items.map((a) => {
         const active = selectedId === a.article_id;
-        const title = a.title_zh || a.title || "（无标题）";
+        const primaryTitle = cleanTitle(a.title_zh || a.title, "（无标题）");
+        const origTitle = a.title_zh && a.title ? cleanTitle(a.title) : "";
+        const rawSummary = cleanSummary(a.summary, 220);
+        const showSummary =
+          !compact &&
+          Boolean(rawSummary) &&
+          rawSummary !== primaryTitle &&
+          rawSummary !== origTitle;
         const isDup = a.duplicate_of !== null;
+        const pubUnknown = !a.published_at || a.time_state === "UNKNOWN_DATE";
+        const pubTimeText = pubUnknown
+          ? "发布日期未载明"
+          : formatRelativeShanghai(a.published_at, { fallback: "发布日期未载明" });
+        const pubTitleTooltip = pubUnknown
+          ? "原网页未标注可靠发布日期（绝不用采集时间冒充发布时间）"
+          : `原文发布（北京时间 UTC+8）：${formatPrecisionDate(a.published_at, "EXACT")}`;
+        const tierInfo = a.tier ? sourceTierMeta(a.tier) : null;
+
         return (
           <li key={a.article_id} id={`art-${a.article_id}`}>
             <button
+              type="button"
               onClick={() => onSelect(a.article_id)}
-              className={`w-full text-left px-3 ${compact ? "py-1.5" : "py-2.5"} transition-colors
-                ${active ? "bg-accent-mute/70 dark:bg-accent/10" : "hover:bg-ink-50 dark:hover:bg-ink-900"}
-                ${a.read ? "opacity-70" : ""}`}
+              className={clsx(
+                "w-full text-left px-3 transition-colors",
+                compact ? "py-1.5" : "py-2.5",
+                active
+                  ? "bg-emerald-500/10 dark:bg-emerald-500/15 border-l-2 border-l-emerald-500"
+                  : "hover:bg-slate-50 dark:hover:bg-slate-800/60",
+                a.read && !active && "opacity-75",
+              )}
             >
               <div className="flex items-start gap-2">
-                <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full
-                  ${a.read ? "bg-transparent" : "bg-accent"}`} />
-                <div className="min-w-0 flex-1">
-                  <div className={`leading-snug font-medium text-ink-800 dark:text-ink-100
-                    ${compact ? "text-[13px] truncate" : "text-[13.5px]"} ${a.read ? "font-normal" : ""}`}>
-                    <Highlight text={title} query={query} />
-                  </div>
-                  {!compact && a.title_zh && a.title && (
-                    <div className="mt-0.5 truncate text-2xs text-ink-400 font-serif">{a.title}</div>
+                <span
+                  className={clsx(
+                    "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
+                    a.read ? "bg-transparent" : "bg-emerald-500",
                   )}
-                  {!compact && a.summary && (
-                    <div className="mt-1 line-clamp-2 text-2xs leading-relaxed text-ink-500 dark:text-ink-400">
-                      {a.summary}
+                />
+                <div className="min-w-0 flex-1">
+                  <div
+                    className={clsx(
+                      "leading-snug text-slate-900 dark:text-slate-100",
+                      compact ? "text-[13px] truncate" : "text-[13.5px]",
+                      a.read ? "font-normal" : "font-medium",
+                    )}
+                  >
+                    <Highlight text={primaryTitle} query={query} />
+                  </div>
+                  {!compact && origTitle && origTitle !== primaryTitle && (
+                    <div className="mt-0.5 truncate font-serif text-[11px] text-slate-400 dark:text-slate-500">
+                      {origTitle}
                     </div>
                   )}
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-3xs text-ink-400">
+                  {showSummary && (
+                    <div className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+                      {rawSummary}
+                    </div>
+                  )}
+                  <div className={clsx("mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400", TABULAR_NUM_CLASS)}>
                     <ValueTierBadge tier={a.value_tier} small />
+                    {a.tier && (
+                      <span className="chip" title={tierInfo?.desc}>
+                        {a.tier}
+                      </span>
+                    )}
                     <ContentKindChip kind={a.content_kind} label={a.content_kind_zh} />
-                    <span className="font-medium text-ink-500 dark:text-ink-300 truncate max-w-[160px]">
-                      {a.publisher ?? "未知机构"}
+                    <span className="max-w-[150px] truncate font-medium text-slate-600 dark:text-slate-300">
+                      {a.publisher ? cleanTitle(a.publisher) : "未知机构"}
                     </span>
-                    <span>·</span>
-                    <span title={a.published_at ?? ""}>{timeAgo(a.published_at)}</span>
+                    <span className="text-slate-300 dark:text-slate-700">·</span>
+                    <span
+                      title={pubTitleTooltip}
+                      className={clsx(
+                        pubUnknown ? "text-slate-400 dark:text-slate-500 italic" : "font-mono",
+                      )}
+                    >
+                      {pubTimeText}
+                    </span>
                     <TimeStateChip state={a.time_state} reason={a.time_state_reason} />
-                    {!compact && a.domain && <span>{a.domain}</span>}
-                    {a.starred && <span className="chip text-amber-600 border-amber-400/50">★</span>}
-                    {isDup && <span className="chip text-ink-400">重复</span>}
+                    {!compact && a.domain && (
+                      <span className="text-slate-400 dark:text-slate-500">{a.domain}</span>
+                    )}
+                    {a.starred && (
+                      <span className="chip border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                        ★
+                      </span>
+                    )}
+                    {isDup && <span className="chip text-slate-400">同源重复</span>}
                     {a.extraction_status === "failed" && (
-                      <span className="chip text-ink-400" title="正文提取失败，仅保留标题与来源">正文缺失</span>
+                      <span className="chip text-slate-400" title="正文提取失败，仅保留标题与来源">
+                        正文缺失
+                      </span>
                     )}
                   </div>
                 </div>

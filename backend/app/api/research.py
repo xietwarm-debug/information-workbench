@@ -252,6 +252,7 @@ def get_task(task_id: str):
                            WHERE d.task_id = ?""", (task_id,))
     effective_new_info = any(
         (d.get("effective_class") or "") in EFFECTIVE_EVIDENCE_CLASSES
+        and bool(d.get("quote_verified"))
         for d in discoveries
     )
     return {

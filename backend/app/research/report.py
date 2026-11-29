@@ -51,11 +51,19 @@ def build(task_id: str, *, model: str | None = None) -> dict:
     results = _rows("""SELECT title, url, domain, quality_score, decision, is_primary,
                               reject_reason FROM search_results WHERE task_id = ?
                        ORDER BY quality_score DESC LIMIT 40""", (task_id,))
-    discoveries = _rows("""SELECT d.article_id, d.discovery_type, d.is_independent,
+    discoveries = _rows("""SELECT d.article_id,
+                                  COALESCE(d.final_evidence_class, d.evidence_class, d.discovery_type) AS discovery_type,
+                                  d.is_independent, d.quote_verified, d.snippet,
                                   a.original_title, a.original_url, a.published_at,
                                   a.source_identity
                            FROM evidence_discoveries d JOIN articles a
-                             ON a.article_id = d.article_id WHERE d.task_id = ?""",
+                             ON a.article_id = d.article_id
+                           WHERE d.task_id = ?
+                             AND COALESCE(d.quote_verified, 0) = 1
+                             AND COALESCE(d.final_evidence_class, d.evidence_class, '') IN (
+                                 'NEW_FACT_EVIDENCE','INDEPENDENT_CORROBORATION',
+                                 'CONTRADICTING_EVIDENCE','CORRECTION','CORRECTION_EVIDENCE'
+                             )""",
                         (task_id,))
     gaps = _rows("""SELECT gap_id, gap_type, description, status, resolution_note
                     FROM research_gaps WHERE event_id = ?

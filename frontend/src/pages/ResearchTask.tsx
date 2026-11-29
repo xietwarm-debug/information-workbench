@@ -2,15 +2,50 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
+import clsx from "clsx";
 import { api } from "../api";
+import { ResearchReport, ResearchTaskDetail } from "../types";
 import {
-  RESEARCH_DISCOVERY_TYPE_LABEL, RESEARCH_GAP_STATUS_LABEL, RESEARCH_GAP_TYPE_LABEL,
-  RESEARCH_MODE_LABEL, RESEARCH_TASK_STATUS_LABEL, RESEARCH_TASK_TYPE_LABEL,
-  ResearchReport, ResearchTaskDetail,
-} from "../types";
-import { ErrorBox, Loading, SectionTitle, timeAgo } from "../components/ui";
+  ErrorBanner,
+  LoadingSkeleton,
+  MetricCard,
+  PageHeader,
+  SlideDrawer,
+} from "../components/UIPrimitives";
+import {
+  EpistemicBadge,
+  EpistemicCallout,
+  QuoteMatchBadge,
+} from "../components/EvidenceBadge";
+import { SectionTitle } from "../components/ui";
+import {
+  TABULAR_NUM_CLASS,
+  cleanSummary,
+  cleanTitle,
+  formatCredits,
+  formatNumber,
+  formatPrecisionDate,
+  formatRelativeShanghai,
+} from "../lib/format";
+import {
+  DISCOVERY_TYPE_META,
+  EXTRACTION_STATUS_META,
+  PIPELINE_STEP_META,
+  TONE_STYLES,
+  evidenceClassMeta,
+  getEnumMeta,
+  languageLabel,
+  localizeTextTokens,
+  providerNameLabel,
+  researchGapStatusMeta,
+  researchGapTypeMeta,
+  researchModeMeta,
+  researchTaskStatusMeta,
+  researchTaskTypeMeta,
+  searchDecisionMeta,
+  usageKindLabel,
+} from "../lib/labels";
 
-/** sqlite 原样返回的 JSON 列可能是字符串，统一解析成字符串数组 */
 function jsonList(v: unknown): string[] {
   if (Array.isArray(v)) return v.map((x) => String(x)).filter(Boolean);
   if (typeof v === "string" && v.trim()) {
@@ -18,39 +53,64 @@ function jsonList(v: unknown): string[] {
       const p = JSON.parse(v);
       if (Array.isArray(p)) return p.map((x) => String(x)).filter(Boolean);
     } catch {
-      /* 非 JSON：按纯文本处理 */
+      /* 非 JSON */
     }
     return [v];
   }
   return [];
 }
 
-const num = (v: unknown, digits = 2): string =>
-  v === null || v === undefined || Number.isNaN(Number(v)) ? "—" : Number(v).toFixed(digits);
+function parseStepPairs(raw: unknown): { step: string; status: string }[] {
+  if (!raw) return [];
+  if (Array.isArray(raw)) {
+    return raw.map((it: any) =>
+      typeof it === "string"
+        ? { step: it, status: "OK" }
+        : { step: String(it.step || ""), status: String(it.status || "OK") },
+    );
+  }
+  if (typeof raw === "string") {
+    return raw
+      .split(";")
+      .map((seg) => seg.trim())
+      .filter(Boolean)
+      .map((seg) => {
+        const [step, status] = seg.split("=").map((s) => s.trim());
+        return { step: step || seg, status: status || "OK" };
+      });
+  }
+  return [];
+}
 
 function Row({ k, v }: { k: string; v: ReactNode }) {
   return (
-    <div className="flex justify-between gap-3 text-2xs py-0.5">
-      <span className="text-ink-400 shrink-0">{k}</span>
-      <span className="text-ink-700 dark:text-ink-200 text-right">{v}</span>
+    <div className="flex items-baseline justify-between gap-3 py-1 text-xs">
+      <span className="shrink-0 text-slate-400">{k}</span>
+      <span className="text-right text-slate-700 dark:text-slate-200">{v}</span>
     </div>
   );
 }
 
 /**
- * 研究任务详情（v0.4）：计划 / 查询 / 结果 / 证据发现 / 缺口 / 执行与报告
- * 关键约束：effective_new_info=false 时必须显著提示"本次没有发现实质新证据"。
+ * 研究任务审计详情页（/research/task/:id）
+ * - 完整披露 partial_failure / failed_steps
+ * - 诚实披露调用级预算账本（PARTIAL_UNCONFIRMED 绝不伪造零成本）
+ * - 17 步流水线追踪抽屉 + 原文逐字引语证据核验
  */
 export default function ResearchTask() {
   const { id = "" } = useParams();
   const nav = useNavigate();
   const qc = useQueryClient();
+
   const [report, setReport] = useState<ResearchReport | null>(null);
   const [exported, setExported] = useState<any>(null);
   const [discovered, setDiscovered] = useState<any>(null);
+  const [traceOpen, setTraceOpen] = useState(false);
 
   const q = useQuery<ResearchTaskDetail>({
-    queryKey: ["research-task", id], queryFn: () => api.researchTask(id), enabled: !!id,
+    queryKey: ["research-task", id],
+    queryFn: () => api.researchTask(id),
+    enabled: !!id,
   });
 
   const refresh = () => {
@@ -67,7 +127,11 @@ export default function ResearchTask() {
   const cancel = useMutation({ mutationFn: () => api.cancelResearchTask(id), onSuccess: refresh });
   const mkReport = useMutation({
     mutationFn: () => api.researchTaskReport(id),
-    onSuccess: (r) => { setReport(r); setExported(null); refresh(); },
+    onSuccess: (r) => {
+      setReport(r);
+      setExported(null);
+      refresh();
+    },
   });
   const exportReport = useMutation({
     mutationFn: (rid: string) => api.exportResearchReport(rid),
@@ -75,424 +139,760 @@ export default function ResearchTask() {
   });
   const discover = useMutation({
     mutationFn: () => api.discoverResearchSources(id),
-    onSuccess: (r) => { setDiscovered(r); refresh(); },
+    onSuccess: (r) => {
+      setDiscovered(r);
+      refresh();
+    },
   });
 
-  if (q.isLoading) return <div className="p-4"><Loading label="读取研究任务…" /></div>;
-  if (q.error) return <div className="p-4"><ErrorBox error={q.error} /></div>;
+  if (q.isLoading) {
+    return (
+      <div className="mx-auto max-w-[1440px] p-4">
+        <LoadingSkeleton variant="detail" />
+      </div>
+    );
+  }
+  if (q.error) {
+    return (
+      <div className="mx-auto max-w-[1440px] p-4">
+        <ErrorBanner error={q.error} onRetry={() => q.refetch()} />
+      </div>
+    );
+  }
   const d = q.data;
-  if (!d) return <div className="p-4 text-2xs text-ink-400">任务不存在。</div>;
+  if (!d) return <div className="p-6 text-sm text-slate-500">研究任务不存在。</div>;
 
   const t = d.task;
   const plan = d.plans[0];
-  const cost = Number(t.actual_cost || 0);
-  const budget = Number(t.budget_limit || 0);
-  const pct = budget > 0 ? Math.min(100, Math.round((cost / budget) * 100)) : 0;
-  const running = t.status === "RUNNING" || t.status === "QUEUED";
+  const budgetLedger = d.budget ?? t.budget ?? null;
+  const spent = Number(budgetLedger?.spent ?? t.actual_cost ?? 0);
+  const budgetLimit = Number(budgetLedger?.budget_limit ?? t.budget_limit ?? 0);
+  const pct = budgetLimit > 0 ? Math.min(100, Math.round((spent / budgetLimit) * 100)) : 0;
+  const hasUnconfirmed =
+    budgetLedger?.cost_status === "PARTIAL_UNCONFIRMED" || Boolean(budgetLedger?.has_unconfirmed_cost);
+
+  const partialFailure = Boolean(d.partial_failure ?? t.partial_failure);
+  const failedSteps = d.failed_steps ?? t.failed_steps ?? [];
+  const eventTitle = cleanTitle(d.event_title || t.event_title || "", "");
+
+  const isRunningOrWaiting = ["RUNNING", "PENDING", "QUEUED", "RETRY_WAIT"].includes(t.status);
+  const isPaused = t.status === "PAUSED";
+  const isTerminal = ["COMPLETED", "FAILED", "CANCELLED", "BUDGET_EXHAUSTED"].includes(t.status);
+  const canRun = !isTerminal && !isPaused;
   const busy = run.isPending;
 
+  const stMeta = researchTaskStatusMeta(t.status);
+  const typeMeta = researchTaskTypeMeta(t.task_type);
+  const modeMeta = researchModeMeta(t.mode);
+
+  const resultsWithSteps = d.results.filter((r) => Boolean(r.steps || r.extraction_status || r.failure_reason));
+
   return (
-    <div className="p-3 space-y-2">
-      <SectionTitle extra={
-        <div className="flex items-center gap-1.5">
-          <button className="btn btn-ghost !py-0.5 !px-2 text-3xs" onClick={() => nav("/research")}>
-            返回主动研究
-          </button>
-          <button className="btn btn-ghost !py-0.5 !px-2 text-3xs" onClick={() => q.refetch()}
-            disabled={q.isFetching}>
-            {q.isFetching ? "刷新中…" : "刷新"}
-          </button>
-        </div>
-      }>
-        研究任务详情
-      </SectionTitle>
-
-      {/* 头部 */}
-      <div className="card p-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="chip text-3xs text-accent border-accent/40">
-                {RESEARCH_TASK_STATUS_LABEL[t.status] || t.status}
-              </span>
-              <span className="chip text-3xs">{RESEARCH_TASK_TYPE_LABEL[t.task_type] || t.task_type}</span>
-              <span className="chip text-3xs">{RESEARCH_MODE_LABEL[t.mode] || t.mode}</span>
-              <span className="chip text-3xs">优先级 P{t.priority}</span>
-              <span className="chip text-3xs font-mono text-ink-400">{t.task_id}</span>
-              {t.target_event_id && (
-                <button className="chip text-3xs font-mono text-accent border-accent/40"
-                  onClick={() => nav(`/events/${t.target_event_id}`)}>
-                  事件 {t.target_event_id}
-                </button>
-              )}
-            </div>
-            <h1 className="text-[15px] font-semibold leading-snug mt-1">
-              {t.question || "（未填写提问：按事件缺口自动生成计划）"}
-            </h1>
-            <div className="text-3xs text-ink-400 mt-0.5">
-              创建 {timeAgo(t.created_at)}
-              {t.started_at && <> · 开始 {timeAgo(t.started_at)}</>}
-              {t.completed_at && <> · 结束 {timeAgo(t.completed_at)}</>}
-            </div>
-          </div>
-          <div className="shrink-0 text-right">
-            <div className="font-mono text-[17px] leading-none">
-              {num(cost)} <span className="text-3xs text-ink-400">/ {num(budget)} credits</span>
-            </div>
-            <div className="mt-1 h-1.5 w-32 ml-auto rounded bg-ink-100 dark:bg-ink-800 overflow-hidden">
-              <div className="h-1.5 rounded bg-accent" style={{ width: pct + "%" }} />
-            </div>
-            <div className="text-3xs text-ink-400 mt-0.5">预算使用 {pct}%</div>
-          </div>
-        </div>
-        <div className="mt-2 grid grid-cols-2 md:grid-cols-6 gap-2">
-          {([
-            ["轮次", t.current_iteration + " / " + t.max_iterations],
-            ["查询数", String(t.queries_used)],
-            ["抓取页数", String(t.pages_fetched)],
-            ["新增文章", String(t.new_articles)],
-            ["新增证据", String(t.new_evidence)],
-            ["解决缺口", String(t.gaps_resolved)],
-          ] as [string, string][]).map(([k, v]) => (
-            <div key={k} className="rounded-md border border-ink-200 dark:border-ink-800 px-2 py-1">
-              <div className="text-3xs text-ink-400">{k}</div>
-              <div className="font-mono text-2xs text-ink-800 dark:text-ink-100">{v}</div>
-            </div>
-          ))}
-        </div>
-        {t.summary && <div className="text-2xs text-ink-600 dark:text-ink-300 mt-1.5">{t.summary}</div>}
-        {t.error && (
-          <div className="text-2xs text-red-600 dark:text-red-400 mt-1">错误：{t.error}</div>
+    <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
+      <PageHeader
+        eyebrow={
+          <span className="flex flex-wrap items-center gap-1.5">
+            <span className={clsx("chip", TONE_STYLES[stMeta.tone].badge)}>{stMeta.label}</span>
+            <span className={clsx("chip", TONE_STYLES[typeMeta.tone].badge)}>{typeMeta.label}</span>
+            <span className={clsx("chip", TONE_STYLES[modeMeta.tone].badge)}>{modeMeta.label}</span>
+            <span className="font-mono text-[10px] text-slate-400">{t.task_id}</span>
+          </span>
+        }
+        title={cleanTitle(
+          t.question || (eventTitle ? `围绕「${eventTitle}」开展定向补证` : "按事件缺口自动生成研究计划"),
         )}
-      </div>
-
-      {/* 无实质新证据：显著提示，不允许用文字摘要冒充成果 */}
-      {!d.effective_new_info && (
-        <div className="rounded-lg border border-amber-400/60 bg-amber-50 dark:bg-amber-950/30 px-3 py-2">
-          <div className="text-[13px] font-semibold text-amber-800 dark:text-amber-300">
-            本次没有发现实质新证据
-          </div>
-          <div className="text-3xs text-amber-700 dark:text-amber-400 mt-0.5 leading-relaxed">
-            effective_new_info = false：本次执行没有新增文章，也没有记录到新的证据发现。
-            下面的查询记录与计划只说明「搜过什么」，不代表已经核实了任何主张。
-          </div>
-          {t.current_iteration === 0 && (
-            <div className="text-3xs text-amber-700 dark:text-amber-400 mt-0.5">
-              注意：该任务还没有执行过任何一轮（轮次 0/{t.max_iterations}）。
-              先点右侧「执行一轮」再判断是否有新证据。
-            </div>
-          )}
-        </div>
-      )}
-
-      <div className="grid grid-cols-12 gap-2 items-start">
-        {/* 左：计划 / 查询 / 结果 / 发现 / 缺口 */}
-        <div className="col-span-12 lg:col-span-8 space-y-2">
-          <div className="card p-3">
-            <SectionTitle extra={
-              <span className="text-3xs text-ink-400">
-                共 {d.plans.length} 份{plan ? "｜当前 v" + plan.version : ""}
-              </span>
-            }>
-              搜索计划
-            </SectionTitle>
-            {!plan && (
-              <div className="text-2xs text-ink-400">
-                还没有生成搜索计划。点右侧「执行一轮」后由 planner 依据事件缺口生成。
-              </div>
-            )}
-            {plan && (
-              <div className="space-y-1">
-                <div className="text-2xs leading-relaxed text-ink-800 dark:text-ink-100">
-                  {plan.goal || "（计划未写目标）"}
-                </div>
-                <div className="flex flex-wrap gap-1 mt-1">
-                  {jsonList(plan.keywords_zh).map((k) => (
-                    <span key={"zh-" + k} className="chip text-3xs">中文 · {k}</span>
-                  ))}
-                  {jsonList(plan.keywords_en).map((k) => (
-                    <span key={"en-" + k} className="chip text-3xs">EN · {k}</span>
-                  ))}
-                  {jsonList(plan.keywords_local).map((k) => (
-                    <span key={"lo-" + k} className="chip text-3xs">本地 · {k}</span>
-                  ))}
-                </div>
-                <div className="grid grid-cols-2 gap-x-4 mt-1">
-                  <Row k="最多查询" v={plan.max_queries + " 条"} />
-                  <Row k="最多抓取" v={plan.max_pages + " 页"} />
-                  <Row k="计划预算" v={num(plan.budget) + " credits"} />
-                  <Row k="计划花费" v={num(plan.credits) + " credits"} />
-                </div>
-                {jsonList(plan.claims_to_verify).length > 0 && (
-                  <div className="text-3xs text-ink-500 mt-1">
-                    待核实主张：{jsonList(plan.claims_to_verify).join("；")}
-                  </div>
-                )}
-                <div className="text-3xs text-ink-500 mt-1">
-                  成功条件：{plan.success_criteria || "—"}
-                </div>
-                <div className="text-3xs text-ink-500">终止条件：{plan.stop_criteria || "—"}</div>
-              </div>
-            )}
-          </div>
-
-          <div className="card p-3">
-            <SectionTitle extra={<span className="text-3xs text-ink-400">{d.queries.length} 条</span>}>
-              已执行查询
-            </SectionTitle>
-            {d.queries.length === 0 ? (
-              <div className="text-2xs text-ink-400">还没有执行过查询。</div>
-            ) : (
-              <div className="overflow-auto">
-                <table className="w-full text-3xs">
-                  <thead>
-                    <tr className="text-ink-400">
-                      <th className="text-left font-normal py-0.5">查询</th>
-                      <th className="text-left font-normal">语言</th>
-                      <th className="text-left font-normal">服务</th>
-                      <th className="text-left font-normal">结果数</th>
-                      <th className="text-left font-normal">有效数</th>
-                      <th className="text-left font-normal">状态</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {d.queries.map((x) => (
-                      <tr key={x.query_id} className="border-t border-ink-100 dark:border-ink-800">
-                        <td className="py-1 pr-2 max-w-[320px] break-words">
-                          {x.query}
-                          {x.error && <div className="text-red-600 dark:text-red-400">{x.error}</div>}
-                        </td>
-                        <td className="pr-2 text-ink-500">{x.language || "—"}</td>
-                        <td className="pr-2 text-ink-500">{x.provider || "—"}</td>
-                        <td className="pr-2 font-mono">{x.results_count}</td>
-                        <td className="pr-2 font-mono">{x.valid_results}</td>
-                        <td>{x.status}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-
-          <div className="card p-3">
-            <SectionTitle extra={
-              <span className="text-3xs text-ink-400">
-                {d.results.length} 条｜接受 {d.results.filter((r) => r.decision === "ACCEPT").length}
-              </span>
-            }>
-              搜索结果与判断
-            </SectionTitle>
-            {d.results.length === 0 ? (
-              <div className="text-2xs text-ink-400">
-                还没有搜索结果。搜索服务不可用或查询未执行时，这里就是空的——不会补任何假结果。
-              </div>
-            ) : (
-              <div className="max-h-[420px] overflow-auto">
-                <table className="w-full text-3xs">
-                  <thead>
-                    <tr className="text-ink-400">
-                      <th className="text-left font-normal py-0.5">标题</th>
-                      <th className="text-left font-normal">域名</th>
-                      <th className="text-left font-normal">质量分</th>
-                      <th className="text-left font-normal">判断</th>
-                      <th className="text-left font-normal">原文</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {d.results.map((r) => (
-                      <tr key={r.result_id} className="border-t border-ink-100 dark:border-ink-800 align-top">
-                        <td className="py-1 pr-2">
-                          <a href={r.url} target="_blank" rel="noreferrer"
-                            className="text-ink-800 dark:text-ink-100 hover:text-accent break-words">
-                            {r.title || r.url}
-                          </a>
-                          {r.reject_reason && (
-                            <div className="text-ink-400 mt-0.5">拒绝原因：{r.reject_reason}</div>
-                          )}
-                        </td>
-                        <td className="pr-2 text-ink-500">{r.domain || "—"}</td>
-                        <td className="pr-2 font-mono text-ink-500">{num(r.quality_score)}</td>
-                        <td className="pr-2">
-                          <span className={`chip text-3xs ${r.decision === "ACCEPT"
-                            ? "text-emerald-700 border-emerald-300 dark:text-emerald-400"
-                            : "text-ink-400"}`}>{r.decision}</span>
-                        </td>
-                        <td>{r.is_primary ? "是" : "否"}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-
-          <div className="card p-3">
-            <SectionTitle extra={<span className="text-3xs text-ink-400">{d.discoveries.length} 条</span>}>
-              已发现证据
-            </SectionTitle>
-            {d.discoveries.length === 0 ? (
-              <div className="text-2xs text-ink-400">
-                本次没有发现新证据（evidence_discoveries 为空）。这就是 effective_new_info=false 的原因。
-              </div>
-            ) : (
-              <div className="space-y-1">
-                {d.discoveries.map((x) => (
-                  <div key={x.article_id} className="text-2xs border-b border-ink-100 dark:border-ink-800 pb-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <button className="font-mono text-3xs text-accent underline decoration-dotted"
-                        onClick={() => nav(`/article/${x.article_id}`)}>#{x.article_id}</button>
-                      <span className="chip text-3xs">
-                        {RESEARCH_DISCOVERY_TYPE_LABEL[x.discovery_type] || x.discovery_type}
-                      </span>
-                      <span className={`chip text-3xs ${x.is_independent
-                        ? "text-emerald-700 border-emerald-300 dark:text-emerald-400" : ""}`}>
-                        {x.is_independent ? "独立来源" : "非独立"}
-                      </span>
-                    </div>
-                    <div className="text-ink-700 dark:text-ink-200 mt-0.5 leading-snug">
-                      {x.original_title || "（标题为空）"}
-                    </div>
-                    {x.note && <div className="text-3xs text-ink-400">{x.note}</div>}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="card p-3">
-            <SectionTitle extra={<span className="text-3xs text-ink-400">{d.gaps.length} 条</span>}>
-              事件证据缺口
-            </SectionTitle>
-            {d.gaps.length === 0 ? (
-              <div className="text-2xs text-ink-400">
-                该事件还没有登记缺口（可在事件详情页点「分析证据缺口」）。
-              </div>
-            ) : (
-              <div className="space-y-1">
-                {d.gaps.map((g) => (
-                  <div key={g.gap_id} className="text-2xs">
-                    <span className="chip text-3xs mr-1">{RESEARCH_GAP_TYPE_LABEL[g.gap_type] || g.gap_type}</span>
-                    <span className="chip text-3xs mr-1">
-                      {RESEARCH_GAP_STATUS_LABEL[g.status] || g.status}
-                    </span>
-                    <span className="text-ink-700 dark:text-ink-200">{g.description}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* 右：操作 / 执行结果 / 报告 / 用量 */}
-        <div className="col-span-12 lg:col-span-4 space-y-2">
-          <div className="card p-2">
-            <div className="text-3xs text-ink-400 mb-1">操作</div>
-            <div className="grid grid-cols-2 gap-1.5">
-              <button className="btn btn-ghost !py-0.5 text-3xs"
-                onClick={() => run.mutate(1)} disabled={busy}>执行一轮</button>
-              <button className="btn btn-ghost !py-0.5 text-3xs"
-                onClick={() => run.mutate(null)} disabled={busy}>跑到底</button>
-              <button className="btn btn-ghost !py-0.5 text-3xs"
-                onClick={() => pause.mutate()} disabled={pause.isPending}>暂停</button>
-              <button className="btn btn-ghost !py-0.5 text-3xs"
-                onClick={() => resume.mutate()} disabled={resume.isPending}>继续</button>
-              <button className="btn btn-ghost !py-0.5 text-3xs"
-                onClick={() => cancel.mutate()} disabled={cancel.isPending}>取消</button>
-              <button className="btn btn-ghost !py-0.5 text-3xs"
-                onClick={() => discover.mutate()} disabled={discover.isPending}>
-                {discover.isPending ? "发现中…" : "发现候选信源"}
+        subtitle={
+          <div className="flex flex-wrap items-center gap-3">
+            {t.target_event_id && (
+              <button
+                type="button"
+                className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                onClick={() => nav(`/events/${t.target_event_id}`)}
+              >
+                关联事件：{eventTitle || t.target_event_id} →
               </button>
-            </div>
-            <button className="btn btn-primary w-full !py-0.5 text-3xs mt-1.5"
-              onClick={() => mkReport.mutate()} disabled={mkReport.isPending}>
-              {mkReport.isPending ? "生成中…" : "生成研究报告"}
-            </button>
-            <div className="text-3xs text-ink-400 mt-1 leading-relaxed">
-              {running ? "任务仍在队列/运行中；执行期间请不要重复点击。" : "任务已结束的轮次不可逆。"}
-            </div>
+            )}
+            <span className={TABULAR_NUM_CLASS}>
+              创建 {t.created_at ? formatRelativeShanghai(t.created_at) : "—"}
+              {t.started_at && ` · 启动 ${formatRelativeShanghai(t.started_at)}`}
+              {t.completed_at && ` · 结束 ${formatRelativeShanghai(t.completed_at)}`}
+            </span>
           </div>
+        }
+        actions={
+          <>
+            <button type="button" className="btn" onClick={() => nav("/research")}>
+              ← 返回工作台
+            </button>
+            <button type="button" className="btn" onClick={() => setTraceOpen(true)}>
+              17 步核验流水线 ({resultsWithSteps.length})
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => q.refetch()}
+              disabled={q.isFetching}
+            >
+              {q.isFetching ? "刷新中…" : "刷新"}
+            </button>
+          </>
+        }
+      />
 
-          {run.isPending && (
-            <div className="card p-2 text-2xs text-ink-500">
-              正在执行研究轮次（真实的搜索与抓取，可能需要几十秒）…
-            </div>
-          )}
-          {run.error && (
-            <div className="card p-2 text-2xs text-red-600 dark:text-red-400">
-              执行失败：{(run.error as Error).message}
-            </div>
-          )}
-          {run.data && (
-            <div className="card p-2">
-              <div className="text-2xs font-medium">本次执行结果</div>
-              <div className="text-3xs text-ink-500 mt-0.5">
-                {run.data.rounds} 轮｜状态 {run.data.status ?? "—"}｜花费 {num(run.data.actual_cost)} credits
-                ｜新增文章 {run.data.new_articles ?? 0}｜新增证据 {run.data.new_evidence ?? 0}
-              </div>
-              {(run.data.detail || []).map((r: any, i: number) => (
-                <div key={i} className="text-3xs text-ink-400 mt-0.5">
-                  第 {r.round ?? i + 1} 轮：查询 {r.queries?.length ?? 0} 条｜结果 {r.results ?? 0}
-                  ｜接受 {r.accepted ?? 0}｜导入 {r.imported ?? 0}
-                  {r.stopped ? "｜停止 " + r.stopped : ""}
-                  {r.error ? "｜错误 " + r.error : ""}
-                </div>
+      {/* 部分步骤异常告警横幅 */}
+      {partialFailure && (
+        <EpistemicCallout
+          kind="conflict"
+          title={`部分处理步骤发生异常（partial_failure = true）`}
+          badgeExtra={
+            <span className="font-mono text-[11px]">{failedSteps.length} 个异常步骤</span>
+          }
+        >
+          <div>
+            部分候选页面在提取或核验环节发生非致命中断，已严格记录失败轨迹，未将未完成校验的材料混入已核实证据：
+          </div>
+          {failedSteps.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {failedSteps.map((step, idx) => (
+                <span key={`${step}-${idx}`} className={clsx("chip font-mono", TONE_STYLES.rose.badge)}>
+                  {getEnumMeta(PIPELINE_STEP_META, step, step).label} ({step})
+                </span>
               ))}
             </div>
           )}
+        </EpistemicCallout>
+      )}
+
+      {/* 无实质新证据警示 */}
+      {!d.effective_new_info && (
+        <EpistemicCallout
+          kind="hypothesis"
+          title="本次检索暂未发现实质新增证据（effective_new_info = false）"
+        >
+          <div>
+            系统严格禁止用模型套话或外围同源转载冒充研究成果。下方「已执行查询」与「搜索计划」仅证明检索过程透明可审计。
+            {t.current_iteration === 0 && " 当前轮次为 0，请点击右侧「执行一轮」启动真实检索。"}
+          </div>
+        </EpistemicCallout>
+      )}
+
+      {/* 顶部等宽计数条 */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+        <MetricCard compact label="执行轮次" value={`${t.current_iteration} / ${t.max_iterations}`} />
+        <MetricCard compact label="已执行查询" value={t.queries_used} />
+        <MetricCard compact label="抓取原始页" value={t.pages_fetched} />
+        <MetricCard compact label="新增入库文章" value={t.new_articles} tone={t.new_articles > 0 ? "blue" : "slate"} />
+        <MetricCard
+          compact
+          label="有效核实证据"
+          value={t.new_evidence}
+          tone={t.new_evidence > 0 ? "emerald" : "slate"}
+        />
+        <MetricCard
+          compact
+          label="解决证据缺口"
+          value={t.gaps_resolved}
+          tone={t.gaps_resolved > 0 ? "emerald" : "slate"}
+        />
+      </div>
+
+      {t.error && <ErrorBanner error={t.error} title="任务执行异常中止" />}
+
+      <div className="grid grid-cols-12 items-start gap-3">
+        {/* 左栏（8 列）：已发现证据 / 搜索计划 / 查询 / 搜索结果与筛选原因 / 缺口 */}
+        <div className="col-span-12 space-y-3 lg:col-span-8">
+          {/* ① 已发现证据（最核心产物置顶） */}
+          <section className="card p-4">
+            <SectionTitle extra={<span className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>{d.discoveries.length} 条记录</span>}>
+              已发现并核验的证据清单
+            </SectionTitle>
+            {d.discoveries.length === 0 ? (
+              <div className="text-xs text-slate-400">
+                暂未产出有效证据记录（evidence_discoveries 为空）。
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {d.discoveries.map((x, idx) => {
+                  const effClass = x.final_evidence_class || x.effective_class || x.evidence_class;
+                  const ecMeta = evidenceClassMeta(effClass);
+                  const dtMeta = getEnumMeta(DISCOVERY_TYPE_META, x.discovery_type, "发现证据");
+                  const quoteText = x.snippet || x.raw_quote;
+                  return (
+                    <div
+                      key={`${x.article_id}-${idx}`}
+                      className="rounded-lg border border-slate-200/80 bg-slate-50/40 p-3 dark:border-slate-800 dark:bg-slate-950/40"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <button
+                            type="button"
+                            className="font-mono text-xs font-medium text-emerald-700 underline decoration-dotted dark:text-emerald-400"
+                            onClick={() => nav(`/article/${x.article_id}`)}
+                          >
+                            文章 #{x.article_id}
+                          </button>
+                          <span className={clsx("chip", TONE_STYLES[ecMeta.tone].badge)}>
+                            {ecMeta.label}
+                          </span>
+                          {x.discovery_type &&
+                            x.discovery_type !== effClass &&
+                            dtMeta.label !== ecMeta.label && (
+                              <span className={clsx("chip", TONE_STYLES[dtMeta.tone].badge)}>
+                                {dtMeta.label}
+                              </span>
+                            )}
+                          <EpistemicBadge
+                            status={x.quote_verified ? "VERIFIED_PRIMARY" : effClass}
+                            quoteVerified={x.quote_verified}
+                            independentSourceCount={x.is_independent ? 2 : 1}
+                          />
+                          <QuoteMatchBadge
+                            matchKind={x.quote_match_kind}
+                            quoteVerified={x.quote_verified}
+                            charStart={x.char_start}
+                            charEnd={x.char_end}
+                          />
+                        </div>
+                        <span
+                          className={clsx(
+                            "chip",
+                            x.is_independent ? TONE_STYLES.indigo.badge : TONE_STYLES.slate.badge,
+                          )}
+                        >
+                          {x.is_independent ? "独立信源" : "非独立/同源"}
+                        </span>
+                      </div>
+
+                      <div className="mt-1.5 text-[13px] font-medium text-slate-900 dark:text-slate-50">
+                        {cleanTitle(x.original_title)}
+                        {x.original_url && (
+                          <a
+                            href={x.original_url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="ml-2 text-[11px] font-normal text-emerald-700 underline dark:text-emerald-400"
+                          >
+                            原文 ↗
+                          </a>
+                        )}
+                      </div>
+
+                      {quoteText && (
+                        <blockquote className="mt-2 rounded-r border-l-[3px] border-l-emerald-500 bg-emerald-50/45 px-2.5 py-1.5 font-serif text-xs italic text-slate-700 dark:bg-emerald-950/20 dark:text-slate-200">
+                          “{quoteText}”
+                        </blockquote>
+                      )}
+
+                      {x.note && (
+                        <div className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          核验注记：{cleanSummary(x.note)}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          {/* ② 搜索计划 */}
+          <section className="card p-4">
+            <SectionTitle extra={<span className="text-[11px] text-slate-400">共 {d.plans.length} 份{plan ? ` · v${plan.version}` : ""}</span>}>
+              有界搜索计划
+            </SectionTitle>
+            {!plan ? (
+              <div className="text-xs text-slate-400">
+                尚未生成检索计划。点击右侧「执行一轮」将由规划器基于目标生成查询矩阵。
+              </div>
+            ) : (
+              <div className="space-y-2 text-xs">
+                <div className="font-medium text-slate-800 dark:text-slate-100">
+                  {cleanSummary(plan.goal) || "（计划未填写目标）"}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {jsonList(plan.keywords_zh).map((k) => (
+                    <span key={`zh-${k}`} className="chip">
+                      中文 · {k}
+                    </span>
+                  ))}
+                  {jsonList(plan.keywords_en).map((k) => (
+                    <span key={`en-${k}`} className="chip">
+                      EN · {k}
+                    </span>
+                  ))}
+                  {jsonList(plan.keywords_local).map((k) => (
+                    <span key={`lo-${k}`} className="chip">
+                      当地语 · {k}
+                    </span>
+                  ))}
+                </div>
+                <div className="grid grid-cols-2 gap-x-6 border-t border-slate-100 pt-2 dark:border-slate-800">
+                  <Row k="查询上限" v={`${plan.max_queries} 条`} />
+                  <Row k="抓取上限" v={`${plan.max_pages} 页`} />
+                  <Row k="计划预算" v={formatCredits(plan.budget).text} />
+                  <Row k="规划开销" v={formatCredits(plan.credits).text} />
+                </div>
+                {plan.success_criteria && (
+                  <div className="text-[11px] text-slate-500">成功准则：{plan.success_criteria}</div>
+                )}
+                {plan.stop_criteria && (
+                  <div className="text-[11px] text-slate-500">熔断条件：{plan.stop_criteria}</div>
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* ③ 已执行查询 */}
+          <section className="card p-4">
+            <SectionTitle extra={<span className="text-[11px] text-slate-400">{d.queries.length} 条</span>}>
+              已执行查询记录
+            </SectionTitle>
+            {d.queries.length === 0 ? (
+              <div className="text-xs text-slate-400">尚未发起外部检索查询。</div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-left text-[11px] text-slate-400 dark:border-slate-800">
+                      <th className="py-1.5 font-medium">查询词</th>
+                      <th className="py-1.5 font-medium">语种</th>
+                      <th className="py-1.5 font-medium">通道</th>
+                      <th className="py-1.5 font-medium">命中 / 有效</th>
+                      <th className="py-1.5 font-medium">状态</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    {d.queries.map((x) => {
+                      const qMeta = researchTaskStatusMeta(x.status);
+                      return (
+                        <tr key={x.query_id}>
+                          <td className="py-2 pr-3 max-w-[340px] break-words text-slate-800 dark:text-slate-100">
+                            {x.query}
+                            {x.error && (
+                              <div className="mt-0.5 text-[11px] text-rose-600 dark:text-rose-400">
+                                {x.error}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-2 pr-3 text-slate-500">{languageLabel(x.language)}</td>
+                          <td className="py-2 pr-3 text-[11px] text-slate-500">
+                            {x.provider ? providerNameLabel(x.provider) : x.results_count > 0 ? "多路聚合路由" : "未触发"}
+                          </td>
+                          <td className={clsx("py-2 pr-3 font-mono", TABULAR_NUM_CLASS)}>
+                            {x.results_count} / {x.valid_results}
+                          </td>
+                          <td className="py-2">
+                            <span className={clsx("chip", TONE_STYLES[qMeta.tone].badge)}>
+                              {qMeta.label}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          {/* ④ 搜索结果与采纳/剔除审计 */}
+          <section className="card p-4">
+            <SectionTitle
+              extra={
+                <span className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
+                  共 {d.results.length} 条 · 采纳 {d.results.filter((r) => r.decision === "ACCEPT").length}
+                </span>
+              }
+            >
+              搜索命中筛选与准入审计
+            </SectionTitle>
+            {d.results.length === 0 ? (
+              <div className="text-xs text-slate-400">暂无检索命中记录。</div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-left text-[11px] text-slate-400 dark:border-slate-800">
+                      <th className="py-1.5 font-medium">结果标题与剔除依据</th>
+                      <th className="py-1.5 font-medium">域名</th>
+                      <th className="py-1.5 font-medium">质量分</th>
+                      <th className="py-1.5 font-medium">决策</th>
+                      <th className="py-1.5 font-medium">性质</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    {d.results.map((r) => {
+                      const decMeta = searchDecisionMeta(r.decision);
+                      return (
+                        <tr key={r.result_id} className="align-top">
+                          <td className="py-2 pr-3 max-w-[360px]">
+                            <a
+                              href={r.url}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="font-medium text-slate-800 hover:text-emerald-700 dark:text-slate-100 dark:hover:text-emerald-300 break-words"
+                            >
+                              {cleanTitle(r.title || r.url)}
+                            </a>
+                            {r.reject_reason && (
+                              <div className="mt-0.5 text-[11px] text-slate-400">
+                                筛选说明：{r.reject_reason}
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-2 pr-3 font-mono text-[11px] text-slate-500">
+                            {r.domain || "—"}
+                          </td>
+                          <td className={clsx("py-2 pr-3 font-mono text-slate-600 dark:text-slate-300", TABULAR_NUM_CLASS)}>
+                            {r.quality_score != null ? formatNumber(r.quality_score, 2) : "—"}
+                          </td>
+                          <td className="py-2 pr-3">
+                            <span className={clsx("chip", TONE_STYLES[decMeta.tone].badge)}>
+                              {decMeta.label}
+                            </span>
+                          </td>
+                          <td className="py-2 text-[11px] text-slate-500 whitespace-nowrap">
+                            {r.is_primary ? "一手来源" : "常规来源"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          {/* ⑤ 关联事件证据缺口 */}
+          {d.gaps.length > 0 && (
+            <section className="card p-4">
+              <SectionTitle extra={<span className="text-[11px] text-slate-400">{d.gaps.length} 个</span>}>
+                关联事件信息缺口
+              </SectionTitle>
+              <div className="space-y-2">
+                {d.gaps.map((g) => {
+                  const gt = researchGapTypeMeta(g.gap_type);
+                  const gs = researchGapStatusMeta(g.status);
+                  return (
+                    <div key={g.gap_id} className="flex flex-wrap items-start gap-2 text-xs">
+                      <span className={clsx("chip shrink-0", TONE_STYLES[gs.tone].badge)}>
+                        {gs.label}
+                      </span>
+                      <span className={clsx("chip shrink-0", TONE_STYLES[gt.tone].badge)}>
+                        {gt.label}
+                      </span>
+                      <span className="text-slate-700 dark:text-slate-200">{localizeTextTokens(cleanSummary(g.description))}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* 右栏（4 列）：执行控制 + 诚实调用级预算账本 + 研究报告 */}
+        <aside className="col-span-12 space-y-3 lg:col-span-4">
+          {/* 操作控制区（终端状态绝不误亮暂停/继续/取消） */}
+          <section className="card p-3.5 space-y-2.5">
+            <SectionTitle>任务执行控制</SectionTitle>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                className="btn !py-1.5 text-xs"
+                onClick={() => run.mutate(1)}
+                disabled={busy || !canRun}
+              >
+                {busy ? "执行中…" : "执行一轮"}
+              </button>
+              <button
+                type="button"
+                className="btn !py-1.5 text-xs"
+                onClick={() => run.mutate(null)}
+                disabled={busy || !canRun}
+              >
+                执行至上限
+              </button>
+              {isRunningOrWaiting && (
+                <>
+                  <button
+                    type="button"
+                    className="btn !py-1.5 text-xs"
+                    onClick={() => pause.mutate()}
+                    disabled={pause.isPending}
+                  >
+                    暂停检查点
+                  </button>
+                  <button
+                    type="button"
+                    className="btn !py-1.5 text-xs text-rose-600 dark:text-rose-400"
+                    onClick={() => cancel.mutate()}
+                    disabled={cancel.isPending}
+                  >
+                    取消任务
+                  </button>
+                </>
+              )}
+              {isPaused && (
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-primary !py-1.5 text-xs"
+                    onClick={() => resume.mutate()}
+                    disabled={resume.isPending}
+                  >
+                    恢复执行
+                  </button>
+                  <button
+                    type="button"
+                    className="btn !py-1.5 text-xs text-rose-600 dark:text-rose-400"
+                    onClick={() => cancel.mutate()}
+                    disabled={cancel.isPending}
+                  >
+                    取消任务
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                className="btn !py-1.5 text-xs col-span-2"
+                onClick={() => discover.mutate()}
+                disabled={discover.isPending}
+              >
+                {discover.isPending ? "扫描高价值域名…" : "从结果发现候选权威信源"}
+              </button>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary w-full !py-1.5 text-xs"
+              onClick={() => mkReport.mutate()}
+              disabled={mkReport.isPending}
+            >
+              {mkReport.isPending ? "编撰报告中…" : "生成可溯源研究报告"}
+            </button>
+            {run.error && <ErrorBanner compact error={run.error} />}
+          </section>
+
+          {/* 诚实调用级预算账本 */}
+          <section className="card p-3.5 space-y-2">
+            <SectionTitle
+              extra={
+                hasUnconfirmed ? (
+                  <span className={clsx("chip", TONE_STYLES.amber.badge)}>
+                    费用待外部确认
+                  </span>
+                ) : (
+                  <span className={clsx("chip", TONE_STYLES.emerald.badge)}>
+                    已核对账本
+                  </span>
+                )
+              }
+            >
+              调用级预算账本
+            </SectionTitle>
+
+            <div className="flex items-baseline justify-between">
+              <div className={clsx("font-mono text-lg font-semibold text-slate-900 dark:text-slate-50", TABULAR_NUM_CLASS)}>
+                {formatCredits(spent, { confirmed: !hasUnconfirmed, digits: 3 }).text}
+              </div>
+              <div className={clsx("font-mono text-xs text-slate-400", TABULAR_NUM_CLASS)}>
+                上限 {formatNumber(budgetLimit, 2)} credits ({pct}%)
+              </div>
+            </div>
+
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div
+                className={clsx(
+                  "h-full rounded-full transition-all",
+                  hasUnconfirmed ? "bg-amber-500" : "bg-emerald-500",
+                )}
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+
+            {hasUnconfirmed && (
+              <div className="rounded-md border border-amber-500/35 bg-amber-50/70 px-2.5 py-2 text-[11px] leading-relaxed text-amber-800 dark:bg-amber-950/25 dark:text-amber-300">
+                含外部无报价检索调用（费用待外部确认）：部分检索通道未提供单次公开报价或存在未结算调用（
+                {budgetLedger?.unconfirmed_calls ?? 0} 次），系统拒绝将其伪装为 $0.000 已确认零成本。
+              </div>
+            )}
+
+            <div className="border-t border-slate-100 pt-2 dark:border-slate-800">
+              <Row
+                k="已确认模型实耗"
+                v={formatCredits(budgetLedger?.confirmed_spent ?? spent, { digits: 3 }).text}
+              />
+              <Row
+                k="当前剩余可用预算"
+                v={formatCredits(budgetLedger?.remaining ?? Math.max(0, budgetLimit - spent), { digits: 3 }).text}
+              />
+              {budgetLedger?.failed_calls != null && budgetLedger.failed_calls > 0 && (
+                <Row k="异常/失败调用数" v={`${budgetLedger.failed_calls} 次（已计入实耗）`} />
+              )}
+            </div>
+
+            {budgetLedger?.by_kind && Object.keys(budgetLedger.by_kind).length > 0 ? (
+              <div className="space-y-1 border-t border-slate-100 pt-2 dark:border-slate-800">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  按调用类型明细
+                </div>
+                {Object.entries(budgetLedger.by_kind).map(([k, v]) => (
+                  <div key={k} className="flex items-center justify-between text-[11px]">
+                    <span className="text-slate-600 dark:text-slate-300">{usageKindLabel(k)}</span>
+                    <span className={clsx("font-mono text-slate-500", TABULAR_NUM_CLASS)}>
+                      {v.calls} 次 · {formatNumber(v.actual, 3)} credits
+                      {v.unconfirmed > 0 ? ` (待确认 ${v.unconfirmed})` : ""}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              d.usage.length > 0 && (
+                <div className="space-y-1 border-t border-slate-100 pt-2 dark:border-slate-800">
+                  {d.usage.map((u) => (
+                    <div key={u.kind} className="flex items-center justify-between text-[11px]">
+                      <span className="text-slate-600 dark:text-slate-300">
+                        {usageKindLabel(u.kind)}
+                      </span>
+                      <span className={clsx("font-mono text-slate-500", TABULAR_NUM_CLASS)}>
+                        {u.n} 次 · {formatNumber(u.credits, 3)} credits
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )
+            )}
+          </section>
 
           {discovered && (
-            <div className="card p-2 text-2xs">
-              候选信源：本次新建 {discovered.created ?? 0} 个
+            <section className="card p-3.5 text-xs">
+              <div className="font-medium text-slate-800 dark:text-slate-100">
+                发现候选信源：新增 {discovered.created ?? 0} 个
+              </div>
               {(discovered.items || []).map((x: any) => (
-                <div key={x.candidate_id} className="text-3xs text-ink-500 mt-0.5">
+                <div key={x.candidate_id} className="mt-1 text-[11px] text-slate-500">
                   {x.domain}（{x.tier || "—"}）
                 </div>
               ))}
-              <button className="text-3xs text-accent underline decoration-dotted mt-1"
-                onClick={() => nav("/sources/candidates")}>去候选信源页审阅</button>
-            </div>
+              <button
+                type="button"
+                className="mt-2 text-xs text-emerald-700 underline dark:text-emerald-400"
+                onClick={() => nav("/sources/candidates")}
+              >
+                前往候选信源库审阅 →
+              </button>
+            </section>
           )}
 
           {report && (
-            <div className="card p-2.5">
-              <div className="text-2xs font-medium">
-                报告已生成（{report.ai_status === "AI" ? "AI 撰写摘要" : "AI 不可用，仅结构化档案"}）
-                · 花费 {num(report.credits)} credits
+            <section className="card p-3.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-900 dark:text-slate-50">
+                  研究报告已生成
+                </span>
+                <span className={clsx("chip", report.ai_status === "AI" ? TONE_STYLES.violet.badge : TONE_STYLES.slate.badge)}>
+                  {report.ai_status === "AI" ? "AI 辅助综述" : "纯结构化证据档案"}
+                </span>
               </div>
-              <div className="text-3xs text-ink-400 mt-0.5">
-                报告 ID：<span className="font-mono">{report.report_id}</span>
-              </div>
-              <div className="mt-1 max-h-[420px] overflow-auto whitespace-pre-wrap rounded border border-ink-100 dark:border-ink-800 p-2 text-3xs leading-relaxed text-ink-700 dark:text-ink-200">
+              <div className="max-h-[420px] overflow-y-auto whitespace-pre-wrap rounded-md border border-slate-200 bg-slate-50/70 p-2.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
                 {report.markdown || "（报告正文为空）"}
               </div>
-              <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                <button className="btn btn-ghost !py-0.5 text-3xs"
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  className="btn !py-1 text-xs"
                   onClick={() => exportReport.mutate(report.report_id)}
-                  disabled={exportReport.isPending}>
-                  {exportReport.isPending ? "导出中…" : "导出报告"}
+                  disabled={exportReport.isPending}
+                >
+                  {exportReport.isPending ? "导出中…" : "导出报告到 Obsidian"}
                 </button>
                 {exported?.path && (
-                  <span className="text-3xs text-ink-500 break-all">
-                    已导出 {exported.chars ?? 0} 字符 → {exported.path}
+                  <span className="text-[11px] text-emerald-700 dark:text-emerald-300 break-all">
+                    已导出 → {exported.path}
                   </span>
                 )}
               </div>
-            </div>
+            </section>
           )}
-
-          <div className="card p-2">
-            <div className="text-3xs text-ink-400 mb-1">本任务用量</div>
-            {d.usage.length === 0 && <div className="text-3xs text-ink-400">还没有用量记录。</div>}
-            {d.usage.map((u) => (
-              <div key={u.kind} className="flex justify-between text-3xs py-0.5">
-                <span className="text-ink-500">{u.kind}</span>
-                <span className="font-mono text-ink-400">{u.n} 次 · {num(u.credits)} credits</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        </aside>
       </div>
+
+      {/* 17 步证据核验流水线抽屉 */}
+      <SlideDrawer
+        open={traceOpen}
+        onClose={() => setTraceOpen(false)}
+        title="17 步证据核验流水线审计轨迹"
+        subtitle={`任务 ${t.task_id} · 共追踪 ${resultsWithSteps.length} 条抓取候选`}
+        width="xl"
+      >
+        {resultsWithSteps.length === 0 ? (
+          <div className="text-xs text-slate-500">
+            当前暂无逐页流水线步骤轨迹（当检索命中进入页面抓取与正文提取后，每一步状态将在此实时留痕）。
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {resultsWithSteps.map((r) => {
+              const stepPairs = parseStepPairs(r.steps);
+              const extMeta = r.extraction_status
+                ? getEnumMeta(EXTRACTION_STATUS_META, r.extraction_status, r.extraction_status)
+                : null;
+              return (
+                <div
+                  key={r.result_id}
+                  className="rounded-lg border border-slate-200 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-xs font-semibold text-slate-900 dark:text-slate-50">
+                        {cleanTitle(r.title || r.url)}
+                      </div>
+                      <div className="truncate font-mono text-[10px] text-slate-400">{r.url}</div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {extMeta && (
+                        <span className={clsx("chip", TONE_STYLES[extMeta.tone].badge)}>
+                          {extMeta.label}
+                        </span>
+                      )}
+                      {r.published_at && (
+                        <span className="chip font-mono">
+                          {formatPrecisionDate(r.published_at, "DAY")}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  {r.failure_reason && (
+                    <div className="mt-1.5 text-[11px] text-rose-600 dark:text-rose-400">
+                      异常原因：{r.failure_reason}
+                    </div>
+                  )}
+                  {stepPairs.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {stepPairs.map((sp, i) => {
+                        const sm = getEnumMeta(PIPELINE_STEP_META, sp.step, sp.step);
+                        const okTone =
+                          sp.status === "FAILED"
+                            ? "rose"
+                            : sp.status === "SKIP" || sp.status === "SKIPPED"
+                              ? "slate"
+                              : "emerald";
+                        return (
+                          <span
+                            key={`${sp.step}-${i}`}
+                            className={clsx("chip", TONE_STYLES[okTone].badge)}
+                            title={`${sp.step} = ${sp.status}`}
+                          >
+                            {sm.label}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </SlideDrawer>
     </div>
   );
 }

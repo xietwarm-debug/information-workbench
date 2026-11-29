@@ -716,12 +716,17 @@ def cluster_one(article_id: int, *, events: list[dict] | None = None,
                           contribution=("DUPLICATE" if echo
                                         else (contrib or "CORROBORATION")))
         if decision == "EVENT_UPDATE" and not echo:
-            is_backfill = bool(a is not None and a.time_state == "BACKFILL")
+            is_undated = bool(
+                a is None
+                or a.published_at is None
+                or (a.time_state or "") == "UNKNOWN_DATE"
+            )
+            is_backfill = bool(is_undated or (a is not None and a.time_state == "BACKFILL"))
             add_update(ev_id, title=(new_title or seed.title_zh or "新进展")[:300],
                        content=seed.summary, update_type=contrib or "NEW_FACT",
                        occurred_at=seed.occurred_at, precision=seed.occurred_precision,
                        reported_at=seed.published_at, article_id=article_id,
-                       is_material=bool(material), is_backfill=is_backfill,
+                       is_material=bool(material and not is_undated), is_backfill=is_backfill,
                        confidence=conf, importance=seed.global_importance)
             if material and not is_backfill:
                 _notify_watch(ev_id)

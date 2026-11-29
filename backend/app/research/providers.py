@@ -2418,7 +2418,7 @@ class SearchRouter:
             req = split_site_operators(req)      # site: -> include_domains
             explicit_providers = providers is not None
             names = list(providers) if explicit_providers else self._route_provider_names(req)
-            key = req.cache_key() + "|v05|" + ",".join(names)
+            key = req.cache_key() + "|v05b|" + ",".join(names)
             if use_cache:
                 cached = self._cache_get(key)
                 if cached is not None:
@@ -2432,13 +2432,21 @@ class SearchRouter:
 
             merged: list[SearchHit] = []
             seen: dict[str, SearchHit] = {}
-            good_count = 0
+            strong_count = 0
+            external_queried = False
             target_limit = int(limit if limit is not None else req.max_results)
 
             for name in names:
-                # 已有充足高相关一手结果时提前收敛，避免继续消耗慢速兜底源配额与延迟
-                if not explicit_providers and good_count >= max(target_limit, 8) and len(merged) >= target_limit + 4:
+                # 仅在已查询过至少一个外部官方/通用源且获得充足强相关（relevance>=0.45）结果时提前收敛
+                if (
+                    not explicit_providers
+                    and external_queried
+                    and strong_count >= max(target_limit, 8)
+                    and len(merged) >= target_limit + 6
+                ):
                     break
+                if name != "local_corpus":
+                    external_queried = True
                 for h in self.search_provider(name, req):
                     dedup_key = h.canonical_url or (h.domain + "|" + h.title.lower())
                     if not dedup_key:
@@ -2457,8 +2465,8 @@ class SearchRouter:
                     sc_quick = q_mod.score_result(
                         title=h.title, url=h.url, snippet=h.snippet, needles=needles
                     )
-                    if sc_quick["decision"] == "ACCEPT":
-                        good_count += 1
+                    if sc_quick["decision"] == "ACCEPT" and float(sc_quick.get("relevance") or 0.0) >= 0.45:
+                        strong_count += 1
 
             # RRF + 权威度与词面相关性重排：彻底杜绝低相关学术/泛化结果霸占前 5
             scored_hits: list[tuple[float, str, SearchHit]] = []

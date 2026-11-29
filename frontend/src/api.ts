@@ -22,8 +22,12 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
     try {
       const body = await res.json();
       const err = body?.error ?? body?.detail;
-      if (err?.code) code = err.code;
-      if (err?.message) message = err.message;
+      if (typeof err === "string") {
+        message = err;
+      } else if (err && typeof err === "object") {
+        if (err.code) code = err.code;
+        if (err.message) message = err.message;
+      }
     } catch {
       /* 非 JSON 错误体 */
     }
@@ -190,4 +194,24 @@ export const api = {
   researchUsage: (days = 7) => req<any>(`/research/usage${qs({ days })}`),
   researchStats: () => req<any>("/research/stats"),
   researchProviders: () => req<any>("/research/providers"),
+  probeProviders: () => req<any>("/research/providers/probe", { method: "POST" }),
+  // ---- v0.5 弱信号与机会发现实验室
+  getSignals: (params: Record<string, unknown> = {}) =>
+    req<any>(`/signals${qs(params)}`),
+  getSignalDetail: (id: string) =>
+    req<any>(`/signals/${encodeURIComponent(id)}`),
+  scanSignals: (payload: Record<string, unknown> = {}) =>
+    req<any>("/signals/scan", { method: "POST", body: JSON.stringify(payload) }),
+  verifySignalCounterEvidence: (id: string, payload: Record<string, unknown> = {}) =>
+    req<any>(`/signals/${encodeURIComponent(id)}/verify-counter`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  createOpportunityHypothesis: (id: string, payload: Record<string, unknown> = {}) =>
+    req<any>(`/signals/${encodeURIComponent(id)}/hypothesis`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  exportSignalObsidian: (id: string) =>
+    req<any>(`/signals/${encodeURIComponent(id)}/export`, { method: "POST" }),
 };

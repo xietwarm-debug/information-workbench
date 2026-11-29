@@ -59,8 +59,16 @@ def overall() -> dict:
     accepted = _one("SELECT COUNT(*) FROM search_results WHERE decision='ACCEPT'") or 0
     imported = _one("SELECT COUNT(*) FROM articles WHERE discovery_method IN "
                     "('EVENT_SEARCH','TOPIC_SEARCH','SOURCE_DISCOVERY','MANUAL')") or 0
-    discoveries = _one("SELECT COUNT(*) FROM evidence_discoveries") or 0
-    independent = _one("SELECT COUNT(*) FROM evidence_discoveries WHERE is_independent=1") or 0
+    discoveries_total = _one("SELECT COUNT(*) FROM evidence_discoveries") or 0
+    eff_pred = (
+        "COALESCE(final_evidence_class, evidence_class, 'RELATED_MATERIAL') IN "
+        "('NEW_FACT_EVIDENCE','INDEPENDENT_CORROBORATION','CONTRADICTING_EVIDENCE',"
+        "'CORRECTION','CORRECTION_EVIDENCE') AND COALESCE(quote_verified, 0) = 1"
+    )
+    discoveries = _one(f"SELECT COUNT(*) FROM evidence_discoveries WHERE {eff_pred}") or 0
+    independent = _one(
+        f"SELECT COUNT(*) FROM evidence_discoveries WHERE is_independent=1 AND {eff_pred}"
+    ) or 0
     cands = _rows("SELECT status, COUNT(*) n FROM source_candidates GROUP BY 1")
     cand_by_status = {r["status"]: r["n"] for r in cands}
     spent = _one("SELECT COALESCE(SUM(actual_cost),0) FROM search_tasks") or 0.0
@@ -68,7 +76,9 @@ def overall() -> dict:
         "tasks": tasks, "tasks_completed": completed,
         "search_results": results, "accepted_results": accepted,
         "accepted_rate": round(accepted / results, 3) if results else None,
-        "imported_articles": imported, "evidence_discoveries": discoveries,
+        "imported_articles": imported,
+        "evidence_discoveries": discoveries,
+        "evidence_discoveries_total_rows": discoveries_total,
         "independent_evidence": independent,
         "gaps_total": total, "gaps_resolved": resolved, "gaps_partial": partial,
         "gap_by_status": gap_by_status,

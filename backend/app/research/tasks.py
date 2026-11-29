@@ -308,7 +308,7 @@ def cancel(task_id: str, reason: str = "用户取消") -> dict:
     r = set_status(task_id, CANCELLED, reason=reason, actor="user")
     try:
         from . import budget as budget_mod
-        budget_mod.release_all(task_id)
+        budget_mod.release_all(task_id, settle_abandoned=True)
     except Exception:  # noqa: BLE001
         pass
     return r

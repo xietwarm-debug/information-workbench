@@ -1,32 +1,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import clsx from "clsx";
 import { api } from "../api";
 import ArticleList, { Density } from "../components/ArticleList";
 import ArticleDetailPane from "../components/ArticleDetail";
-import { Empty, ErrorBox, Loading } from "../components/ui";
+import {
+  EmptyState,
+  ErrorBanner,
+  LoadingSkeleton,
+  MasterDetailShell,
+  SegmentedTabs,
+} from "../components/UIPrimitives";
 import { QUALITY_TABS, QualityTab } from "../components/labels";
+import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
 import { ArticleCard, Facet, Page } from "../types";
 
 const SORTS = [
-  { v: "time", label: "时间优先" },
-  { v: "global", label: "全局重要性" },
+  { v: "time", label: "发布时间优先" },
+  { v: "global", label: "全局重要度" },
   { v: "importance", label: "评分优先" },
-  { v: "collected", label: "采集时间" },
+  { v: "collected", label: "入库时间" },
 ];
 const WINDOWS = [
   { v: "", label: "不限时间" },
-  { v: "24", label: "24 小时" },
-  { v: "72", label: "3 天" },
-  { v: "168", label: "7 天" },
+  { v: "24", label: "近 24 小时" },
+  { v: "72", label: "近 3 天" },
+  { v: "168", label: "近 7 天" },
 ];
 const VALUE_TIERS = [
   { v: "", label: "全部层级" },
-  { v: "S,A", label: "S + A" },
-  { v: "S", label: "仅 S" },
-  { v: "A", label: "仅 A" },
-  { v: "B", label: "仅 B" },
-  { v: "C", label: "仅 C" },
+  { v: "S,A", label: "S + A 高价值" },
+  { v: "S", label: "仅 S 级" },
+  { v: "A", label: "仅 A 级" },
+  { v: "B", label: "仅 B 级" },
+  { v: "C", label: "仅 C 级" },
   { v: "U", label: "仅 U（待判定）" },
 ];
 
@@ -34,14 +42,17 @@ const SAVED_KEY = "iw-filters-latest";
 const DENSITY_KEY = "iw-density";
 
 type Filters = {
-  quality: string; value_tier: string; domain: string; region: string; country: string;
-  tier: string; content_type: string; since_hours: string; sort: string; unread_only: boolean;
+  quality: string;
+  value_tier: string;
+  domain: string;
+  region: string;
+  country: string;
+  tier: string;
+  content_type: string;
+  since_hours: string;
+  sort: string;
+  unread_only: boolean;
 };
-
-const FILTER_KEYS: (keyof Filters)[] = [
-  "quality", "value_tier", "domain", "region", "country",
-  "tier", "content_type", "since_hours", "sort", "unread_only",
-];
 
 function readFilters(sp: URLSearchParams): Filters {
   return {
@@ -58,7 +69,6 @@ function readFilters(sp: URLSearchParams): Filters {
   };
 }
 
-/** 把状态写进 URL（可分享 / 可刷新保持），并去掉默认值保持 URL 干净 */
 function filtersToParams(f: Filters, q: string, page: number): URLSearchParams {
   const next = new URLSearchParams();
   if (q) next.set("q", q);
@@ -83,13 +93,13 @@ export default function Latest() {
   const [page, setPage] = useState(() => Number(sp.get("page") ?? 1) || 1);
   const [filters, setFilters] = useState<Filters>(() => readFilters(sp));
   const [density, setDensity] = useState<Density>(
-    () => ((localStorage.getItem(DENSITY_KEY) as Density) ?? "summary"));
+    () => (localStorage.getItem(DENSITY_KEY) as Density) ?? "summary",
+  );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
   const appliedSaved = useRef(false);
   const q = sp.get("q") ?? "";
   const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets, staleTime: 300_000 });
 
-  // 首次进入：URL 完全为空且有已保存筛选 → 自动套用
   useEffect(() => {
     if (appliedSaved.current) return;
     appliedSaved.current = true;
@@ -102,10 +112,10 @@ export default function Latest() {
       if (next.toString()) {
         setFilters(readFilters(next));
         setSp(next, { replace: true });
-        setSavedMsg("已套用上次保存的筛选");
+        setSavedMsg("已自动套用上次保存的筛选");
       }
     } catch {
-      /* 忽略损坏的本地存储 */
+      /* ignore */
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -114,18 +124,24 @@ export default function Latest() {
     setPage(1);
   }, [filters, q]);
 
-  const params = useMemo(() => ({
-    page, size: 40, sort: filters.sort, q: q || undefined,
-    quality: filters.quality && filters.quality !== "all" ? filters.quality : undefined,
-    value_tier: filters.value_tier || undefined,
-    domain: filters.domain || undefined,
-    region: filters.region || undefined,
-    country: filters.country || undefined,
-    tier: filters.tier || undefined,
-    content_type: filters.content_type || undefined,
-    since_hours: filters.since_hours || undefined,
-    unread_only: filters.unread_only || undefined,
-  }), [page, filters, q]);
+  const params = useMemo(
+    () => ({
+      page,
+      size: 40,
+      sort: filters.sort,
+      q: q || undefined,
+      quality: filters.quality && filters.quality !== "all" ? filters.quality : undefined,
+      value_tier: filters.value_tier || undefined,
+      domain: filters.domain || undefined,
+      region: filters.region || undefined,
+      country: filters.country || undefined,
+      tier: filters.tier || undefined,
+      content_type: filters.content_type || undefined,
+      since_hours: filters.since_hours || undefined,
+      unread_only: filters.unread_only || undefined,
+    }),
+    [page, filters, q],
+  );
 
   const list = useQuery<Page<ArticleCard>>({
     queryKey: ["articles", params],
@@ -140,11 +156,14 @@ export default function Latest() {
     },
   });
 
-  const commit = useCallback((next: Filters, nextQ = q, nextPage = 1) => {
-    setFilters(next);
-    setPage(nextPage);
-    setSp(filtersToParams(next, nextQ, nextPage), { replace: true });
-  }, [q, setSp]);
+  const commit = useCallback(
+    (next: Filters, nextQ = q, nextPage = 1) => {
+      setFilters(next);
+      setPage(nextPage);
+      setSp(filtersToParams(next, nextQ, nextPage), { replace: true });
+    },
+    [q, setSp],
+  );
 
   const set = (k: keyof Filters, v: string | boolean) => {
     const next = { ...filters, [k]: v } as Filters;
@@ -153,12 +172,16 @@ export default function Latest() {
 
   const items = list.data?.items ?? [];
 
-  // 键盘：j/k 上下选择，s 收藏
+  // 键盘导航：j / k 上下切换，s 收藏
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
-        t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (
+        t &&
+        (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)
+      ) {
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const key = e.key.toLowerCase();
       if (key !== "j" && key !== "k" && key !== "s") return;
@@ -185,179 +208,282 @@ export default function Latest() {
   const saveFilters = () => {
     try {
       localStorage.setItem(SAVED_KEY, JSON.stringify({ ...filters, q }));
-      setSavedMsg("已保存当前筛选（下次进入自动套用）");
+      setSavedMsg("已保存筛选条件");
     } catch {
       setSavedMsg("本地存储不可用");
     }
   };
-  const applySaved = () => {
-    try {
-      const raw = localStorage.getItem(SAVED_KEY);
-      if (!raw) { setSavedMsg("还没有保存过筛选"); return; }
-      const saved = JSON.parse(raw) as Partial<Filters> & { q?: string };
-      const next = { ...readFilters(new URLSearchParams()), ...saved } as Filters;
-      commit(next, saved.q ?? "", 1);
-      setSavedMsg("已套用保存的筛选");
-    } catch {
-      setSavedMsg("读取保存的筛选失败");
-    }
-  };
-  const clearSaved = () => {
+
+  const resetAll = () => {
     localStorage.removeItem(SAVED_KEY);
-    setSavedMsg("已清除保存的筛选");
+    const clean: Filters = {
+      quality: "all",
+      value_tier: "",
+      domain: "",
+      region: "",
+      country: "",
+      tier: "",
+      content_type: "",
+      since_hours: "",
+      sort: "time",
+      unread_only: false,
+    };
+    commit(clean, "", 1);
+    setSavedMsg("已重置为全部信息流");
   };
+
   const setDensityPersist = (v: Density) => {
     setDensity(v);
-    try { localStorage.setItem(DENSITY_KEY, v); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(DENSITY_KEY, v);
+    } catch {
+      /* ignore */
+    }
   };
 
   const activeTab = (QUALITY_TABS.find((t) => t.v === filters.quality)?.v ?? "all") as QualityTab;
 
   return (
-    <div className="flex h-full min-h-0">
-      <div className="flex w-[440px] shrink-0 flex-col border-r border-ink-200 dark:border-ink-800">
-        {/* ---- 快捷质量 tabs ---- */}
-        <div className="border-b border-ink-100 dark:border-ink-800 px-2 py-1.5 space-y-1.5">
-          <div className="flex items-center gap-1 overflow-x-auto">
-            {QUALITY_TABS.map((t) => (
-              <button key={t.v}
-                className={`shrink-0 px-2 py-1 rounded text-2xs transition-colors ${activeTab === t.v
-                  ? "bg-accent text-white" : "text-ink-500 hover:bg-ink-100 dark:hover:bg-ink-800"}`}
-                onClick={() => set("quality", t.v)}
-                title={`质量筛选 quality=${t.v}`}>
-                {t.label}
-              </button>
-            ))}
-            <span className="ml-auto shrink-0 text-3xs text-ink-400 font-mono">
-              {list.data?.total ?? "—"} 条
+    <MasterDetailShell<ArticleCard>
+      items={items}
+      getKey={(a) => a.article_id}
+      selectedKey={selected}
+      onSelect={(k) => setSelected(Number(k))}
+      autoSelectFirst={true}
+      masterWidthClass="lg:w-[420px] xl:w-[450px]"
+      masterHeader={
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <SegmentedTabs
+              size="xs"
+              value={activeTab}
+              onChange={(v) => set("quality", v)}
+              items={QUALITY_TABS.map((t) => ({ key: t.v, label: t.label }))}
+            />
+            <span className={clsx("shrink-0 font-mono text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
+              {list.data?.total != null ? `${formatNumber(list.data.total)} 条` : "—"}
             </span>
           </div>
 
           {q && (
-            <div className="flex items-center gap-2 text-2xs">
-              <span className="text-ink-400">搜索</span>
-              <span className="chip font-medium">{q}</span>
-              <button className="btn btn-ghost !py-0.5 !px-1.5 text-3xs"
-                onClick={() => {
-                  const n = filtersToParams(filters, "", page);
-                  setSp(n);
-                }}>
-                清除
+            <div className="flex items-center gap-2 rounded bg-emerald-500/10 px-2 py-1 text-xs">
+              <span className="text-slate-500 dark:text-slate-400">全文检索：</span>
+              <span className="font-medium text-emerald-700 dark:text-emerald-300">{q}</span>
+              <button
+                type="button"
+                className="ml-auto text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+                onClick={() => setSp(filtersToParams(filters, "", 1), { replace: true })}
+              >
+                × 清除关键词
               </button>
             </div>
           )}
 
-          {/* ---- 详细筛选 ---- */}
           <div className="grid grid-cols-3 gap-1.5">
-            <select className="input !py-1 text-2xs" value={filters.domain}
-              onChange={(e) => set("domain", e.target.value)}>
+            <select
+              className="input !py-1 text-[11px]"
+              value={filters.domain}
+              onChange={(e) => set("domain", e.target.value)}
+            >
               <option value="">全部领域</option>
               {(facets.data?.domains as Facet[] | undefined)?.map((f) => (
-                <option key={f.value} value={f.value}>{f.value}（{f.count}）</option>
+                <option key={f.value} value={f.value}>
+                  {f.value}（{f.count}）
+                </option>
               ))}
             </select>
-            <select className="input !py-1 text-2xs" value={filters.region}
-              onChange={(e) => set("region", e.target.value)}>
+            <select
+              className="input !py-1 text-[11px]"
+              value={filters.region}
+              onChange={(e) => set("region", e.target.value)}
+            >
               <option value="">全部地区</option>
               {(facets.data?.regions as Facet[] | undefined)?.map((f) => (
-                <option key={f.value} value={f.value}>{f.value}（{f.count}）</option>
+                <option key={f.value} value={f.value}>
+                  {f.value}（{f.count}）
+                </option>
               ))}
             </select>
-            <select className="input !py-1 text-2xs" value={filters.value_tier}
-              onChange={(e) => set("value_tier", e.target.value)}>
-              {VALUE_TIERS.map((v) => <option key={v.v} value={v.v}>{v.label}</option>)}
+            <select
+              className="input !py-1 text-[11px]"
+              value={filters.value_tier}
+              onChange={(e) => set("value_tier", e.target.value)}
+            >
+              {VALUE_TIERS.map((v) => (
+                <option key={v.v} value={v.v}>
+                  {v.label}
+                </option>
+              ))}
             </select>
-            <select className="input !py-1 text-2xs" value={filters.tier}
-              onChange={(e) => set("tier", e.target.value)}>
-              <option value="">全部来源等级</option>
-              {["L1", "L2", "L3", "L4"].map((t) => <option key={t} value={t}>{t}</option>)}
+            <select
+              className="input !py-1 text-[11px]"
+              value={filters.tier}
+              onChange={(e) => set("tier", e.target.value)}
+            >
+              <option value="">全部来源</option>
+              {["L1", "L2", "L3", "L4"].map((t) => (
+                <option key={t} value={t}>
+                  {t} 级信源
+                </option>
+              ))}
             </select>
-            <select className="input !py-1 text-2xs" value={filters.since_hours}
-              onChange={(e) => set("since_hours", e.target.value)}>
-              {WINDOWS.map((w) => <option key={w.v} value={w.v}>{w.label}</option>)}
+            <select
+              className="input !py-1 text-[11px]"
+              value={filters.since_hours}
+              onChange={(e) => set("since_hours", e.target.value)}
+            >
+              {WINDOWS.map((w) => (
+                <option key={w.v} value={w.v}>
+                  {w.label}
+                </option>
+              ))}
             </select>
-            <select className="input !py-1 text-2xs" value={filters.sort}
-              onChange={(e) => set("sort", e.target.value)}>
-              {SORTS.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
+            <select
+              className="input !py-1 text-[11px]"
+              value={filters.sort}
+              onChange={(e) => set("sort", e.target.value)}
+            >
+              {SORTS.map((s) => (
+                <option key={s.v} value={s.v}>
+                  {s.label}
+                </option>
+              ))}
             </select>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs text-ink-500">
-            <label className="flex items-center gap-1">
-              <input type="checkbox" checked={filters.unread_only}
-                onChange={(e) => set("unread_only", e.target.checked)} />
-              只看未读
-            </label>
-            <span className="h-3 w-px bg-ink-200 dark:bg-ink-700" />
-            <span className="text-3xs text-ink-400">密度</span>
-            <div className="flex items-center rounded border border-ink-200 dark:border-ink-700 overflow-hidden">
-              {([["compact", "紧凑"], ["summary", "摘要"]] as [Density, string][]).map(([v, label]) => (
-                <button key={v}
-                  className={`px-1.5 py-0.5 text-3xs ${density === v
-                    ? "bg-accent text-white" : "text-ink-500 hover:bg-ink-100 dark:hover:bg-ink-800"}`}
-                  onClick={() => setDensityPersist(v)}>
-                  {label}
-                </button>
-              ))}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div className="flex items-center gap-2">
+              <label className="inline-flex items-center gap-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={filters.unread_only}
+                  onChange={(e) => set("unread_only", e.target.checked)}
+                />
+                <span>只看未读</span>
+              </label>
+              <div className="inline-flex overflow-hidden rounded border border-slate-200 dark:border-slate-700">
+                {(
+                  [
+                    ["compact", "紧凑"],
+                    ["summary", "摘要"],
+                  ] as [Density, string][]
+                ).map(([v, label]) => (
+                  <button
+                    key={v}
+                    type="button"
+                    className={clsx(
+                      "px-1.5 py-0.5 text-[10px]",
+                      density === v
+                        ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950"
+                        : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800",
+                    )}
+                    onClick={() => setDensityPersist(v)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <span className="ml-auto flex items-center gap-1">
-              <button className="btn !py-0.5 !px-1.5 text-3xs" onClick={saveFilters}
-                title="把当前筛选保存到浏览器，下次进入自动套用">保存当前筛选</button>
-              <button className="btn !py-0.5 !px-1.5 text-3xs" onClick={applySaved}>套用</button>
-              <button className="btn btn-ghost !py-0.5 !px-1.5 text-3xs" onClick={clearSaved}>清除</button>
-            </span>
+
+            <div className="flex items-center gap-1.5">
+              <button type="button" className="hover:text-slate-800 dark:hover:text-slate-200" onClick={saveFilters}>
+                保存视图
+              </button>
+              <span className="text-slate-300 dark:text-slate-700">·</span>
+              <button type="button" className="hover:text-slate-800 dark:hover:text-slate-200" onClick={resetAll}>
+                重置
+              </button>
+            </div>
           </div>
-          <div className="flex items-center justify-between text-3xs text-ink-400">
-            <span>{savedMsg ?? "筛选条件已写入 URL，可复制分享"}</span>
-            <span className="flex items-center gap-1">
-              <span className="kbd">j</span><span className="kbd">k</span> 选择
-              <span className="kbd">s</span> 收藏
+
+          <div className="flex items-center justify-between text-[10px] text-slate-400">
+            <span>{savedMsg ?? "筛选已同步 URL · 首次自动定位首条"}</span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="kbd">J</kbd>
+              <kbd className="kbd">K</kbd> 切换
+              <kbd className="kbd">S</kbd> 收藏
             </span>
           </div>
         </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          {list.isLoading && <Loading />}
-          {list.error && <ErrorBox error={list.error} />}
-          {list.data && list.data.items.length === 0 && (
-            <Empty title={q ? "没有匹配的信息" : "当前筛选条件下没有信息"}
-              hint={q
-                ? "试试更短的关键词，或去掉筛选条件（中文支持 2 字以上子串检索）。"
-                : "换一个质量 tab 或放宽筛选；历史补采/尚待分析需要单独的 tab 才看得到。"} />
+      }
+      renderMasterList={({ selectedKey }) => (
+        <>
+          {list.isLoading && <LoadingSkeleton variant="list" rows={7} className="p-3" />}
+          {list.error && <ErrorBanner error={list.error} onRetry={() => list.refetch()} className="m-3" />}
+          {!list.isLoading && !list.error && items.length === 0 && (
+            <div className="p-4">
+              <EmptyState
+                compact
+                kind="filtered"
+                title={q ? "没有匹配该关键词的信息" : "当前筛选条件下暂无条目"}
+                description={
+                  q
+                    ? "中文支持 2 字以上子串与双字检索，可尝试更短的词根或重置过滤条件。"
+                    : "历史补采与尚待分析条目需在上方分段栏切换至对应视图查看。"
+                }
+                action={
+                  <button type="button" className="btn" onClick={resetAll}>
+                    重置全部筛选
+                  </button>
+                }
+              />
+            </div>
           )}
           {items.length > 0 && (
-            <ArticleList items={items} selectedId={selected} onSelect={setSelected}
-              query={q} density={density} />
+            <ArticleList
+              items={items}
+              selectedId={selectedKey !== null ? Number(selectedKey) : null}
+              onSelect={(id) => setSelected(id)}
+              query={q}
+              density={density}
+            />
           )}
-        </div>
-
-        {list.data && list.data.pages > 1 && (
-          <div className="flex items-center justify-between border-t border-ink-100 dark:border-ink-800 px-3 py-1.5 text-2xs text-ink-500">
-            <button className="btn !py-0.5 !px-2 text-3xs" disabled={page <= 1}
+        </>
+      )}
+      masterFooter={
+        list.data && list.data.pages > 1 ? (
+          <div className="flex items-center justify-between text-xs text-slate-500">
+            <button
+              type="button"
+              className="btn !py-0.5 !px-2 text-[11px]"
+              disabled={page <= 1}
               onClick={() => {
                 const p = page - 1;
                 setPage(p);
                 setSp(filtersToParams(filters, q, p), { replace: true });
-              }}>上一页</button>
-            <span>{page} / {list.data.pages}</span>
-            <button className="btn !py-0.5 !px-2 text-3xs" disabled={page >= list.data.pages}
+              }}
+            >
+              上一页
+            </button>
+            <span className={clsx("font-mono", TABULAR_NUM_CLASS)}>
+              {page} / {list.data.pages}
+            </span>
+            <button
+              type="button"
+              className="btn !py-0.5 !px-2 text-[11px]"
+              disabled={page >= list.data.pages}
               onClick={() => {
                 const p = page + 1;
                 setPage(p);
                 setSp(filtersToParams(filters, q, p), { replace: true });
-              }}>下一页</button>
+              }}
+            >
+              下一页
+            </button>
           </div>
-        )}
-      </div>
-
-      <div className="min-w-0 flex-1 bg-ink-50 dark:bg-ink-950">
-        {selected ? (
-          <ArticleDetailPane articleId={selected} onClose={() => setSelected(null)} />
-        ) : (
-          <Empty title="选择一条信息"
-            hint="支持正文内查找、字号/宽度调整、沉浸阅读、收藏、笔记与 Markdown 导出。" />
-        )}
-      </div>
-    </div>
+        ) : undefined
+      }
+      renderDetail={(item) => (
+        <ArticleDetailPane
+          articleId={item.article_id}
+          onClose={() => setSelected(null)}
+        />
+      )}
+      overviewSummary={{
+        eyebrow: "全球信息流与精读器",
+        title: "暂未选中阅读条目",
+        description: "左侧列表加载后会自动定位首条文章，支持字号、CJK 衬线/无衬线切换、全文高亮检索与 Markdown 导出。",
+      }}
+    />
   );
 }

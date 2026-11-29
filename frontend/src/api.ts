@@ -12,9 +12,14 @@ export class ApiError extends Error {
 }
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
+  // 文件上传（FormData）时不得手写 Content-Type，否则浏览器无法补全 multipart boundary。
+  const isForm = typeof FormData !== "undefined" && init?.body instanceof FormData;
   const res = await fetch(BASE + path, {
-    headers: { "Content-Type": "application/json" },
     ...init,
+    headers: {
+      ...(isForm ? {} : { "Content-Type": "application/json" }),
+      ...((init?.headers as Record<string, string> | undefined) ?? {}),
+    },
   });
   if (!res.ok) {
     let code = "HTTP_" + res.status;
@@ -224,4 +229,48 @@ export const api = {
     }),
   exportSignalObsidian: (id: string) =>
     req<any>(`/signals/${encodeURIComponent(id)}/export`, { method: "POST" }),
+  // ---- v0.6 信息源注册中心（/api/v1/registry/*）
+  registrySources: (params: Record<string, unknown> = {}) =>
+    req<any>(`/registry/sources${qs(params)}`),
+  registrySource: (sourceId: string) =>
+    req<any>(`/registry/sources/${encodeURIComponent(sourceId)}`),
+  registryPatchSource: (sourceId: string, payload: Record<string, unknown>) =>
+    req<any>(`/registry/sources/${encodeURIComponent(sourceId)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  registryProbe: (sourceId: string) =>
+    req<any>(`/registry/sources/${encodeURIComponent(sourceId)}/probe`, { method: "POST" }),
+  registryProbeBatch: (payload: Record<string, unknown>) =>
+    req<any>("/registry/probe-batch", { method: "POST", body: JSON.stringify(payload) }),
+  registryProbes: (sourceId: string, limit = 20) =>
+    req<any>(`/registry/sources/${encodeURIComponent(sourceId)}/probes${qs({ limit })}`),
+  registryHealth: () => req<any>("/registry/health/overview"),
+  registryDrift: (params: Record<string, unknown> = {}) =>
+    req<any>(`/registry/health/drift${qs(params)}`),
+  registryOrganizations: (params: Record<string, unknown> = {}) =>
+    req<any>(`/registry/organizations${qs(params)}`),
+  registryImportDryRun: (payload: Record<string, unknown>) =>
+    req<any>("/registry/import/dry-run", { method: "POST", body: JSON.stringify(payload) }),
+  /** 直接上传 .json/.csv 文件（multipart/form-data，字段名 file） */
+  registryImportDryRunFile: (file: File, mode: "merge" | "replace" = "merge") => {
+    const form = new FormData();
+    form.append("file", file);
+    form.append("mode", mode);
+    return req<any>(`/registry/import/dry-run${qs({ mode })}`, { method: "POST", body: form });
+  },
+  registryImportCommit: (batchId: number | string) =>
+    req<any>(`/registry/import/${encodeURIComponent(String(batchId))}/commit`, {
+      method: "POST",
+    }),
+  registryImportBatches: (limit = 20) =>
+    req<any>(`/registry/import/batches${qs({ limit })}`),
+  registryReviewQueue: (params: Record<string, unknown> = {}) =>
+    req<any>(`/registry/review${qs(params)}`),
+  registryReviewMark: (itemId: number | string, payload: Record<string, unknown>) =>
+    req<any>(`/registry/review/${encodeURIComponent(String(itemId))}`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  registryReviewSummary: () => req<any>("/registry/review/summary"),
 };

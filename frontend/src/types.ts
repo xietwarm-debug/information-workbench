@@ -1026,3 +1026,393 @@ export interface WeakSignalDetail extends WeakSignalItem {
     actual_independent_sources?: number;
   } | null;
 }
+
+// ============================================================ v0.6 信息源注册中心（Source Registry）
+// 字段名严格对齐 research/v0.6/source_engineering/_notes/api_contract_v06.md，不得改名。
+
+/** 列表接口下发的分面计数（键为枚举原值，值为该枚举下命中条数） */
+export interface RegistryFacets {
+  status?: Record<string, number>;
+  domain_category?: Record<string, number>;
+  access_mode?: Record<string, number>;
+  tier?: Record<string, number>;
+}
+
+/** 质量分六维（0..1）+ 总分（0..100）+ 等级（A..E） */
+export interface RegistryQuality {
+  score?: number | null;
+  tier?: string | null;
+  access?: number | null;
+  metadata?: number | null;
+  freshness?: number | null;
+  authority?: number | null;
+  stability?: number | null;
+  legal?: number | null;
+}
+
+/** 最近一次程序化探测结论（五级判定分开记录，lts_stable 单次探测必为 null） */
+export interface RegistryProbeSummary {
+  tested_at?: string | null;
+  http_status?: number | null;
+  official_entry_reachable?: boolean | null;
+  endpoint_reachable?: boolean | null;
+  sample_obtained?: boolean | null;
+  sample_parsed?: boolean | null;
+  sample_count?: number | null;
+  text_chars?: number | null;
+  date_available?: boolean | null;
+  elapsed_ms?: number | null;
+  bytes?: number | null;
+  failure_stage?: string | null;
+  failure_reason?: string | null;
+  lts_stable?: boolean | null;
+}
+
+/** 运行健康摘要（state 取值：healthy / backoff / failing / breaker_open / suspended / dead / retired） */
+export interface RegistryHealthSummary {
+  state?: string | null;
+  consecutive_failures?: number | null;
+  breaker_state?: string | null;
+  next_run_at?: string | null;
+  backoff_until?: string | null;
+  drift_score?: number | null;
+  drift_flags?: string[] | null;
+  last_error?: string | null;
+}
+
+export interface RegistrySourceItem {
+  source_id: string;
+  display_name: string;
+  organization_id?: string | null;
+  organization_name?: string | null;
+  publisher_id?: string | null;
+  publisher_name?: string | null;
+  publisher_role?: string | null;
+  source_group_id?: string | null;
+  group_reason?: string | null;
+  independence_key?: string | null;
+  country?: string | null;
+  languages?: string[] | null;
+  domain_category?: string | null;
+  endpoint?: string | null;
+  endpoint_kind?: string | null;
+  observed_format?: string | null;
+  access_mode?: string | null;
+  status?: string | null;
+  quality?: RegistryQuality | null;
+  probe?: RegistryProbeSummary | null;
+  health?: RegistryHealthSummary | null;
+  needs_manual_review?: boolean | null;
+  updated_at?: string | null;
+}
+
+export interface RegistrySourcePage {
+  items: RegistrySourceItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  /** 后端一并下发总页数；缺失时前端按 total / page_size 计算 */
+  pages?: number;
+  facets?: RegistryFacets | null;
+}
+
+export interface RegistryRatePolicy {
+  min_interval_s?: number | null;
+  recommended_poll?: string | null;
+  honors_robots?: boolean | null;
+  etag_supported?: boolean | null;
+  last_modified_supported?: boolean | null;
+}
+
+export interface RegistryLegal {
+  robots_status?: string | null;
+  terms_url?: string | null;
+  license?: string | null;
+  notes?: string | null;
+}
+
+export interface RegistryAdapter {
+  name?: string | null;
+  config?: Record<string, unknown> | null;
+  degradation_path?: string | null;
+}
+
+/** 详情接口的 source 对象：列表项 + 详情专属字段 */
+export interface RegistrySourceDetailItem extends RegistrySourceItem {
+  alt_endpoints?: string[] | null;
+  auth_notes?: string | null;
+  rate_policy?: RegistryRatePolicy | null;
+  legal?: RegistryLegal | null;
+  adapter?: RegistryAdapter | null;
+  evidence?: string[] | null;
+  notes?: string | null;
+  legacy_ep_id?: number | null;
+  created_at?: string | null;
+  status_changed_at?: string | null;
+}
+
+/** 六层身份：机构 / 发布主体 / 分组（信源层与渠道层取自 source 本身） */
+export interface RegistryIdentityOrganization {
+  organization_id?: string | null;
+  display_name?: string | null;
+  homepage?: string | null;
+  independence_key?: string | null;
+  source_count?: number | null;
+  publisher_count?: number | null;
+}
+
+export interface RegistryIdentityPublisher {
+  publisher_id?: string | null;
+  display_name?: string | null;
+  role?: string | null;
+}
+
+export interface RegistryGroupMember {
+  source_id: string;
+  display_name?: string | null;
+}
+
+export interface RegistryIdentityGroup {
+  source_group_id?: string | null;
+  reason?: string | null;
+  members?: RegistryGroupMember[] | null;
+}
+
+export interface RegistryIdentity {
+  organization?: RegistryIdentityOrganization | null;
+  publisher?: RegistryIdentityPublisher | null;
+  group?: RegistryIdentityGroup | null;
+}
+
+export interface RegistryProbeRun extends RegistryProbeSummary {
+  probe_run_id?: number | null;
+}
+
+export interface RegistryStatusTransition {
+  from?: string | null;
+  to?: string | null;
+  at?: string | null;
+  by?: string | null;
+  reason?: string | null;
+}
+
+export interface RegistryReviewItem {
+  item_id: number;
+  source_id?: string | null;
+  display_name?: string | null;
+  severity?: string | null;
+  code?: string | null;
+  message?: string | null;
+  field?: string | null;
+  state?: string | null;
+  created_at?: string | null;
+  reviewer?: string | null;
+  review_result?: string | null;
+}
+
+export interface RegistryDriftEvent {
+  drift_id?: number | null;
+  source_id?: string | null;
+  display_name?: string | null;
+  kind?: string | null;
+  /** 详情接口（契约 §2）使用 `at`；健康漂移列表（契约 §5）使用 `detected_at` */
+  at?: string | null;
+  detected_at?: string | null;
+  detail?: Record<string, unknown> | null;
+  before?: Record<string, unknown> | null;
+  after?: Record<string, unknown> | null;
+  severity?: string | null;
+}
+
+export interface RegistrySourceDetail {
+  source: RegistrySourceDetailItem;
+  identity?: RegistryIdentity | null;
+  probes?: RegistryProbeRun[] | null;
+  status_history?: RegistryStatusTransition[] | null;
+  review_items?: RegistryReviewItem[] | null;
+  drift_events?: RegistryDriftEvent[] | null;
+}
+
+/** POST /registry/sources/{id}/probe 的同步返回 */
+export interface RegistryProbeResult {
+  tested_at?: string | null;
+  http_status?: number | null;
+  dns_ok?: boolean | null;
+  robots_status?: string | null;
+  observed_format?: string | null;
+  levels?: {
+    official_entry_reachable?: boolean | null;
+    endpoint_reachable?: boolean | null;
+    sample_obtained?: boolean | null;
+    sample_parsed?: boolean | null;
+  } | null;
+  sample_count?: number | null;
+  text_chars?: number | null;
+  date_available?: boolean | null;
+  elapsed_ms?: number | null;
+  bytes?: number | null;
+  capability_score?: number | null;
+  capability_class?: string | null;
+  recommended_strategy?: string | null;
+  failure?: { stage?: string | null; reason?: string | null } | string | null;
+  issues?: string[] | null;
+}
+
+export interface RegistryProbeResponse {
+  probe_run_id?: number | null;
+  cached?: boolean;
+  result?: RegistryProbeResult | null;
+}
+
+export interface RegistryProbePage {
+  items: RegistryProbeRun[];
+}
+
+export interface RegistryHealthTotals {
+  sources?: number;
+  healthy?: number;
+  degraded?: number;
+  suspended?: number;
+  dead?: number;
+  probing?: number;
+}
+
+export interface RegistryHealthDomainRow {
+  domain_category: string;
+  sources: number;
+  healthy?: number;
+  degraded?: number;
+}
+
+export interface RegistryHealthOrgRow {
+  organization_id: string;
+  organization_name?: string | null;
+  sources: number;
+  failing: number;
+  avg_quality?: number | null;
+}
+
+export interface RegistryHealthFailure {
+  source_id: string;
+  display_name?: string | null;
+  consecutive_failures?: number | null;
+  last_error?: string | null;
+  backoff_until?: string | null;
+}
+
+export interface RegistryHealthOverview {
+  generated_at?: string | null;
+  totals?: RegistryHealthTotals | null;
+  by_domain_category?: RegistryHealthDomainRow[] | null;
+  by_organization?: RegistryHealthOrgRow[] | null;
+  top_failures?: RegistryHealthFailure[] | null;
+  drift_open?: number | null;
+}
+
+export interface RegistryDriftPage {
+  items: RegistryDriftEvent[];
+}
+
+export interface RegistryOrganizationItem {
+  organization_id: string;
+  display_name?: string | null;
+  country?: string | null;
+  source_count?: number | null;
+  publisher_count?: number | null;
+  avg_quality?: number | null;
+  domains?: string[] | null;
+}
+
+export interface RegistryImportSummary {
+  total?: number;
+  valid?: number;
+  errors?: number;
+  warnings?: number;
+  duplicates?: number;
+  identity_conflicts?: number;
+  new?: number;
+  updated?: number;
+  skipped?: number;
+}
+
+export interface RegistryImportIssue {
+  severity?: string | null;
+  code?: string | null;
+  candidate_id?: string | null;
+  row_no?: number | null;
+  field?: string | null;
+  message?: string | null;
+}
+
+export interface RegistryImportPreviewRow {
+  source_id?: string | null;
+  display_name?: string | null;
+  action?: string | null;
+  diff?: Record<string, unknown> | null;
+}
+
+/** batch_id 由后端 `make_id("import", ...)` 生成，是字符串；此处两者皆容错 */
+export type RegistryBatchId = string | number;
+
+export interface RegistryImportDryRun {
+  batch_id: RegistryBatchId;
+  id?: number;
+  status?: string | null;
+  summary?: RegistryImportSummary | null;
+  issues?: RegistryImportIssue[] | null;
+  preview?: RegistryImportPreviewRow[] | null;
+  probe_tasks?: number | null;
+}
+
+export interface RegistryImportCommitResult {
+  batch_id: RegistryBatchId;
+  status?: string | null;
+  created?: number;
+  updated?: number;
+  skipped?: number;
+  probe_queued?: number;
+  review_queued?: number;
+}
+
+/**
+ * 批次历史里 `summary` 直接落的是 diff_summary 原文：
+ * `{summary: {...汇总...}, counts: {...}, merge_mode, create[], update[], skip[]}`。
+ * 兼容后端可能直接扁平下发的形态，读取时用 batchSummary() 归一。
+ */
+export interface RegistryImportBatchSummary {
+  summary?: RegistryImportSummary;
+  counts?: Record<string, number>;
+  merge_mode?: string;
+  create?: string[];
+  update?: string[];
+  skip?: string[];
+}
+
+export interface RegistryImportBatch {
+  batch_id: RegistryBatchId;
+  id?: number;
+  filename?: string | null;
+  status?: string | null;
+  summary?: RegistryImportSummary | RegistryImportBatchSummary | null;
+  total_records?: number | null;
+  accepted?: number | null;
+  rejected?: number | null;
+  warnings?: number | null;
+  created_at?: string | null;
+  committed_at?: string | null;
+}
+
+export interface RegistryImportBatchPage {
+  items: RegistryImportBatch[];
+}
+
+export interface RegistryReviewSummaryData {
+  open?: number;
+  resolved_today?: number;
+  by_code?: Record<string, number> | null;
+}
+
+export interface RegistryReviewQueuePage {
+  items: RegistryReviewItem[];
+  total: number;
+}

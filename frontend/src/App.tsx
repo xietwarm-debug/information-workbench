@@ -17,6 +17,12 @@ const WeakSignals = lazy(() => import("./pages/WeakSignals"));
 const Research = lazy(() => import("./pages/Research"));
 const ResearchTask = lazy(() => import("./pages/ResearchTask"));
 const SourceCandidates = lazy(() => import("./pages/SourceCandidates"));
+// ---- v0.6 信息源注册中心族（注册中心 / 详情 / 批量导入 / 健康总览 / 人工复核）
+const Registry = lazy(() => import("./pages/Registry"));
+const RegistrySource = lazy(() => import("./pages/RegistrySource"));
+const RegistryImport = lazy(() => import("./pages/RegistryImport"));
+const RegistryHealth = lazy(() => import("./pages/RegistryHealth"));
+const RegistryReview = lazy(() => import("./pages/RegistryReview"));
 const Watch = lazy(() => import("./pages/Watch"));
 const Latest = lazy(() => import("./pages/Latest"));
 const Topics = lazy(() => import("./pages/Topics"));
@@ -84,6 +90,12 @@ const ROUTE_TITLES: { match: (path: string) => boolean; label: string }[] = [
   { match: (p) => p.startsWith("/watch"), label: "关注与专题追踪" },
   { match: (p) => p.startsWith("/topics"), label: "专题监测规则" },
   { match: (p) => p.startsWith("/notes"), label: "收藏与研究笔记" },
+  // v0.6 注册中心族标题必须排在 `/sources` 之前（首个匹配生效）
+  { match: (p) => p.startsWith("/sources/registry/"), label: "信源治理详情" },
+  { match: (p) => p.startsWith("/sources/registry"), label: "信息源注册中心" },
+  { match: (p) => p.startsWith("/sources/import"), label: "批量导入信息源" },
+  { match: (p) => p.startsWith("/sources/health"), label: "信息源健康总览" },
+  { match: (p) => p.startsWith("/sources/review"), label: "信源人工复核" },
   { match: (p) => p.startsWith("/sources/candidates"), label: "发现候选信源" },
   { match: (p) => p.startsWith("/sources"), label: "权威信源库" },
   { match: (p) => p.startsWith("/collect"), label: "采集与分析调度" },
@@ -134,8 +146,8 @@ function Sidebar({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: ()
                   后端未连接
                 </span>
               ) : (
-                <span className={clsx("font-mono", TABULAR_NUM_CLASS)}>
-                  Workbench v{h?.version || "0.5"}
+                <span className={clsx("font-mono", TABULAR_NUM_CLASS)} title="版本号由后端 /health 上报，未上报时不做推测">
+                  工作台 v{h?.version || "未上报"}
                 </span>
               )}
             </div>
@@ -387,6 +399,12 @@ export default function App() {
               <Route path="/research" element={<Research />} />
               <Route path="/research/task/:id" element={<ResearchTask />} />
               <Route path="/sources/candidates" element={<SourceCandidates />} />
+              {/* v0.6 注册中心族：详情路由先于列表路由声明，路径互不重叠 */}
+              <Route path="/sources/registry" element={<Registry />} />
+              <Route path="/sources/registry/:source_id" element={<RegistrySource />} />
+              <Route path="/sources/import" element={<RegistryImport />} />
+              <Route path="/sources/health" element={<RegistryHealth />} />
+              <Route path="/sources/review" element={<RegistryReview />} />
               <Route path="/watch" element={<Watch />} />
               <Route path="/latest" element={<Latest />} />
               <Route path="/stream" element={<Latest />} />

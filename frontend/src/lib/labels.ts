@@ -1014,6 +1014,323 @@ export const USAGE_KIND_LABEL: Record<string, string> = {
 };
 
 // ============================================================================
+// 7.1 v0.6 信息源注册中心（Source Registry · 六层身份 / 治理状态 / 导入 / 复核）
+// 键名与 06_SOURCE_REGISTRY_SCHEMA.json 及 api_contract_v06.md 的枚举原值完全一致。
+// ============================================================================
+export const SOURCE_REGISTRY_STATUS_META: Record<string, EnumMeta> = {
+  candidate: { label: "候选待探测", tone: "slate", desc: "已登记但尚未执行程序化探测" },
+  probed: { label: "已探测待核", tone: "blue", desc: "完成一次探测，等待人工或规则确认" },
+  verified: { label: "已核验可用", tone: "emerald", desc: "探测通过且样本可解析，可纳入采集" },
+  active: { label: "正式启用", tone: "emerald", desc: "已纳入常规采集调度" },
+  degraded: { label: "降级运行", tone: "amber", desc: "近期连续失败，已自动拉长轮询间隔" },
+  suspended: { label: "人工暂停", tone: "amber", desc: "因治理原因暂停采集，保留历史记录" },
+  dead: { label: "失效不可达", tone: "rose", desc: "连续失败超过阈值或站点已下线" },
+  likely_dead: { label: "疑似失效", tone: "rose", desc: "探测显示疑似下线，待确认后转失效" },
+  retired: { label: "已归档退役", tone: "slate", desc: "保留历史证据，不再参与采集" },
+};
+
+/** 运行健康状态（后端 health_payload 的 state：熔断 / 退避 / 连续失败 / 四态） */
+export const HEALTH_STATE_META: Record<string, EnumMeta> = {
+  healthy: { label: "健康", tone: "emerald", desc: "近期探测均成功且无漂移" },
+  backoff: { label: "退避中", tone: "amber", desc: "失败后处于指数退避窗口" },
+  failing: { label: "连续失败", tone: "amber", desc: "存在连续失败计数但尚未熔断" },
+  breaker_open: { label: "熔断打开", tone: "rose", desc: "连续失败触发熔断，暂停自动采集" },
+  degraded: { label: "降级", tone: "amber", desc: "近期出现连续失败，退避中" },
+  suspended: { label: "暂停", tone: "amber", desc: "已人工暂停采集" },
+  dead: { label: "失效", tone: "rose", desc: "长期不可达或解析失败" },
+  retired: { label: "已退役", tone: "slate", desc: "不再参与采集" },
+  probing: { label: "探测中", tone: "blue", desc: "正在执行探测任务" },
+};
+
+export const ENDPOINT_KIND_META: Record<string, EnumMeta> = {
+  rss: { label: "RSS 订阅", tone: "emerald" },
+  atom: { label: "Atom 订阅", tone: "emerald" },
+  json_api: { label: "JSON 接口", tone: "blue" },
+  xml_api: { label: "XML 接口", tone: "blue" },
+  open_data: { label: "开放数据", tone: "indigo" },
+  html_list: { label: "网页列表", tone: "amber", desc: "需 HTML 列表适配器方可稳定采集" },
+  html_detail: { label: "网页详情", tone: "amber", desc: "单篇详情页，需正文提取适配器" },
+  pdf_doc: { label: "PDF 文档", tone: "amber" },
+  sitemap: { label: "站点地图", tone: "blue" },
+  js_render: { label: "需浏览器渲染", tone: "amber", desc: "必须在 JS 渲染后取数" },
+  calendar: { label: "发布日历", tone: "slate" },
+  email: { label: "邮件订阅", tone: "slate" },
+  manual_only: { label: "仅人工查阅", tone: "slate", desc: "法务或技术限制下只能人工浏览" },
+};
+
+export const ACCESS_MODE_META: Record<string, EnumMeta> = {
+  open: { label: "公开免费", tone: "emerald" },
+  free_key: { label: "免费密钥", tone: "blue", desc: "需注册免费 API Key" },
+  institutional: { label: "机构订阅", tone: "amber", desc: "需机构授权或付费订阅凭证" },
+  manual: { label: "仅人工访问", tone: "amber" },
+  blocked: { label: "访问受阻", tone: "rose", desc: "robots 禁止、付费墙或登录限制" },
+  unknown: { label: "权限未确认", tone: "slate" },
+};
+
+export const DOMAIN_CATEGORY_META: Record<string, EnumMeta> = {
+  ai_compute: { label: "AI 与算力", tone: "violet" },
+  research: { label: "学术研究", tone: "indigo" },
+  macro_econ: { label: "宏观经济", tone: "blue" },
+  gov_policy: { label: "政府政策", tone: "emerald" },
+  listed_filings: { label: "上市公司披露", tone: "blue" },
+  jobs_demand: { label: "招聘与需求", tone: "amber" },
+  engineering: { label: "工程技术", tone: "indigo" },
+  energy_env: { label: "能源与环境", tone: "emerald" },
+  social_pop: { label: "社会舆情", tone: "amber" },
+  health: { label: "医疗健康", tone: "rose" },
+  other: { label: "其他领域", tone: "slate" },
+};
+
+export const OBSERVED_FORMAT_META: Record<string, EnumMeta> = {
+  rss: { label: "RSS", tone: "emerald" },
+  atom: { label: "Atom", tone: "emerald" },
+  rdf: { label: "RDF", tone: "blue" },
+  xml_other: { label: "其他 XML", tone: "blue" },
+  json: { label: "JSON", tone: "blue" },
+  html: { label: "HTML 网页", tone: "amber" },
+  pdf: { label: "PDF", tone: "amber" },
+  csv: { label: "CSV", tone: "indigo" },
+  text: { label: "纯文本", tone: "slate" },
+  binary: { label: "二进制流", tone: "rose" },
+  empty: { label: "响应为空", tone: "rose", desc: "连通但响应体无内容" },
+  unknown: { label: "格式未识别", tone: "slate" },
+  not_probed: { label: "尚未探测", tone: "slate" },
+};
+
+export const QUALITY_TIER_META: Record<string, EnumMeta> = {
+  A: { label: "A 级首选", tone: "emerald", desc: "首批必采、证据链最完整" },
+  B: { label: "B 级良好", tone: "blue", desc: "稳定可用，质量良好" },
+  C: { label: "C 级可用", tone: "amber", desc: "可用但需适配器或存在字段缺失" },
+  D: { label: "D 级勉强", tone: "rose", desc: "仅作补充，失败率高" },
+  E: { label: "E 级不推荐", tone: "rose", desc: "不建议纳入自动采集" },
+};
+
+export const PUBLISHER_ROLE_META: Record<string, EnumMeta> = {
+  primary: { label: "一手发布", tone: "emerald", desc: "原始信息发布主体" },
+  index: { label: "索引收录", tone: "indigo", desc: "仅索引他人一手内容" },
+  aggregator: { label: "聚合转载", tone: "amber", desc: "聚合多方内容，非一手发布" },
+  mirror: { label: "镜像站点", tone: "slate" },
+  syndication: { label: "联合供稿", tone: "amber", desc: "同一稿件多站分发，独立性需归并" },
+  republisher: { label: "二次发布", tone: "amber" },
+  manual: { label: "人工维护", tone: "slate" },
+};
+
+export const GROUP_REASON_META: Record<string, EnumMeta> = {
+  single: { label: "独立信源", tone: "slate" },
+  same_org_multi_channel: { label: "同机构多渠道", tone: "blue" },
+  same_research_multiple_indexes: { label: "同研究多索引", tone: "indigo" },
+  mirror_site: { label: "镜像站点", tone: "slate" },
+  syndication: { label: "联合供稿", tone: "amber" },
+  translation: { label: "译文版本", tone: "amber" },
+  parent_subsidiary: { label: "母子公司", tone: "amber" },
+  html_and_pdf_same_notice: { label: "同公告两格式", tone: "slate" },
+  code_repo_and_project_site: { label: "代码仓库与官网", tone: "slate" },
+};
+
+export const ROBOTS_STATUS_META: Record<string, EnumMeta> = {
+  allowed: { label: "robots 允许", tone: "emerald" },
+  disallowed: { label: "robots 禁止", tone: "rose" },
+  unavailable: { label: "robots 不可读", tone: "amber" },
+  unknown: { label: "robots 未确认", tone: "slate" },
+  "not-applicable": { label: "不适用", tone: "slate" },
+};
+
+export const LICENSE_META: Record<string, EnumMeta> = {
+  open_license: { label: "开放许可", tone: "emerald" },
+  public_domain: { label: "公有领域", tone: "emerald" },
+  gov_open_data: { label: "政府开放数据", tone: "emerald" },
+  all_rights_reserved_metadata_only: { label: "仅元数据可用", tone: "amber" },
+  requires_agreement: { label: "需授权协议", tone: "amber" },
+  unknown: { label: "许可未确认", tone: "slate" },
+};
+
+export const ADAPTER_NAME_META: Record<string, EnumMeta> = {
+  feed_default: { label: "标准订阅适配器", tone: "emerald" },
+  json_generic: { label: "通用 JSON 适配器", tone: "blue" },
+  sitemap_default: { label: "站点地图适配器", tone: "blue" },
+  html_trafilatura: { label: "网页正文提取（Trafilatura）", tone: "amber" },
+  html_readability: { label: "网页正文提取（Readability）", tone: "amber" },
+  html_selector: { label: "HTML 选择器适配器", tone: "amber" },
+  pdf_pymupdf: { label: "PDF 文本提取", tone: "amber" },
+  playwright_render: { label: "浏览器渲染适配器", tone: "amber" },
+  manual: { label: "人工处理", tone: "slate" },
+};
+
+export const DEGRADATION_PATH_META: Record<string, EnumMeta> = {
+  feed_to_sitemap: { label: "订阅降级为站点地图", tone: "blue" },
+  html_to_selector: { label: "正文提取降级为选择器", tone: "amber" },
+  api_to_html: { label: "接口降级为网页", tone: "amber" },
+  js_to_api: { label: "渲染降级为接口", tone: "blue" },
+  none: { label: "无降级路径", tone: "slate" },
+};
+
+export const POLL_INTERVAL_META: Record<string, EnumMeta> = {
+  "5m": { label: "每 5 分钟", tone: "amber" },
+  "15m": { label: "每 15 分钟", tone: "blue" },
+  "1h": { label: "每小时", tone: "blue" },
+  "6h": { label: "每 6 小时", tone: "slate" },
+  "12h": { label: "每 12 小时", tone: "slate" },
+  "24h": { label: "每日", tone: "slate" },
+  "48h": { label: "每两日", tone: "slate" },
+  weekly: { label: "每周", tone: "slate" },
+  on_release_calendar: { label: "按发布日历", tone: "indigo" },
+};
+
+/** 导入校验 / 复核队列共用的问题码字典（键与后端 registry/import_service 的 `_issue` 码一致） */
+export const SOURCE_ISSUE_CODE_META: Record<string, EnumMeta> = {
+  MISSING_REQUIRED_FIELD: { label: "必填字段缺失", tone: "rose" },
+  MISSING_FIELD: { label: "必填字段缺失", tone: "rose" },
+  INVALID_URL: { label: "地址不可用", tone: "rose" },
+  INVALID_ENUM_VALUE: { label: "枚举取值非法", tone: "rose" },
+  DUPLICATE_ENDPOINT: { label: "入口地址重复", tone: "amber" },
+  DUPLICATE_NAME: { label: "名称疑似重复", tone: "amber" },
+  IDENTITY_CONFLICT: { label: "身份字段冲突", tone: "amber" },
+  GROUP_REASON_MISSING: { label: "分组理由缺失", tone: "amber" },
+  NO_EVIDENCE: { label: "缺少可点击证据", tone: "rose" },
+  EVIDENCE_FORMAT: { label: "证据链接格式可疑", tone: "amber" },
+  QUALITY_TOO_LOW: { label: "质量分低于门槛", tone: "amber" },
+  ROBOTS_DISALLOWED: { label: "robots 不允许抓取", tone: "rose" },
+  UNPARSABLE_FORMAT: { label: "响应格式无法解析", tone: "rose" },
+  SCHEMA_VERSION_MISMATCH: { label: "模式版本不匹配", tone: "rose" },
+  SCHEMA: { label: "记录结构不合规", tone: "rose" },
+  SCHEMA_UNAVAILABLE: { label: "模式文件不可用", tone: "amber" },
+  PUBLISHER_MISSING: { label: "发布主体缺失", tone: "rose" },
+  ORG_MANY_PUBLISHERS: { label: "机构下发布主体过多", tone: "amber" },
+  KIND_UNVERIFIED: { label: "入口类型未验证", tone: "amber" },
+  LTS_OVERCLAIM: { label: "长期稳定性越权声明", tone: "amber" },
+  MANUAL_ACCESS_MODE: { label: "仅人工访问方式", tone: "slate" },
+  STATUS_NO_METHOD: { label: "状态缺少验证方法", tone: "amber" },
+  STATUS_UNSUPPORTED: { label: "治理状态不受支持", tone: "rose" },
+  MANUAL_STATUS_OVERRIDE: { label: "人工越权状态迁移", tone: "amber" },
+  INDEPENDENCE_CUSTOM: { label: "独立性键人工归并", tone: "slate" },
+  URL_SCHEME: { label: "链接协议不合规", tone: "rose" },
+  URL_SPACE: { label: "链接含空格", tone: "rose" },
+  URL_HOST: { label: "链接主机可疑", tone: "amber" },
+  URL_IP_LITERAL: { label: "链接使用 IP 地址", tone: "amber" },
+  MISSING_INDEPENDENCE_KEY: { label: "独立性键缺失", tone: "amber" },
+  REVIEW_OVERDUE: { label: "复核超期", tone: "amber" },
+};
+
+export const ISSUE_SEVERITY_META: Record<string, EnumMeta> = {
+  error: { label: "错误", tone: "rose", desc: "必须修正后才允许提交" },
+  warning: { label: "警告", tone: "amber", desc: "可提交，但需人工确认" },
+  info: { label: "提示", tone: "slate", desc: "仅供了解，不阻断提交" },
+};
+
+export const DRIFT_KIND_META: Record<string, EnumMeta> = {
+  item_count_collapse: { label: "条目数骤降", tone: "rose" },
+  item_count_drop: { label: "条目数下降", tone: "amber" },
+  format_change: { label: "响应格式变化", tone: "amber" },
+  selector_changed: { label: "页面结构疑似改变", tone: "amber" },
+  schema_change: { label: "字段结构变化", tone: "amber" },
+  date_field_lost: { label: "日期字段丢失", tone: "amber" },
+  body_length_shift: { label: "正文字数突变", tone: "amber" },
+  http_streak: { label: "连续 HTTP 异常", tone: "rose" },
+};
+
+export const REVIEW_DECISION_META: Record<string, EnumMeta> = {
+  valid: { label: "有效", tone: "emerald", desc: "确认该信源与证据成立" },
+  invalid: { label: "无效", tone: "rose", desc: "判定该问题成立，需整改或剔除" },
+  needs_more: { label: "需补充证据", tone: "amber", desc: "暂不裁决，要求补齐材料后再复核" },
+};
+
+/** 复核项流转状态（刻意不并入全局兜底表：`open` 与 access_mode 的同名键语义不同） */
+export const REVIEW_ITEM_STATE_META: Record<string, EnumMeta> = {
+  open: { label: "待处理", tone: "amber" },
+  pending: { label: "待处理", tone: "amber" },
+  in_progress: { label: "复核中", tone: "blue" },
+  resolved: { label: "已裁决", tone: "emerald" },
+  rejected: { label: "已驳回", tone: "rose" },
+  dismissed: { label: "已忽略", tone: "slate" },
+  closed: { label: "已关闭", tone: "slate" },
+};
+
+export const TRANSITION_ACTOR_META: Record<string, EnumMeta> = {
+  probe: { label: "探测程序", tone: "blue" },
+  user: { label: "人工操作", tone: "indigo" },
+  scheduler: { label: "调度器", tone: "slate" },
+  system: { label: "系统规则", tone: "slate" },
+};
+
+export const IMPORT_BATCH_STATUS_META: Record<string, EnumMeta> = {
+  dry_run: { label: "已校验待提交", tone: "blue" },
+  validated: { label: "校验完成", tone: "blue" },
+  committed: { label: "已提交入库", tone: "emerald" },
+  failed: { label: "批次失败", tone: "rose" },
+  discarded: { label: "已放弃", tone: "slate" },
+};
+
+export const IMPORT_ROW_ACTION_META: Record<string, EnumMeta> = {
+  create: { label: "新增", tone: "emerald" },
+  update: { label: "更新", tone: "blue" },
+  skip: { label: "跳过", tone: "slate" },
+};
+
+/** 既有 /publishers 接口的机构类型（v0.6 顺手补齐英文泄漏用） */
+export const PUBLISHER_TYPE_META: Record<string, EnumMeta> = {
+  official: { label: "官方机构", tone: "emerald" },
+  media: { label: "媒体", tone: "blue" },
+  research: { label: "研究机构", tone: "indigo" },
+  academic: { label: "学术机构", tone: "indigo" },
+  company: { label: "企业", tone: "slate" },
+  government: { label: "政府部门", tone: "emerald" },
+  ngo: { label: "非营利组织", tone: "slate" },
+  individual: { label: "个人", tone: "slate" },
+  unknown: { label: "类型未标注", tone: "slate" },
+};
+
+/** 既有 /channels 接口的内容类型（v0.6 顺手补齐英文泄漏用） */
+export const CHANNEL_CONTENT_TYPE_META: Record<string, EnumMeta> = {
+  blog: { label: "博客 / 专栏", tone: "slate" },
+  research: { label: "研究报告", tone: "indigo" },
+  news: { label: "新闻资讯", tone: "blue" },
+  press_release: { label: "新闻稿", tone: "blue" },
+  filing: { label: "监管披露", tone: "emerald" },
+  dataset: { label: "数据集", tone: "indigo" },
+  paper: { label: "学术论文", tone: "indigo" },
+  podcast: { label: "播客", tone: "slate" },
+  video: { label: "视频", tone: "slate" },
+  newsletter: { label: "邮件通讯", tone: "slate" },
+  other: { label: "其他内容", tone: "slate" },
+};
+
+/** ISO 3166-1 两字国家/地区代码 → 中文（覆盖常见来源国，未知回退原码 + 中文说明） */
+export const COUNTRY_LABEL: Record<string, string> = {
+  CN: "中国",
+  US: "美国",
+  GB: "英国",
+  JP: "日本",
+  KR: "韩国",
+  DE: "德国",
+  FR: "法国",
+  IT: "意大利",
+  ES: "西班牙",
+  NL: "荷兰",
+  CH: "瑞士",
+  SE: "瑞典",
+  NO: "挪威",
+  DK: "丹麦",
+  FI: "芬兰",
+  CA: "加拿大",
+  AU: "澳大利亚",
+  NZ: "新西兰",
+  IN: "印度",
+  SG: "新加坡",
+  HK: "中国香港",
+  TW: "中国台湾",
+  BR: "巴西",
+  MX: "墨西哥",
+  RU: "俄罗斯",
+  ZA: "南非",
+  AE: "阿联酋",
+  SA: "沙特阿拉伯",
+  IL: "以色列",
+  TR: "土耳其",
+  EU: "欧盟",
+  GLOBAL: "全球",
+};
+
+// ============================================================================
 // 8. 扁平字典导出（便于快速键值读取及向后兼容）
 // ============================================================================
 function toLabelRecord(dict: Record<string, EnumMeta>): Record<string, string> {
@@ -1091,6 +1408,22 @@ const GLOBAL_FALLBACK_META: Record<string, EnumMeta> = {
   ...WEAK_SIGNAL_KIND_META,
   ...WEAK_SIGNAL_STATE_META,
   ...EPISTEMIC_TIER_META,
+  ...SOURCE_REGISTRY_STATUS_META,
+  ...HEALTH_STATE_META,
+  ...ENDPOINT_KIND_META,
+  ...ACCESS_MODE_META,
+  ...DOMAIN_CATEGORY_META,
+  ...OBSERVED_FORMAT_META,
+  ...PUBLISHER_ROLE_META,
+  ...GROUP_REASON_META,
+  ...SOURCE_ISSUE_CODE_META,
+  ...ISSUE_SEVERITY_META,
+  ...DRIFT_KIND_META,
+  ...REVIEW_DECISION_META,
+  ...TRANSITION_ACTOR_META,
+  ...IMPORT_BATCH_STATUS_META,
+  ...IMPORT_ROW_ACTION_META,
+  ...PUBLISHER_TYPE_META,
 };
 
 /**
@@ -1359,4 +1692,103 @@ export function localizeTextTokens(text?: string | null): string {
       return hit ? hit.label : token;
     },
   );
+}
+
+// ============================================================================
+// 10. v0.6 信息源注册中心语义快捷函数
+//     页面层禁止 if/else 翻译枚举，一律经此读取（含未知枚举的中文兜底）。
+// ============================================================================
+export const sourceStatusMeta = (v?: string | null) =>
+  getEnumMeta(SOURCE_REGISTRY_STATUS_META, v, "状态待核");
+
+export const healthStateMeta = (v?: string | null) =>
+  getEnumMeta(HEALTH_STATE_META, v, "健康未测");
+
+export const endpointKindMeta = (v?: string | null) =>
+  getEnumMeta(ENDPOINT_KIND_META, v, "接入方式待登记");
+
+export const accessModeMeta = (v?: string | null) =>
+  getEnumMeta(ACCESS_MODE_META, v, "权限未确认");
+
+export const domainCategoryMeta = (v?: string | null) =>
+  getEnumMeta(DOMAIN_CATEGORY_META, v, "其他领域");
+
+export const observedFormatMeta = (v?: string | null) =>
+  getEnumMeta(OBSERVED_FORMAT_META, v, "格式未识别");
+
+export const qualityTierMeta = (v?: string | null) =>
+  getEnumMeta(QUALITY_TIER_META, v, "未定级");
+
+export const publisherRoleMeta = (v?: string | null) =>
+  getEnumMeta(PUBLISHER_ROLE_META, v, "角色未标注");
+
+export const groupReasonMeta = (v?: string | null) =>
+  getEnumMeta(GROUP_REASON_META, v, "分组理由未登记");
+
+export const issueCodeMeta = (v?: string | null) =>
+  getEnumMeta(SOURCE_ISSUE_CODE_META, v, "校验问题");
+
+export const issueSeverityMeta = (v?: string | null) =>
+  getEnumMeta(ISSUE_SEVERITY_META, v, "提示");
+
+export const driftKindMeta = (v?: string | null) =>
+  getEnumMeta(DRIFT_KIND_META, v, "疑似漂移");
+
+export const reviewDecisionMeta = (v?: string | null) =>
+  getEnumMeta(REVIEW_DECISION_META, v, "待裁决");
+
+export const reviewStateMeta = (v?: string | null) =>
+  getEnumMeta(REVIEW_ITEM_STATE_META, v, "状态未标注");
+
+export const importBatchStatusMeta = (v?: string | null) =>
+  getEnumMeta(IMPORT_BATCH_STATUS_META, v, "批次状态未知");
+
+export const importRowActionMeta = (v?: string | null) =>
+  getEnumMeta(IMPORT_ROW_ACTION_META, v, "待定");
+
+function labelOr(dict: Record<string, EnumMeta>, raw: string | null | undefined, fallback: string) {
+  if (!raw || !raw.trim()) return fallback;
+  const meta = getEnumMeta(dict, raw, fallback);
+  return /[\u4e00-\u9fff]/.test(meta.label) ? meta.label : fallback;
+}
+
+export function transitionActorLabel(v?: string | null): string {
+  return labelOr(TRANSITION_ACTOR_META, v, "未记录操作方");
+}
+
+export function robotsStatusLabel(v?: string | null): string {
+  return labelOr(ROBOTS_STATUS_META, v, "robots 未确认");
+}
+
+export function licenseLabel(v?: string | null): string {
+  return labelOr(LICENSE_META, v, "许可未确认");
+}
+
+export function adapterNameLabel(v?: string | null): string {
+  return labelOr(ADAPTER_NAME_META, v, "未配置适配器");
+}
+
+export function degradationPathLabel(v?: string | null): string {
+  return labelOr(DEGRADATION_PATH_META, v, "无降级路径");
+}
+
+export function pollIntervalLabel(v?: string | null): string {
+  return labelOr(POLL_INTERVAL_META, v, "轮询频率未登记");
+}
+
+/** 机构类型（修复 /sources 页 `{p.type}` 直出 official/media 的英文泄漏） */
+export function publisherTypeLabel(v?: string | null): string {
+  return labelOr(PUBLISHER_TYPE_META, v, "类型未标注");
+}
+
+/** 渠道内容类型（修复 /sources 页 `{c.content_type}` 直出 blog/research 的英文泄漏） */
+export function channelContentTypeLabel(v?: string | null): string {
+  return labelOr(CHANNEL_CONTENT_TYPE_META, v, "其他内容");
+}
+
+/** 国家/地区两字代码 → 中文（修复 `{p.country}` 直出 US/GB 的英文泄漏） */
+export function countryLabel(v?: string | null): string {
+  if (!v || !v.trim()) return "国家未标注";
+  const key = v.trim().toUpperCase();
+  return COUNTRY_LABEL[key] ?? `其他国家或地区（${key}）`;
 }

@@ -1,0 +1,3 @@
+﻿severity,code,candidate_id,field,message,review_result,reviewer,reviewed_at
+warning,KIND_UNVERIFIED,src_hfr5gxzltkiypdxd,endpoint_kind,声明 endpoint_kind=pdf_doc 但实测格式=empty，无法验证,,,
+warning,KIND_UNVERIFIED,src_7bxnl3qjyrspdead,endpoint_kind,声明 endpoint_kind=rss 但实测格式=empty，无法验证,,,

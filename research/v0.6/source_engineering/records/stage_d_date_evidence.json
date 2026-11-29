@@ -1,0 +1,202 @@
+{
+  "s1-stats-lirun": {
+    "pubdate": "2026/11/27 09:30",
+    "top_date_strings": [
+      "2026/11/27",
+      "2026 年 1-10",
+      "2026 年 1-10",
+      "2026 年 1-10"
+    ]
+  },
+  "s1-stats-nmjj": {
+    "pubdate": "2026/11/16 10:00",
+    "top_date_strings": [
+      "2026/11/16",
+      "2026 年 11 月 16"
+    ]
+  },
+  "s2-xinhua-detail": {
+    "publishedtype": "1",
+    "publishdate": "2026-11-29",
+    "top_date_strings": [
+      "2026-11-29",
+      "2026年1月14",
+      "2026年1月15",
+      "2026年2月16",
+      "2025年7月21"
+    ]
+  },
+  "s3-nasa-dragonfly": {
+    "article:publisher": "https://www.facebook.com/NASA",
+    "og:updated_time": "2026-11-24T10:44:42-05:00",
+    "article:published_time": "2026-11-24T10:44:38-05:00",
+    "article:modified_time": "2026-11-24T10:44:42-05:00",
+    "jsonld_datePublished": "2026-11-24T10:44:38-05:00",
+    "top_date_strings": []
+  },
+  "s3-nvidia-ignite": {
+    "article:publisher": "https://www.facebook.com/NVIDIA/",
+    "article:published_time": "2026-11-19T20:00:15+00:00",
+    "article:modified_time": "2026-11-19T20:14:16+00:00",
+    "time_tag": "2026-11-23T09:00:08-08:00",
+    "jsonld_datePublished": "2026-11-19T20:00:15+00:00",
+    "top_date_strings": []
+  },
+  "s3-openai-gpt-astra": {
+    "top_date_strings": []
+  },
+  "s4-arxiv-1706-03762": {
+    "citation_date": "2017/06/12",
+    "citation_online_date": "2023/08/02",
+    "top_date_strings": []
+  },
+  "s4-arxiv-1810-04805": {
+    "citation_date": "2018/10/11",
+    "citation_online_date": "2019/05/24",
+    "top_date_strings": []
+  },
+  "s4-arxiv-2303-08774": {
+    "citation_date": "2023/03/15",
+    "citation_online_date": "2024/03/04",
+    "top_date_strings": []
+  },
+  "s5-stats-fai": {
+    "pubdate": "2026/11/16 10:00",
+    "top_date_strings": [
+      "2026/11/16",
+      "2025 年 10 月 1",
+      "2026 年 1 月 2"
+    ]
+  },
+  "s5-stats-houseprice": {
+    "pubdate": "2026/11/16 09:30",
+    "top_date_strings": [
+      "2026/11/16",
+      "2026 年 10 月 70",
+      "2026 年 10 月 70"
+    ]
+  },
+  "s6-arxiv-pdf-1706-03762": {
+    "meta": {
+      "title": "",
+      "author": "",
+      "creationDate": "D:20240410211143Z",
+      "modDate": "D:20240410211143Z"
+    },
+    "head": "Provided proper attribution is provided, Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works. Attention Is All You Need Ashish Vaswani∗ Google Brain avaswani@google.com Noam Shazeer∗ Google Brain noam@google.com Niki Par"
+  },
+  "s6-arxiv-pdf-1810-04805": {
+    "meta": {
+      "title": "",
+      "author": "",
+      "creationDate": "D:20190528000751Z",
+      "modDate": "D:20190528000751Z"
+    },
+    "head": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding Jacob Devlin Ming-Wei Chang Kenton Lee Kristina Toutanova Google AI Language {jacobdevlin,mingweichang,kentonl,kristout}@google.com Abstract We introduce a new language representa- tion model called BERT, which stands f"
+  },
+  "s6-govinfo-plaw": {
+    "meta": {
+      "title": "PUBL058.PS",
+      "author": "",
+      "creationDate": "D:20220112091503-05'00'",
+      "modDate": "D:20260102144310-05'00'"
+    },
+    "head": "135 STAT. 429 PUBLIC LAW 117–58—NOV. 15, 2021 Public Law 117–58 117th Congress An Act To authorize funds for Federal-aid highways, highway safety programs, and transit programs, and for other purposes. Be it enacted by the Senate and House of Representatives of the United States of America in Congre"
+  },
+  "s6-irs-f1040": {
+    "meta": {
+      "title": "2025 Form 1040",
+      "author": "C:DC:TS:CAR:MP",
+      "creationDate": "D:20260102072431-06'00'",
+      "modDate": "D:20260102072431-06'00'"
+    },
+    "head": "Form 1040 2025 U.S. Individual Income Tax Return Department of the Treasury—Internal Revenue Service OMB No. 1545-0074 IRS Use Only—Do not write or staple in this space. For the year Jan. 1–Dec. 31, 2025, or other tax year beginning , 2025, ending , 20 See separate instructions. Filed pursuant to se"
+  },
+  "s2-cninfo-home": {
+    "top_date_strings": [
+      "2026-11-27"
+    ]
+  },
+  "s7-apple-docs-swiftui": {
+    "top_date_strings": []
+  },
+  "s7-apple-docs-uikit": {
+    "top_date_strings": []
+  },
+  "s7-eu-data-portal": {
+    "top_date_strings": []
+  },
+  "s8-fr-detail": {
+    "publishedtype": "1",
+    "publishdate": "2026-11-29",
+    "top_date_strings": [
+      "2026-11-29"
+    ]
+  },
+  "s8-nhk-detail": {
+    "time_tag": "2026-11-29T16:13:46+09:00",
+    "top_date_strings": [
+      "2026年11月29"
+    ]
+  },
+  "s8-nhk-detail-2": {
+    "time_tag": "2026-11-29T11:56:37+09:00",
+    "top_date_strings": [
+      "2026年11月29",
+      "2026年11月29"
+    ]
+  },
+  "s1-miit-sjdt-list": {
+    "maketime": "2024-09-20 00:33:33",
+    "top_date_strings": []
+  },
+  "s1-stats-zxfb-list": {
+    "top_date_strings": [
+      "2026-11-27",
+      "2026-11-24",
+      "2026-11-16",
+      "2026-11-16",
+      "2026-11-16"
+    ]
+  },
+  "s2-xinhua-home": {
+    "publishedtype": "1",
+    "top_date_strings": []
+  },
+  "s3-deepmind-blog-list": {
+    "time_tag": "November 2026",
+    "top_date_strings": []
+  },
+  "s3-nasa-releases-list": {
+    "top_date_strings": []
+  },
+  "s3-nvidia-blog-list": {
+    "time_tag": "2026-11-23T09:00:08-08:00",
+    "top_date_strings": []
+  },
+  "s3-openai-list": {
+    "time_tag": "2026-11-24T13:00",
+    "top_date_strings": []
+  },
+  "s8-de-list": {
+    "top_date_strings": []
+  },
+  "s8-fr-list": {
+    "top_date_strings": []
+  },
+  "s8-fr-xinhua-list": {
+    "publishedtype": "1",
+    "top_date_strings": []
+  },
+  "s8-nhk-news-list": {
+    "time_tag": "2026-11-29T11:30:00+09:00",
+    "top_date_strings": []
+  },
+  "s9-gov-zuixin-list": {
+    "publishedtype": "1",
+    "top_date_strings": []
+  },
+  "s9-stats-404": {
+    "top_date_strings": []
+  }
+}

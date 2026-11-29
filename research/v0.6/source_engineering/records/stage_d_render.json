@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-11-29T09:18:23+00:00",
+  "engine": "playwright chromium headless shell; wait_until=networkidle; viewport 1366x900",
+  "rows": [
+    {
+      "id": "s2-cninfo-home",
+      "url": "https://www.cninfo.com.cn/new/index",
+      "http_status": 200,
+      "error": null,
+      "static_vis_chars": 1825,
+      "rendered_vis_chars": 4668,
+      "delta_chars": 2843,
+      "growth_x": 2.56,
+      "render_seconds": 5.12,
+      "browser_rss_delta_mb": 0.0,
+      "browser_rss_peak_mb": 4012.6,
+      "rendered_html_bytes": 207552,
+      "gold_candidates": [],
+      "static_sample": "深主板 沪主板 北交所 基金 创业板 科创板 港股 债券 发行上市 IPO查询 个股F10 融资融券 大宗交易 限售解禁 公开信息 深市日历 预约披露 公司要览 互动易 网络投票 摇号抽签 数据服务 我的订阅 {{item.item[0].indexCode == '1A0001' ? '上证指数' : item.item[0].indexName}} {{(item.item[0].data[0",
+      "rendered_sample": "深主板 沪主板 北交所 基金 创业板 科创板 港股 债券 发行上市 IPO查询 个股F10 融资融券 大宗交易 限售解禁 公开信息 深市日历 预约披露 公司要览 互动易 网络投票 摇号抽签 数据服务 我的订阅 深证成指 10814.02 +729.98 (+7.24%) 上证指数 3606.49 +129.61 (+3.73%) 创业板指 2443.96 +254.14 (+11.61%) 深证 100 4666.6 +284.46 (+6.49%) 沪深 300 4063.06 +162.51 (+4.17%) 中证 500 6313.63 +450.29 (+7.68%) 最新公告 更多 "
+    },
+    {
+      "id": "s7-apple-docs-swiftui",
+      "url": "https://developer.apple.com/documentation/swiftui",
+      "http_status": null,
+      "error": "TimeoutError: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://developer.apple.com/documentation/swiftui\", waiting until \"networkidle\"\n",
+      "static_vis_chars": 0,
+      "rendered_vis_chars": 6896,
+      "delta_chars": 6896,
+      "growth_x": 6896.0,
+      "render_seconds": 47.09,
+      "browser_rss_delta_mb": 0.0,
+      "browser_rss_peak_mb": 3758.8,
+      "rendered_html_bytes": 364449,
+      "gold_candidates": [
+        {
+          "selector": "div#app",
+          "chars": 1176,
+          "link_density": 0.232,
+          "sample": "Skip Navigation | Framework"
+        },
+        {
+          "selector": "div#app > div.router-content",
+          "chars": 1176,
+          "link_density": 0.23,
+          "sample": "Framework | SwiftUI"
+        },
+        {
+          "selector": "div#app > div.router-content > div.documentation-layout",
+          "chars": 1176,
+          "link_density": 0.23,
+          "sample": "Framework | SwiftUI"
+        }
+      ],
+      "static_sample": "",
+      "rendered_sample": "Skip Navigation Framework SwiftUI Declare the user interface and behavior for your app on every platform. iOS 13.0+ iPadOS 13.0+ Mac Catalyst 13.0+ macOS 10.15+ tvOS 13.0+ visionOS 1.0+ watchOS 6.0+ Overview SwiftUI provides views, controls, and layout structures for declaring your app’s user interf"
+    },
+    {
+      "id": "s7-apple-docs-uikit",
+      "url": "https://developer.apple.com/documentation/uikit",
+      "http_status": null,
+      "error": "TimeoutError: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://developer.apple.com/documentation/uikit\", waiting until \"networkidle\"\n",
+      "static_vis_chars": 0,
+      "rendered_vis_chars": 6266,
+      "delta_chars": 6266,
+      "growth_x": 6266.0,
+      "render_seconds": 47.09,
+      "browser_rss_delta_mb": 1200.6,
+      "browser_rss_peak_mb": 4931.6,
+      "rendered_html_bytes": 313068,
+      "gold_candidates": [
+        {
+          "selector": "div#app",
+          "chars": 1255,
+          "link_density": 0.141,
+          "sample": "Skip Navigation | Framework"
+        },
+        {
+          "selector": "div#app > div.router-content",
+          "chars": 1255,
+          "link_density": 0.139,
+          "sample": "Framework | UIKit"
+        },
+        {
+          "selector": "div#app > div.router-content > div.documentation-layout",
+          "chars": 1255,
+          "link_density": 0.139,
+          "sample": "Framework | UIKit"
+        }
+      ],
+      "static_sample": "",
+      "rendered_sample": "Skip Navigation Framework UIKit Construct and manage a graphical, event-driven user interface for your iOS, iPadOS, or tvOS app. iOS 2.0+ iPadOS 2.0+ Mac Catalyst 13.0+ tvOS 9.0+ visionOS 1.0+ watchOS 2.0+ Overview UIKit provides a variety of features for building apps, including components you can "
+    },
+    {
+      "id": "s7-eu-data-portal",
+      "url": "https://data.europa.eu/data/datasets?locale=en",
+      "http_status": 200,
+      "error": null,
+      "static_vis_chars": 0,
+      "rendered_vis_chars": 5123,
+      "delta_chars": 5123,
+      "growth_x": 5123.0,
+      "render_seconds": 8.12,
+      "browser_rss_delta_mb": 0.0,
+      "browser_rss_peak_mb": 4505.9,
+      "rendered_html_bytes": 261325,
+      "gold_candidates": [
+        {
+          "selector": "div.container-fluid.datasets > div.row > section.col-md-9.col-12 > div > a.dataset-info-box.text-dark > div.dataset-info-box-body",
+          "chars": 822,
+          "link_density": 0.038,
+          "sample": "DATAtourisme : la plateforme nationale des données touristiques | [Dernière Modification de la description au 16/09/2026]"
+        },
+        {
+          "selector": "div.row > section.col-md-9.col-12 > div > a.dataset-info-box.text-dark > div.dataset-info-box-body > div.row",
+          "chars": 822,
+          "link_density": 0.038,
+          "sample": "DATAtourisme : la plateforme nationale des données touristiques | [Dernière Modification de la description au 16/09/2026]"
+        },
+        {
+          "selector": "section.col-md-9.col-12 > div > a.dataset-info-box.text-dark > div.dataset-info-box-body > div.row > div.dataset-info-box-description-container.col-12",
+          "chars": 822,
+          "link_density": 0.04,
+          "sample": "DATAtourisme : la plateforme nationale des données touristiques | [Dernière Modification de la description au 16/09/2026]"
+        }
+      ],
+      "static_sample": "",
+      "rendered_sample": "An official website of the European Union How do you know? All official European Union website addresses are in the europa.eu domain. See all EU institutions and bodies Login English Select your language EU official languages BG Български CS čeština DA dansk DE Deutsch EL Ελληνικά EN English ES espa"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "pinned_at": "2026-11-29T09:14:18+00:00",
+  "source_dir": "E:\\Work\\search\\information-workbench\\research\\v0.6\\source_engineering\\src\\se_v06",
+  "pinned_dir": "E:\\Work\\search\\information-workbench\\research\\v0.6\\source_engineering\\experiments\\stage_d\\_pinned_toolkit\\se_v06",
+  "note": "Stage D 运行期间 src/se_v06/ 被其它并行实验持续改写（fetch.py 曾短暂变为 GBK 往返乱码），故冻结字节副本；records 中所有提取指标均来自这份副本。",
+  "modules": [
+    {
+      "module": "se_v06/__init__.py",
+      "bytes": 683,
+      "lines": 21,
+      "sha256": "7c8b962b6022d342bb3387700186632c34c7bc39d590742f344cdbca3a1cb038",
+      "live_mtime": "2026-11-29T17:02:10",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/cli.py",
+      "bytes": 7624,
+      "lines": 188,
+      "sha256": "aa0a0fe67e6a344a2e3a8be3dbc90babf6c511d75385c23ad16d41a56f231cee",
+      "live_mtime": "2026-11-29T17:04:26",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/dates.py",
+      "bytes": 7768,
+      "lines": 222,
+      "sha256": "ed33f5b505f90a087d13b60737abaa6d924a1a98a70ce773af6f342f65b7a283",
+      "live_mtime": "2026-11-29T17:03:08",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/detect.py",
+      "bytes": 8992,
+      "lines": 240,
+      "sha256": "d76a274719b3ed8d04249b132d0bf05f0bf23e4a1e3fe69cbcb345e55e14a597",
+      "live_mtime": "2026-11-29T17:12:39",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/feeds.py",
+      "bytes": 4836,
+      "lines": 136,
+      "sha256": "3b1796174787a411168c4a23dca28154a1eb5998f4a7f2987deab9c4272f8081",
+      "live_mtime": "2026-11-29T17:02:54",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/fetch.py",
+      "bytes": 14442,
+      "lines": 362,
+      "sha256": "8c48df5b97a4f43b0afc892e4f0725674428274773be171c809e8442eb3a25cd",
+      "live_mtime": "2026-11-29T17:13:50",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/fingerprint.py",
+      "bytes": 3225,
+      "lines": 101,
+      "sha256": "c2625fd9466292f8cab0ccfd86b36488c694b63ad34e4a1c6b44d6753394ef5c",
+      "live_mtime": "2026-11-29T17:03:17",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/gemini_validate.py",
+      "bytes": 17927,
+      "lines": 357,
+      "sha256": "c2b2ed5cc49f072bc58cce903328ba94b01ec9f1b04819badbe7f52d974d9aff",
+      "live_mtime": "2026-11-29T17:06:53",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/html_extract.py",
+      "bytes": 12086,
+      "lines": 289,
+      "sha256": "2fd33a4e5e735be9351133a3ee5527db2fbb09541e211dde94a7021c821d0765",
+      "live_mtime": "2026-11-29T17:02:54",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/pdf_extract.py",
+      "bytes": 3107,
+      "lines": 88,
+      "sha256": "1e7868c0a9bb4cc5f942429a7d3fd2759ecaef239bf929154660b125a84ef085",
+      "live_mtime": "2026-11-29T17:03:08",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/probe.py",
+      "bytes": 23486,
+      "lines": 514,
+      "sha256": "573739e547ee77dfcee1785e69d625f1e2444ddcfd95dbd3be1b59775d6d1841",
+      "live_mtime": "2026-11-29T17:12:47",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/registry.py",
+      "bytes": 16182,
+      "lines": 429,
+      "sha256": "513dc1fe3ed54a9a14bc193e3991bce4f0e5fcf126d45dff5ef58edd734c7e8f",
+      "live_mtime": "2026-11-29T17:03:40",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/registry_build.py",
+      "bytes": 27365,
+      "lines": 593,
+      "sha256": "8f613c13ab36bdc72197d3764c48696f81667d5e2ca0e45c80d97fdb8f18c58c",
+      "live_mtime": "2026-11-29T17:08:04",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/report.py",
+      "bytes": 8737,
+      "lines": 197,
+      "sha256": "4e15ed618ee9813fbf57f27a99e77095239c9558bc9dbd1e2464406bf2dcb88d",
+      "live_mtime": "2026-11-29T17:11:39",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/safety.py",
+      "bytes": 6323,
+      "lines": 174,
+      "sha256": "7aca8a8b7f9c1bacfae833a0b10e087ef558528ba9e2701af5d1464ee14a26c3",
+      "live_mtime": "2026-11-29T17:02:10",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    },
+    {
+      "module": "se_v06/sitemap.py",
+      "bytes": 2623,
+      "lines": 66,
+      "sha256": "17d88ebe82d361fb969715179e2fb304c5993f296e1ae8e83ba212e69c191dff",
+      "live_mtime": "2026-11-29T17:03:17",
+      "utf8_clean": true,
+      "private_use_chars": 0
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "schema": "se_v06.stage_f.cadence/1",
+  "records_used": 141,
+  "source_file": "E:\\Work\\search\\information-workbench\\research\\v0.6\\source_engineering\\records\\bench_run1.jsonl",
+  "evidence": {
+    "per_class": {
+      "gov_policy": {
+        "sources_with_dates": 2,
+        "mean_gap_s": 55105.9375,
+        "p25_gap_s": 23811.875,
+        "p75_gap_s": 23811.875,
+        "min_gap_s": 23811.875,
+        "max_gap_s": 86400.0,
+        "items_per_day_median": 1.57,
+        "source": "实际测量：bench_run1.jsonl 条目的 pubDate 跨度/(条数-1)，按源取中位数"
+      },
+      "feed": {
+        "sources_with_dates": 25,
+        "mean_gap_s": 259200.0,
+        "p25_gap_s": 95196.77777777778,
+        "p75_gap_s": 669600.0,
+        "min_gap_s": 13300.0,
+        "max_gap_s": 2564399.6666666665,
+        "items_per_day_median": 0.33,
+        "source": "实际测量：bench_run1.jsonl 条目的 pubDate 跨度/(条数-1)，按源取中位数"
+      },
+      "api_data": {
+        "sources_with_dates": 1,
+        "mean_gap_s": 125.25,
+        "p25_gap_s": 125.25,
+        "p75_gap_s": 125.25,
+        "min_gap_s": 125.25,
+        "max_gap_s": 125.25,
+        "items_per_day_median": 689.82,
+        "source": "实际测量：bench_run1.jsonl 条目的 pubDate 跨度/(条数-1)，按源取中位数"
+      },
+      "html_list": {
+        "sources_with_dates": 0,
+        "source": "无实测样本 → 使用声明式假设"
+      },
+      "calendar": {
+        "sources_with_dates": 0,
+        "source": "无实测样本 → 使用声明式假设"
+      },
+      "pdf": {
+        "sources_with_dates": 0,
+        "source": "无实测样本 → 使用声明式假设"
+      }
+    },
+    "per_source": {
+      "deepmind_blog_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 141307.33333333334,
+        "mean_gap_h": 39.25,
+        "median_gap_s": 72493.0,
+        "median_gap_h": 20.14,
+        "span_h": 353.3,
+        "items_per_day": 0.61
+      },
+      "msr_blog_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 259548.55555555556,
+        "mean_gap_h": 72.1,
+        "median_gap_s": 175141.0,
+        "median_gap_h": 48.65,
+        "span_h": 648.9,
+        "items_per_day": 0.33
+      },
+      "hf_blog_rss": {
+        "class": "feed",
+        "n_items_dated": 9,
+        "mean_gap_s": 75600.0,
+        "mean_gap_h": 21.0,
+        "median_gap_s": 33987.5,
+        "median_gap_h": 9.44,
+        "span_h": 168.0,
+        "items_per_day": 1.14
+      },
+      "nvidia_blog_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 95196.77777777778,
+        "mean_gap_h": 26.44,
+        "median_gap_s": 54005.0,
+        "median_gap_h": 15.0,
+        "span_h": 238.0,
+        "items_per_day": 0.91
+      },
+      "openai_news_rss": {
+        "class": "feed",
+        "n_items_dated": 7,
+        "mean_gap_s": 59400.0,
+        "mean_gap_h": 16.5,
+        "median_gap_s": 43800.0,
+        "median_gap_h": 12.17,
+        "span_h": 99.0,
+        "items_per_day": 1.45
+      },
+      "google_ai_blog_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 124800.0,
+        "mean_gap_h": 34.67,
+        "median_gap_s": 86400.0,
+        "median_gap_h": 24.0,
+        "span_h": 312.0,
+        "items_per_day": 0.69
+      },
+      "ieee_spectrum_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 95999.77777777778,
+        "mean_gap_h": 26.67,
+        "median_gap_s": 81203.0,
+        "median_gap_h": 22.56,
+        "span_h": 240.0,
+        "items_per_day": 0.9
+      },
+      "arxiv_api_xml": {
+        "class": "api_data",
+        "n_items_dated": 5,
+        "mean_gap_s": 125.25,
+        "mean_gap_h": 0.03,
+        "median_gap_s": 29.0,
+        "median_gap_h": 0.01,
+        "span_h": 0.1,
+        "items_per_day": 689.82
+      },
+      "github_releases_atom": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 375671.0,
+        "mean_gap_h": 104.35,
+        "median_gap_s": 276188.0,
+        "median_gap_h": 76.72,
+        "span_h": 939.2,
+        "items_per_day": 0.23
+      },
+      "cell_current_rss": {
+        "class": "feed",
+        "n_items_dated": 7,
+        "mean_gap_s": 993600.0,
+        "mean_gap_h": 276.0,
+        "median_gap_s": 648000.0,
+        "median_gap_h": 180.0,
+        "span_h": 1656.0,
+        "items_per_day": 0.09
+      },
+      "science_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 13300.0,
+        "mean_gap_h": 3.69,
+        "median_gap_s": 9000.0,
+        "median_gap_h": 2.5,
+        "span_h": 33.2,
+        "items_per_day": 6.5
+      },
+      "pnas_rss": {
+        "class": "feed",
+        "n_items_dated": 7,
+        "mean_gap_s": 259200.0,
+        "mean_gap_h": 72.0,
+        "median_gap_s": 86400.0,
+        "median_gap_h": 24.0,
+        "span_h": 432.0,
+        "items_per_day": 0.33
+      },
+      "nejm_current_rss": {
+        "class": "feed",
+        "n_items_dated": 4,
+        "mean_gap_s": 2564399.6666666665,
+        "mean_gap_h": 712.33,
+        "median_gap_s": 2681091.0,
+        "median_gap_h": 744.75,
+        "span_h": 2137.0,
+        "items_per_day": 0.03
+      },
+      "lancet_current_rss": {
+        "class": "feed",
+        "n_items_dated": 5,
+        "mean_gap_s": 994949.75,
+        "mean_gap_h": 276.37,
+        "median_gap_s": 941397.5,
+        "median_gap_h": 261.5,
+        "span_h": 1105.5,
+        "items_per_day": 0.09
+      },
+      "ecb_press_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 76600.0,
+        "mean_gap_h": 21.28,
+        "median_gap_s": 68400.0,
+        "median_gap_h": 19.0,
+        "span_h": 191.5,
+        "items_per_day": 1.13
+      },
+      "wto_news_rss": {
+        "class": "feed",
+        "n_items_dated": 5,
+        "mean_gap_s": 129600.0,
+        "mean_gap_h": 36.0,
+        "median_gap_s": 86400.0,
+        "median_gap_h": 24.0,
+        "span_h": 144.0,
+        "items_per_day": 0.67
+      },
+      "un_news_rss": {
+        "class": "gov_policy",
+        "n_items_dated": 4,
+        "mean_gap_s": 86400.0,
+        "mean_gap_h": 24.0,
+        "median_gap_s": 86400.0,
+        "median_gap_h": 24.0,
+        "span_h": 72.0,
+        "items_per_day": 1.0
+      },
+      "ec_presscorner_rss": {
+        "class": "gov_policy",
+        "n_items_dated": 9,
+        "mean_gap_s": 23811.875,
+        "mean_gap_h": 6.61,
+        "median_gap_s": 21856.0,
+        "median_gap_h": 6.07,
+        "span_h": 52.9,
+        "items_per_day": 3.63
+      },
+      "ipcc_feed": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 267381.3333333333,
+        "mean_gap_h": 74.27,
+        "median_gap_s": 238086.0,
+        "median_gap_h": 66.14,
+        "span_h": 668.5,
+        "items_per_day": 0.32
+      },
+      "nist_news_rss": {
+        "class": "feed",
+        "n_items_dated": 9,
+        "mean_gap_s": 669600.0,
+        "mean_gap_h": 186.0,
+        "median_gap_s": 648000.0,
+        "median_gap_h": 180.0,
+        "span_h": 1488.0,
+        "items_per_day": 0.13
+      },
+      "eia_press_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 2208400.0,
+        "mean_gap_h": 613.44,
+        "median_gap_s": 2419200.0,
+        "median_gap_h": 672.0,
+        "span_h": 5521.0,
+        "items_per_day": 0.04
+      },
+      "nasa_breaking_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 33275.333333333336,
+        "mean_gap_h": 9.24,
+        "median_gap_s": 33420.0,
+        "median_gap_h": 9.28,
+        "span_h": 83.2,
+        "items_per_day": 2.6
+      },
+      "ourworldindata_atom": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 739200.0,
+        "mean_gap_h": 205.33,
+        "median_gap_s": 604800.0,
+        "median_gap_h": 168.0,
+        "span_h": 1848.0,
+        "items_per_day": 0.12
+      },
+      "carbonbrief_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 170393.33333333334,
+        "mean_gap_h": 47.33,
+        "median_gap_s": 87447.0,
+        "median_gap_h": 24.29,
+        "span_h": 426.0,
+        "items_per_day": 0.51
+      },
+      "pew_research_feed": {
+        "class": "feed",
+        "n_items_dated": 9,
+        "mean_gap_s": 50901.375,
+        "mean_gap_h": 14.14,
+        "median_gap_s": 12422.0,
+        "median_gap_h": 3.45,
+        "span_h": 113.1,
+        "items_per_day": 1.7
+      },
+      "cdc_newsroom_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 1001666.6666666666,
+        "mean_gap_h": 278.24,
+        "median_gap_s": 540360.0,
+        "median_gap_h": 150.1,
+        "span_h": 2504.2,
+        "items_per_day": 0.09
+      },
+      "nhs_england_feed": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 268802.22222222225,
+        "mean_gap_h": 74.67,
+        "median_gap_s": 172806.0,
+        "median_gap_h": 48.0,
+        "span_h": 672.0,
+        "items_per_day": 0.32
+      },
+      "fda_press_rss": {
+        "class": "feed",
+        "n_items_dated": 10,
+        "mean_gap_s": 307778.77777777775,
+        "mean_gap_h": 85.49,
+        "median_gap_s": 290072.0,
+        "median_gap_h": 80.58,
+        "span_h": 769.4,
+        "items_per_day": 0.28
+      }
+    }
+  }
+}

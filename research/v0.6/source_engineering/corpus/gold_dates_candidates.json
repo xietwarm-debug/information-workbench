@@ -1,0 +1,61 @@
+{
+  "s1-stats-lirun": [
+    "2026-01-10"
+  ],
+  "s1-stats-nmjj": [
+    "2026-11-16"
+  ],
+  "s2-xinhua-detail": [
+    "2026-01-14",
+    "2026-01-15",
+    "2026-02-16",
+    "2025-07-21"
+  ],
+  "s3-nasa-dragonfly": [],
+  "s3-nvidia-ignite": [],
+  "s3-openai-gpt-astra": [],
+  "s4-arxiv-1706-03762": [],
+  "s4-arxiv-1810-04805": [],
+  "s4-arxiv-2303-08774": [],
+  "s5-stats-fai": [
+    "2025-10-01",
+    "2026-01-02"
+  ],
+  "s5-stats-houseprice": [
+    "2026-10-70"
+  ],
+  "s2-cninfo-home": [
+    "2026-12-04",
+    "2026-11-26",
+    "2026-11-25",
+    "2026-11-27"
+  ],
+  "s7-apple-docs-swiftui": [],
+  "s7-apple-docs-uikit": [],
+  "s7-eu-data-portal": [],
+  "s8-fr-detail": [],
+  "s8-nhk-detail": [
+    "2026-11-29"
+  ],
+  "s8-nhk-detail-2": [
+    "2026-11-29"
+  ],
+  "s1-miit-sjdt-list": [],
+  "s1-stats-zxfb-list": [
+    "2026-11-27",
+    "2026-11-24",
+    "2026-11-16",
+    "2026-11-14"
+  ],
+  "s2-xinhua-home": [],
+  "s3-deepmind-blog-list": [],
+  "s3-nasa-releases-list": [],
+  "s3-nvidia-blog-list": [],
+  "s3-openai-list": [],
+  "s8-de-list": [],
+  "s8-fr-list": [],
+  "s8-fr-xinhua-list": [],
+  "s8-nhk-news-list": [],
+  "s9-gov-zuixin-list": [],
+  "s9-stats-404": []
+}

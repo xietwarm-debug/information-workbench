@@ -66,9 +66,31 @@
 | E7 | 前端新页面依赖新 API；后端未启用注册中心时页面显示明确的 503 诊断，不展示假数据 | 契约 §10 `REGISTRY_DISABLED` |
 
 ## F. 明确不做的（合规红线）
-
 1. 不绕过 robots.txt、验证码、登录墙、付费墙；
 2. 不对真实站点做规模压测（规模测试只在 loopback）；
 3. 不伪造 User-Agent 规避封禁（SEC 等明确要求联系方式的站点，如实记录 403）；
 4. 不把一次成功请求表述为"长期稳定"；
 5. 不用降低正文质量标准的办法制造指标提升（Stage D 已用"可用率+完整度+精确度"三列互相约束）。
+
+---
+
+## G. 独立安全审计（2026-11-29）结论与处置
+
+独立审计（`_notes/audit_v06_security.md`）判定 **PASS WITH FIXES**：SSRF 设计正确（20 个内网/云元数据目标全部拒绝、
+逐跳重定向复检、12 个适配器统一出口）、无硬编码密钥、`.env` 未跟踪、无 SQL 注入/路径穿越/XSS、v0.5 回归零 diff。
+审计同时提出 1 个 P0 + 7 个 P1，处置如下：
+
+| 级别 | 问题 | 处置状态 |
+|---|---|---|
+| P0 | `service.health_payload` 把 aware `now` 与库内 naive `backoff_until` 比较 → 任一源探测失败后列表/详情 500 | **已修复**：统一 `_as_naive()`，新增回归测试 `test_health_payload_handles_naive_vs_aware` |
+| P1 | 导入无体积/条数上限（58 MiB → 单行 60 MB、RSS +152 MiB、commit 持锁 42s） | **已修复**：`registry_import_max_bytes`（默认 8 MiB）→ 413 `IMPORT_TOO_LARGE`；`payload` 限 2000 条 |
+| P1 | 无鉴权面 + `text/plain` 绕过 CORS 预检可写入（CSRF） | **已修复**：`main.py` 增加非 GET 请求 Origin 白名单中间件（403 `ORIGIN_NOT_ALLOWED`）；**服务本身仍无账号体系（v0.5 起如此），仅限本机使用** |
+| P1 | robots.txt 取回 `r.content` 事后切片（120 MiB body → +125 MB RSS） | **已修复**：改为流式 32KB 分块、512KB 截断 |
+| P1 | PDF 内置 Flate 解码无输出上限（122 KB → 80 MiB，686×） | **已修复**：`decompressobj(max_length)`，单流 8 MiB、累计 64 MiB |
+| P1 | `api_auth` 的 `query_key` 会以明文进入 `probe_runs.final_url` | **已修复**：落库前 `redact_url()` 抹值保留参数名 |
+| P1 | `js_render` 渲染时的子资源/逐跳缺少 SSRF 守卫（潜在，因生产未装 Playwright 未触发） | **未修复（登记为已知风险）**：启用 Playwright 前必须先补 `route` 拦截 + 每请求 SSRF 校验 |
+| P1 | 空 `source_id` 触发 `ValueError` → 500 | **已修复**：导入端点捕获并返回 400 `IMPORT_FORMAT_ERROR` |
+| P2/P3 | 大导入 commit 单事务持写锁（缩至 2000 条后仍可能秒级阻塞写入） | **未修复（登记）**：建议后续改为分批提交（每 200 条一次短事务） |
+
+**结论性提醒**：上述修复均已带回归测试（`backend/tests/test_v06_security_fixes.py`，8 例），
+但"本机无鉴权"这一架构前提没有改变——**不要把本服务暴露到非可信网络**。

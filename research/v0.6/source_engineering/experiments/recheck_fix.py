@@ -78,9 +78,18 @@ def main() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     docs = manifest["docs"]
 
+    # 与主报告 §1.3 一致：排除 gold 置信度低 / 无单一正文的文档（清单在 stage_d_summary.json）
+    excluded: set[str] = set()
+    summary_path = ROOT / "records" / "stage_d_summary.json"
+    if summary_path.exists():
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        excluded = set(summary.get("corpus", {}).get("excluded_ids") or [])
+
     rows = []
     for d in docs:
         if d.get("format") != "html":
+            continue
+        if d["id"] in excluded:
             continue
         stratum = d.get("stratum")
         if stratum == "S9":

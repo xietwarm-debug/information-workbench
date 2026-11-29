@@ -1,7 +1,7 @@
 {
   "corpus": {
     "manifest": "corpus\\manifest.json",
-    "docs_compared": 18,
+    "docs_compared": 16,
     "strata": [
       "S1",
       "S2",
@@ -14,23 +14,23 @@
   },
   "old_params": {
     "note": "output_format=txt + with_metadata=True（缺陷版）",
-    "n": 18,
-    "usable_rate": 0.9444,
-    "mean_completeness": 0.7751,
-    "mean_precision_proxy": 0.8428,
-    "yaml_header_docs": 17,
-    "mean_yaml_block_chars": 857.8,
-    "mean_norm_len": 4952.1
+    "n": 16,
+    "usable_rate": 1.0,
+    "mean_completeness": 0.8627,
+    "mean_precision_proxy": 0.8232,
+    "yaml_header_docs": 16,
+    "mean_yaml_block_chars": 943.6,
+    "mean_norm_len": 5521.2
   },
   "new_params": {
     "note": "output_format=txt + with_metadata=False（当前实现）",
-    "n": 18,
-    "usable_rate": 0.8333,
-    "mean_completeness": 0.6888,
-    "mean_precision_proxy": 0.9292,
+    "n": 16,
+    "usable_rate": 0.875,
+    "mean_completeness": 0.7696,
+    "mean_precision_proxy": 0.9204,
     "yaml_header_docs": 0,
     "mean_yaml_block_chars": 0.0,
-    "mean_norm_len": 4094.2
+    "mean_norm_len": 4577.6
   },
   "per_doc": [
     {
@@ -287,29 +287,6 @@
       }
     },
     {
-      "id": "s2-cninfo-home",
-      "stratum": "S7",
-      "gold_norm_len": 5365,
-      "old": {
-        "norm_len": 798,
-        "completeness": 0.1487,
-        "precision_proxy": 1.0,
-        "usable": true,
-        "yaml_header": true,
-        "yaml_block_chars": 343,
-        "head": "--- title: 巨潮资讯网 url: https://www.cninfo.com.cn/new/index hostname: cninfo.com.c"
-      },
-      "new": {
-        "norm_len": 455,
-        "completeness": 0.0848,
-        "precision_proxy": 1.0,
-        "usable": true,
-        "yaml_header": false,
-        "yaml_block_chars": 0,
-        "head": "- {{item.item[0].indexCode == '1A0001' ? '上证指数' : item.item[0].indexName}}{{(ite"
-      }
-    },
-    {
       "id": "s7-apple-docs-swiftui",
       "stratum": "S7",
       "gold_norm_len": 7016,
@@ -353,29 +330,6 @@
         "yaml_header": false,
         "yaml_block_chars": 0,
         "head": "This page requires JavaScript. Please turn on JavaScript in your browser and ref"
-      }
-    },
-    {
-      "id": "s7-eu-data-portal",
-      "stratum": "S7",
-      "gold_norm_len": 6858,
-      "old": {
-        "norm_len": 0,
-        "completeness": 0.0,
-        "precision_proxy": 1.0,
-        "usable": false,
-        "yaml_header": false,
-        "yaml_block_chars": 0,
-        "head": ""
-      },
-      "new": {
-        "norm_len": 0,
-        "completeness": 0.0,
-        "precision_proxy": 1.0,
-        "usable": false,
-        "yaml_header": false,
-        "yaml_block_chars": 0,
-        "head": ""
       }
     },
     {

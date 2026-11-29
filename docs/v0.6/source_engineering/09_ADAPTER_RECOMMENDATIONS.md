@@ -22,7 +22,7 @@
 | 来源类型 | 首选适配器 | 备选 | 合法降级路径 | 实测依据 |
 |---|---|---|---|---|
 | 官方 RSS/Atom | `feed` | `sitemap`（feed 停更时） | feed → sitemap → HTML 列表 | rss 30/41、atom 3/4 |
-| 官方 JSON API（有文档） | `json_generic` + 显式映射 | `api_auth`（需 key） | API → HTML 列表 → 人工 | 映射后 20/25 可转直接采集（02 §6.2） |
+| 官方 JSON API（有文档） | `json_generic` + 显式映射 | `api_auth`（需 key） | API → HTML 列表 → 人工 | 映射后可转直接采集（02 §6.2：20 个 JSON parse 失败里多数只需映射） |
 | 官方 XML/SDMX | `json_generic`（XML 解析模式） | `sitemap` | XML → HTML 列表 | xml_api 1/1、federalregister 206/406 类协商失败需参数 |
 | 开放数据文件（CSV/Parquet） | `json_generic`（catalog 模式）或直接下载器 | — | 数据文件 → 元数据页 | Eurostat 538 字节"目录壳"说明必须先探 catalog |
 | HTML 列表页 | `html`（列表模式，日期正则） | `sitemap` | 列表 → 官方 API | 中文政府站 17/34，紧凑日期 `20261127` 必须支持 |

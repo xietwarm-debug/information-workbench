@@ -567,7 +567,7 @@ def build(candidates_path: str | Path, records_path: str | Path) -> dict:
                            else "unverified"),
                 "verified_at": rec.get("tested_at") or now,
                 "verified_by": "se_v06.cli benchmark run1 (single-shot)",
-                "evidence_refs": ["research/v0.6/source_engineering/records/bench_run1.jsonl"],
+                "evidence_refs": ["research/v0.6/source_engineering/records/bench_run3.jsonl"],
                 "needs_manual_review": (not sample_parsed) or bool(kind_note),
                 "review_reason": ((rec.get("failure") or {}).get("reason") or
                                   ("样本未解析通过" if not sample_parsed else "") or (("接入方式声明被实测修正：%s" % kind_note) if kind_note else "")),
@@ -583,7 +583,7 @@ def build(candidates_path: str | Path, records_path: str | Path) -> dict:
     out = {
         "registry_version": "v0.6.0-research",
         "generated_at": now,
-        "generator": "se_v06.registry_build from records/bench_run1.jsonl",
+        "generator": "se_v06.registry_build from records/bench_run3.jsonl",
         "notes": ("实验性登记表：全部状态由 2026-11-29 单次程序化探测推导，"
                   "lts_stable 一律为 null（单次探测不能证明长期稳定）。"
                   "organization_id/publisher_id/source_group_id 由可复算规则生成。"),
@@ -625,7 +625,7 @@ def to_csv(registry: dict, path: str | Path) -> None:
 
 if __name__ == "__main__":
     base = Path(__file__).resolve().parents[3]
-    reg = build(base / "sources" / "candidates_v06.json", base / "records" / "bench_run1.jsonl")
+    reg = build(base / "sources" / "candidates_v06.json", base / "records" / "bench_run3.jsonl")
     out = base.parents[1] / "docs" / "v0.6" / "source_engineering"
     out.mkdir(parents=True, exist_ok=True)
     (out / "07_VALIDATED_EXPERIMENTAL_SOURCES.json").write_text(

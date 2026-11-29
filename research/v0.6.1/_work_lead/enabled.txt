@@ -1,0 +1,6 @@
+﻿total: 390
+enabled=1: 390
+next_run_at not null: 0
+by status: {'dead': 15, 'degraded': 105, 'probed': 54, 'suspended': 13, 'verified': 203}
+legacy_ep_id set: 0
+sample enabled: [{'source_id': 'src_3zqlvrmanm37ydoj', 'display_name': 'OpenAI News', 'status': 'verified', 'enabled': 1, 'next_run_at': None}, {'source_id': 'src_shm6wu6v42xnmafd', 'display_name': 'Anthropic News', 'status': 'verified', 'enabled': 1, 'next_run_at': None}, {'source_id': 'src_utsh5mqhhqz4o6my', 'display_name': 'Google DeepMind Blog', 'status': 'verified', 'enabled': 1, 'next_run_at': None}, {'source_id': 'src_7zzuasgctrf4ril4', 'display_name': 'Google AI Blog', 'status': 'verified', 'enabled': 1, 'next_run_at': None}, {'source_id': 'src_4rwpphaokciwriid', 'display_name': 'Microsoft Research Blog', 'status': 'verified', 'enabled': 1, 'next_run_at': None}]

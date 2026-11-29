@@ -1,0 +1,111 @@
+﻿records: 251
+
+== 五级总览 ==
+  official_entry_reachable   223 / 251 = 88.8%
+  endpoint_reachable         181 / 251 = 72.1%
+  sample_obtained            148 / 251 = 59.0%
+  sample_parsed              113 / 251 = 45.0%
+
+== 失败阶段（含 401/403 细分）==
+  parse/条目可得但字段/正文不足                             84
+  discovery/入口 2xx 但未发现可解析条目                     33
+  http/HTTP 403                                  25
+  policy/robots.txt 明确禁止采集该路径                    9
+  http/HTTP 404                                  8
+  dns/NXDOMAIN/解析失败                              5
+  http/HTTP 400                                  4
+  transport/TIMEOUT_CONNECT                      4
+  transport/CONNECT                              3
+  http/HTTP 405                                  2
+  transport/TLS                                  2
+  transport/TIMEOUT_READ                         2
+  http/HTTP 521                                  1
+  http/HTTP 412                                  1
+  http/HTTP 406                                  1
+  http/HTTP 401                                  1
+  http/HTTP 501                                  1
+
+== 按 Gemini 认证要求 × 是否可解析 ==
+  NONE                         n=185 2xx=144 L3=119 L4=93  (50%)
+  API_KEY_FREE                 n=34  2xx=18  L3=11  L4=9   (26%)
+  API_KEY_OPTIONAL             n=9   2xx=5   L3=5   L4=2   (22%)
+  LOGIN_OPTIONAL               n=7   2xx=5   L3=4   L4=4   (57%)
+  TOKEN_OPTIONAL               n=5   2xx=4   L3=4   L4=2   (40%)
+  LOGIN_REQUIRED               n=3   2xx=1   L3=1   L4=0   (0%)
+  USER_AGENT_REQUIRED          n=3   2xx=0   L3=0   L4=0   (0%)
+  OAUTH2_FREE                  n=2   2xx=1   L3=1   L4=1   (50%)
+  API_KEY_PAID_OR_FREE_TIER    n=1   2xx=1   L3=1   L4=0   (0%)
+  API_KEY_APPROVAL             n=1   2xx=1   L3=1   L4=1   (100%)
+  APPROVAL_REQUIRED            n=1   2xx=1   L3=1   L4=1   (100%)
+
+== 按领域 ==
+  AI与计算技术          n=55  2xx=51  L4=40  (73%)
+  政策与法律            n=33  2xx=23  L4=13  (39%)
+  金融与投资            n=27  2xx=16  L4=6   (22%)
+  工程与制造            n=26  2xx=19  L4=15  (58%)
+  生命科学与医疗          n=20  2xx=15  L4=8   (40%)
+  经济与商业            n=17  2xx=7   L4=5   (29%)
+  数学与基础科学          n=17  2xx=11  L4=7   (41%)
+  职业与教育            n=14  2xx=10  L4=7   (50%)
+  能源与环境            n=12  2xx=6   L4=2   (17%)
+  历史与文化            n=12  2xx=8   L4=4   (33%)
+  农业与食品            n=11  2xx=9   L4=4   (36%)
+  社会与人口            n=7   2xx=6   L4=2   (29%)
+
+== 按实测格式 ==
+  {'html': 148, None: 70, 'json': 22, 'xml_other': 3, 'pdf': 2, 'atom': 2, 'csv': 1, 'rss': 1, 'binary': 1, 'empty': 1}
+
+== 声明格式 vs 实测格式（前 12 类组合）==
+  {'json_api→html': 62, 'html_list→html': 57, 'json_api→None': 41, 'json_api→json': 19, 'open_data→html': 15, 'html_list→None': 13, 'open_data→None': 8, 'manual_only→html': 6, 'atom→html': 5, 'open_data→json': 3, 'rss→html': 3, 'manual_only→None': 3}
+
+== 45 个默认启用候选中：真实通过情况 ==
+  core n= 45
+  L4 通过 22 / L3 仅获取 8 / 未获取 15
+  --PASS--
+    src_us_openai_changelog                  200    html                   
+    src_us_anthropic_release_notes           200    html                   
+    src_cn_deepseek_changelog                200    html                   
+    src_global_mcp_spec                      200    html                   
+    src_global_vllm_releases                 200    html                   条目可得但字段/正文不足
+    src_eu_ted_procurement_api               200    html                   条目可得但字段/正文不足
+    src_us_fed_fomc_rss                      200    html                   条目可得但字段/正文不足
+    src_eu_ecb_sdmx_api                      200    html                   条目可得但字段/正文不足
+    src_kr_fss_dart_api                      200    html                   条目可得但字段/正文不足
+    src_cn_moj_consultations                 200    html                   
+    src_us_federal_register_api              200    json                   
+    src_eu_have_your_say                     200    html                   
+    src_eu_eurlex_cellar                     200    html                   条目可得但字段/正文不足
+    src_us_cfpb_complaints_api               200    html                   条目可得但字段/正文不足
+    src_global_ietf_datatracker_api          200    json                   
+    src_global_ripestat_api                  200    html                   条目可得但字段/正文不足
+    src_eu_esa_copernicus_apis               200    html                   条目可得但字段/正文不足
+    src_global_arxiv_api                     200    html                   条目可得但字段/正文不足
+    src_us_nsf_awards_api                    200    html                   条目可得但字段/正文不足
+    src_cn_nmpa_cde_ind                      200    html                   
+    src_us_onet_api_v2                       200    html                   条目可得但字段/正文不足
+    src_global_fewsnet_api                   200    html                   条目可得但字段/正文不足
+  --PARTIAL--
+    src_us_google_gemini_changelog           200    csv                    条目可得但字段/正文不足
+    src_us_cisa_kev                          200    json                   条目可得但字段/正文不足
+    src_global_linux_kernel                  200    json                   条目可得但字段/正文不足
+    src_cn_nbs_data                          200    html                   条目可得但字段/正文不足
+    src_global_unhcr_refugee_api             200    json                   条目可得但字段/正文不足
+    src_cn_miit_vehicle_catalog              200    html                   条目可得但字段/正文不足
+    src_us_openfda_drug_api                  200    json                   条目可得但字段/正文不足
+    src_us_biorxiv_medrxiv_api               200    json                   条目可得但字段/正文不足
+  --FAIL--
+    src_us_fred_api                          400    None                   HTTP 400
+    src_us_bls_api_v2                        None   None                   robots.txt 明确禁止采集该路径
+    src_eu_eurostat_sdmx_api                 404    None                   HTTP 404
+    src_us_sec_edgar_api                     403    None                   HTTP 403
+    src_us_treasury_fiscal_api               404    None                   HTTP 404
+    src_jp_boj_timeseries_api                400    None                   HTTP 400
+    src_us_ofac_sanctions                    None   None                   NXDOMAIN/解析失败
+    src_us_regulations_gov_api               403    None                   HTTP 403
+    src_tw_twse_openapi                      None   None                   TIMEOUT_CONNECT
+    src_us_clinicaltrials_api_v2             200    json                   入口 2xx 但未发现可解析条目
+    src_us_usgs_earthquakes_api              200    xml_other              入口 2xx 但未发现可解析条目
+    src_eu_entsoe_transparency_api           403    None                   HTTP 403
+    src_us_eia_api_v2                        403    None                   HTTP 403
+    src_global_climate_trace_api             200    html                   入口 2xx 但未发现可解析条目
+    src_global_wikimedia_pageviews_api       None   None                   TIMEOUT_READ

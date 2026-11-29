@@ -547,8 +547,105 @@
             "manual"
           ],
           "description": "发布主体角色。只有 primary 参与事件独立信源计数；index/aggregator/mirror/syndication 仅作发现通道。"
+        },
+        "provenance": {
+          "type": "object",
+          "description": "数据溯源（v0.6.1 新增）：记录本条来自哪一方、原始记录 ID、字段级来源与核验状态。",
+          "additionalProperties": true,
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "self_built",
+                "gemini",
+                "merged"
+              ]
+            },
+            "provider_record_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "provider_checksum": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "field_groups": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "research_verification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "research_verification_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "programmatic_verification": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "identity_conflicts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "merge_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "quality_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "provider_group_hint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "外部提供方给出的分组 ID。**仅作提示**，不得作为独立性合并依据（Gemini 的 source_group_id 语义是主题关联）。"
+        },
+        "provider_payload": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "外部提供方原始记录（逐字保留），用于可追溯与回溯重建。",
+          "additionalProperties": true
+        },
+        "provider_identity": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "外部提供方原始身份字段（publisher/organization/group），与本系统身份并列保存。",
+          "additionalProperties": true
         }
       }
     }
-  }
+  },
+  "$comment": "v0.6.1 扩展：新增 provenance / provider_group_hint / provider_payload / provider_identity 四个溯源字段；其余字段与 v0.6 完全一致，向后兼容。"
 }

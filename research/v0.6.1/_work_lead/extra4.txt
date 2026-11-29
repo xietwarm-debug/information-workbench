@@ -1,0 +1,42 @@
+﻿{
+  "C1_independence": {
+    "material_links": 207,
+    "link_kinds": {
+      "exact": 206,
+      "reprint": 1
+    },
+    "materials_cited_by_multiple_sources": 0,
+    "naive_source_count": 390,
+    "organization_count": 261,
+    "primary_only_organization_count": 229,
+    "inflation_ratio": 1.7,
+    "note": "独立信源按 primary 机构计；索引/聚合/转载不计（link_kind=reprint 只留溯源边）"
+  },
+  "C2_paused_source": {
+    "source_id": "src_3zqlvrmanm37ydoj",
+    "claimed_in_tick": false,
+    "claimed_total": 0,
+    "probe_runs_before": 1,
+    "probe_runs_after": 1,
+    "new_requests_for_paused": 0
+  },
+  "C3_after_failures": {
+    "source_id": "src_zk6mtbgkivwdxi24",
+    "consecutive_failures": 18,
+    "breaker_state": "open",
+    "backoff_level": 18,
+    "backoff_until": "2026-11-30T00:46:49.029096",
+    "status": "degraded",
+    "next_run_at": "2026-11-29T18:46:49.029096",
+    "backoff_hours": 12.0
+  },
+  "C3_after_recovery": {
+    "consecutive_failures": 0,
+    "breaker_state": "closed",
+    "status": "degraded",
+    "next_run_at": "2026-11-29T18:46:49.074872",
+    "recovers": true
+  }
+}
+
+written: E:\Work\search\information-workbench\research\v0.6.1\records\stage_g_extra_checks.json

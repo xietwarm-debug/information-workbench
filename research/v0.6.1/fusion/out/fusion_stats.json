@@ -1,0 +1,505 @@
+{
+  "fusion_version": "v0.6.1-fusion.1",
+  "generated_at": "2026-11-29T12:23:04.592062+00:00",
+  "inputs": {
+    "our_registry": "docs/v0.6/source_engineering/07_VALIDATED_EXPERIMENTAL_SOURCES.json",
+    "our_sources": 141,
+    "provider_registry": "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json",
+    "provider_records": 251,
+    "provider_fields": 44,
+    "audit_report_present": true
+  },
+  "input_hashes": {
+    "research/v0.6.1/gemini_raw/00_EXECUTIVE_SUMMARY.md": "635141aea74e51f4b16c4ab7f4d8b5a303135ed17fa68b49a779ddda40bc9c30",
+    "research/v0.6.1/gemini_raw/01_WORLD_SOURCE_TAXONOMY.md": "4e1507d67728506b003e0fd8a456c3003a8252f30cd14934be821b8d188d14b8",
+    "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json": "541c4363ba8f06dd34197d187fc4baf8e5e8bd69e67899d9c7b6399f5a4149c9",
+    "research/v0.6.1/gemini_raw/03_SOURCE_REGISTRY.csv": "7fbfe23d0a8963757a1300010b282effca5973cd84f04adb348483543acdf2d4",
+    "research/v0.6.1/gemini_raw/04_CORE_SOURCES.md": "68be80dbdedb12263f6975d5832fcb7caabec8a63e6b1318e498e1b8cb6ecb12",
+    "research/v0.6.1/gemini_raw/05_COLLECTION_FEASIBILITY.md": "6ca76e3336d775b71773d94908b5b3b663b797b89a1a45ac86fa29f885b2507f",
+    "research/v0.6.1/gemini_raw/06_WEAK_SIGNAL_SOURCE_ATLAS.md": "b082f2479a5d32a2acab7a68588a556ff06cef15c056a5290571a45c93e6ada6",
+    "research/v0.6.1/gemini_raw/07_SOURCE_DISCOVERY_STRATEGY.md": "7d409ab26c19b4973ad5364cb31dad828da1ec29631544fd0584663f43adf62a",
+    "research/v0.6.1/gemini_raw/08_COVERAGE_GAPS_AND_LIMITATIONS.md": "64e99251e0ad354341a206cf4ce8e22c580c93d2de52a18a48db22b765124f3c",
+    "research/v0.6.1/gemini_raw/09_IMPLEMENTATION_HANDOFF.md": "a5ffe2dd27f260217befaa7730729205d9a1c505ce098651ca37620636e00f85",
+    "docs/v0.6/source_engineering/07_VALIDATED_EXPERIMENTAL_SOURCES.json": "0adc7787b3dec37b24d6dc617e5e0c5a73d411cd398b054cd9843425d47b25de",
+    "docs/v0.6/source_engineering/06_SOURCE_REGISTRY_SCHEMA.json": "9758ba8cbed3c4505879c77ec6aed2c0593c77295292fcd8cc2b0d87946abbc8"
+  },
+  "counts": {
+    "our_before": 141,
+    "provider_before": 251,
+    "before_total": 392,
+    "merged_after": 390,
+    "records_removed_as_duplicate": 2,
+    "our_origin_records": 141,
+    "provider_origin_records": 249
+  },
+  "per_provider": {
+    "self_built": 140,
+    "gemini": 188,
+    "merged": 62
+  },
+  "per_domain": {
+    "our_before": {
+      "research": 29,
+      "gov_policy": 19,
+      "macro_econ": 18,
+      "ai_compute": 17,
+      "energy_env": 14,
+      "health": 12,
+      "listed_filings": 10,
+      "engineering": 8,
+      "jobs_demand": 8,
+      "social_pop": 6
+    },
+    "provider_before": {
+      "ai_compute": 55,
+      "macro_econ": 40,
+      "gov_policy": 33,
+      "engineering": 26,
+      "other": 23,
+      "health": 20,
+      "research": 17,
+      "jobs_demand": 14,
+      "energy_env": 12,
+      "social_pop": 7,
+      "listed_filings": 4
+    },
+    "merged_after": {
+      "ai_compute": 72,
+      "macro_econ": 57,
+      "gov_policy": 52,
+      "research": 46,
+      "engineering": 34,
+      "health": 31,
+      "energy_env": 26,
+      "other": 23,
+      "jobs_demand": 22,
+      "listed_filings": 14,
+      "social_pop": 13
+    }
+  },
+  "per_endpoint_kind": {
+    "our_before": {
+      "html_list": 45,
+      "json_api": 42,
+      "rss": 39,
+      "atom": 5,
+      "manual_only": 3,
+      "pdf_doc": 2,
+      "email": 2,
+      "calendar": 1,
+      "xml_api": 1,
+      "js_render": 1
+    },
+    "provider_before": {
+      "json_api": 116,
+      "html_list": 72,
+      "open_data": 28,
+      "atom": 15,
+      "rss": 15,
+      "manual_only": 3,
+      "pdf_doc": 1,
+      "sitemap": 1
+    },
+    "merged_after": {
+      "json_api": 157,
+      "html_list": 117,
+      "rss": 54,
+      "open_data": 27,
+      "atom": 20,
+      "manual_only": 6,
+      "pdf_doc": 3,
+      "email": 2,
+      "sitemap": 1,
+      "xml_api": 1,
+      "calendar": 1,
+      "js_render": 1
+    }
+  },
+  "per_publisher_role": {
+    "our_before": {
+      "primary": 115,
+      "index": 20,
+      "republisher": 3,
+      "manual": 3
+    },
+    "provider_before": {
+      "primary": 228,
+      "index": 20,
+      "aggregator": 3
+    },
+    "merged_after": {
+      "primary": 341,
+      "index": 40,
+      "manual": 3,
+      "aggregator": 3,
+      "republisher": 3
+    }
+  },
+  "per_access_mode": {
+    "our_before": {
+      "open": 101,
+      "free_key": 17,
+      "unknown": 16,
+      "blocked": 4,
+      "manual": 3
+    },
+    "provider_before": {
+      "open": 194,
+      "free_key": 51,
+      "institutional": 6
+    },
+    "merged_after": {
+      "open": 294,
+      "free_key": 67,
+      "unknown": 16,
+      "institutional": 6,
+      "blocked": 4,
+      "manual": 3
+    }
+  },
+  "per_status": {
+    "our_before": {
+      "verified": 75,
+      "degraded": 41,
+      "probed": 13,
+      "dead": 8,
+      "suspended": 4
+    },
+    "merged_after": {
+      "candidate": 249,
+      "verified": 75,
+      "degraded": 41,
+      "probed": 13,
+      "dead": 8,
+      "suspended": 4
+    }
+  },
+  "per_research_verification": {
+    "none(仅我方)": 140,
+    "DOCS_VERIFIED": 122,
+    "CHANNEL_VERIFIED": 98,
+    "OFFICIAL_PAGE_VERIFIED": 26,
+    "RESTRICTED": 4
+  },
+  "duplicates": {
+    "within_ours_endpoint_groups": 0,
+    "within_ours_identity_conflicts": 0,
+    "within_provider_exact_endpoint_groups": 1,
+    "within_provider_exact_endpoint_records": 2,
+    "within_provider_groups_merged": 1,
+    "within_provider_same_publisher_multiple_records": 27,
+    "within_provider_same_publisher_records_total": 64,
+    "within_provider_mirror_candidates": 0,
+    "within_provider_same_name_groups": 0,
+    "cross_exact_endpoint_pairs": 1,
+    "cross_exact_endpoint_our_records": 1,
+    "cross_sibling_candidates": 38,
+    "total_records_removed": 2
+  },
+  "identity_resolution": {
+    "org_pairs_scored": 95,
+    "org_pairs_high": 47,
+    "org_pairs_medium": 14,
+    "org_pairs_rejected_by_acronym": 34,
+    "orgs_aligned": 41,
+    "provider_publishers_aligned": 47,
+    "provider_records_with_adopted_identity": 61,
+    "provider_records_derived": 188,
+    "high_threshold": 0.9,
+    "medium_threshold": 0.7,
+    "name_high": 0.95
+  },
+  "conflicts": {
+    "by_kind": {
+      "new_identity_no_candidate": 176,
+      "provider_org_too_coarse": 156,
+      "provider_group_spans_multiple_orgs": 51,
+      "country_encoding_difference": 13,
+      "unresolved_identity": 12,
+      "role_conflict": 7,
+      "org_parent_conflict": 6,
+      "shared_endpoint_scope_merged": 1,
+      "license_filled_from_provider": 1,
+      "endpoint_kind_conflict": 1
+    },
+    "records_with_conflicts": 234,
+    "inventory": {
+      "provider_orgs_with_multiple_publishers": 20,
+      "provider_orgs_with_multiple_publishers_detail": {
+        "org_us_gov": 34,
+        "org_cn_gov": 19,
+        "org_eu": 18,
+        "org_un": 11,
+        "org_uk_gov": 10,
+        "org_jp_gov": 6,
+        "org_kr_gov": 5,
+        "org_hk_gov": 4,
+        "org_alphabet": 3,
+        "org_alibaba": 3,
+        "org_linux_foundation": 3,
+        "org_cern": 3,
+        "org_us_doe": 3,
+        "org_cn_miit": 2,
+        "org_federal_reserve": 2,
+        "org_sg_gov": 2,
+        "org_in_gov": 2,
+        "org_au_gov": 2,
+        "org_ca_gov": 2,
+        "org_br_gov": 2
+      },
+      "provider_groups_spanning_multiple_orgs": 18,
+      "provider_groups_spanning_multiple_orgs_detail": {
+        "grp_global_cve": [
+          "org_eu",
+          "org_mitre",
+          "org_us_gov"
+        ],
+        "grp_oss_vuln": [
+          "org_alphabet",
+          "org_microsoft"
+        ],
+        "grp_us_courts": [
+          "org_freelawproject",
+          "org_us_gov"
+        ],
+        "grp_global_patents": [
+          "org_epo",
+          "org_un"
+        ],
+        "grp_consumer_recalls": [
+          "org_cn_gov",
+          "org_eu",
+          "org_us_gov"
+        ],
+        "grp_aviation_safety": [
+          "org_eu",
+          "org_us_gov"
+        ],
+        "grp_internet_telemetry": [
+          "org_apnic",
+          "org_ripe_ncc"
+        ],
+        "grp_open_bibliometrics": [
+          "org_crossref",
+          "org_ourresearch"
+        ],
+        "grp_open_science_repos": [
+          "org_cern",
+          "org_cos"
+        ],
+        "grp_research_funding": [
+          "org_cn_gov",
+          "org_eu",
+          "org_jp_jsps",
+          "org_uk_gov",
+          "org_us_gov"
+        ],
+        "grp_clinical_trials": [
+          "org_cn_chictr",
+          "org_eu",
+          "org_in_gov",
+          "org_un",
+          "org_us_gov"
+        ],
+        "grp_protein_bioinfo": [
+          "org_uniprot_consortium",
+          "org_wwpdb"
+        ],
+        "grp_global_epidemiology": [
+          "org_african_union",
+          "org_un"
+        ],
+        "grp_occupation_taxonomies": [
+          "org_cn_gov",
+          "org_eu",
+          "org_us_gov"
+        ],
+        "grp_food_safety": [
+          "org_eu",
+          "org_us_gov"
+        ],
+        "grp_national_archives": [
+          "org_jp_gov",
+          "org_uk_gov",
+          "org_us_gov"
+        ],
+        "grp_digital_libraries": [
+          "org_europeana",
+          "org_jp_gov",
+          "org_us_gov"
+        ],
+        "grp_open_museums": [
+          "org_metmuseum",
+          "org_rijksmuseum",
+          "org_smithsonian"
+        ]
+      },
+      "domains_shared_by_multiple_provider_orgs": 3,
+      "domains_shared_by_multiple_provider_orgs_detail": {
+        "github.com": [
+          "org_alibaba",
+          "org_baidu",
+          "org_cern",
+          "org_deepseek",
+          "org_ecma",
+          "org_linux_foundation",
+          "org_mcp",
+          "org_meta",
+          "org_microsoft",
+          "org_mitre",
+          "org_rust_foundation",
+          "org_us_gov",
+          "org_vllm"
+        ],
+        "github.io": [
+          "org_metmuseum",
+          "org_rust_foundation"
+        ],
+        "copernicus.eu": [
+          "org_ecmwf",
+          "org_esa"
+        ]
+      }
+    }
+  },
+  "independence": {
+    "records": 390,
+    "distinct_independence_key_our_rule": 274,
+    "distinct_organization_id": 261,
+    "distinct_source_group_id": 343,
+    "distinct_provider_organization_id_if_adopted": 207,
+    "distinct_provider_group_hint_if_adopted": 309,
+    "inflation_ratio_our_rule": 1.42,
+    "inflation_ratio_if_provider_org_adopted": 1.88,
+    "inflation_ratio_if_provider_group_adopted": 1.26
+  },
+  "validation": {
+    "schema": "docs/v0.6/source_engineering/06_SOURCE_REGISTRY_SCHEMA.json",
+    "records_validated": 390,
+    "records_failed": 0,
+    "failures": [],
+    "note": "校验对象为记录的 v0.6 核心字段投影；provenance/provider_payload 等融合扩展字段不在 v0.6 schema 内"
+  },
+  "integrity": {
+    "our_records_total": 141,
+    "our_records_preserved": 141,
+    "our_records_lost": [],
+    "provider_records_total": 251,
+    "provider_records_absorbed": 251,
+    "provider_records_lost": [],
+    "provider_payload_verbatim_mismatch": [],
+    "merge_invariant": "provider_record_id ∪ merged_siblings 必须覆盖全部上游记录；payload 必须与 gemini_raw 逐字相等"
+  },
+  "mapping": {
+    "gemini_fields": 44,
+    "lossy": 25,
+    "provider_payload_preserved": true
+  },
+  "review_queue_rows": 95,
+  "review_queue_by_kind": {
+    "sibling_same_publisher_same_domain": 38,
+    "low_confidence_identity_match": 25,
+    "same_publisher_multiple_columns_confirmed_not_duplicate": 15,
+    "role_conflict": 7,
+    "org_parent_conflict": 6,
+    "shared_endpoint_scope_merged": 1,
+    "license_filled_from_provider": 1,
+    "endpoint_kind_conflict": 1,
+    "country_encoding_difference": 1
+  },
+  "review_queue_suggested_actions": {
+    "非重复": 53,
+    "确认后写入 v0.6.2 治理口径": 16,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_q4xcx7wvfxd5eilf": 3,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_4poklptv3uwsyjgk": 2,
+    "人工确认 OpenAIRE 与 Gemini CERN / OpenAIRE(pub_ch_cern_zenodo) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 香港特别行政区政府 与 Gemini 香港特别行政区政府统计处 (C&SD)(pub_hk_censtatd) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 香港特别行政区政府 与 Gemini 香港特别行政区政府律政司 (DoJ)(pub_hk_doj) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 UK Government 与 Gemini UK Government Digital Service (GDS)(pub_uk_gds) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 中华人民共和国财政部 与 Gemini 中华人民共和国商务部 (MOFCOM)(pub_cn_mofcom) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 中华人民共和国财政部 与 Gemini 中华人民共和国司法部 (MOJ)(pub_cn_moj) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 中华人民共和国商务部 与 Gemini 中华人民共和国司法部 (MOJ)(pub_cn_moj) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 香港特别行政区政府 与 Gemini 香港特别行政区政府物流服务署 (GLD)(pub_hk_gld) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 EMBL-EBI 与 Gemini UniProt Consortium (EMBL-EBI / SIB / PIR)(pub_global_uniprot) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 国务院 与 Gemini 中华人民共和国国务院办公厅(pub_cn_state_council) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 Federal Reserve System 与 Gemini Board of Governors of the Federal Reserve System(pub_us_fed_board) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 中华人民共和国财政部 与 Gemini 中国政府采购网 (财政部指定)(pub_cn_mof_ccgp) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 国家药品监督管理局 与 Gemini 国家药品监督管理局药品审评中心 (NMPA CDE)(pub_cn_nmpa_cde) 是否同一机构；确认后再改写 organization_id": 1,
+    "人工确认 European Union 与 Gemini Eurostat (European Commission)(pub_eu_eurostat) 是否同一机构；确认后再改写 organization_id": 1,
+    "v0.6.2 统一国别编码": 1,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_jsltcbatf7t2t73k": 1,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_gp56ty6e76pw2wad": 1,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_xaqzlhkshawntxgh": 1,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_jjyqxhqtqkr3riwh": 1,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_7iupzn23tjxlifoy": 1,
+    "人工确认是否同一机构；确认后把 organization_id 改写为 org_ra7u7owjd4e743wv": 1
+  },
+  "own_provider_metrics": {
+    "provider_shared_endpoint_groups": 1,
+    "provider_publishers_with_multiple_records": 27,
+    "provider_publisher_in_multiple_orgs": 0,
+    "provider_orgs_with_multiple_publishers": 20,
+    "provider_organization_ids": 98,
+    "provider_source_group_ids": 195,
+    "provider_license_distinct": 151,
+    "provider_source_type_distribution": {
+      "PRIMARY_RECORD": 190,
+      "INDEX_OR_AGGREGATOR": 20,
+      "PRIMARY_STATEMENT": 19,
+      "ORIGINAL_RESEARCH": 17,
+      "COMMUNITY_SIGNAL": 3,
+      "INDEPENDENT_ANALYSIS": 2
+    }
+  },
+  "audit_crosscheck": {
+    "audit_report": "research/v0.6.1/gemini_audit/audit_report.json",
+    "audit_verdict": "PASS WITH FIXES",
+    "audit_production_fusion": "CONDITIONAL — 可作候选池导入，不可直接作为生产事实源或默认订阅集上线",
+    "compared": [
+      {
+        "metric": "provider 共享端点组数",
+        "audit": 1,
+        "fusion": 1,
+        "agree": true
+      },
+      {
+        "metric": "同 publisher 多记录",
+        "audit": 27,
+        "fusion": 27,
+        "agree": true
+      },
+      {
+        "metric": "publisher 跨多 org",
+        "audit": 0,
+        "fusion": 0,
+        "agree": true
+      },
+      {
+        "metric": "org 挂多 publisher",
+        "audit": 20,
+        "fusion": 20,
+        "agree": true
+      },
+      {
+        "metric": "organization_id 数",
+        "audit": 98,
+        "fusion": 98,
+        "agree": true
+      },
+      {
+        "metric": "source_group_id 数",
+        "audit": 195,
+        "fusion": 195,
+        "agree": true
+      },
+      {
+        "metric": "license 去重值数",
+        "audit": 151,
+        "fusion": 151,
+        "agree": true
+      }
+    ],
+    "agree_count": 7,
+    "divergence": "镜像判定口径不同：审计按 publisher/结构启发式给出 source_group_pure_mirror_like=10，本层按 URL 结构（同路径跨主机且路径非通用占位）判定为 0 组，因此本层未做任何镜像合并，两者不构成数据冲突而是判据差异；本层取更保守的一端。"
+  }
+}

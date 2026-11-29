@@ -1,0 +1,34 @@
+﻿sources: 251
+  official_entry_reachable   225 / 251 = 89.6%
+  endpoint_reachable         194 / 251 = 77.3%
+  sample_obtained            167 / 251 = 66.5%
+  sample_parsed              128 / 251 = 51.0%
+  resolved_endpoint_used     19
+
+== 失败原因（最终口径）==
+  parse/条目可得但字段/正文不足                           84
+  discovery/入口 2xx 但未发现可解析条目                   27
+  http/HTTP 403                                22
+  policy/robots.txt 明确禁止采集该路径                  9
+  dns/NXDOMAIN/解析失败                            5
+  http/HTTP 400                                4
+  transport/TIMEOUT_CONNECT                    3
+  transport/CONNECT                            3
+  http/HTTP 404                                2
+  transport/TLS                                2
+  transport/TIMEOUT_READ                       2
+  http/HTTP 521                                1
+
+== 准入分类（供 Stage F）==
+  A_core_candidate             104
+  B_needs_credential_setup     24
+  C_adapter_needed             39
+  D_credential_or_login        23
+  E_unavailable                52
+  F_robots_blocked             9
+
+== 45 核心候选最终结果 ==
+   {'A_core_candidate': 19, 'C_adapter_needed': 9, 'D_credential_or_login': 5, 'F_robots_blocked': 1, 'E_unavailable': 5, 'B_needs_credential_setup': 6}
+  L4: 25
+
+written: records/stage_c_final.json, records/admission_candidates.csv

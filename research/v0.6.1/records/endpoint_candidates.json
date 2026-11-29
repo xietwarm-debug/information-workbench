@@ -1,0 +1,459 @@
+[
+  {
+    "source_id": "src_global_osv_api",
+    "original_endpoint": "https://api.osv.dev/v1/query",
+    "candidates": [
+      {
+        "url": "https://google.github.io/osv.dev/api/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_mitre_attack",
+    "original_endpoint": "https://attack-taxii.mitre.org",
+    "candidates": [
+      {
+        "url": "https://github.com/mitre-attack/attack-stix-data",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_python_peps",
+    "original_endpoint": "https://peps.python.org/api/peps.json",
+    "candidates": [
+      {
+        "url": "https://peps.python.org/api/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_w3c_api",
+    "original_endpoint": "https://api.w3.org",
+    "candidates": [
+      {
+        "url": "https://api.w3.org/doc",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_cn_customs_stats",
+    "original_endpoint": "http://stats.customs.gov.cn/",
+    "candidates": [
+      {
+        "url": "http://www.customs.gov.cn/customs/302249/zfxxgk/fdzdgknr/302274/302275/index.html",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_cn_ccgp_procurement",
+    "original_endpoint": "http://cgyx.ccgp.gov.cn/cgyx/pub/pubSearch",
+    "candidates": [
+      {
+        "url": "https://search.ccgp.gov.cn/",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_fred_api",
+    "original_endpoint": "https://api.stlouisfed.org/fred/series/observations",
+    "candidates": [
+      {
+        "url": "https://api.stlouisfed.org/fred/series/search",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_tw_dgbas_stat",
+    "original_endpoint": "https://www.stat.gov.tw/cl.aspx?n=3442",
+    "candidates": [
+      {
+        "url": "https://www.stat.gov.tw/cp.aspx?n=2665",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_bls_cpi_release",
+    "original_endpoint": "https://www.bls.gov/news.release/cpi.nr0.htm",
+    "candidates": [
+      {
+        "url": "https://www.bls.gov/cpi/tables/supplemental-files/",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_bea_api",
+    "original_endpoint": "https://apps.bea.gov/api/data",
+    "candidates": [
+      {
+        "url": "https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_eu_eurostat_sdmx_api",
+    "original_endpoint": "https://ec.europa.eu/eurostat/api/dissemination/",
+    "candidates": [
+      {
+        "url": "https://ec.europa.eu/eurostat/api/comext/dissemination",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      },
+      {
+        "url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_treasury_fiscal_api",
+    "original_endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service",
+    "candidates": [
+      {
+        "url": "https://fiscaldata.treasury.gov/api-documentation/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_un_comtrade_api",
+    "original_endpoint": "https://comtradeapi.un.org/data/v1/getDa",
+    "candidates": [
+      {
+        "url": "https://comtrade.un.org/en/api-docs",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_bis_sdmx_api",
+    "original_endpoint": "https://stats.bis.org/api/v2",
+    "candidates": [
+      {
+        "url": "https://stats.bis.org/api-doc/v2/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_sa_sama_stats",
+    "original_endpoint": "http://sama.gov.sa/en-US/Statistics/Pages/MonthlyStatistics.aspx",
+    "candidates": [
+      {
+        "url": "http://sama.gov.sa/en-US/Statistics/Pages/default.aspx",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_ofac_sanctions",
+    "original_endpoint": "https://sanctionslist.ofac.treasury.gov/Home/SdnList",
+    "candidates": [
+      {
+        "url": "https://sanctionslist.ofac.treasury.gov/Home/ConsolidatedList",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_courtlistener_api",
+    "original_endpoint": "https://www.courtlistener.com/api/rest/v4/",
+    "candidates": [
+      {
+        "url": "https://www.courtlistener.com/help/api/rest/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_uspto_odp_api",
+    "original_endpoint": "https://data.uspto.gov/apis/bulk-data/search",
+    "candidates": [
+      {
+        "url": "https://patentsview.org/apis/api-endpoints",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_regulations_gov_api",
+    "original_endpoint": "https://api.regulations.gov/v4/documents",
+    "candidates": [
+      {
+        "url": "https://api.regulations.gov/v4/comments",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      },
+      {
+        "url": "https://api.regulations.gov/v4/dockets",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 3 个 collection_endpoints"
+      },
+      {
+        "url": "https://open.gsa.gov/api/regulationsgov/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_congress_api",
+    "original_endpoint": "https://api.congress.gov/v3/bill",
+    "candidates": [
+      {
+        "url": "https://api.congress.gov/v3/law",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      },
+      {
+        "url": "https://api.congress.gov/v3/crsreport",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 3 个 collection_endpoints"
+      },
+      {
+        "url": "https://api.congress.gov/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_tw_twse_openapi",
+    "original_endpoint": "https://openapi.twse.com.tw/v1/swagger.json",
+    "candidates": [
+      {
+        "url": "https://openapi.twse.com.tw/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_nhtsa_recalls_api",
+    "original_endpoint": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+    "candidates": [
+      {
+        "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_faa_drs_ads",
+    "original_endpoint": "https://drs.faa.gov/search",
+    "candidates": [
+      {
+        "url": "https://drs.faa.gov/browse/ADFRAWD/doctypeDetails",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_openalex_api",
+    "original_endpoint": "https://api.openalex.org",
+    "candidates": [
+      {
+        "url": "https://help.openalex.org/api/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_crossref_api",
+    "original_endpoint": "https://api.crossref.org/",
+    "candidates": [
+      {
+        "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_jp_jsps_kaken_api",
+    "original_endpoint": "https://kaken.nii.ac.jp/opensearch/",
+    "candidates": [
+      {
+        "url": "https://nrid.nii.ac.jp/opensearch/",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      },
+      {
+        "url": "https://support.nii.ac.jp/en/kaken/api/api_outline",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_clinicaltrials_api_v2",
+    "original_endpoint": "https://clinicaltrials.gov/api/v2/version",
+    "candidates": [
+      {
+        "url": "https://clinicaltrials.gov/api/oas/v2/ctg-oas-v2.yaml",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      },
+      {
+        "url": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_inspire_hep_api",
+    "original_endpoint": "https://github.com/inspirehep/rest-api-doc",
+    "candidates": [
+      {
+        "url": "https://github.com/inspirehep/rest-api-doc/releases.atom",
+        "rule": "R1_github_repo",
+        "why": "GitHub 仓库页 → releases.atom"
+      },
+      {
+        "url": "https://github.com/inspirehep/rest-api-doc/tags.atom",
+        "rule": "R1_github_repo",
+        "why": "GitHub 仓库页 → tags.atom"
+      },
+      {
+        "url": "https://github.com/inspirehep/rest-api-doc/commits/main.atom",
+        "rule": "R1_github_repo",
+        "why": "GitHub 仓库页 → commits.atom"
+      }
+    ]
+  },
+  {
+    "source_id": "src_af_africacdc_briefs",
+    "original_endpoint": "https://africacdc.org/news-type/weekly-briefs/",
+    "candidates": [
+      {
+        "url": "https://africacdc.org/resources/",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_au_aemo_nem_data",
+    "original_endpoint": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-data-nemweb",
+    "candidates": [
+      {
+        "url": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_opec_momr",
+    "original_endpoint": "https://www.opec.org/monthly-oil-market-report.html",
+    "candidates": [
+      {
+        "url": "https://momr.opec.org/pdf-download/",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_us_bls_jolts",
+    "original_endpoint": "https://www.bls.gov/jlt/data.htm",
+    "candidates": [
+      {
+        "url": "https://www.bls.gov/news.release/jolts.htm",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_gbif_api",
+    "original_endpoint": "https://api.gbif.org/v1/occurrence/download/request",
+    "candidates": [
+      {
+        "url": "https://techdocs.gbif.org/en/openapi/",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  },
+  {
+    "source_id": "src_global_oecd_employment_sdmx",
+    "original_endpoint": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+    "candidates": [
+      {
+        "url": "https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_jp_estat_lfs_api",
+    "original_endpoint": "https://dashboard.e-stat.go.jp/api/1.0/Xml/",
+    "candidates": [
+      {
+        "url": "https://dashboard.e-stat.go.jp/en/static/api",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 看起来是 API 基址"
+      }
+    ]
+  },
+  {
+    "source_id": "src_eu_efsa_openfoodtox",
+    "original_endpoint": "https://open.efsa.europa.eu/",
+    "candidates": [
+      {
+        "url": "https://www.efsa.europa.eu/en/topics/topic/data",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      }
+    ]
+  },
+  {
+    "source_id": "src_jp_ndl_search_api",
+    "original_endpoint": "https://ndlsearch.ndl.go.jp/api/sru",
+    "candidates": [
+      {
+        "url": "https://ndlsearch.ndl.go.jp/api/oaipmh",
+        "rule": "R2_alt_endpoint",
+        "why": "记录内的第 2 个 collection_endpoints"
+      },
+      {
+        "url": "https://ndlsearch.ndl.go.jp/help/api/specifications",
+        "rule": "R3_api_doc",
+        "why": "记录里的 api_documentation_url 非文档页"
+      }
+    ]
+  }
+]

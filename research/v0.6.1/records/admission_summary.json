@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "background": 24,
+    "needs_endpoint": 80,
+    "needs_adapter": 39,
+    "unavailable": 35,
+    "core": 16,
+    "needs_config": 15,
+    "restricted": 36,
+    "on_demand": 6
+  },
+  "core_by_domain": {
+    "AI与计算技术": 4,
+    "金融与投资": 2,
+    "政策与法律": 7,
+    "工程与制造": 1,
+    "生命科学与医疗": 1,
+    "能源与环境": 1
+  }
+}

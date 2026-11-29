@@ -1,0 +1,58 @@
+﻿<class 'list'> 390
+{
+ "source_id": "src_qbtdftpx4szagml6",
+ "organization_id": "org_dwiq7e6lfl7rdudy",
+ "publisher_id": "pub_gshlkhsvo2vmnt32",
+ "channel_id": "chn_vxpijouzeergvbf5",
+ "source_group_id": "src_qbtdftpx4szagml6",
+ "independence_key": "org_dwiq7e6lfl7rdudy",
+ "publisher_role": "primary",
+ "group_reason": "single",
+ "display_name": "3GPP 移动通信规范 (TTA 伙伴发布通道)",
+ "organization_name": "3GPP / Telecommunications Technology Association (TTA)",
+ "publisher_name": "3GPP / Telecommunications Technology Association (TTA)",
+ "country": "KR",
+ "languages": [
+  "en",
+  "ko"
+ ],
+ "domain_category": "engineering",
+ "endpoint": "https://3gpp.tta.or.kr/about/specification/",
+ "endpoint_kind": "html_list",
+ "observed_format": "not_probed",
+ "access_mode": "open",
+ "auth_notes": "authentication=NONE, access_cost=FREE",
+ "rate_policy": {
+  "recommended_poll": "weekly"
+ },
+ "legal": {
+  "license": "all_rights_reserved_metadata_only",
+  "notes": "[gemini.license] 3GPP Organizational Partners Copyright；[gemini.usage] 仅供技术实施与参考；[gemini.access_cost] FREE",
+  "terms_url": "https://3gpp.tta.or.kr/about/specification/"
+ },
+ "status": "candidate",
+ "probe": {
+  "http_status": null,
+  "official_entry_reachable": false,
+  "endpoint_reachable": false,
+  "sample_obtained": false,
+  "sample_parsed": false,
+  "lts_stable": null,
+  "sample_count": null,
+  "text_chars": null,
+  "date_available": false,
+  "elapsed_ms": null,
+  "bytes": null,
+  "failure_stage": null,
+  "failure_reason": "not_probed: 融合层不做联网探测（tested_at 缺省）"
+ },
+ "adapter": {
+  "name": "manual",
+  "config": {},
+  "degradation_path": "none"
+ },
+ "verification": {
+  "method": "official_doc_only",
+  "verified_by": "gemini_raw researcher (research-side verification only)",
+  "evidence_refs": [
+   "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json#src_g

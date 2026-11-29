@@ -1,0 +1,43 @@
+﻿{
+ "provenance": {
+  "provider": "gemini",
+  "provider_record_id": "src_global_3gpp_tta",
+  "provider_checksum": "sha256:cc815c545d833497cff121ff4b8f6b2a1d5555730586250684e361a218f3fb7a",
+  "field_groups": {
+   "org_identity": "gemini",
+   "endpoint_identity": "gemini",
+   "descriptive": "gemini",
+   "access": "gemini",
+   "legal": "gemini",
+   "verification": "gemini",
+   "quality": "gemini"
+  },
+  "sources": [
+   {
+    "provider": "gemini",
+    "record_id": "src_global_3gpp_tta",
+    "checksum": "sha256:cc815c545d833497cff121ff4b8f6b2a1d5555730586250684e361a218f3fb7a",
+    "path": "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json",
+    "research_verification": "CHANNEL_VERIFIED",
+    "research_verification_date": "2026-11-29"
+   }
+  ],
+  "research_verification": "CHANNEL_VERIFIED",
+  "research_verification_date": "2026-11-29",
+  "programmatic_verification": {
+   "level": "not_probed",
+   "tested_at": null,
+   "status": "candidate",
+   "basis": "融合层不作联网探测；上游 verification_status 属调研侧核验"
+  },
+  "identity_conflicts": [
+   {
+    "kind": "new_identity_no_candidate",
+    "detail": "无任何 >=0.70 的跨库候选：按我方规则派生新 organization_id（organization_id_for），不需人工复核（自动登记为 provider 新增来源）"
+   }
+  ],
+  "merge_reason": "Gemini 单边记录：无 >=0.90 的跨库身份匹配，按我方规则从 provider 字段派生身份（organization_id_for / publisher_id_for / source_id_for）",
+  "quality_basis": "provider_self_assessed: Gemini quality_score=84 tier=A（6 维口径与 v0.6 六维不可比，未并入 quality）；我方程序化核验=not_probed"
+ },
+ "provider_group_hint": "grp_3gpp_specs"
+}

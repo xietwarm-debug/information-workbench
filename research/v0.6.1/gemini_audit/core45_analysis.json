@@ -1,0 +1,1171 @@
+{
+ "consistency": {
+  "doc_04_overview_rows": 45,
+  "doc_04_detail_blocks": 45,
+  "registry_default_enabled": 45,
+  "overview_equals_detail": true,
+  "overview_equals_registry": true,
+  "missing_in_doc": [],
+  "extra_in_doc": [],
+  "verdict": "PASS：三处 45 条 ID 集合完全一致"
+ },
+ "aggregate": {
+  "programmatic": 38,
+  "needs_credential": 13,
+  "aggregator": 1,
+  "html_only": 7,
+  "self_evidence": 18,
+  "off_official_domain": 4,
+  "tier_S": 33,
+  "tier_A": 12,
+  "domain_coverage": {
+   "AI与计算技术": 8,
+   "经济与商业": 5,
+   "金融与投资": 7,
+   "政策与法律": 6,
+   "社会与人口": 2,
+   "工程与制造": 4,
+   "数学与基础科学": 3,
+   "生命科学与医疗": 4,
+   "能源与环境": 3,
+   "职业与教育": 1,
+   "农业与食品": 1,
+   "历史与文化": 1
+  },
+  "clean": 15
+ },
+ "records": [
+  {
+   "source_id": "src_us_openai_changelog",
+   "name": "OpenAI API 变更日志",
+   "domain": "AI与计算技术",
+   "country": "US",
+   "quality_score": 90,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://developers.openai.com/api/docs/changelog",
+   "official_website": "https://platform.openai.com/",
+   "api_documentation_url": "https://developers.openai.com/api/docs/mcp",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_anthropic_release_notes",
+   "name": "Anthropic Claude 平台发布说明",
+   "domain": "AI与计算技术",
+   "country": "US",
+   "quality_score": 89,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "OFFICIAL_PAGE_VERIFIED",
+   "publication_url": "https://platform.claude.com/docs/zh-CN/release-notes/overview",
+   "official_website": "https://platform.claude.com/docs/en/home",
+   "api_documentation_url": "https://platform.claude.com/docs/en/home",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_google_gemini_changelog",
+   "name": "Google Gemini API 发布说明",
+   "domain": "AI与计算技术",
+   "country": "US",
+   "quality_score": 93,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://aistudio.google.com/docs/changelog",
+   "official_website": "https://aistudio.google.com/docs/models",
+   "api_documentation_url": "https://aistudio.google.com/docs/cli",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_global_mcp_spec",
+   "name": "Model Context Protocol (MCP) 规范文档",
+   "domain": "AI与计算技术",
+   "country": "INT",
+   "quality_score": 93,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR",
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "official_website": "https://github.com/modelcontextprotocol",
+   "api_documentation_url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+   "recommended_poll_interval_minutes": 1440,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "PUBLICATION_URL_OFF_OFFICIAL_DOMAIN"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_cn_deepseek_changelog",
+   "name": "DeepSeek API 变更日志",
+   "domain": "AI与计算技术",
+   "country": "CN",
+   "quality_score": 91,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://api-docs.deepseek.com/updates/",
+   "official_website": "https://api-docs.deepseek.com/",
+   "api_documentation_url": "https://api-docs.deepseek.com/",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_cisa_kev",
+   "name": "CISA KEV 已知被利用漏洞目录",
+   "domain": "AI与计算技术",
+   "country": "US",
+   "quality_score": 96,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "OPEN_DATA",
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "official_website": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "api_documentation_url": "https://github.com/cisagov/kev-data",
+   "recommended_poll_interval_minutes": 120,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_global_linux_kernel",
+   "name": "Linux 内核官方发布",
+   "domain": "AI与计算技术",
+   "country": "INT",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "OPEN_DATA",
+    "RSS"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://www.kernel.org/releases.json",
+   "official_website": "https://www.kernel.org/faq.html",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_global_vllm_releases",
+   "name": "vLLM 推理引擎发布日志",
+   "domain": "AI与计算技术",
+   "country": "US",
+   "quality_score": 92,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "ATOM",
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://github.com/vllm-project/vllm/releases",
+   "official_website": "https://vllm.ai/",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "PUBLICATION_URL_ON_THIRD_PARTY_PLATFORM",
+    "PUBLICATION_URL_OFF_OFFICIAL_DOMAIN",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_cn_nbs_data",
+   "name": "国家统计局国家数据发布库与发布日程",
+   "domain": "经济与商业",
+   "country": "CN",
+   "quality_score": 92,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://data.stats.gov.cn/",
+   "official_website": "https://www.stats.gov.cn/sj/",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 1440,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_us_fred_api",
+   "name": "FRED 宏观经济时间序列 API",
+   "domain": "经济与商业",
+   "country": "US",
+   "quality_score": 81,
+   "quality_tier": "A",
+   "source_type": "INDEX_OR_AGGREGATOR",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://fred.stlouisfed.org/docs/api/fred/series_observations.html",
+   "official_website": "https://fred.stlouisfed.org/docs/api/api_key.html",
+   "api_documentation_url": "https://fred.stlouisfed.org/docs/api/api_key.html",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL",
+    "NOT_FIRST_PARTY_AGGREGATOR"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_bls_api_v2",
+   "name": "美国劳工统计局公共数据 API v2",
+   "domain": "经济与商业",
+   "country": "US",
+   "quality_score": 91,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.bls.gov/developers/api_signature_v2.htm",
+   "official_website": "https://www.bls.gov/cpi/",
+   "api_documentation_url": "https://www.bls.gov/developers/api_signature_v2.htm",
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_eu_eurostat_sdmx_api",
+   "name": "Eurostat 欧盟统计局 SDMX API",
+   "domain": "经济与商业",
+   "country": "EU",
+   "quality_score": 93,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/api-statistics",
+   "official_website": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started",
+   "api_documentation_url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started",
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_eu_ted_procurement_api",
+   "name": "欧盟 TED 公共采购 API",
+   "domain": "经济与商业",
+   "country": "EU",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://docs.ted.europa.eu/api/latest/index.html",
+   "official_website": "https://ted.europa.eu/en/",
+   "api_documentation_url": "https://docs.ted.europa.eu/api/latest/index.html",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_us_sec_edgar_api",
+   "name": "SEC EDGAR 公司法定披露与 XBRL API",
+   "domain": "金融与投资",
+   "country": "US",
+   "quality_score": 96,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "USER_AGENT_REQUIRED",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+   "official_website": "https://www.sec.gov/about/developer-resources",
+   "api_documentation_url": "https://www.sec.gov/about/developer-resources",
+   "recommended_poll_interval_minutes": 60,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_us_fed_fomc_rss",
+   "name": "美联储理事会数据与 FOMC RSS",
+   "domain": "金融与投资",
+   "country": "US",
+   "quality_score": 89,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_STATEMENT",
+   "collection_methods": [
+    "RSS",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://www.federalreserve.gov/feeds/feeds.htm",
+   "official_website": "https://www.federalreserve.gov/datadownload/",
+   "api_documentation_url": "https://www.federalreserve.gov/feeds/feeds.htm",
+   "recommended_poll_interval_minutes": 60,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_us_treasury_fiscal_api",
+   "name": "美国财政部 Fiscal Data API",
+   "domain": "金融与投资",
+   "country": "US",
+   "quality_score": 94,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://fiscaldata.treasury.gov/api-documentation/",
+   "official_website": "https://fiscaldata.treasury.gov/api-documentation/",
+   "api_documentation_url": "https://fiscaldata.treasury.gov/api-documentation/",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_tw_twse_openapi",
+   "name": "台湾证交所 OpenAPI",
+   "domain": "金融与投资",
+   "country": "TW",
+   "quality_score": 91,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://openapi.twse.com.tw/",
+   "official_website": "https://openapi.twse.com.tw/",
+   "api_documentation_url": "https://openapi.twse.com.tw/",
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_eu_ecb_sdmx_api",
+   "name": "ECB Data Portal SDMX API",
+   "domain": "金融与投资",
+   "country": "EU",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://data.ecb.europa.eu/help/api/data",
+   "official_website": "https://data.ecb.europa.eu/help/api/overview",
+   "api_documentation_url": "https://data.ecb.europa.eu/help/api/overview",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_jp_boj_timeseries_api",
+   "name": "日本央行 BOJ 时序数据 API",
+   "domain": "金融与投资",
+   "country": "JP",
+   "quality_score": 94,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.stat-search.boj.or.jp/info/nme_aphelp_en.html",
+   "official_website": "https://www.stat-search.boj.or.jp/index_en.html",
+   "api_documentation_url": "https://www.stat-search.boj.or.jp/info/api_manual_en.pdf",
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_kr_fss_dart_api",
+   "name": "韩国金融监督院 DART OpenAPI",
+   "domain": "金融与投资",
+   "country": "KR",
+   "quality_score": 94,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://opendart.fss.or.kr/intro/main.do",
+   "official_website": "https://opendart.fss.or.kr/",
+   "api_documentation_url": "https://engopendart.fss.or.kr/guide/detail.do?apiGrpCd=DE001&apiId=AE00001",
+   "recommended_poll_interval_minutes": 180,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_cn_moj_consultations",
+   "name": "司法部立法意见征集系统",
+   "domain": "政策与法律",
+   "country": "CN",
+   "quality_score": 83,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_STATEMENT",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://www.moj.gov.cn/lfyjzj/lfjrzjxt/",
+   "official_website": "https://www.moj.gov.cn/lfyjzj/lflfyjzj/",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_federal_register_api",
+   "name": "美国联邦公报 API v1",
+   "domain": "政策与法律",
+   "country": "US",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.federalregister.gov/developers/documentation/api/v1",
+   "official_website": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+   "api_documentation_url": "https://www.federalregister.gov/developers/documentation/api/v1",
+   "recommended_poll_interval_minutes": 120,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_regulations_gov_api",
+   "name": "美国联邦法规草案与公众评论 API v4",
+   "domain": "政策与法律",
+   "country": "US",
+   "quality_score": 92,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://open.gsa.gov/api/regulationsgov/",
+   "official_website": "https://open.gsa.gov/api/regulationsgov/",
+   "api_documentation_url": "https://open.gsa.gov/api/regulationsgov/",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_ofac_sanctions",
+   "name": "OFAC 金融制裁名单 (SDN XML/CSV)",
+   "domain": "政策与法律",
+   "country": "US",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://sanctionslist.ofac.treasury.gov/Home/SdnList",
+   "official_website": "https://ofac.treasury.gov/sanctions-list-service",
+   "api_documentation_url": "https://ofac.treasury.gov/faqs/topic/1641",
+   "recommended_poll_interval_minutes": 180,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_eu_eurlex_cellar",
+   "name": "EUR-Lex CELLAR / SPARQL 欧盟法规库",
+   "domain": "政策与法律",
+   "country": "EU",
+   "quality_score": 92,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "RSS"
+   ],
+   "authentication": "LOGIN_OPTIONAL",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://op.europa.eu/en/advanced-sparql-query-editor",
+   "official_website": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+   "api_documentation_url": "https://eur-lex.europa.eu/content/tools/webservices/DataExtractionUsingWebServices.pdf",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_eu_have_your_say",
+   "name": "欧盟 Have Your Say 公众咨询平台",
+   "domain": "政策与法律",
+   "country": "EU",
+   "quality_score": 82,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_STATEMENT",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://have-your-say.ec.europa.eu/index_en",
+   "official_website": "https://have-your-say.ec.europa.eu/index_en",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_cfpb_complaints_api",
+   "name": "美国 CFPB 消费者金融投诉数据库 API",
+   "domain": "社会与人口",
+   "country": "US",
+   "quality_score": 81,
+   "quality_tier": "A",
+   "source_type": "COMMUNITY_SIGNAL",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/",
+   "official_website": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+   "api_documentation_url": "https://cfpb.github.io/api/ccdb/api.html",
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_global_unhcr_refugee_api",
+   "name": "UNHCR 联合国难民署人口统计 API",
+   "domain": "社会与人口",
+   "country": "INT",
+   "quality_score": 90,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://api.unhcr.org/docs/refugee-statistics.html",
+   "official_website": "https://api.unhcr.org/docs/refugee-statistics.html",
+   "api_documentation_url": "https://api.unhcr.org/docs/refugee-statistics.html",
+   "recommended_poll_interval_minutes": 4320,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_global_ietf_datatracker_api",
+   "name": "IETF Datatracker 互联网协议标准 API",
+   "domain": "工程与制造",
+   "country": "INT",
+   "quality_score": 94,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://datatracker.ietf.org/api/",
+   "official_website": "https://datatracker.ietf.org/",
+   "api_documentation_url": "https://datatracker.ietf.org/api/",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_eu_esa_copernicus_apis",
+   "name": "ESA 哥白尼空间数据生态系统 API",
+   "domain": "工程与制造",
+   "country": "EU",
+   "quality_score": 91,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "OAUTH2_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://dataspace.copernicus.eu/analyse/apis",
+   "official_website": "https://dataspace.copernicus.eu/",
+   "api_documentation_url": "https://dataspace.copernicus.eu/analyse/apis",
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_cn_miit_vehicle_catalog",
+   "name": "工信部道路机动车辆生产企业及产品公告",
+   "domain": "工程与制造",
+   "country": "CN",
+   "quality_score": 88,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://service.miit-eidc.org.cn/miitxxgk/gonggao/xxgk/index?querylb=qy",
+   "official_website": "https://www.miit-eidc.org.cn/col/col1549/index.html",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 1440,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_global_ripestat_api",
+   "name": "RIPEstat 全球互联网路由数据 API",
+   "domain": "工程与制造",
+   "country": "NL",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://stat.ripe.net/docs/data-api/api-endpoints/routing-status",
+   "official_website": "https://www.ripe.net/publications/ipv6-information-centre/statistics-and-tools/ripestat/",
+   "api_documentation_url": "https://stat.ripe.net/docs/02.data-api",
+   "recommended_poll_interval_minutes": 180,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_global_arxiv_api",
+   "name": "arXiv 学术预印本 API 与 OAI-PMH",
+   "domain": "数学与基础科学",
+   "country": "US",
+   "quality_score": 90,
+   "quality_tier": "S",
+   "source_type": "ORIGINAL_RESEARCH",
+   "collection_methods": [
+    "REST_API",
+    "ATOM",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://info.arxiv.org/help/bulk_data.html",
+   "official_website": "https://info.arxiv.org/help/api/index.html",
+   "api_documentation_url": "https://info.arxiv.org/help/api/user-manual.html",
+   "recommended_poll_interval_minutes": 180,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_us_nsf_awards_api",
+   "name": "美国 NSF 科研资助立项 API",
+   "domain": "数学与基础科学",
+   "country": "US",
+   "quality_score": 92,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://resources.research.gov/common/webapi/awardapisearch-v1.htm",
+   "official_website": "https://www.nsf.gov/digital/developer",
+   "api_documentation_url": "https://resources.research.gov/common/webapi/awardapisearch-v1.htm",
+   "recommended_poll_interval_minutes": 1440,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "PUBLICATION_URL_OFF_OFFICIAL_DOMAIN",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_usgs_earthquakes_api",
+   "name": "USGS 全球实时地震 GeoJSON API",
+   "domain": "数学与基础科学",
+   "country": "US",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "official_website": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "api_documentation_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "recommended_poll_interval_minutes": 15,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_clinicaltrials_api_v2",
+   "name": "ClinicalTrials.gov 现代版 REST API v2",
+   "domain": "生命科学与医疗",
+   "country": "US",
+   "quality_score": 95,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://clinicaltrials.gov/data-api/api",
+   "official_website": "https://clinicaltrials.gov/data-api/api",
+   "api_documentation_url": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_us_openfda_drug_api",
+   "name": "openFDA 药品监管与不良事件 REST API",
+   "domain": "生命科学与医疗",
+   "country": "US",
+   "quality_score": 93,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "API_KEY_OPTIONAL",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://open.fda.gov/apis/drug/",
+   "official_website": "https://open.fda.gov/apis/",
+   "api_documentation_url": "https://open.fda.gov/apis/authentication/",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_cn_nmpa_cde_ind",
+   "name": "NMPA CDE 临床试验默示许可与受理品种信息公开栏",
+   "domain": "生命科学与医疗",
+   "country": "CN",
+   "quality_score": 89,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "HTML_MONITOR"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "CHANNEL_VERIFIED",
+   "publication_url": "https://www.cde.org.cn/main/xxgk/listpage/4b5255eb0a84820cef4ca3e8b6bbe20c",
+   "official_website": "https://www.cde.org.cn/",
+   "api_documentation_url": null,
+   "recommended_poll_interval_minutes": 720,
+   "programmatic_entry": false,
+   "needs_credential": false,
+   "flags": [
+    "NO_STRUCTURED_ENDPOINT_HTML_ONLY",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_biorxiv_medrxiv_api",
+   "name": "bioRxiv & medRxiv 生命科学预印本 API",
+   "domain": "生命科学与医疗",
+   "country": "US",
+   "quality_score": 90,
+   "quality_tier": "S",
+   "source_type": "ORIGINAL_RESEARCH",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://api.biorxiv.org/",
+   "official_website": "https://www.biorxiv.org/",
+   "api_documentation_url": "https://api.biorxiv.org/pubs/help",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_eu_entsoe_transparency_api",
+   "name": "ENTSO-E 欧洲电网透明平台 REST API",
+   "domain": "能源与环境",
+   "country": "EU",
+   "quality_score": 93,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation",
+   "official_website": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation",
+   "api_documentation_url": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation",
+   "recommended_poll_interval_minutes": 60,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL",
+    "PUBLICATION_URL_ON_THIRD_PARTY_PLATFORM",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  },
+  {
+   "source_id": "src_us_eia_api_v2",
+   "name": "美国 EIA 能源开放数据 API v2",
+   "domain": "能源与环境",
+   "country": "US",
+   "quality_score": 94,
+   "quality_tier": "S",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.eia.gov/opendata/",
+   "official_website": "https://www.eia.gov/opendata/",
+   "api_documentation_url": "https://www.eia.gov/opendata/",
+   "recommended_poll_interval_minutes": 180,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_global_climate_trace_api",
+   "name": "Climate TRACE 全球排放追踪 API",
+   "domain": "能源与环境",
+   "country": "US",
+   "quality_score": 82,
+   "quality_tier": "A",
+   "source_type": "INDEPENDENT_ANALYSIS",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "NONE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://climatetrace.org/data",
+   "official_website": "https://climatetrace.org/",
+   "api_documentation_url": "https://api.climatetrace.org/",
+   "recommended_poll_interval_minutes": 4320,
+   "programmatic_entry": true,
+   "needs_credential": false,
+   "flags": [],
+   "verdict": "可直接上线"
+  },
+  {
+   "source_id": "src_us_onet_api_v2",
+   "name": "O*NET 职业信息网络 Web 服务与数据库 (v2.0)",
+   "domain": "职业与教育",
+   "country": "US",
+   "quality_score": 88,
+   "quality_tier": "A",
+   "source_type": "PRIMARY_RECORD",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "API_KEY_FREE",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://www.onetcenter.org/database.html",
+   "official_website": "https://services.onetcenter.org/",
+   "api_documentation_url": "https://services.onetcenter.org/reference/",
+   "recommended_poll_interval_minutes": 10080,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_global_fewsnet_api",
+   "name": "FEWS NET 饥荒早期预警数据仓库 API",
+   "domain": "农业与食品",
+   "country": "US",
+   "quality_score": 86,
+   "quality_tier": "A",
+   "source_type": "ORIGINAL_RESEARCH",
+   "collection_methods": [
+    "REST_API",
+    "OPEN_DATA"
+   ],
+   "authentication": "LOGIN_OPTIONAL",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://help.fews.net/fdw/fews-net-api",
+   "official_website": "https://help.fews.net/fde/v3/about-the-fews-net-data-explorer",
+   "api_documentation_url": "https://help.fews.net/fdw/fews-net-api",
+   "recommended_poll_interval_minutes": 1440,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL"
+   ],
+   "verdict": "需凭据/修正入口后上线"
+  },
+  {
+   "source_id": "src_global_wikimedia_pageviews_api",
+   "name": "Wikimedia REST & Pageviews 公开注意力 API",
+   "domain": "历史与文化",
+   "country": "US",
+   "quality_score": 82,
+   "quality_tier": "A",
+   "source_type": "COMMUNITY_SIGNAL",
+   "collection_methods": [
+    "REST_API"
+   ],
+   "authentication": "USER_AGENT_REQUIRED",
+   "access_cost": "FREE",
+   "verification_status": "DOCS_VERIFIED",
+   "publication_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/getting-started.html",
+   "official_website": "https://www.mediawiki.org/wiki/Wikimedia_REST_API",
+   "api_documentation_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/getting-started.html",
+   "recommended_poll_interval_minutes": 360,
+   "programmatic_entry": true,
+   "needs_credential": true,
+   "flags": [
+    "NEEDS_CREDENTIAL",
+    "PUBLICATION_URL_OFF_OFFICIAL_DOMAIN",
+    "SELF_REFERENTIAL_EVIDENCE"
+   ],
+   "verdict": "需修正 publication_url 或降级"
+  }
+ ]
+}

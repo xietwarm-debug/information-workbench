@@ -1,0 +1,5715 @@
+{
+  "generated_at": "2026-11-29",
+  "policy": {
+    "note": "未通过 L4 不进核心/后台；需凭据/登录/审批只进需配置；robots/DNS/403 进受限；索引聚合不计独立信源；第三方证据强制人工复核",
+    "priority_domains": [
+      "AI与计算技术",
+      "政策与法律",
+      "金融与投资",
+      "经济与商业",
+      "能源与环境"
+    ],
+    "niche_domains": [
+      "历史与文化",
+      "农业与食品",
+      "职业与教育"
+    ]
+  },
+  "classes": {
+    "background": [
+      "src_cn_baidu_qianfan",
+      "src_cn_clic_pmi",
+      "src_eu_cen_cenelec",
+      "src_eu_cordis_opendata",
+      "src_eu_etsi_portal",
+      "src_global_cncf_landscape",
+      "src_global_crossref_api",
+      "src_global_gbif_api",
+      "src_global_ieee_xplore_api",
+      "src_global_imo_gisis",
+      "src_global_inspire_hep_api",
+      "src_global_openalex_api",
+      "src_global_osv_api",
+      "src_global_un_comtrade_api",
+      "src_global_who_don",
+      "src_global_who_ictrp",
+      "src_global_zenodo_api",
+      "src_jp_sakana_blog",
+      "src_uk_aisi_research",
+      "src_uk_deepmind_gemma",
+      "src_us_bis_csl_api",
+      "src_us_cfpb_complaints_api",
+      "src_us_courtlistener_api",
+      "src_us_openai_safety"
+    ],
+    "needs_endpoint": [
+      "src_au_apnic_labs",
+      "src_br_conab_safra",
+      "src_ca_statcan_wds_api",
+      "src_cn_aliyun_bailian_cli",
+      "src_cn_baidu_paddle_releases",
+      "src_cn_deepseek_changelog",
+      "src_cn_deepseek_github",
+      "src_cn_deepseek_pricing",
+      "src_cn_huawei_ascend_cann",
+      "src_cn_mara_price200",
+      "src_cn_nmpa_cde_ind",
+      "src_cn_qwen_code_releases",
+      "src_cn_qwen_github",
+      "src_cn_samr_dprc_recalls",
+      "src_cn_spc_case_library",
+      "src_eu_ai_office",
+      "src_eu_copernicus_cds_api",
+      "src_eu_easa_ads",
+      "src_eu_ecb_sdmx_api",
+      "src_eu_edpb_decisions",
+      "src_eu_efsa_openfoodtox",
+      "src_eu_ema_medicine_data",
+      "src_eu_ema_rss",
+      "src_eu_esco_api",
+      "src_eu_eurlex_cellar",
+      "src_eu_eurostat_sdmx_api",
+      "src_eu_ted_procurement_api",
+      "src_fr_mistral_changelog",
+      "src_global_arxiv_api",
+      "src_global_fao_ffpi",
+      "src_global_fewsnet_api",
+      "src_global_ghsa_api",
+      "src_global_iec_just_published",
+      "src_global_imf_sdmx_api",
+      "src_global_itu_t_recs",
+      "src_global_k8s_keps_releases",
+      "src_global_mcp_spec",
+      "src_global_mitre_attack",
+      "src_global_mitre_cvelistv5",
+      "src_global_python_peps",
+      "src_global_pytorch_releases",
+      "src_global_ripestat_api",
+      "src_global_rust_rfcs",
+      "src_global_semi_standards",
+      "src_global_tc39_proposals",
+      "src_global_unesco_uis_api",
+      "src_global_vllm_releases",
+      "src_global_wto_timeseries_api",
+      "src_hk_censtatd_api",
+      "src_hk_egazette",
+      "src_jp_estat_lfs_api",
+      "src_jp_jaxa_earth_api",
+      "src_jp_jsps_kaken_api",
+      "src_jp_pmda_reviews",
+      "src_kr_fss_dart_api",
+      "src_kr_kisa_krcert",
+      "src_kr_law_openapi",
+      "src_pa_panama_canal_advisories",
+      "src_uk_ukri_gtr_api",
+      "src_us_anthropic_deprecations",
+      "src_us_anthropic_model_cards",
+      "src_us_anthropic_pricing",
+      "src_us_anthropic_release_notes",
+      "src_us_fed_fomc_rss",
+      "src_us_meta_llama_models",
+      "src_us_nih_reporter_api",
+      "src_us_nist_ai_rmf",
+      "src_us_nist_chips_funding",
+      "src_us_noaa_ncei_cdo_api",
+      "src_us_nsf_awards_api",
+      "src_us_onet_api_v2",
+      "src_us_openai_changelog",
+      "src_us_openai_models",
+      "src_us_openai_pricing",
+      "src_us_openfda_device_api",
+      "src_us_regulations_gov_api",
+      "src_us_sam_gov_api",
+      "src_us_treasury_fiscal_api",
+      "src_us_xai_models",
+      "src_us_xai_release_notes"
+    ],
+    "needs_adapter": [
+      "src_au_rba_tables",
+      "src_br_bcb_sgs_api",
+      "src_ca_boc_valet_api",
+      "src_cn_ccgp_procurement",
+      "src_cn_cninfo_filings",
+      "src_cn_cnipa_patents",
+      "src_cn_gov_policy_lib",
+      "src_cn_miit_vehicle_catalog",
+      "src_cn_nbs_data",
+      "src_cn_openi_pcl",
+      "src_cn_samr_antitrust",
+      "src_cn_samr_std_gb",
+      "src_cn_zhipu_pricing",
+      "src_eu_enisa_euvd",
+      "src_eu_europeana_api",
+      "src_global_bis_sdmx_api",
+      "src_global_faostat_api",
+      "src_global_huggingface_hub_api",
+      "src_global_irena_irenastat",
+      "src_global_linux_kernel",
+      "src_global_unhcr_refugee_api",
+      "src_global_uniprot_rest_api",
+      "src_hk_elegislation",
+      "src_hk_hkexnews",
+      "src_hk_hkma_openapi",
+      "src_jp_jaxa_darts",
+      "src_nl_rijksmuseum_api",
+      "src_sg_mas_apis",
+      "src_uk_elexon_bmrs_api",
+      "src_us_biorxiv_medrxiv_api",
+      "src_us_cftc_cot_api",
+      "src_us_cisa_kev",
+      "src_us_clinicaltrials_api_v2",
+      "src_us_congress_api",
+      "src_us_google_gemini_changelog",
+      "src_us_metmuseum_api",
+      "src_us_nist_nvd_api",
+      "src_us_openfda_drug_api",
+      "src_us_openfda_food_enforcement"
+    ],
+    "unavailable": [
+      "src_af_africacdc_briefs",
+      "src_cn_chictr",
+      "src_cn_cnnvd",
+      "src_cn_customs_stats",
+      "src_cn_modelscope_docs",
+      "src_cn_mofcom_opendata",
+      "src_cn_mohrss_occupations",
+      "src_cn_nmpa_cmde",
+      "src_cn_state_council_gazette",
+      "src_eu_ctis_api",
+      "src_eu_ec_competition",
+      "src_eu_esma_registers",
+      "src_eu_rasff_window",
+      "src_eu_safety_gate_rapex",
+      "src_global_3gpp_tta",
+      "src_global_climate_trace_api",
+      "src_global_ilo_ilostat_sdmx",
+      "src_global_w3c_api",
+      "src_global_wb_pip_api",
+      "src_global_who_gho_odata",
+      "src_global_woah_wahis",
+      "src_global_worldbank_indicators_api",
+      "src_jp_boj_timeseries_api",
+      "src_jp_egov_law_api",
+      "src_jp_ndl_search_api",
+      "src_sa_sama_stats",
+      "src_tw_twse_openapi",
+      "src_uk_legislation_api",
+      "src_uk_ons_vacs02_api",
+      "src_us_cpsc_recalls_api",
+      "src_us_nces_ipeds",
+      "src_us_nhtsa_recalls_api",
+      "src_us_pubchem_pug_rest",
+      "src_us_rcsb_pdb_api",
+      "src_us_usgs_earthquakes_api"
+    ],
+    "core": [
+      "src_cn_caict_whitepapers",
+      "src_cn_moj_consultations",
+      "src_eu_have_your_say",
+      "src_eu_sanctions_map",
+      "src_global_ietf_datatracker_api",
+      "src_global_postgresql_releases",
+      "src_global_wipo_patentscope",
+      "src_jp_jpcert_alerts",
+      "src_jp_jvn_ipedia_api",
+      "src_uk_boe_iadb",
+      "src_uk_cma_cases",
+      "src_uk_govuk_consultations",
+      "src_uk_mhra_dsu_atom",
+      "src_us_federal_register_api",
+      "src_us_usgs_minerals",
+      "src_za_sarb_stats"
+    ],
+    "needs_config": [
+      "src_cn_cnvd",
+      "src_eu_esa_copernicus_apis",
+      "src_global_openaq_api_v3",
+      "src_global_wikidata_sparql",
+      "src_global_wikimedia_pageviews_api",
+      "src_kr_bok_ecos_api",
+      "src_kr_kosis_openapi",
+      "src_uk_companies_house_api",
+      "src_us_faa_drs_ads",
+      "src_us_fred_api",
+      "src_us_materials_project_api",
+      "src_us_nara_catalog_api_v2",
+      "src_us_ncbi_eutilities_api",
+      "src_us_smithsonian_openaccess_api",
+      "src_us_uspto_odp_api"
+    ],
+    "restricted": [
+      "src_au_aemo_nem_data",
+      "src_ch_cern_opendata_api",
+      "src_cn_npc_flk",
+      "src_cn_nsfc_kd",
+      "src_cn_pboc_monetary",
+      "src_cn_wenshu_judgments",
+      "src_eu_entsoe_transparency_api",
+      "src_eu_epo_ops_api",
+      "src_global_oecd_employment_sdmx",
+      "src_global_opec_momr",
+      "src_global_osf_api",
+      "src_global_unece_wp29",
+      "src_in_ctri",
+      "src_in_rbi_dbie",
+      "src_jp_egov_public_comment",
+      "src_jp_fsa_edinet_api",
+      "src_sg_sso_statutes",
+      "src_tw_dgbas_stat",
+      "src_uk_fca_register_api",
+      "src_us_bea_api",
+      "src_us_bls_api_v2",
+      "src_us_bls_cpi_release",
+      "src_us_bls_jolts",
+      "src_us_census_data_api",
+      "src_us_eia_api_v2",
+      "src_us_fcc_eas",
+      "src_us_fcc_ecfs_api",
+      "src_us_ftc_cases",
+      "src_us_nasa_ntrs_openapi",
+      "src_us_nhtsa_sgo_ads",
+      "src_us_nrel_dev_api",
+      "src_us_ofac_sanctions",
+      "src_us_scotus_opinions",
+      "src_us_sec_edgar_api",
+      "src_us_usda_nass_quickstats",
+      "src_us_usda_wasde"
+    ],
+    "on_demand": [
+      "src_au_abs_indicator_api",
+      "src_global_stackoverflow_survey",
+      "src_global_unesco_whc_opendata",
+      "src_jp_jacar_archives",
+      "src_uk_tna_discovery_api",
+      "src_us_loc_json_api"
+    ]
+  },
+  "records": {
+    "src_us_openai_safety": {
+      "source_id": "src_us_openai_safety",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=34 dated=0）",
+        "score=4（form=listish, tier=A, domain=AI与计算技术）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://openai.com/safety-alignment/beyond-gmean-squared/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_anthropic_pricing": {
+      "source_id": "src_us_anthropic_pricing",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=57 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_openai_changelog": {
+      "source_id": "src_us_openai_changelog",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://developers.openai.com/api/docs/changelog",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_google_gemini_changelog": {
+      "source_id": "src_us_google_gemini_changelog",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://aistudio.google.com/llms.txt",
+      "observed_format": "csv",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_openai_models": {
+      "source_id": "src_us_openai_models",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://developers.openai.com/api/docs/models",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_anthropic_release_notes": {
+      "source_id": "src_us_anthropic_release_notes",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=2）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://platform.claude.com/docs/zh-CN/release-notes/overview",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_uk_deepmind_gemma": {
+      "source_id": "src_uk_deepmind_gemma",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=42 dated=0）",
+        "score=4（form=listish, tier=B, domain=AI与计算技术）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://deepmind.google/models/gemma/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_openai_pricing": {
+      "source_id": "src_us_openai_pricing",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://developers.openai.com/api/docs/pricing",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_xai_release_notes": {
+      "source_id": "src_us_xai_release_notes",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://docs.x.ai/developers/release-notes",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_anthropic_model_cards": {
+      "source_id": "src_us_anthropic_model_cards",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=25 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://platform.claude.com/docs/en/resources/overview",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_deepseek_changelog": {
+      "source_id": "src_cn_deepseek_changelog",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=24 dated=2）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://api-docs.deepseek.com/updates/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_xai_models": {
+      "source_id": "src_us_xai_models",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://docs.x.ai/developers/models",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_meta_llama_models": {
+      "source_id": "src_us_meta_llama_models",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/meta-llama/llama-models/releases.atom"
+      ],
+      "endpoint": "https://github.com/meta-llama/llama-models",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_anthropic_deprecations": {
+      "source_id": "src_us_anthropic_deprecations",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=38 dated=1）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_mcp_spec": {
+      "source_id": "src_global_mcp_spec",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/modelcontextprotocol/servers/releases.atom"
+      ],
+      "endpoint": "https://github.com/modelcontextprotocol/servers",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_zhipu_pricing": {
+      "source_id": "src_cn_zhipu_pricing",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://open.bigmodel.cn/pricing",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_deepseek_pricing": {
+      "source_id": "src_cn_deepseek_pricing",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=33 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_aliyun_bailian_cli": {
+      "source_id": "src_cn_aliyun_bailian_cli",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=12 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://help.aliyun.com/zh/model-studio/cli/changelog",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_baidu_qianfan": {
+      "source_id": "src_cn_baidu_qianfan",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=12 dated=0）",
+        "score=4（form=listish, tier=B, domain=AI与计算技术）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://cloud.baidu.com/product/qianfan.html",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_modelscope_docs": {
+      "source_id": "src_cn_modelscope_docs",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.modelscope.cn/docs",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_huawei_ascend_cann": {
+      "source_id": "src_cn_huawei_ascend_cann",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=13 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.hiascend.com/cann",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_openi_pcl": {
+      "source_id": "src_cn_openi_pcl",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://openi.pcl.ac.cn/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_deepseek_github": {
+      "source_id": "src_cn_deepseek_github",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/deepseek-ai/releases.atom"
+      ],
+      "endpoint": "https://github.com/deepseek-ai",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_qwen_github": {
+      "source_id": "src_cn_qwen_github",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/QwenLM/releases.atom"
+      ],
+      "endpoint": "https://github.com/QwenLM",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_fr_mistral_changelog": {
+      "source_id": "src_fr_mistral_changelog",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=31）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://docs.mistral.ai/resources/changelogs",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_qwen_code_releases": {
+      "source_id": "src_cn_qwen_code_releases",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/QwenLM/qwen-code/releases/releases.atom"
+      ],
+      "endpoint": "https://github.com/QwenLM/qwen-code/releases",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_caict_whitepapers": {
+      "source_id": "src_cn_caict_whitepapers",
+      "class": "core",
+      "reasons": [
+        "score=5（form=strong, tier=B, domain=AI与计算技术）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.caict.ac.cn/kxyj/qwfb/bps/202107/P020210709319866413974.pdf",
+      "observed_format": "pdf",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_uk_aisi_research": {
+      "source_id": "src_uk_aisi_research",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=3（form=listish, tier=B, domain=AI与计算技术）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://www.aisi.gov.uk/blog",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ai_office": {
+      "source_id": "src_eu_ai_office",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_baidu_paddle_releases": {
+      "source_id": "src_cn_baidu_paddle_releases",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/PaddlePaddle/Paddle/releases/releases.atom"
+      ],
+      "endpoint": "https://github.com/PaddlePaddle/Paddle/releases",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_sakana_blog": {
+      "source_id": "src_jp_sakana_blog",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=3（form=listish, tier=B, domain=AI与计算技术）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://sakana.ai/blog/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_cisa_kev": {
+      "source_id": "src_us_cisa_kev",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "observed_format": "json",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_jp_jpcert_alerts": {
+      "source_id": "src_jp_jpcert_alerts",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=22 dated=0）",
+        "score=5（form=listish, tier=A, domain=AI与计算技术）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.jpcert.or.jp/english/at/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_osv_api": {
+      "source_id": "src_global_osv_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://google.github.io/osv.dev/api/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_kr_kisa_krcert": {
+      "source_id": "src_kr_kisa_krcert",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=38 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.boho.or.kr/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_nist_nvd_api": {
+      "source_id": "src_us_nist_nvd_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "observed_format": "json",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_nist_ai_rmf": {
+      "source_id": "src_us_nist_ai_rmf",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.nist.gov/itl/ai-risk-management-framework/ai-risk-management-framework-resources",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_cnnvd": {
+      "source_id": "src_cn_cnnvd",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.cnnvd.org.cn/home/dataDownLoad",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_mitre_attack": {
+      "source_id": "src_global_mitre_attack",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://github.com/mitre-attack/attack-stix-data",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_enisa_euvd": {
+      "source_id": "src_eu_enisa_euvd",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://euvd.enisa.europa.eu/apidoc",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_python_peps": {
+      "source_id": "src_global_python_peps",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://peps.python.org/api/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_ghsa_api": {
+      "source_id": "src_global_ghsa_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/advisories/releases.atom"
+      ],
+      "endpoint": "https://github.com/advisories",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "TOKEN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_jvn_ipedia_api": {
+      "source_id": "src_jp_jvn_ipedia_api",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=6（form=listish, tier=S, domain=AI与计算技术）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://jvndb.jvn.jp/ja/feed/",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_linux_kernel": {
+      "source_id": "src_global_linux_kernel",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.kernel.org/releases.json",
+      "observed_format": "json",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_cnvd": {
+      "source_id": "src_cn_cnvd",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：LOGIN_REQUIRED"
+      ],
+      "endpoint": "https://www.cnvd.org.cn/flaw/list",
+      "observed_format": null,
+      "domain": "AI与计算技术",
+      "quality_tier": "C",
+      "authentication": "LOGIN_REQUIRED",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_mitre_cvelistv5": {
+      "source_id": "src_global_mitre_cvelistv5",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/CVEProject/cvelistv5/releases.atom"
+      ],
+      "endpoint": "https://github.com/CVEProject/cvelistv5",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_postgresql_releases": {
+      "source_id": "src_global_postgresql_releases",
+      "class": "core",
+      "reasons": [
+        "score=8（form=strong, tier=S, domain=AI与计算技术）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.postgresql.org/versions.rss",
+      "observed_format": "rss",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_huggingface_hub_api": {
+      "source_id": "src_global_huggingface_hub_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://huggingface.co/api/models",
+      "observed_format": "json",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "TOKEN_OPTIONAL",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_rust_rfcs": {
+      "source_id": "src_global_rust_rfcs",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/rust-lang/rfcs/releases.atom"
+      ],
+      "endpoint": "https://github.com/rust-lang/rfcs",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_w3c_api": {
+      "source_id": "src_global_w3c_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://api.w3.org",
+      "observed_format": null,
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_nbs_data": {
+      "source_id": "src_cn_nbs_data",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://data.stats.gov.cn/",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_tc39_proposals": {
+      "source_id": "src_global_tc39_proposals",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/tc39/proposals/releases.atom"
+      ],
+      "endpoint": "https://github.com/tc39/proposals",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_customs_stats": {
+      "source_id": "src_cn_customs_stats",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "http://stats.customs.gov.cn/",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_clic_pmi": {
+      "source_id": "src_cn_clic_pmi",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=10 dated=0）",
+        "score=4（form=listish, tier=A, domain=经济与商业）",
+        "中等：后台监控"
+      ],
+      "endpoint": "http://www.clic.org.cn/data_list.html?code=pmi",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_k8s_keps_releases": {
+      "source_id": "src_global_k8s_keps_releases",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/kubernetes/kubernetes/releases/releases.atom"
+      ],
+      "endpoint": "https://github.com/kubernetes/kubernetes/releases",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_ccgp_procurement": {
+      "source_id": "src_cn_ccgp_procurement",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://search.ccgp.gov.cn/",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "C",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_pytorch_releases": {
+      "source_id": "src_global_pytorch_releases",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/pytorch/pytorch/releases/releases.atom"
+      ],
+      "endpoint": "https://github.com/pytorch/pytorch/releases",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_mofcom_opendata": {
+      "source_id": "src_cn_mofcom_opendata",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://opendata.mofcom.gov.cn/front/data",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_hk_censtatd_api": {
+      "source_id": "src_hk_censtatd_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.censtatd.gov.hk/en/API.html",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_fred_api": {
+      "source_id": "src_us_fred_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_tw_dgbas_stat": {
+      "source_id": "src_tw_dgbas_stat",
+      "class": "restricted",
+      "reasons": [
+        "DNS 解析失败"
+      ],
+      "endpoint": "https://www.stat.gov.tw/cl.aspx?n=3442",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_vllm_releases": {
+      "source_id": "src_global_vllm_releases",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "GitHub 页面不是发布流，建议端点：https://github.com/vllm-project/vllm/releases/releases.atom"
+      ],
+      "endpoint": "https://github.com/vllm-project/vllm/releases",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_bls_cpi_release": {
+      "source_id": "src_us_bls_cpi_release",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.bls.gov/news.release/cpi.nr0.htm",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_bea_api": {
+      "source_id": "src_us_bea_api",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://apps.bea.gov/api/data",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_bls_api_v2": {
+      "source_id": "src_us_bls_api_v2",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "observed_format": null,
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_worldbank_indicators_api": {
+      "source_id": "src_global_worldbank_indicators_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://api.worldbank.org/v2/indicator",
+      "observed_format": "xml_other",
+      "domain": "经济与商业",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_eurostat_sdmx_api": {
+      "source_id": "src_eu_eurostat_sdmx_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_sec_edgar_api": {
+      "source_id": "src_us_sec_edgar_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "USER_AGENT_REQUIRED",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_cncf_landscape": {
+      "source_id": "src_global_cncf_landscape",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://github.com/cncf/landscape",
+      "observed_format": "html",
+      "domain": "AI与计算技术",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ted_procurement_api": {
+      "source_id": "src_eu_ted_procurement_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=37 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://docs.ted.europa.eu/api/latest/search.html",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_treasury_fiscal_api": {
+      "source_id": "src_us_treasury_fiscal_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://fiscaldata.treasury.gov/api-documentation/",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_un_comtrade_api": {
+      "source_id": "src_global_un_comtrade_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://comtrade.un.org/en/api-docs",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "B",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_pboc_monetary": {
+      "source_id": "src_cn_pboc_monetary",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "http://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/2926066/index.html",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_cninfo_filings": {
+      "source_id": "src_cn_cninfo_filings",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://webapi.cninfo.com.cn/",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "API_KEY_PAID_OR_FREE_TIER",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_hk_hkma_openapi": {
+      "source_id": "src_hk_hkma_openapi",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.hkma.gov.hk/public/bank-svf-info/register-ais-lros?lang=en",
+      "observed_format": "json",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_cftc_cot_api": {
+      "source_id": "src_us_cftc_cot_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://publicreporting.cftc.gov/resource/jun7-fc8e.json",
+      "observed_format": "json",
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "TOKEN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_fed_fomc_rss": {
+      "source_id": "src_us_fed_fomc_rss",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.federalreserve.gov/feeds/feeds.htm",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_sam_gov_api": {
+      "source_id": "src_us_sam_gov_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=7 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://open.gsa.gov/api/get-opportunities-public-api/",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_hk_hkexnews": {
+      "source_id": "src_hk_hkexnews",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www1.hkexnews.hk/listedco/listconews/index/lci.html?lang=zh",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_wto_timeseries_api": {
+      "source_id": "src_global_wto_timeseries_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=5 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://apiportal.wto.org/apis",
+      "observed_format": "html",
+      "domain": "经济与商业",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_esma_registers": {
+      "source_id": "src_eu_esma_registers",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://registers.esma.europa.eu/solr/esma_registers_coder58/select",
+      "observed_format": "json",
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_fca_register_api": {
+      "source_id": "src_uk_fca_register_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://register.fca.org.uk/Developer/s/",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_jp_boj_timeseries_api": {
+      "source_id": "src_jp_boj_timeseries_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ecb_sdmx_api": {
+      "source_id": "src_eu_ecb_sdmx_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=44 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://data.ecb.europa.eu/help/api/data",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_uk_companies_house_api": {
+      "source_id": "src_uk_companies_house_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://api.company-information.service.gov.uk/search/companies",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_boe_iadb": {
+      "source_id": "src_uk_boe_iadb",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=29 dated=0）",
+        "score=6（form=listish, tier=S, domain=金融与投资）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_kr_bok_ecos_api": {
+      "source_id": "src_kr_bok_ecos_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://ecos.bok.or.kr/api/",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_jp_fsa_edinet_api": {
+      "source_id": "src_jp_fsa_edinet_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://disclosure2.edinet-fsa.go.jp/week0010.aspx",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_ca_boc_valet_api": {
+      "source_id": "src_ca_boc_valet_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.bankofcanada.ca/valet/observations/group/FX_RATES_DAILY",
+      "observed_format": "json",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_in_rbi_dbie": {
+      "source_id": "src_in_rbi_dbie",
+      "class": "restricted",
+      "reasons": [
+        "DNS 解析失败"
+      ],
+      "endpoint": "https://data.rbi.org.in/DBIE/#/dbie/home",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_au_rba_tables": {
+      "source_id": "src_au_rba_tables",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.rba.gov.au/statistics/tables/xls/f07hist.xlsx",
+      "observed_format": "binary",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_sg_mas_apis": {
+      "source_id": "src_sg_mas_apis",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://eservices.mas.gov.sg/apimg-portal/api-catalog",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_br_bcb_sgs_api": {
+      "source_id": "src_br_bcb_sgs_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados/ultimos/10?formato=json",
+      "observed_format": "json",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_kr_fss_dart_api": {
+      "source_id": "src_kr_fss_dart_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=1 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://opendart.fss.or.kr/api/fnlttSinglAcntAll.json",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_gov_policy_lib": {
+      "source_id": "src_cn_gov_policy_lib",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.gov.cn/zhengce/zhengceku/2019-06/28/content_5404170.htm",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_state_council_gazette": {
+      "source_id": "src_cn_state_council_gazette",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "http://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/currentissue.htm",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_npc_flk": {
+      "source_id": "src_cn_npc_flk",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://flk.npc.gov.cn/",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_moj_consultations": {
+      "source_id": "src_cn_moj_consultations",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=47 dated=12）",
+        "score=5（form=listish, tier=A, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.moj.gov.cn/lfyjzj/lflfyjzj/",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_imf_sdmx_api": {
+      "source_id": "src_global_imf_sdmx_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=3 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://data.imf.org/en/Resource-Pages/IMF-API",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_za_sarb_stats": {
+      "source_id": "src_za_sarb_stats",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=5（form=listish, tier=A, domain=金融与投资）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_spc_case_library": {
+      "source_id": "src_cn_spc_case_library",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=12 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://eastlawlibrary.court.gov.cn/court-digital-library-search/page/case/case.html",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_hk_elegislation": {
+      "source_id": "src_hk_elegislation",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.elegislation.gov.hk/gazette",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_wenshu_judgments": {
+      "source_id": "src_cn_wenshu_judgments",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://wenshu.court.gov.cn/",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "C",
+      "authentication": "LOGIN_REQUIRED",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_bis_sdmx_api": {
+      "source_id": "src_global_bis_sdmx_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://stats.bis.org/api-doc/v2/",
+      "observed_format": "html",
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_samr_antitrust": {
+      "source_id": "src_cn_samr_antitrust",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://jyzjz.samr.gov.cn/",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_cnipa_patents": {
+      "source_id": "src_cn_cnipa_patents",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://ggfw.cnipa.gov.cn/",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "LOGIN_REQUIRED",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_sa_sama_stats": {
+      "source_id": "src_sa_sama_stats",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "http://sama.gov.sa/en-US/Statistics/Pages/MonthlyStatistics.aspx",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_hk_egazette": {
+      "source_id": "src_hk_egazette",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=7 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://egazette.gld.gov.hk/zh/search-gazette",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_federal_register_api": {
+      "source_id": "src_us_federal_register_api",
+      "class": "core",
+      "reasons": [
+        "score=8（form=strong, tier=S, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.federalregister.gov/api/v1/documents.json",
+      "observed_format": "json",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_scotus_opinions": {
+      "source_id": "src_us_scotus_opinions",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.supremecourt.gov/opinions/opinions.aspx",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_ofac_sanctions": {
+      "source_id": "src_us_ofac_sanctions",
+      "class": "restricted",
+      "reasons": [
+        "DNS 解析失败"
+      ],
+      "endpoint": "https://sanctionslist.ofac.treasury.gov/Home/SdnList",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_courtlistener_api": {
+      "source_id": "src_us_courtlistener_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://www.courtlistener.com/help/api/rest/",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "B",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_uspto_odp_api": {
+      "source_id": "src_us_uspto_odp_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://data.uspto.gov/apis/bulk-data/search",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_regulations_gov_api": {
+      "source_id": "src_us_regulations_gov_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://open.gsa.gov/api/regulationsgov/",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_ftc_cases": {
+      "source_id": "src_us_ftc_cases",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_congress_api": {
+      "source_id": "src_us_congress_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.congress.gov/",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ec_competition": {
+      "source_id": "src_eu_ec_competition",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://competition-cases.ec.europa.eu/search?caseInstrument=InstrumentDMA&sortField=caseLastDecisionDate&sortOrder=DESC",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_bis_csl_api": {
+      "source_id": "src_us_bis_csl_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=6 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://developer.trade.gov/apis",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "B",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_uk_legislation_api": {
+      "source_id": "src_uk_legislation_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.legislation.gov.uk/developer/formats",
+      "observed_format": "empty",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_have_your_say": {
+      "source_id": "src_eu_have_your_say",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=25 dated=0）",
+        "score=5（form=listish, tier=A, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://have-your-say.ec.europa.eu/index_en",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_edpb_decisions": {
+      "source_id": "src_eu_edpb_decisions",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=47 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.edpb.europa.eu/news/interplay-between-the-dsa-and-the-gdpr-edpb-adopts-guidelines_en",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_egov_law_api": {
+      "source_id": "src_jp_egov_law_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://laws.e-gov.go.jp/api/2/swagger-ui",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_jp_egov_public_comment": {
+      "source_id": "src_jp_egov_public_comment",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://public-comment.e-gov.go.jp/contents/help/guide/rss.html",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_eurlex_cellar": {
+      "source_id": "src_eu_eurlex_cellar",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=27 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://op.europa.eu/en/advanced-sparql-query-editor",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_kr_law_openapi": {
+      "source_id": "src_kr_law_openapi",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=25 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://open.law.go.kr/LSO/openApi/guideResult.do",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_uk_cma_cases": {
+      "source_id": "src_uk_cma_cases",
+      "class": "core",
+      "reasons": [
+        "score=8（form=strong, tier=S, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.gov.uk/cma-cases.atom",
+      "observed_format": "atom",
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_sanctions_map": {
+      "source_id": "src_eu_sanctions_map",
+      "class": "core",
+      "reasons": [
+        "score=7（form=strong, tier=A, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.sanctionsmap.eu/api/v1/pdf/regime?id%5B%5D=26&include%5B%5D=lists&lang=en",
+      "observed_format": "pdf",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_epo_ops_api": {
+      "source_id": "src_eu_epo_ops_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://ops.epo.org/3.2/rest-services",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "OAUTH2_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_sg_sso_statutes": {
+      "source_id": "src_sg_sso_statutes",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://sso.agc.gov.sg/Help/SSO-Guide/Article/29/RSS-Feeds",
+      "observed_format": null,
+      "domain": "政策与法律",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_safety_gate_rapex": {
+      "source_id": "src_eu_safety_gate_rapex",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://data.europa.eu/data/datasets/rapex-rapid-alert-system-non-food?locale=en",
+      "observed_format": "html",
+      "domain": "社会与人口",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_tw_twse_openapi": {
+      "source_id": "src_tw_twse_openapi",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://openapi.twse.com.tw/v1/swagger.json",
+      "observed_format": null,
+      "domain": "金融与投资",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_cpsc_recalls_api": {
+      "source_id": "src_us_cpsc_recalls_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.saferproducts.gov/RestWebServices/Recall?",
+      "observed_format": "xml_other",
+      "domain": "社会与人口",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_wipo_patentscope": {
+      "source_id": "src_global_wipo_patentscope",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=5（form=listish, tier=A, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.wipo.int/en/web/patentscope/data/index",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_cfpb_complaints_api": {
+      "source_id": "src_us_cfpb_complaints_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=3（form=listish, tier=A, domain=社会与人口）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api",
+      "observed_format": "html",
+      "domain": "社会与人口",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_samr_dprc_recalls": {
+      "source_id": "src_cn_samr_dprc_recalls",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=6 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.samrdprc.org.cn/xfpzh/",
+      "observed_format": "html",
+      "domain": "社会与人口",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_unhcr_refugee_api": {
+      "source_id": "src_global_unhcr_refugee_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.unhcr.org/population/v1/demographics/",
+      "observed_format": "json",
+      "domain": "社会与人口",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_wb_pip_api": {
+      "source_id": "src_global_wb_pip_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://pip.worldbank.org/api",
+      "observed_format": "html",
+      "domain": "社会与人口",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_govuk_consultations": {
+      "source_id": "src_uk_govuk_consultations",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=5（form=listish, tier=A, domain=政策与法律）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.gov.uk/government/publications?keywords=&publication_filter_option=consultations&topics",
+      "observed_format": "html",
+      "domain": "政策与法律",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_census_data_api": {
+      "source_id": "src_us_census_data_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://api.census.gov/data.html",
+      "observed_format": null,
+      "domain": "社会与人口",
+      "quality_tier": "A",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_samr_std_gb": {
+      "source_id": "src_cn_samr_std_gb",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://std.samr.gov.cn/noc/nocGB",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_iec_just_published": {
+      "source_id": "src_global_iec_just_published",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=37 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://webstore.iec.ch/en/just-published/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_itu_t_recs": {
+      "source_id": "src_global_itu_t_recs",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=30 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.itu.int/ITU-T/recommendations/search.aspx",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_ieee_xplore_api": {
+      "source_id": "src_global_ieee_xplore_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=9 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://developer.ieee.org/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "B",
+      "authentication": "API_KEY_APPROVAL",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_ietf_datatracker_api": {
+      "source_id": "src_global_ietf_datatracker_api",
+      "class": "core",
+      "reasons": [
+        "score=7（form=strong, tier=S, domain=工程与制造）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://datatracker.ietf.org/api/v1/doc/document/",
+      "observed_format": "json",
+      "domain": "工程与制造",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_nasa_ntrs_openapi": {
+      "source_id": "src_us_nasa_ntrs_openapi",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://ntrs.nasa.gov/api/openapi/",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_cen_cenelec": {
+      "source_id": "src_eu_cen_cenelec",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=45 dated=6）",
+        "score=4（form=listish, tier=A, domain=工程与制造）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://www.cencenelec.eu/resultsearch/?q=standard&p=6&o=",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_nist_chips_funding": {
+      "source_id": "src_us_nist_chips_funding",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.nist.gov/chips/chips-rd-funding-opportunities",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_nhtsa_sgo_ads": {
+      "source_id": "src_us_nhtsa_sgo_ads",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_nhtsa_recalls_api": {
+      "source_id": "src_us_nhtsa_recalls_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {}
+    },
+    "src_eu_etsi_portal": {
+      "source_id": "src_eu_etsi_portal",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=4（form=listish, tier=A, domain=工程与制造）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://www.etsi.org/standards/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_unece_wp29": {
+      "source_id": "src_global_unece_wp29",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://unece.org/trans/main/wp29/wp29regs",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_faa_drs_ads": {
+      "source_id": "src_us_faa_drs_ads",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：LOGIN_OPTIONAL"
+      ],
+      "endpoint": "https://drs.faa.gov/search",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_fcc_eas": {
+      "source_id": "src_us_fcc_eas",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.fcc.gov/oet/ea/fccid",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_miit_vehicle_catalog": {
+      "source_id": "src_cn_miit_vehicle_catalog",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://service.miit-eidc.org.cn/miitxxgk/gonggao_xxgk/index_ggcp.html",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_3gpp_tta": {
+      "source_id": "src_global_3gpp_tta",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://3gpp.tta.or.kr/about/specification",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_fcc_ecfs_api": {
+      "source_id": "src_us_fcc_ecfs_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://publicapi.fcc.gov/ecfs/",
+      "observed_format": null,
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_ripestat_api": {
+      "source_id": "src_global_ripestat_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://stat.ripe.net/docs/data-api/api-endpoints/routing-status",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_esa_copernicus_apis": {
+      "source_id": "src_eu_esa_copernicus_apis",
+      "class": "needs_config",
+      "reasons": [
+        "需要凭据/审批/计费：OAUTH2_FREE"
+      ],
+      "endpoint": "https://dataspace.copernicus.eu/analyse/apis/catalogue-apis",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "S",
+      "authentication": "OAUTH2_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_pa_panama_canal_advisories": {
+      "source_id": "src_pa_panama_canal_advisories",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://pancanal.com/en/maritime-services/advisory-to-shipping/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_imo_gisis": {
+      "source_id": "src_global_imo_gisis",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=36 dated=0）",
+        "score=4（form=listish, tier=A, domain=工程与制造）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://gisis.imo.org/public/default.aspx/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_jaxa_darts": {
+      "source_id": "src_jp_jaxa_darts",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://darts.isas.jaxa.jp/app/catalog/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_jp_jaxa_earth_api": {
+      "source_id": "src_jp_jaxa_earth_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=15 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://data.earth.jaxa.jp/api/python/v0.1.6/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_easa_ads": {
+      "source_id": "src_eu_easa_ads",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=52 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://ad.easa.europa.eu/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_openalex_api": {
+      "source_id": "src_global_openalex_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://help.openalex.org/api/",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "B",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_arxiv_api": {
+      "source_id": "src_global_arxiv_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://info.arxiv.org/help/api/user-manual.html",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_osf_api": {
+      "source_id": "src_global_osf_api",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://api.osf.io/v2",
+      "observed_format": null,
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "TOKEN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_crossref_api": {
+      "source_id": "src_global_crossref_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_zenodo_api": {
+      "source_id": "src_global_zenodo_api",
+      "class": "background",
+      "reasons": [
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://zenodo.org/api/records/",
+      "observed_format": "json",
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "TOKEN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_cordis_opendata": {
+      "source_id": "src_eu_cordis_opendata",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=24 dated=0）",
+        "score=4（form=listish, tier=A, domain=数学与基础科学）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://cordis.europa.eu/about/sparql",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_nsfc_kd": {
+      "source_id": "src_cn_nsfc_kd",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://kd.nsfc.cn/fundingProjectInit",
+      "observed_format": null,
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_nsf_awards_api": {
+      "source_id": "src_us_nsf_awards_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=1 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://resources.research.gov/common/webapi/awardapisearch-v1.htm",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_uk_ukri_gtr_api": {
+      "source_id": "src_uk_ukri_gtr_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=7 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://gtr.gtr.ukri.org/",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_jsps_kaken_api": {
+      "source_id": "src_jp_jsps_kaken_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://support.nii.ac.jp/en/kaken/api/api_outline",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_pubchem_pug_rest": {
+      "source_id": "src_us_pubchem_pug_rest",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+      "observed_format": null,
+      "domain": "数学与基础科学",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_nih_reporter_api": {
+      "source_id": "src_us_nih_reporter_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=3 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://api.reporter.nih.gov/",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_ch_cern_opendata_api": {
+      "source_id": "src_ch_cern_opendata_api",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://opendata.cern.ch/api/records/",
+      "observed_format": null,
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_materials_project_api": {
+      "source_id": "src_us_materials_project_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://api.materialsproject.org/docs",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_clinicaltrials_api_v2": {
+      "source_id": "src_us_clinicaltrials_api_v2",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ctis_api": {
+      "source_id": "src_eu_ctis_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://euclinicaltrials.eu/ctis-public-api",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_usgs_earthquakes_api": {
+      "source_id": "src_us_usgs_earthquakes_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "observed_format": "xml_other",
+      "domain": "数学与基础科学",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_cn_chictr": {
+      "source_id": "src_cn_chictr",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.chictr.org.cn/searchprojEN.html",
+      "observed_format": null,
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_semi_standards": {
+      "source_id": "src_global_semi_standards",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=31 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://store-us.semi.org/collections/standards/lang-english",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "C",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_who_ictrp": {
+      "source_id": "src_global_who_ictrp",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://www.who.int/tools/clinical-trials-registry-platform/the-ictrp-search-portal/ictrp-search-portal-web-service",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "B",
+      "authentication": "APPROVAL_REQUIRED",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_in_ctri": {
+      "source_id": "src_in_ctri",
+      "class": "restricted",
+      "reasons": [
+        "DNS 解析失败"
+      ],
+      "endpoint": "https://ctri.nic.in/Clinicaltrials/login.php",
+      "observed_format": null,
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_openfda_drug_api": {
+      "source_id": "src_us_openfda_drug_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.fda.gov/drug/label.json",
+      "observed_format": "json",
+      "domain": "生命科学与医疗",
+      "quality_tier": "S",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_noaa_ncei_cdo_api": {
+      "source_id": "src_us_noaa_ncei_cdo_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=8 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.ncdc.noaa.gov/cdo-web/",
+      "observed_format": "html",
+      "domain": "数学与基础科学",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_nmpa_cde_ind": {
+      "source_id": "src_cn_nmpa_cde_ind",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=2 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.cde.org.cn/main/xxgk/listpage/4b5255eb0a84820cef4ca3e8b6bbe20c",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_nmpa_cmde": {
+      "source_id": "src_cn_nmpa_cmde",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.cmde.org.cn/xwdt/shpbg/index.html",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_openfda_device_api": {
+      "source_id": "src_us_openfda_device_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=3 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://open.fda.gov/apis/device/enforcement/",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "S",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ema_rss": {
+      "source_id": "src_eu_ema_rss",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.ema.europa.eu/en/news-events/rss-feeds",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_ncbi_eutilities_api": {
+      "source_id": "src_us_ncbi_eutilities_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_OPTIONAL"
+      ],
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "observed_format": null,
+      "domain": "生命科学与医疗",
+      "quality_tier": "B",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_mhra_dsu_atom": {
+      "source_id": "src_uk_mhra_dsu_atom",
+      "class": "core",
+      "reasons": [
+        "score=6（form=strong, tier=A, domain=生命科学与医疗）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://www.gov.uk/drug-safety-update.atom",
+      "observed_format": "atom",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_ema_medicine_data": {
+      "source_id": "src_eu_ema_medicine_data",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_rcsb_pdb_api": {
+      "source_id": "src_us_rcsb_pdb_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://data.rcsb.org/redoc/index.html",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_jp_pmda_reviews": {
+      "source_id": "src_jp_pmda_reviews",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.pmda.go.jp/english/review-services/reviews/approved-information/drugs/0001.html",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_uniprot_rest_api": {
+      "source_id": "src_global_uniprot_rest_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.uniprot.org/api-documentation/uniprotkb",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_biorxiv_medrxiv_api": {
+      "source_id": "src_us_biorxiv_medrxiv_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.biorxiv.org/details/biorxiv/",
+      "observed_format": "json",
+      "domain": "生命科学与医疗",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_au_apnic_labs": {
+      "source_id": "src_au_apnic_labs",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=2 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://labs.apnic.net/measurements/",
+      "observed_format": "html",
+      "domain": "工程与制造",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_who_don": {
+      "source_id": "src_global_who_don",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=4（form=listish, tier=A, domain=生命科学与医疗）",
+        "中等：后台监控"
+      ],
+      "endpoint": "https://www.who.int/emergencies/disease-outbreak-news",
+      "observed_format": "html",
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_inspire_hep_api": {
+      "source_id": "src_global_inspire_hep_api",
+      "class": "background",
+      "reasons": [
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://github.com/inspirehep/rest-api-doc/releases.atom",
+      "observed_format": "atom",
+      "domain": "数学与基础科学",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_who_gho_odata": {
+      "source_id": "src_global_who_gho_odata",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://ghoapi.azureedge.net/api",
+      "observed_format": null,
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_af_africacdc_briefs": {
+      "source_id": "src_af_africacdc_briefs",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://africacdc.org/news-type/weekly-briefs/",
+      "observed_format": null,
+      "domain": "生命科学与医疗",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_nrel_dev_api": {
+      "source_id": "src_us_nrel_dev_api",
+      "class": "restricted",
+      "reasons": [
+        "DNS 解析失败"
+      ],
+      "endpoint": "https://developer.nrel.gov/api/",
+      "observed_format": null,
+      "domain": "能源与环境",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_elexon_bmrs_api": {
+      "source_id": "src_uk_elexon_bmrs_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://bmrs.elexon.co.uk/api-documentation/introduction",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_au_aemo_nem_data": {
+      "source_id": "src_au_aemo_nem_data",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-data-nemweb",
+      "observed_format": null,
+      "domain": "能源与环境",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_entsoe_transparency_api": {
+      "source_id": "src_eu_entsoe_transparency_api",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation",
+      "observed_format": null,
+      "domain": "能源与环境",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_opec_momr": {
+      "source_id": "src_global_opec_momr",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.opec.org/monthly-oil-market-report.html",
+      "observed_format": null,
+      "domain": "能源与环境",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_irena_irenastat": {
+      "source_id": "src_global_irena_irenastat",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://pxweb.irena.org/pxweb/en/IRENASTAT/",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_openaq_api_v3": {
+      "source_id": "src_global_openaq_api_v3",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://api.openaq.org/docs",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "B",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_eia_api_v2": {
+      "source_id": "src_us_eia_api_v2",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://api.eia.gov/v2",
+      "observed_format": null,
+      "domain": "能源与环境",
+      "quality_tier": "S",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_usgs_minerals": {
+      "source_id": "src_us_usgs_minerals",
+      "class": "core",
+      "reasons": [
+        "HTTP 形态=listish（links=14 dated=0）",
+        "score=5（form=listish, tier=A, domain=能源与环境）",
+        "高价值 + 可采性达标"
+      ],
+      "endpoint": "https://pubs.usgs.gov/publication/mcs2026",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_mohrss_occupations": {
+      "source_id": "src_cn_mohrss_occupations",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjgb/",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_bls_jolts": {
+      "source_id": "src_us_bls_jolts",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.bls.gov/jlt/data.htm",
+      "observed_format": null,
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_onet_api_v2": {
+      "source_id": "src_us_onet_api_v2",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://services.onetcenter.org/reference/",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_esco_api": {
+      "source_id": "src_eu_esco_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=48 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://esco.ec.europa.eu/en/use-esco/use-esco-services-api/esco-web-service-api",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_gbif_api": {
+      "source_id": "src_global_gbif_api",
+      "class": "background",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "索引/聚合（不计入独立信源）"
+      ],
+      "endpoint": "https://techdocs.gbif.org/en/openapi/",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "B",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_oecd_employment_sdmx": {
+      "source_id": "src_global_oecd_employment_sdmx",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "observed_format": null,
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_ons_vacs02_api": {
+      "source_id": "src_uk_ons_vacs02_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://api.beta.ons.gov.uk/v1",
+      "observed_format": "json",
+      "domain": "职业与教育",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_ilo_ilostat_sdmx": {
+      "source_id": "src_global_ilo_ilostat_sdmx",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://sdmx.ilo.org/",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_au_abs_indicator_api": {
+      "source_id": "src_au_abs_indicator_api",
+      "class": "on_demand",
+      "reasons": [
+        "HTTP 形态=listish（links=32 dated=0）",
+        "score=5（form=listish, tier=S, domain=职业与教育）",
+        "专题性领域"
+      ],
+      "endpoint": "https://www.abs.gov.au/statistics/application-programming-interfaces-apis/indicator-api",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_climate_trace_api": {
+      "source_id": "src_global_climate_trace_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://api.climatetrace.org/",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_copernicus_cds_api": {
+      "source_id": "src_eu_copernicus_cds_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=10 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://cds.climate.copernicus.eu/datasets/sis-ecde-climate-indicators",
+      "observed_format": "html",
+      "domain": "能源与环境",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_estat_lfs_api": {
+      "source_id": "src_jp_estat_lfs_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://dashboard.e-stat.go.jp/en/static/api",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_unesco_uis_api": {
+      "source_id": "src_global_unesco_uis_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=9 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://databrowser.uis.unesco.org/resources",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_ca_statcan_wds_api": {
+      "source_id": "src_ca_statcan_wds_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=11 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://open.canada.ca/data/en/dataset/05c7f8e7-9885-434a-99a2-68d253cb6401",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_stackoverflow_survey": {
+      "source_id": "src_global_stackoverflow_survey",
+      "class": "on_demand",
+      "reasons": [
+        "HTTP 形态=listish（links=32 dated=0）",
+        "score=3（form=listish, tier=A, domain=职业与教育）",
+        "专题性领域"
+      ],
+      "endpoint": "https://survey.stackoverflow.co/2026",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_usda_nass_quickstats": {
+      "source_id": "src_us_usda_nass_quickstats",
+      "class": "restricted",
+      "reasons": [
+        "robots.txt 明确禁止"
+      ],
+      "endpoint": "https://quickstats.nass.usda.gov/",
+      "observed_format": null,
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_usda_wasde": {
+      "source_id": "src_us_usda_wasde",
+      "class": "restricted",
+      "reasons": [
+        "HTTP 403：需凭据或出口被封"
+      ],
+      "endpoint": "https://www.usda.gov/historical-wasde-report-data-3",
+      "observed_format": null,
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_faostat_api": {
+      "source_id": "src_global_faostat_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://www.fao.org/faostat",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_fewsnet_api": {
+      "source_id": "src_global_fewsnet_api",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=20 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://help.fews.net/fdw/fews-net-api",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "LOGIN_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_eu_rasff_window": {
+      "source_id": "src_eu_rasff_window",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://webgate.ec.europa.eu/rasff-window/screen/search",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_kr_kosis_openapi": {
+      "source_id": "src_kr_kosis_openapi",
+      "class": "needs_config",
+      "reasons": [
+        "可免费申请 key，带 key 后才能生产采集"
+      ],
+      "endpoint": "https://kosis.kr/openapi/index/index.jsp",
+      "observed_format": "html",
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_cn_mara_price200": {
+      "source_id": "src_cn_mara_price200",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=12 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://scs.moa.gov.cn/jcyj/202611/t20261120_6489637.htm",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_openfda_food_enforcement": {
+      "source_id": "src_us_openfda_food_enforcement",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.fda.gov/food/enforcement.json",
+      "observed_format": "json",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "API_KEY_OPTIONAL",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_efsa_openfoodtox": {
+      "source_id": "src_eu_efsa_openfoodtox",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=0 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.efsa.europa.eu/en/topics/topic/data",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_nara_catalog_api_v2": {
+      "source_id": "src_us_nara_catalog_api_v2",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://catalog.archives.gov/api/v2/api-docs/",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_woah_wahis": {
+      "source_id": "src_global_woah_wahis",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://wahis.woah.org/",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "S",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_nces_ipeds": {
+      "source_id": "src_us_nces_ipeds",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://nces.ed.gov/ipeds/use-the-data/download-access-database",
+      "observed_format": null,
+      "domain": "职业与教育",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_uk_tna_discovery_api": {
+      "source_id": "src_uk_tna_discovery_api",
+      "class": "on_demand",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=4（form=listish, tier=A, domain=历史与文化）",
+        "专题性领域"
+      ],
+      "endpoint": "https://www.api.gov.uk/tna/discovery/",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_br_conab_safra": {
+      "source_id": "src_br_conab_safra",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=doc_like（links=60 dated=0）",
+        "疑似文档/说明页，不是发布流（需换端点）"
+      ],
+      "endpoint": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_loc_json_api": {
+      "source_id": "src_us_loc_json_api",
+      "class": "on_demand",
+      "reasons": [
+        "HTTP 形态=listish（links=45 dated=0）",
+        "score=4（form=listish, tier=A, domain=历史与文化）",
+        "专题性领域"
+      ],
+      "endpoint": "https://www.loc.gov/apis/json-and-yaml/requests/endpoints/",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_jacar_archives": {
+      "source_id": "src_jp_jacar_archives",
+      "class": "on_demand",
+      "reasons": [
+        "HTTP 形态=listish（links=21 dated=0）",
+        "score=4（form=listish, tier=A, domain=历史与文化）",
+        "专题性领域"
+      ],
+      "endpoint": "https://www.jacar.archives.go.jp/aj/search-en",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_us_metmuseum_api": {
+      "source_id": "src_us_metmuseum_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://metmuseum.github.io/",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_nl_rijksmuseum_api": {
+      "source_id": "src_nl_rijksmuseum_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://data.rijksmuseum.nl/search/collection",
+      "observed_format": "json",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_us_smithsonian_openaccess_api": {
+      "source_id": "src_us_smithsonian_openaccess_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：API_KEY_FREE"
+      ],
+      "endpoint": "https://api.si.edu/openaccess/api/v1.0",
+      "observed_format": null,
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_eu_europeana_api": {
+      "source_id": "src_eu_europeana_api",
+      "class": "needs_adapter",
+      "reasons": [
+        "取到样本但字段/正文不足"
+      ],
+      "endpoint": "https://api.europeana.eu/",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "B",
+      "authentication": "API_KEY_FREE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_fao_ffpi": {
+      "source_id": "src_global_fao_ffpi",
+      "class": "needs_endpoint",
+      "reasons": [
+        "HTTP 形态=listish（links=28 dated=0）",
+        "端点不是栏目/列表页（单篇或首页），无法持续增量采集"
+      ],
+      "endpoint": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+      "observed_format": "html",
+      "domain": "农业与食品",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_global_unesco_whc_opendata": {
+      "source_id": "src_global_unesco_whc_opendata",
+      "class": "on_demand",
+      "reasons": [
+        "HTTP 形态=listish（links=60 dated=0）",
+        "score=4（form=listish, tier=A, domain=历史与文化）",
+        "专题性领域"
+      ],
+      "endpoint": "https://whc.unesco.org/en/syndication/",
+      "observed_format": "html",
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "NONE",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": true,
+        "endpoint_reachable": true,
+        "sample_obtained": true,
+        "sample_parsed": true,
+        "lts_stable": null
+      }
+    },
+    "src_jp_ndl_search_api": {
+      "source_id": "src_jp_ndl_search_api",
+      "class": "unavailable",
+      "reasons": [
+        "入口可达但无条目/内容"
+      ],
+      "endpoint": "https://ndlsearch.ndl.go.jp/api/sru",
+      "observed_format": null,
+      "domain": "历史与文化",
+      "quality_tier": "B",
+      "authentication": "NONE",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_wikimedia_pageviews_api": {
+      "source_id": "src_global_wikimedia_pageviews_api",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：USER_AGENT_REQUIRED"
+      ],
+      "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews",
+      "observed_format": null,
+      "domain": "历史与文化",
+      "quality_tier": "A",
+      "authentication": "USER_AGENT_REQUIRED",
+      "publisher_role": "primary",
+      "default_enabled_by_provider": true,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    },
+    "src_global_wikidata_sparql": {
+      "source_id": "src_global_wikidata_sparql",
+      "class": "needs_config",
+      "reasons": [
+        "未带凭据，需配置认证：USER_AGENT_REQUIRED"
+      ],
+      "endpoint": "https://query.wikidata.org/",
+      "observed_format": null,
+      "domain": "历史与文化",
+      "quality_tier": "B",
+      "authentication": "USER_AGENT_REQUIRED",
+      "publisher_role": "index",
+      "default_enabled_by_provider": false,
+      "levels": {
+        "official_entry_reachable": false,
+        "endpoint_reachable": false,
+        "sample_obtained": false,
+        "sample_parsed": false,
+        "lts_stable": null
+      }
+    }
+  },
+  "summary": {
+    "background": 24,
+    "needs_endpoint": 80,
+    "needs_adapter": 39,
+    "unavailable": 35,
+    "core": 16,
+    "needs_config": 15,
+    "restricted": 36,
+    "on_demand": 6
+  }
+}

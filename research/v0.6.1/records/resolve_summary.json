@@ -1,0 +1,154 @@
+{
+  "sources_targeted": 37,
+  "candidates_tried": 47,
+  "improved_sources": 19,
+  "improved_with_parse": 15,
+  "improvements": [
+    {
+      "source_id": "src_global_osv_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://google.github.io/osv.dev/api/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_mitre_attack",
+      "rule": "R2_alt_endpoint",
+      "endpoint": "https://github.com/mitre-attack/attack-stix-data",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_python_peps",
+      "rule": "R3_api_doc",
+      "endpoint": "https://peps.python.org/api/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_cn_ccgp_procurement",
+      "rule": "R2_alt_endpoint",
+      "endpoint": "https://search.ccgp.gov.cn/",
+      "sample_parsed": false,
+      "format": "html"
+    },
+    {
+      "source_id": "src_eu_eurostat_sdmx_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_us_treasury_fiscal_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://fiscaldata.treasury.gov/api-documentation/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_un_comtrade_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://comtrade.un.org/en/api-docs",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_bis_sdmx_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://stats.bis.org/api-doc/v2/",
+      "sample_parsed": false,
+      "format": "html"
+    },
+    {
+      "source_id": "src_us_courtlistener_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://www.courtlistener.com/help/api/rest/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_us_regulations_gov_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://open.gsa.gov/api/regulationsgov/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_us_congress_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://api.congress.gov/",
+      "sample_parsed": false,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_openalex_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://help.openalex.org/api/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_crossref_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_jp_jsps_kaken_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://support.nii.ac.jp/en/kaken/api/api_outline",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_us_clinicaltrials_api_v2",
+      "rule": "R3_api_doc",
+      "endpoint": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+      "sample_parsed": false,
+      "format": "html"
+    },
+    {
+      "source_id": "src_global_inspire_hep_api",
+      "rule": "R1_github_repo",
+      "endpoint": "https://github.com/inspirehep/rest-api-doc/releases.atom",
+      "sample_parsed": true,
+      "format": "atom"
+    },
+    {
+      "source_id": "src_global_inspire_hep_api",
+      "rule": "R1_github_repo",
+      "endpoint": "https://github.com/inspirehep/rest-api-doc/tags.atom",
+      "sample_parsed": true,
+      "format": "atom"
+    },
+    {
+      "source_id": "src_global_gbif_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://techdocs.gbif.org/en/openapi/",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_jp_estat_lfs_api",
+      "rule": "R3_api_doc",
+      "endpoint": "https://dashboard.e-stat.go.jp/en/static/api",
+      "sample_parsed": true,
+      "format": "html"
+    },
+    {
+      "source_id": "src_eu_efsa_openfoodtox",
+      "rule": "R2_alt_endpoint",
+      "endpoint": "https://www.efsa.europa.eu/en/topics/topic/data",
+      "sample_parsed": true,
+      "format": "html"
+    }
+  ],
+  "requests": {
+    "requests": 44,
+    "bytes": 18743829,
+    "errors": 21,
+    "retries": 6
+  }
+}

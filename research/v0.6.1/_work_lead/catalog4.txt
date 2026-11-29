@@ -1,0 +1,29 @@
+﻿merged: 390
+gates: {'rejected_unverified': 159, 'rejected_doc_page': 29, 'rejected_github_page': 14, 'rejected_dead': 15, 'rejected_robots_or_policy': 13, 'rejected_access': 5, 'rejected_single_article': 10}
+admission: {'core_tier1': 10, 'core_tier2': 40, 'background': 80, 'background_discovery': 15}
+
+== Tier1（首批候选，尚未启用）==
+  src_3zqlvrmanm37ydoj                   ai_compute rss       self_built       https://openai.com/news/rss.xml
+  src_4rwpphaokciwriid                   ai_compute rss       self_built       https://www.microsoft.com/en-us/research/feed/
+  src_bz6jjorth5qgnumq                   macro_econ rss       self_built       https://www.federalreserve.gov/feeds/press_all.xml
+  src_reg6lgdayyvcecgz                   energy_env rss       self_built       https://www.carbonbrief.org/feed/
+  src_smasq3bajhqrji35                   research   atom      self_built       https://export.arxiv.org/api/query?search_query=cat:cs.A
+  src_oqo4lhpvdoant6g7                   social_pop atom      self_built       https://ourworldindata.org/atom.xml
+  src_frwy2iqspql6gaow                   ai_compute rss       gemini           https://www.postgresql.org/versions.rss
+  src_zk6mtbgkivwdxi24                   gov_policy atom      gemini           https://www.gov.uk/cma-cases.atom
+  src_s5znskllgcdyisjr                   engineering json      gemini           https://datatracker.ietf.org/api/v1/doc/document/
+  src_ynmnhfs2ss2qfyo3                   health     atom      gemini           https://www.gov.uk/drug-safety-update.atom
+
+== Tier2 前 12 ==
+  src_7wrdlohrkqxxmeko                   ai_compute rss       https://huggingface.co/blog/feed.xml
+  src_7zzuasgctrf4ril4                   ai_compute rss       https://blog.google/technology/ai/rss/
+  src_lb2fpvs2xpoyk3ci                   gov_policy rss       https://news.un.org/feed/subscribe/en/news/all/rss.x
+  src_naq6yuyahg4umxuo                   ai_compute rss       https://blogs.nvidia.com/feed/
+  src_sp43fd7dxjbgjzav                   macro_econ rss       https://www.federalreserve.gov/feeds/press_monetary.
+  src_t7gkwjsq4lgwc7te                   macro_econ rss       https://www.ecb.europa.eu/rss/press.html
+  src_urmm7xa4ayf2522b                   gov_policy atom      https://www.gov.uk/search/news-and-communications.at
+  src_utsh5mqhhqz4o6my                   ai_compute rss       https://deepmind.google/blog/rss.xml
+  src_w4xjwfc7fcv7usjy                   macro_econ rss       https://www.wto.org/library/rss/latest_news_e.xml
+  src_zun46s4btzapqx37                   research   rss       https://www.nature.com/nature.rss
+  src_4b26fsled2rfwlzv                   research   rss       https://www.cell.com/cell/current.rss
+  src_azeivhxu7lko3njd                   research   rss       https://www.nejm.org/action/showFeed?ui=0&mi=0&ai=0&

@@ -1,0 +1,367 @@
+{
+  "spec_version": "v0.6.1-fusion.1",
+  "generated_from": "research/v0.6.1/fusion/fuse.py::MAPPING",
+  "source_registry": "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json",
+  "target_schema": "docs/v0.6/source_engineering/06_SOURCE_REGISTRY_SCHEMA.json",
+  "field_count": 44,
+  "lossy_count": 25,
+  "rules": {
+    "unknown_handling": "上游 null/空值一律不伪造：目标字段留 null 或不写；枚举无对应值时落兜底值并在 provenance.identity_conflicts 记 *_unmapped；任何不进入我方字段的上游值逐字保留在 provider_payload",
+    "enums_are_closed": "target 枚举严格取 schema 原文；无法表达的上游语义按 §3 规则降级，并在 lossy=true 的条目中说明",
+    "provider_payload": "完整 Gemini 原始对象（44 字段）逐条附挂于 merged 记录的 provider_payload，不做删改"
+  },
+  "fields": [
+    {
+      "field": "source_id",
+      "target": "provenance.provider_record_id（+ provider_payload.source_id）",
+      "transform": "不映射为我方 source_id：我方 ID 一律由 se_v06.registry.source_id_for(endpoint) 重算；原值仅作溯源锚点",
+      "lossy": false,
+      "unknown_repr": "空值即字段缺失，记 provider_record_id=null 并在 review 中标记",
+      "note": "上游 ID 含语料库私有语义（pub_us_*），不可作为跨库主键"
+    },
+    {
+      "field": "publisher_id",
+      "target": "publisher_id",
+      "transform": "经身份解析对齐到我方 publisher_id；未对齐时由 publisher_id_for(publisher_name, official_website) 派生",
+      "lossy": false,
+      "unknown_repr": "未对齐则派生，并在 provenance.identity_conflicts 记 provider_publisher_id",
+      "note": "Gemini 的 publisher 粒度接近我方，可信度较高"
+    },
+    {
+      "field": "organization_id",
+      "target": "organization_id",
+      "transform": "不采用原值；由 publisher_name + official_website 域名重算 organization_id_for()",
+      "lossy": false,
+      "unknown_repr": "official_website 缺失时退回 organization_id_for(publisher_name)",
+      "note": "其 org 粒度极粗（org_us_gov 覆盖 46 条联邦来源），直接采用会破坏独立性口径"
+    },
+    {
+      "field": "source_group_id",
+      "target": "provider_group_hint",
+      "transform": "原值逐字存入 provider_group_hint，不参与任何独立性计数",
+      "lossy": false,
+      "unknown_repr": "缺失则 provider_group_hint=null，我方 group 照常派生",
+      "note": "其 group 是主题分组（grp_clinical_trials 横跨 5 个 org），不是独立性分组"
+    },
+    {
+      "field": "parent_source_id",
+      "target": "provider_payload.parent_source_id",
+      "transform": "仅入 provider_payload",
+      "lossy": false,
+      "unknown_repr": "251/251 为 null，无信息损失",
+      "note": "全量为 null，说明上游未建父子源层级"
+    },
+    {
+      "field": "name",
+      "target": "display_name",
+      "transform": "原值作为显示名（中文），长度 2–160 校验",
+      "lossy": false,
+      "unknown_repr": "缺失时回退 original_name → publisher_name",
+      "note": "显示名不做翻译，保留原文可追溯"
+    },
+    {
+      "field": "original_name",
+      "target": "provider_payload.original_name（+ notes 附注）",
+      "transform": "原文名不覆盖 display_name；写入 provider_payload 并在 notes 追加 `[gemini.original_name] …`",
+      "lossy": true,
+      "unknown_repr": "null 则不加 notes 附注",
+      "note": "我方 schema 无 original_name 字段；语义被 notes 吸收，故标记 lossy"
+    },
+    {
+      "field": "publisher_name",
+      "target": "publisher_name",
+      "transform": "对齐成功取我方规范名，否则保留原值",
+      "lossy": false,
+      "unknown_repr": "空串直接拒绝（schema minLength=2）→ 记入 dropped_or_unmapped",
+      "note": "对齐见 §4 规则 B"
+    },
+    {
+      "field": "country",
+      "target": "country",
+      "transform": "INT→GLOBAL；其余原样（UK/GB 仅比较时归一，不改写我方值）",
+      "lossy": false,
+      "unknown_repr": "缺失 → country 取 GLOBAL 并记 identity_conflicts(country_missing)",
+      "note": "我方 v0.6 用 UK 表示英国，非 ISO；本层不改写，只在比较侧归一"
+    },
+    {
+      "field": "region",
+      "target": "provider_payload.region",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "我方 schema 无区域字段；如需大区统计需从 country 派生"
+    },
+    {
+      "field": "languages",
+      "target": "languages",
+      "transform": "逐项过 schema 正则 ^[a-z]{2}(-[A-Za-z]{2,4})?$，保留首 6 项",
+      "lossy": true,
+      "unknown_repr": "空列表 → ['en'] 兜底 + identity_conflicts(language_missing)",
+      "note": "其 languages 是“该来源可服务语种”，与我方“正文语种”语义不完全一致；超 6 项截断记 lossy"
+    },
+    {
+      "field": "domain",
+      "target": "domain_category",
+      "transform": "12 个中文大类 → 我方 11 类枚举（DOMAIN_MAP）；金融与投资遇交易所/证券机构改判 listed_filings",
+      "lossy": true,
+      "unknown_repr": "未收录取值 → other + 记 identity_conflicts(domain_unmapped)",
+      "note": "历史与文化、农业与食品在我方枚举中无对应项，落 other"
+    },
+    {
+      "field": "subdomains",
+      "target": "provider_payload.subdomains",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "空列表保持空",
+      "note": "我方无子领域字段；用于后续打标，不入库"
+    },
+    {
+      "field": "source_type",
+      "target": "publisher_role",
+      "transform": "SOURCE_TYPE_TO_ROLE 6→我方 7 枚举",
+      "lossy": true,
+      "unknown_repr": "未收录取值 → primary 兜底 + identity_conflicts(role_unmapped)",
+      "note": "INDEX_OR_AGGREGATOR 存在误标（HF Hub API、OSV 实为自建一手源），故与我方 role 冲突时进队列"
+    },
+    {
+      "field": "content_types",
+      "target": "provider_payload.content_types",
+      "transform": "仅入 provider_payload，并作为 endpoint_kind 的旁证",
+      "lossy": true,
+      "unknown_repr": "保持 null",
+      "note": "我方 schema 无内容类型字段"
+    },
+    {
+      "field": "official_website",
+      "target": "evidence[]（并参与 org/publisher 域名键）",
+      "transform": "规范化后并入 evidence；用于 organization_id_for/publisher_id_for 的域名键",
+      "lossy": false,
+      "unknown_repr": "缺失时退回 collection_endpoints[0] 的域名",
+      "note": "evidence 最小 1 条，故 official_website 是必要兜底"
+    },
+    {
+      "field": "publication_url",
+      "target": "evidence[]",
+      "transform": "并入 evidence；不作为 endpoint（endpoint 取 collection_endpoints[0]）",
+      "lossy": false,
+      "unknown_repr": "缺失则不并入",
+      "note": "publication_url 是人工阅读入口，不是可轮询端点"
+    },
+    {
+      "field": "description",
+      "target": "notes",
+      "transform": "以 `[gemini.description] ` 前缀追加",
+      "lossy": false,
+      "unknown_repr": "缺失则不追加",
+      "note": "保留原文便于人工判定"
+    },
+    {
+      "field": "collection_methods",
+      "target": "endpoint_kind",
+      "transform": "METHOD_PRIORITY 优先级取第一个命中；再与端点 URL 形态做一致性校验",
+      "lossy": true,
+      "unknown_repr": "空列表 → html_list + identity_conflicts(method_missing)",
+      "note": "GRAPHQL_API 无对应枚举值 → json_api；REST_API+OPEN_DATA 取 json_api"
+    },
+    {
+      "field": "collection_endpoints",
+      "target": "endpoint / alt_endpoints",
+      "transform": "[0] → endpoint，其余 → alt_endpoints（去重、限 8 条、均须 http(s)）",
+      "lossy": false,
+      "unknown_repr": "空列表 → 不从该记录建源，记入 dropped_or_unmapped(no_endpoint)",
+      "note": "端点是我方 source_id 的自然键，故必须存在"
+    },
+    {
+      "field": "api_documentation_url",
+      "target": "evidence[]（+ provider_payload）",
+      "transform": "并入 evidence",
+      "lossy": false,
+      "unknown_repr": "91 条为 null，跳过",
+      "note": "对 json_api 类来源，文档页是最重要的接入证据"
+    },
+    {
+      "field": "authentication",
+      "target": "access_mode（主判据）+ auth_notes",
+      "transform": "AUTH_RULES：authentication × access_cost → open/free_key/institutional",
+      "lossy": true,
+      "unknown_repr": "未知取值 → access_mode=unknown + identity_conflicts(auth_unmapped)",
+      "note": "LOGIN_REQUIRED/APPROVAL_REQUIRED 归 institutional（需凭证即可，非人工）"
+    },
+    {
+      "field": "access_cost",
+      "target": "access_mode（次判据）+ legal.notes",
+      "transform": "与 authentication 联合判定；PAID 直接 institutional",
+      "lossy": false,
+      "unknown_repr": "缺失视为 FREE 但不单独降级",
+      "note": "FREE/FREEMIUM/PAID 三值，无 unknown 分支"
+    },
+    {
+      "field": "rate_limit",
+      "target": "rate_policy.min_interval_s（可解析时）+ provider_payload",
+      "transform": "正则解析 'N req/秒' 或 'N req/分' → 最小间隔秒（>=1）",
+      "lossy": true,
+      "unknown_repr": "244/251 为 null → rate_policy 只留 recommended_poll",
+      "note": "自由文本，仅 7 条可解析"
+    },
+    {
+      "field": "publication_schedule",
+      "target": "provider_payload.publication_schedule（+ notes）",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "我方无更新节奏字段，用 recommended_poll 表达采集节奏"
+    },
+    {
+      "field": "recommended_poll_interval_minutes",
+      "target": "rate_policy.recommended_poll",
+      "transform": "POLL_BUCKETS 桶化成 9 档枚举",
+      "lossy": true,
+      "unknown_repr": "缺失 → recommended_poll 置空",
+      "note": "4320 分钟（72h）无对应档位 → weekly"
+    },
+    {
+      "field": "fulltext_available",
+      "target": "provider_payload.fulltext_available",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "我方用 quality.metadata 实测覆盖率表达，口径不同不可混用"
+    },
+    {
+      "field": "historical_data_available",
+      "target": "provider_payload.historical_data_available",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "历史回溯能力我方暂无字段"
+    },
+    {
+      "field": "license",
+      "target": "legal.license",
+      "transform": "LICENSE_RULES 有序匹配：151 个自由文本 → 6 枚举",
+      "lossy": true,
+      "unknown_repr": "不命中 → unknown，原文进 legal.notes 与 provider_payload",
+      "note": "枚举无法承载 'Proprietary / Open Source per repo' 这类复合值"
+    },
+    {
+      "field": "usage_restrictions",
+      "target": "legal.notes",
+      "transform": "追加到 legal.notes",
+      "lossy": false,
+      "unknown_repr": "缺失则不追加",
+      "note": "与 license 并列，人工判断依据"
+    },
+    {
+      "field": "quality_score",
+      "target": "provider_payload.quality_score",
+      "transform": "仅入 provider_payload，不并入我方 quality.score",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "其 6 维（原创性/可追溯/权威/时效/独特价值/可编程性）与我方 6 维不同，混算会污染 tier"
+    },
+    {
+      "field": "score_breakdown",
+      "target": "provider_payload.score_breakdown",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "评分分项保留以便复核"
+    },
+    {
+      "field": "quality_tier",
+      "target": "provider_payload.quality_tier",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "其 S 档（81 条）在我方 A–E 中无对应，硬映射会虚高"
+    },
+    {
+      "field": "verification_status",
+      "target": "provenance.research_verification",
+      "transform": "逐字保留（DOCS_VERIFIED / CHANNEL_VERIFIED / OFFICIAL_PAGE_VERIFIED / RESTRICTED）",
+      "lossy": false,
+      "unknown_repr": "缺失 → null（等价于未做调研核验）",
+      "note": "这是“调研侧核验”，与我方“程序化探测”必须分开记录"
+    },
+    {
+      "field": "verification_date",
+      "target": "provenance.research_verification_date",
+      "transform": "原值（YYYY-MM-DD）",
+      "lossy": false,
+      "unknown_repr": "缺失 → null",
+      "note": "用于判断调研结论新鲜度"
+    },
+    {
+      "field": "verification_evidence_urls",
+      "target": "evidence[]",
+      "transform": "并入 evidence（去重、限 8 条）",
+      "lossy": false,
+      "unknown_repr": "缺失 → 只依赖 official_website",
+      "note": "evidence 不得为空，是该字段的兜底"
+    },
+    {
+      "field": "weak_signal_value",
+      "target": "provider_payload.weak_signal_value",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "弱信号价值是定性描述，我方由事件管线产出，不存于登记表"
+    },
+    {
+      "field": "business_opportunity_value",
+      "target": "provider_payload.business_opportunity_value",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "同上"
+    },
+    {
+      "field": "known_biases",
+      "target": "provider_payload.known_biases",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "空列表保持空",
+      "note": "偏置清单供人工调权，未进结构化字段"
+    },
+    {
+      "field": "limitations",
+      "target": "provider_payload.limitations（+ notes 摘要）",
+      "transform": "仅入 provider_payload；首条并入 notes",
+      "lossy": true,
+      "unknown_repr": "空列表保持空",
+      "note": "我方 notes 是自由文本，不承载列表结构"
+    },
+    {
+      "field": "independent_crosscheck_sources",
+      "target": "provider_payload.independent_crosscheck_sources",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "空列表保持空",
+      "note": "交叉核验候选未与我们 141 条做实体对齐（见 §10 局限）"
+    },
+    {
+      "field": "recommended_usage",
+      "target": "provider_payload.recommended_usage",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "接入建议属流程决策，不入登记表"
+    },
+    {
+      "field": "default_enabled",
+      "target": "provider_payload.default_enabled",
+      "transform": "仅入 provider_payload",
+      "lossy": true,
+      "unknown_repr": "null 保持 null",
+      "note": "其默认启用 45 条可作候选优先级参考，但不改变我方 status=candidate"
+    },
+    {
+      "field": "notes",
+      "target": "notes",
+      "transform": "以 `[gemini.notes] ` 前缀追加",
+      "lossy": false,
+      "unknown_repr": "缺失则不追加",
+      "note": "双方 notes 并存，用前缀区分来源"
+    }
+  ]
+}

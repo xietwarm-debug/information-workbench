@@ -1,0 +1,393 @@
+{
+ "D1_pub_url_dup": {},
+ "D2_endpoint_dup": {
+  "open.fda.gov/data/downloads": [
+   "src_us_openfda_device_api",
+   "src_us_openfda_drug_api"
+  ]
+ },
+ "D3_host_multi": {
+  "developers.openai.com": [
+   "src_us_openai_changelog",
+   "src_us_openai_models",
+   "src_us_openai_pricing"
+  ],
+  "platform.claude.com": [
+   "src_us_anthropic_release_notes",
+   "src_us_anthropic_pricing",
+   "src_us_anthropic_model_cards",
+   "src_us_anthropic_deprecations"
+  ],
+  "docs.x.ai": [
+   "src_us_xai_release_notes",
+   "src_us_xai_models"
+  ],
+  "github.com": [
+   "src_us_meta_llama_models",
+   "src_cn_deepseek_github",
+   "src_cn_qwen_github",
+   "src_cn_qwen_code_releases",
+   "src_cn_baidu_paddle_releases",
+   "src_global_ghsa_api",
+   "src_global_mitre_attack",
+   "src_global_rust_rfcs",
+   "src_global_tc39_proposals",
+   "src_global_k8s_keps_releases",
+   "src_global_pytorch_releases",
+   "src_global_vllm_releases",
+   "src_global_cncf_landscape",
+   "src_global_inspire_hep_api",
+   "src_eu_copernicus_cds_api",
+   "src_us_metmuseum_api"
+  ],
+  "api-docs.deepseek.com": [
+   "src_cn_deepseek_changelog",
+   "src_cn_deepseek_pricing"
+  ],
+  "nist.gov": [
+   "src_us_nist_ai_rmf",
+   "src_us_nist_chips_funding"
+  ],
+  "bls.gov": [
+   "src_us_bls_api_v2",
+   "src_us_bls_cpi_release",
+   "src_us_bls_jolts"
+  ],
+  "ec.europa.eu": [
+   "src_eu_eurostat_sdmx_api",
+   "src_eu_safety_gate_rapex"
+  ],
+  "open.gsa.gov": [
+   "src_us_sam_gov_api",
+   "src_us_regulations_gov_api"
+  ],
+  "loc.gov": [
+   "src_us_congress_api",
+   "src_us_loc_json_api"
+  ],
+  "gov.uk": [
+   "src_uk_govuk_consultations",
+   "src_uk_cma_cases",
+   "src_uk_mhra_dsu_atom"
+  ],
+  "nhtsa.gov": [
+   "src_us_nhtsa_recalls_api",
+   "src_us_nhtsa_sgo_ads"
+  ],
+  "fcc.gov": [
+   "src_us_fcc_eas",
+   "src_us_fcc_ecfs_api"
+  ],
+  "open.fda.gov": [
+   "src_us_openfda_drug_api",
+   "src_us_openfda_device_api",
+   "src_us_openfda_food_enforcement"
+  ],
+  "ema.europa.eu": [
+   "src_eu_ema_medicine_data",
+   "src_eu_ema_rss"
+  ],
+  "who.int": [
+   "src_global_who_don",
+   "src_global_who_gho_odata"
+  ],
+  "apis.io": [
+   "src_us_nrel_dev_api",
+   "src_us_smithsonian_openaccess_api"
+  ],
+  "fao.org": [
+   "src_global_faostat_api",
+   "src_global_fao_ffpi"
+  ]
+ },
+ "D4_publisher_multi": {
+  "pub_us_openai": [
+   "src_us_openai_changelog",
+   "src_us_openai_models",
+   "src_us_openai_pricing",
+   "src_us_openai_safety"
+  ],
+  "pub_us_anthropic": [
+   "src_us_anthropic_release_notes",
+   "src_us_anthropic_pricing",
+   "src_us_anthropic_model_cards",
+   "src_us_anthropic_deprecations"
+  ],
+  "pub_us_xai": [
+   "src_us_xai_release_notes",
+   "src_us_xai_models"
+  ],
+  "pub_cn_deepseek": [
+   "src_cn_deepseek_changelog",
+   "src_cn_deepseek_pricing",
+   "src_cn_deepseek_github"
+  ],
+  "pub_cn_alibaba_qwen": [
+   "src_cn_qwen_github",
+   "src_cn_qwen_code_releases"
+  ],
+  "pub_cn_baidu": [
+   "src_cn_baidu_qianfan",
+   "src_cn_baidu_paddle_releases"
+  ],
+  "pub_us_nist": [
+   "src_us_nist_ai_rmf",
+   "src_us_nist_nvd_api",
+   "src_us_nist_chips_funding"
+  ],
+  "pub_us_mitre": [
+   "src_global_mitre_cvelistv5",
+   "src_global_mitre_attack"
+  ],
+  "pub_global_cncf": [
+   "src_global_k8s_keps_releases",
+   "src_global_cncf_landscape"
+  ],
+  "pub_us_bls": [
+   "src_us_bls_api_v2",
+   "src_us_bls_cpi_release",
+   "src_us_bls_jolts"
+  ],
+  "pub_us_gsa": [
+   "src_us_sam_gov_api",
+   "src_us_regulations_gov_api"
+  ],
+  "pub_global_worldbank": [
+   "src_global_worldbank_indicators_api",
+   "src_global_wb_pip_api"
+  ],
+  "pub_cn_state_council": [
+   "src_cn_gov_policy_lib",
+   "src_cn_state_council_gazette"
+  ],
+  "pub_cn_spc": [
+   "src_cn_spc_case_library",
+   "src_cn_wenshu_judgments"
+  ],
+  "pub_us_loc": [
+   "src_us_congress_api",
+   "src_us_loc_json_api"
+  ],
+  "pub_uk_tna": [
+   "src_uk_legislation_api",
+   "src_uk_tna_discovery_api"
+  ],
+  "pub_jp_digital_agency": [
+   "src_jp_egov_law_api",
+   "src_jp_egov_public_comment"
+  ],
+  "pub_us_nhtsa": [
+   "src_us_nhtsa_recalls_api",
+   "src_us_nhtsa_sgo_ads"
+  ],
+  "pub_us_fcc": [
+   "src_us_fcc_eas",
+   "src_us_fcc_ecfs_api"
+  ],
+  "pub_jp_jaxa": [
+   "src_jp_jaxa_earth_api",
+   "src_jp_jaxa_darts"
+  ],
+  "pub_us_ncbi": [
+   "src_us_pubchem_pug_rest",
+   "src_us_ncbi_eutilities_api"
+  ],
+  "pub_us_usgs": [
+   "src_us_usgs_earthquakes_api",
+   "src_us_usgs_minerals"
+  ],
+  "pub_eu_ema": [
+   "src_eu_ctis_api",
+   "src_eu_ema_medicine_data",
+   "src_eu_ema_rss"
+  ],
+  "pub_global_who": [
+   "src_global_who_ictrp",
+   "src_global_who_don",
+   "src_global_who_gho_odata"
+  ],
+  "pub_us_fda": [
+   "src_us_openfda_drug_api",
+   "src_us_openfda_device_api",
+   "src_us_openfda_food_enforcement"
+  ],
+  "pub_global_fao": [
+   "src_global_faostat_api",
+   "src_global_fao_ffpi"
+  ],
+  "pub_global_wikimedia": [
+   "src_global_wikimedia_pageviews_api",
+   "src_global_wikidata_sparql"
+  ]
+ },
+ "D5_name_pairs": [],
+ "D6_group_multi": {
+  "grp_openai_platform": [
+   "src_us_openai_changelog",
+   "src_us_openai_models",
+   "src_us_openai_pricing"
+  ],
+  "grp_anthropic_platform": [
+   "src_us_anthropic_release_notes",
+   "src_us_anthropic_pricing",
+   "src_us_anthropic_model_cards",
+   "src_us_anthropic_deprecations"
+  ],
+  "grp_xai_grok": [
+   "src_us_xai_release_notes",
+   "src_us_xai_models"
+  ],
+  "grp_deepseek_platform": [
+   "src_cn_deepseek_changelog",
+   "src_cn_deepseek_pricing"
+  ],
+  "grp_alibaba_qwen": [
+   "src_cn_qwen_github",
+   "src_cn_qwen_code_releases"
+  ],
+  "grp_global_cve": [
+   "src_us_nist_nvd_api",
+   "src_global_mitre_cvelistv5",
+   "src_eu_enisa_euvd"
+  ],
+  "grp_oss_vuln": [
+   "src_global_osv_api",
+   "src_global_ghsa_api"
+  ],
+  "grp_cn_vuln": [
+   "src_cn_cnvd",
+   "src_cn_cnnvd"
+  ],
+  "grp_us_bls": [
+   "src_us_bls_api_v2",
+   "src_us_bls_cpi_release",
+   "src_us_bls_jolts"
+  ],
+  "grp_cn_policy": [
+   "src_cn_gov_policy_lib",
+   "src_cn_state_council_gazette"
+  ],
+  "grp_hk_laws": [
+   "src_hk_elegislation",
+   "src_hk_egazette"
+  ],
+  "grp_cn_courts": [
+   "src_cn_spc_case_library",
+   "src_cn_wenshu_judgments"
+  ],
+  "grp_us_rulemaking": [
+   "src_us_federal_register_api",
+   "src_us_regulations_gov_api"
+  ],
+  "grp_us_courts": [
+   "src_us_courtlistener_api",
+   "src_us_scotus_opinions"
+  ],
+  "grp_us_sanctions": [
+   "src_us_ofac_sanctions",
+   "src_us_bis_csl_api"
+  ],
+  "grp_global_patents": [
+   "src_eu_epo_ops_api",
+   "src_global_wipo_patentscope"
+  ],
+  "grp_consumer_recalls": [
+   "src_us_cpsc_recalls_api",
+   "src_eu_safety_gate_rapex",
+   "src_cn_samr_dprc_recalls"
+  ],
+  "grp_us_auto_safety": [
+   "src_us_nhtsa_recalls_api",
+   "src_us_nhtsa_sgo_ads"
+  ],
+  "grp_aviation_safety": [
+   "src_us_faa_drs_ads",
+   "src_eu_easa_ads"
+  ],
+  "grp_us_fcc": [
+   "src_us_fcc_eas",
+   "src_us_fcc_ecfs_api"
+  ],
+  "grp_internet_telemetry": [
+   "src_global_ripestat_api",
+   "src_au_apnic_labs"
+  ],
+  "grp_open_bibliometrics": [
+   "src_global_openalex_api",
+   "src_global_crossref_api"
+  ],
+  "grp_open_science_repos": [
+   "src_global_zenodo_api",
+   "src_global_osf_api"
+  ],
+  "grp_research_funding": [
+   "src_us_nsf_awards_api",
+   "src_us_nih_reporter_api",
+   "src_eu_cordis_opendata",
+   "src_uk_ukri_gtr_api",
+   "src_cn_nsfc_kd",
+   "src_jp_jsps_kaken_api"
+  ],
+  "grp_cern_hep": [
+   "src_ch_cern_opendata_api",
+   "src_global_inspire_hep_api"
+  ],
+  "grp_clinical_trials": [
+   "src_us_clinicaltrials_api_v2",
+   "src_eu_ctis_api",
+   "src_global_who_ictrp",
+   "src_cn_chictr",
+   "src_in_ctri"
+  ],
+  "grp_eu_ema_drugs": [
+   "src_eu_ema_medicine_data",
+   "src_eu_ema_rss"
+  ],
+  "grp_protein_bioinfo": [
+   "src_global_uniprot_rest_api",
+   "src_us_rcsb_pdb_api"
+  ],
+  "grp_global_epidemiology": [
+   "src_global_who_don",
+   "src_global_who_gho_odata",
+   "src_af_africacdc_briefs"
+  ],
+  "grp_occupation_taxonomies": [
+   "src_us_onet_api_v2",
+   "src_eu_esco_api",
+   "src_cn_mohrss_occupations"
+  ],
+  "grp_fao_agri": [
+   "src_global_faostat_api",
+   "src_global_fao_ffpi"
+  ],
+  "grp_us_usda": [
+   "src_us_usda_nass_quickstats",
+   "src_us_usda_wasde"
+  ],
+  "grp_food_safety": [
+   "src_eu_rasff_window",
+   "src_us_openfda_food_enforcement",
+   "src_eu_efsa_openfoodtox"
+  ],
+  "grp_national_archives": [
+   "src_us_nara_catalog_api_v2",
+   "src_uk_tna_discovery_api",
+   "src_jp_jacar_archives"
+  ],
+  "grp_digital_libraries": [
+   "src_us_loc_json_api",
+   "src_eu_europeana_api",
+   "src_jp_ndl_search_api"
+  ],
+  "grp_open_museums": [
+   "src_us_smithsonian_openaccess_api",
+   "src_us_metmuseum_api",
+   "src_nl_rijksmuseum_api"
+  ],
+  "grp_wikimedia_open": [
+   "src_global_wikimedia_pageviews_api",
+   "src_global_wikidata_sparql"
+  ]
+ }
+}

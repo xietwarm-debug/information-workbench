@@ -1,0 +1,14 @@
+{
+  "research/v0.6.1/gemini_raw/00_EXECUTIVE_SUMMARY.md": "635141aea74e51f4b16c4ab7f4d8b5a303135ed17fa68b49a779ddda40bc9c30",
+  "research/v0.6.1/gemini_raw/01_WORLD_SOURCE_TAXONOMY.md": "4e1507d67728506b003e0fd8a456c3003a8252f30cd14934be821b8d188d14b8",
+  "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json": "541c4363ba8f06dd34197d187fc4baf8e5e8bd69e67899d9c7b6399f5a4149c9",
+  "research/v0.6.1/gemini_raw/03_SOURCE_REGISTRY.csv": "7fbfe23d0a8963757a1300010b282effca5973cd84f04adb348483543acdf2d4",
+  "research/v0.6.1/gemini_raw/04_CORE_SOURCES.md": "68be80dbdedb12263f6975d5832fcb7caabec8a63e6b1318e498e1b8cb6ecb12",
+  "research/v0.6.1/gemini_raw/05_COLLECTION_FEASIBILITY.md": "6ca76e3336d775b71773d94908b5b3b663b797b89a1a45ac86fa29f885b2507f",
+  "research/v0.6.1/gemini_raw/06_WEAK_SIGNAL_SOURCE_ATLAS.md": "b082f2479a5d32a2acab7a68588a556ff06cef15c056a5290571a45c93e6ada6",
+  "research/v0.6.1/gemini_raw/07_SOURCE_DISCOVERY_STRATEGY.md": "7d409ab26c19b4973ad5364cb31dad828da1ec29631544fd0584663f43adf62a",
+  "research/v0.6.1/gemini_raw/08_COVERAGE_GAPS_AND_LIMITATIONS.md": "64e99251e0ad354341a206cf4ce8e22c580c93d2de52a18a48db22b765124f3c",
+  "research/v0.6.1/gemini_raw/09_IMPLEMENTATION_HANDOFF.md": "a5ffe2dd27f260217befaa7730729205d9a1c505ce098651ca37620636e00f85",
+  "docs/v0.6/source_engineering/07_VALIDATED_EXPERIMENTAL_SOURCES.json": "0adc7787b3dec37b24d6dc617e5e0c5a73d411cd398b054cd9843425d47b25de",
+  "docs/v0.6/source_engineering/06_SOURCE_REGISTRY_SCHEMA.json": "9758ba8cbed3c4505879c77ec6aed2c0593c77295292fcd8cc2b0d87946abbc8"
+}

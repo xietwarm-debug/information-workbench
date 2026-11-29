@@ -1,0 +1,51 @@
+﻿check,scope,json_value,csv_value,result
+record_count,all,251,251,MATCH
+field_count,all,44,44,MATCH
+field_order,all,as-in-json,as-in-csv,MATCH
+source_id_set,all,251,251,MATCH
+row_order,all,json order,csv order,MATCH
+field_equality,source_id,JSON native,CSV parsed,MATCH
+field_equality,publisher_id,JSON native,CSV parsed,MATCH
+field_equality,organization_id,JSON native,CSV parsed,MATCH
+field_equality,source_group_id,JSON native,CSV parsed,MATCH
+field_equality,parent_source_id,JSON native,CSV parsed,MATCH
+field_equality,name,JSON native,CSV parsed,MATCH
+field_equality,original_name,JSON native,CSV parsed,MATCH
+field_equality,publisher_name,JSON native,CSV parsed,MATCH
+field_equality,country,JSON native,CSV parsed,MATCH
+field_equality,region,JSON native,CSV parsed,MATCH
+field_equality,languages,JSON native,CSV parsed,MATCH
+field_equality,domain,JSON native,CSV parsed,MATCH
+field_equality,subdomains,JSON native,CSV parsed,MATCH
+field_equality,source_type,JSON native,CSV parsed,MATCH
+field_equality,content_types,JSON native,CSV parsed,MATCH
+field_equality,official_website,JSON native,CSV parsed,MATCH
+field_equality,publication_url,JSON native,CSV parsed,MATCH
+field_equality,description,JSON native,CSV parsed,MATCH
+field_equality,collection_methods,JSON native,CSV parsed,MATCH
+field_equality,collection_endpoints,JSON native,CSV parsed,MATCH
+field_equality,api_documentation_url,JSON native,CSV parsed,MATCH
+field_equality,authentication,JSON native,CSV parsed,MATCH
+field_equality,access_cost,JSON native,CSV parsed,MATCH
+field_equality,rate_limit,JSON native,CSV parsed,MATCH
+field_equality,publication_schedule,JSON native,CSV parsed,MATCH
+field_equality,recommended_poll_interval_minutes,JSON native,CSV parsed,MATCH
+field_equality,fulltext_available,JSON native,CSV parsed,MATCH
+field_equality,historical_data_available,JSON native,CSV parsed,MATCH
+field_equality,license,JSON native,CSV parsed,MATCH
+field_equality,usage_restrictions,JSON native,CSV parsed,MATCH
+field_equality,quality_score,JSON native,CSV parsed,MATCH
+field_equality,score_breakdown,JSON native,CSV parsed,MATCH
+field_equality,quality_tier,JSON native,CSV parsed,MATCH
+field_equality,verification_status,JSON native,CSV parsed,MATCH
+field_equality,verification_date,JSON native,CSV parsed,MATCH
+field_equality,verification_evidence_urls,JSON native,CSV parsed,MATCH
+field_equality,weak_signal_value,JSON native,CSV parsed,MATCH
+field_equality,business_opportunity_value,JSON native,CSV parsed,MATCH
+field_equality,known_biases,JSON native,CSV parsed,MATCH
+field_equality,limitations,JSON native,CSV parsed,MATCH
+field_equality,independent_crosscheck_sources,JSON native,CSV parsed,MATCH
+field_equality,recommended_usage,JSON native,CSV parsed,MATCH
+field_equality,default_enabled,JSON native,CSV parsed,MATCH
+field_equality,notes,JSON native,CSV parsed,MATCH
+TOTAL,251x44 cells,0,0,0 mismatches

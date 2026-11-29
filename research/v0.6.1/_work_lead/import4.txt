@@ -1,0 +1,37 @@
+﻿python.exe : E:\Work\search\information-workbench\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarnin
+g: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more inform
+ation, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+所在位置 行:1 字符: 481
++ ... NG="utf-8"; & "..\.venv\Scripts\python.exe" -X utf8 ..\research\v0.6. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\Work\search\...l#socks-proxies:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+2026-11-29 20:23:18,603 INFO iw scheduler: False
+E:\Work\search\information-workbench\.venv\Lib\site-packages\httpx2\_client.py:1198: StarletteDeprecationWarning: You s
+hould not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more 
+information.
+  return self.request(
+2026-11-29 20:23:18,868 INFO httpx2 HTTP Request: POST http://testserver/api/v1/registry/import/dry-run "HTTP/1.1 200 O
+K"
+E:\Work\search\information-workbench\.venv\Lib\site-packages\httpx2\_client.py:1198: StarletteDeprecationWarning: You s
+hould not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more 
+information.
+  return self.request(
+2026-11-29 20:23:19,655 INFO httpx2 HTTP Request: POST http://testserver/api/v1/registry/import/imp_x4feyyg3zkx6rvfn/co
+mmit "HTTP/1.1 200 OK"
+E:\Work\search\information-workbench\.venv\Lib\site-packages\httpx2\_client.py:1107: StarletteDeprecationWarning: You s
+hould not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more 
+information.
+  return self.request(
+2026-11-29 20:23:19,667 INFO httpx2 HTTP Request: GET http://testserver/api/v1/registry/sources?page_size=1 "HTTP/1.1 2
+00 OK"
+2026-11-29 20:23:19,674 INFO httpx2 HTTP Request: GET http://testserver/api/v1/registry/independence/summary "HTTP/1.1 
+200 OK"
+dry-run status: 200
+summary: {"total": 390, "valid": 390, "errors": 0, "warnings": 9, "duplicates": 0, "identity_conflicts": 68, "new": 249, "updated": 2, "skipped": 139, "by_publisher_role": {"primary": 341, "index": 40, "manual": 3, "aggregator": 3, "republisher": 3}, "primary_sources": 341, "non_primary_sources": 49}
+errors: 0
+commit status: 200 {"batch_id": "imp_x4feyyg3zkx6rvfn", "id": 8, "status": "committed", "created": 249, "updated": 2, "skipped": 139, "probe_queued": 384, "review_queued": 9, "chunks": 2, "max_chunk_ms": 297, "commit_ms": 687, "chunk_size": 200, "independence_reviews": {"index_as_publisher_suspect": 13, "independence_
+registry total: 390
+independence: {"naive_source_count": 390, "organization_count": 261, "primary_only_organization_count": 229, "inflation_ratio": 1.7}

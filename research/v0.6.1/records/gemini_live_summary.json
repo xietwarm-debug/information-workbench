@@ -1,0 +1,195 @@
+{
+  "total": 251,
+  "levels": {
+    "official_entry_reachable": {
+      "count": 223,
+      "ratio": "88.84%"
+    },
+    "endpoint_reachable": {
+      "count": 181,
+      "ratio": "72.11%"
+    },
+    "sample_obtained": {
+      "count": 148,
+      "ratio": "58.96%"
+    },
+    "sample_parsed": {
+      "count": 113,
+      "ratio": "45.02%"
+    }
+  },
+  "by_category": {
+    "ai_compute": {
+      "total": 55,
+      "sample_parsed": 40,
+      "sample_obtained": 48,
+      "parsed_ratio": "72.73%"
+    },
+    "energy_env": {
+      "total": 12,
+      "sample_parsed": 2,
+      "sample_obtained": 4,
+      "parsed_ratio": "16.67%"
+    },
+    "engineering": {
+      "total": 36,
+      "sample_parsed": 19,
+      "sample_obtained": 24,
+      "parsed_ratio": "52.78%"
+    },
+    "gov_policy": {
+      "total": 33,
+      "sample_parsed": 13,
+      "sample_obtained": 17,
+      "parsed_ratio": "39.39%"
+    },
+    "health": {
+      "total": 20,
+      "sample_parsed": 8,
+      "sample_obtained": 11,
+      "parsed_ratio": "40.00%"
+    },
+    "jobs_demand": {
+      "total": 14,
+      "sample_parsed": 7,
+      "sample_obtained": 7,
+      "parsed_ratio": "50.00%"
+    },
+    "macro_econ": {
+      "total": 44,
+      "sample_parsed": 11,
+      "sample_obtained": 20,
+      "parsed_ratio": "25.00%"
+    },
+    "other": {
+      "total": 12,
+      "sample_parsed": 4,
+      "sample_obtained": 7,
+      "parsed_ratio": "33.33%"
+    },
+    "research": {
+      "total": 17,
+      "sample_parsed": 7,
+      "sample_obtained": 7,
+      "parsed_ratio": "41.18%"
+    },
+    "social_pop": {
+      "total": 7,
+      "sample_parsed": 2,
+      "sample_obtained": 3,
+      "parsed_ratio": "28.57%"
+    },
+    "unknown": {
+      "total": 1,
+      "sample_parsed": 0,
+      "sample_obtained": 0,
+      "parsed_ratio": "0.00%"
+    }
+  },
+  "by_endpoint_kind": {
+    "atom": {
+      "total": 8,
+      "sample_parsed": 7,
+      "parsed_ratio": "87.50%"
+    },
+    "html_list": {
+      "total": 72,
+      "sample_parsed": 42,
+      "parsed_ratio": "58.33%"
+    },
+    "json_api": {
+      "total": 125,
+      "sample_parsed": 44,
+      "parsed_ratio": "35.20%"
+    },
+    "manual_only": {
+      "total": 9,
+      "sample_parsed": 5,
+      "parsed_ratio": "55.56%"
+    },
+    "open_data": {
+      "total": 27,
+      "sample_parsed": 10,
+      "parsed_ratio": "37.04%"
+    },
+    "pdf_doc": {
+      "total": 2,
+      "sample_parsed": 1,
+      "parsed_ratio": "50.00%"
+    },
+    "rss": {
+      "total": 7,
+      "sample_parsed": 4,
+      "parsed_ratio": "57.14%"
+    },
+    "unknown": {
+      "total": 1,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    }
+  },
+  "observed_format": {
+    "html": 148,
+    "n/a": 70,
+    "json": 22,
+    "xml_other": 3,
+    "pdf": 2,
+    "atom": 2,
+    "csv": 1,
+    "rss": 1,
+    "binary": 1,
+    "empty": 1
+  },
+  "failure_stages": {
+    "parse/条目可得但字段/正文不足": 84,
+    "discovery/入口 2xx 但未发现可解析条目": 33,
+    "http/HTTP 403": 25,
+    "policy/robots.txt 明确禁止采集该路径": 9,
+    "http/HTTP 404": 8,
+    "dns/NXDOMAIN/解析失败": 5,
+    "http/HTTP 400": 4,
+    "transport/TIMEOUT_CONNECT": 4,
+    "transport/CONNECT": 3,
+    "http/HTTP 405": 2,
+    "transport/TLS": 2,
+    "transport/TIMEOUT_READ": 2,
+    "http/HTTP 521": 1,
+    "http/HTTP 412": 1,
+    "http/HTTP 406": 1,
+    "http/HTTP 401": 1,
+    "http/HTTP 501": 1
+  },
+  "latency_ms": {
+    "n": 236,
+    "median": 656.0,
+    "p90": 2546,
+    "max": 7576
+  },
+  "bytes": {
+    "n": 223,
+    "median": 35456,
+    "max": 16777216,
+    "total": 78988422
+  },
+  "redirected_sources": 16,
+  "detail_date_available": {
+    "count": 37,
+    "ratio": "14.74%"
+  },
+  "detail_text_chars": {
+    "n": 107,
+    "median": 1832,
+    "min": 0,
+    "max": 255816,
+    "gte_300": 100,
+    "gte_1000": 69
+  },
+  "capability_class": {
+    "adapter_needed": 84,
+    "limited": 75,
+    "direct": 64,
+    "manual_only": 27,
+    "unknown": 1
+  },
+  "policy_blocked": 9
+}

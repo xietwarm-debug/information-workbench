@@ -1,0 +1,396 @@
+{
+  "spec_version": "v0.6.1-fusion.1",
+  "generated_at": "2026-11-29T12:23:04.592062+00:00",
+  "summary": {
+    "records_unmappable": 0,
+    "fields_dropped_without_trace": 0,
+    "gemini_fields_total": 44,
+    "fields_mapped_cleanly": 19,
+    "fields_lossy": 25,
+    "lossy_payload_only": [
+      "original_name",
+      "region",
+      "subdomains",
+      "content_types",
+      "rate_limit",
+      "publication_schedule",
+      "fulltext_available",
+      "historical_data_available",
+      "quality_score",
+      "score_breakdown",
+      "quality_tier",
+      "weak_signal_value",
+      "business_opportunity_value",
+      "known_biases",
+      "limitations",
+      "independent_crosscheck_sources",
+      "recommended_usage",
+      "default_enabled"
+    ],
+    "lossy_degraded_mapping": [
+      "languages",
+      "domain",
+      "source_type",
+      "collection_methods",
+      "authentication",
+      "recommended_poll_interval_minutes",
+      "license"
+    ],
+    "fields_dropped": []
+  },
+  "records": [],
+  "field_disposition": [
+    {
+      "field": "source_id",
+      "target": "provenance.provider_record_id（+ provider_payload.source_id）",
+      "disposition": "clean",
+      "reason": "上游 ID 含语料库私有语义（pub_us_*），不可作为跨库主键"
+    },
+    {
+      "field": "publisher_id",
+      "target": "publisher_id",
+      "disposition": "clean",
+      "reason": "Gemini 的 publisher 粒度接近我方，可信度较高"
+    },
+    {
+      "field": "organization_id",
+      "target": "organization_id",
+      "disposition": "clean",
+      "reason": "其 org 粒度极粗（org_us_gov 覆盖 46 条联邦来源），直接采用会破坏独立性口径"
+    },
+    {
+      "field": "source_group_id",
+      "target": "provider_group_hint",
+      "disposition": "clean",
+      "reason": "其 group 是主题分组（grp_clinical_trials 横跨 5 个 org），不是独立性分组"
+    },
+    {
+      "field": "parent_source_id",
+      "target": "provider_payload.parent_source_id",
+      "disposition": "clean",
+      "reason": "全量为 null，说明上游未建父子源层级"
+    },
+    {
+      "field": "name",
+      "target": "display_name",
+      "disposition": "clean",
+      "reason": "显示名不做翻译，保留原文可追溯"
+    },
+    {
+      "field": "original_name",
+      "target": "provider_payload.original_name（+ notes 附注）",
+      "disposition": "payload_only",
+      "reason": "我方 schema 无 original_name 字段；语义被 notes 吸收，故标记 lossy"
+    },
+    {
+      "field": "publisher_name",
+      "target": "publisher_name",
+      "disposition": "clean",
+      "reason": "对齐见 §4 规则 B"
+    },
+    {
+      "field": "country",
+      "target": "country",
+      "disposition": "clean",
+      "reason": "我方 v0.6 用 UK 表示英国，非 ISO；本层不改写，只在比较侧归一"
+    },
+    {
+      "field": "region",
+      "target": "provider_payload.region",
+      "disposition": "payload_only",
+      "reason": "我方 schema 无区域字段；如需大区统计需从 country 派生"
+    },
+    {
+      "field": "languages",
+      "target": "languages",
+      "disposition": "degraded",
+      "reason": "其 languages 是“该来源可服务语种”，与我方“正文语种”语义不完全一致；超 6 项截断记 lossy"
+    },
+    {
+      "field": "domain",
+      "target": "domain_category",
+      "disposition": "degraded",
+      "reason": "历史与文化、农业与食品在我方枚举中无对应项，落 other"
+    },
+    {
+      "field": "subdomains",
+      "target": "provider_payload.subdomains",
+      "disposition": "payload_only",
+      "reason": "我方无子领域字段；用于后续打标，不入库"
+    },
+    {
+      "field": "source_type",
+      "target": "publisher_role",
+      "disposition": "degraded",
+      "reason": "INDEX_OR_AGGREGATOR 存在误标（HF Hub API、OSV 实为自建一手源），故与我方 role 冲突时进队列"
+    },
+    {
+      "field": "content_types",
+      "target": "provider_payload.content_types",
+      "disposition": "payload_only",
+      "reason": "我方 schema 无内容类型字段"
+    },
+    {
+      "field": "official_website",
+      "target": "evidence[]（并参与 org/publisher 域名键）",
+      "disposition": "clean",
+      "reason": "evidence 最小 1 条，故 official_website 是必要兜底"
+    },
+    {
+      "field": "publication_url",
+      "target": "evidence[]",
+      "disposition": "clean",
+      "reason": "publication_url 是人工阅读入口，不是可轮询端点"
+    },
+    {
+      "field": "description",
+      "target": "notes",
+      "disposition": "clean",
+      "reason": "保留原文便于人工判定"
+    },
+    {
+      "field": "collection_methods",
+      "target": "endpoint_kind",
+      "disposition": "degraded",
+      "reason": "GRAPHQL_API 无对应枚举值 → json_api；REST_API+OPEN_DATA 取 json_api"
+    },
+    {
+      "field": "collection_endpoints",
+      "target": "endpoint / alt_endpoints",
+      "disposition": "clean",
+      "reason": "端点是我方 source_id 的自然键，故必须存在"
+    },
+    {
+      "field": "api_documentation_url",
+      "target": "evidence[]（+ provider_payload）",
+      "disposition": "clean",
+      "reason": "对 json_api 类来源，文档页是最重要的接入证据"
+    },
+    {
+      "field": "authentication",
+      "target": "access_mode（主判据）+ auth_notes",
+      "disposition": "degraded",
+      "reason": "LOGIN_REQUIRED/APPROVAL_REQUIRED 归 institutional（需凭证即可，非人工）"
+    },
+    {
+      "field": "access_cost",
+      "target": "access_mode（次判据）+ legal.notes",
+      "disposition": "clean",
+      "reason": "FREE/FREEMIUM/PAID 三值，无 unknown 分支"
+    },
+    {
+      "field": "rate_limit",
+      "target": "rate_policy.min_interval_s（可解析时）+ provider_payload",
+      "disposition": "payload_only",
+      "reason": "自由文本，仅 7 条可解析"
+    },
+    {
+      "field": "publication_schedule",
+      "target": "provider_payload.publication_schedule（+ notes）",
+      "disposition": "payload_only",
+      "reason": "我方无更新节奏字段，用 recommended_poll 表达采集节奏"
+    },
+    {
+      "field": "recommended_poll_interval_minutes",
+      "target": "rate_policy.recommended_poll",
+      "disposition": "degraded",
+      "reason": "4320 分钟（72h）无对应档位 → weekly"
+    },
+    {
+      "field": "fulltext_available",
+      "target": "provider_payload.fulltext_available",
+      "disposition": "payload_only",
+      "reason": "我方用 quality.metadata 实测覆盖率表达，口径不同不可混用"
+    },
+    {
+      "field": "historical_data_available",
+      "target": "provider_payload.historical_data_available",
+      "disposition": "payload_only",
+      "reason": "历史回溯能力我方暂无字段"
+    },
+    {
+      "field": "license",
+      "target": "legal.license",
+      "disposition": "degraded",
+      "reason": "枚举无法承载 'Proprietary / Open Source per repo' 这类复合值"
+    },
+    {
+      "field": "usage_restrictions",
+      "target": "legal.notes",
+      "disposition": "clean",
+      "reason": "与 license 并列，人工判断依据"
+    },
+    {
+      "field": "quality_score",
+      "target": "provider_payload.quality_score",
+      "disposition": "payload_only",
+      "reason": "其 6 维（原创性/可追溯/权威/时效/独特价值/可编程性）与我方 6 维不同，混算会污染 tier"
+    },
+    {
+      "field": "score_breakdown",
+      "target": "provider_payload.score_breakdown",
+      "disposition": "payload_only",
+      "reason": "评分分项保留以便复核"
+    },
+    {
+      "field": "quality_tier",
+      "target": "provider_payload.quality_tier",
+      "disposition": "payload_only",
+      "reason": "其 S 档（81 条）在我方 A–E 中无对应，硬映射会虚高"
+    },
+    {
+      "field": "verification_status",
+      "target": "provenance.research_verification",
+      "disposition": "clean",
+      "reason": "这是“调研侧核验”，与我方“程序化探测”必须分开记录"
+    },
+    {
+      "field": "verification_date",
+      "target": "provenance.research_verification_date",
+      "disposition": "clean",
+      "reason": "用于判断调研结论新鲜度"
+    },
+    {
+      "field": "verification_evidence_urls",
+      "target": "evidence[]",
+      "disposition": "clean",
+      "reason": "evidence 不得为空，是该字段的兜底"
+    },
+    {
+      "field": "weak_signal_value",
+      "target": "provider_payload.weak_signal_value",
+      "disposition": "payload_only",
+      "reason": "弱信号价值是定性描述，我方由事件管线产出，不存于登记表"
+    },
+    {
+      "field": "business_opportunity_value",
+      "target": "provider_payload.business_opportunity_value",
+      "disposition": "payload_only",
+      "reason": "同上"
+    },
+    {
+      "field": "known_biases",
+      "target": "provider_payload.known_biases",
+      "disposition": "payload_only",
+      "reason": "偏置清单供人工调权，未进结构化字段"
+    },
+    {
+      "field": "limitations",
+      "target": "provider_payload.limitations（+ notes 摘要）",
+      "disposition": "payload_only",
+      "reason": "我方 notes 是自由文本，不承载列表结构"
+    },
+    {
+      "field": "independent_crosscheck_sources",
+      "target": "provider_payload.independent_crosscheck_sources",
+      "disposition": "payload_only",
+      "reason": "交叉核验候选未与我们 141 条做实体对齐（见 §10 局限）"
+    },
+    {
+      "field": "recommended_usage",
+      "target": "provider_payload.recommended_usage",
+      "disposition": "payload_only",
+      "reason": "接入建议属流程决策，不入登记表"
+    },
+    {
+      "field": "default_enabled",
+      "target": "provider_payload.default_enabled",
+      "disposition": "payload_only",
+      "reason": "其默认启用 45 条可作候选优先级参考，但不改变我方 status=candidate"
+    },
+    {
+      "field": "notes",
+      "target": "notes",
+      "disposition": "clean",
+      "reason": "双方 notes 并存，用前缀区分来源"
+    }
+  ],
+  "enum_fallbacks": [
+    {
+      "field": "license",
+      "fallback": "unknown",
+      "reason": "151 个自由文本许可值中以下无法可靠归入 schema 6 枚举，原文保留在 legal.notes 与 provider_payload",
+      "count": 43,
+      "values": {
+        "PostgreSQL License": 1,
+        "W3C Document License": 1,
+        "Public Statistical Release": 1,
+        "Statutory Government Procurement Information": 1,
+        "ESMA Legal Notice": 1,
+        "RBI Open Access (Attribution Required)": 1,
+        "Brazilian Open Data Policy": 1,
+        "Statutory Government Text": 1,
+        "National Public Legal Information": 1,
+        "HKSAR Official Legal Status PDF": 1,
+        "Subject to HK PDPO Cap.486": 1,
+        "SPC Judicial Public Data": 1,
+        "Government Administrative License Publicity": 1,
+        "CNIPA Data Usage Manual": 1,
+        "European Union Reuse Policy": 1,
+        "日本政府標準利用規約": 1,
+        "e-Gov 利用規約": 1,
+        "ITU Free Public Access Policy": 1,
+        "IETF Trust Open Data Policy": 1,
+        "Copernicus Open Data Policy (Free & Open)": 1,
+        "UN Open Access": 1,
+        "EU Public Access": 1,
+        "APNIC Open Data": 1,
+        "ACP Public Info": 1,
+        "JAXA ISAS Open Data": 1,
+        "NSFC Public Info": 1,
+        "NII / JSPS Open Data": 1,
+        "EMA Open Regulatory Data": 1,
+        "ICMR Public Data Policy": 1,
+        "EMA Open Access": 1,
+        "WHO Open Access": 1,
+        "Africa CDC Public Health Info": 1,
+        "ENTSO-E Open Data": 1,
+        "Elexon Open Data": 1,
+        "IRENA Open Data": 1,
+        "OPEC Data Policy": 1,
+        "Copernicus Licence (Free & Open)": 1,
+        "Open Data (source-specific)": 1,
+        "ODbL 1.0 / DbCL 1.0": 1,
+        "Public Open Data (FEWS NET)": 1,
+        "Brazilian Open Data": 1,
+        "WOAH Open Access": 1,
+        "National Archives of Japan Open Access": 1
+      }
+    },
+    {
+      "field": "domain",
+      "fallback": "other",
+      "reason": "我方 11 类 domain_category 无农业/历史文博类目",
+      "count": 23,
+      "values": {
+        "农业与食品": 11,
+        "历史与文化": 12
+      }
+    },
+    {
+      "field": "quality_tier",
+      "fallback": "不入我方 tier",
+      "reason": "其 S 档在我方 A–E 枚举中无对应，硬映射会虚高；tier 保留于 provider_payload",
+      "count": 81
+    },
+    {
+      "field": "country",
+      "fallback": "INT→GLOBAL",
+      "reason": "其用 INT 表示跨国家组织，我方 schema 用 GLOBAL",
+      "count": 16
+    },
+    {
+      "field": "languages",
+      "fallback": "超 6 项截断 / 非法值丢弃",
+      "reason": "schema 无上限但下游索引只取前 6；非法码值已在映射时记录 warning",
+      "count": 2
+    },
+    {
+      "field": "collection_methods",
+      "fallback": "GRAPHQL_API→json_api；REST_API+OPEN_DATA→json_api",
+      "reason": "我方 endpoint_kind 枚举无 graphql/多协议表达",
+      "count": 2
+    }
+  ],
+  "notes": "本文件是“确实无法映射”的白名单：records_unmappable 与 fields_dropped 均为空。25 个 lossy 字段中，17 个只落在 provider_payload（无具名目标字段），8 个做了枚举降级映射；两者都逐字保留原始值，不构成数据丢失。"
+}

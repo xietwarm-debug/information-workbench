@@ -1,0 +1,2 @@
+{"action": "reset_all_disabled", "changed": 390, "actor": "stage_f_admission"}
+{"action": "enable", "batch": "core_tier1", "enabled": ["src_3zqlvrmanm37ydoj", "src_4rwpphaokciwriid", "src_bz6jjorth5qgnumq", "src_reg6lgdayyvcecgz", "src_smasq3bajhqrji35", "src_oqo4lhpvdoant6g7", "src_frwy2iqspql6gaow", "src_zk6mtbgkivwdxi24", "src_s5znskllgcdyisjr", "src_ynmnhfs2ss2qfyo3"], "refused": [], "actor": "stage_f_admission", "at": "2026-11-29T12:35:46.141916Z"}

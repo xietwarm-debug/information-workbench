@@ -1,0 +1,288 @@
+{
+ "pairs": [
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.852,
+   "contain_a": 0.92,
+   "contain_b": 0.92,
+   "inter": 46
+  },
+  {
+   "a": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "jaccard": 0.03,
+   "contain_a": 0.056,
+   "contain_b": 0.061,
+   "inter": 2
+  },
+  {
+   "a": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "jaccard": 0.025,
+   "contain_a": 0.041,
+   "contain_b": 0.061,
+   "inter": 2
+  },
+  {
+   "a": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "b": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "jaccard": 0.024,
+   "contain_a": 0.056,
+   "contain_b": 0.041,
+   "inter": 2
+  },
+  {
+   "a": "01_WORLD_SOURCE_TAXONOMY.md",
+   "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "jaccard": 0.013,
+   "contain_a": 0.016,
+   "contain_b": 0.061,
+   "inter": 2
+  },
+  {
+   "a": "01_WORLD_SOURCE_TAXONOMY.md",
+   "b": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "jaccard": 0.013,
+   "contain_a": 0.016,
+   "contain_b": 0.056,
+   "inter": 2
+  },
+  {
+   "a": "01_WORLD_SOURCE_TAXONOMY.md",
+   "b": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "jaccard": 0.012,
+   "contain_a": 0.016,
+   "contain_b": 0.041,
+   "inter": 2
+  },
+  {
+   "a": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "05_COLLECTION_FEASIBILITY.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "05_COLLECTION_FEASIBILITY.md",
+   "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "05_COLLECTION_FEASIBILITY.md",
+   "b": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "05_COLLECTION_FEASIBILITY.md",
+   "b": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "04_CORE_SOURCES.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "04_CORE_SOURCES.md",
+   "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "04_CORE_SOURCES.md",
+   "b": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "04_CORE_SOURCES.md",
+   "b": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "04_CORE_SOURCES.md",
+   "b": "05_COLLECTION_FEASIBILITY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "01_WORLD_SOURCE_TAXONOMY.md",
+   "b": "09_IMPLEMENTATION_HANDOFF.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "01_WORLD_SOURCE_TAXONOMY.md",
+   "b": "05_COLLECTION_FEASIBILITY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "01_WORLD_SOURCE_TAXONOMY.md",
+   "b": "04_CORE_SOURCES.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "07_SOURCE_DISCOVERY_STRATEGY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "05_COLLECTION_FEASIBILITY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "04_CORE_SOURCES.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  },
+  {
+   "a": "00_EXECUTIVE_SUMMARY.md",
+   "b": "01_WORLD_SOURCE_TAXONOMY.md",
+   "jaccard": 0.0,
+   "contain_a": 0.0,
+   "contain_b": 0.0,
+   "inter": 0
+  }
+ ],
+ "doc_stats": {
+  "00_EXECUTIVE_SUMMARY.md": {
+   "chars": 5309,
+   "content_lines": 50,
+   "src_ids": 0,
+   "urls": 2
+  },
+  "01_WORLD_SOURCE_TAXONOMY.md": {
+   "chars": 9935,
+   "content_lines": 123,
+   "src_ids": 1,
+   "urls": 0
+  },
+  "04_CORE_SOURCES.md": {
+   "chars": 38515,
+   "content_lines": 363,
+   "src_ids": 45,
+   "urls": 67
+  },
+  "05_COLLECTION_FEASIBILITY.md": {
+   "chars": 50079,
+   "content_lines": 270,
+   "src_ids": 251,
+   "urls": 251
+  },
+  "06_WEAK_SIGNAL_SOURCE_ATLAS.md": {
+   "chars": 5170,
+   "content_lines": 36,
+   "src_ids": 62,
+   "urls": 0
+  },
+  "07_SOURCE_DISCOVERY_STRATEGY.md": {
+   "chars": 4424,
+   "content_lines": 49,
+   "src_ids": 0,
+   "urls": 0
+  },
+  "08_COVERAGE_GAPS_AND_LIMITATIONS.md": {
+   "chars": 3838,
+   "content_lines": 33,
+   "src_ids": 13,
+   "urls": 1
+  },
+  "09_IMPLEMENTATION_HANDOFF.md": {
+   "chars": 5331,
+   "content_lines": 50,
+   "src_ids": 0,
+   "urls": 2
+  }
+ },
+ "v00_vs_09": {
+  "shared_lines": 46,
+  "n00": 50,
+  "n09": 50,
+  "share_of_09_in_00": 0.92,
+  "share_of_00_in_09": 0.92,
+  "char_ratio": 0.9652255639097744,
+  "shingle_jaccard": 0.9223044397463002,
+  "title_identical": true
+ }
+}

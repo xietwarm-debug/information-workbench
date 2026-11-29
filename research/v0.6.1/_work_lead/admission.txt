@@ -1,0 +1,31 @@
+﻿== 分批 ==
+  core            57
+  background      44
+  needs_adapter   39
+  restricted      36
+  unavailable     35
+  needs_config    25
+  on_demand       15
+
+== core 按领域 == {'AI与计算技术': 35, '经济与商业': 4, '金融与投资': 6, '政策与法律': 11, '能源与环境': 1}
+== core 前 20 ==
+  src_cn_aliyun_bailian_cli                  html       https://help.aliyun.com/zh/model-studio/cli/changelog
+  src_cn_baidu_paddle_releases               html       https://github.com/PaddlePaddle/Paddle/releases
+  src_cn_clic_pmi                            html       http://www.clic.org.cn/data_list.html?code=pmi
+  src_cn_deepseek_changelog                  html       https://api-docs.deepseek.com/updates/
+  src_cn_deepseek_github                     html       https://github.com/deepseek-ai
+  src_cn_deepseek_pricing                    html       https://api-docs.deepseek.com/quick_start/pricing/
+  src_cn_huawei_ascend_cann                  html       https://www.hiascend.com/cann
+  src_cn_moj_consultations                   html       https://www.moj.gov.cn/lfyjzj/lflfyjzj/
+  src_cn_qwen_code_releases                  html       https://github.com/QwenLM/qwen-code/releases
+  src_cn_qwen_github                         html       https://github.com/QwenLM
+  src_cn_spc_case_library                    html       https://eastlawlibrary.court.gov.cn/court-digital-library-se
+  src_eu_ai_office                           html       https://digital-strategy.ec.europa.eu/en/policies/ai-office
+  src_eu_ecb_sdmx_api                        html       https://data.ecb.europa.eu/help/api/data
+  src_eu_edpb_decisions                      html       https://www.edpb.europa.eu/news/interplay-between-the-dsa-an
+  src_eu_eurlex_cellar                       html       https://op.europa.eu/en/advanced-sparql-query-editor
+  src_eu_eurostat_sdmx_api                   html       https://ec.europa.eu/eurostat/web/user-guides/data-browser/a
+  src_eu_have_your_say                       html       https://have-your-say.ec.europa.eu/index_en
+  src_eu_sanctions_map                       pdf        https://www.sanctionsmap.eu/api/v1/pdf/regime?id%5B%5D=26&in
+  src_eu_ted_procurement_api                 html       https://docs.ted.europa.eu/api/latest/search.html
+  src_fr_mistral_changelog                   html       https://docs.mistral.ai/resources/changelogs

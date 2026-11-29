@@ -1,0 +1,237 @@
+﻿{
+ "db": {
+  "articles_total": 2738,
+  "registry_sources": 390,
+  "registry_enabled": 10,
+  "registry_active": 9,
+  "publishers": 1176,
+  "channels": 2840,
+  "endpoints": 2992,
+  "events": 1453,
+  "event_articles": 1531,
+  "weak_signals": 21,
+  "material_links": 207,
+  "source_health": 390,
+  "probe_runs": 391
+ },
+ "new_materials": {
+  "articles_after_v06_baseline": 167,
+  "with_body": 47,
+  "eligible_tier": 46,
+  "no_published_at": 0,
+  "backfill_flagged": 165,
+  "by_tier": [
+   [
+    "U",
+    91
+   ],
+   [
+    "C",
+    35
+   ],
+   [
+    "D",
+    30
+   ],
+   [
+    "B",
+    10
+   ],
+   [
+    "A",
+    1
+   ]
+  ],
+  "by_source": [
+   {
+    "sid": "src_ynmnhfs2ss2qfyo3",
+    "provider": null,
+    "c": 40,
+    "avg_body": 1078.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_zk6mtbgkivwdxi24",
+    "provider": null,
+    "c": 40,
+    "avg_body": 539.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_frwy2iqspql6gaow",
+    "provider": null,
+    "c": 30,
+    "avg_body": 8942.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_bz6jjorth5qgnumq",
+    "provider": null,
+    "c": 20,
+    "avg_body": 353.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_reg6lgdayyvcecgz",
+    "provider": null,
+    "c": 12,
+    "avg_body": 18554.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_4rwpphaokciwriid",
+    "provider": null,
+    "c": 10,
+    "avg_body": 14763.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_oqo4lhpvdoant6g7",
+    "provider": null,
+    "c": 10,
+    "avg_body": 6993.0,
+    "no_date": 0
+   },
+   {
+    "sid": "src_smasq3bajhqrji35",
+    "provider": null,
+    "c": 5,
+    "avg_body": 2860.0,
+    "no_date": 0
+   }
+  ],
+  "provenance_complete": 167
+ },
+ "registry_status": [
+  [
+   "verified",
+   193
+  ],
+  [
+   "degraded",
+   106
+  ],
+  [
+   "probed",
+   54
+  ],
+  [
+   "dead",
+   15
+  ],
+  [
+   "suspended",
+   13
+  ],
+  [
+   "active",
+   9
+  ]
+ ],
+ "enabled_list": [
+  {
+   "source_id": "src_3zqlvrmanm37ydoj",
+   "display_name": "OpenAI News",
+   "status": "active",
+   "endpoint_kind": "rss",
+   "poll_interval_minutes": 60,
+   "next_run_at": "2026-11-29 13:17:19.871303"
+  },
+  {
+   "source_id": "src_4rwpphaokciwriid",
+   "display_name": "Microsoft Research Blog",
+   "status": "active",
+   "endpoint_kind": "rss",
+   "poll_interval_minutes": 60,
+   "next_run_at": "2026-11-29 13:46:58.939536"
+  },
+  {
+   "source_id": "src_bz6jjorth5qgnumq",
+   "display_name": "美联储全部新闻稿",
+   "status": "active",
+   "endpoint_kind": "rss",
+   "poll_interval_minutes": 60,
+   "next_run_at": "2026-11-29 13:46:58.939536"
+  },
+  {
+   "source_id": "src_frwy2iqspql6gaow",
+   "display_name": "PostgreSQL 官方发布与 RSS",
+   "status": "active",
+   "endpoint_kind": "rss",
+   "poll_interval_minutes": 720,
+   "next_run_at": "2026-11-30 00:46:58.939536"
+  },
+  {
+   "source_id": "src_oqo4lhpvdoant6g7",
+   "display_name": "Our World in Data",
+   "status": "active",
+   "endpoint_kind": "atom",
+   "poll_interval_minutes": 60,
+   "next_run_at": "2026-11-29 13:46:58.939536"
+  },
+  {
+   "source_id": "src_reg6lgdayyvcecgz",
+   "display_name": "Carbon Brief",
+   "status": "active",
+   "endpoint_kind": "rss",
+   "poll_interval_minutes": 60,
+   "next_run_at": "2026-11-29 13:46:58.939536"
+  },
+  {
+   "source_id": "src_s5znskllgcdyisjr",
+   "display_name": "IETF Datatracker 互联网协议标准 API",
+   "status": "active",
+   "endpoint_kind": "json_api",
+   "poll_interval_minutes": 360,
+   "next_run_at": "2026-11-29 18:46:58.939536"
+  },
+  {
+   "source_id": "src_smasq3bajhqrji35",
+   "display_name": "arXiv API (cat:cs.AI)",
+   "status": "active",
+   "endpoint_kind": "atom",
+   "poll_interval_minutes": 60,
+   "next_run_at": "2026-11-29 13:46:58.939536"
+  },
+  {
+   "source_id": "src_ynmnhfs2ss2qfyo3",
+   "display_name": "英国 MHRA 药品安全更新与召回预警 (Atom)",
+   "status": "active",
+   "endpoint_kind": "atom",
+   "poll_interval_minutes": 360,
+   "next_run_at": "2026-11-29 18:46:58.939536"
+  },
+  {
+   "source_id": "src_zk6mtbgkivwdxi24",
+   "display_name": "英国竞争与市场管理局案件库 (UK CMA Cases)",
+   "status": "degraded",
+   "endpoint_kind": "atom",
+   "poll_interval_minutes": 360,
+   "next_run_at": "2026-11-29 18:47:19.923382"
+  }
+ ],
+ "admission": {
+  "background": 24,
+  "needs_endpoint": 80,
+  "needs_adapter": 39,
+  "unavailable": 35,
+  "core": 16,
+  "needs_config": 15,
+  "restricted": 36,
+  "on_demand": 6
+ },
+ "stage_c_totals": {
+  "sources": 251,
+  "parsed": 128,
+  "obtained": 167,
+  "endpoint_reachable": 194,
+  "entry_reachable": 225,
+  "resolved_endpoints": 19
+ },
+ "core_catalog": {
+  "core_tier1": 10,
+  "core_tier2": 40,
+  "background": 80,
+  "background_discovery": 15
+ }
+}

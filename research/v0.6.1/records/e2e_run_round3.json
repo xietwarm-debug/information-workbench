@@ -1,0 +1,249 @@
+{
+  "started_at": "2026-11-29T20:40:27.242128",
+  "steps": [
+    {
+      "step": "precondition",
+      "at": "2026-11-29T20:40:27.245634",
+      "registry_total": 390,
+      "enabled_before": 10,
+      "articles_before": 2571
+    },
+    {
+      "step": "collect",
+      "at": "2026-11-29T20:40:51.370383",
+      "elapsed_s": 24.0,
+      "summary": {
+        "tick_at": "2026-11-29T12:40:27.373052Z",
+        "claimed": 10,
+        "ran": 10,
+        "ok": 9,
+        "failed": 1,
+        "skipped_deadline": 0,
+        "deadline_hit": false,
+        "budget_limited": false,
+        "reclaimed_stale": 0,
+        "worker": "reg-40884-fc5f97",
+        "results": [
+          {
+            "source_id": "src_3zqlvrmanm37ydoj",
+            "ok": true,
+            "items": 60,
+            "error_type": null,
+            "http_status": 200,
+            "skipped": false
+          },
+          {
+            "source_id": "src_4rwpphaokciwriid",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_bz6jjorth5qgnumq",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_frwy2iqspql6gaow",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_oqo4lhpvdoant6g7",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_reg6lgdayyvcecgz",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_s5znskllgcdyisjr",
+            "ok": false,
+            "items": 0,
+            "error_type": "ADAPTER",
+            "http_status": 200,
+            "reason_code": "ADAPTER_REQUIRED"
+          },
+          {
+            "source_id": "src_smasq3bajhqrji35",
+            "ok": true,
+            "items": 5,
+            "error_type": null,
+            "http_status": 200,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_ynmnhfs2ss2qfyo3",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          },
+          {
+            "source_id": "src_zk6mtbgkivwdxi24",
+            "ok": true,
+            "items": 0,
+            "error_type": null,
+            "http_status": 304,
+            "reason_code": null
+          }
+        ],
+        "claimed_ids": [
+          "src_3zqlvrmanm37ydoj",
+          "src_4rwpphaokciwriid",
+          "src_bz6jjorth5qgnumq",
+          "src_frwy2iqspql6gaow",
+          "src_oqo4lhpvdoant6g7",
+          "src_reg6lgdayyvcecgz",
+          "src_s5znskllgcdyisjr",
+          "src_smasq3bajhqrji35",
+          "src_ynmnhfs2ss2qfyo3",
+          "src_zk6mtbgkivwdxi24"
+        ],
+        "elapsed_ms": 24000
+      }
+    },
+    {
+      "step": "ingest",
+      "at": "2026-11-29T20:40:51.374890",
+      "articles_after": 2576,
+      "new_articles": 5,
+      "registry_linked_sample": 5,
+      "material_links": 45,
+      "source_health_rows": 390,
+      "sample_no_published_at": 0,
+      "sample": [
+        {
+          "article_id": 2576,
+          "title": "Enhancing Maritime Domain Awareness using Latent Space Repre",
+          "url": "https://arxiv.org/abs/2611.34899v1",
+          "published_at": "2026-11-25T18:51:36",
+          "registry_source_id": "src_smasq3bajhqrji35",
+          "provider": null
+        },
+        {
+          "article_id": 2575,
+          "title": "$μ$-Bench: Benchmarking Multi-User Task Completion in Shared",
+          "url": "https://arxiv.org/abs/2611.34920v1",
+          "published_at": "2026-11-25T18:58:42",
+          "registry_source_id": "src_smasq3bajhqrji35",
+          "provider": null
+        },
+        {
+          "article_id": 2574,
+          "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
+          "url": "https://arxiv.org/abs/2611.34928v1",
+          "published_at": "2026-11-25T18:59:11",
+          "registry_source_id": "src_smasq3bajhqrji35",
+          "provider": null
+        },
+        {
+          "article_id": 2573,
+          "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+          "url": "https://arxiv.org/abs/2611.34934v1",
+          "published_at": "2026-11-25T18:59:28",
+          "registry_source_id": "src_smasq3bajhqrji35",
+          "provider": null
+        },
+        {
+          "article_id": 2572,
+          "title": "Spectrum Adaptation of AI-Native Autoencoder Communications ",
+          "url": "https://arxiv.org/abs/2611.34942v1",
+          "published_at": "2026-11-25T18:59:57",
+          "registry_source_id": "src_smasq3bajhqrji35",
+          "provider": null
+        },
+        {
+          "article_id": 2571,
+          "title": "In situ studies of the electromechanical effects of ZnO nano",
+          "url": "https://hal.science/hal-05886624v1",
+          "published_at": "2023-10-16T00:00:00",
+          "registry_source_id": null,
+          "provider": null
+        },
+        {
+          "article_id": 2570,
+          "title": "Tuer n'est pas jouer",
+          "url": "https://shs.hal.science/halshs-05886625v1",
+          "published_at": "2026-11-30T00:00:00",
+          "registry_source_id": null,
+          "provider": null
+        },
+        {
+          "article_id": 2569,
+          "title": "Souveraineté technologique numérique : reprendre la maîtrise",
+          "url": "https://shs.hal.science/halshs-05886626v1",
+          "published_at": "2026-11-30T00:00:00",
+          "registry_source_id": null,
+          "provider": null
+        },
+        {
+          "article_id": 2568,
+          "title": "Souveraineté technologique : la fabrique d'un attribut de l'",
+          "url": "https://shs.hal.science/halshs-05886627v1",
+          "published_at": "2026-11-30T00:00:00",
+          "registry_source_id": null,
+          "provider": null
+        },
+        {
+          "article_id": 2567,
+          "title": "Les enjeux de la souveraineté technologique en droit des soc",
+          "url": "https://shs.hal.science/halshs-05886628v1",
+          "published_at": "2026-11-30T00:00:00",
+          "registry_source_id": null,
+          "provider": null
+        }
+      ]
+    },
+    {
+      "step": "cluster",
+      "at": "2026-11-29T20:41:04.351892",
+      "module": "app.events.cluster",
+      "elapsed_s": 13.0,
+      "result": "{'articles': 5, 'created': 5, 'linked': 0, 'updates': 0, 'duplicates': 0, 'related': 0, 'skipped': 0, 'uncertain': 0, 'credits': 0.0, 'decisions': {'UNRELATED': 5}, 'errors': [], 'elapsed_s': 7.5}"
+    },
+    {
+      "step": "signals",
+      "at": "2026-11-29T20:41:07.551958",
+      "elapsed_s": 3.0,
+      "keys": [
+        "ok",
+        "detected",
+        "created",
+        "updated",
+        "signal_ids",
+        "abstained",
+        "abstain_reason",
+        "suppressed_examples",
+        "telemetry",
+        "message"
+      ],
+      "summary": {
+        "ok": true,
+        "detected": 20,
+        "created": 0,
+        "updated": 20,
+        "abstained": false
+      }
+    }
+  ],
+  "ok": true,
+  "finished_at": "2026-11-29T20:41:07.551958"
+}

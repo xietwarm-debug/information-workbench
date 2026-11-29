@@ -1,0 +1,64 @@
+﻿python.exe : E:\Work\search\information-workbench\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarnin
+g: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more inform
+ation, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+所在位置 行:1 字符: 260
++ ... NG="utf-8"; & "..\.venv\Scripts\python.exe" -X utf8 ..\research\v0.6. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\Work\search\...l#socks-proxies:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+{
+  "C1_independence": {
+    "material_links": 207,
+    "link_kinds": {
+      "exact": 206,
+      "reprint": 1
+    },
+    "materials_cited_by_multiple_sources": 0,
+    "naive_source_count": 390,
+    "organization_count": 261,
+    "primary_only_organization_count": 229,
+    "inflation_ratio": 1.7,
+    "note": "独立信源按 primary 机构计；索引/聚合/转载不计（link_kind=reprint 只留溯源边）"
+  },
+  "C2_paused_source": {
+    "source_id": "src_3zqlvrmanm37ydoj",
+    "claimed_in_tick": false,
+    "claimed_total": 9,
+    "claimed_others": [
+      "src_4rwpphaokciwriid",
+      "src_bz6jjorth5qgnumq",
+      "src_frwy2iqspql6gaow",
+      "src_oqo4lhpvdoant6g7",
+      "src_reg6lgdayyvcecgz",
+      "src_s5znskllgcdyisjr",
+      "src_smasq3bajhqrji35",
+      "src_ynmnhfs2ss2qfyo3",
+      "src_zk6mtbgkivwdxi24"
+    ],
+    "probe_runs_before": 1,
+    "probe_runs_after": 1,
+    "new_requests_for_paused": 0,
+    "conclusion": "暂停源未被认领且零新增探测记录"
+  },
+  "C3_after_failures": {
+    "source_id": "src_zk6mtbgkivwdxi24",
+    "consecutive_failures": 6,
+    "breaker_state": "open",
+    "backoff_level": 6,
+    "backoff_until": "2026-11-29T15:27:19.873303",
+    "status": "degraded",
+    "next_run_at": "2026-11-29T18:47:19.873303",
+    "backoff_hours": 2.67
+  },
+  "C3_after_recovery": {
+    "consecutive_failures": 0,
+    "breaker_state": "closed",
+    "status": "degraded",
+    "next_run_at": "2026-11-29T18:47:19.923382",
+    "recovers": true
+  }
+}
+
+written: E:\Work\search\information-workbench\research\v0.6.1\records\stage_g_extra_checks.json

@@ -1,0 +1,80 @@
+﻿{
+ "fusion_version": "v0.6.1-fusion.1",
+ "generated_at": "2026-11-29T12:19:51.300837+00:00",
+ "inputs": {
+  "our_registry": "docs/v0.6/source_engineering/07_VALIDATED_EXPERIMENTAL_SOURCES.json",
+  "our_sources": 141,
+  "provider_registry": "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json",
+  "provider_records": 251,
+  "provider_fields": 44,
+  "audit_report_present": true
+ },
+ "input_hashes": {
+  "research/v0.6.1/gemini_raw/00_EXECUTIVE_SUMMARY.md": "635141aea74e51f4b16c4ab7f4d8b5a303135ed17fa68b49a779ddda40bc9c30",
+  "research/v0.6.1/gemini_raw/01_WORLD_SOURCE_TAXONOMY.md": "4e1507d67728506b003e0fd8a456c3003a8252f30cd14934be821b8d188d14b8",
+  "research/v0.6.1/gemini_raw/02_SOURCE_REGISTRY.json": "541c4363ba8f06dd34197d187fc4baf8e5e8bd69e67899d9c7b6399f5a4149c9",
+  "research/v0.6.1/gemini_raw/03_SOURCE_REGISTRY.csv": "7fbfe23d0a8963757a1300010b282effca5973cd84f04adb348483543acdf2d4",
+  "research/v0.6.1/gemini_raw/04_CORE_SOURCES.md": "68be80dbdedb12263f6975d5832fcb7caabec8a63e6b1318e498e1b8cb6ecb12",
+  "research/v0.6.1/gemini_raw/05_COLLECTION_FEASIBILITY.md": "6ca76e3336d775b71773d94908b5b3b663b797b89a1a45ac86fa29f885b2507f",
+  "research/v0.6.1/gemini_raw/06_WEAK_SIGNAL_SOURCE_ATLAS.md": "b082f2479a5d32a2acab7a68588a556ff06cef15c056a5290571a45c93e6ada6",
+  "research/v0.6.1/gemini_raw/07_SOURCE_DISCOVERY_STRATEGY.md": "7d409ab26c19b4973ad5364cb31dad828da1ec29631544fd0584663f43adf62a",
+  "research/v0.6.1/gemini_raw/08_COVERAGE_GAPS_AND_LIMITATIONS.md": "64e99251e0ad354341a206cf4ce8e22c580c93d2de52a18a48db22b765124f3c",
+  "research/v0.6.1/gemini_raw/09_IMPLEMENTATION_HANDOFF.md": "a5ffe2dd27f260217befaa7730729205d9a1c505ce098651ca37620636e00f85",
+  "docs/v0.6/source_engineering/07_VALIDATED_EXPERIMENTAL_SOURCES.json": "0adc7787b3dec37b24d6dc617e5e0c5a73d411cd398b054cd9843425d47b25de",
+  "docs/v0.6/source_engineering/06_SOURCE_REGISTRY_SCHEMA.json": "44ec927fc738b86297de15452e5849ac32282a313722e372b6beba543593993a"
+ },
+ "counts": {
+  "our_before": 141,
+  "provider_before": 251,
+  "before_total": 392,
+  "merged_after": 390,
+  "records_removed_as_duplicate": 2,
+  "our_origin_records": 141,
+  "provider_origin_records": 249
+ },
+ "per_provider": {
+  "self_built": 140,
+  "gemini": 188,
+  "merged": 62
+ },
+ "per_domain": {
+  "our_before": {
+   "research": 29,
+   "gov_policy": 19,
+   "macro_econ": 18,
+   "ai_compute": 17,
+   "energy_env": 14,
+   "health": 12,
+   "listed_filings": 10,
+   "engineering": 8,
+   "jobs_demand": 8,
+   "social_pop": 6
+  },
+  "provider_before": {
+   "ai_compute": 55,
+   "macro_econ": 40,
+   "gov_policy": 33,
+   "engineering": 26,
+   "other": 23,
+   "health": 20,
+   "research": 17,
+   "jobs_demand": 14,
+   "energy_env": 12,
+   "social_pop": 7,
+   "listed_filings": 4
+  },
+  "merged_after": {
+   "ai_compute": 72,
+   "macro_econ": 57,
+   "gov_policy": 52,
+   "research": 46,
+   "engineering": 34,
+   "health": 31,
+   "energy_env": 26,
+   "other": 23,
+   "jobs_demand": 22,
+   "listed_filings": 14,
+   "social_pop": 13
+  }
+ },
+ "per_endpoin

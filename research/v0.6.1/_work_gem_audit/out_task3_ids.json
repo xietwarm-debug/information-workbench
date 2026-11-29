@@ -1,0 +1,1846 @@
+{
+ "source_id_nonconforming": [
+  [
+   "src_uk_deepmind_gemma",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_global_mcp_spec",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_uk_aisi_research",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_global_osv_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_ghsa_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_mitre_cvelistv5",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_mitre_attack",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_cn_cnvd",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_cn_cnnvd",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_python_peps",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_rust_rfcs",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_tc39_proposals",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_k8s_keps_releases",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_linux_kernel",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_postgresql_releases",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_pytorch_releases",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_vllm_releases",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_huggingface_hub_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_cncf_landscape",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_w3c_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_worldbank_indicators_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_un_comtrade_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_wto_timeseries_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_hk_hkexnews",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_uk_boe_iadb",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_uk_fca_register_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_uk_companies_house_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_global_bis_sdmx_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_imf_sdmx_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_hk_elegislation",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_hk_egazette",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_uk_legislation_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_uk_govuk_consultations",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_uk_cma_cases",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_eu_epo_ops_api",
+   [
+    "country_token=EU vs country=INT"
+   ]
+  ],
+  [
+   "src_global_wipo_patentscope",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_unhcr_refugee_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_wb_pip_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_iec_just_published",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_ieee_xplore_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_itu_t_recs",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_3gpp_tta",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_ietf_datatracker_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_semi_standards",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_unece_wp29",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_ripestat_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_imo_gisis",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_arxiv_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_openalex_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_crossref_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_zenodo_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_osf_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_eu_cordis_opendata",
+   [
+    "country_token=EU vs country=LU"
+   ]
+  ],
+  [
+   "src_uk_ukri_gtr_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_cn_nsfc_kd",
+   [
+    "slug_too_short"
+   ]
+  ],
+  [
+   "src_global_inspire_hep_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_who_ictrp",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_cn_chictr",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_in_ctri",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_uk_mhra_dsu_atom",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_global_uniprot_rest_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_who_don",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_who_gho_odata",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_af_africacdc_briefs",
+   [
+    "country_token=AF vs country=ET"
+   ]
+  ],
+  [
+   "src_uk_elexon_bmrs_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_global_irena_irenastat",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_opec_momr",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_climate_trace_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_openaq_api_v3",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_gbif_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_oecd_employment_sdmx",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_ilo_ilostat_sdmx",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_uk_ons_vacs02_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_global_unesco_uis_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_stackoverflow_survey",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_faostat_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_fao_ffpi",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_fewsnet_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_woah_wahis",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_uk_tna_discovery_api",
+   [
+    "country_token=UK vs country=GB"
+   ]
+  ],
+  [
+   "src_eu_europeana_api",
+   [
+    "country_token=EU vs country=NL"
+   ]
+  ],
+  [
+   "src_global_unesco_whc_opendata",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_wikimedia_pageviews_api",
+   [
+    "no_match"
+   ]
+  ],
+  [
+   "src_global_wikidata_sparql",
+   [
+    "no_match"
+   ]
+  ]
+ ],
+ "publisher_ids": [
+  "pub_af_africacdc",
+  "pub_au_abs",
+  "pub_au_aemo",
+  "pub_au_apnic",
+  "pub_au_rba",
+  "pub_br_bcb",
+  "pub_br_conab",
+  "pub_ca_boc",
+  "pub_ca_statcan",
+  "pub_ch_cern",
+  "pub_ch_cern_zenodo",
+  "pub_ch_ecma_tc39",
+  "pub_cn_alibaba_cloud",
+  "pub_cn_alibaba_qwen",
+  "pub_cn_baidu",
+  "pub_cn_caict",
+  "pub_cn_cflp_clic",
+  "pub_cn_chictr",
+  "pub_cn_cncert",
+  "pub_cn_cninfo",
+  "pub_cn_cnipa",
+  "pub_cn_cnnvd",
+  "pub_cn_deepseek",
+  "pub_cn_gacc",
+  "pub_cn_huawei_ascend",
+  "pub_cn_mara",
+  "pub_cn_miit_eidc",
+  "pub_cn_modelscope",
+  "pub_cn_mof_ccgp",
+  "pub_cn_mofcom",
+  "pub_cn_mohrss",
+  "pub_cn_moj",
+  "pub_cn_nbs",
+  "pub_cn_nmpa_cde",
+  "pub_cn_nmpa_cmde",
+  "pub_cn_npc",
+  "pub_cn_nsfc",
+  "pub_cn_pboc",
+  "pub_cn_pcl",
+  "pub_cn_sac",
+  "pub_cn_samr",
+  "pub_cn_samr_dprc",
+  "pub_cn_spc",
+  "pub_cn_state_council",
+  "pub_cn_zhipu",
+  "pub_eu_cen",
+  "pub_eu_dg_comp",
+  "pub_eu_dg_empl",
+  "pub_eu_dg_fisma",
+  "pub_eu_dg_just",
+  "pub_eu_dg_sante",
+  "pub_eu_easa",
+  "pub_eu_ec",
+  "pub_eu_ec_cnect",
+  "pub_eu_ecb",
+  "pub_eu_ecmwf_c3s",
+  "pub_eu_edpb",
+  "pub_eu_efsa",
+  "pub_eu_ema",
+  "pub_eu_enisa",
+  "pub_eu_entsoe",
+  "pub_eu_esa",
+  "pub_eu_esma",
+  "pub_eu_etsi",
+  "pub_eu_europeana",
+  "pub_eu_eurostat",
+  "pub_eu_op_cordis",
+  "pub_eu_op_eurlex",
+  "pub_eu_op_ted",
+  "pub_fr_mistral",
+  "pub_global_3gpp",
+  "pub_global_bis",
+  "pub_global_climatetrace",
+  "pub_global_cncf",
+  "pub_global_crossref",
+  "pub_global_fao",
+  "pub_global_gbif",
+  "pub_global_iec",
+  "pub_global_ieee",
+  "pub_global_ietf",
+  "pub_global_ilo",
+  "pub_global_imf",
+  "pub_global_imo",
+  "pub_global_inspire",
+  "pub_global_irena",
+  "pub_global_itu",
+  "pub_global_kernel_org",
+  "pub_global_mcp",
+  "pub_global_oecd",
+  "pub_global_opec",
+  "pub_global_pgdg",
+  "pub_global_psf",
+  "pub_global_pytorch",
+  "pub_global_rust",
+  "pub_global_semi",
+  "pub_global_un_stats",
+  "pub_global_unece",
+  "pub_global_unesco",
+  "pub_global_unesco_uis",
+  "pub_global_unhcr",
+  "pub_global_uniprot",
+  "pub_global_vllm",
+  "pub_global_w3c",
+  "pub_global_who",
+  "pub_global_wikimedia",
+  "pub_global_wipo",
+  "pub_global_woah",
+  "pub_global_worldbank",
+  "pub_global_wto",
+  "pub_hk_censtatd",
+  "pub_hk_doj",
+  "pub_hk_gld",
+  "pub_hk_hkex",
+  "pub_hk_hkma",
+  "pub_in_icmr_nims",
+  "pub_in_rbi",
+  "pub_int_epo",
+  "pub_jp_boj",
+  "pub_jp_digital_agency",
+  "pub_jp_fsa",
+  "pub_jp_ipa_jpcert",
+  "pub_jp_jaxa",
+  "pub_jp_jpcert",
+  "pub_jp_naj_jacar",
+  "pub_jp_ndl",
+  "pub_jp_nii_jsps",
+  "pub_jp_pmda",
+  "pub_jp_sakana",
+  "pub_jp_stat_bureau",
+  "pub_kr_bok",
+  "pub_kr_fss",
+  "pub_kr_kisa",
+  "pub_kr_kostat",
+  "pub_kr_moleg",
+  "pub_nl_rijksmuseum",
+  "pub_nl_ripe_ncc",
+  "pub_pa_acp",
+  "pub_sa_sama",
+  "pub_sg_agc",
+  "pub_sg_mas",
+  "pub_tw_dgbas",
+  "pub_tw_twse",
+  "pub_uk_aisi",
+  "pub_uk_boe",
+  "pub_uk_cma",
+  "pub_uk_companies_house",
+  "pub_uk_deepmind",
+  "pub_uk_elexon",
+  "pub_uk_fca",
+  "pub_uk_gds",
+  "pub_uk_mhra",
+  "pub_uk_ons",
+  "pub_uk_tna",
+  "pub_uk_ukri",
+  "pub_us_anthropic",
+  "pub_us_bea",
+  "pub_us_bls",
+  "pub_us_census",
+  "pub_us_cfpb",
+  "pub_us_cftc",
+  "pub_us_cisa",
+  "pub_us_cornell_arxiv",
+  "pub_us_cos",
+  "pub_us_cpsc",
+  "pub_us_cshl",
+  "pub_us_dol_onet",
+  "pub_us_eia",
+  "pub_us_faa",
+  "pub_us_fcc",
+  "pub_us_fda",
+  "pub_us_fed_board",
+  "pub_us_fewsnet",
+  "pub_us_freelaw",
+  "pub_us_ftc",
+  "pub_us_github",
+  "pub_us_google_ai",
+  "pub_us_google_oss_sec",
+  "pub_us_gsa",
+  "pub_us_huggingface",
+  "pub_us_ita_bis",
+  "pub_us_lbnl_mp",
+  "pub_us_loc",
+  "pub_us_meta_ai",
+  "pub_us_metmuseum",
+  "pub_us_mitre",
+  "pub_us_nara",
+  "pub_us_nara_ofr",
+  "pub_us_nasa",
+  "pub_us_ncbi",
+  "pub_us_nces",
+  "pub_us_nhtsa",
+  "pub_us_nih",
+  "pub_us_nist",
+  "pub_us_nlm_nih",
+  "pub_us_noaa",
+  "pub_us_nrel",
+  "pub_us_nsf",
+  "pub_us_openai",
+  "pub_us_openaq",
+  "pub_us_ourresearch",
+  "pub_us_rcsb_pdb",
+  "pub_us_scotus",
+  "pub_us_sec",
+  "pub_us_smithsonian",
+  "pub_us_stackoverflow",
+  "pub_us_stlouisfed",
+  "pub_us_treasury",
+  "pub_us_treasury_ofac",
+  "pub_us_usda_nass",
+  "pub_us_usda_oce",
+  "pub_us_usgs",
+  "pub_us_uspto",
+  "pub_us_xai",
+  "pub_za_sarb"
+ ],
+ "organization_ids": [
+  "org_3gpp",
+  "org_african_union",
+  "org_alibaba",
+  "org_alphabet",
+  "org_anthropic",
+  "org_apnic",
+  "org_au_aemo",
+  "org_au_gov",
+  "org_baidu",
+  "org_bis",
+  "org_br_gov",
+  "org_ca_gov",
+  "org_cen_cenelec",
+  "org_cern",
+  "org_climatetrace",
+  "org_cn_cflp",
+  "org_cn_chictr",
+  "org_cn_gov",
+  "org_cn_miit",
+  "org_cn_spc",
+  "org_cornell_university",
+  "org_cos",
+  "org_crossref",
+  "org_cshl",
+  "org_deepseek",
+  "org_ecma",
+  "org_ecmwf",
+  "org_entsoe",
+  "org_epo",
+  "org_esa",
+  "org_etsi",
+  "org_eu",
+  "org_europeana",
+  "org_federal_reserve",
+  "org_fewsnet",
+  "org_freelawproject",
+  "org_gbif",
+  "org_hk_gov",
+  "org_hkex",
+  "org_huawei",
+  "org_huggingface",
+  "org_iec",
+  "org_ieee",
+  "org_ietf",
+  "org_imf",
+  "org_in_gov",
+  "org_irena",
+  "org_jp_boj",
+  "org_jp_gov",
+  "org_jp_ipa",
+  "org_jp_jaxa",
+  "org_jp_jsps",
+  "org_jpcert",
+  "org_kr_gov",
+  "org_linux_foundation",
+  "org_mcp",
+  "org_meta",
+  "org_metmuseum",
+  "org_microsoft",
+  "org_mistral",
+  "org_mitre",
+  "org_oecd",
+  "org_opec",
+  "org_openai",
+  "org_openaq",
+  "org_ourresearch",
+  "org_pa_acp",
+  "org_pcl",
+  "org_postgresql",
+  "org_psf",
+  "org_rijksmuseum",
+  "org_ripe_ncc",
+  "org_rust_foundation",
+  "org_sa_gov",
+  "org_sakana_ai",
+  "org_semi",
+  "org_sg_gov",
+  "org_smithsonian",
+  "org_stackoverflow",
+  "org_szse",
+  "org_tw_gov",
+  "org_twse",
+  "org_uk_elexon",
+  "org_uk_gov",
+  "org_un",
+  "org_uniprot_consortium",
+  "org_us_doe",
+  "org_us_gov",
+  "org_vllm",
+  "org_w3c",
+  "org_wikimedia",
+  "org_woah",
+  "org_worldbank",
+  "org_wto",
+  "org_wwpdb",
+  "org_xai",
+  "org_za_gov",
+  "org_zhipu"
+ ],
+ "source_group_ids": [
+  "grp_3gpp_specs",
+  "grp_air_quality",
+  "grp_alibaba_bailian",
+  "grp_alibaba_qwen",
+  "grp_animal_health",
+  "grp_anthropic_platform",
+  "grp_arxiv",
+  "grp_au_labour",
+  "grp_au_power_grid",
+  "grp_au_rba",
+  "grp_aviation_safety",
+  "grp_baidu_ai",
+  "grp_baidu_paddle",
+  "grp_bio_preprints",
+  "grp_biodiversity",
+  "grp_bis_stats",
+  "grp_br_agri",
+  "grp_br_bcb",
+  "grp_ca_boc",
+  "grp_ca_stats",
+  "grp_caict_research",
+  "grp_cern_hep",
+  "grp_cftc_cot",
+  "grp_cisa_kev",
+  "grp_clinical_trials",
+  "grp_cn_agri_prices",
+  "grp_cn_antitrust",
+  "grp_cn_auto",
+  "grp_cn_consultations",
+  "grp_cn_courts",
+  "grp_cn_device_review",
+  "grp_cn_drug_review",
+  "grp_cn_filings",
+  "grp_cn_ip",
+  "grp_cn_laws",
+  "grp_cn_mofcom",
+  "grp_cn_nbs_macro",
+  "grp_cn_pboc",
+  "grp_cn_pmi",
+  "grp_cn_policy",
+  "grp_cn_procurement",
+  "grp_cn_standards",
+  "grp_cn_trade",
+  "grp_cn_vuln",
+  "grp_cncf_landscape",
+  "grp_consumer_recalls",
+  "grp_copernicus_climate",
+  "grp_copernicus_eo",
+  "grp_critical_minerals",
+  "grp_deepseek_opensource",
+  "grp_deepseek_platform",
+  "grp_dev_surveys",
+  "grp_digital_libraries",
+  "grp_ecmascript",
+  "grp_emissions_telemetry",
+  "grp_etsi_standards",
+  "grp_eu_ai_act",
+  "grp_eu_antitrust",
+  "grp_eu_consultations",
+  "grp_eu_ecb",
+  "grp_eu_ema_drugs",
+  "grp_eu_esma",
+  "grp_eu_eurostat",
+  "grp_eu_laws",
+  "grp_eu_power_grid",
+  "grp_eu_privacy",
+  "grp_eu_procurement",
+  "grp_eu_sanctions",
+  "grp_eu_standards",
+  "grp_fao_agri",
+  "grp_food_safety",
+  "grp_food_security",
+  "grp_global_cve",
+  "grp_global_epidemiology",
+  "grp_global_patents",
+  "grp_google_gemini",
+  "grp_google_gemma",
+  "grp_hk_filings",
+  "grp_hk_hkma",
+  "grp_hk_laws",
+  "grp_hk_stats",
+  "grp_huawei_ascend",
+  "grp_huggingface",
+  "grp_iec_standards",
+  "grp_ieee_standards",
+  "grp_ietf_rfc",
+  "grp_ilo_labour",
+  "grp_imf_data",
+  "grp_in_rbi",
+  "grp_internet_telemetry",
+  "grp_irena_renewables",
+  "grp_itu_standards",
+  "grp_jaxa_eo",
+  "grp_jaxa_space",
+  "grp_jp_boj",
+  "grp_jp_consultations",
+  "grp_jp_drug_review",
+  "grp_jp_estat",
+  "grp_jp_filings",
+  "grp_jp_laws",
+  "grp_jp_vuln",
+  "grp_jpcert",
+  "grp_kr_bok",
+  "grp_kr_cert",
+  "grp_kr_filings",
+  "grp_kr_kosis",
+  "grp_kr_laws",
+  "grp_kubernetes",
+  "grp_linux_kernel",
+  "grp_maritime_chokepoints",
+  "grp_maritime_safety",
+  "grp_materials_data",
+  "grp_mcp_protocol",
+  "grp_meta_llama",
+  "grp_mistral_docs",
+  "grp_mitre_attack",
+  "grp_modelscope",
+  "grp_nasa_sti",
+  "grp_national_archives",
+  "grp_ncbi_chem",
+  "grp_ncbi_pubmed",
+  "grp_nist_ai",
+  "grp_noaa_climate",
+  "grp_nrel_clean_energy",
+  "grp_occupation_taxonomies",
+  "grp_oecd_labour",
+  "grp_oil_market",
+  "grp_open_bibliometrics",
+  "grp_open_museums",
+  "grp_open_science_repos",
+  "grp_openai_platform",
+  "grp_openai_research",
+  "grp_openi",
+  "grp_oss_vuln",
+  "grp_postgresql",
+  "grp_protein_bioinfo",
+  "grp_python_lang",
+  "grp_pytorch",
+  "grp_research_funding",
+  "grp_rust_lang",
+  "grp_sa_sama",
+  "grp_sakana",
+  "grp_sec_edgar",
+  "grp_semi_standards",
+  "grp_sg_laws",
+  "grp_sg_mas",
+  "grp_tw_market",
+  "grp_tw_stats",
+  "grp_uk_aisi",
+  "grp_uk_antitrust",
+  "grp_uk_boe",
+  "grp_uk_consultations",
+  "grp_uk_corp",
+  "grp_uk_fca",
+  "grp_uk_labour",
+  "grp_uk_laws",
+  "grp_uk_mhra",
+  "grp_uk_power_grid",
+  "grp_un_comtrade",
+  "grp_unece_auto",
+  "grp_unesco_education",
+  "grp_unhcr_migration",
+  "grp_us_antitrust",
+  "grp_us_auto_safety",
+  "grp_us_bea",
+  "grp_us_bls",
+  "grp_us_census",
+  "grp_us_chips",
+  "grp_us_congress",
+  "grp_us_consumer_complaints",
+  "grp_us_courts",
+  "grp_us_energy",
+  "grp_us_fcc",
+  "grp_us_fda_devices",
+  "grp_us_fda_drugs",
+  "grp_us_fed_policy",
+  "grp_us_fred",
+  "grp_us_higher_ed",
+  "grp_us_patents",
+  "grp_us_procurement",
+  "grp_us_rulemaking",
+  "grp_us_sanctions",
+  "grp_us_treasury",
+  "grp_us_usda",
+  "grp_usgs_hazards",
+  "grp_vllm",
+  "grp_w3c_tr",
+  "grp_wb_poverty",
+  "grp_wikimedia_open",
+  "grp_world_heritage",
+  "grp_worldbank_wdi",
+  "grp_wto_stats",
+  "grp_xai_grok",
+  "grp_za_sarb",
+  "grp_zhipu_bigmodel"
+ ],
+ "publisher_to_names": {
+  "pub_us_openai": [
+   "OpenAI"
+  ],
+  "pub_us_anthropic": [
+   "Anthropic"
+  ],
+  "pub_us_google_ai": [
+   "Google"
+  ],
+  "pub_uk_deepmind": [
+   "Google DeepMind"
+  ],
+  "pub_us_xai": [
+   "xAI (SpaceXSI)"
+  ],
+  "pub_us_meta_ai": [
+   "Meta"
+  ],
+  "pub_global_mcp": [
+   "Model Context Protocol"
+  ],
+  "pub_cn_deepseek": [
+   "DeepSeek"
+  ],
+  "pub_cn_alibaba_qwen": [
+   "Alibaba Cloud"
+  ],
+  "pub_cn_alibaba_cloud": [
+   "Alibaba Cloud"
+  ],
+  "pub_cn_zhipu": [
+   "Zhipu AI"
+  ],
+  "pub_cn_baidu": [
+   "Baidu"
+  ],
+  "pub_cn_huawei_ascend": [
+   "Huawei"
+  ],
+  "pub_cn_modelscope": [
+   "ModelScope"
+  ],
+  "pub_cn_caict": [
+   "中国信息通信研究院 (CAICT)"
+  ],
+  "pub_cn_pcl": [
+   "鹏城实验室 (Peng Cheng Laboratory)"
+  ],
+  "pub_fr_mistral": [
+   "Mistral AI"
+  ],
+  "pub_eu_ec_cnect": [
+   "European Commission"
+  ],
+  "pub_uk_aisi": [
+   "UK Department for Science, Innovation and Technology"
+  ],
+  "pub_jp_sakana": [
+   "Sakana AI"
+  ],
+  "pub_jp_jpcert": [
+   "JPCERT Coordination Center"
+  ],
+  "pub_kr_kisa": [
+   "Korea Internet & Security Agency (KISA)"
+  ],
+  "pub_us_nist": [
+   "National Institute of Standards and Technology (NIST)"
+  ],
+  "pub_us_cisa": [
+   "Cybersecurity and Infrastructure Security Agency (CISA)"
+  ],
+  "pub_us_google_oss_sec": [
+   "Google Open Source Security Team"
+  ],
+  "pub_us_github": [
+   "GitHub"
+  ],
+  "pub_us_mitre": [
+   "The MITRE Corporation"
+  ],
+  "pub_eu_enisa": [
+   "European Union Agency for Cybersecurity (ENISA)"
+  ],
+  "pub_cn_cncert": [
+   "国家计算机网络应急技术处理协调中心 (CNCERT)"
+  ],
+  "pub_cn_cnnvd": [
+   "中国信息安全测评中心"
+  ],
+  "pub_jp_ipa_jpcert": [
+   "IPA & JPCERT/CC"
+  ],
+  "pub_global_psf": [
+   "Python Software Foundation"
+  ],
+  "pub_global_rust": [
+   "The Rust Project"
+  ],
+  "pub_ch_ecma_tc39": [
+   "Ecma International TC39"
+  ],
+  "pub_global_cncf": [
+   "Cloud Native Computing Foundation (CNCF)"
+  ],
+  "pub_global_kernel_org": [
+   "The Linux Kernel Organization"
+  ],
+  "pub_global_pgdg": [
+   "PostgreSQL Global Development Group"
+  ],
+  "pub_global_pytorch": [
+   "PyTorch Foundation / Meta"
+  ],
+  "pub_global_vllm": [
+   "vLLM Project"
+  ],
+  "pub_us_huggingface": [
+   "Hugging Face"
+  ],
+  "pub_global_w3c": [
+   "World Wide Web Consortium (W3C)"
+  ],
+  "pub_cn_nbs": [
+   "中华人民共和国国家统计局 (NBS)"
+  ],
+  "pub_cn_cflp_clic": [
+   "中国物流与采购联合会 (CFLP) / 中国物流信息中心"
+  ],
+  "pub_cn_gacc": [
+   "中华人民共和国海关总署统计分析司"
+  ],
+  "pub_cn_mofcom": [
+   "中华人民共和国商务部 (MOFCOM)"
+  ],
+  "pub_cn_mof_ccgp": [
+   "中国政府采购网 (财政部指定)"
+  ],
+  "pub_hk_censtatd": [
+   "香港特别行政区政府统计处 (C&SD)"
+  ],
+  "pub_tw_dgbas": [
+   "台湾行政院主计总处 (DGBAS)"
+  ],
+  "pub_us_stlouisfed": [
+   "Federal Reserve Bank of St. Louis"
+  ],
+  "pub_us_bls": [
+   "U.S. Bureau of Labor Statistics (BLS)"
+  ],
+  "pub_us_bea": [
+   "U.S. Bureau of Economic Analysis (BEA)"
+  ],
+  "pub_eu_eurostat": [
+   "Eurostat (European Commission)"
+  ],
+  "pub_eu_op_ted": [
+   "Publications Office of the European Union"
+  ],
+  "pub_us_gsa": [
+   "U.S. General Services Administration (GSA)"
+  ],
+  "pub_global_worldbank": [
+   "The World Bank Group"
+  ],
+  "pub_global_un_stats": [
+   "United Nations Statistics Division (UNSD)"
+  ],
+  "pub_global_wto": [
+   "World Trade Organization (WTO)"
+  ],
+  "pub_us_sec": [
+   "U.S. Securities and Exchange Commission (SEC)"
+  ],
+  "pub_us_fed_board": [
+   "Board of Governors of the Federal Reserve System"
+  ],
+  "pub_us_treasury": [
+   "U.S. Department of the Treasury"
+  ],
+  "pub_us_cftc": [
+   "U.S. Commodity Futures Trading Commission (CFTC)"
+  ],
+  "pub_cn_pboc": [
+   "中国人民银行 (PBOC)"
+  ],
+  "pub_cn_cninfo": [
+   "深圳证券信息有限公司"
+  ],
+  "pub_hk_hkma": [
+   "Hong Kong Monetary Authority (HKMA)"
+  ],
+  "pub_hk_hkex": [
+   "Hong Kong Exchanges and Clearing Limited (HKEX)"
+  ],
+  "pub_tw_twse": [
+   "Taiwan Stock Exchange Corporation (TWSE)"
+  ],
+  "pub_eu_ecb": [
+   "European Central Bank (ECB)"
+  ],
+  "pub_eu_esma": [
+   "European Securities and Markets Authority (ESMA)"
+  ],
+  "pub_uk_boe": [
+   "Bank of England (BoE)"
+  ],
+  "pub_uk_fca": [
+   "Financial Conduct Authority (FCA)"
+  ],
+  "pub_uk_companies_house": [
+   "Companies House (UK)"
+  ],
+  "pub_jp_boj": [
+   "Bank of Japan (BOJ)"
+  ],
+  "pub_jp_fsa": [
+   "Financial Services Agency of Japan (FSA)"
+  ],
+  "pub_kr_bok": [
+   "Bank of Korea (BOK)"
+  ],
+  "pub_kr_fss": [
+   "Financial Supervisory Service (FSS Korea)"
+  ],
+  "pub_sg_mas": [
+   "Monetary Authority of Singapore (MAS)"
+  ],
+  "pub_in_rbi": [
+   "Reserve Bank of India (RBI)"
+  ],
+  "pub_au_rba": [
+   "Reserve Bank of Australia (RBA)"
+  ],
+  "pub_ca_boc": [
+   "Bank of Canada (BoC)"
+  ],
+  "pub_global_bis": [
+   "Bank for International Settlements (BIS)"
+  ],
+  "pub_global_imf": [
+   "International Monetary Fund (IMF)"
+  ],
+  "pub_br_bcb": [
+   "Banco Central do Brasil (BCB)"
+  ],
+  "pub_sa_sama": [
+   "Saudi Central Bank (SAMA)"
+  ],
+  "pub_za_sarb": [
+   "South African Reserve Bank (SARB)"
+  ],
+  "pub_cn_state_council": [
+   "中华人民共和国国务院办公厅"
+  ],
+  "pub_cn_npc": [
+   "全国人民代表大会常务委员会法制工作委员会"
+  ],
+  "pub_cn_moj": [
+   "中华人民共和国司法部 (MOJ)"
+  ],
+  "pub_hk_doj": [
+   "香港特别行政区政府律政司 (DoJ)"
+  ],
+  "pub_hk_gld": [
+   "香港特别行政区政府物流服务署 (GLD)"
+  ],
+  "pub_cn_spc": [
+   "中华人民共和国最高人民法院"
+  ],
+  "pub_cn_samr": [
+   "国家市场监督管理总局反垄断执法二司 (SAMR)"
+  ],
+  "pub_cn_cnipa": [
+   "中华人民共和国国家知识产权局 (CNIPA)"
+  ],
+  "pub_us_nara_ofr": [
+   "Office of the Federal Register (NARA) & GPO"
+  ],
+  "pub_us_loc": [
+   "Library of Congress (LoC)"
+  ],
+  "pub_us_freelaw": [
+   "Free Law Project"
+  ],
+  "pub_us_scotus": [
+   "Supreme Court of the United States"
+  ],
+  "pub_us_uspto": [
+   "United States Patent and Trademark Office (USPTO)"
+  ],
+  "pub_us_treasury_ofac": [
+   "U.S. Department of the Treasury - OFAC"
+  ],
+  "pub_us_ita_bis": [
+   "U.S. International Trade Administration (ITA) / BIS"
+  ],
+  "pub_us_ftc": [
+   "Federal Trade Commission (FTC)"
+  ],
+  "pub_eu_op_eurlex": [
+   "Publications Office of the European Union"
+  ],
+  "pub_eu_ec": [
+   "European Commission"
+  ],
+  "pub_eu_dg_comp": [
+   "Directorate-General for Competition (DG COMP)"
+  ],
+  "pub_eu_edpb": [
+   "European Data Protection Board (EDPB)"
+  ],
+  "pub_eu_dg_fisma": [
+   "European Commission (DG FISMA)"
+  ],
+  "pub_uk_tna": [
+   "The National Archives (UK)"
+  ],
+  "pub_uk_gds": [
+   "UK Government Digital Service (GDS)"
+  ],
+  "pub_uk_cma": [
+   "Competition and Markets Authority (CMA)"
+  ],
+  "pub_jp_digital_agency": [
+   "デジタル庁 (Digital Agency Japan)",
+   "デジタル庁 / 総務省"
+  ],
+  "pub_kr_moleg": [
+   "대한민국 법제처 (Ministry of Government Legislation)"
+  ],
+  "pub_int_epo": [
+   "European Patent Office (EPO)"
+  ],
+  "pub_global_wipo": [
+   "World Intellectual Property Organization (WIPO)"
+  ],
+  "pub_sg_agc": [
+   "Attorney-General's Chambers (AGC), Singapore"
+  ],
+  "pub_us_cfpb": [
+   "Consumer Financial Protection Bureau (CFPB)"
+  ],
+  "pub_us_cpsc": [
+   "U.S. Consumer Product Safety Commission (CPSC)"
+  ],
+  "pub_eu_dg_just": [
+   "European Commission (DG JUST)"
+  ],
+  "pub_cn_samr_dprc": [
+   "国家市场监督管理总局缺陷产品召回技术中心"
+  ],
+  "pub_global_unhcr": [
+   "United Nations High Commissioner for Refugees (UNHCR)"
+  ],
+  "pub_us_census": [
+   "U.S. Census Bureau"
+  ],
+  "pub_cn_sac": [
+   "国家市场监督管理总局 / 国家标准化管理委员会"
+  ],
+  "pub_global_iec": [
+   "International Electrotechnical Commission (IEC)"
+  ],
+  "pub_global_ieee": [
+   "Institute of Electrical and Electronics Engineers (IEEE)"
+  ],
+  "pub_global_itu": [
+   "International Telecommunication Union (ITU)"
+  ],
+  "pub_global_3gpp": [
+   "3GPP / Telecommunications Technology Association (TTA)"
+  ],
+  "pub_eu_etsi": [
+   "European Telecommunications Standards Institute (ETSI)"
+  ],
+  "pub_eu_cen": [
+   "European Committee for Standardization (CEN & CENELEC)"
+  ],
+  "pub_global_ietf": [
+   "Internet Engineering Task Force (IETF)"
+  ],
+  "pub_global_semi": [
+   "SEMI (Semiconductor Equipment and Materials International)"
+  ],
+  "pub_us_nasa": [
+   "National Aeronautics and Space Administration (NASA)"
+  ],
+  "pub_eu_esa": [
+   "European Space Agency (ESA) / European Commission"
+  ],
+  "pub_us_nhtsa": [
+   "NHTSA (U.S. Department of Transportation)"
+  ],
+  "pub_global_unece": [
+   "United Nations Economic Commission for Europe (UNECE)"
+  ],
+  "pub_cn_miit_eidc": [
+   "工业和信息化部装备工业发展中心"
+  ],
+  "pub_us_faa": [
+   "Federal Aviation Administration (FAA)"
+  ],
+  "pub_eu_easa": [
+   "European Union Aviation Safety Agency (EASA)"
+  ],
+  "pub_us_fcc": [
+   "Federal Communications Commission (FCC)"
+  ],
+  "pub_nl_ripe_ncc": [
+   "RIPE NCC"
+  ],
+  "pub_au_apnic": [
+   "APNIC"
+  ],
+  "pub_global_imo": [
+   "International Maritime Organization (IMO)"
+  ],
+  "pub_pa_acp": [
+   "Autoridad del Canal de Panamá (ACP)"
+  ],
+  "pub_jp_jaxa": [
+   "ISAS / JAXA",
+   "Japan Aerospace Exploration Agency (JAXA)"
+  ],
+  "pub_us_cornell_arxiv": [
+   "Cornell University (arXiv)"
+  ],
+  "pub_us_ourresearch": [
+   "OurResearch"
+  ],
+  "pub_global_crossref": [
+   "Crossref"
+  ],
+  "pub_ch_cern_zenodo": [
+   "CERN / OpenAIRE"
+  ],
+  "pub_us_cos": [
+   "Center for Open Science"
+  ],
+  "pub_us_nsf": [
+   "U.S. National Science Foundation (NSF)"
+  ],
+  "pub_us_nih": [
+   "U.S. National Institutes of Health (NIH)"
+  ],
+  "pub_eu_op_cordis": [
+   "Publications Office of the European Union"
+  ],
+  "pub_uk_ukri": [
+   "UK Research and Innovation (UKRI)"
+  ],
+  "pub_cn_nsfc": [
+   "国家自然科学基金委员会 (NSFC)"
+  ],
+  "pub_jp_nii_jsps": [
+   "NII / JSPS (日本学术振兴会)"
+  ],
+  "pub_ch_cern": [
+   "CERN"
+  ],
+  "pub_global_inspire": [
+   "CERN / DESY / Fermilab / IHEP / SLAC"
+  ],
+  "pub_us_ncbi": [
+   "National Center for Biotechnology Information (NCBI, NIH)"
+  ],
+  "pub_us_lbnl_mp": [
+   "Lawrence Berkeley National Laboratory (LBNL / DOE)"
+  ],
+  "pub_us_usgs": [
+   "U.S. Geological Survey (USGS)"
+  ],
+  "pub_us_noaa": [
+   "National Oceanic and Atmospheric Administration (NOAA)"
+  ],
+  "pub_us_nlm_nih": [
+   "U.S. National Library of Medicine (NLM/NIH)"
+  ],
+  "pub_eu_ema": [
+   "European Medicines Agency (EMA)"
+  ],
+  "pub_global_who": [
+   "World Health Organization (WHO)"
+  ],
+  "pub_cn_chictr": [
+   "中国临床试验注册中心 (四川大学华西医院)"
+  ],
+  "pub_in_icmr_nims": [
+   "ICMR - National Institute of Medical Statistics (India)"
+  ],
+  "pub_us_fda": [
+   "U.S. Food and Drug Administration (FDA)"
+  ],
+  "pub_cn_nmpa_cde": [
+   "国家药品监督管理局药品审评中心 (NMPA CDE)"
+  ],
+  "pub_cn_nmpa_cmde": [
+   "国家药品监督管理局医疗器械技术审评中心 (NMPA CMDE)"
+  ],
+  "pub_jp_pmda": [
+   "日本医药品医疗器械综合机构 (PMDA)"
+  ],
+  "pub_uk_mhra": [
+   "Medicines and Healthcare products Regulatory Agency (MHRA)"
+  ],
+  "pub_global_uniprot": [
+   "UniProt Consortium (EMBL-EBI / SIB / PIR)"
+  ],
+  "pub_us_rcsb_pdb": [
+   "RCSB Protein Data Bank"
+  ],
+  "pub_af_africacdc": [
+   "Africa Centres for Disease Control and Prevention (Africa CDC)"
+  ],
+  "pub_us_cshl": [
+   "Cold Spring Harbor Laboratory (CSHL)"
+  ],
+  "pub_eu_entsoe": [
+   "European Network of Transmission System Operators for Electricity (ENTSO-E)"
+  ],
+  "pub_us_eia": [
+   "U.S. Energy Information Administration (EIA)"
+  ],
+  "pub_uk_elexon": [
+   "Elexon (UK)"
+  ],
+  "pub_au_aemo": [
+   "Australian Energy Market Operator (AEMO)"
+  ],
+  "pub_global_irena": [
+   "International Renewable Energy Agency (IRENA)"
+  ],
+  "pub_us_nrel": [
+   "National Renewable Energy Laboratory (NREL)"
+  ],
+  "pub_global_opec": [
+   "Organization of the Petroleum Exporting Countries (OPEC)"
+  ],
+  "pub_global_climatetrace": [
+   "Climate TRACE Coalition"
+  ],
+  "pub_eu_ecmwf_c3s": [
+   "ECMWF / Copernicus Climate Change Service (EU)"
+  ],
+  "pub_us_openaq": [
+   "OpenAQ"
+  ],
+  "pub_global_gbif": [
+   "Global Biodiversity Information Facility (GBIF)"
+  ],
+  "pub_us_dol_onet": [
+   "U.S. Department of Labor (National Center for O*NET Development)"
+  ],
+  "pub_eu_dg_empl": [
+   "European Commission (DG EMPL)"
+  ],
+  "pub_cn_mohrss": [
+   "中华人民共和国人力资源和社会保障部 (MOHRSS)"
+  ],
+  "pub_global_oecd": [
+   "Organisation for Economic Co-operation and Development (OECD)"
+  ],
+  "pub_global_ilo": [
+   "International Labour Organization (ILO)"
+  ],
+  "pub_uk_ons": [
+   "Office for National Statistics (UK)"
+  ],
+  "pub_jp_stat_bureau": [
+   "日本总务省统计局 (Statistics Bureau of Japan)"
+  ],
+  "pub_kr_kostat": [
+   "韩国统计厅 (Statistics Korea)"
+  ],
+  "pub_au_abs": [
+   "Australian Bureau of Statistics (ABS) & JSA"
+  ],
+  "pub_ca_statcan": [
+   "Statistics Canada / Statistique Canada"
+  ],
+  "pub_global_unesco_uis": [
+   "UNESCO Institute for Statistics (UIS)"
+  ],
+  "pub_us_nces": [
+   "National Center for Education Statistics (NCES)"
+  ],
+  "pub_us_stackoverflow": [
+   "Stack Overflow"
+  ],
+  "pub_global_fao": [
+   "Food and Agriculture Organization of the UN (FAO)"
+  ],
+  "pub_us_fewsnet": [
+   "Famine Early Warning Systems Network (FEWS NET)"
+  ],
+  "pub_us_usda_nass": [
+   "U.S. Department of Agriculture (USDA NASS)"
+  ],
+  "pub_us_usda_oce": [
+   "U.S. Department of Agriculture (USDA OCE)"
+  ],
+  "pub_cn_mara": [
+   "中华人民共和国农业农村部市场与信息化司"
+  ],
+  "pub_br_conab": [
+   "Companhia Nacional de Abastecimento (CONAB, Brazil)"
+  ],
+  "pub_eu_dg_sante": [
+   "European Commission (DG SANTE)"
+  ],
+  "pub_eu_efsa": [
+   "European Food Safety Authority (EFSA)"
+  ],
+  "pub_global_woah": [
+   "World Organisation for Animal Health (WOAH)"
+  ],
+  "pub_us_nara": [
+   "U.S. National Archives and Records Administration (NARA)"
+  ],
+  "pub_jp_naj_jacar": [
+   "National Archives of Japan (JACAR)"
+  ],
+  "pub_eu_europeana": [
+   "Europeana Foundation"
+  ],
+  "pub_jp_ndl": [
+   "National Diet Library of Japan (NDL)"
+  ],
+  "pub_global_unesco": [
+   "UNESCO World Heritage Centre"
+  ],
+  "pub_us_smithsonian": [
+   "Smithsonian Institution"
+  ],
+  "pub_us_metmuseum": [
+   "The Metropolitan Museum of Art"
+  ],
+  "pub_nl_rijksmuseum": [
+   "Rijksmuseum Amsterdam"
+  ],
+  "pub_global_wikimedia": [
+   "Wikimedia Foundation"
+  ]
+ },
+ "publisher_multi_org": {},
+ "org_multi_publisher": {
+  "org_alphabet": [
+   "pub_uk_deepmind",
+   "pub_us_google_ai",
+   "pub_us_google_oss_sec"
+  ],
+  "org_alibaba": [
+   "pub_cn_alibaba_cloud",
+   "pub_cn_alibaba_qwen",
+   "pub_cn_modelscope"
+  ],
+  "org_cn_miit": [
+   "pub_cn_caict",
+   "pub_cn_miit_eidc"
+  ],
+  "org_eu": [
+   "pub_eu_dg_comp",
+   "pub_eu_dg_empl",
+   "pub_eu_dg_fisma",
+   "pub_eu_dg_just",
+   "pub_eu_dg_sante",
+   "pub_eu_easa",
+   "pub_eu_ec",
+   "pub_eu_ec_cnect",
+   "pub_eu_ecb",
+   "pub_eu_edpb",
+   "pub_eu_efsa",
+   "pub_eu_ema",
+   "pub_eu_enisa",
+   "pub_eu_esma",
+   "pub_eu_eurostat",
+   "pub_eu_op_cordis",
+   "pub_eu_op_eurlex",
+   "pub_eu_op_ted"
+  ],
+  "org_uk_gov": [
+   "pub_uk_aisi",
+   "pub_uk_boe",
+   "pub_uk_cma",
+   "pub_uk_companies_house",
+   "pub_uk_fca",
+   "pub_uk_gds",
+   "pub_uk_mhra",
+   "pub_uk_ons",
+   "pub_uk_tna",
+   "pub_uk_ukri"
+  ],
+  "org_kr_gov": [
+   "pub_kr_bok",
+   "pub_kr_fss",
+   "pub_kr_kisa",
+   "pub_kr_kostat",
+   "pub_kr_moleg"
+  ],
+  "org_us_gov": [
+   "pub_us_bea",
+   "pub_us_bls",
+   "pub_us_census",
+   "pub_us_cfpb",
+   "pub_us_cftc",
+   "pub_us_cisa",
+   "pub_us_cpsc",
+   "pub_us_dol_onet",
+   "pub_us_faa",
+   "pub_us_fcc",
+   "pub_us_fda",
+   "pub_us_ftc",
+   "pub_us_gsa",
+   "pub_us_ita_bis",
+   "pub_us_loc",
+   "pub_us_nara",
+   "pub_us_nara_ofr",
+   "pub_us_nasa",
+   "pub_us_ncbi",
+   "pub_us_nces",
+   "pub_us_nhtsa",
+   "pub_us_nih",
+   "pub_us_nist",
+   "pub_us_nlm_nih",
+   "pub_us_noaa",
+   "pub_us_nsf",
+   "pub_us_scotus",
+   "pub_us_sec",
+   "pub_us_treasury",
+   "pub_us_treasury_ofac",
+   "pub_us_usda_nass",
+   "pub_us_usda_oce",
+   "pub_us_usgs",
+   "pub_us_uspto"
+  ],
+  "org_cn_gov": [
+   "pub_cn_cncert",
+   "pub_cn_cnipa",
+   "pub_cn_cnnvd",
+   "pub_cn_gacc",
+   "pub_cn_mara",
+   "pub_cn_mof_ccgp",
+   "pub_cn_mofcom",
+   "pub_cn_mohrss",
+   "pub_cn_moj",
+   "pub_cn_nbs",
+   "pub_cn_nmpa_cde",
+   "pub_cn_nmpa_cmde",
+   "pub_cn_npc",
+   "pub_cn_nsfc",
+   "pub_cn_pboc",
+   "pub_cn_sac",
+   "pub_cn_samr",
+   "pub_cn_samr_dprc",
+   "pub_cn_state_council"
+  ],
+  "org_linux_foundation": [
+   "pub_global_cncf",
+   "pub_global_kernel_org",
+   "pub_global_pytorch"
+  ],
+  "org_hk_gov": [
+   "pub_hk_censtatd",
+   "pub_hk_doj",
+   "pub_hk_gld",
+   "pub_hk_hkma"
+  ],
+  "org_federal_reserve": [
+   "pub_us_fed_board",
+   "pub_us_stlouisfed"
+  ],
+  "org_un": [
+   "pub_global_fao",
+   "pub_global_ilo",
+   "pub_global_imo",
+   "pub_global_itu",
+   "pub_global_un_stats",
+   "pub_global_unece",
+   "pub_global_unesco",
+   "pub_global_unesco_uis",
+   "pub_global_unhcr",
+   "pub_global_who",
+   "pub_global_wipo"
+  ],
+  "org_jp_gov": [
+   "pub_jp_digital_agency",
+   "pub_jp_fsa",
+   "pub_jp_naj_jacar",
+   "pub_jp_ndl",
+   "pub_jp_pmda",
+   "pub_jp_stat_bureau"
+  ],
+  "org_sg_gov": [
+   "pub_sg_agc",
+   "pub_sg_mas"
+  ],
+  "org_in_gov": [
+   "pub_in_icmr_nims",
+   "pub_in_rbi"
+  ],
+  "org_au_gov": [
+   "pub_au_abs",
+   "pub_au_rba"
+  ],
+  "org_ca_gov": [
+   "pub_ca_boc",
+   "pub_ca_statcan"
+  ],
+  "org_br_gov": [
+   "pub_br_bcb",
+   "pub_br_conab"
+  ],
+  "org_cern": [
+   "pub_ch_cern",
+   "pub_ch_cern_zenodo",
+   "pub_global_inspire"
+  ],
+  "org_us_doe": [
+   "pub_us_eia",
+   "pub_us_lbnl_mp",
+   "pub_us_nrel"
+  ]
+ }
+}

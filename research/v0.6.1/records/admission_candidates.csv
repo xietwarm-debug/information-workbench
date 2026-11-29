@@ -1,0 +1,252 @@
+﻿source_id,admission_class,domain,name,endpoint,resolved_endpoint,observed_format,http_status,L3,L4,auth,quality_tier,default_enabled,failure_reason
+src_au_abs_indicator_api,A_core_candidate,职业与教育,PRIMARY_RECORD,https://www.abs.gov.au/statistics/application-programming-interfaces-apis/indicator-api,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_au_apnic_labs,A_core_candidate,工程与制造,ORIGINAL_RESEARCH,https://labs.apnic.net/measurements/,,html,200,True,True,NONE,A,False,
+src_br_conab_safra,A_core_candidate,农业与食品,PRIMARY_RECORD,https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas,,html,200,True,True,NONE,A,False,
+src_ca_statcan_wds_api,A_core_candidate,职业与教育,PRIMARY_RECORD,https://open.canada.ca/data/en/dataset/05c7f8e7-9885-434a-99a2-68d253cb6401,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_cn_aliyun_bailian_cli,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://help.aliyun.com/zh/model-studio/cli/changelog,,html,200,True,True,NONE,A,False,
+src_cn_baidu_paddle_releases,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/PaddlePaddle/Paddle/releases,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_cn_baidu_qianfan,A_core_candidate,AI与计算技术,PRIMARY_STATEMENT,https://cloud.baidu.com/product/qianfan.html,,html,200,True,True,NONE,B,False,
+src_cn_caict_whitepapers,A_core_candidate,AI与计算技术,ORIGINAL_RESEARCH,https://www.caict.ac.cn/kxyj/qwfb/bps/202107/P020210709319866413974.pdf,,pdf,200,True,True,NONE,B,False,
+src_cn_clic_pmi,A_core_candidate,经济与商业,ORIGINAL_RESEARCH,http://www.clic.org.cn/data_list.html?code=pmi,,html,200,True,True,NONE,A,False,
+src_cn_deepseek_changelog,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://api-docs.deepseek.com/updates/,,html,200,True,True,NONE,S,True,
+src_cn_deepseek_github,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/deepseek-ai,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_cn_deepseek_pricing,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://api-docs.deepseek.com/quick_start/pricing/,,html,200,True,True,NONE,A,False,
+src_cn_huawei_ascend_cann,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://www.hiascend.com/cann,,html,200,True,True,NONE,A,False,
+src_cn_mara_price200,A_core_candidate,农业与食品,PRIMARY_RECORD,https://scs.moa.gov.cn/jcyj/202611/t20261120_6489637.htm,,html,200,True,True,NONE,A,False,
+src_cn_moj_consultations,A_core_candidate,政策与法律,PRIMARY_STATEMENT,https://www.moj.gov.cn/lfyjzj/lflfyjzj/,,html,200,True,True,NONE,A,True,
+src_cn_nmpa_cde_ind,A_core_candidate,生命科学与医疗,PRIMARY_RECORD,https://www.cde.org.cn/main/xxgk/listpage/4b5255eb0a84820cef4ca3e8b6bbe20c,,html,200,True,True,NONE,A,True,
+src_cn_qwen_code_releases,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/QwenLM/qwen-code/releases,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_cn_qwen_github,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/QwenLM,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_cn_samr_dprc_recalls,A_core_candidate,社会与人口,PRIMARY_RECORD,https://www.samrdprc.org.cn/xfpzh/,,html,200,True,True,NONE,A,False,
+src_cn_spc_case_library,A_core_candidate,政策与法律,PRIMARY_RECORD,https://eastlawlibrary.court.gov.cn/court-digital-library-search/page/case/case.html,,html,200,True,True,NONE,A,False,
+src_eu_ai_office,A_core_candidate,AI与计算技术,PRIMARY_STATEMENT,https://digital-strategy.ec.europa.eu/en/policies/ai-office,,html,200,True,True,NONE,A,False,
+src_eu_cen_cenelec,A_core_candidate,工程与制造,PRIMARY_RECORD,https://www.cencenelec.eu/resultsearch/?q=standard&p=6&o=,,html,200,True,True,NONE,A,False,
+src_eu_cordis_opendata,A_core_candidate,数学与基础科学,PRIMARY_RECORD,https://cordis.europa.eu/about/sparql,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_eu_easa_ads,A_core_candidate,工程与制造,PRIMARY_RECORD,https://ad.easa.europa.eu/,,html,200,True,True,NONE,A,False,
+src_eu_ecb_sdmx_api,A_core_candidate,金融与投资,PRIMARY_RECORD,https://data.ecb.europa.eu/help/api/data,,html,200,True,True,NONE,S,True,条目可得但字段/正文不足
+src_eu_edpb_decisions,A_core_candidate,政策与法律,PRIMARY_STATEMENT,https://www.edpb.europa.eu/news/interplay-between-the-dsa-and-the-gdpr-edpb-adopts-guidelines_en,,html,200,True,True,NONE,A,False,
+src_eu_efsa_openfoodtox,A_core_candidate,农业与食品,ORIGINAL_RESEARCH,https://open.efsa.europa.eu/,https://www.efsa.europa.eu/en/topics/topic/data,html,200,True,True,NONE,A,False,
+src_eu_ema_medicine_data,A_core_candidate,生命科学与医疗,PRIMARY_RECORD,https://www.ema.europa.eu/en/medicines/download-medicine-data,,html,200,True,True,NONE,A,False,
+src_eu_ema_rss,A_core_candidate,生命科学与医疗,PRIMARY_STATEMENT,https://www.ema.europa.eu/en/news-events/rss-feeds,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_eu_esco_api,A_core_candidate,职业与教育,PRIMARY_RECORD,https://esco.ec.europa.eu/en/use-esco/use-esco-services-api/esco-web-service-api,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_eu_etsi_portal,A_core_candidate,工程与制造,PRIMARY_RECORD,https://www.etsi.org/standards/,,html,200,True,True,NONE,A,False,
+src_eu_eurostat_sdmx_api,A_core_candidate,经济与商业,PRIMARY_RECORD,https://ec.europa.eu/eurostat/api/dissemination/,https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started,html,200,True,True,NONE,S,True,
+src_eu_have_your_say,A_core_candidate,政策与法律,PRIMARY_STATEMENT,https://have-your-say.ec.europa.eu/index_en,,html,200,True,True,NONE,A,True,
+src_eu_sanctions_map,A_core_candidate,政策与法律,PRIMARY_RECORD,https://www.sanctionsmap.eu/api/v1/pdf/regime?id%5B%5D=26&include%5B%5D=lists&lang=en,,pdf,200,True,True,NONE,A,False,
+src_eu_ted_procurement_api,A_core_candidate,经济与商业,PRIMARY_RECORD,https://docs.ted.europa.eu/api/latest/search.html,,html,200,True,True,NONE,S,True,条目可得但字段/正文不足
+src_fr_mistral_changelog,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://docs.mistral.ai/resources/changelogs,,html,200,True,True,NONE,A,False,
+src_global_arxiv_api,A_core_candidate,数学与基础科学,ORIGINAL_RESEARCH,https://info.arxiv.org/help/api/user-manual.html,,html,200,True,True,NONE,S,True,条目可得但字段/正文不足
+src_global_cncf_landscape,A_core_candidate,AI与计算技术,INDEX_OR_AGGREGATOR,https://github.com/cncf/landscape,,html,200,True,True,NONE,B,False,
+src_global_crossref_api,A_core_candidate,数学与基础科学,INDEX_OR_AGGREGATOR,https://api.crossref.org/,https://www.crossref.org/documentation/retrieve-metadata/rest-api/,html,200,True,True,NONE,B,False,
+src_global_fao_ffpi,A_core_candidate,农业与食品,ORIGINAL_RESEARCH,https://www.fao.org/worldfoodsituation/foodpricesindex/en/,,html,200,True,True,NONE,A,False,
+src_global_iec_just_published,A_core_candidate,工程与制造,PRIMARY_RECORD,https://webstore.iec.ch/en/just-published/,,html,200,True,True,NONE,A,False,
+src_global_ietf_datatracker_api,A_core_candidate,工程与制造,PRIMARY_RECORD,https://datatracker.ietf.org/api/v1/doc/document/,,json,200,True,True,NONE,S,True,
+src_global_imf_sdmx_api,A_core_candidate,金融与投资,PRIMARY_RECORD,https://data.imf.org/en/Resource-Pages/IMF-API,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_global_inspire_hep_api,A_core_candidate,数学与基础科学,INDEX_OR_AGGREGATOR,https://github.com/inspirehep/rest-api-doc,https://github.com/inspirehep/rest-api-doc/releases.atom,atom,200,True,True,NONE,B,False,
+src_global_itu_t_recs,A_core_candidate,工程与制造,PRIMARY_RECORD,https://www.itu.int/ITU-T/recommendations/search.aspx,,html,200,True,True,NONE,A,False,
+src_global_k8s_keps_releases,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/kubernetes/kubernetes/releases,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_global_mcp_spec,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/modelcontextprotocol/servers,,html,200,True,True,NONE,S,True,
+src_global_mitre_attack,A_core_candidate,AI与计算技术,ORIGINAL_RESEARCH,https://attack-taxii.mitre.org,https://github.com/mitre-attack/attack-stix-data,html,200,True,True,NONE,A,False,
+src_global_mitre_cvelistv5,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/CVEProject/cvelistv5,,html,200,True,True,NONE,S,False,
+src_global_osv_api,A_core_candidate,AI与计算技术,INDEX_OR_AGGREGATOR,https://api.osv.dev/v1/query,https://google.github.io/osv.dev/api/,html,200,True,True,NONE,A,False,
+src_global_postgresql_releases,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://www.postgresql.org/versions.rss,,rss,200,True,True,NONE,S,False,
+src_global_python_peps,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://peps.python.org/api/peps.json,https://peps.python.org/api/,html,200,True,True,NONE,S,False,
+src_global_pytorch_releases,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/pytorch/pytorch/releases,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_global_ripestat_api,A_core_candidate,工程与制造,PRIMARY_RECORD,https://stat.ripe.net/docs/data-api/api-endpoints/routing-status,,html,200,True,True,NONE,S,True,条目可得但字段/正文不足
+src_global_rust_rfcs,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/rust-lang/rfcs,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_global_semi_standards,A_core_candidate,工程与制造,PRIMARY_RECORD,https://store-us.semi.org/collections/standards/lang-english,,html,200,True,True,NONE,C,False,
+src_global_stackoverflow_survey,A_core_candidate,职业与教育,ORIGINAL_RESEARCH,https://survey.stackoverflow.co/2026,,html,200,True,True,NONE,A,False,
+src_global_tc39_proposals,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/tc39/proposals,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_global_unesco_uis_api,A_core_candidate,职业与教育,PRIMARY_RECORD,https://databrowser.uis.unesco.org/resources,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_global_unesco_whc_opendata,A_core_candidate,历史与文化,PRIMARY_RECORD,https://whc.unesco.org/en/syndication/,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_global_vllm_releases,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/vllm-project/vllm/releases,,html,200,True,True,NONE,S,True,条目可得但字段/正文不足
+src_global_who_don,A_core_candidate,生命科学与医疗,PRIMARY_STATEMENT,https://www.who.int/emergencies/disease-outbreak-news,,html,200,True,True,NONE,A,False,
+src_hk_censtatd_api,A_core_candidate,经济与商业,PRIMARY_RECORD,https://www.censtatd.gov.hk/en/API.html,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_hk_egazette,A_core_candidate,政策与法律,PRIMARY_RECORD,https://egazette.gld.gov.hk/zh/search-gazette,,html,200,True,True,NONE,A,False,
+src_jp_estat_lfs_api,A_core_candidate,职业与教育,PRIMARY_RECORD,https://dashboard.e-stat.go.jp/api/1.0/Xml/,https://dashboard.e-stat.go.jp/en/static/api,html,200,True,True,API_KEY_OPTIONAL,A,False,
+src_jp_jacar_archives,A_core_candidate,历史与文化,PRIMARY_RECORD,https://www.jacar.archives.go.jp/aj/search-en,,html,200,True,True,NONE,A,False,
+src_jp_jaxa_earth_api,A_core_candidate,工程与制造,PRIMARY_RECORD,https://data.earth.jaxa.jp/api/python/v0.1.6/,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_jp_jpcert_alerts,A_core_candidate,AI与计算技术,PRIMARY_STATEMENT,https://www.jpcert.or.jp/english/at/,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_jp_jvn_ipedia_api,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://jvndb.jvn.jp/ja/feed/,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_jp_pmda_reviews,A_core_candidate,生命科学与医疗,PRIMARY_RECORD,https://www.pmda.go.jp/english/review-services/reviews/approved-information/drugs/0001.html,,html,200,True,True,NONE,A,False,
+src_jp_sakana_blog,A_core_candidate,AI与计算技术,ORIGINAL_RESEARCH,https://sakana.ai/blog/,,html,200,True,True,NONE,B,False,
+src_kr_kisa_krcert,A_core_candidate,AI与计算技术,PRIMARY_STATEMENT,https://www.boho.or.kr/,,html,200,True,True,NONE,A,False,
+src_pa_panama_canal_advisories,A_core_candidate,工程与制造,PRIMARY_STATEMENT,https://pancanal.com/en/maritime-services/advisory-to-shipping/,,html,200,True,True,NONE,A,False,
+src_uk_aisi_research,A_core_candidate,AI与计算技术,INDEPENDENT_ANALYSIS,https://www.aisi.gov.uk/blog,,html,200,True,True,NONE,B,False,
+src_uk_boe_iadb,A_core_candidate,金融与投资,PRIMARY_RECORD,https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp,,html,200,True,True,NONE,S,False,
+src_uk_cma_cases,A_core_candidate,政策与法律,PRIMARY_RECORD,https://www.gov.uk/cma-cases.atom,,atom,200,True,True,NONE,S,False,
+src_uk_deepmind_gemma,A_core_candidate,AI与计算技术,PRIMARY_STATEMENT,https://deepmind.google/models/gemma/,,html,200,True,True,NONE,B,False,
+src_uk_govuk_consultations,A_core_candidate,政策与法律,PRIMARY_STATEMENT,https://www.gov.uk/government/publications?keywords=&publication_filter_option=consultations&topics,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_uk_mhra_dsu_atom,A_core_candidate,生命科学与医疗,PRIMARY_STATEMENT,https://www.gov.uk/drug-safety-update.atom,,atom,200,True,True,NONE,A,False,
+src_uk_tna_discovery_api,A_core_candidate,历史与文化,PRIMARY_RECORD,https://www.api.gov.uk/tna/discovery/,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_uk_ukri_gtr_api,A_core_candidate,数学与基础科学,PRIMARY_RECORD,https://gtr.gtr.ukri.org/,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_us_anthropic_deprecations,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://platform.claude.com/docs/en/about-claude/model-deprecations,,html,200,True,True,NONE,A,False,
+src_us_anthropic_model_cards,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://platform.claude.com/docs/en/resources/overview,,html,200,True,True,NONE,A,False,
+src_us_anthropic_pricing,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://platform.claude.com/docs/en/about-claude/pricing,,html,200,True,True,NONE,A,False,
+src_us_anthropic_release_notes,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://platform.claude.com/docs/zh-CN/release-notes/overview,,html,200,True,True,NONE,A,True,
+src_us_cfpb_complaints_api,A_core_candidate,社会与人口,COMMUNITY_SIGNAL,https://www.consumerfinance.gov/data-research/consumer-complaints/search/api,,html,200,True,True,NONE,A,True,条目可得但字段/正文不足
+src_us_fed_fomc_rss,A_core_candidate,金融与投资,PRIMARY_STATEMENT,https://www.federalreserve.gov/feeds/feeds.htm,,html,200,True,True,NONE,A,True,条目可得但字段/正文不足
+src_us_federal_register_api,A_core_candidate,政策与法律,PRIMARY_RECORD,https://www.federalregister.gov/api/v1/documents.json,,json,200,True,True,NONE,S,True,
+src_us_loc_json_api,A_core_candidate,历史与文化,PRIMARY_RECORD,https://www.loc.gov/apis/json-and-yaml/requests/endpoints/,,html,200,True,True,NONE,A,False,条目可得但字段/正文不足
+src_us_meta_llama_models,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://github.com/meta-llama/llama-models,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_us_nih_reporter_api,A_core_candidate,数学与基础科学,PRIMARY_RECORD,https://api.reporter.nih.gov/,,html,200,True,True,NONE,S,False,条目可得但字段/正文不足
+src_us_nist_ai_rmf,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://www.nist.gov/itl/ai-risk-management-framework/ai-risk-management-framework-resources,,html,200,True,True,NONE,A,False,
+src_us_nist_chips_funding,A_core_candidate,工程与制造,PRIMARY_STATEMENT,https://www.nist.gov/chips/chips-rd-funding-opportunities,,html,200,True,True,NONE,B,False,
+src_us_nsf_awards_api,A_core_candidate,数学与基础科学,PRIMARY_RECORD,https://resources.research.gov/common/webapi/awardapisearch-v1.htm,,html,200,True,True,NONE,S,True,条目可得但字段/正文不足
+src_us_openai_changelog,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://developers.openai.com/api/docs/changelog,,html,200,True,True,NONE,S,True,
+src_us_openai_models,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://developers.openai.com/api/docs/models,,html,200,True,True,NONE,A,False,
+src_us_openai_pricing,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://developers.openai.com/api/docs/pricing,,html,200,True,True,NONE,A,False,
+src_us_openai_safety,A_core_candidate,AI与计算技术,ORIGINAL_RESEARCH,https://openai.com/safety-alignment/beyond-gmean-squared/,,html,200,True,True,NONE,A,False,
+src_us_openfda_device_api,A_core_candidate,生命科学与医疗,PRIMARY_RECORD,https://open.fda.gov/apis/device/enforcement/,,html,200,True,True,API_KEY_OPTIONAL,S,False,条目可得但字段/正文不足
+src_us_treasury_fiscal_api,A_core_candidate,金融与投资,PRIMARY_RECORD,https://api.fiscaldata.treasury.gov/services/api/fiscal_service,https://fiscaldata.treasury.gov/api-documentation/,html,200,True,True,NONE,S,True,
+src_us_usgs_minerals,A_core_candidate,能源与环境,PRIMARY_RECORD,https://pubs.usgs.gov/publication/mcs2026,,html,200,True,True,NONE,A,False,
+src_us_xai_models,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://docs.x.ai/developers/models,,html,200,True,True,API_KEY_OPTIONAL,A,False,
+src_us_xai_release_notes,A_core_candidate,AI与计算技术,PRIMARY_RECORD,https://docs.x.ai/developers/release-notes,,html,200,True,True,NONE,S,False,
+src_za_sarb_stats,A_core_candidate,金融与投资,PRIMARY_RECORD,https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query,,html,200,True,True,NONE,A,False,
+src_eu_copernicus_cds_api,B_needs_credential_setup,能源与环境,PRIMARY_RECORD,https://cds.climate.copernicus.eu/datasets/sis-ecde-climate-indicators,,html,200,True,True,API_KEY_FREE,A,False,条目可得但字段/正文不足
+src_eu_esa_copernicus_apis,B_needs_credential_setup,工程与制造,PRIMARY_RECORD,https://dataspace.copernicus.eu/analyse/apis/catalogue-apis,,html,200,True,True,OAUTH2_FREE,S,True,条目可得但字段/正文不足
+src_eu_eurlex_cellar,B_needs_credential_setup,政策与法律,PRIMARY_RECORD,https://op.europa.eu/en/advanced-sparql-query-editor,,html,200,True,True,LOGIN_OPTIONAL,S,True,条目可得但字段/正文不足
+src_global_fewsnet_api,B_needs_credential_setup,农业与食品,ORIGINAL_RESEARCH,https://help.fews.net/fdw/fews-net-api,,html,200,True,True,LOGIN_OPTIONAL,A,True,条目可得但字段/正文不足
+src_global_gbif_api,B_needs_credential_setup,能源与环境,INDEX_OR_AGGREGATOR,https://api.gbif.org/v1/occurrence/download/request,https://techdocs.gbif.org/en/openapi/,html,200,True,True,LOGIN_OPTIONAL,B,False,
+src_global_ghsa_api,B_needs_credential_setup,AI与计算技术,PRIMARY_RECORD,https://github.com/advisories,,html,200,True,True,TOKEN_OPTIONAL,S,False,条目可得但字段/正文不足
+src_global_ieee_xplore_api,B_needs_credential_setup,工程与制造,INDEX_OR_AGGREGATOR,https://developer.ieee.org/,,html,200,True,True,API_KEY_APPROVAL,B,False,条目可得但字段/正文不足
+src_global_imo_gisis,B_needs_credential_setup,工程与制造,PRIMARY_RECORD,https://gisis.imo.org/public/default.aspx/,,html,200,True,True,LOGIN_OPTIONAL,A,False,
+src_global_openalex_api,B_needs_credential_setup,数学与基础科学,INDEX_OR_AGGREGATOR,https://api.openalex.org,https://help.openalex.org/api/,html,200,True,True,API_KEY_FREE,B,False,
+src_global_un_comtrade_api,B_needs_credential_setup,经济与商业,INDEX_OR_AGGREGATOR,https://comtradeapi.un.org/data/v1/getDa,https://comtrade.un.org/en/api-docs,html,200,True,True,API_KEY_FREE,B,False,
+src_global_who_ictrp,B_needs_credential_setup,生命科学与医疗,INDEX_OR_AGGREGATOR,https://www.who.int/tools/clinical-trials-registry-platform/the-ictrp-search-portal/ictrp-search-portal-web-service,,html,200,True,True,APPROVAL_REQUIRED,B,False,
+src_global_wipo_patentscope,B_needs_credential_setup,政策与法律,PRIMARY_RECORD,https://www.wipo.int/en/web/patentscope/data/index,,html,200,True,True,LOGIN_OPTIONAL,A,False,
+src_global_wto_timeseries_api,B_needs_credential_setup,经济与商业,PRIMARY_RECORD,https://apiportal.wto.org/apis,,html,200,True,True,API_KEY_FREE,A,False,条目可得但字段/正文不足
+src_global_zenodo_api,B_needs_credential_setup,数学与基础科学,PRIMARY_RECORD,https://zenodo.org/api/records/,,json,200,True,True,TOKEN_OPTIONAL,A,False,
+src_jp_jsps_kaken_api,B_needs_credential_setup,数学与基础科学,PRIMARY_RECORD,https://kaken.nii.ac.jp/opensearch/,https://support.nii.ac.jp/en/kaken/api/api_outline,html,200,True,True,API_KEY_FREE,A,False,
+src_kr_fss_dart_api,B_needs_credential_setup,金融与投资,PRIMARY_RECORD,https://opendart.fss.or.kr/api/fnlttSinglAcntAll.json,,html,200,True,True,API_KEY_FREE,S,True,条目可得但字段/正文不足
+src_kr_kosis_openapi,B_needs_credential_setup,职业与教育,PRIMARY_RECORD,https://kosis.kr/openapi/index/index.jsp,,html,200,True,True,API_KEY_FREE,A,False,条目可得但字段/正文不足
+src_kr_law_openapi,B_needs_credential_setup,政策与法律,PRIMARY_RECORD,https://open.law.go.kr/LSO/openApi/guideResult.do,,html,200,True,True,API_KEY_FREE,A,False,条目可得但字段/正文不足
+src_us_bis_csl_api,B_needs_credential_setup,政策与法律,INDEX_OR_AGGREGATOR,https://developer.trade.gov/apis,,html,200,True,True,API_KEY_FREE,B,False,条目可得但字段/正文不足
+src_us_courtlistener_api,B_needs_credential_setup,政策与法律,INDEX_OR_AGGREGATOR,https://www.courtlistener.com/api/rest/v4/,https://www.courtlistener.com/help/api/rest/,html,200,True,True,API_KEY_FREE,B,False,
+src_us_noaa_ncei_cdo_api,B_needs_credential_setup,数学与基础科学,PRIMARY_RECORD,https://www.ncdc.noaa.gov/cdo-web/,,html,200,True,True,API_KEY_FREE,A,False,条目可得但字段/正文不足
+src_us_onet_api_v2,B_needs_credential_setup,职业与教育,PRIMARY_RECORD,https://services.onetcenter.org/reference/,,html,200,True,True,API_KEY_FREE,A,True,条目可得但字段/正文不足
+src_us_regulations_gov_api,B_needs_credential_setup,政策与法律,PRIMARY_RECORD,https://api.regulations.gov/v4/documents,https://open.gsa.gov/api/regulationsgov/,html,200,True,True,API_KEY_FREE,S,True,
+src_us_sam_gov_api,B_needs_credential_setup,经济与商业,PRIMARY_RECORD,https://open.gsa.gov/api/get-opportunities-public-api/,,html,200,True,True,API_KEY_FREE,S,False,条目可得但字段/正文不足
+src_au_rba_tables,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://www.rba.gov.au/statistics/tables/xls/f07hist.xlsx,,binary,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_br_bcb_sgs_api,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados/ultimos/10?formato=json,,json,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_ca_boc_valet_api,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://www.bankofcanada.ca/valet/observations/group/FX_RATES_DAILY,,json,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_cn_ccgp_procurement,C_adapter_needed,经济与商业,PRIMARY_RECORD,http://cgyx.ccgp.gov.cn/cgyx/pub/pubSearch,https://search.ccgp.gov.cn/,html,200,True,False,NONE,C,False,
+src_cn_cninfo_filings,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://webapi.cninfo.com.cn/,,html,200,True,False,API_KEY_PAID_OR_FREE_TIER,S,False,条目可得但字段/正文不足
+src_cn_cnipa_patents,C_adapter_needed,政策与法律,PRIMARY_RECORD,https://ggfw.cnipa.gov.cn/,,html,200,True,False,LOGIN_REQUIRED,A,False,条目可得但字段/正文不足
+src_cn_gov_policy_lib,C_adapter_needed,政策与法律,PRIMARY_RECORD,https://www.gov.cn/zhengce/zhengceku/2019-06/28/content_5404170.htm,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_cn_miit_vehicle_catalog,C_adapter_needed,工程与制造,PRIMARY_RECORD,https://service.miit-eidc.org.cn/miitxxgk/gonggao_xxgk/index_ggcp.html,,html,200,True,False,NONE,A,True,条目可得但字段/正文不足
+src_cn_nbs_data,C_adapter_needed,经济与商业,PRIMARY_RECORD,https://data.stats.gov.cn/,,html,200,True,False,NONE,S,True,条目可得但字段/正文不足
+src_cn_openi_pcl,C_adapter_needed,AI与计算技术,COMMUNITY_SIGNAL,https://openi.pcl.ac.cn/,,html,200,True,False,NONE,B,False,条目可得但字段/正文不足
+src_cn_samr_antitrust,C_adapter_needed,政策与法律,PRIMARY_RECORD,https://jyzjz.samr.gov.cn/,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_cn_samr_std_gb,C_adapter_needed,工程与制造,PRIMARY_RECORD,https://std.samr.gov.cn/noc/nocGB,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_cn_zhipu_pricing,C_adapter_needed,AI与计算技术,PRIMARY_RECORD,https://open.bigmodel.cn/pricing,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_eu_enisa_euvd,C_adapter_needed,AI与计算技术,PRIMARY_RECORD,https://euvd.enisa.europa.eu/apidoc,,html,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_eu_europeana_api,C_adapter_needed,历史与文化,INDEX_OR_AGGREGATOR,https://api.europeana.eu/,,html,200,True,False,API_KEY_FREE,B,False,条目可得但字段/正文不足
+src_global_bis_sdmx_api,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://stats.bis.org/api/v2,https://stats.bis.org/api-doc/v2/,html,200,True,False,NONE,S,False,
+src_global_faostat_api,C_adapter_needed,农业与食品,PRIMARY_RECORD,https://www.fao.org/faostat,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_global_huggingface_hub_api,C_adapter_needed,AI与计算技术,INDEX_OR_AGGREGATOR,https://huggingface.co/api/models,,json,200,True,False,TOKEN_OPTIONAL,B,False,条目可得但字段/正文不足
+src_global_irena_irenastat,C_adapter_needed,能源与环境,PRIMARY_RECORD,https://pxweb.irena.org/pxweb/en/IRENASTAT/,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_global_linux_kernel,C_adapter_needed,AI与计算技术,PRIMARY_RECORD,https://www.kernel.org/releases.json,,json,200,True,False,NONE,S,True,条目可得但字段/正文不足
+src_global_unhcr_refugee_api,C_adapter_needed,社会与人口,PRIMARY_RECORD,https://api.unhcr.org/population/v1/demographics/,,json,200,True,False,NONE,S,True,条目可得但字段/正文不足
+src_global_uniprot_rest_api,C_adapter_needed,生命科学与医疗,PRIMARY_RECORD,https://www.uniprot.org/api-documentation/uniprotkb,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_hk_elegislation,C_adapter_needed,政策与法律,PRIMARY_RECORD,https://www.elegislation.gov.hk/gazette,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_hk_hkexnews,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://www1.hkexnews.hk/listedco/listconews/index/lci.html?lang=zh,,html,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_hk_hkma_openapi,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://api.hkma.gov.hk/public/bank-svf-info/register-ais-lros?lang=en,,json,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_jp_jaxa_darts,C_adapter_needed,工程与制造,PRIMARY_RECORD,https://darts.isas.jaxa.jp/app/catalog/,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_nl_rijksmuseum_api,C_adapter_needed,历史与文化,PRIMARY_RECORD,https://data.rijksmuseum.nl/search/collection,,json,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_sg_mas_apis,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://eservices.mas.gov.sg/apimg-portal/api-catalog,,html,200,True,False,API_KEY_FREE,S,False,条目可得但字段/正文不足
+src_uk_elexon_bmrs_api,C_adapter_needed,能源与环境,PRIMARY_RECORD,https://bmrs.elexon.co.uk/api-documentation/introduction,,html,200,True,False,NONE,S,False,条目可得但字段/正文不足
+src_us_biorxiv_medrxiv_api,C_adapter_needed,生命科学与医疗,ORIGINAL_RESEARCH,https://api.biorxiv.org/details/biorxiv/,,json,200,True,False,NONE,S,True,条目可得但字段/正文不足
+src_us_cftc_cot_api,C_adapter_needed,金融与投资,PRIMARY_RECORD,https://publicreporting.cftc.gov/resource/jun7-fc8e.json,,json,200,True,False,TOKEN_OPTIONAL,A,False,条目可得但字段/正文不足
+src_us_cisa_kev,C_adapter_needed,AI与计算技术,PRIMARY_RECORD,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,,json,200,True,False,NONE,S,True,条目可得但字段/正文不足
+src_us_clinicaltrials_api_v2,C_adapter_needed,生命科学与医疗,PRIMARY_RECORD,https://clinicaltrials.gov/api/v2/version,https://clinicaltrials.gov/data-api/about-api/api-migration,html,200,True,False,NONE,S,True,
+src_us_congress_api,C_adapter_needed,政策与法律,PRIMARY_RECORD,https://api.congress.gov/v3/bill,https://api.congress.gov/,html,200,True,False,API_KEY_FREE,S,False,
+src_us_google_gemini_changelog,C_adapter_needed,AI与计算技术,PRIMARY_RECORD,https://aistudio.google.com/llms.txt,,csv,200,True,False,NONE,S,True,条目可得但字段/正文不足
+src_us_metmuseum_api,C_adapter_needed,历史与文化,PRIMARY_RECORD,https://metmuseum.github.io/,,html,200,True,False,NONE,A,False,条目可得但字段/正文不足
+src_us_nist_nvd_api,C_adapter_needed,AI与计算技术,PRIMARY_RECORD,https://services.nvd.nist.gov/rest/json/cves/2.0,,json,200,True,False,API_KEY_OPTIONAL,S,False,条目可得但字段/正文不足
+src_us_openfda_drug_api,C_adapter_needed,生命科学与医疗,PRIMARY_RECORD,https://api.fda.gov/drug/label.json,,json,200,True,False,API_KEY_OPTIONAL,S,True,条目可得但字段/正文不足
+src_us_openfda_food_enforcement,C_adapter_needed,农业与食品,PRIMARY_RECORD,https://api.fda.gov/food/enforcement.json,,json,200,True,False,API_KEY_OPTIONAL,A,False,条目可得但字段/正文不足
+src_cn_cnvd,D_credential_or_login,AI与计算技术,PRIMARY_RECORD,https://www.cnvd.org.cn/flaw/list,,,521,False,False,LOGIN_REQUIRED,C,False,HTTP 521
+src_eu_entsoe_transparency_api,D_credential_or_login,能源与环境,PRIMARY_RECORD,https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation,,,403,False,False,API_KEY_FREE,S,True,HTTP 403
+src_eu_epo_ops_api,D_credential_or_login,政策与法律,PRIMARY_RECORD,https://ops.epo.org/3.2/rest-services,,,403,False,False,OAUTH2_FREE,A,False,HTTP 403
+src_global_openaq_api_v3,D_credential_or_login,能源与环境,INDEX_OR_AGGREGATOR,https://api.openaq.org/docs,,html,200,False,False,API_KEY_FREE,B,False,入口 2xx 但未发现可解析条目
+src_global_wikidata_sparql,D_credential_or_login,历史与文化,INDEX_OR_AGGREGATOR,https://query.wikidata.org/,,,,False,False,USER_AGENT_REQUIRED,B,False,TIMEOUT_READ
+src_global_wikimedia_pageviews_api,D_credential_or_login,历史与文化,COMMUNITY_SIGNAL,https://wikimedia.org/api/rest_v1/metrics/pageviews,,,,False,False,USER_AGENT_REQUIRED,A,True,TIMEOUT_READ
+src_jp_fsa_edinet_api,D_credential_or_login,金融与投资,PRIMARY_RECORD,https://disclosure2.edinet-fsa.go.jp/week0010.aspx,,,403,False,False,API_KEY_FREE,S,False,HTTP 403
+src_kr_bok_ecos_api,D_credential_or_login,金融与投资,PRIMARY_RECORD,https://ecos.bok.or.kr/api/,,html,200,False,False,API_KEY_FREE,A,False,入口 2xx 但未发现可解析条目
+src_uk_companies_house_api,D_credential_or_login,金融与投资,PRIMARY_RECORD,https://api.company-information.service.gov.uk/search/companies,,,401,False,False,API_KEY_FREE,S,False,HTTP 401
+src_uk_fca_register_api,D_credential_or_login,金融与投资,PRIMARY_RECORD,https://register.fca.org.uk/Developer/s/,,,403,False,False,API_KEY_FREE,A,False,HTTP 403
+src_us_bls_jolts,D_credential_or_login,职业与教育,PRIMARY_RECORD,https://www.bls.gov/jlt/data.htm,,,403,False,False,API_KEY_OPTIONAL,A,False,HTTP 403
+src_us_census_data_api,D_credential_or_login,社会与人口,PRIMARY_RECORD,https://api.census.gov/data.html,,,403,False,False,API_KEY_OPTIONAL,A,False,HTTP 403
+src_us_eia_api_v2,D_credential_or_login,能源与环境,PRIMARY_RECORD,https://api.eia.gov/v2,,,403,False,False,API_KEY_FREE,S,True,HTTP 403
+src_us_faa_drs_ads,D_credential_or_login,工程与制造,PRIMARY_RECORD,https://drs.faa.gov/search,,html,200,False,False,LOGIN_OPTIONAL,A,False,入口 2xx 但未发现可解析条目
+src_us_fcc_ecfs_api,D_credential_or_login,工程与制造,PRIMARY_RECORD,https://publicapi.fcc.gov/ecfs/,,,403,False,False,API_KEY_FREE,A,False,HTTP 403
+src_us_fred_api,D_credential_or_login,经济与商业,INDEX_OR_AGGREGATOR,https://api.stlouisfed.org/fred/series/observations,,,400,False,False,API_KEY_FREE,A,True,HTTP 400
+src_us_materials_project_api,D_credential_or_login,数学与基础科学,ORIGINAL_RESEARCH,https://api.materialsproject.org/docs,,html,200,False,False,API_KEY_FREE,A,False,入口 2xx 但未发现可解析条目
+src_us_nara_catalog_api_v2,D_credential_or_login,历史与文化,PRIMARY_RECORD,https://catalog.archives.gov/api/v2/api-docs/,,html,200,False,False,API_KEY_FREE,A,False,入口 2xx 但未发现可解析条目
+src_us_ncbi_eutilities_api,D_credential_or_login,生命科学与医疗,INDEX_OR_AGGREGATOR,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/,,,400,False,False,API_KEY_OPTIONAL,B,False,HTTP 400
+src_us_nrel_dev_api,D_credential_or_login,能源与环境,PRIMARY_RECORD,https://developer.nrel.gov/api/,,,,False,False,API_KEY_FREE,A,False,NXDOMAIN/解析失败
+src_us_sec_edgar_api,D_credential_or_login,金融与投资,PRIMARY_RECORD,https://data.sec.gov/api/xbrl/companyfacts/,,,403,False,False,USER_AGENT_REQUIRED,S,True,HTTP 403
+src_us_smithsonian_openaccess_api,D_credential_or_login,历史与文化,PRIMARY_RECORD,https://api.si.edu/openaccess/api/v1.0,,,404,False,False,API_KEY_FREE,A,False,HTTP 404
+src_us_uspto_odp_api,D_credential_or_login,政策与法律,PRIMARY_RECORD,https://data.uspto.gov/apis/bulk-data/search,,html,200,False,False,API_KEY_FREE,A,False,入口 2xx 但未发现可解析条目
+src_af_africacdc_briefs,E_unavailable,生命科学与医疗,PRIMARY_STATEMENT,https://africacdc.org/news-type/weekly-briefs/,,,,False,False,NONE,A,False,CONNECT
+src_au_aemo_nem_data,E_unavailable,能源与环境,PRIMARY_RECORD,https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-data-nemweb,,,403,False,False,NONE,S,False,HTTP 403
+src_cn_chictr,E_unavailable,生命科学与医疗,PRIMARY_RECORD,https://www.chictr.org.cn/searchprojEN.html,,,405,False,False,NONE,A,False,HTTP 405
+src_cn_cnnvd,E_unavailable,AI与计算技术,PRIMARY_RECORD,https://www.cnnvd.org.cn/home/dataDownLoad,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_cn_customs_stats,E_unavailable,经济与商业,PRIMARY_RECORD,http://stats.customs.gov.cn/,,,412,False,False,NONE,A,False,HTTP 412
+src_cn_modelscope_docs,E_unavailable,AI与计算技术,INDEX_OR_AGGREGATOR,https://www.modelscope.cn/docs,,html,200,False,False,NONE,B,False,入口 2xx 但未发现可解析条目
+src_cn_mofcom_opendata,E_unavailable,经济与商业,PRIMARY_RECORD,https://opendata.mofcom.gov.cn/front/data,,,,False,False,NONE,A,False,TLS
+src_cn_mohrss_occupations,E_unavailable,职业与教育,PRIMARY_RECORD,https://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/tjgb/,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_cn_nmpa_cmde,E_unavailable,生命科学与医疗,PRIMARY_RECORD,https://www.cmde.org.cn/xwdt/shpbg/index.html,,html,202,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_cn_state_council_gazette,E_unavailable,政策与法律,PRIMARY_RECORD,http://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/currentissue.htm,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_eu_ctis_api,E_unavailable,生命科学与医疗,PRIMARY_RECORD,https://euclinicaltrials.eu/ctis-public-api,,html,200,False,False,NONE,S,False,入口 2xx 但未发现可解析条目
+src_eu_ec_competition,E_unavailable,政策与法律,PRIMARY_RECORD,https://competition-cases.ec.europa.eu/search?caseInstrument=InstrumentDMA&sortField=caseLastDecisionDate&sortOrder=DESC,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_eu_esma_registers,E_unavailable,金融与投资,PRIMARY_RECORD,https://registers.esma.europa.eu/solr/esma_registers_coder58/select,,json,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_eu_rasff_window,E_unavailable,农业与食品,PRIMARY_RECORD,https://webgate.ec.europa.eu/rasff-window/screen/search,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_eu_safety_gate_rapex,E_unavailable,社会与人口,PRIMARY_RECORD,https://data.europa.eu/data/datasets/rapex-rapid-alert-system-non-food?locale=en,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_global_3gpp_tta,E_unavailable,工程与制造,PRIMARY_RECORD,https://3gpp.tta.or.kr/about/specification,,,,False,False,NONE,A,False,CONNECT
+src_global_climate_trace_api,E_unavailable,能源与环境,INDEPENDENT_ANALYSIS,https://api.climatetrace.org/,,html,200,False,False,NONE,A,True,入口 2xx 但未发现可解析条目
+src_global_ilo_ilostat_sdmx,E_unavailable,职业与教育,PRIMARY_RECORD,https://sdmx.ilo.org/,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_global_oecd_employment_sdmx,E_unavailable,职业与教育,PRIMARY_RECORD,https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html,,,403,False,False,NONE,A,False,HTTP 403
+src_global_opec_momr,E_unavailable,能源与环境,PRIMARY_STATEMENT,https://www.opec.org/monthly-oil-market-report.html,,,403,False,False,NONE,B,False,HTTP 403
+src_global_unece_wp29,E_unavailable,工程与制造,PRIMARY_RECORD,https://unece.org/trans/main/wp29/wp29regs,,,403,False,False,NONE,A,False,HTTP 403
+src_global_w3c_api,E_unavailable,AI与计算技术,PRIMARY_RECORD,https://api.w3.org,,,404,False,False,NONE,S,False,HTTP 404
+src_global_wb_pip_api,E_unavailable,社会与人口,ORIGINAL_RESEARCH,https://pip.worldbank.org/api,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_global_who_gho_odata,E_unavailable,生命科学与医疗,PRIMARY_RECORD,https://ghoapi.azureedge.net/api,,,,False,False,NONE,A,False,CONNECT
+src_global_woah_wahis,E_unavailable,农业与食品,PRIMARY_RECORD,https://wahis.woah.org/,,html,200,False,False,NONE,S,False,入口 2xx 但未发现可解析条目
+src_global_worldbank_indicators_api,E_unavailable,经济与商业,INDEX_OR_AGGREGATOR,https://api.worldbank.org/v2/indicator,,xml_other,200,False,False,NONE,B,False,入口 2xx 但未发现可解析条目
+src_in_ctri,E_unavailable,生命科学与医疗,PRIMARY_RECORD,https://ctri.nic.in/Clinicaltrials/login.php,,,,False,False,NONE,A,False,NXDOMAIN/解析失败
+src_in_rbi_dbie,E_unavailable,金融与投资,PRIMARY_RECORD,https://data.rbi.org.in/DBIE/#/dbie/home,,,,False,False,NONE,A,False,NXDOMAIN/解析失败
+src_jp_boj_timeseries_api,E_unavailable,金融与投资,PRIMARY_RECORD,https://www.stat-search.boj.or.jp/api/v1/getDataCode?,,,400,False,False,NONE,S,True,HTTP 400
+src_jp_egov_law_api,E_unavailable,政策与法律,PRIMARY_RECORD,https://laws.e-gov.go.jp/api/2/swagger-ui,,html,200,False,False,NONE,S,False,入口 2xx 但未发现可解析条目
+src_jp_egov_public_comment,E_unavailable,政策与法律,PRIMARY_STATEMENT,https://public-comment.e-gov.go.jp/contents/help/guide/rss.html,,,403,False,False,NONE,A,False,HTTP 403
+src_jp_ndl_search_api,E_unavailable,历史与文化,INDEX_OR_AGGREGATOR,https://ndlsearch.ndl.go.jp/api/sru,,,,False,False,NONE,B,False,TIMEOUT_CONNECT
+src_sa_sama_stats,E_unavailable,金融与投资,PRIMARY_RECORD,http://sama.gov.sa/en-US/Statistics/Pages/MonthlyStatistics.aspx,,,,False,False,NONE,A,False,TLS
+src_sg_sso_statutes,E_unavailable,政策与法律,PRIMARY_RECORD,https://sso.agc.gov.sg/Help/SSO-Guide/Article/29/RSS-Feeds,,,403,False,False,NONE,S,False,HTTP 403
+src_tw_dgbas_stat,E_unavailable,经济与商业,PRIMARY_RECORD,https://www.stat.gov.tw/cl.aspx?n=3442,,,,False,False,NONE,S,False,NXDOMAIN/解析失败
+src_tw_twse_openapi,E_unavailable,金融与投资,PRIMARY_RECORD,https://openapi.twse.com.tw/v1/swagger.json,,,,False,False,NONE,S,True,TIMEOUT_CONNECT
+src_uk_legislation_api,E_unavailable,政策与法律,PRIMARY_RECORD,https://www.legislation.gov.uk/developer/formats,,empty,202,False,False,NONE,S,False,入口 2xx 但未发现可解析条目
+src_uk_ons_vacs02_api,E_unavailable,职业与教育,PRIMARY_RECORD,https://api.beta.ons.gov.uk/v1,,json,200,False,False,NONE,S,False,入口 2xx 但未发现可解析条目
+src_us_bls_cpi_release,E_unavailable,经济与商业,PRIMARY_RECORD,https://www.bls.gov/news.release/cpi.nr0.htm,,,403,False,False,NONE,S,False,HTTP 403
+src_us_cpsc_recalls_api,E_unavailable,社会与人口,PRIMARY_RECORD,https://www.saferproducts.gov/RestWebServices/Recall?,,xml_other,200,False,False,NONE,S,False,入口 2xx 但未发现可解析条目
+src_us_fcc_eas,E_unavailable,工程与制造,PRIMARY_RECORD,https://www.fcc.gov/oet/ea/fccid,,,403,False,False,NONE,A,False,HTTP 403
+src_us_ftc_cases,E_unavailable,政策与法律,PRIMARY_RECORD,https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds,,,403,False,False,NONE,S,False,HTTP 403
+src_us_nasa_ntrs_openapi,E_unavailable,工程与制造,ORIGINAL_RESEARCH,https://ntrs.nasa.gov/api/openapi/,,,403,False,False,NONE,A,False,HTTP 403
+src_us_nces_ipeds,E_unavailable,职业与教育,PRIMARY_RECORD,https://nces.ed.gov/ipeds/use-the-data/download-access-database,,,,False,False,NONE,A,False,TIMEOUT_CONNECT
+src_us_nhtsa_recalls_api,E_unavailable,工程与制造,PRIMARY_RECORD,https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip,,,,,,NONE,S,False,
+src_us_nhtsa_sgo_ads,E_unavailable,工程与制造,PRIMARY_RECORD,https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting,,,403,False,False,NONE,A,False,HTTP 403
+src_us_ofac_sanctions,E_unavailable,政策与法律,PRIMARY_RECORD,https://sanctionslist.ofac.treasury.gov/Home/SdnList,,,,False,False,NONE,S,True,NXDOMAIN/解析失败
+src_us_pubchem_pug_rest,E_unavailable,数学与基础科学,PRIMARY_RECORD,https://pubchem.ncbi.nlm.nih.gov/rest/pug,,,400,False,False,NONE,S,False,HTTP 400
+src_us_rcsb_pdb_api,E_unavailable,生命科学与医疗,PRIMARY_RECORD,https://data.rcsb.org/redoc/index.html,,html,200,False,False,NONE,A,False,入口 2xx 但未发现可解析条目
+src_us_scotus_opinions,E_unavailable,政策与法律,PRIMARY_RECORD,https://www.supremecourt.gov/opinions/opinions.aspx,,,403,False,False,NONE,S,False,HTTP 403
+src_us_usda_wasde,E_unavailable,农业与食品,ORIGINAL_RESEARCH,https://www.usda.gov/historical-wasde-report-data-3,,,403,False,False,NONE,A,False,HTTP 403
+src_us_usgs_earthquakes_api,E_unavailable,数学与基础科学,PRIMARY_RECORD,https://earthquake.usgs.gov/fdsnws/event/1/query,,xml_other,200,False,False,NONE,S,True,入口 2xx 但未发现可解析条目
+src_ch_cern_opendata_api,F_robots_blocked,数学与基础科学,PRIMARY_RECORD,https://opendata.cern.ch/api/records/,,,,False,False,NONE,A,False,robots.txt 明确禁止采集该路径
+src_cn_npc_flk,F_robots_blocked,政策与法律,PRIMARY_RECORD,https://flk.npc.gov.cn/,,,,False,False,NONE,A,False,robots.txt 明确禁止采集该路径
+src_cn_nsfc_kd,F_robots_blocked,数学与基础科学,PRIMARY_RECORD,https://kd.nsfc.cn/fundingProjectInit,,,,False,False,LOGIN_OPTIONAL,A,False,robots.txt 明确禁止采集该路径
+src_cn_pboc_monetary,F_robots_blocked,金融与投资,PRIMARY_STATEMENT,http://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/2926066/index.html,,,,False,False,NONE,A,False,robots.txt 明确禁止采集该路径
+src_cn_wenshu_judgments,F_robots_blocked,政策与法律,PRIMARY_RECORD,https://wenshu.court.gov.cn/,,,,False,False,LOGIN_REQUIRED,C,False,robots.txt 明确禁止采集该路径
+src_global_osf_api,F_robots_blocked,数学与基础科学,ORIGINAL_RESEARCH,https://api.osf.io/v2,,,,False,False,TOKEN_OPTIONAL,A,False,robots.txt 明确禁止采集该路径
+src_us_bea_api,F_robots_blocked,经济与商业,PRIMARY_RECORD,https://apps.bea.gov/api/data,,,,False,False,API_KEY_FREE,A,False,robots.txt 明确禁止采集该路径
+src_us_bls_api_v2,F_robots_blocked,经济与商业,PRIMARY_RECORD,https://api.bls.gov/publicAPI/v2/timeseries/data/,,,,False,False,API_KEY_FREE,S,True,robots.txt 明确禁止采集该路径
+src_us_usda_nass_quickstats,F_robots_blocked,农业与食品,PRIMARY_RECORD,https://quickstats.nass.usda.gov/,,,,False,False,API_KEY_FREE,A,False,robots.txt 明确禁止采集该路径

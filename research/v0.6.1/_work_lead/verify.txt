@@ -1,0 +1,12 @@
+﻿new articles: {'n': 167, 'with_body': 47, 'eligible_tier': 46, 'no_date': 0, 'backfill': 165}
+
+by value_tier: [('A', 1), ('B', 10), ('C', 35), ('D', 30), ('U', 91)]
+
+by source: [('src_zk6mtbgkivwdxi24', 40, 539.0), ('src_ynmnhfs2ss2qfyo3', 40, 1078.0), ('src_frwy2iqspql6gaow', 30, 8942.0), ('src_bz6jjorth5qgnumq', 20, 353.0), ('src_reg6lgdayyvcecgz', 12, 18554.0), ('src_oqo4lhpvdoant6g7', 10, 6993.0), ('src_4rwpphaokciwriid', 10, 14763.0), ('src_smasq3bajhqrji35', 5, 2860.0)]
+
+sample with body: [{'article_id': 2572, 't': 'Spectrum Adaptation of AI-Native Autoenc', 'n': 3021, 'p': '2026-11-25 18:59:57', 'value_tier': 'C', 'time_state': 'BACKFILL', 'extraction_status': 'ok'}, {'article_id': 2573, 't': 'Attack Policy Selection can Mislead Moni', 'n': 3199, 'p': '2026-11-25 18:59:28', 'value_tier': 'C', 'time_state': 'BACKFILL', 'extraction_status': 'ok'}, {'article_id': 2574, 't': 'Diverse Alternative Reasoning Traces for', 'n': 2740, 'p': '2026-11-25 18:59:11', 'value_tier': 'C', 'time_state': 'BACKFILL', 'extraction_status': 'ok'}, {'article_id': 2575, 't': '$μ$-Bench: Benchmarking Multi-User Task ', 'n': 2460, 'p': '2026-11-25 18:58:42', 'value_tier': 'C', 'time_state': 'BACKFILL', 'extraction_status': 'ok'}, {'article_id': 2576, 't': 'Enhancing Maritime Domain Awareness usin', 'n': 2881, 'p': '2026-11-25 18:51:36', 'value_tier': 'C', 'time_state': 'BACKFILL', 'extraction_status': 'ok'}]
+
+events: 1453
+events new: 1531
+signals: 21
+material_links: 207

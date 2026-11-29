@@ -1,0 +1,33 @@
+﻿== background 25
+  src_cn_baidu_qianfan                     B      html       https://cloud.baidu.com/product/qianfan.html
+  src_cn_caict_whitepapers                 B      pdf        https://www.caict.ac.cn/kxyj/qwfb/bps/202107/P0202107093198664
+  src_cn_clic_pmi                          A      html       http://www.clic.org.cn/data_list.html?code=pmi
+  src_eu_cen_cenelec                       A      html       https://www.cencenelec.eu/resultsearch/?q=standard&p=6&o=
+  src_eu_cordis_opendata                   A      html       https://cordis.europa.eu/about/sparql
+  src_eu_etsi_portal                       A      html       https://www.etsi.org/standards/
+  src_global_cncf_landscape                B      html       https://github.com/cncf/landscape
+  src_global_crossref_api                  B      html       https://www.crossref.org/documentation/retrieve-metadata/rest-
+  src_global_gbif_api                      B      html       https://techdocs.gbif.org/en/openapi/
+  src_global_ieee_xplore_api               B      html       https://developer.ieee.org/
+  src_global_imo_gisis                     A      html       https://gisis.imo.org/public/default.aspx/
+  src_global_inspire_hep_api               B      atom       https://github.com/inspirehep/rest-api-doc/releases.atom
+  src_global_openalex_api                  B      html       https://help.openalex.org/api/
+  src_global_osv_api                       A      html       https://google.github.io/osv.dev/api/
+  src_global_un_comtrade_api               B      html       https://comtrade.un.org/en/api-docs
+  src_global_who_don                       A      html       https://www.who.int/emergencies/disease-outbreak-news
+  src_global_who_ictrp                     B      html       https://www.who.int/tools/clinical-trials-registry-platform/th
+  src_global_zenodo_api                    A      json       https://zenodo.org/api/records/
+  src_jp_sakana_blog                       B      html       https://sakana.ai/blog/
+  src_uk_aisi_research                     B      html       https://www.aisi.gov.uk/blog
+  src_uk_deepmind_gemma                    B      html       https://deepmind.google/models/gemma/
+  src_us_bis_csl_api                       B      html       https://developer.trade.gov/apis
+  src_us_cfpb_complaints_api               A      html       https://www.consumerfinance.gov/data-research/consumer-complai
+  src_us_courtlistener_api                 B      html       https://www.courtlistener.com/help/api/rest/
+  src_us_openai_safety                     A      html       https://openai.com/safety-alignment/beyond-gmean-squared/
+== on_demand 6
+  src_au_abs_indicator_api                 S      html       https://www.abs.gov.au/statistics/application-programming-inte
+  src_global_stackoverflow_survey          A      html       https://survey.stackoverflow.co/2026
+  src_global_unesco_whc_opendata           A      html       https://whc.unesco.org/en/syndication/
+  src_jp_jacar_archives                    A      html       https://www.jacar.archives.go.jp/aj/search-en
+  src_uk_tna_discovery_api                 A      html       https://www.api.gov.uk/tna/discovery/
+  src_us_loc_json_api                      A      html       https://www.loc.gov/apis/json-and-yaml/requests/endpoints/

@@ -1,0 +1,56 @@
+﻿records: 251
+
+== domain == {'AI与计算技术': 55, '政策与法律': 33, '金融与投资': 27, '工程与制造': 26, '生命科学与医疗': 20, '经济与商业': 17, '数学与基础科学': 17, '职业与教育': 14, '能源与环境': 12, '历史与文化': 12, '农业与食品': 11, '社会与人口': 7}
+
+== source_type == {'PRIMARY_RECORD': 190, 'INDEX_OR_AGGREGATOR': 20, 'PRIMARY_STATEMENT': 19, 'ORIGINAL_RESEARCH': 17, 'COMMUNITY_SIGNAL': 3, 'INDEPENDENT_ANALYSIS': 2}
+
+== authentication == {'NONE': 185, 'API_KEY_FREE': 34, 'API_KEY_OPTIONAL': 9, 'LOGIN_OPTIONAL': 7, 'TOKEN_OPTIONAL': 5, 'LOGIN_REQUIRED': 3, 'USER_AGENT_REQUIRED': 3, 'OAUTH2_FREE': 2, 'API_KEY_PAID_OR_FREE_TIER': 1, 'API_KEY_APPROVAL': 1, 'APPROVAL_REQUIRED': 1}
+
+== access_cost == {'FREE': 242, 'FREEMIUM': 8, 'PAID': 1}
+
+== license == {'Public Domain (U.S. Government Work)': 44, 'Proprietary': 17, 'Government Public Information': 10, 'CC-BY-4.0': 8, 'CC0 1.0 Public Domain': 6, 'Apache-2.0': 5, 'Open Government Licence v3.0': 5, 'European Commission Reuse Notice': 4, 'Open Government Licence v3.0 (OGL)': 4, 'Apache-2.0 / Model-specific': 2, 'Public Information': 2, 'CC-BY-4.0 / Apache-2.0': 2}
+
+== quality_tier == {'A': 140, 'S': 81, 'B': 26, 'C': 4}
+
+== verification_status == {'DOCS_VERIFIED': 123, 'CHANNEL_VERIFIED': 98, 'OFFICIAL_PAGE_VERIFIED': 26, 'RESTRICTED': 4}
+
+== default_enabled == {'False': 206, 'True': 45}
+
+== collection_methods (flat) ==
+{'REST_API': 142, 'HTML_MONITOR': 102, 'OPEN_DATA': 82, 'PDF_DOCUMENT': 25, 'ATOM': 15, 'RSS': 15, 'MANUAL_SEARCH': 13, 'GRAPHQL_API': 2, 'MANUAL_ONLY': 1, 'SITEMAP': 1}
+
+== 唯一性 ==
+source_id distinct 251 null 0
+publisher_id distinct 214 null 0
+organization_id distinct 98 null 0
+source_group_id distinct 195 null 0
+
+== default_enabled=true ==
+count 45
+[('AI与计算技术', 8), ('金融与投资', 7), ('政策与法律', 6), ('经济与商业', 5), ('工程与制造', 4), ('生命科学与医疗', 4), ('数学与基础科学', 3), ('能源与环境', 3), ('社会与人口', 2), ('职业与教育', 1), ('农业与食品', 1), ('历史与文化', 1)]
+
+ids: ['src_us_openai_changelog', 'src_us_anthropic_release_notes', 'src_us_google_gemini_changelog', 'src_global_mcp_spec', 'src_cn_deepseek_changelog', 'src_us_cisa_kev', 'src_global_linux_kernel', 'src_global_vllm_releases', 'src_cn_nbs_data', 'src_us_fred_api', 'src_us_bls_api_v2', 'src_eu_eurostat_sdmx_api', 'src_eu_ted_procurement_api', 'src_us_sec_edgar_api', 'src_us_fed_fomc_rss', 'src_us_treasury_fiscal_api', 'src_tw_twse_openapi', 'src_eu_ecb_sdmx_api', 'src_jp_boj_timeseries_api', 'src_kr_fss_dart_api', 'src_cn_moj_consultations', 'src_us_federal_register_api', 'src_us_regulations_gov_api', 'src_us_ofac_sanctions', 'src_eu_eurlex_cellar', 'src_eu_have_your_say', 'src_us_cfpb_complaints_api', 'src_global_unhcr_refugee_api', 'src_global_ietf_datatracker_api', 'src_eu_esa_copernicus_apis', 'src_cn_miit_vehicle_catalog', 'src_global_ripestat_api', 'src_global_arxiv_api', 'src_us_nsf_awards_api', 'src_us_usgs_earthquakes_api', 'src_us_clinicaltrials_api_v2', 'src_us_openfda_drug_api', 'src_cn_nmpa_cde_ind', 'src_us_biorxiv_medrxiv_api', 'src_eu_entsoe_transparency_api', 'src_us_eia_api_v2', 'src_global_climate_trace_api', 'src_us_onet_api_v2', 'src_global_fewsnet_api', 'src_global_wikimedia_pageviews_api']
+
+== 认证 vs 默认启用 ==
+('NONE', False) 153
+('NONE', True) 32
+('API_KEY_FREE', False) 27
+('API_KEY_OPTIONAL', False) 8
+('API_KEY_FREE', True) 7
+('TOKEN_OPTIONAL', False) 5
+('LOGIN_OPTIONAL', False) 5
+('LOGIN_REQUIRED', False) 3
+('USER_AGENT_REQUIRED', True) 2
+('LOGIN_OPTIONAL', True) 2
+('API_KEY_PAID_OR_FREE_TIER', False) 1
+('OAUTH2_FREE', False) 1
+('API_KEY_APPROVAL', False) 1
+('OAUTH2_FREE', True) 1
+('APPROVAL_REQUIRED', False) 1
+('API_KEY_OPTIONAL', True) 1
+('USER_AGENT_REQUIRED', False) 1
+
+== 端点数量 ==
+{1: 181, 2: 67, 3: 3}
+no endpoint: 0
+no publication_url: 0

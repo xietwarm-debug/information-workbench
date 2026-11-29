@@ -1,0 +1,17 @@
+﻿src_us_sec_edgar_api 403 HTTP 403 https://data.sec.gov/api/xbrl/companyfacts/
+src_global_wikimedia_pageviews_api None TIMEOUT_READ https://wikimedia.org/api/rest_v1/metrics/pageviews
+src_global_wikidata_sparql None TIMEOUT_READ https://query.wikidata.org/
+--- json_api no response ---
+  src_us_bea_api robots.txt 明确禁止采集该路径 https://apps.bea.gov/api/data
+  src_us_bls_api_v2 robots.txt 明确禁止采集该路径 https://api.bls.gov/publicAPI/v2/timeseries/data/
+  src_tw_twse_openapi TIMEOUT_CONNECT https://openapi.twse.com.tw/v1/swagger.json
+  src_global_osf_api robots.txt 明确禁止采集该路径 https://api.osf.io/v2
+  src_ch_cern_opendata_api robots.txt 明确禁止采集该路径 https://opendata.cern.ch/api/records/
+  src_global_inspire_hep_api TIMEOUT_CONNECT https://github.com/inspirehep/rest-api-doc
+  src_global_who_gho_odata CONNECT https://ghoapi.azureedge.net/api
+  src_us_nrel_dev_api NXDOMAIN/解析失败 https://developer.nrel.gov/api/
+  src_us_usda_nass_quickstats robots.txt 明确禁止采集该路径 https://quickstats.nass.usda.gov/
+  src_jp_ndl_search_api TIMEOUT_CONNECT https://ndlsearch.ndl.go.jp/api/sru
+  src_global_wikimedia_pageviews_api TIMEOUT_READ https://wikimedia.org/api/rest_v1/metrics/pageviews
+  src_global_wikidata_sparql TIMEOUT_READ https://query.wikidata.org/
+ total 12

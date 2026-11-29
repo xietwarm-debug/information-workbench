@@ -1,0 +1,38 @@
+﻿verification_status total: {'OFFICIAL_PAGE_VERIFIED': 26, 'CHANNEL_VERIFIED': 98, 'DOCS_VERIFIED': 123, 'RESTRICTED': 4}
+verification_status L4   : {'OFFICIAL_PAGE_VERIFIED': 21, 'CHANNEL_VERIFIED': 50, 'DOCS_VERIFIED': 56, 'RESTRICTED': 1}
+
+source_type total: {'PRIMARY_RECORD': 190, 'ORIGINAL_RESEARCH': 17, 'PRIMARY_STATEMENT': 19, 'INDEX_OR_AGGREGATOR': 20, 'COMMUNITY_SIGNAL': 3, 'INDEPENDENT_ANALYSIS': 2}
+source_type L4   : {'ORIGINAL_RESEARCH': 11, 'PRIMARY_RECORD': 89, 'PRIMARY_STATEMENT': 15, 'INDEPENDENT_ANALYSIS': 1, 'INDEX_OR_AGGREGATOR': 11, 'COMMUNITY_SIGNAL': 1}
+
+声称 RSS/ATOM 但实测不是 feed：
+  src_us_meta_llama_models                 methods=REST_API,ATOM    fmt=html      L4=True
+  src_cn_deepseek_github                   methods=REST_API,ATOM    fmt=html      L4=True
+  src_cn_qwen_github                       methods=REST_API,ATOM    fmt=html      L4=True
+  src_cn_qwen_code_releases                methods=ATOM,REST_API    fmt=html      L4=True
+  src_cn_baidu_paddle_releases             methods=ATOM,REST_API    fmt=html      L4=True
+  src_jp_jpcert_alerts                     methods=RSS,HTML_MONITOR fmt=html      L4=True
+  src_jp_jvn_ipedia_api                    methods=REST_API,RSS     fmt=html      L4=True
+  src_global_linux_kernel                  methods=OPEN_DATA,RSS    fmt=json      L4=False
+  src_global_rust_rfcs                     methods=REST_API,ATOM    fmt=html      L4=True
+  src_global_tc39_proposals                methods=REST_API,ATOM    fmt=html      L4=True
+  src_global_k8s_keps_releases             methods=ATOM,REST_API    fmt=html      L4=True
+  src_global_pytorch_releases              methods=ATOM,REST_API    fmt=html      L4=True
+  src_tw_dgbas_stat                        methods=OPEN_DATA,RSS,HTML_MONITOR fmt=None      L4=False
+  src_global_vllm_releases                 methods=ATOM,REST_API    fmt=html      L4=True
+  src_us_fed_fomc_rss                      methods=RSS,OPEN_DATA    fmt=html      L4=True
+  src_au_rba_tables                        methods=OPEN_DATA,RSS    fmt=binary    L4=False
+  src_us_scotus_opinions                   methods=HTML_MONITOR,PDF_DOCUMENT,RSS fmt=None      L4=False
+  src_us_ftc_cases                         methods=RSS,REST_API,HTML_MONITOR fmt=None      L4=False
+  src_uk_legislation_api                   methods=ATOM,REST_API    fmt=empty     L4=False
+  src_eu_edpb_decisions                    methods=HTML_MONITOR,PDF_DOCUMENT,RSS fmt=html      L4=True
+  src_jp_egov_public_comment               methods=RSS,HTML_MONITOR fmt=None      L4=False
+  src_eu_eurlex_cellar                     methods=REST_API,RSS     fmt=html      L4=True
+  src_sg_sso_statutes                      methods=RSS,HTML_MONITOR fmt=None      L4=False
+  src_uk_govuk_consultations               methods=REST_API,ATOM,HTML_MONITOR fmt=html      L4=True
+  src_global_arxiv_api                     methods=REST_API,ATOM,OPEN_DATA fmt=html      L4=True
+  src_eu_ema_rss                           methods=RSS              fmt=html      L4=True
+  src_global_unesco_whc_opendata           methods=REST_API,RSS,OPEN_DATA fmt=html      L4=True
+  total: 27
+
+声称 OPEN_DATA 但实测不是 json/csv/xml：
+  total: 73

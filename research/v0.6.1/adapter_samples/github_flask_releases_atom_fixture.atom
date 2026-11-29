@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  github_flask_releases_atom_fixture.atom —— GitHub releases.atom 形态的**离线夹具**
+
+  来源说明（必须保留，否则会被误当成"真实抓取"）：
+  * 本机出口到 github.com 在取样本时 ConnectTimeout（4 次尝试全部失败），
+    因此无法直接存下真实 atom 字节；
+  * 本文件按 **GitHub 实际输出的 releases.atom 结构**手写：标准 Atom 1.0 命名空间、
+    `<entry>` 顺序为 `id / updated / link(rel=alternate) / title / content`，
+    `id` 形如 `tag:github.com,2008:Repository/<repo_id>/<tag>`，
+    `<content type="html">` 承载发布说明 HTML（GitHub 会把 Markdown 渲染成 HTML）；
+  * 条目内容与 `github_flask_releases_rest.json`（**真实** REST 响应）中的 3 个 release 对应，
+    便于交叉验证两条通道解析出的 tag/时间是否一致。
+  也就是说：结构是真实的，字节不是抓来的。REST 通道才是本次实测验证过的通道。
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:/pallets/flask/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/pallets/flask/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/pallets/flask/releases.atom"/>
+  <title>Release notes from flask</title>
+  <updated>2026-02-19T05:01:30Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/59686230/3.1.3</id>
+    <updated>2026-02-19T05:02:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pallets/flask/releases/tag/3.1.3"/>
+    <title>3.1.3</title>
+    <content type="html">&lt;p&gt;This is the Flask 3.1.3 security fix release, which fixes a security issue but does not otherwise change behavior and should not result in breaking changes compared to the latest feature release.&lt;/p&gt;
+&lt;h2&gt;Version 3.1.3&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix how &lt;code&gt;Request&amp;#39;s&lt;/code&gt; &lt;code&gt;max_content_length&lt;/code&gt; is checked, preventing a bypass.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/59686230/3.1.2</id>
+    <updated>2025-08-19T16:52:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pallets/flask/releases/tag/3.1.2"/>
+    <title>3.1.2</title>
+    <content type="html">&lt;p&gt;This is the Flask 3.1.2 release, which includes a fix for the reloader and dependency updates.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/59686230/3.1.1</id>
+    <updated>2025-05-13T18:41:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pallets/flask/releases/tag/3.1.1"/>
+    <title>3.1.1</title>
+    <content type="html">&lt;p&gt;Bug fix release.&lt;/p&gt;</content>
+  </entry>
+</feed>

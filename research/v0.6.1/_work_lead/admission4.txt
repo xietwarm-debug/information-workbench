@@ -1,0 +1,15 @@
+﻿== 分批 ==
+  needs_endpoint 109
+  needs_adapter   39
+  restricted      36
+  unavailable     35
+  background      15
+  needs_config    13
+  core             4
+
+== core 按领域 == {'AI与计算技术': 1, '政策与法律': 3}
+== core 前 20 ==
+  src_eu_sanctions_map                       pdf        https://www.sanctionsmap.eu/api/v1/pdf/regime?id%5B%5D=26&in
+  src_global_postgresql_releases             rss        https://www.postgresql.org/versions.rss
+  src_uk_cma_cases                           atom       https://www.gov.uk/cma-cases.atom
+  src_us_federal_register_api                json       https://www.federalregister.gov/api/v1/documents.json

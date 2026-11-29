@@ -1,0 +1,29 @@
+﻿python.exe : E:\Work\search\information-workbench\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarnin
+g: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more inform
+ation, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+所在位置 行:1 字符: 260
++ ... NG="utf-8"; & "..\.venv\Scripts\python.exe" -X utf8 ..\research\v0.6. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\Work\search\...l#socks-proxies:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+2026-11-29 20:22:18,014 INFO iw scheduler: False
+E:\Work\search\information-workbench\.venv\Lib\site-packages\httpx2\_client.py:1198: StarletteDeprecationWarning: You s
+hould not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more 
+information.
+  return self.request(
+2026-11-29 20:22:18,297 INFO httpx2 HTTP Request: POST http://testserver/api/v1/registry/import/dry-run "HTTP/1.1 200 O
+K"
+dry-run status: 200
+summary: {"total": 390, "valid": 0, "errors": 1374, "warnings": 27, "duplicates": 0, "identity_conflicts": 68, "new": 249, "updated": 2, "skipped": 139, "by_publisher_role": {"primary": 341, "index": 40, "manual": 3, "aggregator": 3, "republisher": 3}, "primary_sources": 341, "non_primary_sources": 49}
+errors: 196
+    SCHEMA src_qbtdftpx4szagml6 /provenance: 不允许的字段 provenance
+    SCHEMA src_qbtdftpx4szagml6 /provider_group_hint: 不允许的字段 provider_group_hint
+    SCHEMA src_qbtdftpx4szagml6 /provider_payload: 不允许的字段 provider_payload
+    SCHEMA src_qbtdftpx4szagml6 /provider_identity: 不允许的字段 provider_identity
+    SCHEMA src_qk5jru3yccvsvrdo /provenance: 不允许的字段 provenance
+    SCHEMA src_qk5jru3yccvsvrdo /provider_group_hint: 不允许的字段 provider_group_hint
+    SCHEMA src_l2gq5hrmybqdvvqf /provenance: 不允许的字段 provenance
+    SCHEMA src_l2gq5hrmybqdvvqf /provider_group_hint: 不允许的字段 provider_group_hint
+存在 error，按规矩不提交

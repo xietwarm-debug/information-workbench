@@ -1,0 +1,32 @@
+﻿== 分批 ==
+  needs_endpoint  49
+  needs_adapter   39
+  restricted      36
+  unavailable     35
+  core            33
+  background      32
+  needs_config    17
+  on_demand       10
+
+== core 按领域 == {'AI与计算技术': 18, '金融与投资': 3, '政策与法律': 9, '工程与制造': 1, '生命科学与医疗': 1, '能源与环境': 1}
+== core 前 20 ==
+  src_cn_baidu_paddle_releases               html       https://github.com/PaddlePaddle/Paddle/releases
+  src_cn_deepseek_github                     html       https://github.com/deepseek-ai
+  src_cn_moj_consultations                   html       https://www.moj.gov.cn/lfyjzj/lflfyjzj/
+  src_cn_qwen_code_releases                  html       https://github.com/QwenLM/qwen-code/releases
+  src_cn_qwen_github                         html       https://github.com/QwenLM
+  src_eu_ai_office                           html       https://digital-strategy.ec.europa.eu/en/policies/ai-office
+  src_eu_edpb_decisions                      html       https://www.edpb.europa.eu/news/interplay-between-the-dsa-an
+  src_eu_eurlex_cellar                       html       https://op.europa.eu/en/advanced-sparql-query-editor
+  src_eu_have_your_say                       html       https://have-your-say.ec.europa.eu/index_en
+  src_eu_sanctions_map                       pdf        https://www.sanctionsmap.eu/api/v1/pdf/regime?id%5B%5D=26&in
+  src_global_ietf_datatracker_api            json       https://datatracker.ietf.org/api/v1/doc/document/
+  src_global_k8s_keps_releases               html       https://github.com/kubernetes/kubernetes/releases
+  src_global_mcp_spec                        html       https://github.com/modelcontextprotocol/servers
+  src_global_mitre_cvelistv5                 html       https://github.com/CVEProject/cvelistv5
+  src_global_postgresql_releases             rss        https://www.postgresql.org/versions.rss
+  src_global_pytorch_releases                html       https://github.com/pytorch/pytorch/releases
+  src_global_rust_rfcs                       html       https://github.com/rust-lang/rfcs
+  src_global_tc39_proposals                  html       https://github.com/tc39/proposals
+  src_global_vllm_releases                   html       https://github.com/vllm-project/vllm/releases
+  src_global_wipo_patentscope                html       https://www.wipo.int/en/web/patentscope/data/index

@@ -1,0 +1,157 @@
+{
+  "started_at": "2026-11-29T20:39:33.517095",
+  "steps": [
+    {
+      "step": "precondition",
+      "at": "2026-11-29T20:39:33.520919",
+      "registry_total": 390,
+      "enabled_before": 10,
+      "articles_before": 2738
+    },
+    {
+      "step": "collect",
+      "at": "2026-11-29T20:39:33.667863",
+      "elapsed_s": 0.0,
+      "summary": {
+        "tick_at": "2026-11-29T12:39:33.632791Z",
+        "claimed": 0,
+        "ran": 0,
+        "ok": 0,
+        "failed": 0,
+        "skipped_deadline": 0,
+        "deadline_hit": false,
+        "budget_limited": false,
+        "reclaimed_stale": 0,
+        "worker": "reg-29872-341e86",
+        "results": [],
+        "claimed_ids": [],
+        "reason": "no_due"
+      }
+    },
+    {
+      "step": "ingest",
+      "at": "2026-11-29T20:39:33.669868",
+      "articles_after": 2738,
+      "new_articles": 0,
+      "registry_linked_sample": 30,
+      "material_links": 207,
+      "source_health_rows": 390,
+      "sample_no_published_at": 0,
+      "sample": [
+        {
+          "article_id": 2738,
+          "title": "FirstCash / Ramsdens merger inquiry",
+          "url": "https://www.gov.uk/cma-cases/firstcash-slash-ramsdens-merger-inquiry",
+          "published_at": "2026-10-26T11:01:40",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2737,
+          "title": "Prologis / SEGRO merger inquiry",
+          "url": "https://www.gov.uk/cma-cases/prologis-slash-segro-merger-inquiry",
+          "published_at": "2026-10-27T07:00:14",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2736,
+          "title": "Macquarie Asset Management / Energy Assets Group merger inqu",
+          "url": "https://www.gov.uk/cma-cases/macquarie-asset-management-slash-energy-assets-grou",
+          "published_at": "2026-10-27T12:31:57",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2735,
+          "title": "Aramark / Entier merger inquiry",
+          "url": "https://www.gov.uk/cma-cases/aramark-slash-entier-merger-inquiry",
+          "published_at": "2026-10-27T13:00:32",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2734,
+          "title": "Peoplesafe / SoloProtect merger inquiry",
+          "url": "https://www.gov.uk/cma-cases/peoplesafe-slash-soloprotect-merger-inquiry",
+          "published_at": "2026-10-29T11:01:48",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2733,
+          "title": "ABP / Dovecote Park merger inquiry",
+          "url": "https://www.gov.uk/cma-cases/abp-slash-dovecote-park-merger-inquiry",
+          "published_at": "2026-10-29T12:02:05",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2732,
+          "title": "Suspected abuse of a dominant position in relation to Meta’s",
+          "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-in-relation-",
+          "published_at": "2026-10-30T12:06:12",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2731,
+          "title": "Referral of the proposed Strategic Charging Infrastructure S",
+          "url": "https://www.gov.uk/cma-cases/referral-of-the-proposed-strategic-charging-infrast",
+          "published_at": "2026-11-04T13:01:29",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2730,
+          "title": "Sky / ITV merger inquiry",
+          "url": "https://www.gov.uk/cma-cases/sky-slash-itv-merger-inquiry",
+          "published_at": "2026-11-04T13:52:01",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        },
+        {
+          "article_id": 2729,
+          "title": "NRG Fleet Services / Specialist Fleet Services merger inquir",
+          "url": "https://www.gov.uk/cma-cases/nrg-fleet-services-slash-specialist-fleet-services-",
+          "published_at": "2026-11-04T14:00:50",
+          "registry_source_id": "src_zk6mtbgkivwdxi24",
+          "provider": null
+        }
+      ]
+    },
+    {
+      "step": "cluster",
+      "at": "2026-11-29T20:39:38.400718",
+      "module": "app.events.cluster",
+      "elapsed_s": 4.7,
+      "result": "{'articles': 0, 'created': 0, 'linked': 0, 'updates': 0, 'duplicates': 0, 'related': 0, 'skipped': 0, 'uncertain': 0, 'credits': 0.0, 'decisions': {}, 'errors': [], 'elapsed_s': 0.0}"
+    },
+    {
+      "step": "signals",
+      "at": "2026-11-29T20:39:41.607558",
+      "elapsed_s": 3.0,
+      "keys": [
+        "ok",
+        "detected",
+        "created",
+        "updated",
+        "signal_ids",
+        "abstained",
+        "abstain_reason",
+        "suppressed_examples",
+        "telemetry",
+        "message"
+      ],
+      "summary": {
+        "ok": true,
+        "detected": 20,
+        "created": 0,
+        "updated": 20,
+        "abstained": false
+      }
+    }
+  ],
+  "ok": true,
+  "finished_at": "2026-11-29T20:39:41.607558"
+}

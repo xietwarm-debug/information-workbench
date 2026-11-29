@@ -1,0 +1,52 @@
+﻿### core_tier1 10
+| src_3zqlvrmanm37ydoj | OpenAI News | ai_compute | rss | US | self_built | 1430 | https://openai.com/news/rss.xml |
+| src_4rwpphaokciwriid | Microsoft Research Blog | ai_compute | rss | US | self_built | 10 | https://www.microsoft.com/en-us/research/feed/ |
+| src_bz6jjorth5qgnumq | 美联储全部新闻稿 | macro_econ | rss | US | self_built | 20 | https://www.federalreserve.gov/feeds/press_all.xml |
+| src_reg6lgdayyvcecgz | Carbon Brief | energy_env | rss | UK | self_built | 12 | https://www.carbonbrief.org/feed/ |
+| src_smasq3bajhqrji35 | arXiv API (cat:cs.AI) | research | atom | US | self_built | 5 | https://export.arxiv.org/api/query?search_query=cat: |
+| src_oqo4lhpvdoant6g7 | Our World in Data | social_pop | atom | UK | self_built | 10 | https://ourworldindata.org/atom.xml |
+| src_frwy2iqspql6gaow | PostgreSQL 官方发布与 RSS | ai_compute | rss | GLOBAL | gemini | 30 | https://www.postgresql.org/versions.rss |
+| src_zk6mtbgkivwdxi24 | 英国竞争与市场管理局案件库 (UK CMA Cases) | gov_policy | atom | GB | gemini | 50 | https://www.gov.uk/cma-cases.atom |
+| src_s5znskllgcdyisjr | IETF Datatracker 互联网协议标准 API | engineering | json | GLOBAL | gemini | 20 | https://datatracker.ietf.org/api/v1/doc/document/ |
+| src_ynmnhfs2ss2qfyo3 | 英国 MHRA 药品安全更新与召回预警 (Atom) | health | atom | GB | gemini | 50 | https://www.gov.uk/drug-safety-update.atom |
+### core_tier2 40
+| src_7wrdlohrkqxxmeko | Hugging Face Blog | ai_compute | rss | US | self_built | 919 | https://huggingface.co/blog/feed.xml |
+| src_7zzuasgctrf4ril4 | Google AI Blog | ai_compute | rss | US | self_built | 20 | https://blog.google/technology/ai/rss/ |
+| src_lb2fpvs2xpoyk3ci | UN News (English) | gov_policy | rss | US | self_built | 30 | https://news.un.org/feed/subscribe/en/news/all/rss.x |
+| src_naq6yuyahg4umxuo | NVIDIA Blog | ai_compute | rss | US | self_built | 18 | https://blogs.nvidia.com/feed/ |
+| src_sp43fd7dxjbgjzav | 美联储货币政策新闻稿 | macro_econ | rss | US | self_built | 15 | https://www.federalreserve.gov/feeds/press_monetary. |
+| src_t7gkwjsq4lgwc7te | 欧洲央行新闻 | macro_econ | rss | DE | self_built | 15 | https://www.ecb.europa.eu/rss/press.html |
+| src_urmm7xa4ayf2522b | GOV.UK Announcements Atom | gov_policy | atom | UK | self_built | 20 | https://www.gov.uk/search/news-and-communications.at |
+| src_utsh5mqhhqz4o6my | Google DeepMind Blog | ai_compute | rss | UK | self_built | 100 | https://deepmind.google/blog/rss.xml |
+| src_w4xjwfc7fcv7usjy | WTO Latest News | macro_econ | rss | CH | self_built | 10 | https://www.wto.org/library/rss/latest_news_e.xml |
+| src_zun46s4btzapqx37 | Nature 最新目录 | research | rss | UK | self_built | 75 | https://www.nature.com/nature.rss |
+| src_4b26fsled2rfwlzv | Cell Online Now RSS | research | rss | US | self_built | 22 | https://www.cell.com/cell/current.rss |
+| src_azeivhxu7lko3njd | NEJM Current Issue RSS | research | rss | US | self_built | 63 | https://www.nejm.org/action/showFeed?ui=0&mi=0&ai=0& |
+| src_h4xbgi5eahcjzrrz | IPCC News | energy_env | rss | CH | self_built | 10 | https://www.ipcc.ch/feed/ |
+| src_hfsqekniwjg3madd | European Commission Press Co | gov_policy | rss | BE | self_built | 10 | https://ec.europa.eu/commission/presscorner/api/rss? |
+| src_lmijbqacx2mao662 | FDA Press Releases RSS | health | rss | US | self_built | 20 | https://www.fda.gov/about-fda/contact-fda/stay-infor |
+| src_lnbylbfohuteljie | WHO News | health | rss | CH | self_built | 83 | https://www.who.int/rss-feeds/news-english.xml |
+| src_mlemp3ymd3rklpnx | EIA Press Releases | energy_env | rss | US | self_built | 13 | https://www.eia.gov/rss/press_rss.xml |
+| src_pp2g6oqvx6nguiso | PNAS Early Edition RSS | research | rss | US | self_built | 111 | https://www.pnas.org/action/showFeed?ui=0&mi=0&ai=0& |
+| src_qk5jru3yccvsvrdo | Science News RSS | research | rss | US | self_built | 10 | https://www.science.org/rss/news_current.xml |
+| src_rphyzwnyop4j5lol | GOV.UK Search API (HMT) | gov_policy | json | UK | self_built | 5 | https://www.gov.uk/api/search.json?filter_organisati |
+| src_tefhlrilsxkitkrp | NASA Breaking News | engineering | rss | US | self_built | 10 | https://www.nasa.gov/rss/dyn/breaking_news.rss |
+| src_thysfkuda6pxzc2a | NIST News | engineering | rss | US | self_built | 40 | https://www.nist.gov/news-events/news/rss.xml |
+| src_vf2tb5opt7btg3nl | CDC Newsroom RSS | health | rss | US | self_built | 1845 | https://tools.cdc.gov/api/v2/resources/media/132608. |
+| src_vipcamyhalkylutp | Pew Research Center | social_pop | rss | US | self_built | 100 | https://www.pewresearch.org/feed/ |
+| src_wmxm7swttgdea6oe | The Lancet Current Issue RSS | research | rss | UK | self_built | 27 | https://www.thelancet.com/rssfeed/lancet_current.xml |
+| src_wugnn5rrtcd356ux | bioRxiv API | research | json | US | self_built | 30 | https://api.biorxiv.org/details/biorxiv/2026-11-20/2 |
+| src_yllckhq4npwaxidm | medRxiv API | research | json | US | self_built | 30 | https://api.medrxiv.org/details/medrxiv/2026-11-20/2 |
+| src_32xt4hnmkvafpoar | Arbeitnow 职位 API | jobs_demand | json | DE | self_built | 300 | https://www.arbeitnow.com/api/job-board-api |
+| src_4adz3hnigtlp3v74 | 国家发展改革委·新闻发布 | gov_policy | html | CN | self_built | 27 | https://www.ndrc.gov.cn/xwdt/xwfb/ |
+| src_6cdzwjzh6v3rt6w3 | arXiv PDF（样本：Attention Is Al | research | pdf | US | self_built | None | https://arxiv.org/pdf/1706.03762 |
+| src_7rq2mmwwzkfxjtad | 国家外汇管理局·新闻 | macro_econ | html | CN | self_built | 32 | https://www.safe.gov.cn/safe/whxw/index.html |
+| src_cx2bpubm5aox3vwu | Remotive 远程职位 API | jobs_demand | json | US | self_built | 16 | https://remotive.com/api/remote-jobs?limit=5 |
+| src_d263hpqz2brfkja2 | 中国证监会·要闻 | gov_policy | html | CN | self_built | 35 | http://www.csrc.gov.cn/csrc/c100028/common_list.shtm |
+| src_dhwm4v6m7o4sjb5f | NHS England News | health | rss | UK | self_built | 10 | https://www.england.nhs.uk/feed/ |
+| src_e2vtzxvtntkemwow | GOV.UK Sitemap | gov_policy | xml_other | UK | self_built | None | https://www.gov.uk/sitemap.xml |
+| src_eim5j3mdi6be5c4g | European Environment Agency  | energy_env | html | DK | self_built | 27 | https://www.eea.europa.eu/en/newsroom |
+| src_hktemu5vyjbjmamn | Anthropic 招聘（Greenhouse） | jobs_demand | json | US | self_built | 634 | https://boards-api.greenhouse.io/v1/boards/anthropic |
+| src_jsgkqac6lwzw7jmp | Federal Register Documents A | gov_policy | json | US | self_built | 4 | https://www.federalregister.gov/api/v1/documents.jso |
+| src_kefwebtciiur2w2x | NOAA NCEI News | energy_env | html | US | self_built | 46 | https://www.ncei.noaa.gov/news |
+| src_kwabtz6qfsi26ujb | 工业和信息化部·工信动态 | gov_policy | html | CN | self_built | 12 | https://www.miit.gov.cn/xwdt/gxdt/sjdt/index.html |

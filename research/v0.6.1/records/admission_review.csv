@@ -1,0 +1,91 @@
+﻿source_id,class,domain,endpoint,observed_format,authentication,tier,reasons
+src_au_rba_tables,needs_adapter,金融与投资,https://www.rba.gov.au/statistics/tables/xls/f07hist.xlsx,binary,NONE,S,取到样本但字段/正文不足
+src_br_bcb_sgs_api,needs_adapter,金融与投资,https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados/ultimos/10?formato=json,json,NONE,S,取到样本但字段/正文不足
+src_ca_boc_valet_api,needs_adapter,金融与投资,https://www.bankofcanada.ca/valet/observations/group/FX_RATES_DAILY,json,NONE,S,取到样本但字段/正文不足
+src_cn_ccgp_procurement,needs_adapter,经济与商业,https://search.ccgp.gov.cn/,html,NONE,C,取到样本但字段/正文不足
+src_cn_cninfo_filings,needs_adapter,金融与投资,https://webapi.cninfo.com.cn/,html,API_KEY_PAID_OR_FREE_TIER,S,取到样本但字段/正文不足
+src_cn_cnipa_patents,needs_adapter,政策与法律,https://ggfw.cnipa.gov.cn/,html,LOGIN_REQUIRED,A,取到样本但字段/正文不足
+src_cn_gov_policy_lib,needs_adapter,政策与法律,https://www.gov.cn/zhengce/zhengceku/2019-06/28/content_5404170.htm,html,NONE,A,取到样本但字段/正文不足
+src_cn_miit_vehicle_catalog,needs_adapter,工程与制造,https://service.miit-eidc.org.cn/miitxxgk/gonggao_xxgk/index_ggcp.html,html,NONE,A,取到样本但字段/正文不足
+src_cn_nbs_data,needs_adapter,经济与商业,https://data.stats.gov.cn/,html,NONE,S,取到样本但字段/正文不足
+src_cn_openi_pcl,needs_adapter,AI与计算技术,https://openi.pcl.ac.cn/,html,NONE,B,取到样本但字段/正文不足
+src_cn_samr_antitrust,needs_adapter,政策与法律,https://jyzjz.samr.gov.cn/,html,NONE,A,取到样本但字段/正文不足
+src_cn_samr_std_gb,needs_adapter,工程与制造,https://std.samr.gov.cn/noc/nocGB,html,NONE,A,取到样本但字段/正文不足
+src_cn_zhipu_pricing,needs_adapter,AI与计算技术,https://open.bigmodel.cn/pricing,html,NONE,A,取到样本但字段/正文不足
+src_eu_enisa_euvd,needs_adapter,AI与计算技术,https://euvd.enisa.europa.eu/apidoc,html,NONE,S,取到样本但字段/正文不足
+src_eu_europeana_api,needs_adapter,历史与文化,https://api.europeana.eu/,html,API_KEY_FREE,B,取到样本但字段/正文不足
+src_global_bis_sdmx_api,needs_adapter,金融与投资,https://stats.bis.org/api-doc/v2/,html,NONE,S,取到样本但字段/正文不足
+src_global_faostat_api,needs_adapter,农业与食品,https://www.fao.org/faostat,html,NONE,A,取到样本但字段/正文不足
+src_global_huggingface_hub_api,needs_adapter,AI与计算技术,https://huggingface.co/api/models,json,TOKEN_OPTIONAL,B,取到样本但字段/正文不足
+src_global_irena_irenastat,needs_adapter,能源与环境,https://pxweb.irena.org/pxweb/en/IRENASTAT/,html,NONE,A,取到样本但字段/正文不足
+src_global_linux_kernel,needs_adapter,AI与计算技术,https://www.kernel.org/releases.json,json,NONE,S,取到样本但字段/正文不足
+src_global_unhcr_refugee_api,needs_adapter,社会与人口,https://api.unhcr.org/population/v1/demographics/,json,NONE,S,取到样本但字段/正文不足
+src_global_uniprot_rest_api,needs_adapter,生命科学与医疗,https://www.uniprot.org/api-documentation/uniprotkb,html,NONE,A,取到样本但字段/正文不足
+src_hk_elegislation,needs_adapter,政策与法律,https://www.elegislation.gov.hk/gazette,html,NONE,A,取到样本但字段/正文不足
+src_hk_hkexnews,needs_adapter,金融与投资,https://www1.hkexnews.hk/listedco/listconews/index/lci.html?lang=zh,html,NONE,S,取到样本但字段/正文不足
+src_hk_hkma_openapi,needs_adapter,金融与投资,https://api.hkma.gov.hk/public/bank-svf-info/register-ais-lros?lang=en,json,NONE,S,取到样本但字段/正文不足
+src_jp_jaxa_darts,needs_adapter,工程与制造,https://darts.isas.jaxa.jp/app/catalog/,html,NONE,A,取到样本但字段/正文不足
+src_nl_rijksmuseum_api,needs_adapter,历史与文化,https://data.rijksmuseum.nl/search/collection,json,NONE,A,取到样本但字段/正文不足
+src_sg_mas_apis,needs_adapter,金融与投资,https://eservices.mas.gov.sg/apimg-portal/api-catalog,html,API_KEY_FREE,S,取到样本但字段/正文不足
+src_uk_elexon_bmrs_api,needs_adapter,能源与环境,https://bmrs.elexon.co.uk/api-documentation/introduction,html,NONE,S,取到样本但字段/正文不足
+src_us_biorxiv_medrxiv_api,needs_adapter,生命科学与医疗,https://api.biorxiv.org/details/biorxiv/,json,NONE,S,取到样本但字段/正文不足
+src_us_cftc_cot_api,needs_adapter,金融与投资,https://publicreporting.cftc.gov/resource/jun7-fc8e.json,json,TOKEN_OPTIONAL,A,取到样本但字段/正文不足
+src_us_cisa_kev,needs_adapter,AI与计算技术,https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json,json,NONE,S,取到样本但字段/正文不足
+src_us_clinicaltrials_api_v2,needs_adapter,生命科学与医疗,https://clinicaltrials.gov/data-api/about-api/api-migration,html,NONE,S,取到样本但字段/正文不足
+src_us_congress_api,needs_adapter,政策与法律,https://api.congress.gov/,html,API_KEY_FREE,S,取到样本但字段/正文不足
+src_us_google_gemini_changelog,needs_adapter,AI与计算技术,https://aistudio.google.com/llms.txt,csv,NONE,S,取到样本但字段/正文不足
+src_us_metmuseum_api,needs_adapter,历史与文化,https://metmuseum.github.io/,html,NONE,A,取到样本但字段/正文不足
+src_us_nist_nvd_api,needs_adapter,AI与计算技术,https://services.nvd.nist.gov/rest/json/cves/2.0,json,API_KEY_OPTIONAL,S,取到样本但字段/正文不足
+src_us_openfda_drug_api,needs_adapter,生命科学与医疗,https://api.fda.gov/drug/label.json,json,API_KEY_OPTIONAL,S,取到样本但字段/正文不足
+src_us_openfda_food_enforcement,needs_adapter,农业与食品,https://api.fda.gov/food/enforcement.json,json,API_KEY_OPTIONAL,A,取到样本但字段/正文不足
+src_cn_cnvd,needs_config,AI与计算技术,https://www.cnvd.org.cn/flaw/list,,LOGIN_REQUIRED,C,未带凭据，需配置认证：LOGIN_REQUIRED
+src_eu_esa_copernicus_apis,needs_config,工程与制造,https://dataspace.copernicus.eu/analyse/apis/catalogue-apis,html,OAUTH2_FREE,S,需要凭据/审批/计费：OAUTH2_FREE
+src_global_openaq_api_v3,needs_config,能源与环境,https://api.openaq.org/docs,html,API_KEY_FREE,B,未带凭据，需配置认证：API_KEY_FREE
+src_global_wikidata_sparql,needs_config,历史与文化,https://query.wikidata.org/,,USER_AGENT_REQUIRED,B,未带凭据，需配置认证：USER_AGENT_REQUIRED
+src_global_wikimedia_pageviews_api,needs_config,历史与文化,https://wikimedia.org/api/rest_v1/metrics/pageviews,,USER_AGENT_REQUIRED,A,未带凭据，需配置认证：USER_AGENT_REQUIRED
+src_kr_bok_ecos_api,needs_config,金融与投资,https://ecos.bok.or.kr/api/,html,API_KEY_FREE,A,未带凭据，需配置认证：API_KEY_FREE
+src_kr_kosis_openapi,needs_config,职业与教育,https://kosis.kr/openapi/index/index.jsp,html,API_KEY_FREE,A,可免费申请 key，带 key 后才能生产采集
+src_uk_companies_house_api,needs_config,金融与投资,https://api.company-information.service.gov.uk/search/companies,,API_KEY_FREE,S,未带凭据，需配置认证：API_KEY_FREE
+src_us_faa_drs_ads,needs_config,工程与制造,https://drs.faa.gov/search,html,LOGIN_OPTIONAL,A,未带凭据，需配置认证：LOGIN_OPTIONAL
+src_us_fred_api,needs_config,经济与商业,https://api.stlouisfed.org/fred/series/observations,,API_KEY_FREE,A,未带凭据，需配置认证：API_KEY_FREE
+src_us_materials_project_api,needs_config,数学与基础科学,https://api.materialsproject.org/docs,html,API_KEY_FREE,A,未带凭据，需配置认证：API_KEY_FREE
+src_us_nara_catalog_api_v2,needs_config,历史与文化,https://catalog.archives.gov/api/v2/api-docs/,html,API_KEY_FREE,A,未带凭据，需配置认证：API_KEY_FREE
+src_us_ncbi_eutilities_api,needs_config,生命科学与医疗,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/,,API_KEY_OPTIONAL,B,未带凭据，需配置认证：API_KEY_OPTIONAL
+src_us_smithsonian_openaccess_api,needs_config,历史与文化,https://api.si.edu/openaccess/api/v1.0,,API_KEY_FREE,A,未带凭据，需配置认证：API_KEY_FREE
+src_us_uspto_odp_api,needs_config,政策与法律,https://data.uspto.gov/apis/bulk-data/search,html,API_KEY_FREE,A,未带凭据，需配置认证：API_KEY_FREE
+src_au_aemo_nem_data,restricted,能源与环境,https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/market-data-nemweb,,NONE,S,HTTP 403：需凭据或出口被封
+src_ch_cern_opendata_api,restricted,数学与基础科学,https://opendata.cern.ch/api/records/,,NONE,A,robots.txt 明确禁止
+src_cn_npc_flk,restricted,政策与法律,https://flk.npc.gov.cn/,,NONE,A,robots.txt 明确禁止
+src_cn_nsfc_kd,restricted,数学与基础科学,https://kd.nsfc.cn/fundingProjectInit,,LOGIN_OPTIONAL,A,robots.txt 明确禁止
+src_cn_pboc_monetary,restricted,金融与投资,http://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/2926066/index.html,,NONE,A,robots.txt 明确禁止
+src_cn_wenshu_judgments,restricted,政策与法律,https://wenshu.court.gov.cn/,,LOGIN_REQUIRED,C,robots.txt 明确禁止
+src_eu_entsoe_transparency_api,restricted,能源与环境,https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation,,API_KEY_FREE,S,HTTP 403：需凭据或出口被封
+src_eu_epo_ops_api,restricted,政策与法律,https://ops.epo.org/3.2/rest-services,,OAUTH2_FREE,A,HTTP 403：需凭据或出口被封
+src_global_oecd_employment_sdmx,restricted,职业与教育,https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html,,NONE,A,HTTP 403：需凭据或出口被封
+src_global_opec_momr,restricted,能源与环境,https://www.opec.org/monthly-oil-market-report.html,,NONE,B,HTTP 403：需凭据或出口被封
+src_global_osf_api,restricted,数学与基础科学,https://api.osf.io/v2,,TOKEN_OPTIONAL,A,robots.txt 明确禁止
+src_global_unece_wp29,restricted,工程与制造,https://unece.org/trans/main/wp29/wp29regs,,NONE,A,HTTP 403：需凭据或出口被封
+src_in_ctri,restricted,生命科学与医疗,https://ctri.nic.in/Clinicaltrials/login.php,,NONE,A,DNS 解析失败
+src_in_rbi_dbie,restricted,金融与投资,https://data.rbi.org.in/DBIE/#/dbie/home,,NONE,A,DNS 解析失败
+src_jp_egov_public_comment,restricted,政策与法律,https://public-comment.e-gov.go.jp/contents/help/guide/rss.html,,NONE,A,HTTP 403：需凭据或出口被封
+src_jp_fsa_edinet_api,restricted,金融与投资,https://disclosure2.edinet-fsa.go.jp/week0010.aspx,,API_KEY_FREE,S,HTTP 403：需凭据或出口被封
+src_sg_sso_statutes,restricted,政策与法律,https://sso.agc.gov.sg/Help/SSO-Guide/Article/29/RSS-Feeds,,NONE,S,HTTP 403：需凭据或出口被封
+src_tw_dgbas_stat,restricted,经济与商业,https://www.stat.gov.tw/cl.aspx?n=3442,,NONE,S,DNS 解析失败
+src_uk_fca_register_api,restricted,金融与投资,https://register.fca.org.uk/Developer/s/,,API_KEY_FREE,A,HTTP 403：需凭据或出口被封
+src_us_bea_api,restricted,经济与商业,https://apps.bea.gov/api/data,,API_KEY_FREE,A,robots.txt 明确禁止
+src_us_bls_api_v2,restricted,经济与商业,https://api.bls.gov/publicAPI/v2/timeseries/data/,,API_KEY_FREE,S,robots.txt 明确禁止
+src_us_bls_cpi_release,restricted,经济与商业,https://www.bls.gov/news.release/cpi.nr0.htm,,NONE,S,HTTP 403：需凭据或出口被封
+src_us_bls_jolts,restricted,职业与教育,https://www.bls.gov/jlt/data.htm,,API_KEY_OPTIONAL,A,HTTP 403：需凭据或出口被封
+src_us_census_data_api,restricted,社会与人口,https://api.census.gov/data.html,,API_KEY_OPTIONAL,A,HTTP 403：需凭据或出口被封
+src_us_eia_api_v2,restricted,能源与环境,https://api.eia.gov/v2,,API_KEY_FREE,S,HTTP 403：需凭据或出口被封
+src_us_fcc_eas,restricted,工程与制造,https://www.fcc.gov/oet/ea/fccid,,NONE,A,HTTP 403：需凭据或出口被封
+src_us_fcc_ecfs_api,restricted,工程与制造,https://publicapi.fcc.gov/ecfs/,,API_KEY_FREE,A,HTTP 403：需凭据或出口被封
+src_us_ftc_cases,restricted,政策与法律,https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds,,NONE,S,HTTP 403：需凭据或出口被封
+src_us_nasa_ntrs_openapi,restricted,工程与制造,https://ntrs.nasa.gov/api/openapi/,,NONE,A,HTTP 403：需凭据或出口被封
+src_us_nhtsa_sgo_ads,restricted,工程与制造,https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting,,NONE,A,HTTP 403：需凭据或出口被封
+src_us_nrel_dev_api,restricted,能源与环境,https://developer.nrel.gov/api/,,API_KEY_FREE,A,DNS 解析失败
+src_us_ofac_sanctions,restricted,政策与法律,https://sanctionslist.ofac.treasury.gov/Home/SdnList,,NONE,S,DNS 解析失败
+src_us_scotus_opinions,restricted,政策与法律,https://www.supremecourt.gov/opinions/opinions.aspx,,NONE,S,HTTP 403：需凭据或出口被封
+src_us_sec_edgar_api,restricted,金融与投资,https://data.sec.gov/api/xbrl/companyfacts/,,USER_AGENT_REQUIRED,S,HTTP 403：需凭据或出口被封
+src_us_usda_nass_quickstats,restricted,农业与食品,https://quickstats.nass.usda.gov/,,API_KEY_FREE,A,robots.txt 明确禁止
+src_us_usda_wasde,restricted,农业与食品,https://www.usda.gov/historical-wasde-report-data-3,,NONE,A,HTTP 403：需凭据或出口被封

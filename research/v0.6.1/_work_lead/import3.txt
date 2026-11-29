@@ -1,0 +1,22 @@
+﻿python.exe : E:\Work\search\information-workbench\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarnin
+g: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more inform
+ation, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+所在位置 行:1 字符: 481
++ ... NG="utf-8"; & "..\.venv\Scripts\python.exe" -X utf8 ..\research\v0.6. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\Work\search\...l#socks-proxies:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+2026-11-29 20:23:00,322 INFO iw scheduler: False
+E:\Work\search\information-workbench\.venv\Lib\site-packages\httpx2\_client.py:1198: StarletteDeprecationWarning: You s
+hould not use the 'timeout' argument with the TestClient. See https://github.com/Kludex/starlette/issues/1108 for more 
+information.
+  return self.request(
+2026-11-29 20:23:00,583 INFO httpx2 HTTP Request: POST http://testserver/api/v1/registry/import/dry-run "HTTP/1.1 200 O
+K"
+dry-run status: 200
+summary: {"total": 390, "valid": 389, "errors": 1, "warnings": 7, "duplicates": 0, "identity_conflicts": 68, "new": 249, "updated": 2, "skipped": 139, "by_publisher_role": {"primary": 341, "index": 40, "manual": 3, "aggregator": 3, "republisher": 3}, "primary_sources": 341, "non_primary_sources": 49}
+errors: 1
+    KIND_FORMAT_MISMATCH src_pjxi53kunkw7chtv 声明 endpoint_kind=rss 但实测格式=binary
+存在 error，按规矩不提交

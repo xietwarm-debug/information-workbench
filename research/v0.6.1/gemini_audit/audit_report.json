@@ -1,0 +1,690 @@
+{
+ "meta": {
+  "audit_id": "gemini-delivery-audit-v0.6.1",
+  "audit_date": "2026-11-29",
+  "auditor": "gem-audit (adversarial offline audit)",
+  "network_access": "NONE — 本审计全程离线；所有 HTTP 可达性结论均未验证，需 Stage C 执行",
+  "input_dir": "E:\\Work\\search\\information-workbench\\research\\v0.6.1\\gemini_raw",
+  "input_hashes": {
+   "00_EXECUTIVE_SUMMARY.md": {
+    "sha256": "635141aea74e51f4b16c4ab7f4d8b5a303135ed17fa68b49a779ddda40bc9c30",
+    "bytes": 8673
+   },
+   "01_WORLD_SOURCE_TAXONOMY.md": {
+    "sha256": "4e1507d67728506b003e0fd8a456c3003a8252f30cd14934be821b8d188d14b8",
+    "bytes": 20581
+   },
+   "02_SOURCE_REGISTRY.json": {
+    "sha256": "541c4363ba8f06dd34197d187fc4baf8e5e8bd69e67899d9c7b6399f5a4149c9",
+    "bytes": 728688
+   },
+   "03_SOURCE_REGISTRY.csv": {
+    "sha256": "7fbfe23d0a8963757a1300010b282effca5973cd84f04adb348483543acdf2d4",
+    "bytes": 417602
+   },
+   "04_CORE_SOURCES.md": {
+    "sha256": "68be80dbdedb12263f6975d5832fcb7caabec8a63e6b1318e498e1b8cb6ecb12",
+    "bytes": 62719
+   },
+   "05_COLLECTION_FEASIBILITY.md": {
+    "sha256": "6ca76e3336d775b71773d94908b5b3b663b797b89a1a45ac86fa29f885b2507f",
+    "bytes": 63390
+   },
+   "06_WEAK_SIGNAL_SOURCE_ATLAS.md": {
+    "sha256": "b082f2479a5d32a2acab7a68588a556ff06cef15c056a5290571a45c93e6ada6",
+    "bytes": 8520
+   },
+   "07_SOURCE_DISCOVERY_STRATEGY.md": {
+    "sha256": "7d409ab26c19b4973ad5364cb31dad828da1ec29631544fd0584663f43adf62a",
+    "bytes": 8579
+   },
+   "08_COVERAGE_GAPS_AND_LIMITATIONS.md": {
+    "sha256": "64e99251e0ad354341a206cf4ce8e22c580c93d2de52a18a48db22b765124f3c",
+    "bytes": 7408
+   },
+   "09_IMPLEMENTATION_HANDOFF.md": {
+    "sha256": "a5ffe2dd27f260217befaa7730729205d9a1c505ce098651ca37620636e00f85",
+    "bytes": 8695
+   }
+  },
+  "hashes_sha256_file_present_in_input": false,
+  "hashes_note": "输入目录未提供 HASHES.sha256；本审计自行计算并记录于 input_hashes，原始文件未被修改",
+  "required_python": "E:\\Work\\search\\_work\\venvs\\v06\\Scripts\\python.exe -X utf8",
+  "delivery_claims_that_verified_true": [
+   "251 条记录、44 字段、source_id 唯一",
+   "JSON↔CSV 251×44 完全一致（0 差异）",
+   "publisher_id 214 个、organization_id 98 个",
+   "12 大领域、26 个国家/法域",
+   "source_type 分布 190/20/19/17/3/2",
+   "verification_status 分布 123/98/26/4，SAMPLE_VALIDATED=0",
+   "quality_tier 分布 S81/A140/B26/C4",
+   "default_enabled=45；04_CORE_SOURCES.md 与 default_enabled 完全一致",
+   "任一程序化采集方法的记录数 = 182",
+   "region 前四 234 条 = 93.2%",
+   "05_COLLECTION_FEASIBILITY.md 251 行与 registry 逐格一致（0 差异）"
+  ],
+  "delivery_claims_that_verified_false_or_unsubstantiated": [
+   "“零重复” — 仅在 publication_url 唯一这一狭义口径成立；共享端点 1 组、18 域名承载 56 条、27 个 publisher 多渠（多 37 条）",
+   "“杜绝机构首页充数” — 160 条 verification_evidence_urls 仅为首页或与 publication_url 相同；101 条证据即 publication_url 本身",
+   "“严禁编造端点 / 一手优先” — 3 条记录以第三方 API 目录 apis.io 作为 publication_url/api_documentation_url",
+   "“09_IMPLEMENTATION_HANDOFF.md 提供字段映射与迁移方案” — 09 实为 00 的复制件，无任何映射/迁移内容",
+   "“123 免认证 + 59 免费 Key” — 实测 120 + 62",
+   "source_group_id 表示“同源转载/镜像” — 37 个多记录组中 24 组含多个不同 publisher、14 组跨国家、12 组语言集不同"
+  ]
+ },
+ "verdict": {
+  "overall": "PASS WITH FIXES",
+  "production_fusion": "CONDITIONAL — 可作候选池导入，不可直接作为生产事实源或默认订阅集上线",
+  "rationale": [
+   "交换层（JSON/CSV 结构、字段齐全、跨文档一致性）质量高，可作为融合输入基线",
+   "语义层（ID 语义、group 语义、license 词表、verification 证据、评分区分度）存在系统性缺陷，需清洗后才能进入生产",
+   "全部 251 条 URL 未经任何 HTTP 验证，任何“可用性/端点正确性”结论均缺证据"
+  ]
+ },
+ "checks": {
+  "T1_json_csv_consistency": {
+   "verdict": "PASS",
+   "counts": {
+    "records": 251,
+    "fields": 44,
+    "cell_mismatches": 0,
+    "rows_with_mismatch": 0,
+    "fields_with_mismatch": 0,
+    "strict_text_mismatches": 0,
+    "mojibake": 0,
+    "col_order_identical": true,
+    "row_order_identical": true
+   },
+   "samples": [],
+   "note": "对 251×44=11044 个单元逐字段归一化比对（list/dict/bool/int/None 分型解析）结果 0 差异；再以“CSV 单元格文本 == 规范序列化”做字节级复核，仍为 0 差异。这是本次交付最强的一项。"
+  },
+  "T2_field_completeness": {
+   "verdict": "PASS (structural) / FAIL (semantic)",
+   "counts": {
+    "required_fields_with_null": 0,
+    "null_parent_source_id": 251,
+    "null_rate_limit": 244,
+    "null_api_documentation_url": 91,
+    "constant_fields": [
+     "parent_source_id",
+     "verification_date",
+     "notes"
+    ],
+    "placeholder_hits_by_type": {
+     "empty_string": 0,
+     "empty_list": 0
+    }
+   },
+   "samples": {
+    "rate_limit_null_examples": [
+     "src_us_openai_changelog",
+     "src_us_openai_models",
+     "src_us_openai_pricing"
+    ],
+    "api_doc_null_examples": [
+     "src_us_openai_safety",
+     "src_cn_deepseek_github",
+     "src_cn_qwen_github",
+     "src_cn_qwen_code_releases",
+     "src_cn_zhipu_pricing"
+    ]
+   },
+   "note": "8 个语义必填字段 0 缺失；但 parent_source_id 100% 空、notes 100% 同一句、verification_date 100% 同一天，说明这三个字段是形式填充而非真实观测。"
+  },
+  "T3_id_system": {
+   "verdict": "FAIL",
+   "counts": {
+    "source_id_unique": 251,
+    "source_id_nonconforming": 83,
+    "nonconforming_by_class": {
+     "pseudo_country_global": 59,
+     "token_ne_country": 17,
+     "missing_publisher_segment": 7
+    },
+    "publisher_ids": 214,
+    "publisher_names": 212,
+    "organization_ids": 98,
+    "source_group_ids": 195,
+    "publisher_id_to_multiple_org": 0,
+    "org_to_multiple_publisher": 20,
+    "publisher_id_multiple_names": 2,
+    "publisher_name_multiple_ids": 3,
+    "records_under_17_umbrella_gov_orgs": 142,
+    "umbrella_share": 0.5657,
+    "orgs_with_single_publisher": 78
+   },
+   "samples": {
+    "country_token_mismatch": [
+     "src_uk_aisi_research",
+     "src_eu_epo_ops_api",
+     "src_eu_cordis_opendata",
+     "src_af_africacdc_briefs"
+    ],
+    "missing_publisher_segment": [
+     "src_cn_cnvd",
+     "src_hk_hkexnews",
+     "src_in_ctri"
+    ],
+    "name_collision": [
+     "pub_cn_alibaba_cloud/pub_cn_alibaba_qwen",
+     "pub_eu_ec/pub_eu_ec_cnect",
+     "pub_eu_op_cordis/pub_eu_op_eurlex/pub_eu_op_ted"
+    ],
+    "biggest_umbrella_orgs": [
+     "org_us_gov(46 records)",
+     "org_eu(20)",
+     "org_cn_gov(20)",
+     "org_un(14)"
+    ]
+   },
+   "note": "214 个 publisher_id 的“家数”成立，但 214 个 ID 塌缩到 98 个组织、其中 17 个是 \"xx_gov\" 伞形节点（承 56.6% 记录）；68 个组织仅有 1 个 publisher。因此“214 家独立发布机构”不宜直接用作独立性/交叉验证基数。"
+  },
+  "T4_url_offline": {
+   "verdict": "FAIL (证据形态) / UNDECIDABLE (可达性)",
+   "counts": {
+    "url_occurrences": 1357,
+    "distinct_urls": 693,
+    "distinct_hosts": 349,
+    "https": 1328,
+    "http_only": 29,
+    "http_share": 0.0214,
+    "non_http_scheme": 0,
+    "bad_host": 0,
+    "typo_pattern": 0,
+    "duplicate_url_across_records": 12,
+    "publication_url_eq_official_website": 46,
+    "publication_url_is_also_endpoint": 146,
+    "third_party_directory": 4,
+    "third_party_directory_field_hits": {
+     "nrel": "publication_url+api_doc+evidence",
+     "smithsonian": "publication_url+api_doc+evidence",
+     "faostat": "collection_endpoints+evidence",
+     "eia": "verification_evidence_urls"
+    },
+    "github_pages_mirror": 1,
+    "evidence_self_referential": 101,
+    "collection_endpoint_occurrences": 324,
+    "evidence_url_occurrences": 371,
+    "evidence_subset_of_official_or_pub": 160,
+    "evidence_homepage_only_by_status": {
+     "CHANNEL_VERIFIED": 55,
+     "OFFICIAL_PAGE_VERIFIED": 21,
+     "DOCS_VERIFIED": 47,
+     "RESTRICTED": 1
+    }
+   },
+   "samples": {
+    "third_party_directory": [
+     "src_us_nrel_dev_api",
+     "src_us_smithsonian_openaccess_api",
+     "src_global_faostat_api"
+    ],
+    "github_pages_mirror": [
+     "src_us_nara_catalog_api_v2"
+    ],
+    "http_only": [
+     "src_cn_clic_pmi",
+     "src_cn_customs_stats",
+     "src_sa_sama_stats",
+     "src_cn_state_council_gazette"
+    ],
+    "shared_host_github": [
+     "src_global_vllm_releases",
+     "src_global_pytorch_releases",
+     "src_global_rust_rfcs"
+    ]
+   },
+   "stage_c_criteria": [
+    "对每条 publication_url 与每个 collection_endpoint 执行 HEAD/GET，记录状态码、最终 URL（重定向链）、Content-Type",
+    "断言 Content-Type 与 collection_methods 一致（RSS/ATOM ⇒ application/xml|application/rss+xml|atom+xml；REST_API ⇒ application/json）",
+    "抽样解析响应体，断言 JSON 可解析且含预期顶层键；PDF_DOCUMENT 断言 %PDF 魔数",
+    "对需要密钥的 62 条断言：匿名请求应返回 401/403；带免费 key 的请求应返回 200",
+    "记录响应时延与 robots.txt Disallow 命中，形成以 SAMPLE_VALIDATED 为上限的证据链"
+   ],
+   "note": "离线层面 URL 语法全部合法（0 非法 scheme、0 非法 host、0 笔误模式），但“真实性”无从判定：101 条 verification_evidence_urls 与 publication_url 完全相同；124 条证据全部落在“站点首页或与 publication_url 相同”（放宽口径 160 条），55 条 CHANNEL_VERIFIED 属于此形态。这是“未经 HTTP 验证”的可直接指认形态。"
+  },
+  "T5_source_type_accuracy": {
+   "verdict": "PARTIAL FAIL",
+   "counts": {
+    "source_type": {
+     "PRIMARY_RECORD": 190,
+     "ORIGINAL_RESEARCH": 17,
+     "PRIMARY_STATEMENT": 19,
+     "INDEX_OR_AGGREGATOR": 20,
+     "COMMUNITY_SIGNAL": 3,
+     "INDEPENDENT_ANALYSIS": 2
+    },
+    "collection_methods": {
+     "HTML_MONITOR": 102,
+     "PDF_DOCUMENT": 25,
+     "OPEN_DATA": 82,
+     "REST_API": 142,
+     "ATOM": 15,
+     "RSS": 15,
+     "GRAPHQL_API": 2,
+     "MANUAL_SEARCH": 13,
+     "MANUAL_ONLY": 1,
+     "SITEMAP": 1
+    },
+    "content_types_distinct": 231,
+    "content_types_singletons": 158,
+    "rss_atom_without_feed_endpoint": 20,
+    "api_without_doc_url": 10,
+    "api_without_doc_and_auth_none": 26,
+    "endpoint_is_doc_page": 12,
+    "open_data_without_machine_endpoint": 35,
+    "manual_only_all_disabled": true
+   },
+   "samples": {
+    "rss_without_feed": [
+     "src_jp_jpcert_alerts",
+     "src_global_rust_rfcs",
+     "src_global_k8s_keps_releases",
+     "src_tw_dgbas_stat",
+     "src_us_scotus_opinions"
+    ],
+    "endpoint_is_doc_page": [
+     "src_eu_ecb_sdmx_api",
+     "src_global_arxiv_api",
+     "src_global_ripestat_api",
+     "src_uk_legislation_api"
+    ],
+    "api_no_doc": [
+     "src_cn_qwen_github",
+     "src_global_pytorch_releases",
+     "src_global_irena_irenastat"
+    ]
+   },
+   "note": "枚举本身一致（source_type 精确匹配文档），但方法与端点的语义匹配有 20+10+31+23+35 处不可自证；其中 8 条“RSS/ATOM 但无 feed 端点”同时是 CHANNEL_VERIFIED，构成状态与事实的直接冲突。"
+  },
+  "T6_scoring": {
+   "verdict": "FAIL",
+   "counts": {
+    "score_sum_mismatch": 0,
+    "score_min": 71,
+    "score_max": 96,
+    "rubric_theoretical_max": 96,
+    "share_ge_90": 0.3227,
+    "share_ge_80": 0.8805,
+    "tier": {
+     "S": 81,
+     "A": 140,
+     "B": 26,
+     "C": 4
+    },
+    "tier_threshold_violations": 4,
+    "s_tier_without_channel_verified": 59,
+    "s_tier_evidence_only_homepage": 57,
+    "components": {
+     "originality_directness": {
+      "min": 15,
+      "max": 24,
+      "distinct": 6,
+      "at_max": 190
+     },
+     "evidence_traceability": {
+      "min": 16,
+      "max": 20,
+      "distinct": 5,
+      "at_max": 84
+     },
+     "publisher_reliability": {
+      "min": 10,
+      "max": 14,
+      "distinct": 4,
+      "at_max": 190
+     },
+     "timeliness": {
+      "min": 4,
+      "max": 10,
+      "distinct": 6,
+      "at_max": 25
+     },
+     "unique_value": {
+      "min": 7,
+      "max": 10,
+      "distinct": 3,
+      "at_max": 45
+     },
+     "programmatic_feasibility": {
+      "min": 2,
+      "max": 9,
+      "distinct": 6,
+      "at_max": 82
+     },
+     "long_term_stability": {
+      "min": 2,
+      "max": 4,
+      "distinct": 3,
+      "at_max": 221
+     },
+     "access_cost_and_terms": {
+      "min": 1,
+      "max": 5,
+      "distinct": 4,
+      "at_max": 184
+     }
+    }
+   },
+   "samples": {
+    "tier_violations": [
+     "src_cn_cnvd(75/C)",
+     "src_cn_ccgp_procurement(78/C)",
+     "src_cn_wenshu_judgments(73/C)",
+     "src_global_semi_standards(74/C)"
+    ],
+    "s_tier_examples": [
+     "src_us_cisa_kev(96)",
+     "src_us_sec_edgar_api(96)",
+     "src_global_linux_kernel(95)"
+    ],
+    "aggregator_high": [
+     "src_global_osv_api(81/A)",
+     "src_us_fred_api(81/A)",
+     "src_global_openaq_api_v3(79/B)"
+    ]
+   },
+   "note": "8 项分量求和与 quality_score 251/251 完全一致（算术无误），但 7/8 个分量饱和（originality 190/251 取上限、publisher_reliability 190/251、long_term_stability 221/251、access_cost 184/251），实际区分度只来自 timeliness / programmatic_feasibility / evidence_traceability 三项；总分被压在 71–96（理论满分 96），88% 的记录 ≥80、32.3% 为 S 级，且 59/81 条 S 级记录并非 CHANNEL_VERIFIED。"
+  },
+  "T7_duplicates": {
+   "verdict": "PASS (狭义) / WEAK (镜像治理)",
+   "counts": {
+    "exact_duplicate_publication_url": 0,
+    "shared_normalized_endpoint_groups": 1,
+    "hosts_with_multiple_publication_url": 18,
+    "records_on_shared_hosts": 56,
+    "publishers_with_multiple_channels": 27,
+    "extra_records_beyond_one_per_publisher": 37,
+    "name_pairs_ratio_ge_0_80": 4,
+    "name_pairs_ratio_ge_0_88": 0,
+    "source_group_multi_record": 37,
+    "source_group_multi_publisher": 24,
+    "source_group_pure_mirror_like": 10,
+    "verdict": "交付文档声称“零重复”。静态特征下：publication_url 无完全重复（0 组），但存在 1 组共享端点、56 条记录挤在 18 个域名、27 个 publisher 各有多条渠道（多出 37 条）。“零重复”仅在“source_id 与 publication_url 一一对应”这一狭义口径下成立。"
+   },
+   "samples": {
+    "shared_endpoint": [
+     {
+      "kind": "SHARED_ENDPOINT",
+      "key": "open.fda.gov/data/downloads",
+      "records": [
+       "src_us_openfda_device_api",
+       "src_us_openfda_drug_api"
+      ],
+      "basis": "规范化 collection_endpoint 完全相同",
+      "judgement": "需人工确认：同一 API 的不同资源集合（drug/device）还是重复收录"
+     }
+    ],
+    "top_shared_hosts": [
+     [
+      "github.com",
+      16,
+      14
+     ],
+     [
+      "platform.claude.com",
+      4,
+      1
+     ],
+     [
+      "developers.openai.com",
+      3,
+      1
+     ],
+     [
+      "www.bls.gov",
+      3,
+      1
+     ],
+     [
+      "www.gov.uk",
+      3,
+      3
+     ],
+     [
+      "open.fda.gov",
+      3,
+      1
+     ]
+    ]
+   },
+   "note": "publication_url 无完全重复；但 github.com 一个域名承载 16 条记录（分属 14 个不同 publisher），需在融合层按 (publisher, resource-family) 而非按 URL 去重。"
+  },
+  "T8_license_access": {
+   "verdict": "FAIL",
+   "counts": {
+    "license_distinct": 151,
+    "license_multi_value_cells": 38,
+    "license_family": {
+     "PROPRIETARY": 19,
+     "APACHE": 11,
+     "TERMS_OF_USE": 31,
+     "OTHER_LICENSE": 6,
+     "MIT": 2,
+     "OTHER_OPEN_GOV": 73,
+     "CC-BY": 22,
+     "OGL": 14,
+     "PUBLIC_DOMAIN": 57,
+     "BSD": 2,
+     "GPL": 1,
+     "STATUTORY": 2,
+     "CC0": 9,
+     "CC-BY-SA": 2
+    },
+    "auth": {
+     "NONE": 185,
+     "API_KEY_OPTIONAL": 9,
+     "TOKEN_OPTIONAL": 5,
+     "LOGIN_REQUIRED": 3,
+     "API_KEY_FREE": 34,
+     "USER_AGENT_REQUIRED": 3,
+     "API_KEY_PAID_OR_FREE_TIER": 1,
+     "LOGIN_OPTIONAL": 7,
+     "OAUTH2_FREE": 2,
+     "API_KEY_APPROVAL": 1,
+     "APPROVAL_REQUIRED": 1
+    },
+    "access_cost": {
+     "FREE": 242,
+     "FREEMIUM": 8,
+     "PAID": 1
+    },
+    "restrictive_family_records": 52,
+    "restrictive_family_fulltext_true": 51,
+    "default_enabled_with_credential": 13,
+    "default_enabled_with_paid": 0,
+    "fulltext_false_total": 11
+   },
+   "samples": {
+    "default_enabled_requires_credential": [
+     "src_us_fred_api",
+     "src_us_bls_api_v2",
+     "src_us_sec_edgar_api",
+     "src_kr_fss_dart_api",
+     "src_us_regulations_gov_api",
+     "src_eu_eurlex_cellar",
+     "src_eu_esa_copernicus_apis",
+     "src_us_openfda_drug_api",
+     "src_eu_entsoe_transparency_api",
+     "src_us_eia_api_v2",
+     "src_us_onet_api_v2",
+     "src_global_fewsnet_api",
+     "src_global_wikimedia_pageviews_api"
+    ],
+    "fulltext_false_under_open_license": [
+     "src_global_openalex_api",
+     "src_global_crossref_api",
+     "src_global_inspire_hep_api",
+     "src_uk_tna_discovery_api",
+     "src_jp_ndl_search_api"
+    ]
+   },
+   "note": "license 是 151 个自由文本值（38 个单元格含多重许可），无受控词表；fulltext_available 与 license 无函数关系：受限许可族 52 条中 51 条为 true，而 11 条 false 中 5 条是 CC0/OGL 元数据源，说明该字段是编辑判断而非许可派生，不能用于访问控制。"
+  },
+  "T9_core45": {
+   "verdict": "PASS (一致性) / CONDITIONAL (可用性)",
+   "counts": {
+    "doc_overview_rows": 45,
+    "doc_detail_blocks": 45,
+    "registry_default_enabled": 45,
+    "identical_sets": true,
+    "programmatic": 38,
+    "needs_credential": 13,
+    "aggregator": 1,
+    "html_only": 7,
+    "off_official_domain": 4,
+    "self_referential_evidence": 18,
+    "clean_records": 15,
+    "tier_S": 33,
+    "tier_A": 12,
+    "domain_cover": {
+     "AI与计算技术": 8,
+     "经济与商业": 5,
+     "金融与投资": 7,
+     "政策与法律": 6,
+     "社会与人口": 2,
+     "工程与制造": 4,
+     "数学与基础科学": 3,
+     "生命科学与医疗": 4,
+     "能源与环境": 3,
+     "职业与教育": 1,
+     "农业与食品": 1,
+     "历史与文化": 1
+    }
+   },
+   "samples": {
+    "needs_credential": [
+     "src_us_fred_api",
+     "src_us_bls_api_v2",
+     "src_us_sec_edgar_api",
+     "src_kr_fss_dart_api",
+     "src_us_regulations_gov_api",
+     "src_eu_eurlex_cellar",
+     "src_eu_esa_copernicus_apis",
+     "src_us_openfda_drug_api",
+     "src_eu_entsoe_transparency_api",
+     "src_us_eia_api_v2",
+     "src_us_onet_api_v2",
+     "src_global_fewsnet_api",
+     "src_global_wikimedia_pageviews_api"
+    ],
+    "html_only": [
+     "src_us_openai_changelog",
+     "src_us_anthropic_release_notes",
+     "src_cn_deepseek_changelog",
+     "src_cn_moj_consultations",
+     "src_eu_have_your_say",
+     "src_cn_miit_vehicle_catalog",
+     "src_cn_nmpa_cde_ind"
+    ],
+    "third_party_platform": [
+     "src_global_vllm_releases",
+     "src_eu_entsoe_transparency_api"
+    ],
+    "not_first_party": [
+     "src_us_fred_api"
+    ]
+   },
+   "note": "三处 45 条完全一致，零差异——这是交付中最干净的交叉核对；但 13/45 需凭据、7/45 仅能 HTML 差分、1/45 是聚合站、1/45 的 publication_url 落在 Zendesk 帮助中心。"
+  },
+  "T10_documents": {
+   "verdict": "FAIL (09) / PASS (05)",
+   "counts": {
+    "doc_chars": {
+     "00_EXECUTIVE_SUMMARY.md": 5309,
+     "01_WORLD_SOURCE_TAXONOMY.md": 9935,
+     "04_CORE_SOURCES.md": 38515,
+     "05_COLLECTION_FEASIBILITY.md": 50079,
+     "06_WEAK_SIGNAL_SOURCE_ATLAS.md": 5170,
+     "07_SOURCE_DISCOVERY_STRATEGY.md": 4424,
+     "08_COVERAGE_GAPS_AND_LIMITATIONS.md": 3838,
+     "09_IMPLEMENTATION_HANDOFF.md": 5331
+    },
+    "doc_src_ids": {
+     "00_EXECUTIVE_SUMMARY.md": 0,
+     "01_WORLD_SOURCE_TAXONOMY.md": 1,
+     "04_CORE_SOURCES.md": 45,
+     "05_COLLECTION_FEASIBILITY.md": 251,
+     "06_WEAK_SIGNAL_SOURCE_ATLAS.md": 62,
+     "07_SOURCE_DISCOVERY_STRATEGY.md": 0,
+     "08_COVERAGE_GAPS_AND_LIMITATIONS.md": 13,
+     "09_IMPLEMENTATION_HANDOFF.md": 0
+    },
+    "v00_vs_09": {
+     "shared_content_lines": 46,
+     "n00": 50,
+     "n09": 50,
+     "share_of_09_in_00": 0.92,
+     "share_of_00_in_09": 0.92,
+     "char_ratio": 0.9652,
+     "shingle5_jaccard": 0.9223,
+     "title_identical": true
+    },
+    "pairwise": [
+     {
+      "a": "00_EXECUTIVE_SUMMARY.md",
+      "b": "09_IMPLEMENTATION_HANDOFF.md",
+      "jaccard": 0.8519,
+      "inter": 46
+     },
+     {
+      "a": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+      "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+      "jaccard": 0.0299,
+      "inter": 2
+     },
+     {
+      "a": "07_SOURCE_DISCOVERY_STRATEGY.md",
+      "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+      "jaccard": 0.025,
+      "inter": 2
+     },
+     {
+      "a": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+      "b": "07_SOURCE_DISCOVERY_STRATEGY.md",
+      "jaccard": 0.0241,
+      "inter": 2
+     },
+     {
+      "a": "01_WORLD_SOURCE_TAXONOMY.md",
+      "b": "08_COVERAGE_GAPS_AND_LIMITATIONS.md",
+      "jaccard": 0.013,
+      "inter": 2
+     },
+     {
+      "a": "01_WORLD_SOURCE_TAXONOMY.md",
+      "b": "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+      "jaccard": 0.0127,
+      "inter": 2
+     }
+    ],
+    "dangling_source_ids": {
+     "01_WORLD_SOURCE_TAXONOMY.md": [
+      "src_us_sec_edgar_filings"
+     ]
+    },
+    "featureful_docs": [
+     "05_COLLECTION_FEASIBILITY.md",
+     "04_CORE_SOURCES.md",
+     "06_WEAK_SIGNAL_SOURCE_ATLAS.md",
+     "08_COVERAGE_GAPS_AND_LIMITATIONS.md"
+    ],
+    "narrative_only_docs": [
+     "00_EXECUTIVE_SUMMARY.md",
+     "07_SOURCE_DISCOVERY_STRATEGY.md",
+     "09_IMPLEMENTATION_HANDOFF.md"
+    ]
+   },
+   "note": "09_IMPLEMENTATION_HANDOFF.md 与 00 共享 92% 内容行、5-gram Jaccard 0.922、字符相似度 0.965、一级标题完全相同，且不含任何 CREATE TABLE / DDL / 字段映射 / 迁移 / 去重键内容——工程交接文档实质缺失。05 是唯一 251 行逐格与 registry 一致（0 差异）的文档，属高质量交付物。"
+  },
+  "exit_criteria_for_stage_c": [
+   "对 251 条 publication_url、324 个 collection_endpoints、160 个 api_documentation_url、371 个证据 URL（合计 1357 次 URL 出现）全量 HTTP 探活并记录最终 URL/状态码/Content-Type",
+   "将 verification_status 从 DOCS_VERIFIED/CHANNEL_VERIFIED 升到 SAMPLE_VALIDATED 前，必须存在“证据 URL ≠ 被验证 URL”",
+   "为 source_group_id 增加显式语义字段（mirror_of / syndication_cluster / topic_cluster）并重新分配 195 个组",
+   "将 license 归一为 SPDX + 附加条款二维结构，重算 fulltext_available 与 access_cost",
+   "修复 apis.io / GitHub Pages / Zendesk 三类别名入口，改指向官方域",
+   "重标 quality 评分权重（消除 7/8 分量饱和），并把 verification_status 纳入评分硬门槛",
+   "补写真正的实施交接（字段映射、DDL、upsert 键、去重键、冲突解决策略）"
+  ]
+ }
+}

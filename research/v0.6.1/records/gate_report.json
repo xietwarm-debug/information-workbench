@@ -1,0 +1,21 @@
+{
+  "gates": {
+    "rejected_unverified": 159,
+    "rejected_doc_page": 29,
+    "rejected_github_page": 14,
+    "rejected_dead": 15,
+    "rejected_robots_or_policy": 13,
+    "rejected_access": 5,
+    "rejected_single_article": 10
+  },
+  "admission": {
+    "core_tier1": 10,
+    "core_tier2": 40,
+    "background": 80,
+    "background_discovery": 15
+  },
+  "totals": {
+    "merged": 390,
+    "verified": 203
+  }
+}

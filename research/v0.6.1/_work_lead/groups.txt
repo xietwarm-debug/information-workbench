@@ -1,0 +1,86 @@
+﻿
+=== json_api 声明 → 实测 html ===
+  src_us_meta_llama_models               200  html      https://github.com/meta-llama/llama-models
+  src_cn_deepseek_github                 200  html      https://github.com/deepseek-ai
+  src_cn_qwen_github                     200  html      https://github.com/QwenLM
+  src_eu_enisa_euvd                      200  html      https://euvd.enisa.europa.eu/apidoc
+  src_global_ghsa_api                    200  html      https://github.com/advisories
+  src_jp_jvn_ipedia_api                  200  html      https://jvndb.jvn.jp/ja/feed/
+  src_global_rust_rfcs                   200  html      https://github.com/rust-lang/rfcs
+  src_global_tc39_proposals              200  html      https://github.com/tc39/proposals
+  src_hk_censtatd_api                    200  html      https://www.censtatd.gov.hk/en/API.html
+  src_eu_ted_procurement_api             200  html      https://docs.ted.europa.eu/api/latest/search.html
+  src_cn_cninfo_filings                  200  html      https://webapi.cninfo.com.cn/
+  src_us_sam_gov_api                     200  html      https://open.gsa.gov/api/get-opportunities-public-api/
+  total: 62
+
+=== HTTP 403 ===
+  src_us_bls_cpi_release                 403  None      https://www.bls.gov/news.release/cpi.nr0.htm
+  src_us_sec_edgar_api                   403  None      https://data.sec.gov/api/xbrl/companyfacts/
+  src_uk_fca_register_api                403  None      https://register.fca.org.uk/Developer/s/
+  src_jp_fsa_edinet_api                  403  None      https://disclosure2.edinet-fsa.go.jp/week0010.aspx
+  src_us_scotus_opinions                 403  None      https://www.supremecourt.gov/opinions/opinions.aspx
+  src_us_regulations_gov_api             403  None      https://api.regulations.gov/v4/documents
+  src_us_ftc_cases                       403  None      https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds
+  src_us_congress_api                    403  None      https://api.congress.gov/v3/bill
+  src_jp_egov_public_comment             403  None      https://public-comment.e-gov.go.jp/contents/help/guide/rss.html
+  src_eu_epo_ops_api                     403  None      https://ops.epo.org/3.2/rest-services
+  src_sg_sso_statutes                    403  None      https://sso.agc.gov.sg/Help/SSO-Guide/Article/29/RSS-Feeds
+  src_us_census_data_api                 403  None      https://api.census.gov/data.html
+  src_us_nasa_ntrs_openapi               403  None      https://ntrs.nasa.gov/api/openapi/
+  src_us_nhtsa_sgo_ads                   403  None      https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting
+  src_global_unece_wp29                  403  None      https://unece.org/trans/main/wp29/wp29regs
+  src_us_fcc_eas                         403  None      https://www.fcc.gov/oet/ea/fccid
+  src_us_fcc_ecfs_api                    403  None      https://publicapi.fcc.gov/ecfs/
+  src_jp_jsps_kaken_api                  403  None      https://kaken.nii.ac.jp/opensearch/
+  src_au_aemo_nem_data                   403  None      https://www.aemo.com.au/energy-systems/electricity/national-electricity-market
+  src_eu_entsoe_transparency_api         403  None      https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Refe
+  src_global_opec_momr                   403  None      https://www.opec.org/monthly-oil-market-report.html
+  src_us_eia_api_v2                      403  None      https://api.eia.gov/v2
+  src_us_bls_jolts                       403  None      https://www.bls.gov/jlt/data.htm
+  src_global_oecd_employment_sdmx        403  None      https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html
+  src_us_usda_wasde                      403  None      https://www.usda.gov/historical-wasde-report-data-3
+  total: 25
+
+=== robots 禁止 ===
+  src_us_bea_api                         None None      https://apps.bea.gov/api/data
+  src_us_bls_api_v2                      None None      https://api.bls.gov/publicAPI/v2/timeseries/data/
+  src_cn_pboc_monetary                   None None      http://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/2926066/inde
+  src_cn_npc_flk                         None None      https://flk.npc.gov.cn/
+  src_cn_wenshu_judgments                None None      https://wenshu.court.gov.cn/
+  src_global_osf_api                     None None      https://api.osf.io/v2
+  src_cn_nsfc_kd                         None None      https://kd.nsfc.cn/fundingProjectInit
+  src_ch_cern_opendata_api               None None      https://opendata.cern.ch/api/records/
+  src_us_usda_nass_quickstats            None None      https://quickstats.nass.usda.gov/
+  total: 9
+
+=== DNS 失败 ===
+  src_tw_dgbas_stat                      None None      https://www.stat.gov.tw/cl.aspx?n=3442
+  src_in_rbi_dbie                        None None      https://data.rbi.org.in/DBIE/#/dbie/home
+  src_us_ofac_sanctions                  None None      https://sanctionslist.ofac.treasury.gov/Home/SdnList
+  src_in_ctri                            None None      https://ctri.nic.in/Clinicaltrials/login.php
+  src_us_nrel_dev_api                    None None      https://developer.nrel.gov/api/
+  total: 5
+
+=== USER_AGENT_REQUIRED 但失败 ===
+  src_us_sec_edgar_api                   403  None      https://data.sec.gov/api/xbrl/companyfacts/
+  src_global_wikimedia_pageviews_api     None None      https://wikimedia.org/api/rest_v1/metrics/pageviews
+  src_global_wikidata_sparql             None None      https://query.wikidata.org/
+  total: 3
+
+=== 入口可达但无条目 ===
+  src_cn_modelscope_docs                 200  html      https://www.modelscope.cn/docs
+  src_cn_cnnvd                           200  html      https://www.cnnvd.org.cn/home/dataDownLoad
+  src_global_python_peps                 200  json      https://peps.python.org/api/peps.json
+  src_global_worldbank_indicators_api    200  xml_other https://api.worldbank.org/v2/indicator
+  src_eu_esma_registers                  200  json      https://registers.esma.europa.eu/solr/esma_registers_coder58/select
+  src_kr_bok_ecos_api                    200  html      https://ecos.bok.or.kr/api/
+  src_cn_state_council_gazette           200  html      http://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/currentissue.htm
+  src_us_courtlistener_api               200  json      https://www.courtlistener.com/api/rest/v4/
+  src_us_uspto_odp_api                   200  html      https://data.uspto.gov/apis/bulk-data/search
+  src_eu_ec_competition                  200  html      https://competition-cases.ec.europa.eu/search?caseInstrument=InstrumentDMA&sor
+  src_uk_legislation_api                 202  empty     https://www.legislation.gov.uk/developer/formats
+  src_jp_egov_law_api                    200  html      https://laws.e-gov.go.jp/api/2/swagger-ui
+  src_eu_safety_gate_rapex               200  html      https://data.europa.eu/data/datasets/rapex-rapid-alert-system-non-food?locale=
+  src_us_cpsc_recalls_api                200  xml_other https://www.saferproducts.gov/RestWebServices/Recall?
+  total: 33

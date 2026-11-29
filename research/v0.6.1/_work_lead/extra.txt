@@ -1,0 +1,26 @@
+﻿python.exe : E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py:63: DeprecationWarning: datet
+ime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to repres
+ent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+所在位置 行:1 字符: 260
++ ... NG="utf-8"; & "..\.venv\Scripts\python.exe" -X utf8 ..\research\v0.6. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\Work\search\...(datetime.UTC).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  row.next_run_at = datetime.utcnow() - timedelta(minutes=1)
+E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py:77: DeprecationWarning: datetime.datetime.
+utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes
+ in UTC: datetime.datetime.now(datetime.UTC).
+  row.next_run_at = datetime.utcnow() + timedelta(minutes=30)
+E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py:84: DeprecationWarning: datetime.datetime.
+utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes
+ in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow()
+Traceback (most recent call last):
+  File "E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py", line 153, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py", line 85, in main
+    for i in range(int(health_service.breaker_threshold()) + 1):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'app.registry.health_service' has no attribute 'breaker_threshold'

@@ -1,0 +1,29 @@
+﻿merged: 390
+gates: {'rejected_unverified': 159, 'rejected_dead': 15, 'rejected_robots_or_policy': 13, 'rejected_access': 5}
+admission: {'core_tier1': 10, 'core_tier2': 40, 'background': 126, 'background_discovery': 22}
+
+== Tier1（首批候选，尚未启用）==
+  src_3zqlvrmanm37ydoj                   ai_compute rss       self_built       https://openai.com/news/rss.xml
+  src_4rwpphaokciwriid                   ai_compute rss       self_built       https://www.microsoft.com/en-us/research/feed/
+  src_lb2fpvs2xpoyk3ci                   gov_policy rss       self_built       https://news.un.org/feed/subscribe/en/news/all/rss.xml
+  src_lmijbqacx2mao662                   health     rss       self_built       https://www.fda.gov/about-fda/contact-fda/stay-informed/
+  src_oqo4lhpvdoant6g7                   social_pop atom      self_built       https://ourworldindata.org/atom.xml
+  src_tefhlrilsxkitkrp                   engineering rss       self_built       https://www.nasa.gov/rss/dyn/breaking_news.rss
+  src_2cwgghbtcyospp5h                   ai_compute html      gemini           https://github.com/rust-lang/rfcs/
+  src_3mtfvgeea6mjw6xh                   research   html      merged           https://www.ncdc.noaa.gov/cdo-web/
+  src_53eeqzoon22itmm2                   macro_econ html      merged           https://data.ecb.europa.eu/help/api/data/
+  src_nc7usqgg2ik4lviq                   energy_env html      gemini           https://cds.climate.copernicus.eu/datasets/sis-ecde-clim
+
+== Tier2 前 12 ==
+  src_7wrdlohrkqxxmeko                   ai_compute rss       https://huggingface.co/blog/feed.xml
+  src_7zzuasgctrf4ril4                   ai_compute rss       https://blog.google/technology/ai/rss/
+  src_bz6jjorth5qgnumq                   macro_econ rss       https://www.federalreserve.gov/feeds/press_all.xml
+  src_naq6yuyahg4umxuo                   ai_compute rss       https://blogs.nvidia.com/feed/
+  src_reg6lgdayyvcecgz                   energy_env rss       https://www.carbonbrief.org/feed/
+  src_smasq3bajhqrji35                   research   atom      https://export.arxiv.org/api/query?search_query=cat:
+  src_sp43fd7dxjbgjzav                   macro_econ rss       https://www.federalreserve.gov/feeds/press_monetary.
+  src_t7gkwjsq4lgwc7te                   macro_econ rss       https://www.ecb.europa.eu/rss/press.html
+  src_urmm7xa4ayf2522b                   gov_policy atom      https://www.gov.uk/search/news-and-communications.at
+  src_utsh5mqhhqz4o6my                   ai_compute rss       https://deepmind.google/blog/rss.xml
+  src_w4xjwfc7fcv7usjy                   macro_econ rss       https://www.wto.org/library/rss/latest_news_e.xml
+  src_zun46s4btzapqx37                   research   rss       https://www.nature.com/nature.rss

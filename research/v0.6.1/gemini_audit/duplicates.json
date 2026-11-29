@@ -1,0 +1,1619 @@
+{
+ "summary": {
+  "exact_duplicate_publication_url": 0,
+  "shared_normalized_endpoint_groups": 1,
+  "hosts_with_multiple_publication_url": 18,
+  "records_on_shared_hosts": 56,
+  "publishers_with_multiple_channels": 27,
+  "extra_records_beyond_one_per_publisher": 37,
+  "name_pairs_ratio_ge_0_80": 4,
+  "name_pairs_ratio_ge_0_88": 0,
+  "source_group_multi_record": 37,
+  "source_group_multi_publisher": 24,
+  "source_group_pure_mirror_like": 10,
+  "verdict": "交付文档声称“零重复”。静态特征下：publication_url 无完全重复（0 组），但存在 1 组共享端点、56 条记录挤在 18 个域名、27 个 publisher 各有多条渠道（多出 37 条）。“零重复”仅在“source_id 与 publication_url 一一对应”这一狭义口径下成立。"
+ },
+ "groups": [
+  {
+   "kind": "SHARED_ENDPOINT",
+   "key": "open.fda.gov/data/downloads",
+   "records": [
+    "src_us_openfda_device_api",
+    "src_us_openfda_drug_api"
+   ],
+   "basis": "规范化 collection_endpoint 完全相同",
+   "judgement": "需人工确认：同一 API 的不同资源集合（drug/device）还是重复收录"
+  }
+ ],
+ "hosts": [
+  {
+   "kind": "SHARED_HOST",
+   "key": "github.com",
+   "n": 16,
+   "publishers": 14,
+   "records": [
+    "src_us_meta_llama_models",
+    "src_cn_deepseek_github",
+    "src_cn_qwen_github",
+    "src_cn_qwen_code_releases",
+    "src_cn_baidu_paddle_releases",
+    "src_global_ghsa_api",
+    "src_global_mitre_attack",
+    "src_global_rust_rfcs",
+    "src_global_tc39_proposals",
+    "src_global_k8s_keps_releases",
+    "src_global_pytorch_releases",
+    "src_global_vllm_releases",
+    "src_global_cncf_landscape",
+    "src_global_inspire_hep_api",
+    "src_eu_copernicus_cds_api",
+    "src_us_metmuseum_api"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "platform.claude.com",
+   "n": 4,
+   "publishers": 1,
+   "records": [
+    "src_us_anthropic_release_notes",
+    "src_us_anthropic_pricing",
+    "src_us_anthropic_model_cards",
+    "src_us_anthropic_deprecations"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "developers.openai.com",
+   "n": 3,
+   "publishers": 1,
+   "records": [
+    "src_us_openai_changelog",
+    "src_us_openai_models",
+    "src_us_openai_pricing"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.bls.gov",
+   "n": 3,
+   "publishers": 1,
+   "records": [
+    "src_us_bls_api_v2",
+    "src_us_bls_cpi_release",
+    "src_us_bls_jolts"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.gov.uk",
+   "n": 3,
+   "publishers": 3,
+   "records": [
+    "src_uk_govuk_consultations",
+    "src_uk_cma_cases",
+    "src_uk_mhra_dsu_atom"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "open.fda.gov",
+   "n": 3,
+   "publishers": 1,
+   "records": [
+    "src_us_openfda_drug_api",
+    "src_us_openfda_device_api",
+    "src_us_openfda_food_enforcement"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "docs.x.ai",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_us_xai_release_notes",
+    "src_us_xai_models"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "api-docs.deepseek.com",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_cn_deepseek_changelog",
+    "src_cn_deepseek_pricing"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.nist.gov",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_us_nist_ai_rmf",
+    "src_us_nist_chips_funding"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "ec.europa.eu",
+   "n": 2,
+   "publishers": 2,
+   "records": [
+    "src_eu_eurostat_sdmx_api",
+    "src_eu_safety_gate_rapex"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "open.gsa.gov",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_us_sam_gov_api",
+    "src_us_regulations_gov_api"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.loc.gov",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_us_congress_api",
+    "src_us_loc_json_api"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.nhtsa.gov",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_us_nhtsa_recalls_api",
+    "src_us_nhtsa_sgo_ads"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.fcc.gov",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_us_fcc_eas",
+    "src_us_fcc_ecfs_api"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.ema.europa.eu",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_eu_ema_medicine_data",
+    "src_eu_ema_rss"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.who.int",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_global_who_don",
+    "src_global_who_gho_odata"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "apis.io",
+   "n": 2,
+   "publishers": 2,
+   "records": [
+    "src_us_nrel_dev_api",
+    "src_us_smithsonian_openaccess_api"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  },
+  {
+   "kind": "SHARED_HOST",
+   "key": "www.fao.org",
+   "n": 2,
+   "publishers": 1,
+   "records": [
+    "src_global_faostat_api",
+    "src_global_fao_ffpi"
+   ],
+   "judgement": "同域名多栏目：若 publisher 相同则为同一机构的渠道拆分而非重复；若 publisher 不同则必须核对是否转载/镜像"
+  }
+ ],
+ "publisher_channels": [
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_openai",
+   "n": 4,
+   "records": [
+    "src_us_openai_changelog",
+    "src_us_openai_models",
+    "src_us_openai_pricing",
+    "src_us_openai_safety"
+   ],
+   "names": [
+    "OpenAI API 变更日志",
+    "OpenAI API 模型目录",
+    "OpenAI API 官方定价页",
+    "OpenAI 安全与对齐研究专栏"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_anthropic",
+   "n": 4,
+   "records": [
+    "src_us_anthropic_release_notes",
+    "src_us_anthropic_pricing",
+    "src_us_anthropic_model_cards",
+    "src_us_anthropic_deprecations"
+   ],
+   "names": [
+    "Anthropic Claude 平台发布说明",
+    "Anthropic Claude API 定价页",
+    "Anthropic 模型卡与资源中心",
+    "Anthropic 模型弃用公告页"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_xai",
+   "n": 2,
+   "records": [
+    "src_us_xai_release_notes",
+    "src_us_xai_models"
+   ],
+   "names": [
+    "xAI Grok API 发布说明",
+    "xAI Grok 模型与定价页"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_cn_deepseek",
+   "n": 3,
+   "records": [
+    "src_cn_deepseek_changelog",
+    "src_cn_deepseek_pricing",
+    "src_cn_deepseek_github"
+   ],
+   "names": [
+    "DeepSeek API 变更日志",
+    "DeepSeek API 模型与价格页",
+    "DeepSeek GitHub 官方开源矩阵"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_cn_alibaba_qwen",
+   "n": 2,
+   "records": [
+    "src_cn_qwen_github",
+    "src_cn_qwen_code_releases"
+   ],
+   "names": [
+    "阿里通义千问 GitHub 官方组织",
+    "阿里通义 Qwen Code 发布频道"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_cn_baidu",
+   "n": 2,
+   "records": [
+    "src_cn_baidu_qianfan",
+    "src_cn_baidu_paddle_releases"
+   ],
+   "names": [
+    "百度智能云千帆大模型平台",
+    "百度飞桨 PaddlePaddle Releases"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_nist",
+   "n": 3,
+   "records": [
+    "src_us_nist_ai_rmf",
+    "src_us_nist_nvd_api",
+    "src_us_nist_chips_funding"
+   ],
+   "names": [
+    "NIST AI 风险管理框架",
+    "NIST NVD 漏洞库 API 2.0",
+    "NIST CHIPS for America 半导体研发资助公告"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_mitre",
+   "n": 2,
+   "records": [
+    "src_global_mitre_cvelistv5",
+    "src_global_mitre_attack"
+   ],
+   "names": [
+    "MITRE CVE 漏洞列表 V5",
+    "MITRE ATT&CK 威胁矩阵"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_global_cncf",
+   "n": 2,
+   "records": [
+    "src_global_k8s_keps_releases",
+    "src_global_cncf_landscape"
+   ],
+   "names": [
+    "Kubernetes KEPs 与版本发布",
+    "CNCF 云原生全景图"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_bls",
+   "n": 3,
+   "records": [
+    "src_us_bls_api_v2",
+    "src_us_bls_cpi_release",
+    "src_us_bls_jolts"
+   ],
+   "names": [
+    "美国劳工统计局公共数据 API v2",
+    "BLS 消费者价格指数 (CPI) 发布与补充数据集",
+    "美国 BLS JOLTS 职位空缺与劳动力流动数据库"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_gsa",
+   "n": 2,
+   "records": [
+    "src_us_sam_gov_api",
+    "src_us_regulations_gov_api"
+   ],
+   "names": [
+    "美国 SAM.gov 联邦采购机会 API",
+    "美国联邦法规草案与公众评论 API v4"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_global_worldbank",
+   "n": 2,
+   "records": [
+    "src_global_worldbank_indicators_api",
+    "src_global_wb_pip_api"
+   ],
+   "names": [
+    "世界银行全球发展指标 API v2",
+    "世界银行贫困与不平等平台 (PIP) API"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_cn_state_council",
+   "n": 2,
+   "records": [
+    "src_cn_gov_policy_lib",
+    "src_cn_state_council_gazette"
+   ],
+   "names": [
+    "国务院政策文件库",
+    "中华人民共和国国务院公报"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_cn_spc",
+   "n": 2,
+   "records": [
+    "src_cn_spc_case_library",
+    "src_cn_wenshu_judgments"
+   ],
+   "names": [
+    "最高人民法院·人民法院案例库",
+    "中国裁判文书网"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_loc",
+   "n": 2,
+   "records": [
+    "src_us_congress_api",
+    "src_us_loc_json_api"
+   ],
+   "names": [
+    "美国国会立法数据 API v3",
+    "美国国会图书馆 JSON/YAML API"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_uk_tna",
+   "n": 2,
+   "records": [
+    "src_uk_legislation_api",
+    "src_uk_tna_discovery_api"
+   ],
+   "names": [
+    "英国国家档案馆立法 API (legislation.gov.uk)",
+    "英国国家档案馆 Discovery API"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_jp_digital_agency",
+   "n": 2,
+   "records": [
+    "src_jp_egov_law_api",
+    "src_jp_egov_public_comment"
+   ],
+   "names": [
+    "日本 e-Gov 法令 API v2",
+    "日本 e-Gov パブリックコメント"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_nhtsa",
+   "n": 2,
+   "records": [
+    "src_us_nhtsa_recalls_api",
+    "src_us_nhtsa_sgo_ads"
+   ],
+   "names": [
+    "NHTSA 汽车召回与车主投诉 API",
+    "NHTSA SGO 自动驾驶与智驾事故强制上报数据"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_fcc",
+   "n": 2,
+   "records": [
+    "src_us_fcc_eas",
+    "src_us_fcc_ecfs_api"
+   ],
+   "names": [
+    "FCC 无线电设备认证系统 (EAS)",
+    "FCC 电子意见提交系统 API (ECFS)"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_jp_jaxa",
+   "n": 2,
+   "records": [
+    "src_jp_jaxa_earth_api",
+    "src_jp_jaxa_darts"
+   ],
+   "names": [
+    "JAXA Earth 对地观测卫星 API",
+    "JAXA 宇宙科学数据档案馆 (DARTS)"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_ncbi",
+   "n": 2,
+   "records": [
+    "src_us_pubchem_pug_rest",
+    "src_us_ncbi_eutilities_api"
+   ],
+   "names": [
+    "PubChem 化学物质与生物活性 PUG REST API",
+    "NCBI PubMed E-utilities API"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_usgs",
+   "n": 2,
+   "records": [
+    "src_us_usgs_earthquakes_api",
+    "src_us_usgs_minerals"
+   ],
+   "names": [
+    "USGS 全球实时地震 GeoJSON API",
+    "USGS 全球关键矿产年度报告 (Mineral Commodity Summaries)"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_eu_ema",
+   "n": 3,
+   "records": [
+    "src_eu_ctis_api",
+    "src_eu_ema_medicine_data",
+    "src_eu_ema_rss"
+   ],
+   "names": [
+    "欧盟临床试验信息系统 (EU CTIS) 公共检索与 API",
+    "EMA 药品审批、孤儿药与短缺开放数据表",
+    "EMA 细分监管栏目 RSS 订阅频道集"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_global_who",
+   "n": 3,
+   "records": [
+    "src_global_who_ictrp",
+    "src_global_who_don",
+    "src_global_who_gho_odata"
+   ],
+   "names": [
+    "WHO 国际临床试验注册平台 (ICTRP)",
+    "WHO 全球突发疫情通报 (Disease Outbreak News)",
+    "WHO 全球卫生观察站 (GHO) OData API"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_us_fda",
+   "n": 3,
+   "records": [
+    "src_us_openfda_drug_api",
+    "src_us_openfda_device_api",
+    "src_us_openfda_food_enforcement"
+   ],
+   "names": [
+    "openFDA 药品监管与不良事件 REST API",
+    "openFDA 医疗器械召回与 510(k)/PMA 审批 API",
+    "openFDA 食品召回执法报告 API"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_global_fao",
+   "n": 2,
+   "records": [
+    "src_global_faostat_api",
+    "src_global_fao_ffpi"
+   ],
+   "names": [
+    "FAOSTAT 联合国粮农组织全球农业统计数据库",
+    "FAO 全球食品价格指数 (FFPI)"
+   ]
+  },
+  {
+   "kind": "SAME_PUBLISHER_MULTI_CHANNEL",
+   "key": "pub_global_wikimedia",
+   "n": 2,
+   "records": [
+    "src_global_wikimedia_pageviews_api",
+    "src_global_wikidata_sparql"
+   ],
+   "names": [
+    "Wikimedia REST & Pageviews 公开注意力 API",
+    "Wikidata 开放知识图谱 SPARQL 服务"
+   ]
+  }
+ ],
+ "name_similarity": [
+  {
+   "a": "src_us_anthropic_model_cards",
+   "b": "src_us_anthropic_deprecations",
+   "ratio": 0.853,
+   "a_name": "Anthropic 模型卡与资源中心",
+   "b_name": "Anthropic 模型弃用公告页"
+  },
+  {
+   "a": "src_us_openfda_drug_api",
+   "b": "src_us_openfda_device_api",
+   "ratio": 0.852,
+   "a_name": "openFDA 药品监管与不良事件 REST API",
+   "b_name": "openFDA 医疗器械召回与 510(k)/PMA 审批 API"
+  },
+  {
+   "a": "src_us_nist_nvd_api",
+   "b": "src_cn_cnvd",
+   "ratio": 0.831,
+   "a_name": "NIST NVD 漏洞库 API 2.0",
+   "b_name": "CNVD 国家信息安全漏洞共享平台"
+  },
+  {
+   "a": "src_cn_cnvd",
+   "b": "src_cn_cnnvd",
+   "ratio": 0.812,
+   "a_name": "CNVD 国家信息安全漏洞共享平台",
+   "b_name": "CNNVD 国家信息安全漏洞库"
+  }
+ ],
+ "source_group_semantics": [
+  {
+   "group": "grp_openai_platform",
+   "n": 3,
+   "records": [
+    "src_us_openai_changelog",
+    "src_us_openai_models",
+    "src_us_openai_pricing"
+   ],
+   "publishers": [
+    "pub_us_openai"
+   ],
+   "orgs": [
+    "org_openai"
+   ],
+   "hosts": [
+    "developers.openai.com"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_anthropic_platform",
+   "n": 4,
+   "records": [
+    "src_us_anthropic_release_notes",
+    "src_us_anthropic_pricing",
+    "src_us_anthropic_model_cards",
+    "src_us_anthropic_deprecations"
+   ],
+   "publishers": [
+    "pub_us_anthropic"
+   ],
+   "orgs": [
+    "org_anthropic"
+   ],
+   "hosts": [
+    "platform.claude.com"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_xai_grok",
+   "n": 2,
+   "records": [
+    "src_us_xai_release_notes",
+    "src_us_xai_models"
+   ],
+   "publishers": [
+    "pub_us_xai"
+   ],
+   "orgs": [
+    "org_xai"
+   ],
+   "hosts": [
+    "docs.x.ai"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_deepseek_platform",
+   "n": 2,
+   "records": [
+    "src_cn_deepseek_changelog",
+    "src_cn_deepseek_pricing"
+   ],
+   "publishers": [
+    "pub_cn_deepseek"
+   ],
+   "orgs": [
+    "org_deepseek"
+   ],
+   "hosts": [
+    "api-docs.deepseek.com"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_alibaba_qwen",
+   "n": 2,
+   "records": [
+    "src_cn_qwen_github",
+    "src_cn_qwen_code_releases"
+   ],
+   "publishers": [
+    "pub_cn_alibaba_qwen"
+   ],
+   "orgs": [
+    "org_alibaba"
+   ],
+   "hosts": [
+    "github.com"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_global_cve",
+   "n": 3,
+   "records": [
+    "src_us_nist_nvd_api",
+    "src_global_mitre_cvelistv5",
+    "src_eu_enisa_euvd"
+   ],
+   "publishers": [
+    "pub_eu_enisa",
+    "pub_us_mitre",
+    "pub_us_nist"
+   ],
+   "orgs": [
+    "org_eu",
+    "org_mitre",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "euvd.enisa.europa.eu",
+    "nvd.nist.gov",
+    "www.cve.org"
+   ],
+   "countries": [
+    "EU",
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_oss_vuln",
+   "n": 2,
+   "records": [
+    "src_global_osv_api",
+    "src_global_ghsa_api"
+   ],
+   "publishers": [
+    "pub_us_github",
+    "pub_us_google_oss_sec"
+   ],
+   "orgs": [
+    "org_alphabet",
+    "org_microsoft"
+   ],
+   "hosts": [
+    "github.com",
+    "google.github.io"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_cn_vuln",
+   "n": 2,
+   "records": [
+    "src_cn_cnvd",
+    "src_cn_cnnvd"
+   ],
+   "publishers": [
+    "pub_cn_cncert",
+    "pub_cn_cnnvd"
+   ],
+   "orgs": [
+    "org_cn_gov"
+   ],
+   "hosts": [
+    "www.cnnvd.org.cn",
+    "www.cnvd.org.cn"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_us_bls",
+   "n": 3,
+   "records": [
+    "src_us_bls_api_v2",
+    "src_us_bls_cpi_release",
+    "src_us_bls_jolts"
+   ],
+   "publishers": [
+    "pub_us_bls"
+   ],
+   "orgs": [
+    "org_us_gov"
+   ],
+   "hosts": [
+    "www.bls.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_cn_policy",
+   "n": 2,
+   "records": [
+    "src_cn_gov_policy_lib",
+    "src_cn_state_council_gazette"
+   ],
+   "publishers": [
+    "pub_cn_state_council"
+   ],
+   "orgs": [
+    "org_cn_gov"
+   ],
+   "hosts": [
+    "big5.www.gov.cn",
+    "www.gov.cn"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_hk_laws",
+   "n": 2,
+   "records": [
+    "src_hk_elegislation",
+    "src_hk_egazette"
+   ],
+   "publishers": [
+    "pub_hk_doj",
+    "pub_hk_gld"
+   ],
+   "orgs": [
+    "org_hk_gov"
+   ],
+   "hosts": [
+    "egazette.gld.gov.hk",
+    "www.elegislation.gov.hk"
+   ],
+   "countries": [
+    "HK"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_cn_courts",
+   "n": 2,
+   "records": [
+    "src_cn_spc_case_library",
+    "src_cn_wenshu_judgments"
+   ],
+   "publishers": [
+    "pub_cn_spc"
+   ],
+   "orgs": [
+    "org_cn_spc"
+   ],
+   "hosts": [
+    "eastlawlibrary.court.gov.cn",
+    "wenshu.court.gov.cn"
+   ],
+   "countries": [
+    "CN"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_us_rulemaking",
+   "n": 2,
+   "records": [
+    "src_us_federal_register_api",
+    "src_us_regulations_gov_api"
+   ],
+   "publishers": [
+    "pub_us_gsa",
+    "pub_us_nara_ofr"
+   ],
+   "orgs": [
+    "org_us_gov"
+   ],
+   "hosts": [
+    "open.gsa.gov",
+    "www.federalregister.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_us_courts",
+   "n": 2,
+   "records": [
+    "src_us_courtlistener_api",
+    "src_us_scotus_opinions"
+   ],
+   "publishers": [
+    "pub_us_freelaw",
+    "pub_us_scotus"
+   ],
+   "orgs": [
+    "org_freelawproject",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "www.courtlistener.com",
+    "www.supremecourt.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_us_sanctions",
+   "n": 2,
+   "records": [
+    "src_us_ofac_sanctions",
+    "src_us_bis_csl_api"
+   ],
+   "publishers": [
+    "pub_us_ita_bis",
+    "pub_us_treasury_ofac"
+   ],
+   "orgs": [
+    "org_us_gov"
+   ],
+   "hosts": [
+    "sanctionslist.ofac.treasury.gov",
+    "www.trade.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_global_patents",
+   "n": 2,
+   "records": [
+    "src_eu_epo_ops_api",
+    "src_global_wipo_patentscope"
+   ],
+   "publishers": [
+    "pub_global_wipo",
+    "pub_int_epo"
+   ],
+   "orgs": [
+    "org_epo",
+    "org_un"
+   ],
+   "hosts": [
+    "developers.epo.org",
+    "patentscope.wipo.int"
+   ],
+   "countries": [
+    "INT"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_consumer_recalls",
+   "n": 3,
+   "records": [
+    "src_us_cpsc_recalls_api",
+    "src_eu_safety_gate_rapex",
+    "src_cn_samr_dprc_recalls"
+   ],
+   "publishers": [
+    "pub_cn_samr_dprc",
+    "pub_eu_dg_just",
+    "pub_us_cpsc"
+   ],
+   "orgs": [
+    "org_cn_gov",
+    "org_eu",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "ec.europa.eu",
+    "www.saferproducts.gov",
+    "www.samrdprc.org.cn"
+   ],
+   "countries": [
+    "CN",
+    "EU",
+    "US"
+   ],
+   "languages_count": 3,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_us_auto_safety",
+   "n": 2,
+   "records": [
+    "src_us_nhtsa_recalls_api",
+    "src_us_nhtsa_sgo_ads"
+   ],
+   "publishers": [
+    "pub_us_nhtsa"
+   ],
+   "orgs": [
+    "org_us_gov"
+   ],
+   "hosts": [
+    "www.nhtsa.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_aviation_safety",
+   "n": 2,
+   "records": [
+    "src_us_faa_drs_ads",
+    "src_eu_easa_ads"
+   ],
+   "publishers": [
+    "pub_eu_easa",
+    "pub_us_faa"
+   ],
+   "orgs": [
+    "org_eu",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "ad.easa.europa.eu",
+    "drs.faa.gov"
+   ],
+   "countries": [
+    "EU",
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_us_fcc",
+   "n": 2,
+   "records": [
+    "src_us_fcc_eas",
+    "src_us_fcc_ecfs_api"
+   ],
+   "publishers": [
+    "pub_us_fcc"
+   ],
+   "orgs": [
+    "org_us_gov"
+   ],
+   "hosts": [
+    "www.fcc.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_internet_telemetry",
+   "n": 2,
+   "records": [
+    "src_global_ripestat_api",
+    "src_au_apnic_labs"
+   ],
+   "publishers": [
+    "pub_au_apnic",
+    "pub_nl_ripe_ncc"
+   ],
+   "orgs": [
+    "org_apnic",
+    "org_ripe_ncc"
+   ],
+   "hosts": [
+    "stat.ripe.net",
+    "www.apnic.net"
+   ],
+   "countries": [
+    "AU",
+    "NL"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_open_bibliometrics",
+   "n": 2,
+   "records": [
+    "src_global_openalex_api",
+    "src_global_crossref_api"
+   ],
+   "publishers": [
+    "pub_global_crossref",
+    "pub_us_ourresearch"
+   ],
+   "orgs": [
+    "org_crossref",
+    "org_ourresearch"
+   ],
+   "hosts": [
+    "api.crossref.org",
+    "openalex.org"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_open_science_repos",
+   "n": 2,
+   "records": [
+    "src_global_zenodo_api",
+    "src_global_osf_api"
+   ],
+   "publishers": [
+    "pub_ch_cern_zenodo",
+    "pub_us_cos"
+   ],
+   "orgs": [
+    "org_cern",
+    "org_cos"
+   ],
+   "hosts": [
+    "api.osf.io",
+    "zenodo.org"
+   ],
+   "countries": [
+    "CH",
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_research_funding",
+   "n": 6,
+   "records": [
+    "src_us_nsf_awards_api",
+    "src_us_nih_reporter_api",
+    "src_eu_cordis_opendata",
+    "src_uk_ukri_gtr_api",
+    "src_cn_nsfc_kd",
+    "src_jp_jsps_kaken_api"
+   ],
+   "publishers": [
+    "pub_cn_nsfc",
+    "pub_eu_op_cordis",
+    "pub_jp_nii_jsps",
+    "pub_uk_ukri",
+    "pub_us_nih",
+    "pub_us_nsf"
+   ],
+   "orgs": [
+    "org_cn_gov",
+    "org_eu",
+    "org_jp_jsps",
+    "org_uk_gov",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "api.reporter.nih.gov",
+    "cordis.europa.eu",
+    "gtr.gtr.ukri.org",
+    "kaken.nii.ac.jp",
+    "kd.nsfc.cn",
+    "resources.research.gov"
+   ],
+   "countries": [
+    "CN",
+    "GB",
+    "JP",
+    "LU",
+    "US"
+   ],
+   "languages_count": 4,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_cern_hep",
+   "n": 2,
+   "records": [
+    "src_ch_cern_opendata_api",
+    "src_global_inspire_hep_api"
+   ],
+   "publishers": [
+    "pub_ch_cern",
+    "pub_global_inspire"
+   ],
+   "orgs": [
+    "org_cern"
+   ],
+   "hosts": [
+    "github.com",
+    "opendata.cern.ch"
+   ],
+   "countries": [
+    "CH"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_clinical_trials",
+   "n": 5,
+   "records": [
+    "src_us_clinicaltrials_api_v2",
+    "src_eu_ctis_api",
+    "src_global_who_ictrp",
+    "src_cn_chictr",
+    "src_in_ctri"
+   ],
+   "publishers": [
+    "pub_cn_chictr",
+    "pub_eu_ema",
+    "pub_global_who",
+    "pub_in_icmr_nims",
+    "pub_us_nlm_nih"
+   ],
+   "orgs": [
+    "org_cn_chictr",
+    "org_eu",
+    "org_in_gov",
+    "org_un",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "clinicaltrials.gov",
+    "ctri.nic.in",
+    "euclinicaltrials.eu",
+    "trialsearch.who.int",
+    "www.chictr.org.cn"
+   ],
+   "countries": [
+    "CH",
+    "CN",
+    "EU",
+    "IN",
+    "US"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_eu_ema_drugs",
+   "n": 2,
+   "records": [
+    "src_eu_ema_medicine_data",
+    "src_eu_ema_rss"
+   ],
+   "publishers": [
+    "pub_eu_ema"
+   ],
+   "orgs": [
+    "org_eu"
+   ],
+   "hosts": [
+    "www.ema.europa.eu"
+   ],
+   "countries": [
+    "EU"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_protein_bioinfo",
+   "n": 2,
+   "records": [
+    "src_global_uniprot_rest_api",
+    "src_us_rcsb_pdb_api"
+   ],
+   "publishers": [
+    "pub_global_uniprot",
+    "pub_us_rcsb_pdb"
+   ],
+   "orgs": [
+    "org_uniprot_consortium",
+    "org_wwpdb"
+   ],
+   "hosts": [
+    "data.rcsb.org",
+    "www.uniprot.org"
+   ],
+   "countries": [
+    "GB",
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_global_epidemiology",
+   "n": 3,
+   "records": [
+    "src_global_who_don",
+    "src_global_who_gho_odata",
+    "src_af_africacdc_briefs"
+   ],
+   "publishers": [
+    "pub_af_africacdc",
+    "pub_global_who"
+   ],
+   "orgs": [
+    "org_african_union",
+    "org_un"
+   ],
+   "hosts": [
+    "africacdc.org",
+    "www.who.int"
+   ],
+   "countries": [
+    "CH",
+    "ET"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_occupation_taxonomies",
+   "n": 3,
+   "records": [
+    "src_us_onet_api_v2",
+    "src_eu_esco_api",
+    "src_cn_mohrss_occupations"
+   ],
+   "publishers": [
+    "pub_cn_mohrss",
+    "pub_eu_dg_empl",
+    "pub_us_dol_onet"
+   ],
+   "orgs": [
+    "org_cn_gov",
+    "org_eu",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "esco.ec.europa.eu",
+    "www.mohrss.gov.cn",
+    "www.onetcenter.org"
+   ],
+   "countries": [
+    "CN",
+    "EU",
+    "US"
+   ],
+   "languages_count": 3,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_fao_agri",
+   "n": 2,
+   "records": [
+    "src_global_faostat_api",
+    "src_global_fao_ffpi"
+   ],
+   "publishers": [
+    "pub_global_fao"
+   ],
+   "orgs": [
+    "org_un"
+   ],
+   "hosts": [
+    "www.fao.org"
+   ],
+   "countries": [
+    "IT"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": true
+  },
+  {
+   "group": "grp_us_usda",
+   "n": 2,
+   "records": [
+    "src_us_usda_nass_quickstats",
+    "src_us_usda_wasde"
+   ],
+   "publishers": [
+    "pub_us_usda_nass",
+    "pub_us_usda_oce"
+   ],
+   "orgs": [
+    "org_us_gov"
+   ],
+   "hosts": [
+    "catalog.data.gov",
+    "www.usda.gov"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_food_safety",
+   "n": 3,
+   "records": [
+    "src_eu_rasff_window",
+    "src_us_openfda_food_enforcement",
+    "src_eu_efsa_openfoodtox"
+   ],
+   "publishers": [
+    "pub_eu_dg_sante",
+    "pub_eu_efsa",
+    "pub_us_fda"
+   ],
+   "orgs": [
+    "org_eu",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "open.fda.gov",
+    "webgate.ec.europa.eu",
+    "www.efsa.europa.eu"
+   ],
+   "countries": [
+    "EU",
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_national_archives",
+   "n": 3,
+   "records": [
+    "src_us_nara_catalog_api_v2",
+    "src_uk_tna_discovery_api",
+    "src_jp_jacar_archives"
+   ],
+   "publishers": [
+    "pub_jp_naj_jacar",
+    "pub_uk_tna",
+    "pub_us_nara"
+   ],
+   "orgs": [
+    "org_jp_gov",
+    "org_uk_gov",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "usnationalarchives.github.io",
+    "www.api.gov.uk",
+    "www.jacar.archives.go.jp"
+   ],
+   "countries": [
+    "GB",
+    "JP",
+    "US"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_digital_libraries",
+   "n": 3,
+   "records": [
+    "src_us_loc_json_api",
+    "src_eu_europeana_api",
+    "src_jp_ndl_search_api"
+   ],
+   "publishers": [
+    "pub_eu_europeana",
+    "pub_jp_ndl",
+    "pub_us_loc"
+   ],
+   "orgs": [
+    "org_europeana",
+    "org_jp_gov",
+    "org_us_gov"
+   ],
+   "hosts": [
+    "ndlsearch.ndl.go.jp",
+    "www.europeana.eu",
+    "www.loc.gov"
+   ],
+   "countries": [
+    "JP",
+    "NL",
+    "US"
+   ],
+   "languages_count": 3,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_open_museums",
+   "n": 3,
+   "records": [
+    "src_us_smithsonian_openaccess_api",
+    "src_us_metmuseum_api",
+    "src_nl_rijksmuseum_api"
+   ],
+   "publishers": [
+    "pub_nl_rijksmuseum",
+    "pub_us_metmuseum",
+    "pub_us_smithsonian"
+   ],
+   "orgs": [
+    "org_metmuseum",
+    "org_rijksmuseum",
+    "org_smithsonian"
+   ],
+   "hosts": [
+    "apis.io",
+    "data.rijksmuseum.nl",
+    "github.com"
+   ],
+   "countries": [
+    "NL",
+    "US"
+   ],
+   "languages_count": 2,
+   "same_publisher_and_host": false
+  },
+  {
+   "group": "grp_wikimedia_open",
+   "n": 2,
+   "records": [
+    "src_global_wikimedia_pageviews_api",
+    "src_global_wikidata_sparql"
+   ],
+   "publishers": [
+    "pub_global_wikimedia"
+   ],
+   "orgs": [
+    "org_wikimedia"
+   ],
+   "hosts": [
+    "doc.wikimedia.org",
+    "query.wikidata.org"
+   ],
+   "countries": [
+    "US"
+   ],
+   "languages_count": 1,
+   "same_publisher_and_host": false
+  }
+ ]
+}

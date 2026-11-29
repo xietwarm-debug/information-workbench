@@ -1,0 +1,3 @@
+﻿merged: 390 patched: 250
+status: {'probed': 53, 'verified': 203, 'degraded': 106, 'dead': 15, 'suspended': 13}
+written: E:\Work\search\information-workbench\research\v0.6.1\fusion\out\merged_registry_with_probes.json

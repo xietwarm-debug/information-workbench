@@ -1,0 +1,14 @@
+﻿python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 378
++ ... NG="utf-8"; & "..\.venv\Scripts\python.exe" -X utf8 ..\research\v0.6. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py", line 153, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\Work\search\information-workbench\research\v0.6.1\stage_g_extra_checks.py", line 96, in main
+    "state": h.state, "breaker_open": getattr(h, "breaker_open", None),
+             ^^^^^^^
+AttributeError: 'SourceHealth' object has no attribute 'state'

@@ -1,0 +1,18 @@
+{
+ "json_records": 251,
+ "json_fields": 44,
+ "csv_rows": 251,
+ "csv_cols": 44,
+ "col_order_identical": true,
+ "col_set_identical": true,
+ "ids_only_json": [],
+ "ids_only_csv": [],
+ "row_order_identical": true,
+ "total_cell_mismatches": 0,
+ "rows_with_mismatch": 0,
+ "fields_with_mismatch": 0,
+ "kinds": {},
+ "per_field_counts": {},
+ "rows_with_mismatch_ids": [],
+ "detail": []
+}

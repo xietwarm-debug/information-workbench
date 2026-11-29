@@ -17,7 +17,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .api import (articles, events as events_api, homepage, research as research_api,
+from .api import (articles, events as events_api, homepage, registry as registry_api,
+                  registry_health as registry_health_api,
+                  research as research_api,
                   signals as signals_api, sources, system, workspace)
 from .config import settings
 
@@ -51,7 +53,8 @@ async def unhandled(request: Request, exc: Exception):  # noqa: ANN001
 
 
 for r in (homepage.router, articles.router, sources.router, workspace.router,
-          events_api.router, research_api.router, signals_api.router, system.router):
+          events_api.router, research_api.router, signals_api.router, system.router,
+          registry_api.router, registry_health_api.router):
     app.include_router(r, prefix="/api/v1")
 
 # 别名：任务书里写的 /api/v1/dashboard 等已在 articles.router 中提供

@@ -15,6 +15,7 @@ runner.py —— 调度器（APScheduler）
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 from datetime import datetime, timezone
@@ -24,6 +25,11 @@ from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.interval import IntervalTrigger
 
 from ..config import settings
+
+# v0.6：补上模块级 logger。此前 `_job_research_worker` 等四个异常分支调用 `log.exception`
+# 而本模块从未定义 `log`，一旦走到就抛 NameError 把异常路径变成二次故障（A3 §0-6）。
+# 加日志器不改变任何 job 的行为与间隔。
+log = logging.getLogger("iw.scheduler")
 
 LOCK_FILE = settings.data_dir / "scheduler.lock"
 _scheduler: BackgroundScheduler | None = None
@@ -313,6 +319,29 @@ def _cfg_int(key: str, default: int) -> int:
         return default
 
 
+# ============================================================ v0.6：注册中心采集 job
+def _job_registry_collect() -> None:
+    """
+    v0.6 调度器 v2：`registry_sources.next_run_at` 优先级认领 → 并发受限采集 → 退避/熔断/漂移。
+
+    与 `_job_collect` 并存而不是替换它：v0.5 的 `Subscription` 采集链路（`collection_jobs`
+    契约、前端面板）必须保持可用，注册中心是**在它之上**的治理层（architecture §1.2）。
+    真正的逻辑在 `scheduler/registry_runner.py`，这里只做"暂停开关 + 结果上报"。
+    """
+    if _state["paused"]:
+        return
+    from . import registry_runner
+    result = registry_runner.job()
+    _state["last_result"] = dict(_state["last_result"] or {},
+                                 registry={k: v for k, v in result.items()
+                                           if k in ("claimed", "ran", "ok", "failed",
+                                                    "deadline_hit", "budget_limited",
+                                                    "reclaimed_stale", "reason", "error",
+                                                    "skipped")})
+    if result.get("ran"):
+        _state["last_run"] = datetime.now(timezone.utc).isoformat()
+
+
 def start(interval_minutes: int | None = None) -> dict:
     global _scheduler
     with _mutex:
@@ -356,6 +385,10 @@ def start(interval_minutes: int | None = None) -> dict:
              "全文索引同步"),
             ("topic_match", _job_topics, IntervalTrigger(minutes=60), "主题匹配"),
             ("daily_brief", _job_brief, CronTrigger(hour=8, minute=10), "每日简报"),
+            # ---- v0.6 追加（只新增，既有 job 的 id / 触发器 / 间隔一字未动）
+            ("registry_collect", _job_registry_collect,
+             IntervalTrigger(minutes=max(1, int(getattr(settings, "registry_tick_minutes", 5)))),
+             "v0.6 信源注册中心采集（next_run_at 优先级认领）"),
         ]
         for jid, fn, trig, desc in plan:
             sch.add_job(fn, trig, id=jid, replace_existing=True, max_instances=1,
@@ -369,6 +402,25 @@ def start(interval_minutes: int | None = None) -> dict:
                            "trigger": str(j.trigger)}
                           for j in sch.get_jobs()]
         _state["owner"] = {"pid": os.getpid(), "port": settings.port}
+        # v0.6：把审计发现的"从未被调用"的 recover_after_restart() 接上。
+        # 安全理由：此时本进程已持有单实例调度器锁（acquire_lock 成功），是**唯一**的调度者；
+        # 该函数只做两件幂等的事（释放陈旧认领、把残留 RUNNING 研究任务转 RETRY_WAIT/FAILED），
+        # 不删除任何业务数据，失败也只记录不抛出，绝不会让调度器起不来。
+        try:
+            from ..research import tasks as research_tasks
+            if hasattr(research_tasks, "recover_after_restart"):
+                _state["recovered_after_restart"] = research_tasks.recover_after_restart()
+        except Exception as exc:  # noqa: BLE001 —— 恢复失败不影响调度器启动
+            log.exception("recover_after_restart failed")
+            _state["recovered_after_restart"] = {"error": "%s: %s"
+                                                 % (type(exc).__name__, str(exc)[:200])}
+        try:
+            from .registry_runner import recover_after_restart as recover_registry
+            _state["registry_recovery"] = {
+                "stale_claims_reclaimed": recover_registry().get("stale_claims_reclaimed")}
+        except Exception as exc:  # noqa: BLE001
+            log.exception("registry recover_after_restart failed")
+            _state["registry_recovery"] = {"error": str(exc)[:200]}
         return get_state()
 
 

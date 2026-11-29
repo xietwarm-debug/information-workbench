@@ -96,11 +96,69 @@ def ensure_v042_columns() -> None:
         con.close()
 
 
+def ensure_v06_columns() -> None:
+    """
+    幂等补齐 v0.6 在既有表上新增的列与索引（兼容“只用 create_all 建库”的旧库与测试库）。
+
+    只做两件事，且都只增不改：
+      1. `publisher.runtime_*`：v0.6 的机构归并口径。`pub_id = sha1(domain)` 的生成式
+         绝不重算（改了会让新旧文章落在不同键上），机构层信息一律走 runtime_ 前缀新列；
+      2. `registry_sources.publisher_role` / `quality_overrides`（0012）：`publisher_role`
+         是独立性计数的第一类字段——只有 primary 才算独立一手来源，缺列会让
+         独立性汇总把 bibliographic index（Crossref/OpenAlex/PubMed…）当成一手来源而虚高；
+      3. `ix_publisher_independence` / `ix_publisher_org` 与 `ix_regsrc_role` 索引。
+    不做任何 UPDATE/回填：回填是显式脚本（0012 迁移）的事，启动期隐式改数据等于让
+    老库行为不可预期。
+    `events.independence_shadow / independence_mode`（影子计数）由事件链路的 owner 负责，
+    不在本函数内，避免与并行开发撞车。
+    """
+    specs: dict[str, list[tuple[str, str]]] = {
+        "publisher": [
+            ("runtime_org_id", "VARCHAR(24)"),
+            ("runtime_publisher_key", "VARCHAR(24)"),
+            ("runtime_role", "VARCHAR(12)"),
+            ("runtime_independence_key", "VARCHAR(32)"),
+            ("runtime_status_v06", "VARCHAR(16)"),
+            ("runtime_quality_score", "FLOAT"),
+            ("runtime_quality_tier", "VARCHAR(1)"),
+            ("runtime_updated_at", "DATETIME"),
+        ],
+        "registry_sources": [
+            ("publisher_role", "VARCHAR(12) DEFAULT 'primary'"),
+            ("quality_overrides", "JSON"),
+        ],
+    }
+    con = raw_connect()
+    try:
+        existing_tables = {
+            r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        for table, cols in specs.items():
+            if table not in existing_tables:
+                continue
+            have = {c[1] for c in con.execute(f'PRAGMA table_info("{table}")').fetchall()}
+            for col_name, col_ddl in cols:
+                if col_name not in have:
+                    con.execute(f'ALTER TABLE "{table}" ADD COLUMN {col_name} {col_ddl}')
+        if "publisher" in existing_tables:
+            con.execute("CREATE INDEX IF NOT EXISTS ix_publisher_independence "
+                        "ON publisher (runtime_independence_key)")
+            con.execute("CREATE INDEX IF NOT EXISTS ix_publisher_org "
+                        "ON publisher (runtime_org_id)")
+        if "registry_sources" in existing_tables:
+            con.execute("CREATE INDEX IF NOT EXISTS ix_regsrc_role "
+                        "ON registry_sources (publisher_role)")
+        con.commit()
+    finally:
+        con.close()
+
+
 def create_all() -> None:
     Base.metadata.create_all(engine)
     with engine.begin() as con:
         con.exec_driver_sql(FTS_SQL)
     ensure_v042_columns()
+    ensure_v06_columns()
 
 
 def ensure_defaults() -> None:

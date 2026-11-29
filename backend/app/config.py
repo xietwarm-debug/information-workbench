@@ -51,7 +51,7 @@ _os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.5.0"
+    version: str = "0.6.0"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -69,6 +69,25 @@ class Settings:
     max_concurrency: int = _i("IW_CONCURRENCY", 4)
     scheduler_enabled: bool = _b("IW_SCHEDULER", True)
     block_private_networks: bool = _b("IW_BLOCK_PRIVATE_NET", True)
+
+    # ---- v0.6：信源注册中心 / 探测 / 健康 / 调度
+    # 设计原则：注册中心可以整体关闭（回退到 v0.5 的订阅采集），
+    # 所有阈值都有保守默认值，且探测侧有"每源请求数 + 每日预算 + 主机间隔"三重刹车。
+    registry_enabled: bool = _b("IW_REGISTRY_ENABLED", True)
+    registry_scheduler_enabled: bool = _b("IW_REGISTRY_SCHEDULER", True)
+    registry_probe_max_requests: int = _i("IW_REGISTRY_PROBE_MAX_REQUESTS", 3)
+    registry_probe_detail: bool = _b("IW_REGISTRY_PROBE_DETAIL", True)
+    registry_probe_dedupe_minutes: int = _i("IW_REGISTRY_PROBE_DEDUPE_MIN", 15)
+    registry_probe_daily_budget: int = _i("IW_REGISTRY_PROBE_DAILY_BUDGET", 5000)
+    registry_host_min_interval: float = _f("IW_REGISTRY_HOST_INTERVAL", 2.0)
+    registry_concurrency: int = _i("IW_REGISTRY_CONCURRENCY", 4)
+    registry_max_sources_per_tick: int = _i("IW_REGISTRY_MAX_PER_TICK", 40)
+    registry_tick_minutes: int = _i("IW_REGISTRY_TICK_MIN", 5)
+    registry_tick_deadline_sec: int = _i("IW_REGISTRY_TICK_DEADLINE", 50)
+    registry_default_poll_minutes: int = _i("IW_REGISTRY_DEFAULT_POLL_MIN", 60)
+    registry_breaker_threshold: int = _i("IW_REGISTRY_BREAKER_THRESHOLD", 5)
+    registry_backoff_base_minutes: int = _i("IW_REGISTRY_BACKOFF_BASE_MIN", 5)
+    registry_backoff_max_minutes: int = _i("IW_REGISTRY_BACKOFF_MAX_MIN", 720)
 
     # ---- AI（OpenAI 兼容）
     ai_enabled: bool = _b("IW_AI_ENABLED", False)

@@ -508,3 +508,6 @@ from . import research_models  # noqa: E402,F401
 
 # v0.5 弱信号与机会发现模型（导入以注册到 Base.metadata）
 from . import signal_models  # noqa: E402,F401
+
+# v0.6 信源治理模型（导入以注册到 Base.metadata）
+from .registry import models as _registry_models  # noqa: E402,F401

@@ -1,0 +1,864 @@
+"""
+fetch.py —— 受控 HTTP 客户端（单一安全入口：限速 / 重试 / 逐跳 SSRF / robots / 请求预算 / 格式识别）
+
+为什么单独成文件（architecture_v06 §3.1、§4.3）：
+- 仓内原本有两套互不一致的取回实现（`collectors/http.py` 只看 header charset、无锁限速；
+  `se_v06/fetch.py` 有 robots 与逐跳校验但用 requests）。v0.6 把**探测/注册中心侧**收敛到本文件
+  一套：SSRF 校验只有 `assert_safe_url()` 一个入口，任何 URL（含每一跳重定向）都必须过它。
+- 预算三层刹车：每源 `RequestBudget`（默认 3 次）→ 每源的 `HttpClient` 次数统计 →
+  `DailyRequestBudget`（全局每日请求预算，跨进程持久化在 `app_settings`）。
+
+安全红线（不得绕过）：
+1. 只允许 http/https；
+2. DNS 解析出的**每一个**地址都必须是公网地址，任一命中私有/保留网段即拒绝；
+3. 每次重定向都重新做 1+2；
+4. robots.txt 明确 Disallow 的路径不采集（取不到时按 allow 处理但记录状态）。
+"""
+from __future__ import annotations
+
+import ipaddress
+import json
+import random
+import re
+import socket
+import threading
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.robotparser import RobotFileParser
+
+import httpx
+
+from ..config import settings
+
+MAX_BODY_BYTES = 16 * 1024 * 1024      # 单响应体上限 16 MiB（超出即截断并记 truncated）
+DEFAULT_TIMEOUT = (10.0, 30.0)         # (connect, read)
+ALLOWED_SCHEMES = ("http", "https")
+
+# 任何解析结果落进这些网段都视为 SSRF 风险（逐段移植 se_v06/safety.py:22-44）
+_BLOCKED_NETS = [
+    ipaddress.ip_network(n)
+    for n in (
+        "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16",
+        "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24", "192.168.0.0/16", "198.18.0.0/15",
+        "224.0.0.0/4", "240.0.0.0/4", "::/128", "::1/128", "fc00::/7", "fe80::/10",
+        "ff00::/8", "64:ff9b::/96",
+    )
+]
+
+# 单标签主机与内部后缀一律拒绝（补齐 research/providers.py:1816-1869 的规则）
+BLOCKED_HOST_SUFFIXES = (".local", ".internal", ".test", ".localhost", ".home.arpa",
+                         ".intranet", ".corp", ".lan")
+BLOCKED_HOSTS = {"localhost", "metadata", "metadata.google.internal", "instance-data"}
+
+TRANSIENT_STATUS = (408, 425, 429)      # 可重试的状态码（5xx 另行判断）
+
+
+class UnsafeURLError(ValueError):
+    """URL 未通过安全校验（协议非法 / 解析到内网 / 无解析结果）。"""
+
+
+class BudgetExhausted(RuntimeError):
+    """不是采集失败：调用方必须记 job.status=SKIPPED + detail.reason=REQUEST_BUDGET。"""
+
+    def __init__(self, scope: str = "per_source", limit: int = 0):
+        super().__init__("%s 请求预算已耗尽（上限 %d）" % (scope, limit))
+        self.scope = scope
+        self.limit = limit
+        self.reason_code = "PROBE_BUDGET_EXCEEDED" if scope == "daily" else "REQUEST_BUDGET"
+
+
+# ============================================================ 1. SSRF / DNS
+@dataclass
+class DNSResult:
+    host: str
+    ok: bool
+    addresses: list[str] = field(default_factory=list)
+    error: str | None = None
+    elapsed_ms: int | None = None
+
+
+def check_scheme(url: str) -> str:
+    """协议与主机名合法性；不合法抛 UnsafeURLError。"""
+    parts = urlsplit(url)
+    if parts.scheme.lower() not in ALLOWED_SCHEMES:
+        raise UnsafeURLError("unsupported scheme: %r" % parts.scheme)
+    host = (parts.hostname or "").strip().lower().rstrip(".")
+    if not host:
+        raise UnsafeURLError("missing host in URL")
+    if host in BLOCKED_HOSTS:
+        raise UnsafeURLError("blocked host: %s" % host)
+    if any(host.endswith(s) for s in BLOCKED_HOST_SUFFIXES):
+        raise UnsafeURLError("blocked internal host suffix: %s" % host)
+    if "." not in host and ":" not in host:
+        raise UnsafeURLError("single-label host rejected: %s" % host)
+    return host
+
+
+def is_public_ip(ip: str) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    if addr.version == 6 and addr.ipv4_mapped is not None:
+        addr = addr.ipv4_mapped
+    if not (addr.is_global and not addr.is_multicast):
+        return False
+    for net in _BLOCKED_NETS:
+        if addr.version == net.version and addr in net:
+            return False
+    return True
+
+
+def resolve_host(host: str, timeout: float | None = None) -> DNSResult:
+    """解析 A/AAAA 记录，返回全部地址（不缓存：DNS 可变是防 rebinding 的前提）。"""
+    t0 = time.monotonic()
+    try:
+        infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+    except socket.gaierror as exc:
+        return DNSResult(host=host, ok=False, error="gaierror: %s" % exc,
+                         elapsed_ms=int((time.monotonic() - t0) * 1000))
+    except (UnicodeError, OSError) as exc:
+        return DNSResult(host=host, ok=False, error="%s: %s" % (type(exc).__name__, exc),
+                         elapsed_ms=int((time.monotonic() - t0) * 1000))
+    addrs: list[str] = []
+    for info in infos:
+        ip = info[4][0]
+        if ip not in addrs:
+            addrs.append(ip)
+    return DNSResult(host=host, ok=bool(addrs), addresses=addrs,
+                     elapsed_ms=int((time.monotonic() - t0) * 1000))
+
+
+def assert_safe_url(url: str) -> DNSResult:
+    """
+    协议 + 主机名 + DNS + 网段四重校验；任一步失败抛 UnsafeURLError。
+
+    这是全链路**唯一**的 SSRF 入口：`HttpClient.get/head`、robots 取回、探测、调度器都调用它。
+    生产代码不得替换本函数；单元测试若要与本地 http.server 联调，把 `registry.fetch.assert_safe_url`
+    替换成"仅放行 loopback、其余仍按原实现拒绝"的桩（与
+    `research/.../stage_f/run_local_http_benchmark.py:45-58` 同一做法），而不是放宽本实现。
+    """
+    host = check_scheme(url)
+    dns = resolve_host(host)
+    if not dns.ok:
+        raise UnsafeURLError("dns resolution failed for %s: %s" % (host, dns.error))
+    bad = [ip for ip in dns.addresses if not is_public_ip(ip)]
+    if bad:
+        raise UnsafeURLError("host %s resolves to non-public address(es): %s"
+                             % (host, ", ".join(bad)))
+    return dns
+
+
+def origin_of(url: str) -> str:
+    parts = urlsplit(url)
+    return urlunsplit((parts.scheme, parts.netloc, "", "", ""))
+
+
+# ============================================================ 2. robots.txt
+@dataclass
+class RobotsVerdict:
+    url: str
+    robots_url: str | None = None
+    status: str = "unknown"          # allowed | disallowed | unavailable | not-applicable
+    robots_status_code: int | None = None
+    crawl_delay: float | None = None
+    note: str | None = None
+    sitemaps: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict:
+        return {"url": self.url, "robots_url": self.robots_url, "status": self.status,
+                "robots_status_code": self.robots_status_code, "crawl_delay": self.crawl_delay,
+                "note": self.note, "sitemaps": self.sitemaps[:10]}
+
+
+def check_robots(url: str, user_agent: str, http_get) -> RobotsVerdict:
+    """
+    http_get: 可调用对象 signature (url, timeout) -> (status_code, text_or_None)
+    只做判断、不抛异常；调用方把结果写进 probe_runs.robots_status 与 registry_sources.legal。
+    """
+    parts = urlsplit(url)
+    if parts.scheme not in ALLOWED_SCHEMES:
+        return RobotsVerdict(url=url, status="not-applicable")
+    robots_url = urljoin(origin_of(url), "/robots.txt")
+    try:
+        code, body = http_get(robots_url, timeout=10)
+    except Exception as exc:  # noqa: BLE001 - 记录任何失败，不中断探测
+        return RobotsVerdict(url=url, robots_url=robots_url, status="unavailable",
+                             note="%s: %s" % (type(exc).__name__, exc))
+    if code is None:
+        return RobotsVerdict(url=url, robots_url=robots_url, status="unavailable",
+                             note="no response")
+    if code == 429:
+        return RobotsVerdict(url=url, robots_url=robots_url, status="unavailable",
+                             robots_status_code=code, note="robots rate limited")
+    if code >= 400:
+        # 4xx：按 RFC 9309 视为无限制；5xx：视为暂时不可用。两种情况都记录状态码以便审计。
+        verdict = "allowed" if code < 500 else "unavailable"
+        return RobotsVerdict(url=url, robots_url=robots_url, status=verdict,
+                             robots_status_code=code)
+    try:
+        rp = RobotFileParser()
+        rp.parse((body or "").splitlines())
+        allowed = rp.can_fetch(user_agent, url)
+        try:
+            delay = rp.crawl_delay(user_agent)
+        except Exception:  # noqa: BLE001
+            delay = None
+        sitemaps = [m.group(1).strip() for m in
+                    re.finditer(r"(?im)^\s*sitemap\s*:\s*(\S+)\s*$", body or "")][:10]
+        return RobotsVerdict(url=url, robots_url=robots_url,
+                             status="allowed" if allowed else "disallowed",
+                             robots_status_code=code,
+                             crawl_delay=float(delay) if delay else None, sitemaps=sitemaps)
+    except Exception as exc:  # noqa: BLE001
+        return RobotsVerdict(url=url, robots_url=robots_url, status="unavailable",
+                             robots_status_code=code, note="parse error: %s" % exc)
+
+
+# ============================================================ 3. 格式/编码识别
+FEED_CONTENT_TYPES = ("application/rss+xml", "application/atom+xml", "application/rdf+xml",
+                      "application/x-rss+xml", "text/xml", "application/xml")
+FORMAT_NAMES = ("rss", "atom", "rdf", "xml_other", "json", "html", "pdf", "csv", "text",
+                "binary", "empty", "unknown")
+
+_CHARSET_RE = re.compile(r"charset\s*=\s*\"?([\w\-:.]+)\"?", re.I)
+
+
+@dataclass
+class DetectResult:
+    fmt: str
+    encoding: str = ""
+    encoding_source: str = ""
+    charset_from_header: str | None = None
+    evidence: list[str] = field(default_factory=list)
+    mime: str = ""
+    text_warning: str | None = None
+
+    def as_dict(self) -> dict:
+        return {"format": self.fmt, "mime": self.mime, "encoding": self.encoding,
+                "evidence": self.evidence[:8], "warning": self.text_warning}
+
+
+def charset_from_content_type(content_type: str) -> str | None:
+    m = _CHARSET_RE.search(content_type or "")
+    return m.group(1).lower() if m else None
+
+
+def decode_bytes(data: bytes, content_type: str = "") -> DetectResult:
+    """按 header → BOM → 正文 meta → charset_normalizer → utf-8(replace) 的顺序解码。"""
+    ev: list[str] = []
+    header_cs = charset_from_content_type(content_type)
+    if header_cs:
+        ev.append("charset_from_header=%s" % header_cs)
+    for bom, name in ((b"\xef\xbb\xbf", "utf-8-sig"), (b"\xff\xfe", "utf-16-le"),
+                      (b"\xfe\xff", "utf-16-be")):
+        if data.startswith(bom):
+            ev.append("bom=%s" % name)
+            header_cs = header_cs or name
+
+    text: str | None = None
+    used = ""
+    if header_cs:
+        try:
+            text = data.decode(header_cs, errors="replace")
+            used = header_cs
+            ev.append("decoded_with_header_charset")
+        except (LookupError, UnicodeDecodeError):
+            ev.append("header_charset_decode_failed")
+    if text is None:
+        m = re.search(rb"charset\s*=\s*[\"']?([\w\-:.]+)", data[:4096], re.I)
+        if m:
+            guess = m.group(1).decode("ascii", "ignore").lower()
+            try:
+                text = data.decode(guess, errors="replace")
+                used = guess
+                ev.append("decoded_with_meta_charset=%s" % guess)
+            except (LookupError, UnicodeDecodeError):
+                ev.append("meta_charset_decode_failed=%s" % guess)
+    if text is None:
+        try:
+            from charset_normalizer import from_bytes
+            best = from_bytes(data).best()
+            if best is not None:
+                text = str(best)
+                used = best.encoding or "charset-normalizer"
+                ev.append("decoded_with_charset_normalizer")
+        except Exception as exc:  # noqa: BLE001
+            ev.append("charset_normalizer_error=%s" % type(exc).__name__)
+    if text is None:
+        text = data.decode("utf-8", errors="replace")
+        used = "utf-8-replace"
+        ev.append("fallback_utf8_replace")
+
+    det = DetectResult(fmt="unknown", encoding=used, encoding_source=",".join(ev),
+                       charset_from_header=header_cs, evidence=ev,
+                       mime=(content_type or "").split(";")[0].strip().lower())
+    sample = text[:20000]
+    if sample:
+        cjk = sum(1 for ch in sample if "\u4e00" <= ch <= "\u9fff")
+        repl = sample.count("\ufffd")
+        if repl > max(20, len(sample) // 200):
+            det.text_warning = "high_replacement_char_ratio=%d" % repl
+        det.evidence.append("cjk_chars=%d/%d" % (cjk, len(sample)))
+    return det
+
+
+def sniff_format(data: bytes, content_type: str = "") -> DetectResult:
+    """magic bytes → header mime → 正文特征；返回值直接进 probe_runs.observed_format。"""
+    det = decode_bytes(data, content_type)
+    mime = det.mime
+    stripped = data
+    for bom in (b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff"):
+        if stripped.startswith(bom):
+            stripped = stripped[len(bom):]
+            break
+    head = stripped[:2048].lstrip()
+    lowered = head.lower()
+    if not data:
+        det.fmt = "empty"
+        return det
+    if data.startswith(b"%PDF-") or mime == "application/pdf":
+        det.fmt = "pdf"
+        det.evidence.append("magic=%PDF-" if data.startswith(b"%PDF-") else "mime=application/pdf")
+        return det
+    xml_like = (lowered.startswith(b"<?xml") or lowered.startswith(b"<rss")
+                or lowered.startswith(b"<feed") or lowered.startswith(b"<rdf:rdf")
+                or lowered.startswith(b"<urlset") or lowered.startswith(b"<sitemapindex")
+                or mime in FEED_CONTENT_TYPES)
+    if xml_like:
+        text = _text_of(data, det)
+        low = text[:4000].lower()
+        if "<rss" in low or "<rdf:rdf" in low:
+            det.fmt = "rdf" if "<rdf:rdf" in low else "rss"
+            det.evidence.append("xml_root=rss/rdf")
+        elif "<feed" in low and ("<entry" in low or "w3.org/2005/atom" in low):
+            det.fmt = "atom"
+            det.evidence.append("xml_root=atom:feed")
+        else:
+            det.fmt = "xml_other"
+            det.evidence.append("xml_root=other")
+        return det
+    if mime in ("application/json", "application/ld+json") or head[:1] in (b"{", b"["):
+        text = _text_of(data, det).lstrip()
+        if text[:1] in ("{", "["):
+            try:
+                json.loads(text)
+                det.fmt = "json"
+                det.evidence.append("json_parse_ok")
+                return det
+            except Exception:  # noqa: BLE001
+                det.evidence.append("json_parse_failed")
+                if "json" in mime:
+                    det.fmt = "json"
+                    return det
+    if b"<html" in lowered or b"<!doctype html" in lowered or mime in ("text/html",
+                                                                      "application/xhtml+xml"):
+        det.fmt = "html"
+        det.evidence.append("html_marker")
+        return det
+    if mime in ("text/csv", "application/csv") or (head.count(b",") > 5 and head.count(b"\n") > 2
+                                                  and not head.startswith(b"<")):
+        det.fmt = "csv"
+        det.evidence.append("csv_like")
+        return det
+    if mime.startswith("text/"):
+        det.fmt = "text"
+        det.evidence.append("mime=%s" % mime)
+        return det
+    sample = data[:4096]
+    printable = sum(1 for b in sample if 32 <= b <= 126 or b in (9, 10, 13) or b >= 0x80)
+    if sample and printable / len(sample) > 0.92:
+        det.fmt = "text"
+        det.evidence.append("printable_ratio=%.2f" % (printable / len(sample)))
+        return det
+    det.fmt = "binary"
+    det.evidence.append("binary_ratio=%.2f" % (1 - printable / max(1, len(sample))))
+    return det
+
+
+def _text_of(data: bytes, det: DetectResult) -> str:
+    try:
+        return data.decode(det.encoding or "utf-8", errors="replace")
+    except LookupError:
+        return data.decode("utf-8", errors="replace")
+
+
+def detect_api_auth_requirement(status: int | None, headers: dict, body: bytes) -> dict:
+    """只看证据判断"该入口是否需要认证"，不猜。"""
+    h = {k.lower(): v for k, v in (headers or {}).items()}
+    text = body[:4096].decode("utf-8", "replace").lower() if body else ""
+    out = {"requires_auth": False, "signals": []}
+    if status in (401, 403, 451):
+        out["requires_auth"] = True
+        out["signals"].append("status=%s" % status)
+    if "www-authenticate" in h:
+        out["requires_auth"] = True
+        out["signals"].append("www-authenticate=%s" % h["www-authenticate"][:120])
+    for kw in ("api key", "apikey", "api_key", "access token", "unauthorized", "invalid key",
+               "sign in to continue", "登录后", "需要登录", "无权限"):
+        if kw in text:
+            out["signals"].append("body_kw=%s" % kw)
+            if kw in ("api key", "apikey", "api_key", "access token", "unauthorized",
+                      "invalid key", "登录后", "需要登录"):
+                out["requires_auth"] = True
+    if status == 429:
+        out["signals"].append("status=429")
+        for hk in ("x-ratelimit-limit", "retry-after", "ratelimit-limit"):
+            if hk in h:
+                out["signals"].append("%s=%s" % (hk, h[hk][:60]))
+    return out
+
+
+# ============================================================ 4. 限速 / 预算
+class HostRateLimiter:
+    """按主机名的最小请求间隔限速器（线程安全，±15% 抖动避免多进程对齐）。"""
+
+    def __init__(self, min_interval: float | None = None):
+        self._default = float(min_interval if min_interval is not None
+                              else getattr(settings, "registry_host_min_interval", 2.0))
+        self._lock = threading.Lock()
+        self._next_allowed: dict[str, float] = {}
+        self._override: dict[str, float] = {}
+
+    @property
+    def min_interval(self) -> float:
+        return self._default
+
+    @min_interval.setter
+    def min_interval(self, value: float) -> None:
+        """robots.txt 的 crawl-delay 大于默认间隔时覆盖默认值（se_v06/probe.py:201-203）。"""
+        self._default = max(0.0, float(value))
+
+    def override_host(self, host: str, interval: float) -> None:
+        with self._lock:
+            self._override[host] = max(0.0, float(interval))
+
+    def wait(self, host: str, *, min_interval: float | None = None,
+             sleep: bool = True) -> float:
+        """阻塞到该主机允许发请求，返回实际等待秒数。"""
+        interval = float(min_interval) if min_interval is not None else \
+            self._override.get(host, self._default)
+        with self._lock:
+            now = time.monotonic()
+            nxt = self._next_allowed.get(host, 0.0)
+            wait_s = max(0.0, nxt - now)
+            jitter = wait_s * random.uniform(0.0, 0.15) if wait_s > 0 else 0.0
+            self._next_allowed[host] = max(nxt, now) + wait_s + interval + jitter
+        if wait_s > 0 and sleep:
+            time.sleep(wait_s + jitter)
+        return wait_s + jitter
+
+
+@dataclass
+class RequestBudget:
+    """每源每轮最多 N 次 HTTP 请求（架构 §4.3：probe 默认 3、collect 默认 6、half_open 强制 1）。"""
+    max_requests: int = 3
+    used: int = 0
+    scope: str = "per_source"
+
+    def take(self, n: int = 1) -> None:
+        if self.used + n > self.max_requests:
+            raise BudgetExhausted(self.scope, self.max_requests)
+        self.used += n
+
+    @property
+    def remaining(self) -> int:
+        return max(0, self.max_requests - self.used)
+
+    def as_dict(self) -> dict:
+        return {"max_requests": self.max_requests, "used": self.used,
+                "remaining": self.remaining}
+
+
+_BUDGET_KEY = "registry_request_budget"
+
+
+class DailyRequestBudget:
+    """
+    全局每日请求预算（跨进程持久化在 `app_settings`，DB 不可用时退化为进程内计数）。
+
+    为什么需要它：200 源 × 每源 3 次 × 每轮 N 次 = 很容易一天打出几万请求，
+    对"个人研究用途"是不可接受的对外压力。超出后调用方必须记 reason=PROBE_BUDGET_EXCEEDED
+    并停下（不是"继续跑只是慢一点"）。
+    """
+
+    def __init__(self, limit: int | None = None, *, persist: bool = True,
+                 now: datetime | None = None):
+        self.limit = int(limit if limit is not None
+                         else getattr(settings, "registry_probe_daily_budget", 5000))
+        self.persist = bool(persist)
+        self._lock = threading.Lock()
+        self._date = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
+        self._used = self._load()
+
+    # ---- 持久化（失败即降级，绝不因为记账失败阻断采集）
+    def _load(self) -> int:
+        if not self.persist:
+            return 0
+        try:
+            from ..db import raw_connect
+            con = raw_connect()
+            try:
+                row = con.execute("SELECT value FROM app_settings WHERE key=?", (_BUDGET_KEY,)
+                                  ).fetchone()
+            finally:
+                con.close()
+            if not row:
+                return 0
+            data = json.loads(row[0]) if row[0] else {}
+            return int(data.get("used", 0)) if data.get("date") == self._date else 0
+        except Exception:  # noqa: BLE001
+            return 0
+
+    def _save(self) -> None:
+        if not self.persist:
+            return
+        try:
+            from ..db import raw_connect
+            con = raw_connect()
+            try:
+                con.execute(
+                    "INSERT INTO app_settings(key,value,updated_at) VALUES(?,?,datetime('now')) "
+                    "ON CONFLICT(key) DO UPDATE SET value=excluded.value, "
+                    "updated_at=excluded.updated_at",
+                    (_BUDGET_KEY, json.dumps({"date": self._date, "used": self._used})))
+                con.commit()
+            finally:
+                con.close()
+        except Exception:  # noqa: BLE001
+            self.persist = False
+
+    # ---- 计数
+    @property
+    def used(self) -> int:
+        return self._used
+
+    @property
+    def remaining(self) -> int:
+        return max(0, self.limit - self._used)
+
+    def exhausted(self) -> bool:
+        return self._used >= self.limit
+
+    def take(self, n: int = 1) -> None:
+        with self._lock:
+            if self._used + n > self.limit:
+                raise BudgetExhausted("daily", self.limit)
+            self._used += n
+            self._save()
+
+    def snapshot(self) -> dict:
+        return {"date": self._date, "limit": self.limit, "used": self._used,
+                "remaining": self.remaining, "exhausted": self.exhausted()}
+
+    def reset(self) -> None:
+        with self._lock:
+            self._used = 0
+            self._save()
+
+
+_DAILY_SHARED: dict[str, DailyRequestBudget] = {}
+_DAILY_LOCK = threading.Lock()
+
+
+def daily_budget(limit: int | None = None) -> DailyRequestBudget:
+    """进程内共享的每日预算实例（同一天同一个对象，避免多线程各自记账）。"""
+    key = "%s|%s" % (datetime.now(timezone.utc).strftime("%Y-%m-%d"), limit)
+    with _DAILY_LOCK:
+        bg = _DAILY_SHARED.get(key)
+        if bg is None:
+            bg = DailyRequestBudget(limit)
+            _DAILY_SHARED.clear()
+            _DAILY_SHARED[key] = bg
+        return bg
+
+
+# ============================================================ 5. HTTP 客户端
+@dataclass
+class FetchOutcome:
+    """一次（含重定向链的）取回结果；字段即 probe_runs / 采集事实的一等公民。"""
+    requested_url: str
+    final_url: str = ""
+    ok: bool = False
+    status: int | None = None
+    reason: str | None = None
+    headers: dict[str, str] = field(default_factory=dict)
+    content: bytes = b""
+    content_type: str = ""
+    elapsed_ms: int = 0
+    total_ms: int = 0
+    attempts: int = 0
+    redirect_chain: list[dict] = field(default_factory=list)
+    truncated: bool = False
+    bytes_received: int = 0
+    error_type: str | None = None
+    error_message: str | None = None
+    etag: str | None = None
+    last_modified: str | None = None
+    not_modified: bool = False
+    waited_ms: int = 0
+    reason_code: str | None = None
+
+    def as_record(self) -> dict:
+        return {
+            "requested_url": self.requested_url, "final_url": self.final_url, "ok": self.ok,
+            "status": self.status, "reason": self.reason, "content_type": self.content_type,
+            "elapsed_ms": self.elapsed_ms, "total_ms": self.total_ms, "attempts": self.attempts,
+            "redirect_chain": self.redirect_chain, "truncated": self.truncated,
+            "bytes_received": self.bytes_received, "error_type": self.error_type,
+            "error_message": self.error_message, "etag": self.etag,
+            "last_modified": self.last_modified, "not_modified": self.not_modified,
+            "waited_ms": self.waited_ms,
+        }
+
+
+class HttpClient:
+    """
+    带安全校验与礼貌限速的同步客户端（单机多线程足够）。
+
+    - **手动跟随重定向**，每一跳都 `assert_safe_url`（不让 httpx 自动跟完再检查）；
+    - **流式读取**，边读边累计大小，超上限即截断（记 truncated）而不是读完再比；
+    - 重试只针对网络错误 / 429 / 5xx，最多 `retries` 次，指数退避；
+    - `total_deadline_s` 是整体 wall-clock 上限（se_v06 §4.1 自认的缺口）。
+    """
+
+    def __init__(self, *, user_agent: str | None = None, min_interval: float | None = None,
+                 timeout: tuple[float, float] = DEFAULT_TIMEOUT,
+                 max_bytes: int = MAX_BODY_BYTES, max_redirects: int = 5, retries: int = 2,
+                 total_deadline_s: float = 40.0, verify_tls: bool = True,
+                 daily: DailyRequestBudget | None = None, sleep: bool = True):
+        self.ua = user_agent or getattr(settings, "user_agent", "InformationWorkbench/0.6")
+        self.limiter = HostRateLimiter(min_interval)
+        self.timeout = timeout
+        self.max_bytes = max_bytes
+        self.max_redirects = max_redirects
+        self.retries = retries
+        self.total_deadline_s = total_deadline_s
+        self.verify_tls = verify_tls
+        self.daily = daily
+        self.sleep = sleep
+        self._lock = threading.Lock()
+        self.stats = {"requests": 0, "bytes": 0, "errors": 0, "retries": 0, "blocked": 0}
+
+    # ---- 内部工具
+    def _client(self) -> httpx.Client:
+        return httpx.Client(
+            timeout=httpx.Timeout(self.timeout[1], connect=self.timeout[0]),
+            follow_redirects=False, max_redirects=0, verify=self.verify_tls,
+            headers={"User-Agent": self.ua,
+                     "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, "
+                               "application/json;q=0.9, text/html;q=0.8, application/pdf;q=0.7, "
+                               "*/*;q=0.5",
+                     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"})
+
+    def _bump(self, key: str, n: int = 1) -> None:
+        with self._lock:
+            self.stats[key] = self.stats.get(key, 0) + n
+
+    def _take_daily(self, out: FetchOutcome) -> bool:
+        if self.daily is None:
+            return True
+        try:
+            self.daily.take(1)
+            return True
+        except BudgetExhausted as exc:
+            out.error_type = "REQUEST_BUDGET"
+            out.error_message = str(exc)
+            out.reason_code = exc.reason_code
+            return False
+
+    # ---- robots 取回（固定 512KB 上限）
+    def get_text_probe(self, url: str, timeout: float = 10.0) -> tuple[int | None, str | None]:
+        try:
+            assert_safe_url(url)
+        except UnsafeURLError:
+            return None, None
+        if not self._take_daily(FetchOutcome(requested_url=url)):
+            return None, None
+        try:
+            with self._client() as c:
+                r = c.get(url, timeout=timeout)
+                body = r.content[: 512 * 1024]
+                self._bump("requests")
+                return r.status_code, body.decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            return None, None
+
+    # ---- 主入口
+    def get(self, url: str, *, etag: str | None = None, last_modified: str | None = None,
+            extra_headers: dict | None = None, accept: str | None = None) -> FetchOutcome:
+        out = FetchOutcome(requested_url=url)
+        t_start = time.monotonic()
+        try:
+            assert_safe_url(url)
+        except UnsafeURLError as exc:
+            out.error_type = "SSRF_BLOCKED"
+            out.error_message = str(exc)
+            out.reason_code = "BLOCKED"
+            out.total_ms = int((time.monotonic() - t_start) * 1000)
+            self._bump("blocked")
+            return out
+        if not self._take_daily(out):
+            out.total_ms = int((time.monotonic() - t_start) * 1000)
+            return out
+
+        headers: dict[str, str] = dict(extra_headers or {})
+        if accept:
+            headers["Accept"] = accept
+        if etag:
+            headers["If-None-Match"] = etag
+        if last_modified:
+            headers["If-Modified-Since"] = last_modified
+
+        current = url
+        attempt = 0
+        while True:
+            attempt += 1
+            out.attempts = attempt
+            out.waited_ms += int(self.limiter.wait(urlsplit(current).hostname or "",
+                                                   sleep=self.sleep) * 1000)
+            if time.monotonic() - t_start > self.total_deadline_s:
+                out.error_type = "TIMEOUT_READ"
+                out.error_message = "整体 wall-clock 超过 %.1fs" % self.total_deadline_s
+                self._bump("errors")
+                break
+            t0 = time.monotonic()
+            try:
+                with self._client() as c:
+                    with c.stream("GET", current, headers=headers) as resp:
+                        status = resp.status_code
+                        out.elapsed_ms += int((time.monotonic() - t0) * 1000)
+                        self._bump("requests")
+                        location = resp.headers.get("location")
+                        if status in (301, 302, 303, 307, 308) and location:
+                            if len(out.redirect_chain) >= self.max_redirects:
+                                out.error_type = "TOO_MANY_REDIRECTS"
+                                out.error_message = "重定向超过 %d 跳" % self.max_redirects
+                                out.status = status
+                                break
+                            nxt = urljoin(current, location)
+                            out.redirect_chain.append({"from": current, "to": nxt,
+                                                       "status": status})
+                            try:
+                                assert_safe_url(nxt)
+                            except UnsafeURLError as exc:
+                                out.error_type = "SSRF_BLOCKED_REDIRECT"
+                                out.error_message = str(exc)
+                                out.reason_code = "BLOCKED"
+                                out.status = status
+                                self._bump("blocked")
+                                break
+                            current = nxt
+                            continue
+
+                        out.status = status
+                        out.reason = resp.reason_phrase
+                        out.headers = {k.lower(): v for k, v in resp.headers.items()}
+                        out.final_url = str(resp.url)
+                        out.content_type = out.headers.get("content-type", "")
+                        out.etag = out.headers.get("etag")
+                        out.last_modified = out.headers.get("last-modified")
+
+                        if status == 304:
+                            out.not_modified = True
+                            out.ok = True
+                            break
+                        if status >= 400:
+                            out.ok = False
+                            out.error_type = "HTTP_%d" % status
+                            out.error_message = "%d %s" % (status, resp.reason_phrase)
+                            try:
+                                out.content = resp.read()[: 64 * 1024]
+                                out.bytes_received = len(out.content)
+                            except Exception:  # noqa: BLE001
+                                pass
+                            self._bump("errors")
+                            if (status in TRANSIENT_STATUS or 500 <= status < 600) \
+                                    and attempt <= self.retries:
+                                self._bump("retries")
+                                if self.sleep:
+                                    time.sleep(min(20.0, 1.5 * (2 ** (attempt - 1))))
+                                continue
+                            break
+
+                        chunks: list[bytes] = []
+                        total = 0
+                        truncated = False
+                        for chunk in resp.iter_bytes():
+                            if not chunk:
+                                continue
+                            chunks.append(chunk)
+                            total += len(chunk)
+                            if total >= self.max_bytes:
+                                truncated = True
+                                break
+                        body = b"".join(chunks)[: self.max_bytes]
+                        out.content = body
+                        out.bytes_received = len(body)
+                        out.truncated = truncated
+                        out.ok = True
+                        self._bump("bytes", len(body))
+                        break
+            except (httpx.ConnectTimeout, httpx.ReadTimeout) as exc:
+                out.error_type = "TIMEOUT_CONNECT" if isinstance(
+                    exc, httpx.ConnectTimeout) else "TIMEOUT_READ"
+                out.error_message = str(exc)[:400]
+            except httpx.HTTPError as exc:
+                out.error_type = "CONNECT"
+                out.error_message = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+            # 传输层异常分支：按需重试
+            out.status = None
+            if attempt <= self.retries:
+                self._bump("retries")
+                if self.sleep:
+                    time.sleep(min(20.0, 1.5 * (2 ** (attempt - 1))))
+                continue
+            self._bump("errors")
+            break
+
+        out.total_ms = int((time.monotonic() - t_start) * 1000)
+        return out
+
+    def head(self, url: str) -> FetchOutcome:
+        """HEAD 探测（部分站点不支持 HEAD，失败时由调用方回落 GET）。"""
+        out = FetchOutcome(requested_url=url)
+        try:
+            assert_safe_url(url)
+        except UnsafeURLError as exc:
+            out.error_type = "SSRF_BLOCKED"
+            out.error_message = str(exc)
+            return out
+        if not self._take_daily(out):
+            return out
+        self.limiter.wait(urlsplit(url).hostname or "", sleep=self.sleep)
+        t0 = time.monotonic()
+        try:
+            with self._client() as c:
+                r = c.head(url)
+            self._bump("requests")
+            out.status = r.status_code
+            out.ok = r.status_code < 400
+            out.headers = {k.lower(): v for k, v in r.headers.items()}
+            out.content_type = out.headers.get("content-type", "")
+            out.final_url = str(r.url)
+            out.etag = out.headers.get("etag")
+            out.last_modified = out.headers.get("last-modified")
+            if r.status_code >= 400:
+                out.error_type = "HTTP_%d" % r.status_code
+        except httpx.HTTPError as exc:
+            out.error_type = type(exc).__name__
+            out.error_message = str(exc)[:400]
+        out.elapsed_ms = int((time.monotonic() - t_start) * 1000)
+        out.total_ms = out.elapsed_ms
+        return out
+
+
+def default_client(*, min_interval: float | None = None, daily: DailyRequestBudget | None = None,
+                   retries: int = 2, sleep: bool = True) -> HttpClient:
+    """按配置造一个客户端（探测/采集/调度共用同一套参数来源）。"""
+    return HttpClient(min_interval=min_interval, retries=retries, daily=daily, sleep=sleep,
+                      timeout=(float(getattr(settings, "http_timeout", 25)) * 0.4,
+                               float(getattr(settings, "http_timeout", 25))),
+                      max_bytes=int(getattr(settings, "max_response_bytes", MAX_BODY_BYTES)))

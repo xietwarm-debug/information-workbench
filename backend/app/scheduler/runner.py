@@ -284,6 +284,26 @@ def _job_source_verify() -> None:
                                      verify={"ok": False, "error": str(e)[:300]})
 
 
+def _job_weak_signals() -> None:
+    """v0.5 去偏置弱信号扫描与本地反例核查（零额外 LLM 成本，幂等更新）"""
+    if _state["paused"]:
+        return
+    try:
+        from ..signals import service as sig_service
+
+        r = sig_service.scan_and_persist(discovery_mode="LIVE", verify_counter=True, limit=20)
+        _state["last_result"] = dict(
+            _state["last_result"] or {},
+            signals={"ok": True, "detected": r.get("detected", 0), "abstained": r.get("abstained", False)},
+        )
+    except Exception as e:  # noqa: BLE001
+        log.exception("weak_signals scan failed")
+        _state["last_result"] = dict(
+            _state["last_result"] or {},
+            signals={"ok": False, "error": str(e)[:200]},
+        )
+
+
 def _cfg_int(key: str, default: int) -> int:
     """运行时整型配置（DB 覆盖 > 环境变量 > 默认值）"""
     try:
@@ -328,6 +348,9 @@ def start(interval_minutes: int | None = None) -> dict:
             ("source_verify", _job_source_verify,
              IntervalTrigger(minutes=_cfg_int("verify_interval_minutes", 120)),
              "候选信源验证"),
+            ("weak_signals", _job_weak_signals,
+             IntervalTrigger(minutes=_cfg_int("signals_interval_minutes", 180)),
+             "v0.5 弱信号扫描与反例核查"),
             ("fts_sync", _job_fts_sync,
              IntervalTrigger(minutes=_cfg_int("fts_sync_interval_minutes", 60)),
              "全文索引同步"),

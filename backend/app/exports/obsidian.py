@@ -55,7 +55,7 @@ def resolve_export_dir(out_dir: str | None) -> Path:
                 raise ApiError(400, "INVALID_EXPORT_DIR", "不允许导出到操作系统关键目录：%s" % raw)
         candidate = Path(raw).expanduser().resolve()
     else:
-        obs = (app_settings.obsidian_dir or "").strip()
+        obs = str(app_settings.obsidian_dir or "").strip()
         if obs:
             if ".." in obs.replace("\\", "/").split("/"):
                 raise ApiError(400, "INVALID_EXPORT_DIR", "配置的导出目录包含 '..' 路径穿越")

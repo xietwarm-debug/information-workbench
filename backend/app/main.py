@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .api import (articles, events as events_api, homepage, research as research_api,
-                  sources, system, workspace)
+                  signals as signals_api, sources, system, workspace)
 from .config import settings
 
 logging.basicConfig(level=logging.INFO,
@@ -51,7 +51,7 @@ async def unhandled(request: Request, exc: Exception):  # noqa: ANN001
 
 
 for r in (homepage.router, articles.router, sources.router, workspace.router,
-          events_api.router, research_api.router, system.router):
+          events_api.router, research_api.router, signals_api.router, system.router):
     app.include_router(r, prefix="/api/v1")
 
 # 别名：任务书里写的 /api/v1/dashboard 等已在 articles.router 中提供
@@ -63,6 +63,7 @@ def api_root():
                 "/api/v1/dashboard", "/api/v1/articles", "/api/v1/articles/{id}",
                 "/api/v1/search", "/api/v1/publishers", "/api/v1/channels",
                 "/api/v1/endpoints", "/api/v1/subscriptions", "/api/v1/topics",
+                "/api/v1/events", "/api/v1/research/overview", "/api/v1/signals",
                 "/api/v1/briefs", "/api/v1/collections", "/api/v1/jobs",
                 "/api/v1/health", "/api/v1/settings", "/api/v1/exports/articles"]}
 

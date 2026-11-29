@@ -847,8 +847,12 @@ export const WEAK_SIGNAL_STATE_META: Record<string, EnumMeta> = {
 
 export const WEAK_SIGNAL_KIND_META: Record<string, EnumMeta> = {
   EARLY_TECH_SHIFT: { label: "技术路线拐点", tone: "blue" },
+  NEW_ENTITY_TERM: { label: "新实体/术语浮现", tone: "blue" },
   REGULATORY_PRECURSOR: { label: "监管风向先兆", tone: "indigo" },
+  POLICY_STD_CLUSTER: { label: "政策与标准聚集", tone: "indigo" },
+  CROSS_INST_ADOPTION: { label: "跨机构协同采纳", tone: "emerald" },
   SUPPLY_CHAIN_ANOMALY: { label: "供应链与产能异动", tone: "amber" },
+  METRIC_COST_SHIFT: { label: "成本/性能拐点", tone: "emerald" },
   CAPITAL_CONCENTRATION: { label: "早期资本与人才聚集", tone: "emerald" },
   UNMET_DEMAND_GAP: { label: "结构性需求空白", tone: "violet" },
   CROSS_DOMAIN_CONVERGENCE: { label: "跨学科融合苗头", tone: "indigo" },

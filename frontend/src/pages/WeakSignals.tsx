@@ -43,18 +43,18 @@ const SIGNAL_STATES = [
 ] as const;
 
 const TWELVE_DOMAINS = [
-  "AI与计算",
-  "半导体与硬件",
-  "宏观经济与货币",
-  "产业与供应链",
-  "地缘与监管政策",
-  "能源与气候",
-  "生物医药与生命科学",
-  "金融与资本市场",
-  "安全与防务",
-  "基础科学",
-  "商业与消费",
-  "社会与公共治理",
+  "信息技术与人工智能",
+  "生命科学与医疗健康",
+  "数学与基础科学",
+  "经济、金融与资本市场",
+  "政治、政策与法律",
+  "工程、制造与基础设施",
+  "能源、资源与生态环境",
+  "商业、产业与企业动态",
+  "国际关系与地缘政治",
+  "教育与社会发展",
+  "人文、历史与文化",
+  "人口与社会趋势",
 ];
 
 const DEFAULT_DIMENSION_LABELS: Record<string, string> = {
@@ -163,6 +163,23 @@ export default function WeakSignals() {
     mutationFn: (id: string) => api.exportSignalObsidian(id),
     onSuccess: (r: any) =>
       setActionFeedback(r?.path ? `已导出弱信号档案 → ${r.path}` : "已导出至 Obsidian Vault"),
+  });
+
+  const patchMut = useMutation({
+    mutationFn: (p: { id: string; patch: Record<string, unknown> }) => api.patchSignal(p.id, p.patch),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["signals"] });
+      qc.invalidateQueries({ queryKey: ["signal-detail", selectedId] });
+    },
+  });
+
+  const launchResearchMut = useMutation({
+    mutationFn: (id: string) => api.launchSignalResearch(id, { mode: "STANDARD", counter: false }),
+    onSuccess: (r: any) => {
+      if (r?.task_id) {
+        nav(`/research/task/${encodeURIComponent(r.task_id)}`);
+      }
+    },
   });
 
   const isEndpointMissing =
@@ -484,11 +501,34 @@ export default function WeakSignals() {
                     <div className="flex shrink-0 flex-wrap gap-1.5">
                       <button
                         type="button"
+                        className={clsx(
+                          "btn !py-1 text-xs",
+                          (activeSummary as any).following && "btn-on",
+                        )}
+                        onClick={() =>
+                          patchMut.mutate({
+                            id: activeSummary.signal_id,
+                            patch: { following: !(activeSummary as any).following },
+                          })
+                        }
+                      >
+                        {(activeSummary as any).following ? "★ 已关注" : "☆ 关注"}
+                      </button>
+                      <button
+                        type="button"
                         className="btn !py-1 text-xs"
                         onClick={() => counterMut.mutate(activeSummary.signal_id)}
                         disabled={counterMut.isPending}
                       >
-                        {counterMut.isPending ? "立项中…" : "发起反向证伪检索"}
+                        {counterMut.isPending ? "核验中…" : "反向证伪核验"}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn !py-1 text-xs"
+                        onClick={() => launchResearchMut.mutate(activeSummary.signal_id)}
+                        disabled={launchResearchMut.isPending}
+                      >
+                        发起深度研究
                       </button>
                       <button
                         type="button"
@@ -512,8 +552,51 @@ export default function WeakSignals() {
                       >
                         导出 MD
                       </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost !py-1 text-xs text-slate-400 hover:text-rose-600"
+                        title="忽略此弱信号线索"
+                        onClick={() =>
+                          patchMut.mutate({
+                            id: activeSummary.signal_id,
+                            patch: { ignored: true },
+                          })
+                        }
+                      >
+                        忽略
+                      </button>
                     </div>
                   </div>
+
+                  {/* 四问结构化认知解释（发生了什么 / 为何早期 / 潜在重要性 / 不确定性） */}
+                  {((activeSummary as any).what_changed || (activeSummary as any).uncertainty_note) && (
+                    <div className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200/80 bg-slate-50/60 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/50 sm:grid-cols-2">
+                      {(activeSummary as any).what_changed && (
+                        <div>
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">发生了什么变化：</span>
+                          <span className="text-slate-600 dark:text-slate-300">{cleanSummary((activeSummary as any).what_changed)}</span>
+                        </div>
+                      )}
+                      {(activeSummary as any).why_early && (
+                        <div>
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">为何属于早期线索：</span>
+                          <span className="text-slate-600 dark:text-slate-300">{cleanSummary((activeSummary as any).why_early)}</span>
+                        </div>
+                      )}
+                      {(activeSummary as any).why_important && (
+                        <div>
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">潜在重要性：</span>
+                          <span className="text-slate-600 dark:text-slate-300">{cleanSummary((activeSummary as any).why_important)}</span>
+                        </div>
+                      )}
+                      {(activeSummary as any).uncertainty_note && (
+                        <div>
+                          <span className="font-semibold text-amber-700 dark:text-amber-300">不确定性与边界：</span>
+                          <span className="text-slate-600 dark:text-slate-300">{cleanSummary((activeSummary as any).uncertainty_note)}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* 8 维可解释评分条 */}
                   {dims.length > 0 && (

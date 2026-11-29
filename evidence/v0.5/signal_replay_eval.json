@@ -1,0 +1,1195 @@
+{
+  "schema": "weak_signal_replay_and_live_eval/v0.5",
+  "generated_at": "2026-11-29T07:49:39.483474+00:00",
+  "corpus_context_disclosure": {
+    "database": "data/runtime/workbench.db",
+    "total_articles": 2538,
+    "note": "本工作区数据库于 2026-11-27..28 集中采集入库，但订阅源原文自带真实的跨月历史 published_at 时间戳。因此 W1..W3 按真实 published_at 严格屏蔽未来文章与主动搜索文章回放历史演化；W4 额外开启 strict_collected=True 双时间戳截止校验（published_at <= T 且 collected_at <= T）。历史回放（REPLAY）与当前实时语料发现（LIVE）在下方严格分离报告。"
+  },
+  "historical_replay_summary": {
+    "windows_evaluated": 4,
+    "total_signals_detected_across_windows": 9,
+    "corroborated_by_2plus_independent_future_sources": 2,
+    "future_corroboration_rate": 0.2222,
+    "future_leakage_violations": 0,
+    "verified_quote_exact_offset_rate": 1.0,
+    "quotes_checked": 31,
+    "windows": [
+      {
+        "window_id": "W1_2026_11_13",
+        "cutoff": "2026-11-13 23:59:59",
+        "future_end": "2026-11-28 23:59:59",
+        "strict_collected": false,
+        "note": "按原始发布时间冻结至 2026-11-13，检验后续 15 天（11-14..11-28）独立机构跟进与衰减",
+        "abstained": false,
+        "abstain_reason": null,
+        "telemetry": {
+          "as_of": "2026-11-13 23:59:59",
+          "recent_start": "2026-11-06 23:59:59",
+          "baseline_start": "2026-10-09 23:59:59",
+          "discovery_mode": "REPLAY",
+          "strict_collected": false,
+          "unknown_date_filtered": 88,
+          "future_after_cutoff_masked": 1130,
+          "active_search_filtered": 267,
+          "backfill_recent_filtered": 0,
+          "marketing_or_dup_filtered": 119,
+          "single_source_bursts_suppressed": 2,
+          "recent_eligible_articles": 198,
+          "recent_distinct_materials": 198,
+          "baseline_eligible_articles": 266,
+          "baseline_distinct_materials": 266
+        },
+        "detected_count": 1,
+        "corroborated_in_future_count": 1,
+        "signals": [
+          {
+            "signal_id": "WS05a27ce149d4f8c6",
+            "concept_key": "probe:coding_agents_repo_automation",
+            "title": "仓库级编码智能体（Coding Agents）、自动化评测沙盒与安全隔离机制升温",
+            "domain": "信息技术与人工智能",
+            "state_at_cutoff": "STRENGTHENING",
+            "score_total": 75.6,
+            "confidence": 0.79,
+            "independent_source_count": 3,
+            "primary_material_count": 3,
+            "publisher_entropy": 1.0986,
+            "growth_ratio": 5.04,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 3,
+              "evidence_items_checked": 3
+            },
+            "held_out_future": {
+              "future_matched_articles": 9,
+              "future_independent_sources": 4,
+              "future_publishers": [
+                "Amazon Web Services (AWS)",
+                "ArXiv AI",
+                "OpenAI",
+                "medRxiv (CSHL / BMJ / Yale)"
+              ],
+              "outcome": "CORROBORATED_GROWTH",
+              "future_samples": [
+                "#358 (OpenAI): iFood 将编码代理扩展至 1.5 万个代码库",
+                "#374 (OpenAI): Research acceleration: The jagged frontier",
+                "#489 (Amazon Web Services (AWS)): AWS Weekly Roundup: AWS Nitro Sandboxes, AWS Emulator, and more (Novem"
+              ]
+            }
+          }
+        ],
+        "suppressed_false_positives": [],
+        "naive_baseline_comparison": {
+          "naive_top10": [
+            {
+              "term": "language",
+              "recent_raw_count": 9,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 4,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 9.0
+            },
+            {
+              "term": "oct.",
+              "recent_raw_count": 8,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 8.0
+            },
+            {
+              "term": "training",
+              "recent_raw_count": 6,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 6,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 6.0
+            },
+            {
+              "term": "with",
+              "recent_raw_count": 29,
+              "baseline_raw_count": 23,
+              "distinct_publishers": 11,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.04
+            },
+            {
+              "term": "law",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 4,
+              "distinct_publishers": 5,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "that",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 3,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "summit",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 2,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "november",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 4,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "openai",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "chatgpt",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            }
+          ],
+          "naive_noise_or_umbrella_in_top10": 4,
+          "naive_noise_rate": 0.4
+        }
+      },
+      {
+        "window_id": "W2_2026_11_19",
+        "cutoff": "2026-11-19 23:59:59",
+        "future_end": "2026-11-28 23:59:59",
+        "strict_collected": false,
+        "note": "按原始发布时间冻结至 2026-11-19，检验后续 9 天（11-20..11-28）独立机构跟进与衰减",
+        "abstained": false,
+        "abstain_reason": null,
+        "telemetry": {
+          "as_of": "2026-11-19 23:59:59",
+          "recent_start": "2026-11-12 23:59:59",
+          "baseline_start": "2026-10-15 23:59:59",
+          "discovery_mode": "REPLAY",
+          "strict_collected": false,
+          "unknown_date_filtered": 88,
+          "future_after_cutoff_masked": 980,
+          "active_search_filtered": 267,
+          "backfill_recent_filtered": 0,
+          "marketing_or_dup_filtered": 119,
+          "single_source_bursts_suppressed": 2,
+          "recent_eligible_articles": 243,
+          "recent_distinct_materials": 243,
+          "baseline_eligible_articles": 339,
+          "baseline_distinct_materials": 339
+        },
+        "detected_count": 1,
+        "corroborated_in_future_count": 1,
+        "signals": [
+          {
+            "signal_id": "WS25c492a4097a391b",
+            "concept_key": "probe:runtime_vuln_exploit_triage",
+            "title": "运行时上下文漏洞优先级重排与新型远程执行链防御",
+            "domain": "信息技术与人工智能",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 61.9,
+            "confidence": 0.66,
+            "independent_source_count": 2,
+            "primary_material_count": 2,
+            "publisher_entropy": 0.6931,
+            "growth_ratio": 1.4,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 2,
+              "evidence_items_checked": 2
+            },
+            "held_out_future": {
+              "future_matched_articles": 7,
+              "future_independent_sources": 4,
+              "future_publishers": [
+                "CISA",
+                "Cloudflare",
+                "Google Project Zero",
+                "OpenAI"
+              ],
+              "outcome": "CORROBORATED_GROWTH",
+              "future_samples": [
+                "#178 (Cloudflare): How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)",
+                "#179 (Cloudflare): How Cloudflare WAF helps protect against phpAfterShell and other criti",
+                "#180 (Cloudflare): nginx2root：五个nginx漏洞与Cloudflare源站防护"
+              ]
+            }
+          }
+        ],
+        "suppressed_false_positives": [],
+        "naive_baseline_comparison": {
+          "naive_top10": [
+            {
+              "term": "openai",
+              "recent_raw_count": 7,
+              "baseline_raw_count": 4,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 7.0
+            },
+            {
+              "term": "chatgpt",
+              "recent_raw_count": 7,
+              "baseline_raw_count": 4,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 7.0
+            },
+            {
+              "term": "letter",
+              "recent_raw_count": 6,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 2,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 6.0
+            },
+            {
+              "term": "framework",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 2,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "trade",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 4,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "science",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 4,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "standard",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 5,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "first",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 5,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "performance",
+              "recent_raw_count": 6,
+              "baseline_raw_count": 5,
+              "distinct_publishers": 5,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 4.8
+            },
+            {
+              "term": "language",
+              "recent_raw_count": 7,
+              "baseline_raw_count": 6,
+              "distinct_publishers": 2,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 4.67
+            }
+          ],
+          "naive_noise_or_umbrella_in_top10": 5,
+          "naive_noise_rate": 0.5
+        }
+      },
+      {
+        "window_id": "W3_2026_11_24",
+        "cutoff": "2026-11-24 23:59:59",
+        "future_end": "2026-11-28 23:59:59",
+        "strict_collected": false,
+        "note": "按原始发布时间冻结至 2026-11-24，检验后续 4 天密集采集窗口内的跨源印证",
+        "abstained": false,
+        "abstain_reason": null,
+        "telemetry": {
+          "as_of": "2026-11-24 23:59:59",
+          "recent_start": "2026-11-17 23:59:59",
+          "baseline_start": "2026-10-20 23:59:59",
+          "discovery_mode": "REPLAY",
+          "strict_collected": false,
+          "unknown_date_filtered": 88,
+          "future_after_cutoff_masked": 839,
+          "active_search_filtered": 267,
+          "backfill_recent_filtered": 0,
+          "marketing_or_dup_filtered": 119,
+          "single_source_bursts_suppressed": 3,
+          "recent_eligible_articles": 219,
+          "recent_distinct_materials": 219,
+          "baseline_eligible_articles": 486,
+          "baseline_distinct_materials": 486
+        },
+        "detected_count": 2,
+        "corroborated_in_future_count": 0,
+        "signals": [
+          {
+            "signal_id": "WS25c492a4097a391b",
+            "concept_key": "probe:runtime_vuln_exploit_triage",
+            "title": "运行时上下文漏洞优先级重排与新型远程执行链防御",
+            "domain": "信息技术与人工智能",
+            "state_at_cutoff": "STRENGTHENING",
+            "score_total": 85.6,
+            "confidence": 0.87,
+            "independent_source_count": 4,
+            "primary_material_count": 7,
+            "publisher_entropy": 1.1537,
+            "growth_ratio": 7.77,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 7,
+              "evidence_items_checked": 7
+            },
+            "held_out_future": {
+              "future_matched_articles": 1,
+              "future_independent_sources": 1,
+              "future_publishers": [
+                "CISA"
+              ],
+              "outcome": "SINGLE_FOLLOWUP",
+              "future_samples": [
+                "#1004 (CISA): CISA将10个已知被利用漏洞加入KEV目录"
+              ]
+            }
+          },
+          {
+            "signal_id": "WS78ba1071c0d7e052",
+            "concept_key": "concept:pm2.5",
+            "title": "围绕「PM2.5」的跨机构一手技术/政策动态升温（2 独立源）",
+            "domain": "能源、资源与生态环境",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 70.2,
+            "confidence": 0.7,
+            "independent_source_count": 2,
+            "primary_material_count": 2,
+            "publisher_entropy": 0.6931,
+            "growth_ratio": 5.55,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 2,
+              "evidence_items_checked": 2
+            },
+            "held_out_future": {
+              "future_matched_articles": 1,
+              "future_independent_sources": 1,
+              "future_publishers": [
+                "DataCite"
+              ],
+              "outcome": "SINGLE_FOLLOWUP",
+              "future_samples": [
+                "#2047 (DataCite): “自然知识在36国纠正显著性偏差”复现资源"
+              ]
+            }
+          }
+        ],
+        "suppressed_false_positives": [],
+        "naive_baseline_comparison": {
+          "naive_top10": [
+            {
+              "term": "help",
+              "recent_raw_count": 8,
+              "baseline_raw_count": 4,
+              "distinct_publishers": 6,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 8.0
+            },
+            {
+              "term": "notice",
+              "recent_raw_count": 7,
+              "baseline_raw_count": 4,
+              "distinct_publishers": 2,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 7.0
+            },
+            {
+              "term": "press",
+              "recent_raw_count": 7,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 7.0
+            },
+            {
+              "term": "release",
+              "recent_raw_count": 7,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 7.0
+            },
+            {
+              "term": "trade",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 3,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "codex",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "helps",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 3,
+              "distinct_publishers": 3,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "across",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 4,
+              "distinct_publishers": 3,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "test",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 4,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            },
+            {
+              "term": "steering",
+              "recent_raw_count": 5,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 5.0
+            }
+          ],
+          "naive_noise_or_umbrella_in_top10": 5,
+          "naive_noise_rate": 0.5
+        }
+      },
+      {
+        "window_id": "W4_2026_11_27_STRICT_DUAL_TS",
+        "cutoff": "2026-11-27 23:59:59",
+        "future_end": "2026-11-28 23:59:59",
+        "strict_collected": true,
+        "note": "双时间戳严格截止（published_at <= T 且 collected_at <= T），检验次日新采集入库材料的真实外部跟随",
+        "abstained": false,
+        "abstain_reason": null,
+        "telemetry": {
+          "as_of": "2026-11-27 23:59:59",
+          "recent_start": "2026-11-22 23:59:59",
+          "baseline_start": "2026-10-25 23:59:59",
+          "discovery_mode": "REPLAY",
+          "strict_collected": true,
+          "unknown_date_filtered": 88,
+          "future_after_cutoff_masked": 650,
+          "active_search_filtered": 267,
+          "backfill_recent_filtered": 0,
+          "marketing_or_dup_filtered": 119,
+          "single_source_bursts_suppressed": 58,
+          "recent_eligible_articles": 417,
+          "recent_distinct_materials": 415,
+          "baseline_eligible_articles": 502,
+          "baseline_distinct_materials": 502
+        },
+        "detected_count": 5,
+        "corroborated_in_future_count": 0,
+        "signals": [
+          {
+            "signal_id": "WS8917241e9eb56b05",
+            "concept_key": "probe:trade_301_services_regulation",
+            "title": "WTO 服务贸易国内规制生效与双边 301 关税豁免重构并行",
+            "domain": "政治、政策与法律",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 70.3,
+            "confidence": 0.7,
+            "independent_source_count": 2,
+            "primary_material_count": 4,
+            "publisher_entropy": 0.6931,
+            "growth_ratio": 6.05,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 4,
+              "evidence_items_checked": 4
+            },
+            "held_out_future": {
+              "future_matched_articles": 0,
+              "future_independent_sources": 0,
+              "future_publishers": [],
+              "outcome": "DECAYED_OR_QUIET",
+              "future_samples": []
+            }
+          },
+          {
+            "signal_id": "WS5fecc9fde7a92fd9",
+            "concept_key": "probe:subnational_climate_grid_transition",
+            "title": "全球气候谈判分歧下地方政府履约机制与电网清洁灵活性调度提速",
+            "domain": "国际关系与地缘政治",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 67.6,
+            "confidence": 0.69,
+            "independent_source_count": 2,
+            "primary_material_count": 3,
+            "publisher_entropy": 0.6365,
+            "growth_ratio": 4.54,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 3,
+              "evidence_items_checked": 3
+            },
+            "held_out_future": {
+              "future_matched_articles": 0,
+              "future_independent_sources": 0,
+              "future_publishers": [],
+              "outcome": "DECAYED_OR_QUIET",
+              "future_samples": []
+            }
+          },
+          {
+            "signal_id": "WSa3f66acc9c3f95fc",
+            "concept_key": "concept:全球陆地碳汇",
+            "title": "围绕「全球陆地碳汇」的跨机构一手技术/政策动态升温（2 独立源）",
+            "domain": "能源、资源与生态环境",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 63.1,
+            "confidence": 0.66,
+            "independent_source_count": 2,
+            "primary_material_count": 2,
+            "publisher_entropy": 0.6931,
+            "growth_ratio": 3.02,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 2,
+              "evidence_items_checked": 2
+            },
+            "held_out_future": {
+              "future_matched_articles": 0,
+              "future_independent_sources": 0,
+              "future_publishers": [],
+              "outcome": "DECAYED_OR_QUIET",
+              "future_samples": []
+            }
+          },
+          {
+            "signal_id": "WS15b82473cb9c1993",
+            "concept_key": "probe:biomolecular_structure_generative_design",
+            "title": "生物大分子结构预测（AlphaFold 3 等）与从头蛋白质/小分子生成设计耦合",
+            "domain": "生命科学与医疗健康",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 62.7,
+            "confidence": 0.66,
+            "independent_source_count": 2,
+            "primary_material_count": 2,
+            "publisher_entropy": 0.6931,
+            "growth_ratio": 3.02,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 2,
+              "evidence_items_checked": 2
+            },
+            "held_out_future": {
+              "future_matched_articles": 0,
+              "future_independent_sources": 0,
+              "future_publishers": [],
+              "outcome": "DECAYED_OR_QUIET",
+              "future_samples": []
+            }
+          },
+          {
+            "signal_id": "WS05a27ce149d4f8c6",
+            "concept_key": "probe:coding_agents_repo_automation",
+            "title": "仓库级编码智能体（Coding Agents）、自动化评测沙盒与安全隔离机制升温",
+            "domain": "信息技术与人工智能",
+            "state_at_cutoff": "OBSERVING",
+            "score_total": 58.6,
+            "confidence": 0.64,
+            "independent_source_count": 2,
+            "primary_material_count": 6,
+            "publisher_entropy": 0.4506,
+            "growth_ratio": 1.45,
+            "audit": {
+              "zero_future_leakage": true,
+              "leak_violations": 0,
+              "exact_quote_offset_matches": 6,
+              "evidence_items_checked": 6
+            },
+            "held_out_future": {
+              "future_matched_articles": 1,
+              "future_independent_sources": 1,
+              "future_publishers": [
+                "medRxiv (CSHL / BMJ / Yale)"
+              ],
+              "outcome": "SINGLE_FOLLOWUP",
+              "future_samples": [
+                "#2528 (medRxiv (CSHL / BMJ / Yale)): DASTevolve：用大语言模型演化可执行蛋白质设计程序"
+              ]
+            }
+          }
+        ],
+        "suppressed_false_positives": [
+          {
+            "concept_key": "concept:网站性能",
+            "title": "「网站性能」跨信源早期异动",
+            "raw_mentions": 4,
+            "independent_source_count": 1,
+            "publisher_entropy": 0.0,
+            "dominant_publisher": "DataCite",
+            "reason": "原始提及 4 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+          },
+          {
+            "concept_key": "concept:ai可读性",
+            "title": "「AI可读性」跨信源早期异动",
+            "raw_mentions": 4,
+            "independent_source_count": 1,
+            "publisher_entropy": 0.0,
+            "dominant_publisher": "DataCite",
+            "reason": "原始提及 4 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+          },
+          {
+            "concept_key": "concept:core web vitals",
+            "title": "「Core Web Vitals」跨信源早期异动",
+            "raw_mentions": 4,
+            "independent_source_count": 1,
+            "publisher_entropy": 0.0,
+            "dominant_publisher": "DataCite",
+            "reason": "原始提及 4 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+          },
+          {
+            "concept_key": "concept:本地企业网站",
+            "title": "「本地企业网站」跨信源早期异动",
+            "raw_mentions": 3,
+            "independent_source_count": 1,
+            "publisher_entropy": 0.0,
+            "dominant_publisher": "DataCite",
+            "reason": "原始提及 3 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+          },
+          {
+            "concept_key": "concept:英国交通部",
+            "title": "「英国交通部」跨信源早期异动",
+            "raw_mentions": 5,
+            "independent_source_count": 1,
+            "publisher_entropy": 0.0,
+            "dominant_publisher": "UK Government (GOV.UK)",
+            "reason": "原始提及 5 篇，但二分图独立信源仅 1 个（主导源：UK Government (GOV.UK)，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+          }
+        ],
+        "naive_baseline_comparison": {
+          "naive_top10": [
+            {
+              "term": "release",
+              "recent_raw_count": 26,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 3,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 26.0
+            },
+            {
+              "term": "press",
+              "recent_raw_count": 20,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 20.0
+            },
+            {
+              "term": "plan",
+              "recent_raw_count": 20,
+              "baseline_raw_count": 1,
+              "distinct_publishers": 3,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 20.0
+            },
+            {
+              "term": "data",
+              "recent_raw_count": 41,
+              "baseline_raw_count": 9,
+              "distinct_publishers": 9,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": true,
+              "raw_spike_ratio": 18.22
+            },
+            {
+              "term": "human",
+              "recent_raw_count": 18,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 5,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 18.0
+            },
+            {
+              "term": "analysis",
+              "recent_raw_count": 18,
+              "baseline_raw_count": 2,
+              "distinct_publishers": 4,
+              "is_single_source_noise": false,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 18.0
+            },
+            {
+              "term": "risques",
+              "recent_raw_count": 17,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 17.0
+            },
+            {
+              "term": "ostandards",
+              "recent_raw_count": 17,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 17.0
+            },
+            {
+              "term": "vention",
+              "recent_raw_count": 17,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 17.0
+            },
+            {
+              "term": "naturels",
+              "recent_raw_count": 17,
+              "baseline_raw_count": 0,
+              "distinct_publishers": 1,
+              "is_single_source_noise": true,
+              "is_generic_umbrella": false,
+              "raw_spike_ratio": 17.0
+            }
+          ],
+          "naive_noise_or_umbrella_in_top10": 7,
+          "naive_noise_rate": 0.7
+        }
+      }
+    ]
+  },
+  "live_corpus_discovery_summary": {
+    "discovery_mode": "LIVE",
+    "scan_telemetry": {
+      "as_of": "2026-11-28 13:00:32",
+      "recent_start": "2026-11-21 13:00:32",
+      "baseline_start": "2026-10-24 13:00:32",
+      "discovery_mode": "LIVE",
+      "strict_collected": false,
+      "unknown_date_filtered": 88,
+      "future_after_cutoff_masked": 23,
+      "active_search_filtered": 267,
+      "backfill_recent_filtered": 112,
+      "marketing_or_dup_filtered": 119,
+      "single_source_bursts_suppressed": 113,
+      "recent_eligible_articles": 816,
+      "recent_distinct_materials": 806,
+      "baseline_eligible_articles": 567,
+      "baseline_distinct_materials": 567
+    },
+    "abstained": false,
+    "live_signals_count": 15,
+    "by_state": {
+      "total": 15,
+      "strengthening_count": 0,
+      "observing_count": 13,
+      "falsified_count": 0,
+      "weakening_count": 2,
+      "min_independent_sources": "≥ 2 独立机构",
+      "min_primary_ratio": "熵 ≥ 0.45 + 逐字引语",
+      "bootstrap": null
+    },
+    "suppressed_single_source_or_reprint_bursts": [
+      {
+        "concept_key": "concept:网站性能",
+        "title": "「网站性能」跨信源早期异动",
+        "raw_mentions": 5,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "DataCite",
+        "reason": "原始提及 5 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:ai可读性",
+        "title": "「AI可读性」跨信源早期异动",
+        "raw_mentions": 4,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "DataCite",
+        "reason": "原始提及 4 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:core web vitals",
+        "title": "「Core Web Vitals」跨信源早期异动",
+        "raw_mentions": 4,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "DataCite",
+        "reason": "原始提及 4 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:本地企业网站",
+        "title": "「本地企业网站」跨信源早期异动",
+        "raw_mentions": 3,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "DataCite",
+        "reason": "原始提及 3 篇，但二分图独立信源仅 1 个（主导源：DataCite，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:英国交通部",
+        "title": "「英国交通部」跨信源早期异动",
+        "raw_mentions": 5,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "UK Government (GOV.UK)",
+        "reason": "原始提及 5 篇，但二分图独立信源仅 1 个（主导源：UK Government (GOV.UK)，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:电动汽车充电基础设施",
+        "title": "「电动汽车充电基础设施」跨信源早期异动",
+        "raw_mentions": 3,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "UK Government (GOV.UK)",
+        "reason": "原始提及 3 篇，但二分图独立信源仅 1 个（主导源：UK Government (GOV.UK)，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:旅行保险",
+        "title": "「旅行保险」跨信源早期异动",
+        "raw_mentions": 3,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "UK Government (GOV.UK)",
+        "reason": "原始提及 3 篇，但二分图独立信源仅 1 个（主导源：UK Government (GOV.UK)，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      },
+      {
+        "concept_key": "concept:英国制裁名单",
+        "title": "「英国制裁名单」跨信源早期异动",
+        "raw_mentions": 3,
+        "independent_source_count": 1,
+        "publisher_entropy": 0.0,
+        "dominant_publisher": "UK Government (GOV.UK)",
+        "reason": "原始提及 3 篇，但二分图独立信源仅 1 个（主导源：UK Government (GOV.UK)，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+      }
+    ],
+    "hypotheses_generated": [
+      {
+        "signal_id": "WSb9e45542a8c08e95",
+        "hypothesis_id": "OH79dbca943258c29d",
+        "title": "服务贸易国内规制纪律与301关税程序重构并行下的跨境合规情报与评论申报支持机会假设",
+        "generation_mode": "AI_GROUNDED",
+        "status": "HYPOTHESIS",
+        "credits": 0.53,
+        "falsification_conditions_count": 4
+      },
+      {
+        "signal_id": "WSdb36b01213e37255",
+        "hypothesis_id": "OH62d7f796095f9d7f",
+        "title": "田间试验数据与合规工具的机会假设：从零散一手材料到跨机构可复用的试验记录规范",
+        "generation_mode": "AI_GROUNDED",
+        "status": "HYPOTHESIS",
+        "credits": 0.91,
+        "falsification_conditions_count": 4
+      },
+      {
+        "signal_id": "WS9764a0f0f71a99fe",
+        "hypothesis_id": "OH3db3e4712991f7bf",
+        "title": "定性研究假设：围绕「溃疡性结肠炎」的跨机构一手技术/政策动态升温（2 独立源）带来的工具/合规或架构切入机会",
+        "generation_mode": "RULE_GROUNDED",
+        "status": "HYPOTHESIS",
+        "credits": 0.0,
+        "falsification_conditions_count": 3
+      },
+      {
+        "signal_id": "WSd572026873cc34a1",
+        "hypothesis_id": "OH5bab49ada7949466",
+        "title": "面向生命科学的「可机器校验复现包 + 图表-源映射」基础设施层",
+        "generation_mode": "AI_GROUNDED",
+        "status": "HYPOTHESIS",
+        "credits": 1.03,
+        "falsification_conditions_count": 4
+      }
+    ],
+    "forbidden_tam_roi_forecast_violations": 0,
+    "live_signals": [
+      {
+        "signal_id": "WSb9e45542a8c08e95",
+        "title": "WTO 服务贸易国内规制生效与双边 301 关税豁免重构并行",
+        "domain": "政治、政策与法律",
+        "state": "OBSERVING",
+        "score_total": 71.9,
+        "confidence": 0.71,
+        "independent_source_count": 2,
+        "primary_material_count": 3,
+        "supporting_evidence_count": 3,
+        "counter_evidence_count": 0,
+        "falsification_notes": "已完成本地全文库反例扫描，暂未发现直接反驳材料；可继续通过主动研究追踪外部反例。",
+        "has_hypothesis": true
+      },
+      {
+        "signal_id": "WSdb36b01213e37255",
+        "title": "围绕「田间试验」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 71.0,
+        "confidence": 0.71,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 0,
+        "falsification_notes": "已完成本地全文库反例扫描，暂未发现直接反驳材料；可继续通过主动研究追踪外部反例。",
+        "has_hypothesis": true
+      },
+      {
+        "signal_id": "WS9764a0f0f71a99fe",
+        "title": "围绕「溃疡性结肠炎」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 71.0,
+        "confidence": 0.71,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 0,
+        "falsification_notes": "已完成本地全文库反例扫描，暂未发现直接反驳材料；可继续通过主动研究追踪外部反例。",
+        "has_hypothesis": true
+      },
+      {
+        "signal_id": "WSd572026873cc34a1",
+        "title": "围绕「可复现研究」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 69.7,
+        "confidence": 0.7,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 0,
+        "falsification_notes": "已完成本地全文库反例扫描，暂未发现直接反驳材料；可继续通过主动研究追踪外部反例。",
+        "has_hypothesis": true
+      },
+      {
+        "signal_id": "WSabe38f66d68729c9",
+        "title": "围绕「科研数据集」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "工程、制造与基础设施",
+        "state": "OBSERVING",
+        "score_total": 69.7,
+        "confidence": 0.7,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 0,
+        "falsification_notes": "已完成本地全文库反例扫描，暂未发现直接反驳材料；可继续通过主动研究追踪外部反例。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS6fab1bde34576bed",
+        "title": "全球气候谈判分歧下地方政府履约机制与电网清洁灵活性调度提速",
+        "domain": "国际关系与地缘政治",
+        "state": "OBSERVING",
+        "score_total": 69.3,
+        "confidence": 0.66,
+        "independent_source_count": 2,
+        "primary_material_count": 3,
+        "supporting_evidence_count": 3,
+        "counter_evidence_count": 1,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 1 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS5a1de65f04a1e971",
+        "title": "围绕「可复现性」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "信息技术与人工智能",
+        "state": "OBSERVING",
+        "score_total": 68.5,
+        "confidence": 0.66,
+        "independent_source_count": 2,
+        "primary_material_count": 4,
+        "supporting_evidence_count": 4,
+        "counter_evidence_count": 1,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 1 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS47d378bdf2185f17",
+        "title": "围绕「临床结局」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 68.2,
+        "confidence": 0.65,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 1,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 1 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS080b5fdb54bc5daa",
+        "title": "围绕「神经发育障碍」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 68.2,
+        "confidence": 0.65,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 2,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 2 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS7ef8419697998a41",
+        "title": "围绕「分析代码」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 67.8,
+        "confidence": 0.65,
+        "independent_source_count": 2,
+        "primary_material_count": 3,
+        "supporting_evidence_count": 3,
+        "counter_evidence_count": 2,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 2 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS06889c4b4990a9e2",
+        "title": "围绕「性别差异」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "生命科学与医疗健康",
+        "state": "OBSERVING",
+        "score_total": 65.7,
+        "confidence": 0.64,
+        "independent_source_count": 2,
+        "primary_material_count": 6,
+        "supporting_evidence_count": 6,
+        "counter_evidence_count": 2,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 2 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS00844b75af4a5069",
+        "title": "围绕「Python代码」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "数学与基础科学",
+        "state": "WEAKENING",
+        "score_total": 65.5,
+        "confidence": 0.6,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 2,
+        "falsification_notes": "反向核查检出 2 个独立约束/竞争方案反例（总记录 2 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WSf3be654077fe9c4a",
+        "title": "围绕「LLM智能体」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "信息技术与人工智能",
+        "state": "WEAKENING",
+        "score_total": 64.5,
+        "confidence": 0.6,
+        "independent_source_count": 2,
+        "primary_material_count": 5,
+        "supporting_evidence_count": 5,
+        "counter_evidence_count": 5,
+        "falsification_notes": "反向核查检出 2 个独立约束/竞争方案反例（总记录 5 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WSb4d4b885610ad471",
+        "title": "围绕「性能优化」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "信息技术与人工智能",
+        "state": "OBSERVING",
+        "score_total": 62.7,
+        "confidence": 0.62,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 1,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 1 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      },
+      {
+        "signal_id": "WS5d34d9b47604de0b",
+        "title": "围绕「模型审计」的跨机构一手技术/政策动态升温（2 独立源）",
+        "domain": "信息技术与人工智能",
+        "state": "OBSERVING",
+        "score_total": 62.6,
+        "confidence": 0.62,
+        "independent_source_count": 2,
+        "primary_material_count": 2,
+        "supporting_evidence_count": 2,
+        "counter_evidence_count": 3,
+        "falsification_notes": "反向核查检出 1 个独立约束/竞争方案反例（总记录 3 条），已同步下调抗压度与综合置信度，防止单向确认偏误。",
+        "has_hypothesis": false
+      }
+    ]
+  }
+}

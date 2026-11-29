@@ -20,5 +20,16 @@
 
 ## 2. 数据库迁移与向后兼容
 
-- Alembic 迁移脚本：[0009_v042_core_fixes.py](file:///e:/Work/search/information-workbench/backend/migrations/versions/0009_v042_core_fixes.py)
+- Alembic 迁移脚本：[0009_v042_core_fixes.py](file:///e:/Work/search/information-workbench/backend/migrations/versions/0009_v042_core_fixes.py)（以及 v0.5 弱信号迁移 [0010_v05_weak_signals.py](file:///e:/Work/search/information-workbench/backend/migrations/versions/0010_v05_weak_signals.py)）
 - 幂等启动保障：[schema.py](file:///e:/Work/search/information-workbench/backend/app/internal/schema.py) 中 `ensure_v042_columns()` 确保测试环境与既有 SQLite 运行库平滑升级，历史 `evidence_discoveries` 中 21 条 `NULL` 分类已安全回填为 `RELATED_MATERIAL`。
+
+## 3. Stage D 独立质量门禁审查补充收口（`D-1`–`D-6`）
+
+在进入 Stage D 开发前，独立质量门禁审计代理（[stage_d_gate_review.md](file:///e:/Work/search/information-workbench/evidence/v0.5/stage_d_gate_review.md)）复查源码与运行库后提出 6 项深水区边界问题，已全部在源码与运行库中收口并补充回归断言（`test_v05_weak_signals.py::test_quality_gate_d1_to_d5_regressions_closed`，全量测试由 `204 passed` 增至 **`222 passed`**）：
+
+1. **`D-1` 历史未核实证据在 API 读路径与统计报表过滤**：在 [api/research.py](file:///e:/Work/search/information-workbench/backend/app/api/research.py)、[research/stats.py](file:///e:/Work/search/information-workbench/backend/app/research/stats.py) 与 [research/report.py](file:///e:/Work/search/information-workbench/backend/app/research/report.py) 中同步叠加 `quote_verified == True` 与 `final_evidence_class in EFFECTIVE_CLASSES` 双重过滤，阻断 v0.4.1 历史 `quote_verified=0` 记录冒充有效新证据。
+2. **`D-2` 单条缺口引语核验失败时严禁借用同篇其他主张引语**：在 [research/pipeline.py](file:///e:/Work/search/information-workbench/backend/app/research/pipeline.py) 的 `_update_gaps()` 中显式拦截 `item["_verification"]["quote_verified"] is False` 的缺口项，不再回退至 `default_quote`。
+3. **`D-3` 已暂停空闲任务取消时自动结算遗留台账**：在 [research/tasks.py](file:///e:/Work/search/information-workbench/backend/app/research/tasks.py) 的 `cancel()` 中传入 `settle_abandoned=True`，消除残留 `settled=0` 行。
+4. **`D-4` 事件聚类 `EVENT_UPDATE` 对未知发布时间的保护**：在 [events/cluster.py](file:///e:/Work/search/information-workbench/backend/app/events/cluster.py) 中将 `a.time_state == "UNKNOWN_DATE" or a.published_at is None` 与 `BACKFILL` 同等对待，禁止无原始发布日期的入群文章刷新 `last_material_update_at` 或触发关注提醒。
+5. **`D-5` 搜索相关性词边界校验与早停条件收紧**：在 [research/quality.py](file:///e:/Work/search/information-workbench/backend/app/research/quality.py) 的 `_overlap()` 中引入英文词边界匹配 `_token_in_hay()`（根治 `eu`/`ai`/`act` 子串误中 `lineup`/`trainium`/`interactive`），将 `_phase1_domains()` 官方加分限定于 `tier_top = 'L1'`，并要求 `SearchRouter.search()` 至少完成外部搜索通道且 `relevance >= 0.45` 方可早停。
+6. **`D-6` 运行库全量重算 `source_identity` 与事件四维计数**：已对 `data/runtime/workbench.db` 全量 `2,538` 篇文章重算 `source_identity`，并对全部 `1,404` 个未合并事件回填四维独立性计数（多独立源事件 `30` 个、含核实证据事件 `26` 个）。

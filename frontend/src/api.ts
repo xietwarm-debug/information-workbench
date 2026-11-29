@@ -212,6 +212,16 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+  patchSignal: (id: string, payload: Record<string, unknown>) =>
+    req<any>(`/signals/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    }),
+  launchSignalResearch: (id: string, payload: Record<string, unknown> = {}) =>
+    req<any>(`/signals/${encodeURIComponent(id)}/research`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   exportSignalObsidian: (id: string) =>
     req<any>(`/signals/${encodeURIComponent(id)}/export`, { method: "POST" }),
 };

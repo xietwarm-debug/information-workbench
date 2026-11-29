@@ -505,3 +505,6 @@ from . import event_models  # noqa: E402,F401
 
 # v0.4 主动研究模型（导入以注册到 Base.metadata）
 from . import research_models  # noqa: E402,F401
+
+# v0.5 弱信号与机会发现模型（导入以注册到 Base.metadata）
+from . import signal_models  # noqa: E402,F401

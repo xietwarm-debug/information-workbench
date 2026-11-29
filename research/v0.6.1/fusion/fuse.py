@@ -57,14 +57,11 @@ MED = 0.70           # [MED, HIGH) 进人工队列；< MED 不成立为候选
 NAME_HIGH = 0.95     # 名称相似度的强一致线（配合国家/域名佐证）
 
 # 平台型域名：同域名不等于同机构（多主体共用 github.com / ec.europa.eu ...）
-PLATFORM_DOMAINS = {
-    "github.com", "github.io", "gitlab.com", "zenodo.org", "figshare.com",
-    "arxiv.org", "osf.io", "huggingface.co", "openreview.net", "medium.com",
-    "blogspot.com", "substack.com", "youtube.com", "x.com", "twitter.com",
-    "linkedin.com", "ec.europa.eu", "europa.eu", "gov.uk", "gov.cn",
-    "gov.br", "go.jp", "gov.au", "gc.ca", "gov.in", "gov.sg", "gov.hk",
-    "nasa.gov", "who.int", "worldbank.org", "un.org", "wikipedia.org",
-}
+# ★ v0.6.1 审计 P0-1：集合的**唯一真源**搬到 `se_v06.registry.PLATFORM_DOMAINS`，
+#   因为它现在同时被 `organization_id_for()` 使用（机构键不许用平台域）。
+#   这里只留别名，禁止在本文件再写第二份列表——两份列表必然漂移，而漂移的
+#   后果是"匹配启发式认为不是同一家、机构键却认为是一家"。
+PLATFORM_DOMAINS = R.PLATFORM_DOMAINS
 
 # 独立性字段组声明
 FIELD_GROUPS = (

@@ -182,9 +182,116 @@ def make_id(kind: str, *parts: str) -> str:
     return "%s_%s" % (ID_PREFIX[kind], _digest(key, 10)[:16])
 
 
+# ---------------------------------------------------------------------------
+# 2b. 平台域名与机构键（v0.6.1 审计 P0-1 修复）
+# ---------------------------------------------------------------------------
+#: 平台型域名：域名是**多租户主机**，同一域名下住着互不相干的机构，
+#: 因此「同 registrable domain」绝不等于「同机构」。唯一真源是本常量——
+#: `research/v0.6.1/fusion/fuse.py` 直接引用它，不再各自维护一份。
+#:
+#: 判定口径（见 is_platform_domain）：只认 **registrable domain 精确命中**
+#: （先去掉 `www.` / `m.` 前缀，因为本文件的 MULTI_SUFFIXES 会把 `www.gov.uk`
+#: 算成三段）。绝不做「后缀包含」匹配——`customs.gov.cn`、`ons.gov.uk`
+#: 这类子域是**单一机构的门户**，把它们当平台会把一家机构拆成多家（方向二失真）。
+PLATFORM_DOMAINS = frozenset({
+    # 代码/内容托管
+    "github.com", "github.io", "githubusercontent.com", "gitlab.com", "bitbucket.org",
+    "readthedocs.io", "pages.dev", "netlify.app", "vercel.app", "sourceforge.net",
+    # 内容发布平台
+    "medium.com", "substack.com", "wordpress.com", "blogspot.com", "notion.site",
+    "tumblr.com", "wixsite.com", "webflow.io",
+    # 学术仓储/预印本（多主体共用同一主机）。注意：`openalex.org` 这类"机构自建的
+    # 索引站"**不进来**——它只承载自家机构（OpenAlex=OurResearch），当平台会把一家
+    # 机构拆成两家（方向二失真），这是本项目明确要避免的另一半错误。
+    "zenodo.org", "figshare.com", "osf.io", "arxiv.org", "huggingface.co",
+    "openreview.net",
+    # 社交/视频
+    "youtube.com", "x.com", "twitter.com", "linkedin.com",
+    # 多机构共用的政府/国际组织门户（同一主机承载若干互不隶属的机构）
+    "ec.europa.eu", "europa.eu", "gov.uk", "gov.cn", "gov.br", "go.jp", "gov.au",
+    "gc.ca", "gov.in", "gov.sg", "gov.hk", "nasa.gov", "who.int", "worldbank.org",
+    "un.org", "wikipedia.org",
+})
+
+
+def _host_key(host: str) -> str:
+    """去掉 `www.` / `m.` 前缀后的主机名（`www.gov.uk` → `gov.uk`）。"""
+    h = (host or "").strip().strip(".").lower()
+    for prefix in ("www.", "m."):
+        if h.startswith(prefix) and len(h) > len(prefix):
+            h = h[len(prefix):]
+    return h
+
+
+def is_platform_domain(domain_or_host: str) -> bool:
+    """该域名是否属于平台型（多租户）主机。传入 host 或 registrable domain 都可。
+
+    只做精确命中：`github.com`、`raw.githubusercontent.com`（registrable=github.com）
+    命中；`customs.gov.cn` 不命中。
+    """
+    key = _host_key(domain_or_host)
+    if not key:
+        return False
+    return key in PLATFORM_DOMAINS or registrable_domain(key) in PLATFORM_DOMAINS
+
+
+#: 机构名里的通用法律形式后缀（不承载区分度，进机构键前一律丢掉）。
+LEGAL_FORM_SUFFIXES = frozenset({
+    "inc", "incorporated", "ltd", "limited", "gmbh", "co", "corp", "corporation",
+    "llc", "plc", "ag", "sa", "sas", "bv", "nv", "pty", "oy", "ab", "as", "srl",
+    "spa", "kk", "kg", "se", "sl", "sro",
+})
+
+
+def organization_slug(legal_name: str) -> str:
+    """机构名 → 机构键 slug（v0.6.1 审计 P0-1）。
+
+    归一化规则（写死在这里，数据修正脚本 `research/v0.6.1/fixes/fix_org_identity.py`
+    复用同一函数，不许另写一份）：
+      1. NFKC + 小写；非 [0-9a-z一-龥] 一律折成 `-`（即"去标点、折叠空白"）；
+      2. 按 `-` 切词，丢掉结尾的通用法律形式（inc/ltd/gmbh/co/corp/llc/plc/ag/sa/…）；
+      3. 拼接（不留分隔符）作为键。
+    复用本文件的 `slugify()`（同一套 NFKC/小写/去标点规则），只是把它的连字符去掉：
+    slugify 是**通道** slug（连字符可读、60 字符截断），机构键要的是紧凑串。
+    返回值**不含 `.`**，所以不会和"域名键"撞号（见 organization_id_for 注释）。
+    """
+    raw = (legal_name or "").strip()
+    if not raw:
+        return ""
+    tokens = [t for t in slugify(raw).split("-") if t]
+    while tokens and tokens[-1] in LEGAL_FORM_SUFFIXES:
+        tokens.pop()
+    return "".join(tokens)
+
+
 def organization_id_for(legal_name: str, homepage: str = "") -> str:
+    """机构 ID = 机构身份键的摘要。**平台域名不得作为机构键。**
+
+    v0.6 原实现是 `make_id("organization", dom or name)`：只要给了 homepage，
+    机构键就是 registrable domain。实测后果（审计 §3.3）：
+      * 方向一（把不同机构并成一家）：21 个 org 以平台域为键，
+        `github.com` 一个 org 装了 9 个 publisher（Alibaba/Baidu/DeepSeek/GitHub/
+        MCP/PyTorch-Meta/MITRE/Ecma/Hugging Face）；`www.gov.uk` 把 CMA/MHRA/GDS
+        并成一家；`ec.europa.eu` 把 EC/Eurostat/DG COMP 并成一家；
+      * 方向二（把同一机构拆开）：有 homepage/无 homepage 的二选一回退，
+        同一 publisher 落到多个 org（Publications Office 3 个、CNCF 2 个…）。
+
+    v0.6.1 规则（两方向都收口到"同一个自然键"）：
+      1. registrable domain 存在 **且** 不是平台域 → 用域名作键（机构自有的主机，
+         `customs.gov.cn`、`ons.gov.uk` 这类单机构门户照旧按域名归并，不会被拆开）；
+      2. 否则（没有 homepage，或域名是平台域）→ 用 `organization_slug(legal_name)`
+         作键。**这是唯一键**：同一 publisher 无论有没有 homepage、homepage 是不是
+         平台域，只要名字归一化后相同，就落到同一个 org（方向二因此收敛）。
+    键字符串永远不会既有 `.`（域名键）又是纯 slug（slug 里没有 `.`），两类键不会撞号。
+    """
     dom = registrable_domain(host_of(homepage)) if homepage else ""
-    return make_id("organization", dom or re.sub(r"\s+", "", legal_name))
+    if dom and not is_platform_domain(dom):
+        return make_id("organization", dom)
+    slug = organization_slug(legal_name)
+    if slug:
+        return make_id("organization", slug)
+    # 兜底：既无可用域名又无名（脏数据）——保持与 v0.6 完全一致的行为，绝不静默造 NULL
+    return make_id("organization", dom or re.sub(r"\s+", "", legal_name or ""))
 
 
 def publisher_id_for(name: str, homepage: str = "") -> str:

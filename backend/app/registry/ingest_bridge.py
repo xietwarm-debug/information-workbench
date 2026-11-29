@@ -26,9 +26,12 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import threading
 import traceback
+import unicodedata
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -107,45 +110,171 @@ def _first_lang(src: RegistrySource) -> str | None:
     return _clean(langs[0], 40) if langs else None
 
 
+# ============================================================ 1b. 机构身份判定（P0-3）
+#: 平台型域名：域名是**多租户主机**，同一主机上住着互不相干的机构，
+#: 因此"同域名"绝不等于"同机构"，**禁止**作为 publisher 复用键。
+#: 与 `research/v0.6/source_engineering/src/se_v06/registry.py::PLATFORM_DOMAINS`
+#: 同集合（后端不能 import 研究侧包，所以这里是一份必须同步的镜像；
+#: `tests/test_v06_1_ingest_identity.py::test_platform_domains_match_research_side`
+#: 在能导入 se_v06 时断言两侧**完全相等**，漂移即失败）。
+PLATFORM_DOMAINS = frozenset({
+    "github.com", "github.io", "githubusercontent.com", "gitlab.com", "bitbucket.org",
+    "readthedocs.io", "pages.dev", "netlify.app", "vercel.app", "sourceforge.net",
+    "medium.com", "substack.com", "wordpress.com", "blogspot.com", "notion.site",
+    "tumblr.com", "wixsite.com", "webflow.io",
+    "zenodo.org", "figshare.com", "osf.io", "arxiv.org", "huggingface.co",
+    "openreview.net",
+    "youtube.com", "x.com", "twitter.com", "linkedin.com",
+    "ec.europa.eu", "europa.eu", "gov.uk", "gov.cn", "gov.br", "go.jp", "gov.au",
+    "gc.ca", "gov.in", "gov.sg", "gov.hk", "nasa.gov", "who.int", "worldbank.org",
+    "un.org", "wikipedia.org",
+})
+
+#: 机构名归一化时丢掉的通用法律形式后缀（不承载区分度）
+_LEGAL_FORMS = frozenset({
+    "inc", "incorporated", "ltd", "limited", "gmbh", "co", "corp", "corporation",
+    "llc", "plc", "ag", "sa", "sas", "bv", "nv", "pty", "oy", "ab", "as", "srl",
+    "spa", "kk", "kg", "se", "sl", "sro",
+})
+
+#: 机构名"同机构"判定的相似度阈值（归一化字符串的 difflib ratio）
+NAME_MATCH_RATIO = 0.88
+#: 名称包含关系的**最短**长度：短于它只能是完全相等，否则 "WHO" 之类会吞掉任何含 who 的名字
+NAME_CONTAIN_MIN = 8
+
+
+def is_platform_host(host_or_domain: str) -> bool:
+    """该主机是否是多租户平台（判定与机构键规则同源，见 PLATFORM_DOMAINS）。
+
+    只做**精确命中**（先去掉 `www.`/`m.`，再取 registrable domain）：
+    `www.gov.uk` → `gov.uk` 命中；`customs.gov.cn`、`ons.gov.uk` 不命中
+    （它们是单一机构的门户，若当平台会把一家机构拆成多家）。
+    """
+    h = (host_or_domain or "").strip().strip(".").lower()
+    for prefix in ("www.", "m."):
+        if h.startswith(prefix) and len(h) > len(prefix):
+            h = h[len(prefix):]
+    if not h:
+        return False
+    return h in PLATFORM_DOMAINS or identity.registrable_domain(h) in PLATFORM_DOMAINS
+
+
+def name_key(name: str) -> str:
+    """机构名 → 归一化键：NFKC + 小写，去标点/折叠空白，去结尾通用法律形式。
+
+    `"Competition and Markets Authority (CMA)"` → `competitionandmarketsauthoritycma`
+    `"The World Bank Group"` → `theworldbankgroup`
+    """
+    t = unicodedata.normalize("NFKC", name or "").lower()
+    t = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", " ", t)
+    tokens = [x for x in t.split() if x]
+    while tokens and tokens[-1] in _LEGAL_FORMS:
+        tokens.pop()
+    return "".join(tokens)
+
+
+def names_match(a: str, b: str) -> bool:
+    """两个机构名归一化后是否"同一家"。
+
+    三条规则（任一成立即算同一家，全部有长度闸门，宁可新建也不猜）：
+      1. 归一化后**完全相等**；
+      2. 一方**包含**另一方，且较短一方长度 >= NAME_CONTAIN_MIN（8）——
+         "World Bank" ⊂ "The World Bank Group" ✓；"MHRA"(4) ⊄ 长名（走规则 3）；
+      3. difflib ratio >= NAME_MATCH_RATIO（0.88）：仅允许个别字符的差异（拼写/缩写变体）。
+    """
+    ka, kb = name_key(a), name_key(b)
+    if not ka or not kb:
+        return False
+    if ka == kb:
+        return True
+    short, long_ = (ka, kb) if len(ka) <= len(kb) else (kb, ka)
+    if len(short) >= NAME_CONTAIN_MIN and short in long_:
+        return True
+    return SequenceMatcher(None, ka, kb).ratio() >= NAME_MATCH_RATIO
+
+
+def publisher_skeleton_id(domain: str, name: str) -> str:
+    """publisher 骨架行的确定性 ID（复用键与新建键同一套规则）。
+
+    ★ P0-3：**平台域不进键**。否则 `www.gov.uk` 上两家机构会得到同一个 pub_id
+    （v0.6 实测：UK CMA 与 UK MHRA 共用 `pub_id=rgpy5ymwkdmfkypv`，80 条材料全记成 MHRA）。
+    """
+    key_domain = "" if is_platform_host(domain) else (domain or "")
+    return _stable_id("publisher", PREFIX_PUBLISHER, key_domain or name, name)
+
+
 def _resolve_publisher(session: Session, src: RegistrySource, domain: str) -> Publisher:
     """取（或造）本条源所需的 `publisher` 行。
 
-    复用优先、创建兜底、**绝不改写**已有行：
-      ① `legacy_pub_id` 已指向真实行 → 直接用（幂等）；
-      ② 同一注册域名只命中 1 行 → 复用（同一机构多入口必须共享 publisher，
-         否则 `independent_source_count` 会被入口数虚高 —— A3 §4.2 的实测 1.58×）；
-      ③ 同名只命中 1 行 → 复用；命中多行说明"同名不同机构"，ambiguity 时宁可新建，
-         也不猜（猜错等于把两家机构合并，且无法自动回滚）。
+    复用优先、创建兜底、**绝不改写**已有行。v0.6.1 审计 P0-3 修复后，复用条件是
+    **"域名命中 × 机构名相似"两个条件同时成立**，且平台域一律不参与复用：
+
+      ① `legacy_pub_id` 已指向真实行 → 直接用（幂等，回填过的源走这条）；
+      ② 域名**非平台域** 且 同域名命中行中**机构名相似**（`names_match`）的只有 1 行 → 复用
+         （同一机构多入口共享 publisher，否则 `independent_source_count` 被入口数虚高）；
+         同域名但名字不相似 → **不同机构共用同一主机**（gov.uk / github.com 的常态），
+         绝不复用，继续往下走（③④）→ 必要时新建；
+      ③ 归一化机构名**完全相等**且只命中 1 行 → 复用（同一机构换域名/换入口不重复建行）；
+      ④ 都不成立 → 新建一行（`source="v0.6.1/ingest_bridge"` 标记自动创建）。
+
+    为什么 ② 里不再有"同名命中就复用"的旁路：那正是 P0-3 的病灶——只要有 1 行占了域名，
+    名字完全不同的机构也会被并进去。名字相似判定见 `names_match`（写死规则，可复算）。
     """
     if src.legacy_pub_id:
         row = session.get(Publisher, src.legacy_pub_id)
         if row is not None:
             return row
     name = _clean(src.publisher_name or src.display_name or domain or src.source_id, 300) or "unknown"
-    if domain:
+
+    # ② 域名命中（仅限非平台域）
+    if domain and not is_platform_host(domain):
         hits = session.execute(select(Publisher).where(Publisher.domain == domain)).scalars().all()
+        same_org = [p for p in hits if names_match(p.name, name)]
+        if len(same_org) == 1:
+            return same_org[0]
+
+    # ③ 归一化机构名完全相等（跨域名的同一机构）
+    key = name_key(name)
+    if key:
+        hits = session.execute(select(Publisher).where(Publisher.name == name)).scalars().all()
         if len(hits) == 1:
             return hits[0]
-        same_name = [p for p in hits if (p.name or "").strip() == name.strip()]
-        if len(same_name) == 1:
-            return same_name[0]
-    hits = session.execute(select(Publisher).where(Publisher.name == name)).scalars().all()
-    if len(hits) == 1:
-        return hits[0]
+        if not hits:                       # 名字写法有细微差异时再按归一化键找一次
+            loosely = [p for p in session.execute(select(Publisher)).scalars()
+                       if name_key(p.name) == key]
+            if len(loosely) == 1:
+                return loosely[0]
 
-    pub_id = _stable_id("publisher", PREFIX_PUBLISHER, domain or name, name)
+    # ④ 新建
+    pub_id = publisher_skeleton_id(domain, name)
     row = session.get(Publisher, pub_id)
     if row is not None:                       # 并发首采：另一个线程已经造好
         return row
+    return create_publisher_row(session, pub_id=pub_id, name=name, domain=domain,
+                                country=_clean(src.country, 80), lang=_first_lang(src),
+                                registry_source_id=src.source_id, endpoint=src.endpoint)
+
+
+def create_publisher_row(session: Session, *, pub_id: str, name: str, domain: str,
+                         country: str | None, lang: str | None,
+                         registry_source_id: str = "", endpoint: str = "") -> Publisher:
+    """按自动行契约建一条 publisher 骨架行（**唯一**创建入口）。
+
+    抽成公开函数是为了让数据修正脚本（`research/v0.6.1/fixes/fix_cma_mhra_publisher.py`）
+    与运行时走同一段代码：行字段、`source=AUTO_MARK`、`publisher_status=AUTO_STATUS`
+    全部一致，修正出来的行和"将来重新采一次会得到的行"逐字段相同（可复算）。
+    """
     row = Publisher(
         pub_id=pub_id, name=name, name_local=None, type=None,
-        country=_clean(src.country, 80), lang=_first_lang(src),
+        country=country, lang=lang,
         homepage=("https://%s" % domain) if domain else None,
-        domain=domain or None,
+        # 平台域**不写进 publisher.domain**：该列是复用键的输入，写进去等于给下一条
+        # 同主机的源埋一颗"按域名命中"的雷（P0-3）。homepage 保留事实，域名为空。
+        domain=(None if is_platform_host(domain) else (domain or None)),
         # 溯源：Phase-1 的 `source` 列在这里被借用来标注"自动创建"，便于审计与清理
         source=AUTO_MARK,
         background="由 %s 自动创建：纯 v0.6 源需要 publisher 行承载 articles.pub_id 外键。"
-                   "registry_source_id=%s endpoint=%s" % (AUTO_MARK, src.source_id, src.endpoint),
+                   "registry_source_id=%s endpoint=%s" % (AUTO_MARK, registry_source_id, endpoint),
         publisher_status=AUTO_STATUS,
         n_channels=0, n_endpoints=0,
     )
@@ -157,7 +286,13 @@ def _resolve_publisher(session: Session, src: RegistrySource, domain: str) -> Pu
 
 def _resolve_channel(session: Session, src: RegistrySource, pub: Publisher,
                      domain: str) -> Channel:
-    """取（或造）`channel` 行：同机构 + 同入口 URL，或同机构 + 同名称时复用。"""
+    """取（或造）`channel` 行：同机构 + 同入口 URL，或同机构 + 同名称时复用。
+
+    P0-3 复核结论：**本函数不需要再加域名闸门**——它的两个复用条件都以
+    `pub_id` 为前缀（`Channel.pub_id == pub.pub_id`），机构身份一旦正确，
+    频道就不可能串到别家机构名下。真正会串的是"pub_id 本身错了"，
+    而那只发生在 P0-3 修复前的 `_resolve_publisher`（见该函数注释）。
+    """
     if src.legacy_ch_id:
         row = session.get(Channel, src.legacy_ch_id)
         if row is not None:
@@ -252,6 +387,16 @@ def ensure_legacy_triple(session: Session,
         ep = session.get(Endpoint, src.legacy_ep_id)
         if ep is not None and session.get(Channel, ep.ch_id) is not None:
             pub_id = ep.pub_id or src.legacy_pub_id or ""
+            # 审计 P1-2：三件套必须**同链**。历史行里出现过 legacy_pub_id/legacy_ch_id
+            # 指向 ingest_bridge 自动建的行、而 endpoint 实际挂在 v0.5 既有 publisher 上的情况
+            # （如美联储 press_all：ep.pub_id=P5f5846e5fa 而 legacy_pub_id=rgphm…），
+            # 于是留下一个 0 文章的孤儿 publisher。这里以 endpoint 为真源就地纠正。
+            if src.legacy_pub_id != pub_id or src.legacy_ch_id != ep.ch_id:
+                log.info("ingest_bridge: 修正 legacy 三件套 %s (%s/%s → %s/%s)",
+                         src.source_id, src.legacy_pub_id, src.legacy_ch_id, pub_id, ep.ch_id)
+                src.legacy_pub_id = pub_id
+                src.legacy_ch_id = ep.ch_id
+                session.flush()
             return (pub_id, ep.ch_id, ep.ep_id)
     domain = identity.registrable_domain(identity.host_of(src.endpoint or ""))
     pub = _resolve_publisher(session, src, domain)

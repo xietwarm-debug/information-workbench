@@ -39,14 +39,13 @@ KIND_TO_ADAPTER: dict[str, str] = {
 }
 
 # ---- 声明 kind 之外的"可选适配器 kind"（v0.6.1 新增） ----
-# 这 3 个 kind 目前**不在** `service.SOURCE_KINDS`（13 个声明值是既有契约，本期不改），
-# 因此它们不能直接写进 `registry_sources.endpoint_kind`（import_service 会校验）；
-# 它们通过两条路可达：
+# 这 3 个 kind **已登记**进 `service.SOURCE_KINDS`（v0.6.1 起 16 个声明值，原 13 个 + 本次 3 个），
+# 因此可以直接写进 `registry_sources.endpoint_kind`；同时保留两条"自动分流"路径：
 #   ① `sdmx`      —— 声明 `json_api`/`xml_api` + 响应实测是 SDMX/JSON-stat 时由 json 适配器自动分流；
 #   ② `github_releases` —— 声明 `atom`/`rss` 且入口是 github.com 时，由 `recommend_adapter` 建议改用；
 #   ③ `changelog_diff`   —— 声明 `html_detail` 且 content_types 含 changelog/release_notes 时同上。
-# 若要"直接声明"，需在 service.SOURCE_KINDS / import_service._KIND_FORMATS / ADAPTER_NAMES 各加一项，
-# 那是本文件之外的单点改动，已作为交付说明报给 lead。
+# 三处单点登记（service.SOURCE_KINDS / import_service.KIND_COMPAT / ADAPTER_NAMES）已同步完成，
+# 由 `test_map_wires_new_adapters_with_degradation_paths` 的 `len(kind_table()) == 16` 断言守住。
 EXTRA_ADAPTER_KINDS = ("sdmx", "github_releases", "changelog_diff")
 
 # ---- 退化路径：当前接入方式失效时的下一选择（None = 已无更弱路径） ----
@@ -191,8 +190,8 @@ def degradation_target(kind: str | None) -> str | None:
 def kind_table() -> list[dict]:
     """完整声明表（接口 `/registry/health/overview` 的说明性字段与测试断言用）。
 
-    行数恒等于 `service.SOURCE_KINDS` 的长度（13）：新增适配器**不新增声明 kind**，
-    而是挂在既有声明 kind 的解析路径上（见 `adapter_table()` 与 `recommend_adapter()`）。
+    行数恒等于 `service.SOURCE_KINDS` 的长度（v0.6.1 起为 16 = 原 13 + sdmx/github_releases/
+    changelog_diff）：任何新增都必须在 `service.SOURCE_KINDS` 同步登记，否则导入会写入调度器不认识的值。
     """
     return [{"endpoint_kind": k, "adapter": v, "degradation_path": DEGRADATION.get(v),
              "degradation_target": DEGRADATION_TARGET.get(v)}

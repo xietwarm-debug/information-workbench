@@ -153,7 +153,9 @@ class RegistrySource(Base):
     # ---- 运行参数
     request_budget_per_run: Mapped[int] = mapped_column(Integer, nullable=False, server_default="6")
     max_items: Mapped[int] = mapped_column(Integer, nullable=False, server_default="60")
-    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="1")
+    # v0.6.1 审计 P1-5：默认值必须是 0（关闭）。v0.6 的 "1" 让任何"忘了显式赋值"的插入路径
+    # 都变成"导入即启用"，实测导致 390/390 全开。启用只能通过 enable_batch.py 显式完成。
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="0")
     soft_deleted: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="0")
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_by: Mapped[str | None] = mapped_column(String(40))

@@ -30,15 +30,27 @@ def _pub_card(p: Publisher, ch_count: int | None = None, ep_count: int | None = 
     }
 
 
+# v0.6.1 自动创建行的标记（ingest_bridge.ensure_legacy_triple 写入）
+AUTO_REGISTRY_SOURCE = "v0.6.1/ingest_bridge"
+AUTO_REGISTRY_STATUS = "AUTO_REGISTRY"
+
+
 @router.get("/publishers")
 def list_publishers(page: int = Query(1, ge=1), size: int = Query(40, ge=1, le=200),
                     q: str | None = None, domain: str | None = None, country: str | None = None,
                     region: str | None = None, type: str | None = None,
                     tier: str | None = None, sort: str = Query("score"),
-                    subscribed: bool | None = None):
-    """机构列表。subscribed=True/False 会在 SQL 层过滤（分页前），避免分页后过滤造成页内为空。"""
+                    subscribed: bool | None = None,
+                    include_auto: bool = Query(False, description="是否包含 v0.6.1 自动创建的骨架机构")):
+    """机构列表。subscribed=True/False 会在 SQL 层过滤（分页前），避免分页后过滤造成页内为空。
+
+    v0.6.1：默认隐藏 `ingest_bridge` 自动创建的骨架机构（它们不是 v0.5 的订阅对象）。
+    """
     with session_scope() as s:
         base = select(Publisher)
+        if not include_auto:
+            base = base.where(or_(Publisher.source.is_(None),
+                                  Publisher.source != AUTO_REGISTRY_SOURCE))
         if q:
             like = "%%%s%%" % q
             base = base.where(or_(Publisher.name.like(like), Publisher.name_local.like(like),
@@ -147,9 +159,13 @@ def _adapter_config_for(ep_id: str) -> dict | None:
 def list_channels(page: int = Query(1, ge=1), size: int = Query(50, ge=1, le=200),
                   q: str | None = None, pub_id: str | None = None, domain: str | None = None,
                   tier: str | None = None, content_type: str | None = None,
-                  collectable: bool | None = None):
+                  collectable: bool | None = None,
+                  include_auto: bool = Query(False)):
     with session_scope() as s:
         base = select(Channel)
+        if not include_auto:
+            base = base.where(or_(Channel.status.is_(None),
+                                  Channel.status != AUTO_REGISTRY_STATUS))
         if q:
             like = "%%%s%%" % q
             base = base.where(or_(Channel.channel_name.like(like), Channel.pub_name.like(like),
@@ -184,9 +200,13 @@ def list_channels(page: int = Query(1, ge=1), size: int = Query(50, ge=1, le=200
 def list_endpoints(page: int = Query(1, ge=1), size: int = Query(50, ge=1, le=200),
                    kind: str | None = None, collection_state: str | None = None,
                    phase1_status: str | None = None, domain: str | None = None,
-                   pub_id: str | None = None, q: str | None = None):
+                   pub_id: str | None = None, q: str | None = None,
+                   include_auto: bool = Query(False)):
     with session_scope() as s:
         base = select(Endpoint)
+        if not include_auto:
+            base = base.where(or_(Endpoint.status.is_(None),
+                                  Endpoint.status != AUTO_REGISTRY_STATUS))
         if kind:
             base = base.where(Endpoint.kind == kind)
         if collection_state:

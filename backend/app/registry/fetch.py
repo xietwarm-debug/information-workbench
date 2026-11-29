@@ -845,7 +845,14 @@ class HttpClient:
         out = FetchOutcome(requested_url=url)
         t_start = time.monotonic()
         try:
-            first_pin = self._pin(url)      # 校验 + 钉扎（SSRF 唯一入口，协议/主机/全部地址）
+            if self.pin_dns:
+                first_pin = self._pin(url)      # 校验 + 钉扎（SSRF 唯一入口，协议/主机/全部地址）
+            else:
+                # 审计 P1-1：关闭钉扎时**首跳也必须校验**。原实现 `self._pin()` 在
+                # pin_dns=False 时直接返回 None，导致首跳完全没有 assert_safe_url——
+                # 连 127.0.0.1:1 都会真的发起连接（实测返回 CONNECT 而非 SSRF_BLOCKED）。
+                assert_safe_url(url)
+                first_pin = None
         except UnsafeURLError as exc:
             out.error_type = "SSRF_BLOCKED"
             out.error_message = str(exc)

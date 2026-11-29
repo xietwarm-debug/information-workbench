@@ -12,7 +12,7 @@
       "leaks": [],
       "console_errors": [],
       "stuck_loading": false,
-      "body_len": 5136,
+      "body_len": 5553,
       "passed": true
     },
     {
@@ -25,7 +25,7 @@
       "leaks": [],
       "console_errors": [],
       "stuck_loading": false,
-      "body_len": 1526,
+      "body_len": 1639,
       "passed": true
     },
     {
@@ -38,33 +38,33 @@
       "leaks": [],
       "console_errors": [],
       "stuck_loading": false,
-      "body_len": 991,
+      "body_len": 1262,
       "passed": true
     },
     {
       "route": "/sources/health",
       "name": "健康总览",
       "url": "http://127.0.0.1:8099/sources/health",
-      "rows": 66,
+      "rows": 67,
       "min_rows": 3,
       "missing_text": [],
       "leaks": [],
       "console_errors": [],
       "stuck_loading": false,
-      "body_len": 3160,
+      "body_len": 6553,
       "passed": true
     },
     {
       "route": "/sources/review",
       "name": "人工复核",
       "url": "http://127.0.0.1:8099/sources/review",
-      "rows": 2,
+      "rows": 36,
       "min_rows": 1,
       "missing_text": [],
       "leaks": [],
       "console_errors": [],
       "stuck_loading": false,
-      "body_len": 792,
+      "body_len": 5180,
       "passed": true
     }
   ],

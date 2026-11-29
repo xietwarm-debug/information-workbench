@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## v0.5.0 — 2026-11-29
+
+> 主题：**v0.4.2 可信证据与并发预算核心修复 + 搜索与事件聚类升级 + 全站桌面工作台重设计 + v0.5 去偏置弱信号与机会发现**。
+
+### 核心缺陷修复（v0.4.2 底座加固）
+- **AI 证据原文字符级核验（`research/quote_verifier.py`）**：彻底移除 `text[:400]` 截断兜底；支持 NFKC/空白/标点归一精确字符偏移定位（`article_text[char_start:char_end] == snippet`），区分 `VERBATIM`、`TRANSLATION`、`PARAPHRASE`、`UNVERIFIED`；关键数字不一致或无法定位的引文一律拦截并降级 `INSUFFICIENT_EVIDENCE`，每条核实主张独立写入 `EvidenceDiscovery`。
+- **信息缺口唯一 `gap_id` 更新**：废除按 `gap_type` 批量更新；存在 `still_missing` 时封顶 `PARTIALLY_RESOLVED`；单条缺口自身引语未过核验时严禁借用同篇其他主张引语蒙混过关。
+- **`HISTORICAL_EVIDENCE` 全链路统一裁决**：超过 30 天材料统一写入 `evidence_class = final_evidence_class = 'HISTORICAL_EVIDENCE'`，贯穿证据表、事件文章、时间线、缺口、提醒与统计报表。
+- **原始材料身份与二分图独立信源计数（`events/source_identity.py`）**：剥离中英文通讯社电头生成 `REPRINT:<sha1>`，修正参考文献 DOI 误提取；用 `(material_key × publisher_key)` 最大二分图匹配维护事件四维独立计数（`article_count`、`primary_material_count`、`independent_source_count`、`verified_evidence_count`），并对运行库全量回填。
+- **部分失败显式追踪与运行中暂停/取消检查点**：补齐 7 处运行中 `tasks.checkpoint()`，经真实运行线程栅栏测试验证暂停后零后续外部请求；`EventUpdate` 幂等去重。
+- **原子预算台账（`research/budget.py`）**：全程持 `RLock` 执行 `BEGIN IMMEDIATE` 原子结算、预留令牌防重复结算、`AiCallError` 携带已消耗 `credits`、重启未结算回收 `reconcile_unsettled()`，无单价搜索通道诚实标记 `PARTIAL_UNCONFIRMED`。
+- **8 级原始发布时间提取与未知时间保护（`research/date_extractor.py`）**：保留抓取原始 HTML 与 `Last-Modified`（不冒充发布时间），缺失发布时间统一标 `UNKNOWN_DATE` 并在今日情报、简报、事件聚类进展与弱信号序列中全程隔离。
+- **性能与安全加固**：`/api/v1/health` 延迟由 `>1.5s` 降至 `<60ms`；修复双字中文全文检索；拦截 Obsidian 导出与数据库备份 `..` 路径穿越。
+
+### 搜索与事件聚类升级（Stage B）
+- 新增 36 条跨 10 类真实场景冻结搜索基准；修复中文查询触发 `OfficialSiteProvider` 全局熔断与 `_arxiv` 过严引号；新增免密 `OpenAlex`、`Algolia HN`、`GDELT`、`LocalCorpus` 通道，加入英文词边界相关性校验与 L1 权威度 RRF 重排（客观目标权威域名 Top-5 命中率 `11.11% → 77.78%`）。
+- 保持冻结聚类基准 `reference_events.json` 零修改，升级混合召回与七类关系边界判据（冻结 335 篇成对精确率 `44.44% → 99.36%`、召回率 `2.47% → 95.68%`；非系列子集召回率 `50.00%` 并列披露）。
+
+### 全站产品体验与前端重设计（Stage C）
+- 重构全站 14 个视图，落地浅色暖白纸张与深色黑曜石（`#0B0F17`）双主题、7 层认知徽章体系、四维独立性漏斗条、五维北京时间条、`Ctrl+K` 全局命令面板与零裸露开发者枚举，并通过多轮真实浏览器双视口（`1440×900`、`1280×800`）视觉审查闭环。
+
+### 新增：v0.5 弱信号与机会发现实验室（Stage D）
+- 新增迁移 `0010_v05_weak_signals`（5 张表）与第 11 个后台调度任务 `weak_signals`。
+- 实现七重去偏置弱信号检测器（跨机构独立源 `≥ 2`、发布机构香农熵 `≥ 0.45`、活跃源体量归一化、隔离转载/补采/主动搜索回声及样本不足诚实弃权）与 8 维可解释评分。
+- 实现主动反向证伪引擎（`signals/falsifier.py`）、零 TAM/ROI 伪造的定性机会假设推演抽屉（`signals/opportunity.py`）及保笔记 Obsidian 导出（`signals/export.py`）。
+- 完成 4 个历史截止时间窗口回放验证（`0` 未来泄漏，`31/31` 引文逐字匹配）与全量 **`222 passed`** 回归验证。
+
 ## v0.4.1 — 2026-11-28
 
 > 主题：**系统集成与真实运行验收**。不新增业务模块，只把已有能力连成闭环，并接受独立第三方验收。

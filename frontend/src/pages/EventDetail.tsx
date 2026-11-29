@@ -425,7 +425,7 @@ export default function EventDetail() {
         </aside>
 
         {/* 中栏（6 列）：核心情报档案 */}
-        <main className="col-span-12 space-y-3 lg:col-span-6">
+        <div className="col-span-12 space-y-3 lg:col-span-6">
           {/* ① 概览头部 + 四维证据独立性 + 五维时间 */}
           <section className="card p-4" id="overview">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -851,7 +851,7 @@ export default function EventDetail() {
               </ul>
             )}
           </section>
-        </main>
+        </div>
 
         {/* 右栏（4 列）：信息缺口定向补证 + 主动研究 + 原始材料 + 笔记 */}
         <aside className="col-span-12 space-y-3 lg:col-span-4">

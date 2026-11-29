@@ -49,10 +49,17 @@ export function useThemeMode() {
   const [isDark, setIsDark] = useState<boolean>(() => resolveIsDark(getStoredTheme()));
 
   useEffect(() => {
+    // 挂载时立即将 HTML 根节点 class 与初始主题状态严格同步，防止亮暗类名失步
+    const initialDark = resolveIsDark(getStoredTheme());
+    document.documentElement.classList.toggle("dark", initialDark);
+    setIsDark(initialDark);
+
     const sync = () => {
       const m = getStoredTheme();
+      const dark = resolveIsDark(m);
+      document.documentElement.classList.toggle("dark", dark);
       setMode(m);
-      setIsDark(resolveIsDark(m));
+      setIsDark(dark);
     };
     const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
     const onSystemChange = () => {

@@ -236,9 +236,16 @@ export default function Collect() {
                             </div>
                           </td>
                           <td className="px-3 py-2">
-                            <span className="chip font-mono">
-                              {s.collector}
-                              {s.adapter ? `:${s.adapter}` : ""}
+                            <span className="chip">
+                              {s.collector === "rss"
+                                ? "RSS 订阅"
+                                : s.collector === "html"
+                                  ? `网页列表${s.adapter ? ` · ${s.adapter}` : ""}`
+                                  : s.collector?.startsWith("api:")
+                                    ? `官方接口 · ${s.collector.slice(4).toUpperCase()}`
+                                    : s.collector === "api"
+                                      ? `官方接口${s.adapter ? ` · ${s.adapter.toUpperCase()}` : ""}`
+                                      : s.collector}
                             </span>
                           </td>
                           <td className="px-3 py-2">

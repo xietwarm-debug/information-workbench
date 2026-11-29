@@ -1,252 +1,119 @@
-# Information Workbench ｜ 个人全球信息工作台
+# Information Workbench ｜ 个人全球情报与主动研究工作台
 
-> **v0.4.1** ｜ 单机 · 本地优先 · 一手信息优先 · 可追溯
->
-> 本版主题不是"加功能"，而是**把一个已经堆了很多模块的系统真正连成一条能自动跑的闭环**：
-> 采集 → 分层 AI 分析 → 事件识别与聚类 → 事件档案 → **有界主动研究** → 证据分级 → 事实主张 → 时间线。
-> 并做了一次**独立第三方验收**（未参与开发者执行），把它挑出的问题逐条修掉、再复核。
+> **v0.5.0** ｜ 单机桌面 · 本地优先 · 一手原件优先 · 字符级原文核验 · 反确认偏误
 
-一个**给自己长期用**的信息工作台：把 1 170 个机构 / 2 830 个一手渠道组织成可订阅、可采集、可分析、可沉淀的知识入口。
-不是新闻聚合器，不做热搜，不用阅读量做推荐。
+**Information Workbench** 不是新闻聚合器、RSS 阅读器或热搜榜单，而是面向长期深度思考与决策的**个人全球信息基础设施**。它将全球 **1,171 家机构 / 2,832 个渠道 / 2,985 个入口**组织为可订阅、可聚类、可主动补证、可反向证伪、可沉淀为本地知识资产的研究闭环：
+
+```
+常驻一手采集 ─┐
+              ├─→ 原始日期提取 & 材料指纹(DOI/arXiv/通稿去重) ─→ 多阶段事件聚类 & 四维独立计数
+有界主动搜索 ─┘                       │                                        │
+                                      ▼                                        ▼
+                       v0.5 七重去偏置弱信号引擎                事件档案 · 字符级核实主张 · 缺口补证
+                                      │                                        │
+                       主动反向证伪核查 & 定性机会假设 ─────────→ Obsidian 保笔记知识归档
+```
 
 ---
 
-## 1. 30 秒启动（Windows）
+## 1. 30 秒快速启动（Windows 本地）
 
 ```powershell
 cd information-workbench
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # 首次：装依赖、导数据、构建前端
-powershell -ExecutionPolicy Bypass -File scripts\start.ps1     # 启动
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # 首次：安装依赖、初始化迁移、构建前端
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1     # 启动服务（默认 http://127.0.0.1:8077）
 ```
 
-打开 **http://127.0.0.1:8077**（API 文档：`/api/docs`）
-
-Docker 方式：
-
-```bash
-cp .env.example .env      # 可选：填 AI 密钥
-docker compose up -d --build
-```
-
-> 默认只监听 `127.0.0.1`，不会暴露到公网。调度器有单实例锁（Windows 用 `OpenProcess` 判断存活），
-> 同目录只会有一个进程在采集。
+- Web 工作台：**http://127.0.0.1:8077**（任意页面按 `Ctrl+K` 唤起全局命令面板）
+- OpenAPI 文档：**http://127.0.0.1:8077/api/docs**
+- 默认仅监听 `127.0.0.1`，内置 Windows 进程级单实例调度锁与 SSRF 私网地址拦截。
 
 ---
 
-## 2. v0.4.1 做了什么
+## 2. v0.5.0（含 v0.4.2 核心修复）升级亮点
 
-这一版**没有新增业务模块**，只做集成修复与真实验收。
+### 2.1 可信证据底座与运行可靠性重构（v0.4.2 核心修复）
+- **AI 引文字符级原文核验（`quote_verifier.py`）**：彻底废除截取文章前 400 字冒充证据的做法；对每条主张执行 NFKC/标点归一精确字符偏移定位（`clean_content[char_start:char_end] == snippet`），严格区分 `VERBATIM`（逐字原文）、`TRANSLATION`（跨语种锚定翻译）、`PARAPHRASE`（概述，不计核实证据）与 `UNVERIFIED`（幻觉拦截）。
+- **唯一 `gap_id` 精确缺口更新与历史证据一致性**：信息缺口严格按唯一 `gap_id` 更新，存在 `still_missing` 时最高仅标 `PARTIALLY_RESOLVED`；超过 30 天的 `HISTORICAL_EVIDENCE` 在证据表、时间线、缺口、提醒与统计全链路保持同一最终裁决。
+- **二分图独立信源计数（`source_identity.py`）**：剥离中英文通讯社电头生成转载指纹，基于 `(material_key × publisher_key)` 最大二分图匹配维护事件四维梯度计数（**文章数 · 原始材料数 · 独立来源数 · 核实证据数**）。
+- **运行中任务检查点与持锁原子预算台账（`budget.py`）**：补齐 7 处运行中 `checkpoint()`（`RUNNING` 状态下点击暂停/取消立即停止发起任何新外部请求）；预算结算全程持锁执行 `BEGIN IMMEDIATE` 原子落账，无单价外部通道显式标注 `PARTIAL_UNCONFIRMED`（费用待外部确认）。
+- **8 级原始发布时间提取与未知时间隔离（`date_extractor.py`）**：按 API/Crossref/RSS → JSON-LD → OG/Meta → `<time>` → 电头/URL 逐级提取并记录时间精度；缺失原始日期的材料统一标为 `UNKNOWN_DATE`，严禁混入今日 24h 实质变化或弱信号时间序列。
 
-### 2.1 自动调度真正接通
+### 2.2 多源智能搜索路由与多阶段事件聚类（Stage B）
+- **免密多源搜索升级**：修复中文查询触发官方源误熔断问题，整合 `official_site`、`openalex`、`crossref`、`hn_algolia`、`ddgs`、`gdelt` 与 `local_corpus`，配合英文词边界相关性校验与 L1 权威域名 RRF 重排。在 10 类 36 条真实查询基准上，有结果查询达 **`36/36`**，独立客观权威域名命中率由 `11.11%` 提升至 **`77.78%`**。
+- **事件聚类升级**：在保持冻结基准 `reference_events.json` 零改动前提下，融合多语言稠密向量、材料指纹、演习/安全事件专名锚点与七类关系裁判，冻结 335 篇基准同事件精确率由 `44.44%` 升至 **`99.36%`**、召回率由 `2.47%` 升至 **`95.68%`**（非系列子集 `G003–G009` 召回率 `50.00%` 如实并列披露）。
 
-产品启动后调度器实际注册并运行 **10 个 job**（此前只有 4 个，事件/研究任务全部"有代码没执行"）：
+### 2.3 全站桌面研究工作台重设计（Stage C）
+- **双色主题与高密度排版**：支持**浅色暖白纸张（Warm Paper）**与**深色黑曜石（Dark Obsidian `#0B0F17`）**双模式一键切换；全局等宽数字（`tabular-nums`）、7 层认知确定性徽章（`EpistemicBadge`）、`Ctrl+K` 全局命令面板与零裸露开发者枚举。
 
-| job | 生产周期 | 作用 |
+### 2.4 去偏置弱信号检测、主动反向证伪与定性机会实验室（Stage D — v0.5）
+- **七重去偏置护盾**：强制要求跨机构二分图独立信源 `≥ 2` 且发布机构香农熵 `≥ 0.45`，前置剥离同源转载、单站刷屏、`BACKFILL` 补采、`UNKNOWN_DATE` 与 `EVENT_SEARCH` 主动搜索回声；样本不足时诚实弃权。
+- **主动反向证伪（Anti-Confirmation Bias）**：每条弱信号自动扫描争议/撤回主张与独立外部局限反例，动态扣减抗压分直至降级为 `FALSIFIED`（已被反例证伪）。
+- **纯定性机会假设抽屉**：基于正反证据提炼核心痛点、目标用户、现有方案、前置依赖与**明确证伪条件**，通过系统提示词与正则双重护栏**严禁伪造任何 TAM / ROI / CAGR 市场预测数字**。
+- **历史时间窗口回放实证**：在 4 个冻结历史截止窗口上实现 **`0` 未来数据泄漏**与 **`100% (31/31)` 引文逐字偏移匹配**，提前捕捉到的「编码智能体沙盒」与「运行时漏洞优先级重排」信号均在隔离未来窗口获得 4 家独立机构跟进印证。
+
+---
+
+## 3. 后台自动调度（11 个常驻作业）
+
+| 作业 ID | 默认周期 | 职责 |
 |---|---|---|
-| `collect_due` | 5 min | 信息采集 |
-| `ai_batch` | 10 min | L2 基础 / L3 深度分析 |
-| `event_cluster` | 20 min | 事件识别 + 候选召回 + 聚类 |
-| `event_facts` | 30 min | 事实提取 + 增量更新 |
-| `research_worker` | 10 min | **主动研究任务消费**（本版新增） |
-| `watched_search` | 180 min | 关注事件/主题定期搜索（本版新增） |
-| `source_verify` | 120 min | 候选信源验证（本版新增） |
-| `fts_sync` | 60 min | 全文索引同步 |
-| `topic_match` | 60 min | 主题匹配 |
-| `daily_brief` | 每日 08:10 | 简报 |
-
-### 2.2 主动研究：从"搜到文章"到"变成事实"
-
-一条外部材料要过 **17 个可审计步骤**才可能成为事件事实，每步都留 `OK / FAILED / SKIP + 原因`：
-
-```
-01 结果记录 → 02 查询关联 → 03 页面抓取 → 04 正文提取 → 05 发布时间判定
-06 发布者识别 → 07 精确去重 → 08 原始材料身份(DOI/arXiv/转载组) → 09 L2 分析
-10 事件相关性 → 11 新增信息判定 → 12 事实主张提取 → 13 证据与主张关联
-14 缺口状态更新 → 15 事件时间线 → 16 事件摘要 → 17 用户提醒
-```
-
-**证据分 8 类，只有 4 类计入"有效新增证据"**：
-
-`NEW_FACT_EVIDENCE` / `INDEPENDENT_CORROBORATION` / `CONTRADICTING_EVIDENCE` / `CORRECTION_EVIDENCE`
-（不计入：`RELATED_MATERIAL` 仅相关、`DUPLICATE_EVIDENCE` 转载重复、`HISTORICAL_EVIDENCE` 历史材料、`INSUFFICIENT_EVIDENCE` 证据不足）
-
-### 2.3 任务状态机 + 调用级预算
-
-- 8 状态（PENDING/RUNNING/PAUSED/CANCELLED/COMPLETED/FAILED/BUDGET_EXHAUSTED/RETRY_WAIT）+ 显式合法转换矩阵
-- **6 个检查点**：暂停/取消后立即停止发起新的外部请求（计划前、每次搜索前、抓取前、AI 判断前、处理每条材料前、写事实前）
-- 每次付费调用前 `reserve`、结束 `settle`、差额释放，全部落 `budget_ledger`；无公示单价的通道按 0 计并标 `confirmed=0`（不假装已知成本）
-- 重启后残留 RUNNING 自动转 `RETRY_WAIT`；15 分钟无心跳的任务被回收，不会因一个卡死任务饿死整个队列
-
-### 2.4 已被独立审查确认修复的严重缺陷
-
-| 缺陷 | 后果 | 修复要点 |
-|---|---|---|
-| 时间线写入函数签名不符 | **事件时间线从未写入却记 OK** | 改真实 keyword-only 签名；13–17 步各自独立失败 |
-| Windows 单实例锁失效 | 可同时跑两个调度器、重复采集 | 改用 `OpenProcess + GetExitCodeProcess` |
-| `new_facts` 是计数却被当列表迭代 | 每条材料处理成功、任务整体崩溃 | 改用 `new_fact_items`；单条材料异常不再终止任务 |
-| "零产出→失败"分支不可达 | 零产出仍标 COMPLETED | 判定式剔除 `queries_used` |
-| 证据只写证据表未挂事件 | 事件档案看不到材料 | 写入后 `link_to_event` |
-| 候选信源渠道抽取用正文文本 | 63 个候选 0 个可用渠道 | 新增 `fetch_html()` 从原始 HTML 抽 RSS |
+| `collect_due` | 5 min | 到期订阅源采集与正文提取 |
+| `ai_batch` | 10 min | L2 结构化分析与 S/A/B 候选 L3 深度评估 |
+| `event_cluster` | 20 min | 新文章多阶段事件识别与归并 |
+| `event_facts` | 30 min | 事件事实主张提取与四维计数刷新 |
+| `research_worker` | 10 min | 有界主动研究队列消费（17 步可审计流水线） |
+| `watched_search` | 180 min | 重点关注事件/专题周期巡检 |
+| `source_verify` | 120 min | 候选信源连通性与 Feed 自动探测 |
+| `weak_signals` | 180 min | **v0.5 去偏置弱信号扫描与本地反向证伪核验** |
+| `fts_sync` | 60 min | FTS5 全文索引增量同步 |
+| `topic_match` | 60 min | 自定义专题规则匹配 |
+| `daily_brief` | 每日 08:10 | 事件级每日情报简报生成 |
 
 ---
 
-## 3. 它解决什么问题
+## 4. 配置说明（`.env`）
 
-| 痛点 | 这个工作台的做法 |
+复制 `.env.example` 为 `.env`（`.env` 已被 `.gitignore` 严格忽略，切勿提交真实密钥）：
+
+| 环境变量 | 说明 |
 |---|---|
-| 一手信息散落在各国政府、统计机构、交易所、期刊、企业 newsroom | 导入 Phase 1 的 **1 170 机构 / 2 830 渠道 / 2 983 入口**，按 领域×地区×等级 浏览与订阅 |
-| RSS 阅读器只会按时间堆叠 | **价值分层 + 首页准入门槛**：只放 S/A 级、同机构≤2、同领域≤2、同事件一条；不足 10 条就少于 10 条 |
-| 同一件事被十家媒体转述，看不过来 | **事件聚类**：多篇报道归并成一个事件，档案里有时间线、事实、证据、争议 |
-| 只有"相关文章"，没有"到底发生了什么" | **事件档案 + 结构化主张**：每条事实挂原始链接与证据片段，冲突保留双方 |
-| 想要的信息缺口没人去补 | **有界主动研究**：识别 11 类缺口 → 生成检索计划 → 真实搜索/抓取 → 证据判定 → 更新缺口与时间线 |
-| 搜索结果看着多，其实没用 | **证据分级 + 质量闸**：只有能提供具体新增事实的材料才算证据 |
+| `IW_HOST` / `IW_PORT` | 默认 `127.0.0.1:8077`（仅本机监听） |
+| `IW_AI_ENABLED` / `IW_AI_BASE_URL` / `IW_AI_API_KEY` | OpenAI 兼容模型服务端点与密钥（未配置时自动降级为纯规则模式） |
+| `IW_AI_MODEL_CLASSIFY` / `SUMMARIZE` / `SCORE` / `BRIEF` | 分阶段运行时模型名称（如 `cn:deepseek-v4-flash`） |
+| `IW_SERPER_API_KEY` / `IW_BRAVE_API_KEY` / `IW_TAVILY_API_KEY` / `IW_EXA_API_KEY` | 可选商业搜索 API 密钥（未配置时不发起请求，自动使用开放权威通道） |
+| `IW_SEARXNG_URL` | 可选自托管 SearXNG 实例地址 |
+| `IW_OBSIDIAN_DIR` | 事件档案、研究报告与弱信号 Markdown 导出目录（二次导出自动保留用户手写笔记） |
 
 ---
 
-## 4. 架构
-
-```
-订阅采集 ─┐
-          ├─→ 文章库(articles) ─→ L2 基础分析 ─→ L3 深度分析 ─→ 事件聚类 ─→ 事件档案
-主动搜索 ─┘        (统一入库，带完整溯源)                    │        (claims/timeline)
-                                                          ▼
-                                              信息缺口 research_gaps
-                                                          │
-                                         搜索计划 search_plans（AI / 规则兜底）
-                                                          │
-                              查询 → 质量筛选 → 抓取正文 → 证据判定 → 证据分级
-                                                          │
-                                     ┌────────────────────┴───────────────┐
-                                     ▼                                    ▼
-                        挂入事件 + 写主张 + 时间线              仅入库 / 判重复 / 判不足
-                                     │
-                          缺口更新 · 档案摘要 · 用户提醒 · 候选信源发现
-```
-
-技术栈：FastAPI + SQLAlchemy 2.x + Alembic + APScheduler + SQLite(WAL, FTS5 trigram) ；
-前端 React 18 + TypeScript + Vite + Tailwind ；本地句向量 `paraphrase-multilingual-MiniLM-L12-v2`（384 维，CPU）。
-
----
-
-## 5. 真实验收数据（截至 v0.4.1 验收时点）
-
-> 全部来自实际运行的 SQLite，不是估算。原始证据见 `evidence/v0.4.1/`。
-
-| 项 | 值 |
-|---|---|
-| 文章 / 事件（多篇文章事件） | 2 444 / 1 351（37） |
-| 结构化事实主张 | **744**（v0.4 时 124） |
-| 事件时间线新增进展（排除历史补采） | **19**（v0.4 时 0） |
-| 证据判定 / 其中有效 | 139 / **28** |
-| 信息缺口（完整解决 / 部分解决） | 449（**39** / 10） |
-| 研究任务（完成 / 调度器认领次数） | 127（81 / **79**） |
-| 预算台账（条数 / credits） | 750+ / 41.08 |
-| 主动搜索入库文章（有 `search_result_id`） | 235 / **235** |
-| 候选信源（已验证 / 渠道记录 / 已接入采集） | 63（7 / 271 / 4，共 70 篇文章） |
-| 测试 | **204 passed** |
-
-**五个真实事件闭环实验**（政策 / 科技 / 科研 / 商业 / 经济金融各一）全部由调度器认领执行完成，
-其中 3 个产出有效证据（如 Cloudflare 案例一轮内：主张 +14、时间线 +3、有效证据 3）。
-
-### 质量指标（B 级目标，本版未达标，如实记录）
-
-| 指标 | 实测 | 目标 |
-|---|---|---|
-| 搜索前 5 条相关率 | 0.60 | ≥75% |
-| 原始材料命中率 | 0.35 | ≥80% |
-| 缺口解决率（可解决为分母） | ≈8% | ≥50% |
-| 同事件精确率 / 召回率 | 0.4444 / 0.0247 | →90% / →75% |
-
-根因是**可用搜索通道受限**（无商业 API 凭据；DuckDuckGo/startpage 在本机被阻断；gov.uk 站内检索会退化为热门页），
-以及**标注口径争议**（91.4% 的 gold 对是"同一版本发布系列算不算一个事件"）。
-聚类错误合并已从 13 降到 5，同事件精确率从 0.2353 提升到 0.4444。
-
----
-
-## 6. 目录结构
-
-```
-backend/          FastAPI 应用
-  app/
-    analysis/     分层分析（L1 规则 / L2 基础 / L3 深度）、AI 客户端、预算 governor
-    collector/    采集、正文提取、去重
-    events/       事件识别、聚类、档案、证据、导出、向量
-    research/     主动研究：缺口、计划、有界循环、17 步链路、证据分级、信源治理、预算
-    scheduler/    APScheduler runner（10 个 job）与单实例锁
-    search/       FTS5 全文检索（trigram + LIKE 兜底）
-  migrations/     Alembic（0001 → 0008）
-  tests/          204 项
-frontend/         React + TS + Vite
-docs/             v0.2.1 / v0.2.2 / v0.2.3 / v0.3 / v0.4 / v0.4.1 文档
-evidence/         各轮真实运行证据（JSON / MD），含独立审查报告
-scripts/          采集、聚类评测、验收、打包等工具
-data/imports/     Phase 1 信源库种子数据
-config/           领域与等级配置
-```
-
----
-
-## 7. 配置
-
-复制 `.env.example` → `.env`（`.env` 已被 gitignore，**密钥只放本地**）。
-
-| 变量 | 说明 |
-|---|---|
-| `IW_AI_BASE_URL` / `IW_AI_API_KEY` / `IW_AI_MODEL` | OpenAI 兼容端点；不配则 AI 功能降级但采集/检索仍可用 |
-| `IW_SCHEDULER` | `true` 启动调度器 |
-| `IW_SEARXNG_URL` | 自建 SearXNG 实例（可选） |
-| `IW_BRAVE_API_KEY` / `IW_TAVILY_API_KEY` / `IW_EXA_API_KEY` / `IW_SERPER_API_KEY` | 商业搜索 API（可选，未配置则不发请求） |
-| `IW_OBSIDIAN_DIR` | 事件档案 / 研究报告导出目录 |
-
-**无任何搜索凭据也能跑**：`official_site`（gov.uk、联邦公报、arXiv 等）+ `crossref` + `ddgs` + `jina_reader` 可用。
-
----
-
-## 8. 测试
+## 5. 测试与验证
 
 ```powershell
-cd backend
-python -X utf8 -m pytest tests -q          # 204 passed
+# 后端全量自动化测试（222 项）
+.\.venv\Scripts\python.exe -m pytest backend\tests -q
+
+# 前端类型检查与生产包构建
+cd frontend && npm run build
+
+# v0.5 弱信号历史回放与实时分离评测
+.\.venv\Scripts\python.exe -X utf8 scripts\v05_signal_eval.py
+
+# 真实运行链路 7 项端到端自检
+.\.venv\Scripts\python.exe -X utf8 scripts\v05_live_acceptance.py
 ```
 
-包含：调度器注册、任务状态机 8×8 转换矩阵与并发认领、暂停后不发外部请求、重启恢复、
-中文全文检索（写入/更新后立即可搜）、证据独立性（同 DOI 只算一个来源）、
-缺口状态机、17 步链路、报告导出不覆盖用户笔记、API 契约。
-
 ---
 
-## 9. 文档
+## 6. 文档导航（`docs/v0.5/`）
 
-| 版本 | 主题 |
-|---|---|
-| `docs/v0.2.1/` | 价值体系与首页准入 |
-| `docs/v0.2.2/` | AI 质量评测 |
-| `docs/v0.2.3/` | 运行稳定性专项 |
-| `docs/v0.3/` | 事件驱动（聚类 / 档案 / 时间线 / 证据 / 导出） |
-| `docs/v0.4/` | 主动情报获取与证据补全 |
-| **`docs/v0.4.1/`** | **系统真实状态审计、缺陷与修复、搜索与聚类质量、五个真实案例、自动运行测试、独立验收、已知限制** |
-
-推荐先读：`docs/v0.4.1/00_RELEASE_SUMMARY.md` → `02_DEFECTS_AND_FIXES.md` → `07_KNOWN_LIMITATIONS.md`。
-
----
-
-## 10. 已知限制
-
-- 搜索通道质量是当前最大瓶颈（无商业 API 凭据），B 级质量目标未达标；
-- 主动搜索文章的原始发布时间提取率低（多数 `published_at` 为空，只能靠保守规则降级为历史材料）；
-- 主题级主动搜索只完成接口与数据结构，未批量验证；
-- 跨语言转载的传播链未还原（只识别同 DOI / 同 arXiv / 逐字同稿）；
-- 单机单用户定位，不做多用户权限与分布式。
-
-完整清单见 [`docs/v0.4.1/07_KNOWN_LIMITATIONS.md`](docs/v0.4.1/07_KNOWN_LIMITATIONS.md)。
-
----
-
-## 11. 声明
-
-- 本项目是**个人自用工具**，默认只监听本机；
-- 采集遵守站点 `robots` 与访问频率限制；**不绕过验证码、登录与付费墙**；
-- 搜索结果只作线索，事实必须能回溯到原文；证据不足时明确标注，**不生成没有来源的关键事实**；
-- 抓取到的内容版权归原站点所有，本仓库仅保存用于个人研究与验证的片段。
+- [`00_DEVELOPMENT_SUMMARY.md`](docs/v0.5/00_DEVELOPMENT_SUMMARY.md)：五阶段开发总览与架构图
+- [`01_CORE_DEFECT_FIXES_REPORT.md`](docs/v0.5/01_CORE_DEFECT_FIXES_REPORT.md)：v0.4.2 核心缺陷修复与门禁补充收口报告
+- [`02_SEARCH_AND_CLUSTERING_BENCHMARK.md`](docs/v0.5/02_SEARCH_AND_CLUSTERING_BENCHMARK.md)：36 查询搜索基准与事件聚类双口径评测报告
+- [`03_PRODUCT_AND_VISUAL_DESIGN.md`](docs/v0.5/03_PRODUCT_AND_VISUAL_DESIGN.md)：全站产品工作流、7 层认知视觉系统与浏览器渲染终验记录
+- [`04_WEAK_SIGNAL_SYSTEM_DESIGN.md`](docs/v0.5/04_WEAK_SIGNAL_SYSTEM_DESIGN.md)：v0.5 弱信号去偏置原理、反向证伪与历史回放验证报告
+- [`05_LIVE_RUNTIME_ACCEPTANCE_REPORT.md`](docs/v0.5/05_LIVE_RUNTIME_ACCEPTANCE_REPORT.md)：真实运行链路 7 项端到端验收报告
+- [`06_INDEPENDENT_AUDIT_REPORT.md`](docs/v0.5/06_INDEPENDENT_AUDIT_REPORT.md)：独立第三方终审报告
+- [`07_KNOWN_ISSUES_AND_LIMITATIONS.md`](docs/v0.5/07_KNOWN_ISSUES_AND_LIMITATIONS.md)：已知限制与未达标子项诚实披露
 
 License: MIT（见 [`LICENSE`](LICENSE)）

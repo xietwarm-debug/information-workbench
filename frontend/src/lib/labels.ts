@@ -798,10 +798,20 @@ export const BRIEF_AI_STATUS_META: Record<string, EnumMeta> = {
 // 6. v0.5 弱信号与机会发现生命周期（Weak Signal Lifecycle）
 // ============================================================================
 export const WEAK_SIGNAL_STATE_META: Record<string, EnumMeta> = {
+  CANDIDATE: {
+    label: "初现线索",
+    tone: "slate",
+    desc: "由跨源一手材料或新出现主体触发的早期微弱异常",
+  },
   CLUE: {
     label: "初现线索",
     tone: "slate",
     desc: "由单一高价值一手材料或新出现主体触发的早期微弱异常",
+  },
+  NEEDS_VERIFICATION: {
+    label: "待交叉求证",
+    tone: "amber",
+    desc: "已立项为弱信号假设，等待主动检索补充独立正反证据",
   },
   PENDING_VERIFICATION: {
     label: "待交叉求证",
@@ -1342,8 +1352,11 @@ export function channelAccessLabel(raw?: string | null): string {
  */
 export function localizeTextTokens(text?: string | null): string {
   if (!text) return "";
-  return text.replace(/\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)\b/g, (token) => {
-    const hit = GLOBAL_FALLBACK_META[token];
-    return hit ? hit.label : token;
-  });
+  return text.replace(
+    /(?<![A-Za-z0-9])([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+|DISPUTED|RETRACTED|CORRECTED|BACKFILL|UNTESTED)(?![A-Za-z0-9])/g,
+    (token) => {
+      const hit = GLOBAL_FALLBACK_META[token];
+      return hit ? hit.label : token;
+    },
+  );
 }

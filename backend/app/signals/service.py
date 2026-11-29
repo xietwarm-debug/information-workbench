@@ -369,6 +369,15 @@ def list_signals(
         all_live = list(
             s.execute(select(WeakSignal).where(WeakSignal.discovery_mode == mode.upper())).scalars().all()
         )
+        avg_l1_l2 = (
+            round(
+                sum(float((x.debiasing_json or {}).get("l1_l2_ratio", x.score_primary_density or 0.6)) for x in all_live)
+                / len(all_live)
+                * 100
+            )
+            if all_live
+            else 60
+        )
         summary = {
             "total": len(all_live),
             "strengthening_count": sum(1 for x in all_live if x.state in ("STRENGTHENING", "TREND_CANDIDATE")),
@@ -376,7 +385,7 @@ def list_signals(
             "falsified_count": sum(1 for x in all_live if x.state == "FALSIFIED"),
             "weakening_count": sum(1 for x in all_live if x.state == "WEAKENING"),
             "min_independent_sources": "≥ 2 独立机构",
-            "min_primary_ratio": "熵 ≥ 0.45 + 逐字引语",
+            "min_primary_ratio": f"均值 {avg_l1_l2}% (L1/L2)",
             "bootstrap": bootstrap_meta["telemetry"] if bootstrap_meta else None,
         }
         return {"items": items, "summary": summary}

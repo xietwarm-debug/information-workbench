@@ -186,6 +186,16 @@ export default function ResearchTask() {
   const modeMeta = researchModeMeta(t.mode);
 
   const resultsWithSteps = d.results.filter((r) => Boolean(r.steps || r.extraction_status || r.failure_reason));
+  const EFFECTIVE_SET = new Set([
+    "NEW_FACT_EVIDENCE",
+    "INDEPENDENT_CORROBORATION",
+    "CONTRADICTING_EVIDENCE",
+    "CORRECTION_EVIDENCE",
+  ]);
+  const verifiedEffectiveCount = d.discoveries.filter((x) => {
+    const cls = x.final_evidence_class || x.effective_class || x.evidence_class || "";
+    return Boolean(x.quote_verified) && EFFECTIVE_SET.has(cls);
+  }).length;
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
@@ -243,19 +253,19 @@ export default function ResearchTask() {
       {partialFailure && (
         <EpistemicCallout
           kind="conflict"
-          title={`部分处理步骤发生异常（partial_failure = true）`}
+          title="部分候选材料处理步骤发生非致命中断"
           badgeExtra={
             <span className="font-mono text-[11px]">{failedSteps.length} 个异常步骤</span>
           }
         >
           <div>
-            部分候选页面在提取或核验环节发生非致命中断，已严格记录失败轨迹，未将未完成校验的材料混入已核实证据：
+            部分候选页面在提取或核验环节发生中断，已严格记录失败轨迹，未将未完成校验的材料混入已核实证据：
           </div>
           {failedSteps.length > 0 && (
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {failedSteps.map((step, idx) => (
-                <span key={`${step}-${idx}`} className={clsx("chip font-mono", TONE_STYLES.rose.badge)}>
-                  {getEnumMeta(PIPELINE_STEP_META, step, step).label} ({step})
+                <span key={`${step}-${idx}`} className={clsx("chip", TONE_STYLES.rose.badge)}>
+                  {getEnumMeta(PIPELINE_STEP_META, step, step).label}
                 </span>
               ))}
             </div>
@@ -267,10 +277,10 @@ export default function ResearchTask() {
       {!d.effective_new_info && (
         <EpistemicCallout
           kind="hypothesis"
-          title="本次检索暂未发现实质新增证据（effective_new_info = false）"
+          title="本次检索暂未产出经原文逐字核实的实质新增证据"
         >
           <div>
-            系统严格禁止用模型套话或外围同源转载冒充研究成果。下方「已执行查询」与「搜索计划」仅证明检索过程透明可审计。
+            系统严格要求原句字符区间匹配通过后方可计入有效核实证据，禁止将未核实摘要或同源转载冒充新事实。下方清单完整保留检索与初筛记录供人工复核。
             {t.current_iteration === 0 && " 当前轮次为 0，请点击右侧「执行一轮」启动真实检索。"}
           </div>
         </EpistemicCallout>
@@ -285,8 +295,9 @@ export default function ResearchTask() {
         <MetricCard
           compact
           label="有效核实证据"
-          value={t.new_evidence}
-          tone={t.new_evidence > 0 ? "emerald" : "slate"}
+          value={verifiedEffectiveCount}
+          tone={verifiedEffectiveCount > 0 ? "emerald" : "slate"}
+          sublabel={d.discoveries.length > verifiedEffectiveCount ? `含 ${d.discoveries.length - verifiedEffectiveCount} 条历史待核验记录` : undefined}
         />
         <MetricCard
           compact

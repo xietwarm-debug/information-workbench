@@ -1,0 +1,174 @@
+{
+  "schema": "live_runtime_acceptance/v0.5",
+  "executed_at": "2026-11-29T07:54:56.318116+00:00",
+  "runtime_model_configured": "cn:deepseek-v4-flash",
+  "checks": {
+    "1_health_and_db": {
+      "ok": true,
+      "status_code": 200,
+      "latency_ms": 58.8,
+      "version": "0.5.0",
+      "db_integrity": "ok",
+      "fts_rows": 2539,
+      "counts": {
+        "publishers": 1171,
+        "channels": 2832,
+        "endpoints": 2985,
+        "subscriptions": 75,
+        "articles": 2539
+      },
+      "ai": {
+        "configured": true,
+        "enabled": true
+      }
+    },
+    "2_scheduler_and_recovery": {
+      "ok": true,
+      "running_during_test": true,
+      "jobs_count": 11,
+      "jobs_registered": [
+        "event_cluster",
+        "event_facts",
+        "research_worker",
+        "fts_sync",
+        "source_verify",
+        "watched_search",
+        "collect_due",
+        "ai_batch",
+        "topic_match",
+        "weak_signals",
+        "daily_brief"
+      ],
+      "restart_recovery": {
+        "recovered": 0,
+        "items": [],
+        "budget_reconciled": {
+          "reconciled": 0,
+          "released_total": 0,
+          "items": []
+        }
+      }
+    },
+    "3_live_collection": {
+      "ok": true,
+      "status_code": 200,
+      "result": {
+        "attempted": 1,
+        "ok": 1,
+        "new_articles": 7,
+        "results": [
+          {
+            "ok": true,
+            "job_id": 397,
+            "fetched": 10,
+            "new": 7,
+            "duplicates": 3,
+            "extracted": 7,
+            "filtered": 0,
+            "http_status": 200,
+            "collector": "api:datacite",
+            "duration_ms": 8849,
+            "ep_id": "Ee4466d7de6"
+          }
+        ]
+      }
+    },
+    "4_live_ai_and_governor": {
+      "ok": true,
+      "configured_model": "cn:deepseek-v4-flash",
+      "call_result": {
+        "model": "cn:deepseek-v4-flash",
+        "credits": 0.01,
+        "latency_ms": 1088,
+        "data": {
+          "probe": "ok",
+          "lang": "zh"
+        }
+      },
+      "calls_today_before": 29,
+      "calls_today_after": 30,
+      "credits_today_after": 9.29
+    },
+    "5_live_active_research": {
+      "ok": true,
+      "task_id": "RT0ca5012772adbb43a8",
+      "paused_status": "PAUSED",
+      "checkpoint_halted_when_paused": true,
+      "resumed_status": "PENDING",
+      "final_status": "COMPLETED",
+      "queries_used": 1,
+      "pages_fetched": 1,
+      "new_articles": 0,
+      "new_evidence": 0,
+      "effective_new_info": false,
+      "budget_ledger": {
+        "task_id": "RT0ca5012772adbb43a8",
+        "budget_limit": 2.5,
+        "spent": 0.0,
+        "confirmed_spent": 0.0,
+        "reserved_now": 0.0,
+        "remaining": 2.5,
+        "unconfirmed_calls": 1,
+        "failed_calls": 2,
+        "unsettled_calls": 0,
+        "has_unconfirmed_cost": true,
+        "cost_status": "PARTIAL_UNCONFIRMED",
+        "by_kind": {
+          "FETCH": {
+            "calls": 3,
+            "estimated": 0.0,
+            "actual": 0.0,
+            "released": 0.0,
+            "failed": 2,
+            "unconfirmed": 0
+          },
+          "SEARCH": {
+            "calls": 1,
+            "estimated": 0.01,
+            "actual": 0.0,
+            "released": 0.01,
+            "failed": 0,
+            "unconfirmed": 1
+          }
+        }
+      },
+      "run_summary": {
+        "status": "COMPLETED",
+        "rounds": 1,
+        "actual_cost": 0.0,
+        "new_articles": 0,
+        "new_evidence": 0
+      }
+    },
+    "6_live_weak_signals_and_export": {
+      "ok": true,
+      "signals_returned": 15,
+      "summary": {
+        "total": 15,
+        "strengthening_count": 0,
+        "observing_count": 13,
+        "falsified_count": 0,
+        "weakening_count": 2,
+        "min_independent_sources": "≥ 2 独立机构",
+        "min_primary_ratio": "熵 ≥ 0.45 + 逐字引语",
+        "bootstrap": null
+      },
+      "sample_signal_id": "WSb9e45542a8c08e95",
+      "sample_title": "WTO 服务贸易国内规制生效与双边 301 关税豁免重构并行",
+      "independent_sources": 2,
+      "counter_verify_state": "OBSERVING",
+      "hypothesis_mode": "AI_GROUNDED",
+      "forbidden_tam_roi_found": false,
+      "exported_markdown_exists": true,
+      "exported_path": "E:\\Work\\search\\information-workbench\\data\\runtime\\exports\\signals\\WSb9e45542a8c08e95-WTO-服务贸易国内规制生效与双边-301-关税豁免重构并行.md"
+    },
+    "7_security_guardrails": {
+      "ok": true,
+      "export_path_traversal_blocked": true,
+      "backup_tag_sanitized_or_rejected": true,
+      "ssrf_localhost_fetch_blocked": true,
+      "ssrf_reason": "BLOCKED: 私有/保留 IP 被拒绝：127.0.0.1"
+    }
+  },
+  "all_passed": true
+}

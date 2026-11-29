@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>信息工作台 · Information Workbench</title>
-    <meta name="description" content="个人全球一手信息工作台：信源库、信息流、AI 情报简报" />
+    <meta name="description" content="个人全球一手信息工作台：信源库、事件情报、主动研究与弱信号实验室" />
+    <script>
+      (function () {
+        try {
+          var m = localStorage.getItem("iw-theme") || "system";
+          var dark = m === "dark" || (m === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -29,16 +29,18 @@ import {
   claimStatusMeta,
   eventStatusMeta,
   getEnumMeta,
+  localizeTextTokens,
   weakSignalStateMeta,
 } from "../lib/labels";
 
 const SIGNAL_STATES = [
   "",
-  "CLUE",
-  "PENDING_VERIFICATION",
+  "CANDIDATE",
+  "NEEDS_VERIFICATION",
   "OBSERVING",
   "STRENGTHENING",
   "TREND_CANDIDATE",
+  "WEAKENING",
   "FALSIFIED",
 ] as const;
 
@@ -117,10 +119,16 @@ export default function WeakSignals() {
     retry: false,
   });
 
+  const isEndpointMissing =
+    listQ.error instanceof ApiError && (listQ.error.status === 404 || listQ.error.status === 501);
+
+  const items: WeakSignalItem[] = listQ.data?.items ?? [];
+  const effectiveSelectedId = selectedId ?? items[0]?.signal_id ?? null;
+
   const detailQ = useQuery<WeakSignalDetail>({
-    queryKey: ["signal-detail", selectedId],
-    queryFn: () => api.getSignalDetail(selectedId as string),
-    enabled: !!selectedId,
+    queryKey: ["signal-detail", effectiveSelectedId],
+    queryFn: () => api.getSignalDetail(effectiveSelectedId as string),
+    enabled: !!effectiveSelectedId,
     retry: false,
   });
 
@@ -141,9 +149,9 @@ export default function WeakSignals() {
       setActionFeedback(
         r?.task_id
           ? `已立项反向证伪检索任务 ${r.task_id}`
-          : "已提交反向证伪检索，正在搜集反方案例与失效条件",
+          : "已完成本地反例扫描与抗压评分重算",
       );
-      qc.invalidateQueries({ queryKey: ["signal-detail", selectedId] });
+      qc.invalidateQueries({ queryKey: ["signal-detail", effectiveSelectedId] });
       qc.invalidateQueries({ queryKey: ["signals"] });
     },
     onError: (e: any) => setActionFeedback(`反向核验失败：${e?.message || "请求异常"}`),
@@ -152,8 +160,9 @@ export default function WeakSignals() {
   const hypMut = useMutation({
     mutationFn: (id: string) => api.createOpportunityHypothesis(id),
     onSuccess: () => {
-      setActionFeedback("已生成结构化机会假设（仅含定性痛点与证伪条件，不含虚假 ROI 估算）");
-      qc.invalidateQueries({ queryKey: ["signal-detail", selectedId] });
+      setActionFeedback("已生成结构化机会假设（仅含定性痛点与证伪条件，不含虚构财务预测）");
+      qc.invalidateQueries({ queryKey: ["signal-detail", effectiveSelectedId] });
+      qc.invalidateQueries({ queryKey: ["signals"] });
       setHypothesisDrawerOpen(true);
     },
     onError: (e: any) => setActionFeedback(`生成假设失败：${e?.message || "请求异常"}`),
@@ -169,7 +178,7 @@ export default function WeakSignals() {
     mutationFn: (p: { id: string; patch: Record<string, unknown> }) => api.patchSignal(p.id, p.patch),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["signals"] });
-      qc.invalidateQueries({ queryKey: ["signal-detail", selectedId] });
+      qc.invalidateQueries({ queryKey: ["signal-detail", effectiveSelectedId] });
     },
   });
 
@@ -182,18 +191,13 @@ export default function WeakSignals() {
     },
   });
 
-  const isEndpointMissing =
-    listQ.error instanceof ApiError && (listQ.error.status === 404 || listQ.error.status === 501);
-
-  const items: WeakSignalItem[] = listQ.data?.items ?? [];
   const activeSummary = useMemo(() => {
-    if (selectedId) {
-      return detailQ.data ?? items.find((it) => it.signal_id === selectedId) ?? null;
+    if (effectiveSelectedId) {
+      return detailQ.data ?? items.find((it) => it.signal_id === effectiveSelectedId) ?? null;
     }
-    return items[0] ?? null;
-  }, [selectedId, detailQ.data, items]);
+    return null;
+  }, [effectiveSelectedId, detailQ.data, items]);
 
-  const effectiveSelectedId = activeSummary?.signal_id ?? null;
   const dims = normalizeDimensions(activeSummary?.dimensions);
   const summaryStats = listQ.data?.summary ?? {};
 
@@ -202,8 +206,8 @@ export default function WeakSignals() {
       <PageHeader
         eyebrow={
           <span className="flex items-center gap-1.5">
-            <EpistemicBadge level="WEAK_SIGNAL" customLabel="v0.5 实验性实验室" />
-            <span>WEAK SIGNAL & OPPORTUNITY LAB</span>
+            <EpistemicBadge level="WEAK_SIGNAL" customLabel="v0.5 弱信号实验室" />
+            <span>早期结构性线索与定性假设推演</span>
           </span>
         }
         title="弱信号与机会发现实验室"
@@ -468,8 +472,8 @@ export default function WeakSignals() {
             {activeSummary && (
               <>
                 <section className="card p-4 space-y-3">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1">
+                  <div className="space-y-2.5">
+                    <div className="w-full">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <EpistemicBadge
                           level={activeSummary.state === "FALSIFIED" ? "FALSIFIED" : "WEAK_SIGNAL"}
@@ -488,7 +492,7 @@ export default function WeakSignals() {
                           {activeSummary.signal_id}
                         </span>
                       </div>
-                      <h2 className="mt-2 text-base font-semibold text-slate-900 dark:text-slate-50">
+                      <h2 className="mt-2 text-base font-semibold leading-snug text-slate-900 dark:text-slate-50">
                         {cleanTitle(activeSummary.title)}
                       </h2>
                       {activeSummary.summary && (
@@ -498,7 +502,7 @@ export default function WeakSignals() {
                       )}
                     </div>
 
-                    <div className="flex shrink-0 flex-wrap gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 dark:border-slate-800">
                       <button
                         type="button"
                         className={clsx(
@@ -534,15 +538,17 @@ export default function WeakSignals() {
                         type="button"
                         className="btn btn-primary !py-1 text-xs"
                         onClick={() => {
-                          if ((activeSummary as WeakSignalDetail).hypothesis) {
-                            setHypothesisDrawerOpen(true);
-                          } else {
+                          setHypothesisDrawerOpen(true);
+                          if (!(detailQ.data ?? (activeSummary as WeakSignalDetail))?.hypothesis && !hypMut.isPending) {
                             hypMut.mutate(activeSummary.signal_id);
                           }
                         }}
-                        disabled={hypMut.isPending}
                       >
-                        {hypMut.isPending ? "推演中…" : "机会假设抽屉"}
+                        {(detailQ.data ?? (activeSummary as WeakSignalDetail))?.hypothesis
+                          ? "查看机会假设"
+                          : hypMut.isPending
+                            ? "机会推演中…"
+                            : "机会假设抽屉"}
                       </button>
                       <button
                         type="button"
@@ -625,7 +631,9 @@ export default function WeakSignals() {
                                 />
                               </div>
                               {dim.explanation && (
-                                <div className="text-[10.5px] text-slate-400">{dim.explanation}</div>
+                                <div className="text-[10.5px] text-slate-400">
+                                  {localizeTextTokens(dim.explanation.replace(/source_identity/g, "原始材料指纹"))}
+                                </div>
                               )}
                             </div>
                           );
@@ -666,7 +674,7 @@ export default function WeakSignals() {
                         >
                           {ce.title && (
                             <div className="font-medium text-slate-900 dark:text-slate-50">
-                              {cleanTitle(ce.title)}
+                              {localizeTextTokens(cleanTitle(ce.title))}
                             </div>
                           )}
                           <div className="mt-0.5 text-slate-700 dark:text-slate-200">

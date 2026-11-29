@@ -80,11 +80,11 @@ export default function TodayIntel() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow="晨间情报分诊 · MORNING TRIAGE"
+        eyebrow="晨间情报分诊 · 24 小时全球实质变化"
         title="今日全球情报态势"
         subtitle={
           <span className="flex flex-wrap items-center gap-2">
-            <span>聚焦过去 24 小时已核实发生或实质演进的事件；历史补采（BACKFILL）与日期未载明条目已自动隔离。</span>
+            <span>聚焦过去 24 小时已核实发生或实质演进的事件；历史补采材料与日期未载明条目已自动分流隔离。</span>
             {d?.day && (
               <span className={clsx("chip font-mono", TABULAR_NUM_CLASS)}>
                 {d.day} · UTC+8
@@ -357,12 +357,16 @@ export default function TodayIntel() {
                           <SourceIndependenceStrip
                             variant="compact"
                             articleCount={e.article_count}
+                            primaryMaterialCount={(e as any).primary_material_count}
                             independentSourceCount={e.independent_source_count}
+                            verifiedEvidenceCount={(e as any).verified_evidence_count}
                           />
                           <span className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
                             {e.occurred_at
-                              ? formatPrecisionDate(e.occurred_at, "DAY")
-                              : "发生日未载明"}
+                              ? `发生日 ${formatPrecisionDate(e.occurred_at, "DAY")}`
+                              : e.first_reported_at
+                                ? `报道日 ${formatPrecisionDate(e.first_reported_at, "DAY")}`
+                                : "日期未载明"}
                           </span>
                         </div>
                       </div>

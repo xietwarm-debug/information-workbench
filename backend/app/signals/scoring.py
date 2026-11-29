@@ -68,7 +68,7 @@ def compute_scores(
     if new_pub_share > 0.75:
         s_indep = _clamp(s_indep * 0.72)
     exp_indep = (
-        f"经 source_identity 二分图去重后共 {independent_source_count} 个独立机构信源"
+        f"经原始材料指纹二分图去重后共 {independent_source_count} 个独立机构信源"
         f"（机构熵 {publisher_entropy:.2f}"
         + (f"，新接入源占比偏高已折减" if new_pub_share > 0.75 else "")
         + "）"

@@ -177,3 +177,19 @@ flowchart LR
    - 导出 `PageHeader`、`MetricCard`、`SegmentedTabs`、`FilterChipBar`、`EmptyState`、`LoadingSkeleton`、`ErrorBanner`、`SlideDrawer`、`MasterDetailShell`。
 5. **`frontend/src/components/CommandPalette.tsx`**
    - 导出 `CommandPalette`、`CommandPaletteTrigger`、`COMMAND_ROUTES`（支持 `Ctrl+K` / `⌘K` 14 路由跳转、`/stream?q=...` 快速搜索跳转、实体 ID 直达与一键自由研究立项）。
+
+---
+
+## 八、真实浏览器多轮渲染审查、迭代修复与前后截图归档（§10.6）
+
+为彻底杜绝“仅改源码不看真实渲染”的交付盲区，本轮在真实后端（`127.0.0.1:8079` + 实时 SQLite + `cn:deepseek-v4-flash`）上开展了**三轮浏览器真实渲染巡检与视觉修复闭环**：
+
+1. **基线取证（Before — `v0.4.1`）**：归档 13 张原始页面截图于 [evidence/v0.5/screenshots/before/](file:///e:/Work/search/information-workbench/evidence/v0.5/screenshots/before/)，记录 `MISSING_PRIMARY_SOURCE` 等英文大写枚举裸露、窄列数字折行、右侧大面积空白与 UTC 时间 8 小时偏差。
+2. **首轮重构审查与 9 项细节打磨**：定位并修复 `TimeSemanticsBar` 右侧裁剪、`EventCenter` 状态下拉重复项、搜索通道与候选信源 `UNTESTED` 中文化、`EventDetail` 主张重复角标及 `Ctrl+K` 顶栏按钮文案截断。
+3. **终验深度巡检与 6 项深水区交互收口**：
+   - 将 `/signals` 右栏 6 按钮操作条独立成行，彻底消除 `1280x800` 下信号标题被挤压为窄列的问题；
+   - 修复点击「机会假设抽屉 / 查看机会假设」立即弹出侧滑抽屉（`0ms` 即时响应）；
+   - 在 `index.html` 与 `theme.ts` 补齐挂载首帧 `html.dark` 同步，确保顶栏与侧栏亮暗切换 100% 一致（真 `#0B0F17` 黑曜石深色画布）；
+   - 对齐 `/research/task/:id` 的「有效核实证据」计数与 `quote_verified` 口径，移除裸露的 `(effective_new_info = false)` 开发表达式；
+   - 修复 `/` 新发重要事件的「报道日」展示与 `/collect` 的 `官方接口 · DATACITE` 标签中文化。
+4. **终验截图归档（After — `v0.5.0`）**：共归档 16 张经宿主验证（`BROWSER_HOST_FACTS`）的终验截图于 [evidence/v0.5/screenshots/after/](file:///e:/Work/search/information-workbench/evidence/v0.5/screenshots/after/)（涵盖 `1440x900` 与 `1280x800` 双视口、暖白纸张与深色黑曜石双主题、`Ctrl+K` 命令面板及机会假设定性推演抽屉），全会话 **0 条未捕获 JS 控制台错误、0 条失败 API 请求**。

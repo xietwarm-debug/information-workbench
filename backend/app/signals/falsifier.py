@@ -157,11 +157,17 @@ def verify_signal_counter_evidence(
                 f"WHERE event_id IN ({ph}) AND status IN ('DISPUTED', 'RETRACTED', 'CORRECTED')",
                 tuple(linked_eids),
             ).fetchall()
+            _CLAIM_STATUS_ZH = {
+                "DISPUTED": "争议",
+                "RETRACTED": "已撤回",
+                "CORRECTED": "已更正",
+            }
             for cid, eid, ctext, cstatus in disputed_rows:
                 imp = "FALSIFIES" if cstatus == "RETRACTED" else "WEAKENS"
+                st_zh = _CLAIM_STATUS_ZH.get(str(cstatus).upper(), "争议")
                 new_counter_items.append({
                     "check_type": "DISPUTED_CLAIM",
-                    "title": f"关联事件 {eid} 存在{cstatus}主张",
+                    "title": f"关联事件 {eid} 存在{st_zh}主张",
                     "summary": str(ctext)[:360],
                     "source": f"事件档案 {eid}",
                     "article_id": None,

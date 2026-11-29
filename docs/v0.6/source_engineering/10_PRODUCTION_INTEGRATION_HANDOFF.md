@@ -159,7 +159,7 @@ alembic downgrade 0010
 
 | # | 事项 | 原因 | 建议做法 |
 |---|---|---|---|
-| 1 | 把 `source_drift_events` 从"懒建表"并入 `models.py` + 迁移 `0013` | 目前由 `health_service` 运行时 `CREATE TABLE IF NOT EXISTS`，与项目"迁移统一"的约定不一致 | 复制该 DDL 到 models，写 0013 迁移，删除懒建逻辑 |
+| 1 | ~~把 `source_drift_events` 并入迁移~~ **已解决** | 迁移 `0013_v06_drift_events.py` 已加入（幂等、只在缺表时建，索引 `ix_drift_source_time`/`ix_drift_kind`）。已在真库副本上实测：stamp 0012 → upgrade head 成功，再跑一次 applied 0，数据行数不变（2985 端点/1171 机构/2832 渠道/2571 文章/141 登记源） | 生产升级顺序：备份 → `alembic stamp 0013_v06_drift_events`（老库若已由 create_all 建表）或 `alembic upgrade head`（纯 v0.5 库） |
 | 2 | `events.independence_shadow` 影子对照列未加 | 需事件侧 owner 决策，避免并行撞车 | 加列 + 14 天双口径对照，差异 >5% 阻断发布 |
 | 3 | 生产库历史事件未按新口径重算 | 新口径只影响新事件 | 先影子观察，再一次性重算并记录 |
 | 4 | 25 个 JSON 源的字段映射配置未逐一落地 | 需逐源核对真实字段（`02` §6.2） | 每源写 `adapter.config`，用 `/probe` 验证后置 `verified` |

@@ -52,6 +52,27 @@ async def unhandled(request: Request, exc: Exception):  # noqa: ANN001
                                            "detail": {"path": request.url.path}}})
 
 
+# 本机单用户服务没有账号体系，但"无鉴权 + 可让服务器出网并落库"的写接口会被浏览器里的
+# 任意页面利用（CSRF）：实测 `Origin: evil` + `Content-Type: text/plain` 的
+# `POST /api/v1/registry/import/dry-run` 可以绕过 CORS 预检并写入一行。
+# 这里对**所有非 GET 的 /api/v1 请求**做来源校验：带了 Origin 且不在白名单就拒绝。
+ALLOWED_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173",
+                   "http://localhost:8077", "http://127.0.0.1:8077",
+                   "http://localhost:8099", "http://127.0.0.1:8099"}
+
+
+@app.middleware("http")
+async def _origin_guard(request: Request, call_next):  # noqa: ANN001
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        origin = request.headers.get("origin")
+        if origin and origin not in ALLOWED_ORIGINS:
+            return JSONResponse(status_code=403,
+                                content={"error": {"code": "ORIGIN_NOT_ALLOWED",
+                                                   "message": "跨站来源被拒绝（CSRF 防护）",
+                                                   "detail": {"origin": origin}}})
+    return await call_next(request)
+
+
 for r in (homepage.router, articles.router, sources.router, workspace.router,
           events_api.router, research_api.router, signals_api.router, system.router,
           registry_api.router, registry_health_api.router):

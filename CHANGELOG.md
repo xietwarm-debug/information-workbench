@@ -1,5 +1,47 @@
 # CHANGELOG
 
+## v0.6.0 — 2026-11-29
+
+> 主题：**从"订阅采集"升级为"信息源注册中心"** —— 六层来源身份、程序化来源验证、批量导入与人工复核、
+> 采集适配器栈、健康与漂移监测、按 `next_run_at` 的调度 v2，以及 141 个官方渠道的真实采集基准。
+> 研究与生产同仓分目录：`research/v0.6/source_engineering/`（实验）与 `backend/ frontend/`（生产）。
+
+### 信息源数据工程（研究，12 份报告 + 可运行工具）
+- **来源验证工具箱 `se_v06`（14 模块、50 个离线单测）**：SSRF/robots 合规、受控 HTTP（限速·重试·ETag·体积上限）、
+  格式与编码识别、RSS/Atom/JSON/XML/Sitemap/HTML/PDF 解析、八级日期瀑布、指纹去重、六层身份与 ID 规则、五级探测流水线。
+- **141 个官方渠道实测**（10 领域、12 种接入机制，三轮迭代）：入口可达 133/141、端点可用 105/141、
+  样本可解析 **75/141（53.19%）**；按接入方式 rss 73.17%、atom 75%、json_api 38.30%、html_list 50%。
+- **正文提取横向对比（35 篇冻结语料，含 JS 渲染与 PDF）**：trafilatura 修复后可用率 0.833 / 完整度 0.689 / 精确度 0.929；
+  发现并修复 3 个自身实现缺陷（BOM 识别、限速器重复计时、trafilatura YAML 元数据头污染 29/31 篇）。
+- **来源身份与独立性**：141 源 → 122 发布主体 → 109 机构 → 127 分组；按 primary 角色计 **89 个独立机构**，
+  naive 口径会虚高 **1.58×**（索引库/镜像/多入口）。
+- **调度与容量仿真（本地 loopback，无外网压测）**：200 源现状设计 p95 陈旧度 361 分钟、漏采 11.2%、48 小时内 47 源被永久停用；
+  推荐方案 p95 53–116 分钟、漏采 0.58–2.6%、零永久停用。
+
+### 生产：信源注册中心（后端）
+- 新增迁移 `0011_v06_registry` / `0012_v06_publisher_role` / `0013_v06_drift_events`（12 张新表 + `publishers` 加列），
+  全部幂等，真库副本实测连跑两次第二次 `applied 0`、数据行数不变。
+- `backend/app/registry/`：`identity`（URL 规范化/稳定 ID/独立性/质量六维）、`service`（状态机+审计）、
+  `import_service`（JSON/CSV dry-run→提交，幂等）、`review_service`、`probe_service`（五级探测+三重刹车）、
+  `health_service`（失败连击/退避/熔断/6 类漂移）、`adapters/`（feed/json/sitemap/html/pdf/js_render/api_auth/manual + 降级路径）。
+- `scheduler/registry_runner.py`：per-source `next_run_at` 优先级认领，取代 v0.5 的 `12/tick + sorted(ep_id)`；
+  200 源 20 tick 实测全部认领、饥饿 0。同时修复 v0.5 遗留：`log` 未定义（4 处 NameError 掩盖真因）、`recover_after_restart` 未接入。
+- 新 API 18 个端点（`/api/v1/registry/*`）：列表/详情/治理补丁/探测/批量探测/健康/漂移/独立性/分组/机构/导入/复核/导出。
+  既有 v0.5 API 与数据模型零改动。
+- 测试：`pytest backend/tests -q` → **292 passed**（新增 68 个 v0.6 用例，全本地 loopback，不访问外网）。
+
+### 生产：信源管理页面（前端）
+- 新增 5 个路由：`/sources/registry`、`/sources/registry/:source_id`、`/sources/import`、`/sources/health`、`/sources/review`，
+  全部沿用 v0.5 设计系统（token、原语、表格/筛选范式），未重设计既有页面。
+- 全中文化枚举字典 17 张（issue code / drift kind / role / tier / 领域 / 接入方式 …），`tsc -b` 0 错、
+  `vite build` 通过、浏览器验收 5/5 PASS（真实 141 源数据）。
+
+### 文档
+- `docs/v0.6/source_engineering/00–11`：系统审计、方法学、采集基准、提取对比、身份治理、调度基准、登记表 Schema 与数据、
+  适配器推荐、生产集成交接、已知限制。
+- `docs/v0.6/ANTIGRAVITY_UI_HANDOFF.md`：路由/组件/设计系统/页面流程/截图/已知问题/优化优先级/后端禁区/验收要求。
+- `docs/v0.6/ui_screenshots/`：7 张 1366×900 全页截图。
+
 ## v0.5.0 — 2026-11-29
 
 > 主题：**v0.4.2 可信证据与并发预算核心修复 + 搜索与事件聚类升级 + 全站桌面工作台重设计 + v0.5 去偏置弱信号与机会发现**。

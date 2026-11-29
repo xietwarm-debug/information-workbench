@@ -25,7 +25,7 @@
 
 ## 2. 审计范围与方法
 
-### 2.1 涉及模块与代码规模（逐文件行数，`Get-Content .Count` 统计）
+### 2.1 涉及模块与代码规模（逐文件行数，统计于 **dev/v0.5 基线提交 e3001c6**）
 
 | 分组 | 文件 | 行数 |
 |---|---|---|
@@ -42,6 +42,10 @@
 | 质量层 | `quality/{lang,time_model,numcheck,value,assess_service}.py` | 106 / 99 / 144 / 720 / 257 = **1,326** |
 | **合计** | **42 个文件** | **18,801 行** |
 
+> 口径提醒（审计后补充）：上表统计的是 **v0.5 基线**。v0.6 在同一批文件里追加了代码
+> （`config.py` +19 行、`models.py` +3、`internal/schema.py` +58、`scheduler/runner.py` +52 等），
+> 因此**当前工作树**上同一批 42 个文件为 **19,265 行（+464）**；审计结论本身只针对 v0.5 基线，不受影响。
+
 ### 2.2 审计方式
 
 1. **源码逐行阅读**：上表 42 个文件由三路审计（A1/A2/A3）分工全文通读，不抽样。
@@ -54,7 +58,7 @@
 
 | 指标 | 值 |
 |---|---|
-| `subscriptions` / 启用 | 75 / **71**（collector：rss 64、html 6、api 5） |
+| `subscriptions` / 启用 | 75 / **71**（**启用**部分按端点类型：rss 60、listing 6、api 5；全量 75 条为 rss 64 / listing 6 / api 5） |
 | `endpoint` 总数 | 2,985（`NOT_VERIFIED` 2,908） |
 | `articles` | 2,571（`published_at IS NULL` 361 = **14.0%**；`duplicate_of` 75；`relation_group` 6） |
 | `extraction_status` | ok 1,447 / partial 777 / failed 347 ⇒ **56.28%** |

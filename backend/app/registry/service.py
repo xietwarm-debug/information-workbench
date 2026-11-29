@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import csv
 import io
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any, Iterable
 
 from sqlalchemy import func, or_, select
@@ -131,6 +131,19 @@ def iso_z(dt: datetime | None) -> str | None:
     if dt is None:
         return None
     return (dt.isoformat() + ("" if dt.tzinfo else "Z")) if dt.tzinfo is None else dt.isoformat()
+
+
+def _as_naive(dt: datetime | None) -> datetime | None:
+    """统一成 naive UTC，专门用于"库内 naive 值 vs 代码里 aware 值"的比较。
+
+    典型场景：`source_health.backoff_until` 从 SQLite 读出来是 naive，
+    而 `utcnow()` 在部分调用点返回 aware——直接 `>` 会抛 TypeError（P0 缺陷来源）。
+    """
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt
+    return dt.astimezone(timezone.utc).replace(tzinfo=None)
 
 
 def parse_dt(value: Any) -> datetime | None:
@@ -253,10 +266,12 @@ def quality_from_probe(probe: dict | None, *, authority: float = 0.5, legal: flo
 # ============================================================ 健康
 def health_payload(row: RegistrySource, health: SourceHealth | None,
                    now: datetime | None = None) -> dict:
-    now = now or utcnow()
+    now = _as_naive(now or utcnow())
     h = health
     breaker = (h.breaker_state if h is not None else None) or "closed"
-    backoff_until = h.backoff_until if h is not None else None
+    # 库内 DateTime 是 naive（SQLite 不存时区），而 utcnow() 可能是 aware：
+    # 直接比较会抛 TypeError（实测：一次探测失败后列表页必然 500）。统一转 naive 再比。
+    backoff_until = _as_naive(h.backoff_until if h is not None else None)
     failures = (h.consecutive_failures if h is not None else 0) or 0
     if breaker == "open":
         state = "breaker_open"

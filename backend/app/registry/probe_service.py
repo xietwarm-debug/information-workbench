@@ -159,7 +159,7 @@ def persist_probe(source_id: str, record: dict, issues: list[dict],
             capability_score=record.get("capability_score"),
             capability_class=record.get("capability_class"),
             http_status=record.get("http_status"),
-            final_url=(record.get("final_url") or "")[:1000] or None,
+            final_url=redact_url((record.get("final_url") or ""))[:1000] or None,
             redirect_count=record.get("redirect_count"),
             content_type=(record.get("content_type") or "")[:120] or None,
             observed_format=(record.get("observed_format") or "")[:16] or None,
@@ -237,8 +237,31 @@ def latest_probe(source_id: str) -> dict | None:
 
 
 # ============================================================ 主流程
-def _now(now: datetime | None) -> datetime:
-    return health_service._naive(now) or datetime.now(timezone.utc).replace(tzinfo=None)  # noqa: SLF001
+SENSITIVE_QUERY_KEYS = ("api_key", "apikey", "api-key", "key", "token", "access_token",
+                        "auth", "signature", "sig", "password")
+
+
+def redact_url(url: str) -> str:
+    """把 URL 查询串里的密钥类参数替换成 ***，用于落库与前端展示。
+
+    为什么必须做：`api_auth` 适配器支持 `query_key` 方式传密钥，而探测记录会保存
+    `final_url`——不脱敏就等于把凭据明文写进 `probe_runs`（审计实测可复现）。
+    只脱敏值，保留参数名，便于排查"这个源有没有带 key"。
+    """
+    if not url or "?" not in url:
+        return url or ""
+    base, _, query = url.partition("?")
+    out: list[str] = []
+    for part in query.split("&"):
+        name, sep, _value = part.partition("=")
+        if sep and name.strip().lower() in SENSITIVE_QUERY_KEYS:
+            out.append("%s=***" % name)
+        else:
+            out.append(part)
+    return "%s?%s" % (base, "&".join(out))
+
+
+def _now(now: datetime | None) -> datetime:    return health_service._naive(now) or datetime.now(timezone.utc).replace(tzinfo=None)  # noqa: SLF001
 
 
 def _dedupe_run(source_id: str, *, minutes: int) -> ProbeRun | None:

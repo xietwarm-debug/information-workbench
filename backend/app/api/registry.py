@@ -24,6 +24,7 @@ from fastapi.responses import JSONResponse, Response
 from sqlalchemy import func, select
 from starlette.concurrency import run_in_threadpool
 
+from ..config import settings
 from ..db import session_scope
 from ..models import utcnow
 from ..registry import import_service, review_service, service
@@ -448,10 +449,18 @@ async def import_dry_run(request: Request):
         content = (await request.body()).decode("utf-8-sig", errors="replace")
     if not content:
         return _fail(400, "IMPORT_FORMAT_ERROR", "请求体为空：需要 file 或 content")
+    # 上传体积上限：审计实测 58 MiB 的 JSON 会让 dry-run 常驻 60 MB 行 + RSS +152 MiB、
+    # commit 单事务持锁 42 秒并造成并发写 500。这里在解析前就拒绝，避免"先爆内存再报错"。
+    max_bytes = int(getattr(settings, "registry_import_max_bytes", 8 * 1024 * 1024))
+    if len(content.encode("utf-8")) > max_bytes:
+        return _fail(413, "IMPORT_TOO_LARGE",
+                     "导入内容超过上限（%d MiB）：请拆分文件后分批导入" % (max_bytes // (1024 * 1024)))
     try:
         return await run_in_threadpool(_do_dry_run, content, fmt, mode, filename)
     except service.RegistryError as exc:
         return _fail(exc.status, exc.code, exc.message, exc.detail)
+    except ValueError as exc:                      # 空 id / 非法行导致的兜底
+        return _fail(400, "IMPORT_FORMAT_ERROR", "导入内容无法解析：%s" % str(exc)[:200])
 
 
 def _do_commit(batch_ref: str) -> dict:

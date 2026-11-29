@@ -88,6 +88,8 @@ class Settings:
     registry_breaker_threshold: int = _i("IW_REGISTRY_BREAKER_THRESHOLD", 5)
     registry_backoff_base_minutes: int = _i("IW_REGISTRY_BACKOFF_BASE_MIN", 5)
     registry_backoff_max_minutes: int = _i("IW_REGISTRY_BACKOFF_MAX_MIN", 720)
+    # 导入上传上限：超过即 413，避免大文件把内存与写锁拖垮（审计 P1）
+    registry_import_max_bytes: int = _i("IW_REGISTRY_IMPORT_MAX_BYTES", 8 * 1024 * 1024)
 
     # ---- AI（OpenAI 兼容）
     ai_enabled: bool = _b("IW_AI_ENABLED", False)

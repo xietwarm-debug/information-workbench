@@ -42,7 +42,7 @@
 | `review_queue` | 人工复核队列 | `state ∈ open/resolved` |
 | `status_history` | 状态迁移审计（from/to/by/reason） | 只追加 |
 | `material_links` | 材料级跨源去重（同一公告 HTML+PDF、同一论文多库收录） | `material_id + source_id` 唯一 |
-| `source_drift_events` | 漂移事件（**当前由 `health_service` 懒建表**，建议并入 models 与迁移，见 §7） | 只追加 |
+| `source_drift_events` | 漂移事件（已由迁移 `0013` 正式建表；`health_service` 仍保留幂等兜底） | 只追加 |
 
 `publishers` 表**只加列不改语义**（8 个 `runtime_*` 列）。`Publisher.pub_id = sha1(domain)` 保持原样，
 新分组写在 `organizations.independence_key`。
@@ -162,7 +162,7 @@ alembic downgrade 0010
 | 1 | ~~把 `source_drift_events` 并入迁移~~ **已解决** | 迁移 `0013_v06_drift_events.py` 已加入（幂等、只在缺表时建，索引 `ix_drift_source_time`/`ix_drift_kind`）。已在真库副本上实测：stamp 0012 → upgrade head 成功，再跑一次 applied 0，数据行数不变（2985 端点/1171 机构/2832 渠道/2571 文章/141 登记源） | 生产升级顺序：备份 → `alembic stamp 0013_v06_drift_events`（老库若已由 create_all 建表）或 `alembic upgrade head`（纯 v0.5 库） |
 | 2 | `events.independence_shadow` 影子对照列未加 | 需事件侧 owner 决策，避免并行撞车 | 加列 + 14 天双口径对照，差异 >5% 阻断发布 |
 | 3 | 生产库历史事件未按新口径重算 | 新口径只影响新事件 | 先影子观察，再一次性重算并记录 |
-| 4 | 25 个 JSON 源的字段映射配置未逐一落地 | 需逐源核对真实字段（`02` §6.2） | 每源写 `adapter.config`，用 `/probe` 验证后置 `verified` |
+| 4 | 20 个 JSON 源的字段映射配置未逐一落地 | 需逐源核对真实字段（`02` §6.2） | 每源写 `adapter.config`，用 `/probe` 验证后置 `verified` |
 | 5 | JS 渲染适配器依赖 Playwright，生产 venv 未安装 | 运维决策（体积/内存） | 需要时安装并给 `js_render` 单独并发上限 1 |
 | 6 | PDF 生产抽取后端 | v0.5 依赖 pypdf/pdfminer（环境缺失时 4/4 篇 0 分） | v0.6 适配器已改为 PyMuPDF 优先 + 内置 Flate 兜底 + 能力探测 |
 | 7 | 跨语言重复（`group_reason=translation`）未实测 | 需双语对照样本 | 采集 20 组双语同稿，验证 `source_group_id` 归并 |
@@ -189,3 +189,24 @@ cd ..\..\frontend; & $node node_modules\typescript\bin\tsc -b; & $node node_modu
 # 浏览器验收（需后端在 8099 运行）
 & "E:\Work\search\_work\venvs\v06\Scripts\python.exe" ..\research\v0.6\source_engineering\experiments\ui_acceptance.py
 ```
+
+---
+
+## 9. 独立审计与更正记录（2026-11-29）
+
+| 审计 | 结论 | 报告 | 处置 |
+|---|---|---|---|
+| 证据审计（逐数字复算） | PASS WITH FIXES（24 条：严重 4 / 中等 10 / 轻微 10；**未发现伪造**，165 处路径引用全部可解析） | `research/v0.6/source_engineering/_notes/audit_v06_evidence.md` | 已在本文与 `02`/`03`/`05` 就地更正并在文中标注「审计后更正」；`07` 的生成溯源已从 run1 改为 run3 |
+| 安全与回归审计 | PASS WITH FIXES（1 个 P0 + 7 个 P1 + 6 个 P2） | `research/v0.6/source_engineering/_notes/audit_v06_security.md` | P0 与 5 个 P1 已修复并加回归测试（`backend/tests/test_v06_security_fixes.py`，8 例）；2 项登记为已知风险（见 `11_KNOWN_LIMITATIONS.md` §G） |
+
+**主要更正（证据审计）**：
+
+1. `03` §3.1 分母由 `n=18` 更正为 **HTML 16 / PDF 4 / 渲染 2**（原 18 含 2 篇按自身规则应排除的 JS 门户），
+   并废弃无法复算的"数字保留"旧列；更正后 trafilatura 可用率为 **1.000**（原写 0.944）。
+2. `02` §7 详情口径更正为 **发起 58 / 正文可用 46（79.3%）/ 有日期 39（67.2%）**（原写 49/93.9%/79.6%）。
+3. `02` §8 请求账目更正为 **端点 171 + 详情 70 = 241 次尝试**（原写 238 次且分解错误），
+   下载量 42.6 MB（端点）+ 8.5 MB（详情）= **51.1 MB**（工具计数器 53.3 MB，差异已说明）。
+4. `02` §1.5「声明≠实测」由 9 个更正为 **13 个**；§6.2 的 JSON parse 失败由 25 更正为 **20 个**。
+5. `05` §1.1 状态分布补回遗漏的 **202×1**；"取 P1 为默认"改为"结构对应 P1、容量介于 P1 与 P2 之间"。
+6. `00` §2.1 明确统计基线是 v0.5（18,801 行），当前工作树为 **19,265 行（+464，来自 v0.6 追加）**；
+   §2.3 订阅分布区分「全量 75」与「启用 71」。

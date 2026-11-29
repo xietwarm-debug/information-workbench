@@ -679,10 +679,22 @@ class HttpClient:
             return None, None
         try:
             with self._client() as c:
-                r = c.get(url, timeout=timeout)
-                body = r.content[: 512 * 1024]
+                # 流式读取并在 512KB 处截断：不能先 r.content 再切片，
+                # 否则一个 120MB 的 robots.txt 会先整块进内存（实测 +125MB RSS）。
+                with c.stream("GET", url, timeout=timeout) as r:
+                    chunks: list[bytes] = []
+                    total = 0
+                    for chunk in r.iter_bytes(32 * 1024):
+                        if not chunk:
+                            continue
+                        chunks.append(chunk)
+                        total += len(chunk)
+                        if total >= 512 * 1024:
+                            break
+                    body = b"".join(chunks)[: 512 * 1024]
+                    status = r.status_code
                 self._bump("requests")
-                return r.status_code, body.decode("utf-8", "replace")
+                return status, body.decode("utf-8", "replace")
         except Exception:  # noqa: BLE001
             return None, None
 

@@ -162,15 +162,25 @@ def _with_builtin(data: bytes, max_pages: int) -> PdfResult:
                          reason_code="NOT_A_PDF")
     pages = len(_PAGE_RE.findall(data)) or 1
     parts: list[str] = []
+    # 解压炸弹防护：zlib 输出必须设上限。实测一个 122 KB 的 PDF 可展开到 80 MiB
+    # （686×），在 16 MiB 输入上限下最坏可到 GB 级。这里硬性截断到 8 MiB/流、
+    # 累计 64 MiB 文本预算，超限即停止（并如实标记 truncated）。
+    MAX_STREAM_BYTES = 8 * 1024 * 1024
+    MAX_TOTAL_BYTES = 64 * 1024 * 1024
+    produced = 0
     for raw in _STREAM_RE.findall(data)[: max(1, max_pages) * 8]:
+        if produced >= MAX_TOTAL_BYTES:
+            break
         body = raw
         if body[:2] in (b"x\x9c", b"x\xda", b"x\x01"):
             try:
-                body = zlib.decompress(body)
+                dec = zlib.decompressobj()
+                body = dec.decompress(body, MAX_STREAM_BYTES)
             except zlib.error:
                 continue
         elif b"FlateDecode" in raw[:200]:
             continue
+        produced += len(body)
         if b"BT" not in body and b"Tj" not in body and b"TJ" not in body:
             continue
         for token in _TEXT_OBJ_RE.findall(body):

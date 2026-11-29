@@ -37,6 +37,15 @@ from . import identity, service
 from .models import ImportBatch, ProbeRun, RegistrySource
 
 SCHEMA_VERSION = "v0.6"
+
+# 落进 import_batches.payload 的字段白名单（用于回看与重提交；不存全量原文）
+PAYLOAD_FIELDS = (
+    "source_id", "organization_id", "publisher_id", "channel_id", "source_group_id",
+    "independence_key", "publisher_role", "group_reason", "display_name",
+    "organization_name", "publisher_name", "country", "languages", "domain_category",
+    "endpoint", "endpoint_kind", "access_mode", "status", "evidence",
+)
+PAYLOAD_MAX_RECORDS = 2000
 REQUIRED_SEMANTIC = ("display_name", "organization_name", "publisher_name", "endpoint",
                      "endpoint_kind")
 
@@ -680,7 +689,11 @@ def run_dry_run(session: Session, *, content: str | bytes, fmt: str, mode: str =
         validator_report={"issues": validation["issues"][:500],
                           "duplicates": validation["duplicates"],
                           "identity_conflicts": validation["identity_conflicts"]},
-        payload=records,
+        # 只保留前 PAYLOAD_MAX_RECORDS 条完整记录用于回看/重提交。
+        # 审计实测：不限量时 58 MiB 的导入会让 import_batches 单行 60 MB、RSS +152 MiB，
+        # commit 读回时再把整份 JSON 载入内存；限 2000 条后最坏约 6 MB，且字段完整
+        # （commit 需要 verification/probe/quality 等做二次校验，不能裁剪字段）。
+        payload=records[:PAYLOAD_MAX_RECORDS],
         status="dry_run", started_by=actor, finished_at=utcnow(),
     )
     session.add(batch)

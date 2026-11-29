@@ -1,0 +1,170 @@
+{
+  "https://www.gov.cn": {
+    "robots_url": "https://www.gov.cn/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:40+00:00"
+  },
+  "https://www.miit.gov.cn": {
+    "robots_url": "https://www.miit.gov.cn/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 404,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:42+00:00"
+  },
+  "https://www.stats.gov.cn": {
+    "robots_url": "https://www.stats.gov.cn/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 404,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:44+00:00"
+  },
+  "https://openai.com": {
+    "robots_url": "https://openai.com/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:47+00:00"
+  },
+  "https://deepmind.google": {
+    "robots_url": "https://deepmind.google/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:50+00:00"
+  },
+  "https://blogs.nvidia.com": {
+    "robots_url": "https://blogs.nvidia.com/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:56+00:00"
+  },
+  "https://www.nasa.gov": {
+    "robots_url": "https://www.nasa.gov/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:09:58+00:00"
+  },
+  "https://www.news.cn": {
+    "robots_url": "https://www.news.cn/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:01+00:00"
+  },
+  "https://www.cninfo.com.cn": {
+    "robots_url": "https://www.cninfo.com.cn/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 404,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:03+00:00"
+  },
+  "https://arxiv.org": {
+    "robots_url": "https://arxiv.org/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:06+00:00"
+  },
+  "https://eur-lex.europa.eu": {
+    "robots_url": "https://eur-lex.europa.eu/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 202,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:20+00:00"
+  },
+  "https://developer.apple.com": {
+    "robots_url": "https://developer.apple.com/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:28+00:00"
+  },
+  "https://data.europa.eu": {
+    "robots_url": "https://data.europa.eu/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:31+00:00"
+  },
+  "https://www3.nhk.or.jp": {
+    "robots_url": "https://www3.nhk.or.jp/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:10:34+00:00"
+  },
+  "https://science.nasa.gov": {
+    "robots_url": "https://science.nasa.gov/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:12:12+00:00"
+  },
+  "https://www.govinfo.gov": {
+    "robots_url": "https://www.govinfo.gov/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:12:18+00:00"
+  },
+  "https://www.irs.gov": {
+    "robots_url": "https://www.irs.gov/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:12:29+00:00"
+  },
+  "https://news.web.nhk": {
+    "robots_url": "https://news.web.nhk/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:12:33+00:00"
+  },
+  "https://www.gouvernement.fr": {
+    "robots_url": "https://www.gouvernement.fr/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:12:38+00:00"
+  },
+  "https://www.bundesregierung.de": {
+    "robots_url": "https://www.bundesregierung.de/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 200,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:12:41+00:00"
+  },
+  "https://french.news.cn": {
+    "robots_url": "https://french.news.cn/robots.txt",
+    "status": "allowed",
+    "robots_status_code": 404,
+    "crawl_delay": null,
+    "note": null,
+    "checked_at": "2026-11-29T09:14:33+00:00"
+  }
+}

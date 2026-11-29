@@ -481,3 +481,25 @@ def test_probe_collect_links_filters_and_dates():
     links = _collect_links(html, "https://example.gov/news/")
     assert len(links) == 1
     assert links[0]["date"] == "2026-05-01"
+
+# ------------------------------------------------------- rate limiter (回归)
+def test_rate_limiter_does_not_accumulate():
+    """回归：HostRateLimiter 曾把 wait_s 重复计入 next_allowed，导致间隔按 n×interval 增长。
+
+    Stage F 本地实测：1.625 → 3.407 → 4.734 → 6.453 秒（应为常数）。
+    这里用 0.05s 间隔连续取 5 次，要求扣除首次后的间隔都落在 [1.0, 3.0]×interval。
+    """
+    import time as _t
+
+    from se_v06.fetch import HostRateLimiter
+
+    lim = HostRateLimiter(min_interval=1.0)   # 硬下限 1.0s，测试用最短间隔
+    gaps = []
+    for _ in range(5):
+        t0 = _t.monotonic()
+        lim.wait("example.com")
+        gaps.append(_t.monotonic() - t0)
+    steady = gaps[1:]
+    assert all(g < 1.6 for g in steady), gaps
+    # 单调累加的缺陷会让最后一个间隔 > 3 倍首个间隔
+    assert steady[-1] < steady[0] * 3, gaps

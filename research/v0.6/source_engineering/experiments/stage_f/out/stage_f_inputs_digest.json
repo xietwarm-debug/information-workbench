@@ -1,0 +1,112 @@
+{
+  "schema": "se_v06.stage_f.inputs_digest/1",
+  "generated_at": "2026-11-29T17:54:48+0800",
+  "bench": {
+    "path": "research/v0.6/source_engineering/records/bench_run1.jsonl",
+    "sha256": "b2119195c5ea69923c2163887b58def1e5f55a8386760a6470289f123d159bb4",
+    "records": 141,
+    "attempted": 136,
+    "ok": 102,
+    "not_attempted_robots_or_manual": 5,
+    "status_counts": {
+      "200": 101,
+      "202": 1,
+      "401": 1,
+      "403": 14,
+      "404": 11,
+      "406": 1,
+      "412": 4,
+      "429": 1,
+      "500": 1,
+      "999": 1,
+      "None": 5
+    },
+    "hard_fail_4xx_or_other": 33,
+    "flaky_429_or_5xx": 2,
+    "latency_ms": {
+      "n": 102,
+      "min": 61,
+      "p50": 453.0,
+      "p95": 2750,
+      "max": 6969,
+      "mean": 864.3
+    },
+    "bytes_received": {
+      "n": 102,
+      "min": 0,
+      "p50": 33073.5,
+      "p95": 1485329,
+      "max": 8388608,
+      "mean": 366473.0
+    },
+    "etag_present": 40,
+    "etag_share_of_ok": 0.3922,
+    "last_modified_present": 37,
+    "last_modified_share_of_ok": 0.3627,
+    "etag_or_last_modified_share_of_ok": 0.5098,
+    "with_redirect_chain": 17,
+    "redirect_hops_max": 4,
+    "parsed_records": 29,
+    "items_per_parsed_feed": {
+      "n": 29,
+      "p50": 10,
+      "p95": 10
+    },
+    "date_coverage_p50": 1.0,
+    "endpoint_kind_expected": {
+      "rss": 42,
+      "html_list": 33,
+      "json_api": 47,
+      "xml_api": 1,
+      "atom": 4,
+      "pdf_doc": 2,
+      "calendar": 2,
+      "sitemap": 1,
+      "js_render": 4,
+      "email": 2,
+      "manual_only": 3
+    },
+    "domain_category": {
+      "ai_compute": 17,
+      "research": 29,
+      "macro_econ": 18,
+      "social_pop": 6,
+      "gov_policy": 19,
+      "health": 12,
+      "engineering": 8,
+      "energy_env": 14,
+      "listed_filings": 10,
+      "jobs_demand": 8
+    }
+  },
+  "candidates": {
+    "path": "research/v0.6/source_engineering/sources/candidates_v06.json",
+    "records": 141,
+    "endpoint_kind": {
+      "rss": 41,
+      "html_list": 34,
+      "json_api": 47,
+      "atom": 4,
+      "xml_api": 1,
+      "pdf_doc": 2,
+      "calendar": 2,
+      "sitemap": 1,
+      "js_render": 4,
+      "email": 2,
+      "manual_only": 3
+    },
+    "domain_category": {
+      "ai_compute": 17,
+      "research": 29,
+      "engineering": 8,
+      "macro_econ": 18,
+      "social_pop": 6,
+      "gov_policy": 19,
+      "health": 12,
+      "energy_env": 14,
+      "listed_filings": 10,
+      "jobs_demand": 8
+    },
+    "note": "registry 里没有 filings / job board 两个类别 → 报告 §3 明确标注这两类建议无实测更新信号支撑"
+  }
+}

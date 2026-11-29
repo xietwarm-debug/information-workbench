@@ -140,9 +140,11 @@ class World:
 
     # ------------------------------------------------------------- 请求日志
     def log(self, rec: dict) -> None:
-        if self._log_fh is None:
-            return
         with self.lock:
+            if self._log_fh is None:
+                if not self.log_path:
+                    return
+                self._log_fh = open(self.log_path, "a", encoding="utf-8")
             self._log_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             self._log_fh.flush()
 
@@ -382,17 +384,18 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         # ---- 4) 正常/漂移内容
+        # 内容锚点：版本推进边界。同一 revision 内内容逐字节稳定 -> ETag 稳定 -> 304 可用。
+        anchor = self.world.started + revision * max(1.0, spec.refresh_s)
         malformed = spec.mode == "truncated" or spec.mode == "garbage" or (frng.random() < spec.p_malformed)
         if mode == "shape_html":
-            body = build_html(spec, revision, now)
+            body = build_html(spec, revision, anchor)
             ctype = "text/html; charset=utf-8"
         else:
             eff = spec
             if malformed and mode == "ok":
                 eff = SourceSpec(**{**spec.__dict__, "mode": "truncated"})
-            body, lm_epoch = build_feed(eff, revision, now=now)
+            body, lm_epoch = build_feed(eff, revision, now=anchor)
             ctype = "application/rss+xml; charset=utf-8"
-            body = body  # noqa: PLW0127
         last_mod_epoch = int(now - ((now - self.world.started) % max(1.0, spec.refresh_s)))
         etag = '"%s"' % hashlib.sha1(body).hexdigest()[:20]
         hdr = {"Content-Type": ctype,
@@ -489,6 +492,21 @@ class Handler(BaseHTTPRequestHandler):
 
 
 # ---------------------------------------------------------------- 集群封装
+class _FastHTTPD(ThreadingHTTPServer):
+    """跳过 HTTPServer.server_bind() 里的 socket.getfqdn() 反向解析。
+
+    多 loopback 主机（500 个 127.0.0.x）时，getfqdn 每个地址都会做一次反查等待，
+    实测会让 start() 卡几分钟 —— 这是我们自己造服务器时的坑，不是被测系统的问题。
+    """
+
+    def server_bind(self) -> None:  # noqa: D102
+        import socketserver
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = str(host)
+        self.server_port = int(port)
+
+
 def loopback_host(i: int) -> str:
     """第 i 个 loopback 主机（0 基）：127.0.0.1 .. 127.0.0.250, 127.0.1.1 .. 。"""
     if i < 250:
@@ -523,7 +541,7 @@ class LocalServerCluster:
             class _H(Handler):
                 host_key = host  # type: ignore[misc]
 
-            srv = ThreadingHTTPServer((host, self.port), _H, bind_and_activate=False)
+            srv = _FastHTTPD((host, self.port), _H, bind_and_activate=False)
             srv.daemon_threads = True
             srv.allow_reuse_address = True
             try:
@@ -539,7 +557,10 @@ class LocalServerCluster:
             self.hosts.append(host)
             if self.port == 0:
                 self.port = srv.server_address[1]
-            t = threading.Thread(target=srv.serve_forever, name="srv-%s" % host, daemon=True)
+            # poll_interval 调小：stop() 里 shutdown() 是逐个等待服务线程退出，
+            # 500 个主机时默认 0.5s 轮询会让关闭变成几分钟。
+            t = threading.Thread(target=srv.serve_forever, name="srv-%s" % host,
+                                 kwargs={"poll_interval": 0.02}, daemon=True)
             t.start()
             self.threads.append(t)
         return self

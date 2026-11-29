@@ -39,14 +39,19 @@ class HostRateLimiter:
         self._next_allowed: dict[str, float] = {}
 
     def wait(self, host: str) -> float:
-        """阻塞到该主机允许发请求，返回实际等待秒数。"""
+        """阻塞到该主机允许发请求，返回实际等待秒数。
+
+        记录下一次允许时刻时**不能**再加 wait_s：wait_s = next_allowed - now，
+        若写成 max(next_allowed, now) + wait_s + interval，会把等待时间重复计一次，
+        导致同主机间隔按 n×interval 增长（Stage F 本地实测 1.625→3.407→4.734 s）。
+        """
         with self._lock:
             now = time.monotonic()
             nxt = self._next_allowed.get(host, 0.0)
             wait_s = max(0.0, nxt - now)
             # 抖动 ±15%，避免多进程同时刻对齐
             jitter = wait_s * random.uniform(0.0, 0.15) if wait_s > 0 else 0.0
-            self._next_allowed[host] = max(nxt, now) + wait_s + self.min_interval + jitter
+            self._next_allowed[host] = max(nxt, now) + self.min_interval + jitter
         if wait_s > 0:
             time.sleep(wait_s + jitter)
         return wait_s + jitter

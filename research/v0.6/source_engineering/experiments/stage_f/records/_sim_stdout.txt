@@ -1,0 +1,21 @@
+﻿[scale=  50 P0] req/day=     178 bytes/day=  48529851 util=  0.0% p95stale=  354.1min starve=  0 missed=0.100
+[scale=  50 P1] req/day=     622 bytes/day= 149966599 util=  0.1% p95stale=   98.7min starve=  0 missed=0.033
+[scale=  50 P2] req/day=    1375 bytes/day= 269138486 util=  0.1% p95stale=   65.0min starve=  0 missed=0.033
+[scale=  50 P0-60min] req/day=     786 p95stale=   65.0min starve=  0 missed=0.033
+[scale= 100 P0] req/day=     366 bytes/day=  70428264 util=  0.1% p95stale=  361.3min starve=  0 missed=0.086
+[scale= 100 P1] req/day=    1266 bytes/day= 180591409 util=  0.1% p95stale=  117.7min starve=  0 missed=0.022
+[scale= 100 P2] req/day=    2898 bytes/day= 306413968 util=  0.2% p95stale=   64.4min starve=  0 missed=0.006
+[scale= 100 P0-60min] req/day=    1716 p95stale=   62.3min starve=  0 missed=0.031
+[scale= 200 P0] req/day=     730 bytes/day= 131886496 util=  0.2% p95stale=  361.4min starve=  0 missed=0.112
+[scale= 200 P1] req/day=    2491 bytes/day= 333168678 util=  0.3% p95stale=  115.5min starve=  0 missed=0.026
+[scale= 200 P2] req/day=    5448 bytes/day= 615183971 util=  0.3% p95stale=   52.8min starve=  0 missed=0.006
+[scale= 200 P0-60min] req/day=    3378 p95stale=   62.7min starve=  0 missed=0.009
+[scale= 500 P0] req/day=    1788 bytes/day= 311135606 util=  0.5% p95stale=  354.6min starve=  0 missed=0.088
+[scale= 500 P1] req/day=    6263 bytes/day= 818010068 util=  0.8% p95stale=  116.0min starve=  0 missed=0.015
+[scale= 500 P2] req/day=   12408 bytes/day=1388279860 util=  0.8% p95stale=   86.2min starve=  0 missed=0.021
+[scale= 500 P0-60min] req/day=    3456 p95stale=  458.5min starve=273 missed=0.357
+
+wrote:
+  E:\Work\search\information-workbench\research\v0.6\source_engineering\experiments\stage_f\out\stage_f_results.json
+  E:\Work\search\information-workbench\research\v0.6\source_engineering\experiments\stage_f\out\stage_f_results.csv
+  E:\Work\search\information-workbench\research\v0.6\source_engineering\experiments\stage_f\out\publish_cadence_evidence.json

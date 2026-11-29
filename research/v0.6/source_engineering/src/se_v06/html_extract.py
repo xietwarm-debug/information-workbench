@@ -108,10 +108,14 @@ def extract_trafilatura(html: str, url: str = "") -> ExtractionResult:
     try:
         cfg = use_config()
         cfg.set("DEFAULT", "EXTRACTION_TIMEOUT", "0")
+        # 注意：with_metadata 必须为 False。trafilatura 2.x 在 output_format="txt" 且
+        # with_metadata=True 时会把 title/url/hostname/... 以 YAML 头写进 txt 正文，
+        # 污染正文长度与首段内容（Stage D 实测 29/31 篇受影响）。
+        # 元数据另走 extract_metadata，二者互不干扰。
         raw = trafilatura.extract(
             html, url=url or None, output_format="txt", include_comments=False,
             include_tables=True, favor_recall=True, config=cfg,
-            with_metadata=True,
+            with_metadata=False,
         )
         text = _clean(raw or "")
         m: dict = _text_metrics(text)

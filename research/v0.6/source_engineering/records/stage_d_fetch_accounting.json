@@ -1,0 +1,76 @@
+{
+  "document_requests": 39,
+  "documents_with_bytes": 35,
+  "robots_probes": 21,
+  "hosts_contacted": 20,
+  "host_list": [
+    "arxiv.org",
+    "blogs.nvidia.com",
+    "data.europa.eu",
+    "deepmind.google",
+    "developer.apple.com",
+    "eur-lex.europa.eu",
+    "french.news.cn",
+    "news.web.nhk",
+    "openai.com",
+    "science.nasa.gov",
+    "www.bundesregierung.de",
+    "www.cninfo.com.cn",
+    "www.gov.cn",
+    "www.govinfo.gov",
+    "www.info.gouv.fr",
+    "www.irs.gov",
+    "www.miit.gov.cn",
+    "www.nasa.gov",
+    "www.news.cn",
+    "www.stats.gov.cn"
+  ],
+  "total_external_requests": 60,
+  "failed_attempts": [
+    [
+      "s6-eurlex-en-pdf-gdpr",
+      202,
+      "None: "
+    ],
+    [
+      "s8-eurlex-de-pdf-gdpr",
+      202,
+      "None: "
+    ],
+    [
+      "s8-eurlex-fr-pdf-gdpr",
+      202,
+      "None: "
+    ],
+    [
+      "s9-gov-404",
+      200,
+      "None: "
+    ]
+  ],
+  "rate_limit": "se_v06.fetch.HostRateLimiter(min_interval=2.0) — 同一 host 两次请求间隔 >=2s",
+  "robots_status": {
+    "https://www.gov.cn": "allowed",
+    "https://www.miit.gov.cn": "allowed",
+    "https://www.stats.gov.cn": "allowed",
+    "https://openai.com": "allowed",
+    "https://deepmind.google": "allowed",
+    "https://blogs.nvidia.com": "allowed",
+    "https://www.nasa.gov": "allowed",
+    "https://www.news.cn": "allowed",
+    "https://www.cninfo.com.cn": "allowed",
+    "https://arxiv.org": "allowed",
+    "https://eur-lex.europa.eu": "allowed",
+    "https://developer.apple.com": "allowed",
+    "https://data.europa.eu": "allowed",
+    "https://www3.nhk.or.jp": "allowed",
+    "https://science.nasa.gov": "allowed",
+    "https://www.govinfo.gov": "allowed",
+    "https://www.irs.gov": "allowed",
+    "https://news.web.nhk": "allowed",
+    "https://www.gouvernement.fr": "allowed",
+    "https://www.bundesregierung.de": "allowed",
+    "https://french.news.cn": "allowed"
+  },
+  "note": "任务书限值：每 host 每 2 秒最多 1 次（已由 HostRateLimiter 强制）+ 语料构建外部抓取 <=40 次。本实验 document_requests 已用满 40 次；robots.txt 探测单独计数（每 host 一次、同样受限速器约束、结果缓存复用）。"
+}

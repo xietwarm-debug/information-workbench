@@ -218,6 +218,7 @@ class Article(Base):
     # ---- v0.4.1：搜索→文章→证据链路状态
     search_result_id: Mapped[str | None] = mapped_column(String(32), index=True)
     published_at_source: Mapped[str | None] = mapped_column(String(24))
+    published_precision: Mapped[str | None] = mapped_column(String(16), default="UNKNOWN")
     published_at_note: Mapped[str | None] = mapped_column(String(200))
     acquisition_pipeline_state: Mapped[str | None] = mapped_column(String(24))
     pipeline_state_note: Mapped[str | None] = mapped_column(String(300))

@@ -1,18 +1,141 @@
 """articles.py —— 信息流 / 详情 / 搜索 / 仪表盘"""
 from __future__ import annotations
 
+import re
+import sqlite3
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Query
 from sqlalchemy import func, or_, select
 
-from ..db import session_scope
+from ..db import raw_connect, session_scope
 from ..models import (Article, ArticleAnalysis, Channel, Publisher, Subscription,
                       UserArticleState)
-from ..internal.schema import fts_search
+from ..search import fts_service
 from .common import ApiError, Page, article_card, iso
 
 router = APIRouter(tags=["articles"])
+
+
+def _search_article_ids(q: str, limit: int = 500) -> tuple[list[int], str]:
+    """支持 2 字中文词（如“欧盟”“芯片”“算力”）、英文与多词 AND 的全文检索"""
+    raw_terms = [t.strip() for t in re.split(r"[\s\u3000]+", (q or "").strip()) if t.strip()][:8]
+    if not raw_terms:
+        return [], "EMPTY"
+
+    # 若主表与 FTS 行数不一致（例如直接经 ORM 写入的新记录），增量补齐 FTS
+    con = raw_connect()
+    try:
+        a_cnt = con.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
+        f_cnt = con.execute("SELECT COUNT(*) FROM articles_fts").fetchone()[0]
+    except sqlite3.Error:
+        a_cnt, f_cnt = 0, 0
+    finally:
+        con.close()
+    if a_cnt != f_cnt:
+        try:
+            fts_service.sync_pending(limit=max(500, abs(a_cnt - f_cnt)))
+        except Exception:  # noqa: BLE001
+            pass
+
+    long_terms = [t for t in raw_terms if len(t) >= 3 and '"' not in t]
+    short_terms = [t for t in raw_terms if t not in long_terms]
+
+    ids: list[int] = []
+    seen: set[int] = set()
+    modes: list[str] = []
+
+    con = raw_connect()
+    try:
+        # 1) 优先走 articles_fts：≥3 字符词用 trigram MATCH，<3 字符短词在同一查询叠加全列 LIKE AND
+        if long_terms:
+            fts_expr = " AND ".join('"%s"' % t.replace('"', " ") for t in long_terms)
+            where_parts = ["articles_fts MATCH ?"]
+            params: list = [fts_expr]
+            for st in short_terms:
+                pat = "%%%s%%" % st
+                where_parts.append(
+                    "(title LIKE ? OR title_zh LIKE ? OR summary LIKE ? OR content LIKE ?)"
+                )
+                params.extend([pat, pat, pat, pat])
+            params.append(int(limit))
+            try:
+                rows = con.execute(
+                    "SELECT article_id FROM articles_fts WHERE "
+                    + " AND ".join(where_parts)
+                    + " ORDER BY bm25(articles_fts) LIMIT ?",
+                    params,
+                ).fetchall()
+                for r in rows:
+                    aid = int(r[0])
+                    if aid not in seen:
+                        seen.add(aid)
+                        ids.append(aid)
+                modes.append("FTS5(trigram)" if not short_terms else "FTS5(trigram)+LIKE")
+            except sqlite3.OperationalError:
+                pass
+
+        # 2) 纯短词（如 2 字中文“欧盟”或“欧盟 芯片”）或 FTS 语法回退：在 articles_fts 全列做多词 AND LIKE
+        if not long_terms or (not ids and short_terms):
+            where_parts = []
+            params = []
+            for term in raw_terms:
+                pat = "%%%s%%" % term
+                where_parts.append(
+                    "(title LIKE ? OR title_zh LIKE ? OR summary LIKE ? OR content LIKE ?)"
+                )
+                params.extend([pat, pat, pat, pat])
+            first_pat = "%%%s%%" % raw_terms[0]
+            params.extend([first_pat, first_pat, first_pat, int(limit)])
+            try:
+                rows = con.execute(
+                    "SELECT article_id FROM articles_fts WHERE "
+                    + " AND ".join(where_parts)
+                    + " ORDER BY CASE WHEN title_zh LIKE ? OR title LIKE ? THEN 0 "
+                    + "WHEN summary LIKE ? THEN 1 ELSE 2 END LIMIT ?",
+                    params,
+                ).fetchall()
+                for r in rows:
+                    aid = int(r[0])
+                    if aid not in seen:
+                        seen.add(aid)
+                        ids.append(aid)
+                if "LIKE" not in "+".join(modes):
+                    modes.append("FTS_LIKE(AND)")
+            except sqlite3.Error:
+                pass
+
+        # 3) 兜底查询 articles 主表（覆盖 >20000 字符正文尾部或尚未同步进 FTS 的记录）
+        if len(ids) < limit:
+            where_parts = []
+            params = []
+            for term in raw_terms:
+                pat = "%%%s%%" % term
+                where_parts.append(
+                    "(COALESCE(original_title,'') LIKE ? OR COALESCE(title_zh,'') LIKE ? "
+                    "OR COALESCE(summary_zh,'') LIKE ? OR COALESCE(clean_content,'') LIKE ?)"
+                )
+                params.extend([pat, pat, pat, pat])
+            params.append(int(limit - len(ids)))
+            rows = con.execute(
+                "SELECT article_id FROM articles WHERE "
+                + " AND ".join(where_parts)
+                + " ORDER BY collected_at DESC LIMIT ?",
+                params,
+            ).fetchall()
+            added_fallback = False
+            for r in rows:
+                aid = int(r[0])
+                if aid not in seen:
+                    seen.add(aid)
+                    ids.append(aid)
+                    added_fallback = True
+            if added_fallback:
+                modes.append("ARTICLES_LIKE")
+    finally:
+        con.close()
+
+    return ids[:limit], ("+".join(modes) if modes else "NONE")
 
 # 支持的排序：时间 / 全局重要性 / 采集时间（用户关注优先通过主题页实现）
 
@@ -87,7 +210,7 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
                   time_state: str | None = None, include_backfill: bool = True):
     with session_scope() as s:
         if q:
-            ids = [aid for aid, _sc in fts_search(q, limit=500)]
+            ids, _mode = _search_article_ids(q, limit=500)
             if not ids:
                 return Page([], 0, page, size).as_dict()
             base = _base_query().where(Article.article_id.in_(ids))
@@ -242,20 +365,7 @@ def get_article(article_id: int):
 @router.get("/search")
 def search(q: str = Query(..., min_length=1), limit: int = Query(30, ge=1, le=100),
            domain: str | None = None, tier: str | None = None):
-    hits = fts_search(q, limit=limit * 3)
-    ids = [h[0] for h in hits]
-    method = "FTS5(trigram)"
-    if not ids:
-        # 回退：直接对 articles 表做 LIKE（覆盖未被 FTS 索引到的记录，
-        # 例如通过其他途径写入的历史数据）
-        with session_scope() as s:
-            like = "%%%s%%" % q
-            rows = s.execute(select(Article.article_id).where(
-                or_(Article.original_title.like(like), Article.title_zh.like(like),
-                    Article.summary_zh.like(like), Article.clean_content.like(like))
-            ).order_by(Article.collected_at.desc()).limit(limit * 3)).all()
-        ids = [r[0] for r in rows]
-        method = "LIKE 回退（FTS 未命中）"
+    ids, method = _search_article_ids(q, limit=limit * 3)
     if not ids:
         return {"query": q, "total": 0, "items": [], "method": method}
     with session_scope() as s:

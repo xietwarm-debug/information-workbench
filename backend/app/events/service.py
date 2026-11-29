@@ -1,31 +1,49 @@
 """
-events/service.py —— 事件管理服务层（列表/详情/合并/拆分/人工修正/关注/未读变化）
+events/service.py —— 事件管理服务层（v0.4.2：四维证据计数 + 近期进展严禁混入无日期/历史补采）
 
 人工干预优先于自动结果（§10）：任何被用户确认过的修改都会写 `locked_by_user`，
 自动重聚类不得覆盖；所有合并/拆分写 `event_history`，支持撤销。
 """
 from __future__ import annotations
 
-import json
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import select
 
 from ..db import session_scope
 from ..event_models import (Event, EventArticle, EventClaim, EventHistory, EventRelation,
                             EventUpdate, EventWatch, UserEventState)
 from ..models import Article
 from . import dossier as dossier_mod
-from .cluster import refresh_lifecycle, recompute_event_stats
+from . import source_identity as si
+from .cluster import recompute_event_stats
 
 EVENT_LIST_SORTS = {
     "importance": "COALESCE(e.global_importance,0) DESC",
-    "recent_change": "COALESCE(e.last_material_update_at, e.last_updated_at, e.created_at) DESC",
+    "recent_change": (
+        "CASE WHEN e.last_material_update_at IS NOT NULL THEN 0 "
+        "WHEN e.first_reported_at IS NOT NULL THEN 1 ELSE 2 END ASC, "
+        "COALESCE(e.last_material_update_at, e.first_reported_at, e.occurred_at, e.created_at) DESC"
+    ),
     "personal": "COALESCE(e.personal_relevance, e.global_importance, 0) DESC",
     "time": "COALESCE(e.occurred_at, e.first_reported_at, e.created_at) DESC",
     "updated": "COALESCE(e.updated_at, e.created_at) DESC",
-    "evidence": "COALESCE(e.independent_source_count,0) DESC, COALESCE(e.article_count,0) DESC",
+    "evidence": (
+        "COALESCE(e.verified_evidence_count,0) DESC, "
+        "COALESCE(e.independent_source_count,0) DESC, "
+        "COALESCE(e.article_count,0) DESC"
+    ),
 }
+
+_HAS_DATED_NON_BACKFILL_ARTICLE_SQL = """
+EXISTS (
+    SELECT 1 FROM event_articles ea
+    JOIN articles a ON a.article_id = ea.article_id
+    WHERE ea.event_id = e.event_id
+      AND a.published_at IS NOT NULL
+      AND COALESCE(a.time_state, '') NOT IN ('BACKFILL', 'UNKNOWN_DATE')
+)
+"""
 
 
 def _now() -> datetime:
@@ -56,8 +74,11 @@ def list_events(*, domain: str | None = None, event_type: str | None = None,
         where.append("COALESCE(e.global_importance,0) >= ?")
         params.append(float(importance_min))
     if since_days:
-        where.append("COALESCE(e.last_material_update_at, e.last_updated_at, e.created_at) >= ?")
-        params.append((_now() - timedelta(days=int(since_days))).isoformat(sep=" "))
+        # 绝不用 e.created_at 冒充近期变化，且排除仅由 UNKNOWN_DATE / BACKFILL 文章组成的历史/无日期事件
+        cutoff = (_now() - timedelta(days=int(since_days))).isoformat(sep=" ")
+        where.append("COALESCE(e.last_material_update_at, e.first_reported_at, e.occurred_at) >= ?")
+        params.append(cutoff)
+        where.append(_HAS_DATED_NON_BACKFILL_ARTICLE_SQL)
     if min_sources:
         where.append("COALESCE(e.independent_source_count,0) >= ?")
         params.append(int(min_sources))
@@ -77,34 +98,56 @@ def list_events(*, domain: str | None = None, event_type: str | None = None,
     try:
         rows = con.execute(sql, params).fetchall()
         total = con.execute(count_sql, params).fetchone()[0]
-        items = []
-        for r in rows:
-            d = dict(r)
+        raw_items = [dict(r) for r in rows]
+        ues_map = {}
+        for d in raw_items:
             ues = con.execute("SELECT starred, following, read_at FROM user_event_state "
                               "WHERE event_id = ?", (d["event_id"],)).fetchone()
-            items.append({
-                "event_id": d["event_id"], "title_zh": d["title_zh"],
-                "summary": d["summary"], "event_type": d["event_type"],
-                "event_status": d["event_status"], "primary_domain": d["primary_domain"],
-                "significance_level": d["significance_level"],
-                "global_importance": d["global_importance"],
-                "personal_relevance": d["personal_relevance"],
-                "occurred_at": d["occurred_at"], "occurred_precision": d["occurred_precision"],
-                "first_reported_at": d["first_reported_at"],
-                "last_updated_at": d["last_updated_at"],
-                "last_material_update_at": d["last_material_update_at"],
-                "article_count": d["article_count"],
-                "independent_source_count": d["independent_source_count"],
-                "update_count": d["update_count"],
-                "material_update_count": d["material_update_count"],
-                "claim_count": d["claim_count"], "review_status": d["review_status"],
-                "following": bool(ues[1]) if ues else False,
-                "starred": bool(ues[0]) if ues else False,
-            })
-        return {"items": items, "total": total, "limit": limit, "offset": offset,
-                "sort": sort}
+            ues_map[d["event_id"]] = ues
     finally:
         con.close()
+
+    items = []
+    for d in raw_items:
+        eid = d["event_id"]
+        art_cnt = int(d.get("article_count") or 0)
+        pm_cnt = int(d.get("primary_material_count") or 0)
+        ind_cnt = int(d.get("independent_source_count") or 0)
+        ver_cnt = int(d.get("verified_evidence_count") or 0)
+        if art_cnt > 0 and pm_cnt == 0:
+            c4 = si.compute_event_counts(eid, persist=True)
+            art_cnt = c4["article_count"]
+            pm_cnt = c4["primary_material_count"]
+            ind_cnt = c4["independent_source_count"]
+            ver_cnt = c4["verified_evidence_count"]
+        ues = ues_map.get(eid)
+        items.append({
+            "event_id": eid,
+            "title_zh": d["title_zh"],
+            "summary": d["summary"],
+            "event_type": d["event_type"],
+            "event_status": d["event_status"],
+            "primary_domain": d["primary_domain"],
+            "significance_level": d["significance_level"],
+            "global_importance": d["global_importance"],
+            "personal_relevance": d["personal_relevance"],
+            "occurred_at": d["occurred_at"],
+            "occurred_precision": d["occurred_precision"],
+            "first_reported_at": d["first_reported_at"],
+            "last_updated_at": d["last_updated_at"],
+            "last_material_update_at": d["last_material_update_at"],
+            "article_count": art_cnt,
+            "primary_material_count": pm_cnt,
+            "independent_source_count": ind_cnt,
+            "verified_evidence_count": ver_cnt,
+            "update_count": d["update_count"],
+            "material_update_count": d["material_update_count"],
+            "claim_count": d["claim_count"],
+            "review_status": d["review_status"],
+            "following": bool(ues[1]) if ues else False,
+            "starred": bool(ues[0]) if ues else False,
+        })
+    return {"items": items, "total": total, "limit": limit, "offset": offset, "sort": sort}
 
 
 def get_event(event_id: str, *, mark_read: bool = False) -> dict | None:
@@ -194,8 +237,10 @@ def merge_events(source_ids: list[str], target_id: str, reason: str = "用户手
                                reason=reason[:280], actor="user"))
         target.locked_by_user = True
         target.updated_at = _now()
-    stats = recompute_event_stats(target_id)
-    return {"ok": True, "moved": moved, "target": stats}
+    stats_out = recompute_event_stats(target_id)
+    c4 = si.compute_event_counts(target_id, persist=True)
+    stats_out.update(c4)
+    return {"ok": True, "moved": moved, "target": stats_out}
 
 
 def split_event(event_id: str, article_ids: list[int], *, new_title: str | None = None,
@@ -252,6 +297,8 @@ def split_event(event_id: str, article_ids: list[int], *, new_title: str | None 
                             reason="由用户从原事件拆分而来", created_at=_now()))
     recompute_event_stats(event_id)
     recompute_event_stats(new_id)
+    si.compute_event_counts(event_id, persist=True)
+    si.compute_event_counts(new_id, persist=True)
     return {"ok": True, "new_event_id": new_id, "moved": moved}
 
 
@@ -269,6 +316,7 @@ def remove_article(event_id: str, article_id: int, reason: str = "用户移除�
         s.add(EventHistory(event_id=event_id, field="remove_article", old_value=str(article_id),
                            new_value=None, reason=reason[:280], actor="user"))
     recompute_event_stats(event_id)
+    si.compute_event_counts(event_id, persist=True)
     return {"ok": True, "event": get_event(event_id)}
 
 
@@ -284,8 +332,8 @@ def add_article(event_id: str, article_id: int, reason: str = "用户补充遗�
                                                       EventArticle.article_id == article_id)
                            ).scalars().first()
         if exists:
+            si.compute_event_counts(event_id, persist=True, session=s)
             return {"ok": True, "already": True}
-        # 从其他事件移出（一篇文章允许多事件，但人工操作视为纠正）
         other = s.execute(select(EventArticle).where(
             EventArticle.article_id == article_id)).scalars().all()
         for o in other:
@@ -300,11 +348,13 @@ def add_article(event_id: str, article_id: int, reason: str = "用户补充遗�
         s.add(EventHistory(event_id=event_id, field="add_article", old_value=None,
                            new_value=str(article_id), reason=reason[:280], actor="user"))
     recompute_event_stats(event_id)
+    si.compute_event_counts(event_id, persist=True)
     return {"ok": True, "event": get_event(event_id)}
 
 
 def undo_last(event_id: str) -> dict:
     """撤销最近一次人工操作（合并/拆分/增删文章）—— 只回滚记录，不做级联删除"""
+    restored_src = None
     with session_scope() as s:
         h = s.execute(select(EventHistory).where(EventHistory.event_id == event_id,
                                                  EventHistory.actor == "user")
@@ -328,11 +378,15 @@ def undo_last(event_id: str) -> dict:
                             ).scalars().first()
             if src is not None:
                 src.merged_into = None
+                restored_src = src.event_id
         else:
             return {"ok": False, "error": "NOT_UNDOABLE", "field": field}
         s.add(EventHistory(event_id=event_id, field="undo", old_value=field,
                            new_value="撤销完成", reason="用户撤销", actor="user"))
     recompute_event_stats(event_id)
+    si.compute_event_counts(event_id, persist=True)
+    if restored_src:
+        si.compute_event_counts(restored_src, persist=True)
     return {"ok": True, "undone": field}
 
 
@@ -394,30 +448,56 @@ def set_note(event_id: str, note: str | None, tags: list[str] | None = None) -> 
     return {"ok": True}
 
 
+_VALID_UPDATE_PREDICATE = """
+u.is_material = 1
+AND COALESCE(u.is_backfill, 0) = 0
+AND (
+    (u.source_article_id IS NOT NULL AND EXISTS (
+        SELECT 1 FROM articles sa
+        WHERE sa.article_id = u.source_article_id
+          AND sa.published_at IS NOT NULL
+          AND COALESCE(sa.time_state, '') NOT IN ('BACKFILL', 'UNKNOWN_DATE')
+    ))
+    OR (u.source_article_id IS NULL AND NOT (
+        COALESCE(u.occurred_precision, 'UNKNOWN') = 'UNKNOWN'
+        AND u.occurred_at IS NULL
+        AND u.reported_at IS NULL
+    ))
+)
+"""
+
+
 def unread_changes(*, hours: int = 168, limit: int = 50) -> dict:
-    """关注更新中心：我关注的事件里，有哪些实质变化我还没看（§19）"""
-    since = _now() - timedelta(hours=int(hours))
+    """关注更新中心：仅计入具备有效日期、非历史补采的实质进展（§19 & v0.4.2 §7.8）"""
+    since = (_now() - timedelta(hours=int(hours))).isoformat(sep=" ")
     from ..db import raw_connect
     con = raw_connect()
     try:
-        rows = con.execute("""
+        rows = con.execute(f"""
             SELECT e.event_id, e.title_zh, e.event_status, e.global_importance,
                    e.last_material_update_at,
-                   (SELECT COUNT(*) FROM event_updates u WHERE u.event_id = e.event_id
-                     AND u.is_material = 1 AND u.discovered_at >= ?) AS new_updates,
+                   (SELECT COUNT(*) FROM event_updates u
+                     WHERE u.event_id = e.event_id
+                       AND ({_VALID_UPDATE_PREDICATE})
+                       AND u.discovered_at >= ?) AS new_updates,
                    u2.title AS last_update_title, u2.update_type, u2.discovered_at,
                    COALESCE(st.read_at, '') AS read_at
             FROM events e
             JOIN user_event_state st ON st.event_id = e.event_id AND st.following = 1
             LEFT JOIN event_updates u2 ON u2.id = (
-                SELECT id FROM event_updates u3 WHERE u3.event_id = e.event_id
-                  AND u3.is_material = 1 ORDER BY u3.discovered_at DESC LIMIT 1)
+                SELECT u.id FROM event_updates u
+                WHERE u.event_id = e.event_id
+                  AND ({_VALID_UPDATE_PREDICATE})
+                ORDER BY u.discovered_at DESC LIMIT 1)
             WHERE COALESCE(e.merged_into,'') = ''
-            ORDER BY COALESCE(e.last_material_update_at, e.last_updated_at) DESC
-            LIMIT ?""", (since.isoformat(sep=" "), int(limit))).fetchall()
+              AND {_HAS_DATED_NON_BACKFILL_ARTICLE_SQL}
+            ORDER BY COALESCE(e.last_material_update_at, e.first_reported_at) DESC
+            LIMIT ?""", (since, int(limit))).fetchall()
         items = []
         for r in rows:
             d = dict(r)
+            if not d.get("new_updates"):
+                continue
             stale = (not d["read_at"]) or (d["last_material_update_at"] or "") > d["read_at"]
             if not stale:
                 continue
@@ -435,14 +515,14 @@ def review_queue(limit: int = 50) -> dict:
     try:
         rows = con.execute("""
             SELECT e.event_id, e.title_zh, e.event_type, e.confidence, e.review_status,
-                   e.article_count, e.created_at
+                   e.article_count, e.primary_material_count, e.independent_source_count,
+                   e.verified_evidence_count, e.created_at
             FROM events e WHERE COALESCE(e.merged_into,'')='' AND e.review_status <> 'REVIEWED'
               AND (e.review_status = 'NEEDS_REVIEW' OR COALESCE(e.confidence,1) < 0.45
                    OR COALESCE(e.independent_source_count,0) >= 0)
             ORDER BY (CASE e.review_status WHEN 'NEEDS_REVIEW' THEN 0 ELSE 1 END),
                      COALESCE(e.confidence,1) ASC, e.created_at DESC
             LIMIT ?""", (int(limit),)).fetchall()
-        # 只保留真正需要看的：待复核 或 置信度低 或 单来源高重要性
         items = [dict(r) for r in rows
                  if r["review_status"] == "NEEDS_REVIEW" or (r["confidence"] or 1) < 0.45]
         return {"items": items, "count": len(items)}
@@ -468,6 +548,8 @@ def stats() -> dict:
             "events": q("SELECT COUNT(*) FROM events WHERE COALESCE(merged_into,'')=''"),
             "events_multi_source": q("""SELECT COUNT(*) FROM events
                 WHERE COALESCE(merged_into,'')='' AND independent_source_count >= 2"""),
+            "events_with_verified_evidence": q("""SELECT COUNT(*) FROM events
+                WHERE COALESCE(merged_into,'')='' AND COALESCE(verified_evidence_count,0) >= 1"""),
             "events_with_updates": q("""SELECT COUNT(*) FROM events
                 WHERE COALESCE(merged_into,'')='' AND material_update_count >= 1"""),
             "events_pending_review": q("""SELECT COUNT(*) FROM events

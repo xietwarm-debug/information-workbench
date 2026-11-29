@@ -111,6 +111,7 @@ def generate_brief(day: str | None = None, window_hours: int = 24, ai: bool = Tr
 
 @router.post("/briefs/{day}/export")
 def export_brief(day: str, out_dir: str | None = None):
+    obsidian.resolve_export_dir(out_dir)
     b = brief_mod.get_brief(day)
     if b is None:
         raise ApiError(404, "BRIEF_NOT_FOUND", "该日期还没有简报：%s" % day)
@@ -323,6 +324,7 @@ def get_note(article_id: int):
 @router.post("/exports/articles")
 def export_articles(payload: dict | None = None):
     payload = payload or {}
+    obsidian.resolve_export_dir(payload.get("out_dir"))
     ids = payload.get("article_ids") or []
     if payload.get("article_id"):
         ids = [int(payload["article_id"])]

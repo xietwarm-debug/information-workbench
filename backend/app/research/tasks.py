@@ -51,18 +51,28 @@ def norm(status: str | None) -> str:
 
 
 def _normalise(row: dict | None) -> dict | None:
-    """raw sqlite3 返回的 JSON 列是字符串，统一转成 dict，避免 params.get 崩溃"""
+    """raw sqlite3 返回的 JSON 列是字符串，统一转成 dict/list，避免上层崩溃"""
     if row is None:
         return None
+    import json as _json
     p = row.get("params")
     if isinstance(p, str):
-        import json as _json
         try:
             row["params"] = _json.loads(p) if p.strip() else {}
         except Exception:  # noqa: BLE001
             row["params"] = {}
     elif p is None:
         row["params"] = {}
+    fs = row.get("failed_steps")
+    if isinstance(fs, str):
+        try:
+            parsed_fs = _json.loads(fs) if fs.strip() else []
+            row["failed_steps"] = parsed_fs if isinstance(parsed_fs, list) else []
+        except Exception:  # noqa: BLE001
+            row["failed_steps"] = []
+    elif fs is None:
+        row["failed_steps"] = []
+    row["partial_failure"] = bool(row.get("partial_failure"))
     row["status"] = norm(row.get("status"))
     return row
 
@@ -122,7 +132,7 @@ def set_status(task_id: str, to_status: str, *, reason: str = "",
                  "a": actor, "at": _now()})
         except Exception:  # noqa: BLE001
             pass
-    return {"ok": True, "from": from_s, "to": to_s}
+    return {"ok": True, "from": from_s, "to": to_s, "status": to_s}
 
 
 class TaskStopped(Exception):
@@ -247,7 +257,10 @@ def release_stale(max_minutes: int = 15) -> dict:
 
 
 def recover_after_restart() -> dict:
-    """进程重启恢复：把残留 RUNNING 任务转入 RETRY_WAIT，并记录原因"""
+    """进程重启恢复：先对账未结算预算预留，再把残留 RUNNING 任务转入 RETRY_WAIT/FAILED"""
+    from . import budget as budget_mod
+
+    budget_rec = budget_mod.reconcile_unsettled()
     now_s = _now().isoformat(sep=" ")
     con = raw_connect()
     try:
@@ -268,13 +281,20 @@ def recover_after_restart() -> dict:
                         (tid, RUNNING, new, note, "recovery", now_s))
             moved.append({"task_id": tid, "to": new, "attempts": att + 1})
         con.commit()
-        return {"recovered": len(moved), "items": moved}
+        return {"recovered": len(moved), "items": moved, "budget_reconciled": budget_rec}
     finally:
         con.close()
 
 
 def pause(task_id: str, reason: str = "用户暂停") -> dict:
-    return set_status(task_id, PAUSED, reason=reason, actor="user")
+    r = set_status(task_id, PAUSED, reason=reason, actor="user")
+    if r.get("ok"):
+        try:
+            from . import budget as budget_mod
+            budget_mod.release_all(task_id)
+        except Exception:  # noqa: BLE001
+            pass
+    return r
 
 
 def resume(task_id: str) -> dict:
@@ -338,19 +358,27 @@ def consume_queue(max_tasks: int = 2, *, model: str | None = None) -> dict:
                 # 由 run_task 内部决定终态；未终结则留在 RUNNING 等下一轮
                 pass
         except TaskStopped as e:
-            # 暂停/取消：正常停止，不算失败，也不重试
+            # 暂停/取消：正常停止，释放残留预留，不算失败，也不重试
+            try:
+                from . import budget as budget_mod
+                budget_mod.release_all(tid, settle_abandoned=True)
+            except Exception:  # noqa: BLE001
+                pass
             out["stopped"] += 1
             out["stop_reason"] = str(e)[:200]
             continue
         except Exception as e:  # noqa: BLE001
             from .budget import BudgetExceeded as _BE
+            st = status_of(tid)
             if isinstance(e, _BE):
                 out["budget_exhausted"] = out.get("budget_exhausted", 0) + 1
-                if status_of(tid) not in TERMINAL:
+                if st not in TERMINAL and st != PAUSED:
                     set_status(tid, BUDGET_EXHAUSTED, reason=("预算不足：%s" % str(e))[:300])
                 continue
+            if st in (PAUSED, CANCELLED):
+                out["stopped"] += 1
+                continue
             out["failed"] += 1
-            st = status_of(tid)
             cur = get(tid) or {}
             att = int(cur.get("attempts") or 0) + 1
             try:
@@ -361,7 +389,7 @@ def consume_queue(max_tasks: int = 2, *, model: str | None = None) -> dict:
                 con.close()
             except Exception:  # noqa: BLE001
                 pass
-            if st not in TERMINAL:
+            if st not in TERMINAL and st != PAUSED:
                 nxt = FAILED if att >= 3 else RETRY_WAIT
                 set_status(tid, nxt, reason=("消费异常（第 %d 次）：%s"
                                              % (att, str(e)))[:300])

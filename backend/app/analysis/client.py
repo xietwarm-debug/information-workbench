@@ -35,13 +35,22 @@ class AiNotConfigured(RuntimeError):
 
 
 class AiBudgetExceeded(RuntimeError):
-    pass
+    def __init__(self, message: str, *, credits: float = 0.0,
+                 tokens_in: int = 0, tokens_out: int = 0):
+        super().__init__(message)
+        self.credits = float(credits or 0.0)
+        self.tokens_in = int(tokens_in or 0)
+        self.tokens_out = int(tokens_out or 0)
 
 
 class AiCallError(RuntimeError):
-    def __init__(self, message: str, status: int | None = None):
+    def __init__(self, message: str, status: int | None = None,
+                 credits: float = 0.0, tokens_in: int = 0, tokens_out: int = 0):
         super().__init__(message)
         self.status = status
+        self.credits = float(credits or 0.0)
+        self.tokens_in = int(tokens_in or 0)
+        self.tokens_out = int(tokens_out or 0)
 
 
 def _today_usage() -> tuple[int, float]:
@@ -146,29 +155,37 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
     headers = {"Authorization": "Bearer %s" % settings.ai_api_key,
                "Content-Type": "application/json"}
 
-    def _check_budget(extra_credits: float = 0.0) -> None:
+    def _check_budget(extra_credits: float = 0.0, *,
+                      spent_cr: float = 0.0, spent_tin: int = 0, spent_tout: int = 0) -> None:
         tokens_today, cost_today, credits_today = _today_usage_full()
         if tokens_today >= cfg["daily_token_limit"]:
-            raise AiBudgetExceeded("已达当日 token 上限（%d）" % cfg["daily_token_limit"])
+            raise AiBudgetExceeded("已达当日 token 上限（%d）" % cfg["daily_token_limit"],
+                                   credits=spent_cr, tokens_in=spent_tin, tokens_out=spent_tout)
         if cost_today >= cfg["daily_cost_limit_usd"]:
-            raise AiBudgetExceeded("已达当日费用上限（%.2f USD）" % cfg["daily_cost_limit_usd"])
+            raise AiBudgetExceeded("已达当日费用上限（%.2f USD）" % cfg["daily_cost_limit_usd"],
+                                   credits=spent_cr, tokens_in=spent_tin, tokens_out=spent_tout)
         if credits_today + extra_credits >= cfg.get("daily_credit_limit", 1e9):
-            raise AiBudgetExceeded("已达当日 credit 上限（%.1f）"
-                                   % cfg["daily_credit_limit"])
+            raise AiBudgetExceeded("已达当日 credit 上限（%.1f）" % cfg["daily_credit_limit"],
+                                   credits=spent_cr, tokens_in=spent_tin, tokens_out=spent_tout)
 
     _check_budget()
     last_err = None
     grow = 0
     spent_credits = 0.0
+    spent_in = 0
+    spent_out = 0
     expect = float(cfg.get("expected_credits_per_call", 0.3))
     for attempt in range(cfg["retries"] + 3):
-        _check_budget(spent_credits)
+        _check_budget(0.0, spent_cr=spent_credits, spent_tin=spent_in, spent_tout=spent_out)
         # v0.3：熔断 + 并发感知的预算预留（并发请求不会同时越过上限）
         ok_slot, why = governor.acquire_slot(expected_credits=expect)
         if not ok_slot:
             if why.startswith("熔断"):
-                raise AiCallError("模型服务熔断中：%s" % why, None)
-            raise AiBudgetExceeded(why)
+                raise AiCallError("模型服务熔断中：%s" % why, None,
+                                  credits=spent_credits, tokens_in=spent_in, tokens_out=spent_out)
+            raise AiBudgetExceeded(why, credits=spent_credits,
+                                   tokens_in=spent_in, tokens_out=spent_out)
+        slot_held = True
         payload = {
             "model": model,
             "messages": [{"role": "system", "content": system},
@@ -189,15 +206,19 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
                 _log(task, model, article_id, 0, 0, 0.0, latency, False,
                      "HTTP %s: %s" % (r.status_code, body), stage=stage)
                 governor.release_slot(expect)
+                slot_held = False
                 governor.record_result(ok=False, error="HTTP %s: %s" % (r.status_code, body),
                                        status=r.status_code, latency_ms=latency)
                 if r.status_code in (401, 403):
-                    raise AiCallError("模型服务鉴权失败（HTTP %s）" % r.status_code, r.status_code)
+                    raise AiCallError("模型服务鉴权失败（HTTP %s）" % r.status_code, r.status_code,
+                                      credits=spent_credits, tokens_in=spent_in,
+                                      tokens_out=spent_out)
                 if r.status_code == 429:
                     last_err = "模型服务限流（429）"
                     time.sleep(2 * (attempt + 1))
                     continue
-                raise AiCallError("模型服务返回 HTTP %s" % r.status_code, r.status_code)
+                raise AiCallError("模型服务返回 HTTP %s" % r.status_code, r.status_code,
+                                  credits=spent_credits, tokens_in=spent_in, tokens_out=spent_out)
 
             data = r.json()
             choice = (data.get("choices") or [{}])[0]
@@ -210,7 +231,9 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             credits = float(usage.get("credit") or usage.get("credits") or 0.0)
             cost = (tin / 1_000_000) * cfg["price_in_per_mtok"] + \
                    (tout / 1_000_000) * cfg["price_out_per_mtok"]
-            spent_credits += credits
+            spent_credits = round(spent_credits + credits, 6)
+            spent_in += tin
+            spent_out += tout
 
             # 先解析，再决定这条账是成功还是失败（一次尝试只落一条）
             parsed = None
@@ -228,11 +251,13 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
                  parsed is not None, parse_err, credits=credits, stage=stage)
 
             governor.release_slot(expect, credits)
+            slot_held = False
             governor.record_result(ok=parsed is not None, error=parse_err,
                                    credits=credits, latency_ms=latency)
             if parsed is not None:
-                return {"data": parsed, "model": model, "tokens_in": tin, "tokens_out": tout,
-                        "cost_usd": cost, "credits": credits, "latency_ms": latency,
+                return {"data": parsed, "model": model, "tokens_in": spent_in,
+                        "tokens_out": spent_out, "cost_usd": cost,
+                        "credits": spent_credits, "latency_ms": latency,
                         "finish_reason": finish, "attempts": attempt + 1,
                         "reasoning_tokens": int(usage.get("completion_thinking_tokens") or 0)}
 
@@ -245,16 +270,20 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
                 break
             continue
         except AiCallError:
-            governor.release_slot(expect)
+            if slot_held:
+                governor.release_slot(expect)
             raise
         except (httpx.HTTPError, json.JSONDecodeError) as e:
             latency = int((time.time() - t0) * 1000)
             last_err = "%s: %s" % (type(e).__name__, redact(str(e))[:200])
             _log(task, model, article_id, 0, 0, 0.0, latency, False, last_err, stage=stage)
-            governor.release_slot(expect)
+            if slot_held:
+                governor.release_slot(expect)
+                slot_held = False
             governor.record_result(ok=False, error=last_err, latency_ms=latency)
             time.sleep(1.5 * (attempt + 1))
-    raise AiCallError(last_err or "模型调用失败")
+    raise AiCallError(last_err or "模型调用失败",
+                      credits=spent_credits, tokens_in=spent_in, tokens_out=spent_out)
 
 
 def _extract_json(text: str) -> str:

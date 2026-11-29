@@ -10,15 +10,84 @@ obsidian.py —— Obsidian Markdown 导出
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import select
 
+from ..api.common import ApiError
 from ..db import session_scope
 from ..models import Article, ArticleAnalysis, Note, Publisher, UserArticleState
 from ..config import settings as app_settings
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+_FORBIDDEN_REPO_DIRS = ("backend", "frontend", ".git", ".venv", "config", "scripts", "migrations")
+_FORBIDDEN_RAW_PREFIXES = (
+    "/etc", "/bin", "/sbin", "/usr", "/lib", "/lib64", "/boot", "/proc", "/sys", "/dev",
+    "/root", "/var/run", "c:/windows", "c:/program files", "c:/program files (x86)",
+    "c:/programdata", "c:/system volume information",
+)
+
+
+def _is_within(child: Path, parent: Path) -> bool:
+    c = os.path.normcase(os.path.normpath(str(child)))
+    p = os.path.normcase(os.path.normpath(str(parent)))
+    return c == p or c.startswith(p.rstrip("\\/") + os.sep)
+
+
+def resolve_export_dir(out_dir: str | None) -> Path:
+    """解析并校验导出目录，防止空路径落入 CWD、.. 路径穿越或写入源码/系统目录"""
+    if out_dir is not None and str(out_dir).strip() != "":
+        raw = str(out_dir).strip()
+        if "\x00" in raw:
+            raise ApiError(400, "INVALID_EXPORT_DIR", "导出目录包含非法空字节")
+        norm_slash = raw.replace("\\", "/")
+        parts = [p for p in norm_slash.split("/") if p]
+        if ".." in parts:
+            raise ApiError(400, "INVALID_EXPORT_DIR", "导出目录不允许包含 '..' 路径穿越")
+        low = norm_slash.lower().rstrip("/")
+        if low == "" and norm_slash.startswith("/"):
+            raise ApiError(400, "INVALID_EXPORT_DIR", "不允许导出到系统根目录")
+        for pref in _FORBIDDEN_RAW_PREFIXES:
+            if low == pref or low.startswith(pref + "/"):
+                raise ApiError(400, "INVALID_EXPORT_DIR", "不允许导出到操作系统关键目录：%s" % raw)
+        candidate = Path(raw).expanduser().resolve()
+    else:
+        obs = (app_settings.obsidian_dir or "").strip()
+        if obs:
+            if ".." in obs.replace("\\", "/").split("/"):
+                raise ApiError(400, "INVALID_EXPORT_DIR", "配置的导出目录包含 '..' 路径穿越")
+            candidate = Path(obs).expanduser().resolve()
+        else:
+            candidate = (Path(app_settings.data_dir) / "exports").resolve()
+
+    if candidate.anchor and candidate == Path(candidate.anchor):
+        raise ApiError(400, "INVALID_EXPORT_DIR", "不允许导出到磁盘根目录：%s" % candidate)
+
+    if os.path.normcase(str(candidate)) == os.path.normcase(str(_REPO_ROOT)):
+        raise ApiError(400, "INVALID_EXPORT_DIR", "不允许直接导出到仓库根目录")
+
+    for sub in _FORBIDDEN_REPO_DIRS:
+        if _is_within(candidate, (_REPO_ROOT / sub).resolve()):
+            raise ApiError(400, "INVALID_EXPORT_DIR",
+                           "不允许导出到代码仓库内部目录（%s）" % sub)
+
+    for env_key in ("SystemRoot", "WINDIR", "ProgramFiles", "ProgramFiles(x86)", "ProgramData"):
+        val = os.environ.get(env_key)
+        if val:
+            try:
+                sys_p = Path(val).resolve()
+                if _is_within(candidate, sys_p):
+                    raise ApiError(400, "INVALID_EXPORT_DIR",
+                                   "不允许导出到系统目录：%s" % sys_p)
+            except ApiError:
+                raise
+            except Exception:  # noqa: BLE001
+                pass
+
+    return candidate
 
 
 def _slug(title: str, maxlen: int = 60) -> str:
@@ -134,8 +203,7 @@ def render_markdown(article_id: int, include_content: bool = False,
 def export_articles(article_ids: list[int] | None = None, out_dir: str | None = None,
                     include_content: bool = False, overwrite: bool = False,
                     starred_only: bool = False, limit: int = 200) -> dict:
-    target = Path(out_dir or app_settings.obsidian_dir or
-                  (app_settings.data_dir / "exports"))
+    target = resolve_export_dir(out_dir)
     target.mkdir(parents=True, exist_ok=True)
     ids = list(article_ids or [])
     if starred_only and not ids:
@@ -174,7 +242,7 @@ def export_articles(article_ids: list[int] | None = None, out_dir: str | None = 
 
 
 def export_brief_markdown(brief: dict, out_dir: str | None = None) -> dict:
-    target = Path(out_dir or app_settings.obsidian_dir or (app_settings.data_dir / "exports"))
+    target = resolve_export_dir(out_dir)
     target.mkdir(parents=True, exist_ok=True)
     day = brief["brief_date"]
     p = target / ("brief_%s.md" % day)

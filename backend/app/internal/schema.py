@@ -43,10 +43,64 @@ DEFAULT_SETTINGS = {
 }
 
 
+def ensure_v042_columns() -> None:
+    """幂等补齐 v0.4.2 新增列（兼容未显式执行 alembic 的旧库与测试库）"""
+    specs: dict[str, list[tuple[str, str]]] = {
+        "articles": [
+            ("published_precision", " VARCHAR(16) DEFAULT 'UNKNOWN'"),
+        ],
+        "events": [
+            ("primary_material_count", "INTEGER DEFAULT 0"),
+            ("verified_evidence_count", "INTEGER DEFAULT 0"),
+            ("parent_event_id", "VARCHAR(24)"),
+            ("series_key", "VARCHAR(160)"),
+        ],
+        "search_tasks": [
+            ("partial_failure", "BOOLEAN DEFAULT 0"),
+            ("failed_steps", "TEXT"),
+        ],
+        "evidence_discoveries": [
+            ("final_evidence_class", "VARCHAR(28)"),
+            ("raw_quote", "TEXT"),
+            ("quote_match_kind", "VARCHAR(24)"),
+            ("quote_verified", "BOOLEAN DEFAULT 0"),
+            ("char_start", "INTEGER"),
+            ("char_end", "INTEGER"),
+        ],
+        "budget_ledger": [
+            ("reservation_id", "VARCHAR(48)"),
+            ("settled", "BOOLEAN DEFAULT 1"),
+        ],
+    }
+    con = raw_connect()
+    try:
+        existing_tables = {
+            r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        for table, cols in specs.items():
+            if table not in existing_tables:
+                continue
+            have = {c[1] for c in con.execute(f'PRAGMA table_info("{table}")').fetchall()}
+            for col_name, col_ddl in cols:
+                if col_name not in have:
+                    con.execute(f'ALTER TABLE "{table}" ADD COLUMN {col_name} {col_ddl}')
+        if "evidence_discoveries" in existing_tables:
+            con.execute(
+                "UPDATE evidence_discoveries "
+                "SET evidence_class = COALESCE(evidence_class, 'RELATED_MATERIAL'), "
+                "    final_evidence_class = COALESCE(final_evidence_class, evidence_class, 'RELATED_MATERIAL') "
+                "WHERE evidence_class IS NULL OR final_evidence_class IS NULL"
+            )
+        con.commit()
+    finally:
+        con.close()
+
+
 def create_all() -> None:
     Base.metadata.create_all(engine)
     with engine.begin() as con:
         con.exec_driver_sql(FTS_SQL)
+    ensure_v042_columns()
 
 
 def ensure_defaults() -> None:

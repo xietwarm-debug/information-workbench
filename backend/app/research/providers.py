@@ -1521,7 +1521,8 @@ def fetch_page(url: str, timeout: int | None = None, max_bytes: int = 5_000_000,
     """
     timeout = timeout or 20
     result = {"ok": False, "url": url, "final_url": url, "status": 0, "title": "",
-              "text": "", "chars": 0, "content_type": "", "error": None}
+              "text": "", "html": "", "last_modified": None,
+              "chars": 0, "content_type": "", "error": None}
     try:
         allowed, why = check_url_allowed(url)
         if not allowed:
@@ -1531,6 +1532,7 @@ def fetch_page(url: str, timeout: int | None = None, max_bytes: int = 5_000_000,
         current = url
         status = 0
         content_type = ""
+        last_modified = None
         body = b""
         deadline = time.time() + timeout * 2      # 含重定向的总预算，防止被拖死
         for hop in range(max_redirects + 1):
@@ -1547,6 +1549,7 @@ def fetch_page(url: str, timeout: int | None = None, max_bytes: int = 5_000_000,
                 with opener.open(req, timeout=timeout) as resp:
                     status = getattr(resp, "status", 200)
                     content_type = (resp.headers.get("content-type") or "").lower()
+                    last_modified = resp.headers.get("last-modified") or resp.headers.get("Last-Modified")
                     chunks, total = [], 0
                     while True:
                         chunk = resp.read(65536)
@@ -1586,7 +1589,8 @@ def fetch_page(url: str, timeout: int | None = None, max_bytes: int = 5_000_000,
                 result.update(final_url=current, error="%s: %s" % (type(e).__name__, e))
                 break
 
-        result.update(status=status, final_url=current, content_type=content_type)
+        result.update(status=status, final_url=current, content_type=content_type,
+                      last_modified=last_modified)
         if not body:
             if use_jina:
                 jr = JinaReaderProvider().fetch_text(current, timeout=min(timeout, 25))
@@ -1614,7 +1618,8 @@ def fetch_page(url: str, timeout: int | None = None, max_bytes: int = 5_000_000,
             return result
 
         text, title = _extract_with_trafilatura(html, current)
-        result.update(ok=bool(text), title=title, text=text, chars=len(text), error=None)
+        result.update(ok=bool(text), title=title, text=text, html=html[:350000],
+                      chars=len(text), error=None)
         if text and len(text) < 200 and use_jina:
             jr = JinaReaderProvider().fetch_text(current, timeout=min(timeout, 25))
             if jr and jr.get("chars", 0) > len(text):

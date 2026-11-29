@@ -21,6 +21,7 @@ from ..analysis.client import (AiBudgetExceeded, AiCallError, AiNotConfigured, c
                                redact)
 from ..db import session_scope
 from ..research_models import SearchPlan, SearchQuery
+from . import budget as budget_mod
 from . import dossier_helpers as dh
 from .gaps import GAP_QUERY_HINTS, GAP_TYPES
 
@@ -116,8 +117,8 @@ def rule_plan(event_id: str, gaps: list[dict], *, mode: str = "STANDARD") -> dic
 
 
 def ai_plan(event_id: str, gaps: list[dict], *, mode: str = "STANDARD",
-            model: str | None = None) -> dict:
-    """用模型生成计划（失败自动退回规则计划）"""
+            model: str | None = None, task_id: str | None = None) -> dict:
+    """用模型生成计划（先预留任务预算；失败结算真实消耗并自动退回规则计划）"""
     s = dh.summary_text(event_id)
     gap_lines = "\n".join(
         "- [%s] %s（优先级 %s；已有证据 %s 篇；重要原因：%s）"
@@ -137,9 +138,21 @@ def ai_plan(event_id: str, gaps: list[dict], *, mode: str = "STANDARD",
         entities="、".join(s.get("entities") or []) or "（未识别）",
         gaps=gap_lines or "（无缺口）", articles=art_lines or "（无文章）",
         mode=mode, maxq=MAX_QUERIES_PER_ROUND)
+
+    est = 0.25
+    rid = None
+    if task_id:
+        res = budget_mod.reserve(task_id, est, "AI", provider="planner", detail="search_plan")
+        rid = res.get("reservation_id")
+
     try:
         r = chat_json("research_plan", prompts.SYSTEM_RESEARCH_PLAN, user,
                       model=model, max_tokens=2200, stage=7)
+        actual_credits = float(r.get("credits") or 0.0)
+        if task_id:
+            budget_mod.settle(task_id, est, actual_credits, "AI", provider="planner",
+                              ok=True, confirmed=True, detail="search_plan",
+                              reservation_id=rid)
         d = r.get("data") or {}
         plan = {
             "goal": str(d.get("goal") or "")[:600],
@@ -158,20 +171,48 @@ def ai_plan(event_id: str, gaps: list[dict], *, mode: str = "STANDARD",
             "success_criteria": str(d.get("success_criteria") or "")[:400],
             "stop_criteria": str(d.get("stop_criteria") or "")[:400],
             "source": "AI",
-            "credits": r.get("credits", 0.0),
+            "credits": actual_credits,
             "model": r.get("model"),
         }
         if not (plan["keywords_zh"] or plan["keywords_en"]):
             fb = rule_plan(event_id, gaps, mode=mode)
             fb["source"] = "AI_EMPTY_FALLBACK"
+            fb["credits"] = actual_credits
             return fb
         return plan
+    except budget_mod.BudgetExceeded:
+        raise
     except (AiNotConfigured, AiBudgetExceeded) as e:
+        spent = float(getattr(e, "credits", 0.0) or 0.0)
+        if task_id:
+            budget_mod.settle(task_id, est, spent, "AI", provider="planner",
+                              ok=False, confirmed=(spent > 0),
+                              detail=("AI 不可用：%s" % redact(str(e))[:120]),
+                              reservation_id=rid)
         fb = rule_plan(event_id, gaps, mode=mode)
+        fb["credits"] = spent
         fb["note"] = "AI 不可用：%s" % redact(str(e))[:120]
         return fb
-    except (AiCallError, Exception) as e:  # noqa: BLE001
+    except AiCallError as e:
+        spent = float(getattr(e, "credits", 0.0) or 0.0)
+        if task_id:
+            budget_mod.settle(task_id, est, spent, "AI", provider="planner",
+                              ok=False, confirmed=True,
+                              detail=("AI 调用失败：%s" % redact(str(e))[:120]),
+                              reservation_id=rid)
         fb = rule_plan(event_id, gaps, mode=mode)
+        fb["credits"] = spent
+        fb["note"] = "AI 调用失败：%s" % redact(str(e))[:120]
+        return fb
+    except Exception as e:  # noqa: BLE001
+        spent = float(getattr(e, "credits", 0.0) or 0.0)
+        if task_id:
+            budget_mod.settle(task_id, est, spent, "AI", provider="planner",
+                              ok=False, confirmed=(spent > 0),
+                              detail=("计划异常：%s" % redact(str(e))[:120]),
+                              reservation_id=rid)
+        fb = rule_plan(event_id, gaps, mode=mode)
+        fb["credits"] = spent
         fb["note"] = "AI 调用失败：%s" % redact(str(e))[:120]
         return fb
 

@@ -48,8 +48,10 @@ class Event(Base):
     last_updated_at: Mapped[datetime | None] = mapped_column(DateTime)
     last_material_update_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
     # 维护
-    article_count: Mapped[int] = mapped_column(Integer, default=0)
-    independent_source_count: Mapped[int] = mapped_column(Integer, default=0)
+    article_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    primary_material_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    independent_source_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    verified_evidence_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     update_count: Mapped[int] = mapped_column(Integer, default=0)
     material_update_count: Mapped[int] = mapped_column(Integer, default=0)
     claim_count: Mapped[int] = mapped_column(Integer, default=0)
@@ -57,6 +59,8 @@ class Event(Base):
     review_status: Mapped[str] = mapped_column(String(20), default="AUTO")   # AUTO/NEEDS_REVIEW/REVIEWED
     clustering_version: Mapped[str | None] = mapped_column(String(24))
     entity_key: Mapped[str | None] = mapped_column(String(200), index=True)   # 去重用的规范键
+    parent_event_id: Mapped[str | None] = mapped_column(String(24), index=True)  # 父事件/母系列
+    series_key: Mapped[str | None] = mapped_column(String(160), index=True)      # 发布系列/战役键
     locked_by_user: Mapped[bool] = mapped_column(Boolean, default=False)      # 人工确认后锁定
     merged_into: Mapped[str | None] = mapped_column(String(24), index=True)   # 被合并到哪个事件
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

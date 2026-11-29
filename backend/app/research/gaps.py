@@ -1,5 +1,5 @@
 """
-research/gaps.py —— 信息缺口识别（任务书 §08，本轮核心模块）
+research/gaps.py —— 信息缺口识别与按 gap_id 精确更新状态机（任务书 §08 / v0.4.2 §7.2）
 
 不是把标题丢给搜索引擎，而是先**分析事件档案**再决定找什么：
   已知事实 / 现有证据 / 来源结构 / 时间线 / 参与方 / 争议 / 未核实主张 / 用户关注点
@@ -11,13 +11,13 @@ research/gaps.py —— 信息缺口识别（任务书 §08，本轮核心模块
 """
 from __future__ import annotations
 
-import hashlib
 from datetime import datetime, timezone
+import hashlib
+import json
 
 from sqlalchemy import select
 
 from ..db import raw_connect, session_scope
-from ..event_models import Event, EventClaim, EventUpdate
 from ..research_models import ResearchGap
 from . import dossier_helpers as dh
 
@@ -33,6 +33,7 @@ GAP_TYPES = {
     "MISSING_ACTOR_RESPONSE": "缺少重要参与方回应",
     "MISSING_IMPACT_EVIDENCE": "缺少实际影响证据",
     "COVERAGE_GAP": "信息源覆盖不足",
+    "MISSING_METRIC": "缺少关键量化指标",
 }
 
 GAP_STATUS = ("OPEN", "SEARCHING", "PARTIALLY_RESOLVED", "RESOLVED", "CONFLICT_REMAINS",
@@ -51,6 +52,7 @@ GAP_QUERY_HINTS = {
     "MISSING_ACTOR_RESPONSE": ["response", "statement", "回应", "声明"],
     "MISSING_IMPACT_EVIDENCE": ["impact", "data", "影响", "实际数据"],
     "COVERAGE_GAP": ["site search", "official statistics", "行业报告"],
+    "MISSING_METRIC": ["statistics", "numbers", "benchmark", "关键数据"],
 }
 
 
@@ -60,7 +62,7 @@ def _gid(event_id: str, gtype: str, key: str) -> str:
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def analyze_event(event_id: str) -> list[dict]:
@@ -80,9 +82,9 @@ def analyze_event(event_id: str) -> list[dict]:
     arts = d.get("articles") or []
     roles = {a.get("relation_type") for a in arts}
     primary_n = sum(1 for a in arts if a.get("relation_type") == "PRIMARY")
-    identities = d.get("independent_identity_count")
+    identities = d.get("independent_source_count")
     if identities is None:
-        identities = d.get("independent_source_count") or 0
+        identities = d.get("independent_identity_count") or 0
 
     # 1) 原始来源
     if primary_n == 0 or not ({"PRIMARY"} & roles):
@@ -104,7 +106,7 @@ def analyze_event(event_id: str) -> list[dict]:
     # 3) 独立证据
     if identities < 2:
         add("MISSING_INDEPENDENT_EVIDENCE",
-            "只有 %d 个独立原始材料，缺少第二方独立证据" % identities,
+            "只有 %d 个独立来源，缺少第二方独立证据" % identities,
             "单一来源无法交叉验证，主张可能只是某一方的说法",
             key="no_independent", priority=1,
             evidence=[a["article_id"] for a in arts[:3]])
@@ -166,7 +168,7 @@ def analyze_event(event_id: str) -> list[dict]:
 
 
 def upsert_gaps(event_id: str, gaps: list[dict]) -> dict:
-    """写库（幂等：同一 event+type+key 只保留一条，不覆盖已解决状态）"""
+    """写库（幂等：同一 gap_id 只保留一条，不覆盖已解决状态）"""
     created = updated = 0
     with session_scope() as s:
         for g in gaps:
@@ -183,7 +185,6 @@ def upsert_gaps(event_id: str, gaps: list[dict]) -> dict:
                 s.add(row)
                 created += 1
             else:
-                # 描述与优先级可以刷新；状态与尝试记录保留
                 row.description = g["description"]
                 row.why_matters = g["why_matters"]
                 row.priority = g["priority"]
@@ -209,7 +210,10 @@ def open_gaps(event_id: str | None = None, *, limit: int = 50,
 
 
 def mark(gap_id: str, status: str, *, note: str | None = None,
-         article_id: int | None = None, attempt: dict | None = None) -> dict:
+         article_id: int | None = None, attempt: dict | None = None,
+         resolution_detail: dict | str | None = None,
+         status_reason: str | None = None) -> dict:
+    """按唯一 `gap_id` 更新缺口状态及审计证据（永不按 gap_type 批量改写）。"""
     if status not in GAP_STATUS:
         return {"ok": False, "error": "BAD_STATUS"}
     with session_scope() as s:
@@ -221,15 +225,33 @@ def mark(gap_id: str, status: str, *, note: str | None = None,
         if note:
             g.resolution_note = note[:2000]
         if article_id:
-            g.resolved_by_article_id = int(article_id)
+            aid_int = int(article_id)
+            g.resolved_by_article_id = aid_int
+            ev_ids: list[int] = []
+            if g.evidence_article_ids:
+                try:
+                    parsed_ev = json.loads(g.evidence_article_ids)
+                    if isinstance(parsed_ev, list):
+                        ev_ids = [int(x) for x in parsed_ev if str(x).isdigit()]
+                except Exception:  # noqa: BLE001
+                    ev_ids = []
+            if aid_int not in ev_ids:
+                ev_ids.append(aid_int)
+            g.evidence_article_ids = json.dumps(ev_ids)
+        if resolution_detail is not None:
+            if isinstance(resolution_detail, dict):
+                g.resolution_detail = json.dumps(resolution_detail, ensure_ascii=False)[:4000]
+            else:
+                g.resolution_detail = str(resolution_detail)[:4000]
+        if status_reason is not None:
+            g.status_reason = str(status_reason)[:400]
         if attempt:
             raw = g.attempts
             if isinstance(raw, list):
                 atts = list(raw)
             elif isinstance(raw, str):
                 try:
-                    import json as _json
-                    parsed = _json.loads(raw)
+                    parsed = json.loads(raw)
                     atts = list(parsed) if isinstance(parsed, list) else []
                 except Exception:  # noqa: BLE001
                     atts = []

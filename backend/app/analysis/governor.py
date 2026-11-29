@@ -223,6 +223,25 @@ def reserved_credits() -> float:
         return round(_reserved_credits, 4)
 
 
+def daily_credit_remaining() -> float | None:
+    """返回全局当日剩余 AI credit（已扣在途预留）；AI 未启用或未设正数上限时返回 None。"""
+    from ..config import settings
+    from .client import _today_usage_full
+
+    cfg = ai_runtime_config()
+    db_ai = get_setting("ai", {}) or {}
+    enabled = bool(cfg.get("enabled")) or bool(db_ai.get("enabled")) or bool(
+        getattr(settings, "ai_enabled", False)
+    )
+    limit = float(cfg.get("daily_credit_limit") or 0.0)
+    if not enabled or limit <= 0:
+        return None
+    _tok, _cost, credits_today = _today_usage_full()
+    with _reserve_lock:
+        in_flight = _reserved_credits
+    return round(limit - credits_today - in_flight, 6)
+
+
 # ---------------------------------------------------------------- 动态节流（4.1）
 def adaptive_plan(*, l2_queue: int, l3_queue: int, credits_left: float,
                   avg_credits: float = 0.25) -> dict:

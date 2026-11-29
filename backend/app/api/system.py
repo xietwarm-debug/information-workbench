@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sqlite3
 from datetime import datetime, timezone
@@ -11,7 +12,7 @@ from fastapi import APIRouter
 from sqlalchemy import func, select
 
 from ..config import settings
-from ..db import db_stats, raw_connect, session_scope
+from ..db import raw_connect, session_scope
 from ..models import Article, Channel, Endpoint, Publisher, Subscription
 from ..services.settings_service import ai_runtime_config, get_all, set_many
 from .common import ApiError
@@ -19,30 +20,53 @@ from .common import ApiError
 router = APIRouter(tags=["system"])
 
 
+def _is_within_dir(child: Path, parent: Path) -> bool:
+    c = os.path.normcase(os.path.normpath(str(child)))
+    p = os.path.normcase(os.path.normpath(str(parent)))
+    return c.startswith(p.rstrip("\\/") + os.sep)
+
+
 @router.get("/health")
-def health():
-    st = db_stats()
+def health(full: bool = False):
+    db_path = Path(settings.db_path)
+    size_bytes = db_path.stat().st_size if db_path.exists() else 0
     con = raw_connect()
     try:
+        con.execute("SELECT 1").fetchone()
         fts = con.execute("SELECT COUNT(*) FROM articles_fts").fetchone()[0]
-        integrity = con.execute("PRAGMA integrity_check").fetchone()[0]
+        c_row = con.execute(
+            "SELECT "
+            "(SELECT COUNT(*) FROM publisher), "
+            "(SELECT COUNT(*) FROM channel), "
+            "(SELECT COUNT(*) FROM endpoint), "
+            "(SELECT COUNT(*) FROM subscriptions), "
+            "(SELECT COUNT(*) FROM articles)"
+        ).fetchone()
+        counts = {
+            "publishers": int(c_row[0] or 0),
+            "channels": int(c_row[1] or 0),
+            "endpoints": int(c_row[2] or 0),
+            "subscriptions": int(c_row[3] or 0),
+            "articles": int(c_row[4] or 0),
+        }
+        integrity = con.execute("PRAGMA quick_check").fetchone()[0] if full else "ok"
     finally:
         con.close()
-    with session_scope() as s:
-        counts = {
-            "publishers": s.execute(select(func.count()).select_from(Publisher)).scalar_one(),
-            "channels": s.execute(select(func.count()).select_from(Channel)).scalar_one(),
-            "endpoints": s.execute(select(func.count()).select_from(Endpoint)).scalar_one(),
-            "subscriptions": s.execute(select(func.count()).select_from(Subscription)).scalar_one(),
-            "articles": s.execute(select(func.count()).select_from(Article)).scalar_one(),
-        }
-    return {"status": "ok" if integrity == "ok" else "degraded",
-            "version": settings.version, "time": datetime.now(timezone.utc).isoformat(),
-            "db": {"path": st["db_path"], "size_bytes": st["size_bytes"],
-                   "integrity": integrity, "fts_rows": fts},
-            "counts": counts, "ai": {"configured": ai_runtime_config()["configured"],
-                                     "enabled": ai_runtime_config()["enabled"]},
-            "scheduler": scheduler_state()}
+    cfg = ai_runtime_config()
+    return {
+        "status": "ok" if integrity == "ok" else "degraded",
+        "version": settings.version,
+        "time": datetime.now(timezone.utc).isoformat(),
+        "db": {
+            "path": str(db_path),
+            "size_bytes": size_bytes,
+            "integrity": integrity,
+            "fts_rows": fts,
+        },
+        "counts": counts,
+        "ai": {"configured": cfg["configured"], "enabled": cfg["enabled"]},
+        "scheduler": scheduler_state(),
+    }
 
 
 def scheduler_state() -> dict:
@@ -110,9 +134,24 @@ def stats():
 
 @router.post("/backup")
 def backup(target: str | None = None):
-    """在线备份（使用 SQLite backup API，安全处理 WAL）"""
+    """在线备份（使用 SQLite backup API，安全处理 WAL；仅允许写入 data_dir/backups 下）"""
+    backup_dir = (Path(settings.data_dir) / "backups").resolve()
+    backup_dir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    out = Path(target) if target else settings.data_dir / "backups" / ("workbench_%s.db" % ts)
+    if target is not None and str(target).strip() != "":
+        raw = str(target).strip()
+        if "\x00" in raw or ".." in raw.replace("\\", "/").split("/"):
+            raise ApiError(400, "INVALID_BACKUP_PATH", "备份目标路径不允许包含 '..' 路径穿越")
+        tp = Path(raw)
+        out = tp.resolve() if tp.is_absolute() else (backup_dir / tp).resolve()
+        if not _is_within_dir(out, backup_dir):
+            raise ApiError(400, "INVALID_BACKUP_PATH",
+                           "备份目标必须位于默认备份目录内：%s" % backup_dir)
+        if out.suffix.lower() not in (".db", ".sqlite", ".sqlite3"):
+            raise ApiError(400, "INVALID_BACKUP_PATH",
+                           "备份文件后缀必须为 .db / .sqlite / .sqlite3")
+    else:
+        out = (backup_dir / ("workbench_%s.db" % ts)).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     src = sqlite3.connect(str(settings.db_path))
     dst = sqlite3.connect(str(out))

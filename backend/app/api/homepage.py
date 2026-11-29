@@ -1,13 +1,13 @@
 """
-homepage.py —— 今日情报（首页准入）与信息质量相关 API
+homepage.py —— 今日情报（首页准入）与信息质量相关 API（v0.4.2 §7.8 时间准入强化）
 
 核心：首页不再"按时间取前 10 条"，而是走 value.homepage_gate() 准入门槛：
-  - 时间：只看 NEW/UPDATED（BACKFILL 不进首页）
+  - 时间：只看真实具备 `published_at` 且 `time_state` 为 NEW/UPDATED 的条目
+          （BACKFILL 与 UNKNOWN_DATE 严禁进入 top_changes / watchlist / personal）
   - 层级：只接受 S/A
   - 门槛：全球重要性 / 置信度 / 完整性
   - 配额：同机构 ≤2、同领域 ≤3、同一事件只取一条
-  - 不足 10 条就少于 10 条；0 条就明确说明原因
-  - 未分析内容进入「尚待判断」区，不冒充重要情报
+  - 未分析或无发布日期内容进入「尚待判断」区，绝不冒充今日重要情报
 """
 from __future__ import annotations
 
@@ -37,12 +37,24 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
     """今日情报：{top_changes, pending, watchlist, domains, stats}"""
     tz = _tz()
     start, end, day_str = time_model.brief_window(day, tz, hours)
-    # 查看历史某一天时，不把发布时间未知的存量内容带进那一天
-    today_str = datetime.now(timezone.utc).astimezone().strftime('%Y-%m-%d')
-    cands = assess_service.load_candidates(
+    _, _, today_str = time_model.brief_window(None, tz, 24)
+
+    raw_cands = assess_service.load_candidates(
         start, end, limit=600,
-        include_unknown_date=(day is None or day_str == today_str))
+        include_unknown_date=(day is None or day_str == today_str),
+    )
+    # 强制时间语义守卫：凡 published_at 缺失者一律归为 UNKNOWN_DATE（只可进 pending，绝不进首页正式板块）
+    cands: list[dict] = []
+    for c in raw_cands:
+        item = dict(c)
+        if not item.get("published_at"):
+            item["time_state"] = "UNKNOWN_DATE"
+        cands.append(item)
+
     gate = value.homepage_gate(cands)
+    start_naive = start.replace(tzinfo=None)
+    end_naive = end.replace(tzinfo=None)
+
     with session_scope() as s:
         def enrich(c: dict) -> dict:
             a = s.get(Article, c["article_id"])
@@ -53,13 +65,15 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
                            .order_by(ArticleAnalysis.analyzed_at.desc()).limit(1)).scalars().first()
             pub = s.get(Publisher, a.pub_id) if a.pub_id else None
             card = article_card(a, an, pub, None)
+            effective_ts = "UNKNOWN_DATE" if a.published_at is None else a.time_state
             card.update({
                 "value_tier": a.value_tier,
                 "content_kind": a.content_kind,
                 "content_kind_zh": value.CONTENT_KINDS.get(a.content_kind or "", a.content_kind),
-                "time_state": a.time_state,
-                "time_state_zh": time_model.TIME_STATES.get(a.time_state or "", a.time_state),
+                "time_state": effective_ts,
+                "time_state_zh": time_model.TIME_STATES.get(effective_ts or "", effective_ts),
                 "time_state_reason": a.time_state_reason,
+                "published_precision": getattr(a, "published_precision", None) or ("DAY" if a.published_at else "UNKNOWN"),
                 "global_importance": a.global_importance,
                 "domain_importance": a.domain_importance,
                 "completeness": a.completeness,
@@ -72,15 +86,19 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
             })
             return card
 
-        top = [enrich(c) for c in gate["selected"]]
+        top = [
+            enrich(c) for c in gate["selected"]
+            if c.get("published_at") and c.get("time_state") in ("NEW", "UPDATED")
+        ]
         pending = [enrich(c) for c in gate["pending"]] if include_pending else []
 
-        # 领域动态（只看 NEW/UPDATED，且按领域统计 S/A/B）
+        # 领域动态（只看具备真实发布时间且 NEW/UPDATED 的文章）
         dom_rows = s.execute(
             select(Article.primary_domain, Article.value_tier, func.count())
             .where(Article.time_state.in_(("NEW", "UPDATED")))
-            .where(Article.published_at >= start.replace(tzinfo=None))
-            .where(Article.published_at < end.replace(tzinfo=None))
+            .where(Article.published_at.isnot(None))
+            .where(Article.published_at >= start_naive)
+            .where(Article.published_at < end_naive)
             .where(Article.duplicate_of.is_(None))
             .group_by(Article.primary_domain, Article.value_tier)).all()
         dom_stats: dict[str, dict] = {}
@@ -91,14 +109,16 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
             dom_stats[key]["total"] += n
             dom_stats[key][tier or "U"] = dom_stats[key].get(tier or "U", 0) + n
 
-        # 关注主题动态（窗口内）
+        # 关注主题动态（严格要求具备窗口内真实发布时间，排除 BACKFILL / UNKNOWN_DATE）
         personal = []
-        tms = s.execute(select(TopicMatch).where(TopicMatch.matched_at >= start)
+        tms = s.execute(select(TopicMatch).where(TopicMatch.matched_at >= start_naive)
                         .limit(60)).scalars().all()
         tnames = {t.id: t.name for t in s.execute(select(Topic)).scalars().all()}
         for tm in tms:
             a = s.get(Article, tm.article_id)
             if a is None or a.duplicate_of is not None:
+                continue
+            if a.published_at is None or (a.time_state or "") in ("BACKFILL", "UNKNOWN_DATE", "FUTURE_DATE"):
                 continue
             item = enrich({"article_id": a.article_id})
             item["topic"] = tnames.get(tm.topic_id)
@@ -107,23 +127,25 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
             if len(personal) >= 8:
                 break
 
-        # 值得继续观察：B 级但证据强/置信度低的
-        watch = [enrich(c) for c in cands if c.get("value_tier") == "B"
-                 and (c.get("domain_importance") or 0) >= 58][:8]
+        # 值得继续观察：同样排除无日期或历史补采内容
+        watch = [
+            enrich(c) for c in cands
+            if c.get("published_at")
+            and c.get("time_state") in ("NEW", "UPDATED")
+            and c.get("value_tier") == "B"
+            and (c.get("domain_importance") or 0) >= 58
+        ][:8]
 
         brief = s.execute(select(DailyBrief).where(DailyBrief.brief_date == day_str)
                           ).scalars().first()
-        # 口径说明：
-        #  new_or_updated / unknown_date / future_date  = 发布时间落在窗口内的候选
-        #  backfill_collected_today = 今天采集到的、但发布于更早的历史内容（不进今日情报）
         backfill_today = s.execute(
             select(func.count()).select_from(Article)
             .where(Article.time_state == "BACKFILL")
-            .where(Article.collected_at >= start.replace(tzinfo=None))
-            .where(Article.collected_at < end.replace(tzinfo=None))).scalar_one()
+            .where(Article.collected_at >= start_naive)
+            .where(Article.collected_at < end_naive)).scalar_one()
         counts = {
             "candidates_in_window": gate["stats"]["candidates"],
-            "new_or_updated": sum(1 for c in cands if c.get("time_state") in ("NEW", "UPDATED")),
+            "new_or_updated": sum(1 for c in cands if c.get("published_at") and c.get("time_state") in ("NEW", "UPDATED")),
             "backfill_collected_today": backfill_today,
             "unknown_date": sum(1 for c in cands if c.get("time_state") == "UNKNOWN_DATE"),
             "future_date": sum(1 for c in cands if c.get("time_state") == "FUTURE_DATE"),
@@ -170,13 +192,14 @@ def quality_distribution(days: int = 7):
 
         home_rate = con.execute(
             "SELECT COUNT(*) FROM articles WHERE time_state IN ('NEW','UPDATED') "
-            "AND value_tier IN ('S','A') AND collected_at >= ?",
+            "AND published_at IS NOT NULL AND value_tier IN ('S','A') AND collected_at >= ?",
             (since.isoformat(sep=" "),)).fetchone()[0]
         total_recent = con.execute("SELECT COUNT(*) FROM articles WHERE collected_at >= ?",
                                    (since.isoformat(sep=" "),)).fetchone()[0]
         new_updated = con.execute(
             "SELECT COUNT(*) FROM articles WHERE time_state IN ('NEW','UPDATED') "
-            "AND collected_at >= ?", (since.isoformat(sep=" "),)).fetchone()[0]
+            "AND published_at IS NOT NULL AND collected_at >= ?",
+            (since.isoformat(sep=" "),)).fetchone()[0]
         high_all = con.execute(
             "SELECT COUNT(*) FROM articles WHERE value_tier IN ('S','A') "
             "AND collected_at >= ?", (since.isoformat(sep=" "),)).fetchone()[0]
@@ -188,7 +211,6 @@ def quality_distribution(days: int = 7):
             "by_primary_domain": dist("primary_domain"),
             "new_or_updated": new_updated,
             "high_value_count": high_all,
-            # 口径：窗口内 S/A 占"窗口内新发布(UPDATED/NEW)"的比例 —— 这是首页真实可用供给
             "high_value_ratio": round(100.0 * home_rate / new_updated, 1) if new_updated else 0.0,
             "high_value_ratio_all": round(100.0 * high_all / total_recent, 1) if total_recent else 0.0,
             "content_kinds_legend": value.CONTENT_KINDS,

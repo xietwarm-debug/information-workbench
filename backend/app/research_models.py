@@ -92,6 +92,9 @@ class SearchTask(Base):
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     paused_at: Mapped[datetime | None] = mapped_column(DateTime)
     last_heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime)
+    # v0.4.2 事务与部分失败语义
+    partial_failure: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    failed_steps: Mapped[list | None] = mapped_column(JSON)
 
     __table_args__ = (Index("ix_task_status_priority", "status", "priority"),)
 
@@ -211,8 +214,14 @@ class EvidenceDiscovery(Base):
     article_id: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
     event_id: Mapped[str | None] = mapped_column(String(24), index=True)
     evidence_class: Mapped[str | None] = mapped_column(String(28))
+    final_evidence_class: Mapped[str | None] = mapped_column(String(28), index=True)
     claim_id: Mapped[str | None] = mapped_column(String(32))
     snippet: Mapped[str | None] = mapped_column(Text)
+    raw_quote: Mapped[str | None] = mapped_column(Text)
+    quote_match_kind: Mapped[str | None] = mapped_column(String(24))
+    quote_verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    char_start: Mapped[int | None] = mapped_column(Integer)
+    char_end: Mapped[int | None] = mapped_column(Integer)
     independent_group: Mapped[str | None] = mapped_column(String(64))
     contribution_note: Mapped[str | None] = mapped_column(String(600))
     judged_by: Mapped[str | None] = mapped_column(String(24))
@@ -296,3 +305,43 @@ class ResearchReport(Base):
     markdown: Mapped[str | None] = mapped_column(Text)
     credits: Mapped[float] = mapped_column(Float, default=0.0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class ResearchTaskEvent(Base):
+    __tablename__ = "research_task_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    task_id: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    from_status: Mapped[str | None] = mapped_column(String(24))
+    to_status: Mapped[str] = mapped_column(String(24), nullable=False)
+    reason: Mapped[str | None] = mapped_column(String(400))
+    actor: Mapped[str | None] = mapped_column(String(24), default="system")
+    at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class BudgetLedger(Base):
+    __tablename__ = "budget_ledger"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    reservation_id: Mapped[str | None] = mapped_column(String(48), index=True)
+    task_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    kind: Mapped[str] = mapped_column(String(24), nullable=False)
+    provider: Mapped[str | None] = mapped_column(String(40))
+    estimated: Mapped[float] = mapped_column(Float, default=0.0, server_default="0")
+    reserved: Mapped[float] = mapped_column(Float, default=0.0, server_default="0")
+    actual: Mapped[float] = mapped_column(Float, default=0.0, server_default="0")
+    released: Mapped[float] = mapped_column(Float, default=0.0, server_default="0")
+    confirmed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    settled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1")
+    ok: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1")
+    detail: Mapped[str | None] = mapped_column(String(400))
+    at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class SearchQueryCache(Base):
+    __tablename__ = "search_query_cache"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    query: Mapped[str | None] = mapped_column(String(400))
+    provider: Mapped[str | None] = mapped_column(String(40))
+    hits: Mapped[int] = mapped_column(Integer, default=0)
+    payload: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+

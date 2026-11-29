@@ -13,8 +13,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from ..analysis import governor, pipeline
+from ..analysis.client import usage_snapshot
 from ..config import settings
 from ..db import raw_connect
+from ..exports import obsidian
 from ..events import brief as event_brief
 from ..events import cluster as event_cluster
 from ..events import dossier as event_dossier
@@ -252,18 +254,19 @@ class ExportIn(BaseModel):
     event_ids: list[str] | None = None
     domain: str | None = None
     limit: int = 0
+    out_dir: str | None = None
 
 
 @router.post("/export")
 def export(body: ExportIn):
-    out = Path(settings.obsidian_dir)
+    out = obsidian.resolve_export_dir(body.out_dir)
     return event_export.export_events(body.event_ids, out_dir=out, domain=body.domain,
-                                     limit=body.limit)
+                                      limit=body.limit)
 
 
 @router.post("/{event_id}/export")
-def export_one(event_id: str):
-    out = Path(settings.obsidian_dir)
+def export_one(event_id: str, out_dir: str | None = None):
+    out = obsidian.resolve_export_dir(out_dir)
     r = event_export.export_event(event_id, out)
     if not r.get("ok"):
         raise HTTPException(status_code=404, detail=r.get("error"))
@@ -293,14 +296,32 @@ def import_evidence(event_id: str, payload: dict):
 # ---------------------------------------------------------------- 治理
 @router.get("/system/health")
 def system_health():
-    return {"governor": governor.state_dict(),
-            "plan": governor.adaptive_plan(
-                l2_queue=pipeline.count_queue(2), l3_queue=pipeline.count_queue(3),
-                credits_left=float((pipeline.queue_status().get("history") or {}).get(
-                    "credits_24h") or 0.0) * 0 + 999.0),
-            "queue": {k: pipeline.queue_status()[k] for k in
-                      ("l2_queue", "l3_queue", "queue_total", "throughput_per_hour",
-                       "backfill_days_guard")}}
+    snap = usage_snapshot()
+    rem_daily = float(snap.get("remaining_credits") or 0.0)
+    credits_left = round(max(0.0, rem_daily - governor.reserved_credits()), 4)
+    qs = pipeline.queue_status()
+    avg_cr = float(snap.get("avg_credits_per_call") or 0.25) or 0.25
+    return {
+        "governor": governor.state_dict(),
+        "plan": governor.adaptive_plan(
+            l2_queue=qs["l2_queue"],
+            l3_queue=qs["l3_queue"],
+            credits_left=credits_left,
+            avg_credits=avg_cr,
+        ),
+        "credits_left": credits_left,
+        "usage": snap,
+        "queue": {
+            k: qs[k]
+            for k in (
+                "l2_queue",
+                "l3_queue",
+                "queue_total",
+                "throughput_per_hour",
+                "backfill_days_guard",
+            )
+        },
+    }
 
 
 class PauseIn(BaseModel):

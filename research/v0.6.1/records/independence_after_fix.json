@@ -1,0 +1,1581 @@
+{
+  "generated_at": "2026-11-29T13:09:09Z",
+  "mode": "apply",
+  "db": "E:\\Work\\search\\information-workbench\\data\\runtime\\workbench.db",
+  "fix": "v0.6.1/P0-1/fix_org_identity",
+  "rule": {
+    "platform_key_forbidden": true,
+    "platform_domain_count": 44,
+    "org_key_when_platform": "organization_slug(publisher_name)",
+    "org_key_when_real_domain": "registrable_domain(homepage)",
+    "slug_rule": "NFKC+lower → 非[0-9a-z一-龥]→'-' → 丢结尾通用法律形式(inc/ltd/gmbh/co/corp/llc/plc/ag/sa…) → 去'-' 拼接",
+    "independence_key_rule": "primary → organization_id；非 primary → source_group_id（本项目约定，见文件头）",
+    "source_group_id": "未改（group id 不含可反推旧 org 的编码，无法安全判定；逐行列出待人工复核）"
+  },
+  "before": {
+    "naive_source_count": 390,
+    "publisher_count": 309,
+    "organization_count": 261,
+    "group_count": 343,
+    "primary_source_count": 341,
+    "primary_only_organization_count": 229,
+    "inflation_ratio": 1.7,
+    "naive_inflation_ratio": 1.49,
+    "by_role": {
+      "primary": 341,
+      "index": 40,
+      "aggregator": 3,
+      "mirror": 0,
+      "syndication": 0,
+      "republisher": 3,
+      "manual": 3
+    },
+    "index_as_publisher_suspect_count": 13,
+    "crowded_independence_key_count": 12
+  },
+  "after": {
+    "naive_source_count": 390,
+    "publisher_count": 309,
+    "organization_count": 275,
+    "group_count": 343,
+    "primary_source_count": 341,
+    "primary_only_organization_count": 242,
+    "inflation_ratio": 1.61,
+    "naive_inflation_ratio": 1.42,
+    "by_role": {
+      "primary": 341,
+      "index": 40,
+      "aggregator": 3,
+      "mirror": 0,
+      "syndication": 0,
+      "republisher": 3,
+      "manual": 3
+    },
+    "index_as_publisher_suspect_count": 13,
+    "crowded_independence_key_count": 11
+  },
+  "orgs": [
+    {
+      "new_organization_id": "org_2cqwcrz4dw7emozr",
+      "display_name": "中华人民共和国国务院办公厅",
+      "platform_domain": "www.gov.cn",
+      "rekeyed_from": [
+        "org_bs5sbpfcd4hlrk33"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_2ib2e57rtkhx26h6",
+      "display_name": "Hugging Face",
+      "platform_domain": "huggingface.co",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo",
+        "org_vypuljntq7qy3mfb"
+      ],
+      "sources": 4,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_2yga74q7rx3nqmcq",
+      "display_name": "The Metropolitan Museum of Art",
+      "platform_domain": "github.io",
+      "rekeyed_from": [
+        "org_b3qvw2cvay5ajs5p"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_34r5tcclcagivesl",
+      "display_name": "Zenodo",
+      "platform_domain": "zenodo.org",
+      "rekeyed_from": [
+        "org_bbs4ovt6thdcekcc"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_436525uabz33vxik",
+      "display_name": "Google Open Source Security Team",
+      "platform_domain": "github.io",
+      "rekeyed_from": [
+        "org_f4ekmj7uraanttc7"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_4nng3yghr6b4mije",
+      "display_name": "中国政府网",
+      "platform_domain": "www.gov.cn",
+      "rekeyed_from": [
+        "org_jsltcbatf7t2t73k"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_674nwsvl35wnknuz",
+      "display_name": "The Rust Project",
+      "platform_domain": "github.io",
+      "rekeyed_from": [
+        "org_b3qvw2cvay5ajs5p"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_6cqwernpmc5y474f",
+      "display_name": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+      "platform_domain": "www.gov.uk",
+      "rekeyed_from": [
+        "org_7ybbttwtu22bvp4u"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_7lsdj4pa73wsviby",
+      "display_name": "OpenReview",
+      "platform_domain": "openreview.net",
+      "rekeyed_from": [
+        "org_oarxdkodzyxqqbeh"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_aw4gqgavkv3a54o4",
+      "display_name": "Companhia Nacional de Abastecimento (CONAB, Brazil)",
+      "platform_domain": "www.gov.br",
+      "rekeyed_from": [
+        "org_lopx7cmonj2m66r4"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_biq6rm6ewjfw2qgx",
+      "display_name": "Center for Open Science",
+      "platform_domain": "osf.io",
+      "rekeyed_from": [
+        "org_nmioiuitbrsvlujg"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_bzjl6xqsg47mra5v",
+      "display_name": "UK Government Digital Service (GDS)",
+      "platform_domain": "www.gov.uk",
+      "rekeyed_from": [
+        "org_7ybbttwtu22bvp4u"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_cxchquwnbyqhooti",
+      "display_name": "CERN / OpenAIRE",
+      "platform_domain": "zenodo.org",
+      "rekeyed_from": [
+        "org_lvfe2ghckomlxajf"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_eksq5ll3i2glbt73",
+      "display_name": "United Nations Statistics Division (UNSD)",
+      "platform_domain": "un.org",
+      "rekeyed_from": [
+        "org_cfp4bfuaermwvzm4"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_f2knvshsgvoitr3u",
+      "display_name": "UN DESA Population Division",
+      "platform_domain": "un.org",
+      "rekeyed_from": [
+        "org_cfp4bfuaermwvzm4"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_gko35s463dn33zz3",
+      "display_name": "Competition and Markets Authority (CMA)",
+      "platform_domain": "www.gov.uk",
+      "rekeyed_from": [
+        "org_7ybbttwtu22bvp4u"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_gmxwws2qko54wfal",
+      "display_name": "UN News",
+      "platform_domain": "un.org",
+      "rekeyed_from": [
+        "org_cfp4bfuaermwvzm4"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_hz22vzvngutydf4j",
+      "display_name": "vLLM Project",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_b4wemskbwhmthwkk"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_inhebyylneyiwd3p",
+      "display_name": "Eurostat",
+      "platform_domain": "ec.europa.eu",
+      "rekeyed_from": [
+        "org_w24644atxsdii7db"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_j2orypw5omc6uwry",
+      "display_name": "Model Context Protocol",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_kc4lm2kvsxm42hit",
+      "display_name": "PyTorch Foundation / Meta",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_mgvb2n2q2txvqgc6",
+      "display_name": "CERN / DESY / Fermilab / IHEP / SLAC",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_2xybvor2bxfsgtic"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_mv5te4gpkesx7zff",
+      "display_name": "Directorate-General for Competition (DG COMP)",
+      "platform_domain": "ec.europa.eu",
+      "rekeyed_from": [
+        "org_w24644atxsdii7db"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_n3idg4kaxuzljlof",
+      "display_name": "WHO",
+      "platform_domain": "who.int",
+      "rekeyed_from": [
+        "org_2g5zov4ae6l63jvm"
+      ],
+      "sources": 5,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_n55mdar5vaos4uwr",
+      "display_name": "DeepSeek",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_ndjjsltmo3ejaa2c",
+      "display_name": "CERN",
+      "platform_domain": "zenodo.org",
+      "rekeyed_from": [
+        "org_bbs4ovt6thdcekcc"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_nix5l4mh3pps4zl6",
+      "display_name": "Cloud Native Computing Foundation (CNCF)",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_gjj5s3c6bdkd66vl",
+        "org_nqhdxtf54lgp622n"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_noauudhomprhrq3x",
+      "display_name": "GOV.UK",
+      "platform_domain": "www.gov.uk",
+      "rekeyed_from": [
+        "org_jjyqxhqtqkr3riwh"
+      ],
+      "sources": 3,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_ojhzf6glhbaioflq",
+      "display_name": "NASA",
+      "platform_domain": "nasa.gov",
+      "rekeyed_from": [
+        "org_u2bafkpdabnnmh46"
+      ],
+      "sources": 3,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_q7xfgbntnzkefsb3",
+      "display_name": "The MITRE Corporation",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo",
+        "org_pzrsxpqthdqpinbp"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_qqyix2sfibl2uue2",
+      "display_name": "LinkedIn",
+      "platform_domain": "linkedin.com",
+      "rekeyed_from": [
+        "org_nda6kw36ovezcpzu"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_rwlefs4s3zjfbifx",
+      "display_name": "Ecma International TC39",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "display_name": "European Commission",
+      "platform_domain": "ec.europa.eu",
+      "rekeyed_from": [
+        "org_w24644atxsdii7db"
+      ],
+      "sources": 7,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_smispfuif4f7wcy6",
+      "display_name": "arXiv",
+      "platform_domain": "arxiv.org",
+      "rekeyed_from": [
+        "org_f4jur2h5rcmwyx6t"
+      ],
+      "sources": 5,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_vcivdoslllapeluw",
+      "display_name": "Baidu",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_vishnk2vn46azd4z",
+      "display_name": "Figshare",
+      "platform_domain": "figshare.com",
+      "rekeyed_from": [
+        "org_t6sio6jglv7t34g6"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_xbbzy4gxbprfkioe",
+      "display_name": "Alibaba Cloud",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_xngphoxrhzinzpub",
+      "display_name": "World Bank",
+      "platform_domain": "worldbank.org",
+      "rekeyed_from": [
+        "org_axilk7cqrmo7ti65"
+      ],
+      "sources": 1,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_ycybbhmuhhpfp7r4",
+      "display_name": "GitHub",
+      "platform_domain": "github.com",
+      "rekeyed_from": [
+        "org_hlvqajdahaog6jmo"
+      ],
+      "sources": 2,
+      "exists": false
+    },
+    {
+      "new_organization_id": "org_zmu4ji52buprjtoj",
+      "display_name": "The World Bank Group",
+      "platform_domain": "worldbank.org",
+      "rekeyed_from": [
+        "org_axilk7cqrmo7ti65"
+      ],
+      "sources": 2,
+      "exists": false
+    }
+  ],
+  "moved_sources": [
+    {
+      "source_id": "src_7wrdlohrkqxxmeko",
+      "publisher_name": "Hugging Face",
+      "old_organization_id": "org_vypuljntq7qy3mfb",
+      "new_organization_id": "org_2ib2e57rtkhx26h6",
+      "old_independence_key": "org_vypuljntq7qy3mfb",
+      "new_independence_key": "org_2ib2e57rtkhx26h6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_eysbldwhueeximqb"
+    },
+    {
+      "source_id": "src_pmgatj47zi6t6hen",
+      "publisher_name": "Hugging Face",
+      "old_organization_id": "org_vypuljntq7qy3mfb",
+      "new_organization_id": "org_2ib2e57rtkhx26h6",
+      "old_independence_key": "grp_eysbldwhueeximqb",
+      "new_independence_key": "grp_eysbldwhueeximqb",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "grp_eysbldwhueeximqb"
+    },
+    {
+      "source_id": "src_mkoel77i6qevfn6t",
+      "publisher_name": "GitHub",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_ycybbhmuhhpfp7r4",
+      "old_independence_key": "src_mkoel77i6qevfn6t",
+      "new_independence_key": "src_mkoel77i6qevfn6t",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_mkoel77i6qevfn6t"
+    },
+    {
+      "source_id": "src_nrtansbr7rldfm7m",
+      "publisher_name": "Hugging Face",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_2ib2e57rtkhx26h6",
+      "old_independence_key": "grp_i646ei5cnw42qhu7",
+      "new_independence_key": "grp_i646ei5cnw42qhu7",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "grp_i646ei5cnw42qhu7"
+    },
+    {
+      "source_id": "src_4prpulacup2rjvtz",
+      "publisher_name": "arXiv",
+      "old_organization_id": "org_f4jur2h5rcmwyx6t",
+      "new_organization_id": "org_smispfuif4f7wcy6",
+      "old_independence_key": "org_f4jur2h5rcmwyx6t",
+      "new_independence_key": "org_smispfuif4f7wcy6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_xg7hhbijgtr3v4bi",
+      "publisher_name": "arXiv",
+      "old_organization_id": "org_f4jur2h5rcmwyx6t",
+      "new_organization_id": "org_smispfuif4f7wcy6",
+      "old_independence_key": "org_f4jur2h5rcmwyx6t",
+      "new_independence_key": "org_smispfuif4f7wcy6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_smasq3bajhqrji35",
+      "publisher_name": "arXiv",
+      "old_organization_id": "org_f4jur2h5rcmwyx6t",
+      "new_organization_id": "org_smispfuif4f7wcy6",
+      "old_independence_key": "org_f4jur2h5rcmwyx6t",
+      "new_independence_key": "org_smispfuif4f7wcy6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_obbrmfyykyotvbcj",
+      "publisher_name": "OpenReview",
+      "old_organization_id": "org_oarxdkodzyxqqbeh",
+      "new_organization_id": "org_7lsdj4pa73wsviby",
+      "old_independence_key": "src_obbrmfyykyotvbcj",
+      "new_independence_key": "src_obbrmfyykyotvbcj",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_obbrmfyykyotvbcj"
+    },
+    {
+      "source_id": "src_p5oqwrzsvfm2qqe4",
+      "publisher_name": "Zenodo",
+      "old_organization_id": "org_bbs4ovt6thdcekcc",
+      "new_organization_id": "org_34r5tcclcagivesl",
+      "old_independence_key": "src_p5oqwrzsvfm2qqe4",
+      "new_independence_key": "src_p5oqwrzsvfm2qqe4",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_p5oqwrzsvfm2qqe4"
+    },
+    {
+      "source_id": "src_xqwujsnqjegnctsw",
+      "publisher_name": "Figshare",
+      "old_organization_id": "org_t6sio6jglv7t34g6",
+      "new_organization_id": "org_vishnk2vn46azd4z",
+      "old_independence_key": "src_xqwujsnqjegnctsw",
+      "new_independence_key": "src_xqwujsnqjegnctsw",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_xqwujsnqjegnctsw"
+    },
+    {
+      "source_id": "src_6cdzwjzh6v3rt6w3",
+      "publisher_name": "arXiv",
+      "old_organization_id": "org_f4jur2h5rcmwyx6t",
+      "new_organization_id": "org_smispfuif4f7wcy6",
+      "old_independence_key": "org_f4jur2h5rcmwyx6t",
+      "new_independence_key": "org_smispfuif4f7wcy6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_67art6nfaingojao",
+      "publisher_name": "CERN",
+      "old_organization_id": "org_bbs4ovt6thdcekcc",
+      "new_organization_id": "org_ndjjsltmo3ejaa2c",
+      "old_independence_key": "org_bbs4ovt6thdcekcc",
+      "new_independence_key": "org_ndjjsltmo3ejaa2c",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_67art6nfaingojao"
+    },
+    {
+      "source_id": "src_7pimwctak3suiy5i",
+      "publisher_name": "Eurostat",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_inhebyylneyiwd3p",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_inhebyylneyiwd3p",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_7pimwctak3suiy5i"
+    },
+    {
+      "source_id": "src_hvwpfjij4ih3z74w",
+      "publisher_name": "World Bank",
+      "old_organization_id": "org_axilk7cqrmo7ti65",
+      "new_organization_id": "org_xngphoxrhzinzpub",
+      "old_independence_key": "org_axilk7cqrmo7ti65",
+      "new_independence_key": "org_xngphoxrhzinzpub",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_hvwpfjij4ih3z74w"
+    },
+    {
+      "source_id": "src_lb2fpvs2xpoyk3ci",
+      "publisher_name": "UN News",
+      "old_organization_id": "org_cfp4bfuaermwvzm4",
+      "new_organization_id": "org_gmxwws2qko54wfal",
+      "old_independence_key": "org_cfp4bfuaermwvzm4",
+      "new_independence_key": "org_gmxwws2qko54wfal",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_lb2fpvs2xpoyk3ci"
+    },
+    {
+      "source_id": "src_xrtbcetwum2viy3b",
+      "publisher_name": "中国政府网",
+      "old_organization_id": "org_jsltcbatf7t2t73k",
+      "new_organization_id": "org_4nng3yghr6b4mije",
+      "old_independence_key": "org_jsltcbatf7t2t73k",
+      "new_independence_key": "org_4nng3yghr6b4mije",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_u3pozqyttzh5qwxr"
+    },
+    {
+      "source_id": "src_cgi2rwrhhuda6twm",
+      "publisher_name": "中国政府网",
+      "old_organization_id": "org_jsltcbatf7t2t73k",
+      "new_organization_id": "org_4nng3yghr6b4mije",
+      "old_independence_key": "org_jsltcbatf7t2t73k",
+      "new_independence_key": "org_4nng3yghr6b4mije",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_u3pozqyttzh5qwxr"
+    },
+    {
+      "source_id": "src_urmm7xa4ayf2522b",
+      "publisher_name": "GOV.UK",
+      "old_organization_id": "org_jjyqxhqtqkr3riwh",
+      "new_organization_id": "org_noauudhomprhrq3x",
+      "old_independence_key": "org_jjyqxhqtqkr3riwh",
+      "new_independence_key": "org_noauudhomprhrq3x",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_zlvmtemrrswugps7"
+    },
+    {
+      "source_id": "src_rphyzwnyop4j5lol",
+      "publisher_name": "GOV.UK",
+      "old_organization_id": "org_jjyqxhqtqkr3riwh",
+      "new_organization_id": "org_noauudhomprhrq3x",
+      "old_independence_key": "org_jjyqxhqtqkr3riwh",
+      "new_independence_key": "org_noauudhomprhrq3x",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_zlvmtemrrswugps7"
+    },
+    {
+      "source_id": "src_e2vtzxvtntkemwow",
+      "publisher_name": "GOV.UK",
+      "old_organization_id": "org_jjyqxhqtqkr3riwh",
+      "new_organization_id": "org_noauudhomprhrq3x",
+      "old_independence_key": "org_jjyqxhqtqkr3riwh",
+      "new_independence_key": "org_noauudhomprhrq3x",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_zlvmtemrrswugps7"
+    },
+    {
+      "source_id": "src_hfsqekniwjg3madd",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_hfsqekniwjg3madd"
+    },
+    {
+      "source_id": "src_tefhlrilsxkitkrp",
+      "publisher_name": "NASA",
+      "old_organization_id": "org_u2bafkpdabnnmh46",
+      "new_organization_id": "org_ojhzf6glhbaioflq",
+      "old_independence_key": "org_u2bafkpdabnnmh46",
+      "new_independence_key": "org_ojhzf6glhbaioflq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_qrobctgjwgkx55dj"
+    },
+    {
+      "source_id": "src_4mpxyz4ld7fvzu3v",
+      "publisher_name": "NASA",
+      "old_organization_id": "org_u2bafkpdabnnmh46",
+      "new_organization_id": "org_ojhzf6glhbaioflq",
+      "old_independence_key": "org_u2bafkpdabnnmh46",
+      "new_independence_key": "org_ojhzf6glhbaioflq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_qrobctgjwgkx55dj"
+    },
+    {
+      "source_id": "src_qacgmmwuhfq22ygt",
+      "publisher_name": "UN DESA Population Division",
+      "old_organization_id": "org_cfp4bfuaermwvzm4",
+      "new_organization_id": "org_f2knvshsgvoitr3u",
+      "old_independence_key": "org_cfp4bfuaermwvzm4",
+      "new_independence_key": "org_f2knvshsgvoitr3u",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_qacgmmwuhfq22ygt"
+    },
+    {
+      "source_id": "src_lnbylbfohuteljie",
+      "publisher_name": "WHO",
+      "old_organization_id": "org_2g5zov4ae6l63jvm",
+      "new_organization_id": "org_n3idg4kaxuzljlof",
+      "old_independence_key": "org_2g5zov4ae6l63jvm",
+      "new_independence_key": "org_n3idg4kaxuzljlof",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_lnbylbfohuteljie"
+    },
+    {
+      "source_id": "src_w3kxhzjipi44kxel",
+      "publisher_name": "WHO",
+      "old_organization_id": "org_2g5zov4ae6l63jvm",
+      "new_organization_id": "org_n3idg4kaxuzljlof",
+      "old_independence_key": "org_2g5zov4ae6l63jvm",
+      "new_independence_key": "org_n3idg4kaxuzljlof",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_w3kxhzjipi44kxel"
+    },
+    {
+      "source_id": "src_f4muxgnrwizyruqx",
+      "publisher_name": "LinkedIn",
+      "old_organization_id": "org_nda6kw36ovezcpzu",
+      "new_organization_id": "org_qqyix2sfibl2uue2",
+      "old_independence_key": "src_f4muxgnrwizyruqx",
+      "new_independence_key": "src_f4muxgnrwizyruqx",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_f4muxgnrwizyruqx"
+    },
+    {
+      "source_id": "src_i2rhp33zrb3dskwa",
+      "publisher_name": "Alibaba Cloud",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_xbbzy4gxbprfkioe",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_xbbzy4gxbprfkioe",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_i2rhp33zrb3dskwa"
+    },
+    {
+      "source_id": "src_rfckpjnntsb3bxf3",
+      "publisher_name": "Alibaba Cloud",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_xbbzy4gxbprfkioe",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_xbbzy4gxbprfkioe",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_rfckpjnntsb3bxf3"
+    },
+    {
+      "source_id": "src_7hke2poszshmrvfw",
+      "publisher_name": "Baidu",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_vcivdoslllapeluw",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_vcivdoslllapeluw",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_7hke2poszshmrvfw"
+    },
+    {
+      "source_id": "src_au635szxxztagvyi",
+      "publisher_name": "Center for Open Science",
+      "old_organization_id": "org_nmioiuitbrsvlujg",
+      "new_organization_id": "org_biq6rm6ewjfw2qgx",
+      "old_independence_key": "org_nmioiuitbrsvlujg",
+      "new_independence_key": "org_biq6rm6ewjfw2qgx",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_au635szxxztagvyi"
+    },
+    {
+      "source_id": "src_uba2uqig6jy52hp7",
+      "publisher_name": "CERN",
+      "old_organization_id": "org_bbs4ovt6thdcekcc",
+      "new_organization_id": "org_ndjjsltmo3ejaa2c",
+      "old_independence_key": "org_bbs4ovt6thdcekcc",
+      "new_independence_key": "org_ndjjsltmo3ejaa2c",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_uba2uqig6jy52hp7"
+    },
+    {
+      "source_id": "src_leuci7nldttfclv6",
+      "publisher_name": "CERN / DESY / Fermilab / IHEP / SLAC",
+      "old_organization_id": "org_2xybvor2bxfsgtic",
+      "new_organization_id": "org_mgvb2n2q2txvqgc6",
+      "old_independence_key": "src_leuci7nldttfclv6",
+      "new_independence_key": "src_leuci7nldttfclv6",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_leuci7nldttfclv6"
+    },
+    {
+      "source_id": "src_j5er557njbxfst56",
+      "publisher_name": "CERN / OpenAIRE",
+      "old_organization_id": "org_lvfe2ghckomlxajf",
+      "new_organization_id": "org_cxchquwnbyqhooti",
+      "old_independence_key": "org_lvfe2ghckomlxajf",
+      "new_independence_key": "org_cxchquwnbyqhooti",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_j5er557njbxfst56"
+    },
+    {
+      "source_id": "src_4wi2kqvcu7exnm65",
+      "publisher_name": "Cloud Native Computing Foundation (CNCF)",
+      "old_organization_id": "org_gjj5s3c6bdkd66vl",
+      "new_organization_id": "org_nix5l4mh3pps4zl6",
+      "old_independence_key": "src_4wi2kqvcu7exnm65",
+      "new_independence_key": "src_4wi2kqvcu7exnm65",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_4wi2kqvcu7exnm65"
+    },
+    {
+      "source_id": "src_uk2wycpfvanuo2at",
+      "publisher_name": "Cloud Native Computing Foundation (CNCF)",
+      "old_organization_id": "org_nqhdxtf54lgp622n",
+      "new_organization_id": "org_nix5l4mh3pps4zl6",
+      "old_independence_key": "org_nqhdxtf54lgp622n",
+      "new_independence_key": "org_nix5l4mh3pps4zl6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_uk2wycpfvanuo2at"
+    },
+    {
+      "source_id": "src_jt7vdnqldpltblxo",
+      "publisher_name": "Companhia Nacional de Abastecimento (CONAB, Brazil)",
+      "old_organization_id": "org_lopx7cmonj2m66r4",
+      "new_organization_id": "org_aw4gqgavkv3a54o4",
+      "old_independence_key": "org_lopx7cmonj2m66r4",
+      "new_independence_key": "org_aw4gqgavkv3a54o4",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_jt7vdnqldpltblxo"
+    },
+    {
+      "source_id": "src_zk6mtbgkivwdxi24",
+      "publisher_name": "Competition and Markets Authority (CMA)",
+      "old_organization_id": "org_7ybbttwtu22bvp4u",
+      "new_organization_id": "org_gko35s463dn33zz3",
+      "old_independence_key": "org_7ybbttwtu22bvp4u",
+      "new_independence_key": "org_gko35s463dn33zz3",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_zk6mtbgkivwdxi24"
+    },
+    {
+      "source_id": "src_jajmr2h6yipvbs4z",
+      "publisher_name": "arXiv",
+      "old_organization_id": "org_f4jur2h5rcmwyx6t",
+      "new_organization_id": "org_smispfuif4f7wcy6",
+      "old_independence_key": "org_f4jur2h5rcmwyx6t",
+      "new_independence_key": "org_smispfuif4f7wcy6",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_kkxvohrsqyedc5j5",
+      "publisher_name": "DeepSeek",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_n55mdar5vaos4uwr",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_n55mdar5vaos4uwr",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_kkxvohrsqyedc5j5"
+    },
+    {
+      "source_id": "src_c7e5la6gcrxylu7u",
+      "publisher_name": "Directorate-General for Competition (DG COMP)",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_mv5te4gpkesx7zff",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_mv5te4gpkesx7zff",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_c7e5la6gcrxylu7u"
+    },
+    {
+      "source_id": "src_47g5cwtj6kwwtkes",
+      "publisher_name": "Ecma International TC39",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_rwlefs4s3zjfbifx",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_rwlefs4s3zjfbifx",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_47g5cwtj6kwwtkes"
+    },
+    {
+      "source_id": "src_iwfccxldlblnvtoe",
+      "publisher_name": "Eurostat",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_inhebyylneyiwd3p",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_inhebyylneyiwd3p",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_iwfccxldlblnvtoe"
+    },
+    {
+      "source_id": "src_dapuafchqmsokfhr",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_dapuafchqmsokfhr"
+    },
+    {
+      "source_id": "src_3s7mcra5yjvfgn5y",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_3s7mcra5yjvfgn5y"
+    },
+    {
+      "source_id": "src_vqkg7tytjkvsz6on",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_vqkg7tytjkvsz6on"
+    },
+    {
+      "source_id": "src_3bcrlnzq3kv74rsk",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_3bcrlnzq3kv74rsk"
+    },
+    {
+      "source_id": "src_hfzlu4dl5qm2nkpt",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_hfzlu4dl5qm2nkpt"
+    },
+    {
+      "source_id": "src_eym26ykv6ft27pbi",
+      "publisher_name": "European Commission",
+      "old_organization_id": "org_w24644atxsdii7db",
+      "new_organization_id": "org_s25nntnjkysivpzq",
+      "old_independence_key": "org_w24644atxsdii7db",
+      "new_independence_key": "org_s25nntnjkysivpzq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_eym26ykv6ft27pbi"
+    },
+    {
+      "source_id": "src_t4i7hfm4bvx6bd6p",
+      "publisher_name": "GitHub",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_ycybbhmuhhpfp7r4",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_ycybbhmuhhpfp7r4",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_t4i7hfm4bvx6bd6p"
+    },
+    {
+      "source_id": "src_k2mvaxgwcbmhwujr",
+      "publisher_name": "Google Open Source Security Team",
+      "old_organization_id": "org_f4ekmj7uraanttc7",
+      "new_organization_id": "org_436525uabz33vxik",
+      "old_independence_key": "src_k2mvaxgwcbmhwujr",
+      "new_independence_key": "src_k2mvaxgwcbmhwujr",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_k2mvaxgwcbmhwujr"
+    },
+    {
+      "source_id": "src_4phbydvrght4tgfr",
+      "publisher_name": "Hugging Face",
+      "old_organization_id": "org_vypuljntq7qy3mfb",
+      "new_organization_id": "org_2ib2e57rtkhx26h6",
+      "old_independence_key": "grp_eysbldwhueeximqb",
+      "new_independence_key": "grp_eysbldwhueeximqb",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "grp_eysbldwhueeximqb"
+    },
+    {
+      "source_id": "src_ynmnhfs2ss2qfyo3",
+      "publisher_name": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+      "old_organization_id": "org_7ybbttwtu22bvp4u",
+      "new_organization_id": "org_6cqwernpmc5y474f",
+      "old_independence_key": "org_7ybbttwtu22bvp4u",
+      "new_independence_key": "org_6cqwernpmc5y474f",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_ynmnhfs2ss2qfyo3"
+    },
+    {
+      "source_id": "src_igwqnqflckihxivu",
+      "publisher_name": "Model Context Protocol",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_j2orypw5omc6uwry",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_j2orypw5omc6uwry",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_igwqnqflckihxivu"
+    },
+    {
+      "source_id": "src_4er27qfqze7lwthk",
+      "publisher_name": "NASA",
+      "old_organization_id": "org_u2bafkpdabnnmh46",
+      "new_organization_id": "org_ojhzf6glhbaioflq",
+      "old_independence_key": "org_u2bafkpdabnnmh46",
+      "new_independence_key": "org_ojhzf6glhbaioflq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "grp_qrobctgjwgkx55dj"
+    },
+    {
+      "source_id": "src_rbl5fdhq5wtiisat",
+      "publisher_name": "PyTorch Foundation / Meta",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_kc4lm2kvsxm42hit",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_kc4lm2kvsxm42hit",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_rbl5fdhq5wtiisat"
+    },
+    {
+      "source_id": "src_kaxss6h2tq3hnons",
+      "publisher_name": "The Metropolitan Museum of Art",
+      "old_organization_id": "org_b3qvw2cvay5ajs5p",
+      "new_organization_id": "org_2yga74q7rx3nqmcq",
+      "old_independence_key": "org_b3qvw2cvay5ajs5p",
+      "new_independence_key": "org_2yga74q7rx3nqmcq",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_kaxss6h2tq3hnons"
+    },
+    {
+      "source_id": "src_bgdy7v7fac2euio5",
+      "publisher_name": "The MITRE Corporation",
+      "old_organization_id": "org_hlvqajdahaog6jmo",
+      "new_organization_id": "org_q7xfgbntnzkefsb3",
+      "old_independence_key": "org_hlvqajdahaog6jmo",
+      "new_independence_key": "org_q7xfgbntnzkefsb3",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_bgdy7v7fac2euio5"
+    },
+    {
+      "source_id": "src_qxkrrdukxslf473y",
+      "publisher_name": "The MITRE Corporation",
+      "old_organization_id": "org_pzrsxpqthdqpinbp",
+      "new_organization_id": "org_q7xfgbntnzkefsb3",
+      "old_independence_key": "org_pzrsxpqthdqpinbp",
+      "new_independence_key": "org_q7xfgbntnzkefsb3",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_qxkrrdukxslf473y"
+    },
+    {
+      "source_id": "src_2cwgghbtcyospp5h",
+      "publisher_name": "The Rust Project",
+      "old_organization_id": "org_b3qvw2cvay5ajs5p",
+      "new_organization_id": "org_674nwsvl35wnknuz",
+      "old_independence_key": "org_b3qvw2cvay5ajs5p",
+      "new_independence_key": "org_674nwsvl35wnknuz",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_2cwgghbtcyospp5h"
+    },
+    {
+      "source_id": "src_tv2bg6eqh6qq7heb",
+      "publisher_name": "The World Bank Group",
+      "old_organization_id": "org_axilk7cqrmo7ti65",
+      "new_organization_id": "org_zmu4ji52buprjtoj",
+      "old_independence_key": "src_tv2bg6eqh6qq7heb",
+      "new_independence_key": "src_tv2bg6eqh6qq7heb",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_tv2bg6eqh6qq7heb"
+    },
+    {
+      "source_id": "src_ft7x7sqlmiy3k52x",
+      "publisher_name": "The World Bank Group",
+      "old_organization_id": "org_axilk7cqrmo7ti65",
+      "new_organization_id": "org_zmu4ji52buprjtoj",
+      "old_independence_key": "org_axilk7cqrmo7ti65",
+      "new_independence_key": "org_zmu4ji52buprjtoj",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_ft7x7sqlmiy3k52x"
+    },
+    {
+      "source_id": "src_qnbsy3lxl4i4mbh5",
+      "publisher_name": "UK Government Digital Service (GDS)",
+      "old_organization_id": "org_7ybbttwtu22bvp4u",
+      "new_organization_id": "org_bzjl6xqsg47mra5v",
+      "old_independence_key": "org_7ybbttwtu22bvp4u",
+      "new_independence_key": "org_bzjl6xqsg47mra5v",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_qnbsy3lxl4i4mbh5"
+    },
+    {
+      "source_id": "src_ocb3ncqscbbtvyt6",
+      "publisher_name": "United Nations Statistics Division (UNSD)",
+      "old_organization_id": "org_cfp4bfuaermwvzm4",
+      "new_organization_id": "org_eksq5ll3i2glbt73",
+      "old_independence_key": "src_ocb3ncqscbbtvyt6",
+      "new_independence_key": "src_ocb3ncqscbbtvyt6",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_ocb3ncqscbbtvyt6"
+    },
+    {
+      "source_id": "src_j5bea2nlhsp7hgvs",
+      "publisher_name": "vLLM Project",
+      "old_organization_id": "org_b4wemskbwhmthwkk",
+      "new_organization_id": "org_hz22vzvngutydf4j",
+      "old_independence_key": "org_b4wemskbwhmthwkk",
+      "new_independence_key": "org_hz22vzvngutydf4j",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_j5bea2nlhsp7hgvs"
+    },
+    {
+      "source_id": "src_ldiyecxx63fzy7a6",
+      "publisher_name": "WHO",
+      "old_organization_id": "org_2g5zov4ae6l63jvm",
+      "new_organization_id": "org_n3idg4kaxuzljlof",
+      "old_independence_key": "org_2g5zov4ae6l63jvm",
+      "new_independence_key": "org_n3idg4kaxuzljlof",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_ldiyecxx63fzy7a6"
+    },
+    {
+      "source_id": "src_6ib5cou5vtwpsbon",
+      "publisher_name": "WHO",
+      "old_organization_id": "org_2g5zov4ae6l63jvm",
+      "new_organization_id": "org_n3idg4kaxuzljlof",
+      "old_independence_key": "org_2g5zov4ae6l63jvm",
+      "new_independence_key": "org_n3idg4kaxuzljlof",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_6ib5cou5vtwpsbon"
+    },
+    {
+      "source_id": "src_useys6aydmqt2t3v",
+      "publisher_name": "WHO",
+      "old_organization_id": "org_2g5zov4ae6l63jvm",
+      "new_organization_id": "org_n3idg4kaxuzljlof",
+      "old_independence_key": "src_useys6aydmqt2t3v",
+      "new_independence_key": "src_useys6aydmqt2t3v",
+      "independence_key_rule": "非primary→source_group_id",
+      "source_group_id_unchanged": "src_useys6aydmqt2t3v"
+    },
+    {
+      "source_id": "src_zamqot5v6kjwdr3j",
+      "publisher_name": "中华人民共和国国务院办公厅",
+      "old_organization_id": "org_bs5sbpfcd4hlrk33",
+      "new_organization_id": "org_2cqwcrz4dw7emozr",
+      "old_independence_key": "org_bs5sbpfcd4hlrk33",
+      "new_independence_key": "org_2cqwcrz4dw7emozr",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_zamqot5v6kjwdr3j"
+    },
+    {
+      "source_id": "src_ul4y7arbkhi7t7wi",
+      "publisher_name": "中华人民共和国国务院办公厅",
+      "old_organization_id": "org_bs5sbpfcd4hlrk33",
+      "new_organization_id": "org_2cqwcrz4dw7emozr",
+      "old_independence_key": "org_bs5sbpfcd4hlrk33",
+      "new_independence_key": "org_2cqwcrz4dw7emozr",
+      "independence_key_rule": "primary→organization_id",
+      "source_group_id_unchanged": "src_ul4y7arbkhi7t7wi"
+    }
+  ],
+  "source_group_id_unchanged": [
+    {
+      "source_id": "src_7wrdlohrkqxxmeko",
+      "source_group_id": "grp_eysbldwhueeximqb"
+    },
+    {
+      "source_id": "src_pmgatj47zi6t6hen",
+      "source_group_id": "grp_eysbldwhueeximqb"
+    },
+    {
+      "source_id": "src_mkoel77i6qevfn6t",
+      "source_group_id": "src_mkoel77i6qevfn6t"
+    },
+    {
+      "source_id": "src_nrtansbr7rldfm7m",
+      "source_group_id": "grp_i646ei5cnw42qhu7"
+    },
+    {
+      "source_id": "src_4prpulacup2rjvtz",
+      "source_group_id": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_xg7hhbijgtr3v4bi",
+      "source_group_id": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_smasq3bajhqrji35",
+      "source_group_id": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_obbrmfyykyotvbcj",
+      "source_group_id": "src_obbrmfyykyotvbcj"
+    },
+    {
+      "source_id": "src_p5oqwrzsvfm2qqe4",
+      "source_group_id": "src_p5oqwrzsvfm2qqe4"
+    },
+    {
+      "source_id": "src_xqwujsnqjegnctsw",
+      "source_group_id": "src_xqwujsnqjegnctsw"
+    },
+    {
+      "source_id": "src_6cdzwjzh6v3rt6w3",
+      "source_group_id": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_67art6nfaingojao",
+      "source_group_id": "src_67art6nfaingojao"
+    },
+    {
+      "source_id": "src_7pimwctak3suiy5i",
+      "source_group_id": "src_7pimwctak3suiy5i"
+    },
+    {
+      "source_id": "src_hvwpfjij4ih3z74w",
+      "source_group_id": "src_hvwpfjij4ih3z74w"
+    },
+    {
+      "source_id": "src_lb2fpvs2xpoyk3ci",
+      "source_group_id": "src_lb2fpvs2xpoyk3ci"
+    },
+    {
+      "source_id": "src_xrtbcetwum2viy3b",
+      "source_group_id": "grp_u3pozqyttzh5qwxr"
+    },
+    {
+      "source_id": "src_cgi2rwrhhuda6twm",
+      "source_group_id": "grp_u3pozqyttzh5qwxr"
+    },
+    {
+      "source_id": "src_urmm7xa4ayf2522b",
+      "source_group_id": "grp_zlvmtemrrswugps7"
+    },
+    {
+      "source_id": "src_rphyzwnyop4j5lol",
+      "source_group_id": "grp_zlvmtemrrswugps7"
+    },
+    {
+      "source_id": "src_e2vtzxvtntkemwow",
+      "source_group_id": "grp_zlvmtemrrswugps7"
+    },
+    {
+      "source_id": "src_hfsqekniwjg3madd",
+      "source_group_id": "src_hfsqekniwjg3madd"
+    },
+    {
+      "source_id": "src_tefhlrilsxkitkrp",
+      "source_group_id": "grp_qrobctgjwgkx55dj"
+    },
+    {
+      "source_id": "src_4mpxyz4ld7fvzu3v",
+      "source_group_id": "grp_qrobctgjwgkx55dj"
+    },
+    {
+      "source_id": "src_qacgmmwuhfq22ygt",
+      "source_group_id": "src_qacgmmwuhfq22ygt"
+    },
+    {
+      "source_id": "src_lnbylbfohuteljie",
+      "source_group_id": "src_lnbylbfohuteljie"
+    },
+    {
+      "source_id": "src_w3kxhzjipi44kxel",
+      "source_group_id": "src_w3kxhzjipi44kxel"
+    },
+    {
+      "source_id": "src_f4muxgnrwizyruqx",
+      "source_group_id": "src_f4muxgnrwizyruqx"
+    },
+    {
+      "source_id": "src_i2rhp33zrb3dskwa",
+      "source_group_id": "src_i2rhp33zrb3dskwa"
+    },
+    {
+      "source_id": "src_rfckpjnntsb3bxf3",
+      "source_group_id": "src_rfckpjnntsb3bxf3"
+    },
+    {
+      "source_id": "src_7hke2poszshmrvfw",
+      "source_group_id": "src_7hke2poszshmrvfw"
+    },
+    {
+      "source_id": "src_au635szxxztagvyi",
+      "source_group_id": "src_au635szxxztagvyi"
+    },
+    {
+      "source_id": "src_uba2uqig6jy52hp7",
+      "source_group_id": "src_uba2uqig6jy52hp7"
+    },
+    {
+      "source_id": "src_leuci7nldttfclv6",
+      "source_group_id": "src_leuci7nldttfclv6"
+    },
+    {
+      "source_id": "src_j5er557njbxfst56",
+      "source_group_id": "src_j5er557njbxfst56"
+    },
+    {
+      "source_id": "src_4wi2kqvcu7exnm65",
+      "source_group_id": "src_4wi2kqvcu7exnm65"
+    },
+    {
+      "source_id": "src_uk2wycpfvanuo2at",
+      "source_group_id": "src_uk2wycpfvanuo2at"
+    },
+    {
+      "source_id": "src_jt7vdnqldpltblxo",
+      "source_group_id": "src_jt7vdnqldpltblxo"
+    },
+    {
+      "source_id": "src_zk6mtbgkivwdxi24",
+      "source_group_id": "src_zk6mtbgkivwdxi24"
+    },
+    {
+      "source_id": "src_jajmr2h6yipvbs4z",
+      "source_group_id": "grp_2hx6kqsidyccwgru"
+    },
+    {
+      "source_id": "src_kkxvohrsqyedc5j5",
+      "source_group_id": "src_kkxvohrsqyedc5j5"
+    },
+    {
+      "source_id": "src_c7e5la6gcrxylu7u",
+      "source_group_id": "src_c7e5la6gcrxylu7u"
+    },
+    {
+      "source_id": "src_47g5cwtj6kwwtkes",
+      "source_group_id": "src_47g5cwtj6kwwtkes"
+    },
+    {
+      "source_id": "src_iwfccxldlblnvtoe",
+      "source_group_id": "src_iwfccxldlblnvtoe"
+    },
+    {
+      "source_id": "src_dapuafchqmsokfhr",
+      "source_group_id": "src_dapuafchqmsokfhr"
+    },
+    {
+      "source_id": "src_3s7mcra5yjvfgn5y",
+      "source_group_id": "src_3s7mcra5yjvfgn5y"
+    },
+    {
+      "source_id": "src_vqkg7tytjkvsz6on",
+      "source_group_id": "src_vqkg7tytjkvsz6on"
+    },
+    {
+      "source_id": "src_3bcrlnzq3kv74rsk",
+      "source_group_id": "src_3bcrlnzq3kv74rsk"
+    },
+    {
+      "source_id": "src_hfzlu4dl5qm2nkpt",
+      "source_group_id": "src_hfzlu4dl5qm2nkpt"
+    },
+    {
+      "source_id": "src_eym26ykv6ft27pbi",
+      "source_group_id": "src_eym26ykv6ft27pbi"
+    },
+    {
+      "source_id": "src_t4i7hfm4bvx6bd6p",
+      "source_group_id": "src_t4i7hfm4bvx6bd6p"
+    },
+    {
+      "source_id": "src_k2mvaxgwcbmhwujr",
+      "source_group_id": "src_k2mvaxgwcbmhwujr"
+    },
+    {
+      "source_id": "src_4phbydvrght4tgfr",
+      "source_group_id": "grp_eysbldwhueeximqb"
+    },
+    {
+      "source_id": "src_ynmnhfs2ss2qfyo3",
+      "source_group_id": "src_ynmnhfs2ss2qfyo3"
+    },
+    {
+      "source_id": "src_igwqnqflckihxivu",
+      "source_group_id": "src_igwqnqflckihxivu"
+    },
+    {
+      "source_id": "src_4er27qfqze7lwthk",
+      "source_group_id": "grp_qrobctgjwgkx55dj"
+    },
+    {
+      "source_id": "src_rbl5fdhq5wtiisat",
+      "source_group_id": "src_rbl5fdhq5wtiisat"
+    },
+    {
+      "source_id": "src_kaxss6h2tq3hnons",
+      "source_group_id": "src_kaxss6h2tq3hnons"
+    },
+    {
+      "source_id": "src_bgdy7v7fac2euio5",
+      "source_group_id": "src_bgdy7v7fac2euio5"
+    },
+    {
+      "source_id": "src_qxkrrdukxslf473y",
+      "source_group_id": "src_qxkrrdukxslf473y"
+    },
+    {
+      "source_id": "src_2cwgghbtcyospp5h",
+      "source_group_id": "src_2cwgghbtcyospp5h"
+    },
+    {
+      "source_id": "src_tv2bg6eqh6qq7heb",
+      "source_group_id": "src_tv2bg6eqh6qq7heb"
+    },
+    {
+      "source_id": "src_ft7x7sqlmiy3k52x",
+      "source_group_id": "src_ft7x7sqlmiy3k52x"
+    },
+    {
+      "source_id": "src_qnbsy3lxl4i4mbh5",
+      "source_group_id": "src_qnbsy3lxl4i4mbh5"
+    },
+    {
+      "source_id": "src_ocb3ncqscbbtvyt6",
+      "source_group_id": "src_ocb3ncqscbbtvyt6"
+    },
+    {
+      "source_id": "src_j5bea2nlhsp7hgvs",
+      "source_group_id": "src_j5bea2nlhsp7hgvs"
+    },
+    {
+      "source_id": "src_ldiyecxx63fzy7a6",
+      "source_group_id": "src_ldiyecxx63fzy7a6"
+    },
+    {
+      "source_id": "src_6ib5cou5vtwpsbon",
+      "source_group_id": "src_6ib5cou5vtwpsbon"
+    },
+    {
+      "source_id": "src_useys6aydmqt2t3v",
+      "source_group_id": "src_useys6aydmqt2t3v"
+    },
+    {
+      "source_id": "src_zamqot5v6kjwdr3j",
+      "source_group_id": "src_zamqot5v6kjwdr3j"
+    },
+    {
+      "source_id": "src_ul4y7arbkhi7t7wi",
+      "source_group_id": "src_ul4y7arbkhi7t7wi"
+    }
+  ],
+  "skipped": [],
+  "orphaned_platform_orgs": [
+    {
+      "organization_id": "org_2g5zov4ae6l63jvm",
+      "canonical_domain": "who.int",
+      "display_name": "World Health Organization"
+    },
+    {
+      "organization_id": "org_2xybvor2bxfsgtic",
+      "canonical_domain": "github.com",
+      "display_name": "CERN / DESY / Fermilab / IHEP / SLAC"
+    },
+    {
+      "organization_id": "org_7ybbttwtu22bvp4u",
+      "canonical_domain": "www.gov.uk",
+      "display_name": "Competition and Markets Authority (CMA)"
+    },
+    {
+      "organization_id": "org_axilk7cqrmo7ti65",
+      "canonical_domain": "worldbank.org",
+      "display_name": "World Bank Group"
+    },
+    {
+      "organization_id": "org_b3qvw2cvay5ajs5p",
+      "canonical_domain": "github.io",
+      "display_name": "The Metropolitan Museum of Art"
+    },
+    {
+      "organization_id": "org_b4wemskbwhmthwkk",
+      "canonical_domain": "github.com",
+      "display_name": "vLLM Project"
+    },
+    {
+      "organization_id": "org_bbs4ovt6thdcekcc",
+      "canonical_domain": "zenodo.org",
+      "display_name": "CERN"
+    },
+    {
+      "organization_id": "org_bs5sbpfcd4hlrk33",
+      "canonical_domain": "www.gov.cn",
+      "display_name": "中华人民共和国国务院办公厅"
+    },
+    {
+      "organization_id": "org_cfp4bfuaermwvzm4",
+      "canonical_domain": "un.org",
+      "display_name": "United Nations"
+    },
+    {
+      "organization_id": "org_f4ekmj7uraanttc7",
+      "canonical_domain": "github.io",
+      "display_name": "Google Open Source Security Team"
+    },
+    {
+      "organization_id": "org_f4jur2h5rcmwyx6t",
+      "canonical_domain": "arxiv.org",
+      "display_name": "Cornell University"
+    },
+    {
+      "organization_id": "org_gjj5s3c6bdkd66vl",
+      "canonical_domain": "github.com",
+      "display_name": "Cloud Native Computing Foundation (CNCF)"
+    },
+    {
+      "organization_id": "org_hlvqajdahaog6jmo",
+      "canonical_domain": "github.com",
+      "display_name": "GitHub"
+    },
+    {
+      "organization_id": "org_jjyqxhqtqkr3riwh",
+      "canonical_domain": "www.gov.uk",
+      "display_name": "UK Government"
+    },
+    {
+      "organization_id": "org_jsltcbatf7t2t73k",
+      "canonical_domain": "www.gov.cn",
+      "display_name": "国务院"
+    },
+    {
+      "organization_id": "org_lopx7cmonj2m66r4",
+      "canonical_domain": "www.gov.br",
+      "display_name": "Companhia Nacional de Abastecimento (CONAB, Brazil)"
+    },
+    {
+      "organization_id": "org_lvfe2ghckomlxajf",
+      "canonical_domain": "zenodo.org",
+      "display_name": "CERN / OpenAIRE"
+    },
+    {
+      "organization_id": "org_nda6kw36ovezcpzu",
+      "canonical_domain": "linkedin.com",
+      "display_name": "LinkedIn"
+    },
+    {
+      "organization_id": "org_nmioiuitbrsvlujg",
+      "canonical_domain": "osf.io",
+      "display_name": "Center for Open Science"
+    },
+    {
+      "organization_id": "org_nqhdxtf54lgp622n",
+      "canonical_domain": "github.com",
+      "display_name": "Cloud Native Computing Foundation (CNCF)"
+    },
+    {
+      "organization_id": "org_oarxdkodzyxqqbeh",
+      "canonical_domain": "openreview.net",
+      "display_name": "OpenReview"
+    },
+    {
+      "organization_id": "org_pzrsxpqthdqpinbp",
+      "canonical_domain": "github.com",
+      "display_name": "The MITRE Corporation"
+    },
+    {
+      "organization_id": "org_t6sio6jglv7t34g6",
+      "canonical_domain": "figshare.com",
+      "display_name": "Figshare"
+    },
+    {
+      "organization_id": "org_u2bafkpdabnnmh46",
+      "canonical_domain": "nasa.gov",
+      "display_name": "NASA"
+    },
+    {
+      "organization_id": "org_vypuljntq7qy3mfb",
+      "canonical_domain": "huggingface.co",
+      "display_name": "Hugging Face"
+    },
+    {
+      "organization_id": "org_w24644atxsdii7db",
+      "canonical_domain": "ec.europa.eu",
+      "display_name": "European Commission"
+    }
+  ],
+  "created_orgs": 40,
+  "moved_source_rows": 70
+}

@@ -30,7 +30,7 @@
 | 实际启用 | **10** | 首批；Tier2 待观察后再放 |
 | 需换端点 `needs_endpoint` | 49 | 多为文档页/GitHub 仓库页/单篇文章 |
 | 需适配器 `needs_adapter` | 39 | 取到样本但字段/正文不足 |
-| 需配置 `needs_config` | 25 | 缺 API key / 需登录 / 需审批 |
+| 需配置 `needs_config` | 15 | 缺 API key / 需登录 / 需审批 |
 | 受限 `restricted` | 36 | robots 禁止 9、403 出口封锁 22、DNS 失效 5 |
 | 不可用 `unavailable` | 35 | 入口可达但无条目（空壳/JS 渲染页） |
 
@@ -49,8 +49,8 @@
 4. **通用 XML 不做猜测解析**：既非 SDMX 又非 feed 的 XML 各有私有约定，一律 `ADAPTER_REQUIRED`。
 5. **cursor 有 300 字符物理上限**：`registry_sources.cursor` 是 `String(300)`，大页面的完整行表
    无法整体塞进 cursor，只能存"顶部窗口 + 字符增量"。
-6. **正文覆盖只有 47/167**：详情页兜底受每源每轮 ≤6 次上限约束（且与采集共用请求预算）；
-   CMA/MHRA 各有 40 条，只有部分条目拿到正文。
+6. **正文覆盖只有 52/187**：详情页兜底受每源每轮 ≤6 次上限约束（且与采集共用请求预算）；
+   CMA/MHRA 各有 40 条，只有部分条目拿到正文；IETF 20 条为 API 记录，正文即结构化字段摘要。
 7. **未做语言检测堆叠**：未声明 charset 的简体中文页存在 cp949/gb18030 歧义，宁可 `partial` 也不猜。
 
 ---
@@ -66,8 +66,9 @@
 4. **导入 payload 保留可重放能力**：真实凭据会被阻断并脱敏，但示例 key 会保留——因为抹掉就失去重放价值。
 5. **注册表状态恢复需真实调度成功**：`record_outcome` 成功一次只清健康计数与熔断，
    `status` 从 `degraded` 回 `active` 需要一次真实调度（避免"手工记一笔成功"就宣称健康）。
-6. **v0.6 遗留缺陷已修但影响面需知**：`registry_sources.enabled` 服务端默认值是 1，
-   v0.6 导入的 141 条实际是"默认开启"；本轮修正为显式 `False` 并 `--reset` 归零（实测 390 → 0）。
+6. **v0.6 遗留缺陷已修**：`registry_sources.enabled` 服务端默认值原为 1（v0.6 导入的 141 条因此"默认开启"）；
+   本轮同时改为 **模型 `server_default="0"` + 导入显式 `enabled=False`**，并用 `--reset` 把存量归零（实测 390 → 0）。
+   注意：SQLite 的列默认值变更对新库生效；存量库已通过 `--reset` 与导入显式赋值覆盖。
 
 ---
 
@@ -86,7 +87,7 @@
 ## F. 明确不做的事（合规红线）
 
 - 不绕过 robots.txt：9 条 robots 禁止的来源标记 `suspended`，不采集。
-- 不绕过付费墙/登录/审批：25 条需凭据来源保留在 `needs_config`，未伪造成功。
+- 不绕过付费墙/登录/审批：15 条需凭据来源保留在 `needs_config`，未伪造成功。
 - 不伪造探测结果：单次 200 不等于"稳定可用"；失败一律如实记录 `failure.stage/reason`。
 - 不对第三方站点做压力测试：主机间隔 ≥2 s、每源 ≤3 请求、总量受日预算约束。
 - 不为了凑数启用未验证来源：核心 50 个全部有 L4 证据，启用 10 个先跑通全链路。
@@ -96,7 +97,7 @@
 ## G. 建议的下一轮（按价值排序）
 
 1. 给 `needs_adapter` 的 39 条填 `json_generic` 字段映射（最高性价比，多数只差"哪个字段是标题/日期"）。
-2. 给 25 条 `needs_config` 申请免费 key（FRED / DART / regulations.gov / EIA / ENTSO-E / O*NET 等）。
+2. 给 15 条 `needs_config` 申请免费 key（FRED / DART / regulations.gov / EIA / ENTSO-E / O*NET 等）。
 3. 观察 Tier1 10 个源 72 小时，再放 Tier2 40 个（用 `enable_batch.py --batch core_tier2`）。
 4. 把 `assert_signal_safety()` 接到准入流程里做上线前拦截（现在是只读工具）。
 5. JS 渲染子请求守卫接线后再评估是否开启（当前禁用是安全的默认）。

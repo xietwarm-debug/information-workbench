@@ -1,0 +1,47 @@
+﻿
+backend\app\registry\fetch.py:18:5. **IP 钉扎**：`pin_url()` 把"校验时解析出的 IP"直接作为连接目标（`https://<ip>/...` +
+backend\app\registry\fetch.py:22:6. **整体 deadline**（默认 30s，`guards.total_deadline_s()`）：在**每个流式分块**之间检查，
+backend\app\registry\fetch.py:23:   持续慢速吐字节的服务器也不能把请求拖过 deadline，超时记 `reason_code=TIMEOUT_TOTAL`；
+backend\app\registry\fetch.py:54:        "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16",
+backend\app\registry\fetch.py:56:        "224.0.0.0/4", "240.0.0.0/4", "::/128", "::1/128", "fc00::/7", "fe80::/10",
+backend\app\registry\fetch.py:125:def resolve_host(host: str, timeout: float | None = None) -> DNSResult:
+backend\app\registry\fetch.py:155:    dns = resolve_host(host)
+backend\app\registry\fetch.py:160:        raise UnsafeURLError("host %s resolves to non-public address(es): %s"
+backend\app\registry\fetch.py:176:class PinnedTarget:
+backend\app\registry\fetch.py:194:    resolved: tuple[str, ...] = ()
+backend\app\registry\fetch.py:202:                "host_header": self.host_header, "resolved": list(self.resolved),
+backend\app\registry\fetch.py:210:def pin_url(url: str, *, prefer_ipv4: bool = True) -> PinnedTarget:
+backend\app\registry\fetch.py:241:    return PinnedTarget(url=url, scheme=scheme, host=host, ip=ip, port=port,
+backend\app\registry\fetch.py:243:                        resolved=tuple(addrs))
+backend\app\registry\fetch.py:252:      * `Host` 头由调用方显式给出（见 `PinnedTarget.host_header`），虚拟主机不受影响；
+backend\app\registry\fetch.py:719:    resolved_ips: list[str] = field(default_factory=list)
+backend\app\registry\fetch.py:734:            "pinned_ip": self.pinned_ip, "resolved_ips": self.resolved_ips[:8],
+backend\app\registry\fetch.py:746:    - `total_deadline_s` 是整体 wall-clock 上限（se_v06 §4.1 自认的缺口）。
+backend\app\registry\fetch.py:752:                 total_deadline_s: float | None = None, verify_tls: bool = True,
+backend\app\registry\fetch.py:761:        # 整体 deadline：默认取 guards 的 30s（单次 read timeout 不能当整体上限用）。
+backend\app\registry\fetch.py:762:        self.total_deadline_s = float(guards.total_deadline_s()
+backend\app\registry\fetch.py:763:                                      if total_deadline_s is None else total_deadline
+_s)
+backend\app\registry\fetch.py:774:    def _client(self, pin: PinnedTarget | None = None) -> httpx.Client:
+backend\app\registry\fetch.py:791:    def _pin(self, url: str) -> PinnedTarget | None:
+backend\app\registry\fetch.py:793:        return pin_url(url) if self.pin_dns else None
+backend\app\registry\fetch.py:874:            remaining = self.total_deadline_s - (time.monotonic() - t_start)
+backend\app\registry\fetch.py:877:                out.error_message = "整体 wall-clock 超过 %.1fs" % self.total_deadline_s
+backend\app\registry\fetch.py:883:            remaining = self.total_deadline_s - (time.monotonic() - t_start)
+backend\app\registry\fetch.py:886:                out.error_message = "整体 wall-clock 超过 %.1fs（含限速等待）" % self.total_dead
+line_s
+backend\app\registry\fetch.py:910:                out.resolved_ips = list(pin.resolved)
+backend\app\registry\fetch.py:916:            # 否则 30s 的读超时会突破整体 deadline（慢速吐字节场景的核心漏洞）。
+backend\app\registry\fetch.py:981:                        deadline_hit = False
+backend\app\registry\fetch.py:990:                            # 分块之间检查整体 deadline：持续慢速吐字节也不能拖过上限
+backend\app\registry\fetch.py:991:                            if time.monotonic() - t_start > self.total_deadline_s:
+backend\app\registry\fetch.py:992:                                deadline_hit = True
+backend\app\registry\fetch.py:997:                        out.truncated = truncated or deadline_hit
+backend\app\registry\fetch.py:998:                        if deadline_hit:
+backend\app\registry\fetch.py:1003:                                                 % (self.total_deadline_s, len(body)
+))
+backend\app\registry\fetch.py:1064:            out.resolved_ips = list(pin.resolved)
+backend\app\registry\fetch.py:1099:                   total_deadline_s: float | None = None) -> HttpClient:
+backend\app\registry\fetch.py:1102:                      total_deadline_s=total_deadline_s,
+
+

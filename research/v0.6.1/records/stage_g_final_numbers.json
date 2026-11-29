@@ -1,33 +1,33 @@
 {
   "db": {
-    "articles_total": 2738,
+    "articles_total": 2758,
     "registry_sources": 390,
     "registry_enabled": 10,
     "registry_active": 9,
     "publishers": 1176,
     "channels": 2840,
-    "endpoints": 2992,
+    "endpoints": 2993,
     "events": 1453,
     "event_articles": 1531,
     "weak_signals": 21,
-    "material_links": 207,
+    "material_links": 227,
     "source_health": 390,
     "probe_runs": 391
   },
   "new_materials": {
-    "articles_after_v06_baseline": 167,
-    "with_body": 47,
-    "eligible_tier": 46,
+    "articles_after_v06_baseline": 187,
+    "with_body": 52,
+    "eligible_tier": 54,
     "no_published_at": 0,
-    "backfill_flagged": 165,
+    "backfill_flagged": 185,
     "by_tier": [
       [
         "U",
-        91
+        103
       ],
       [
         "C",
-        35
+        42
       ],
       [
         "D",
@@ -35,7 +35,7 @@
       ],
       [
         "B",
-        10
+        11
       ],
       [
         "A",
@@ -72,6 +72,13 @@
         "no_date": 0
       },
       {
+        "sid": "src_s5znskllgcdyisjr",
+        "provider": null,
+        "c": 20,
+        "avg_body": 223.0,
+        "no_date": 0
+      },
+      {
         "sid": "src_reg6lgdayyvcecgz",
         "provider": null,
         "c": 12,
@@ -100,7 +107,7 @@
         "no_date": 0
       }
     ],
-    "provenance_complete": 167
+    "provenance_complete": 187
   },
   "registry_status": [
     [
@@ -183,7 +190,7 @@
       "status": "active",
       "endpoint_kind": "json_api",
       "poll_interval_minutes": 360,
-      "next_run_at": "2026-11-29 18:46:58.939536"
+      "next_run_at": "2026-11-29 12:54:49.325504"
     },
     {
       "source_id": "src_smasq3bajhqrji35",

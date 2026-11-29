@@ -1,0 +1,33 @@
+{
+  "source_id": "src_s5znskllgcdyisjr",
+  "adapter_config": {
+    "mapping": {
+      "record_path": "objects",
+      "title_field": "title",
+      "date_field": "time",
+      "url_field": "resource_uri",
+      "id_field": "name"
+    }
+  },
+  "outcome": {
+    "ok": true,
+    "items": 20,
+    "new_articles": 20,
+    "duplicates": 0,
+    "filtered": 0,
+    "linked": 20,
+    "ingest_error": null,
+    "run_id": "regrun-33dc61cecb",
+    "error_type": null,
+    "http_status": 200,
+    "reason_code": null,
+    "note": "20 条记录（keys=abstract,ad,expires,external_url,group,id,intended_std_level,keywords）",
+    "text_chars": 784,
+    "date_coverage": 1.0,
+    "observed_format": "json",
+    "elapsed_ms": 2125,
+    "bytes_received": 18005,
+    "path": "adapter",
+    "adapter": "json_generic"
+  }
+}

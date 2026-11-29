@@ -13,7 +13,7 @@
 3. **重合度很低，是互补而非重复**：跨库端点 URL 规范化后完全相同的只有 **1 对**；共享 registrable domain 51 个，涉及我方 73 条、对方 90 条。真正的融合发生在**机构身份层**：41 个我方 org 与 47 个 Gemini publisher 对齐，61 条 Gemini 记录采纳我方组织/发布主体/独立性键，188 条按我方规则派生新身份。
 4. **冲突共 424 条**（分布在 234 条记录上），主因是上游**组织粒度过粗**（`org_us_gov` 一条 org 下挂 34 个 publisher、46 条记录）与**分组语义错位**（18 个 `source_group_id` 横跨多个 org）。
 5. **审核队列 95 行**：低置信身份候选 25、同域名同主体兄弟入口 38、同 publisher 多栏目（判定为非重复）15、角色/归属冲突 13、国别编码差异 1、端点范围合并 1、license 补位 1、端点类型冲突 1。
-6. **独立性口径未被污染**：Gemini 的 `source_group_id` 一律降级为 `provider_group_hint`；按其 group 口径计数会得到 309 个"独立单元"、按其 org 口径 207 个，而我方规则给出 274 个——三者互不相等，说明两套键不能互换。
+6. **独立性口径未被污染**：Gemini 的 `source_group_id` 一律降级为 `provider_group_hint`；按其 group 口径计数会得到 309 个"独立单元"、按其 org 口径 207 个，而我方规则给出 287 个——三者互不相等，说明两套键不能互换。（`independence_key` 数在 P0-1 修复后由 274 变为 287，见 §7.4 脚注。）
 7. **质量门**：390/390 条记录通过 v0.6 schema 校验（`records_failed = 0`）；同输入连续两次运行 `merged_registry.json` 的 SHA256 完全一致，可复算；独立复核脚本 `verify.py` 确认我方 141 条原样保留（唯一改动是 1 条 twin 的 `legal` 由上游补位）、provider 251 条全部被吸收、`provider_payload` 与 `gemini_raw` 逐字一致。
 
 ---
@@ -382,17 +382,19 @@ Gemini 记录完全套用同一函数，只换了输入：`organization_id_for(p
 
 ### 7.3 为什么也不采用其 `organization_id`
 
-98 个 org 覆盖 251 条（`org_us_gov` 46、`org_eu` 20、`org_cn_gov` 20、`org_un` 14）——它表达的是"主权实体/母体机构"，而我方需要的是"可归属的发布机构"。采用它会让 390 条记录只剩 207 个独立单元（膨胀比 1.88），而正确做法是用 `publisher_name + official_website` 派生细粒度 org（261 个 org，膨胀比 1.42）。
+98 个 org 覆盖 251 条（`org_us_gov` 46、`org_eu` 20、`org_cn_gov` 20、`org_un` 14）——它表达的是"主权实体/母体机构"，而我方需要的是"可归属的发布机构"。采用它会让 390 条记录只剩 207 个独立单元（膨胀比 1.88），而正确做法是用 `publisher_name + official_website` 派生细粒度 org（275 个 org，膨胀比 1.42）。
 
 ### 7.4 口径对比
 
 | 口径 | 独立单元 | 记录/单元 | 评价 |
 |---|---|---|---|
-| 我方 `independence_key`（primary→org，非 primary→group） | **274** | 1.42 | 本层采用 |
-| 我方 `organization_id`（纯 org 计数） | 261 | 1.49 | 事件级视图 |
+| 我方 `independence_key`（primary→org，非 primary→group） | **287** | 1.36 | 本层采用 |
+| 我方 `organization_id`（纯 org 计数） | 275 | 1.42 | 事件级视图 |
 | 我方 `source_group_id`（纯 group 计数） | 343 | 1.14 | 事件级上界 |
 | 若采用 Gemini `organization_id` | 207 | 1.88 | 过度合并，否决 |
 | 若采用 Gemini `source_group_id` | 309 | 1.26 | 主题分组，否决 |
+
+> **上表为 P0-1 修复后的复算值**（`research/v0.6.1/records/independence_after_fix.json`，口径出口 `service.independence_summary()`）：org 261 → 275、`independence_key` 274 → 287。旧值（261 / 274 / 1.49）对应"平台域名被当作机构键"的错误口径——`github.com`、`www.gov.uk`、`ec.europa.eu` 这类多租户主机上的不同机构被并成一家，因此旧数不可用。修复只改机构键，`source_id / channel_id / 端点` 一律未动，故 `source_group_id` 计数 343 不变。
 
 ---
 
@@ -468,7 +470,7 @@ json_api 157、html_list 117、rss 54、open_data 27、atom 20、manual_only 6�
 1. **无联网探测**：Gemini 侧 249 条全部 `status=candidate` / `observed_format=not_probed`，其"可用性"完全依赖上游调研结论（`DOCS_VERIFIED` 等 4 值）。本层的 `programmatic_verification` 与我方 141 条的实测结论不可直接比较。
 2. **机构名匹配是启发式**：`name_sim` + 缩写 + 域名 + 国家码的组合对英文机构名效果好，但 (a) 中文简称/全称混用需靠去前缀变体，(b) 部门级子单位（DG FISMA、NMPA CDE、C&SD）会被判为"母子"而非"同一"，(c) 召回偏保守：`US National Archives ↔ U.S. National Archives and Records Administration (NARA)` 因 0.667 未进候选，需人工补。共 14 个 medium 候选 + 38 个兄弟入口需人工裁决，即本层**故意放弃的召回**。
 3. **`INDEPENDENT_ANALYSIS` 与 `COMMUNITY_SIGNAL` 的 role 映射偏保守/偏激进各一端**：前者一律 primary，后者一律 aggregator，二者都属判断而非事实，已在 §3.1 标注。
-4. **group 继承只在"我方该 org 仅一个 group"时生效**：`same_org_multi_channel` 的多 group 机构（如 arXiv 4 条同组、OpenAI 4 条各自成组）不做二次归并，因此非 primary 记录的事件级分组仍按 `source_id` 计，可能轻微高估事件级独立数（274 个 `independence_key` vs 261 个 org）。
+4. **group 继承只在"我方该 org 仅一个 group"时生效**：`same_org_multi_channel` 的多 group 机构（如 arXiv 4 条同组、OpenAI 4 条各自成组）不做二次归并，因此非 primary 记录的事件级分组仍按 `source_id` 计，可能轻微高估事件级独立数（287 个 `independence_key` vs 275 个 org）。
 5. **provider 质量分不可比**：其 6 维（原创性/可追溯/权威/时效/独特价值/可编程性）与我方 6 维（access/metadata/freshness/authority/stability/legal）维度定义不同，tier 的 S 档我方无对应，故只保留不换算。任何"按分数排序的候选优先级"需人工复核。
 6. **我方既有编码瑕疵未改写**：`country="UK"`（应为 GB）与 `EU` 非 ISO，但 schema 只校验 `^([A-Z]{2}|GLOBAL)$`，本层以"不改写我方值"为原则，仅在比较侧归一，问题留待 v0.6.2 修 schema。
 7. **未做实体对齐的两类数据**：Gemini 的 `independent_crosscheck_sources`（自由文本机构名）与 `subdomains` 未与我们 141 条做实体对齐，仅存 `provider_payload`，因此"跨源独立交叉验证"这一步尚不能自动完成。

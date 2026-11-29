@@ -1,0 +1,550 @@
+﻿
+  backend\app\registry\service.py:7:- 状态写入的唯一入口是本文件的 `transition()`：04 文档 §7 的不变量 I5 要求
+  backend\app\registry\service.py:8:  “未验证源不得进入生产”，绕过这里直接给 `row.status` 赋值就是绕过治理；
+  backend\app\registry\service.py:9:- 独立性计数必须能同时给出 org 级（信号）与 group 级（事件）两个口径，
+> backend\app\registry\service.py:10:  所以查询都从 `registry_sources.independence_key / source_group_id` 反范式列出发，避免实时 join。
+  backend\app\registry\service.py:11:
+  backend\app\registry\service.py:12:DB 会话由调用方（API 层）用 `session_scope()` 提供，本层不自己开事务边界。
+  backend\app\registry\service.py:13:"""
+  backend\app\registry\service.py:14:from __future__ import annotations
+  backend\app\registry\service.py:15:
+  backend\app\registry\service.py:16:import csv
+  backend\app\registry\service.py:17:import io
+  backend\app\registry\service.py:18:from datetime import datetime, timedelta, timezone
+  backend\app\registry\service.py:19:from typing import Any, Iterable
+  backend\app\registry\service.py:20:
+  backend\app\registry\service.py:21:from sqlalchemy import func, or_, select
+  backend\app\registry\service.py:22:from sqlalchemy.orm import Session
+  backend\app\registry\service.py:23:
+  backend\app\registry\service.py:24:from ..config import settings
+  backend\app\registry\service.py:25:from ..models import utcnow
+  backend\app\registry\service.py:26:from . import identity
+  backend\app\registry\service.py:27:from .models import (ImportBatch, Organization, ProbeRun, RegistryChannel, Registr
+ySource,
+  backend\app\registry\service.py:28:                     ReviewQueueItem, SourceGroup, SourceGroupMember, SourceHealth
+,
+  backend\app\registry\service.py:29:                     SourceStatusHistory)
+  backend\app\registry\service.py:30:
+  backend\app\registry\service.py:31:# ============================================================ 常量（逐值对齐 se_v06.regi
+stry）
+  backend\app\registry\service.py:32:SOURCE_KINDS = (
+  backend\app\registry\service.py:33:    "rss", "atom", "json_api", "xml_api", "open_data", "html_list", "html_detail",
+  backend\app\registry\service.py:34:    "pdf_doc", "sitemap", "js_render", "calendar", "email", "manual_only",
+  backend\app\registry\service.py:35:    # ---- v0.6.1 新增接入方式（Stage D）----
+  backend\app\registry\service.py:82:# 目的是让 export → 修改 → import 能闭环，不再产生第二套列名。
+  backend\app\registry\service.py:83:CSV_COLUMNS = [
+  backend\app\registry\service.py:84:    "source_id", "organization_id", "publisher_id", "channel_id", "source_group_id
+",
+> backend\app\registry\service.py:85:    "independence_key", "group_reason", "display_name", "organization_name", "publ
+isher_name",
+  backend\app\registry\service.py:86:    "publisher_role", "country", "languages", "domain_category", "endpoint", "endp
+oint_kind",
+  backend\app\registry\service.py:87:    "observed_format", "access_mode", "status", "probe_http_status", "probe_sample
+_obtained",
+  backend\app\registry\service.py:88:    "probe_sample_parsed", "probe_text_chars", "probe_date_available", "quality_sc
+ore",
+  backend\app\registry\service.py:89:    "quality_tier", "needs_manual_review", "evidence_urls", "notes",
+  backend\app\registry\service.py:90:]
+  backend\app\registry\service.py:91:
+  backend\app\registry\service.py:92:# 导入时用于判定的“可变字段”（其余字段（如 created_at）不参与 diff）
+  backend\app\registry\service.py:93:TRACKED_FIELDS = (
+  backend\app\registry\service.py:94:    "display_name", "organization_id", "publisher_key", "publisher_name", "source_
+group_id",
+> backend\app\registry\service.py:95:    "independence_key", "publisher_role", "role", "endpoint", "endpoint_kind", "ob
+served_format",
+  backend\app\registry\service.py:96:    "access_mode", "languages", "country", "domain_category", "status", "quality_s
+core",
+  backend\app\registry\service.py:97:    "quality_tier", "quality_dims", "adapter", "adapter_config", "legal", "rate_po
+licy",
+  backend\app\registry\service.py:98:    "evidence", "notes", "auth_notes", "alt_endpoints",
+  backend\app\registry\service.py:99:)
+  backend\app\registry\service.py:100:
+  backend\app\registry\service.py:101:
+  backend\app\registry\service.py:102:def role_of(row: RegistrySource) -> str:
+  backend\app\registry\service.py:103:    """
+  backend\app\registry\service.py:104:    发布者角色的读取口径：`publisher_role` 优先，退回早期草稿列 `role`。
+  backend\app\registry\service.py:105:    独立性计数只认 primary（书目索引/聚合器不是一手来源），因此读取口径必须统一。
+  backend\app\registry\service.py:106:    """
+  backend\app\registry\service.py:107:    return (getattr(row, "publisher_role", None) or getattr(row, "role", None) or
+ "primary")
+  backend\app\registry\service.py:108:
+  backend\app\registry\service.py:109:
+  backend\app\registry\service.py:110:# ============================================================ 开关 / 时间
+  backend\app\registry\service.py:111:class RegistryError(Exception):
+  backend\app\registry\service.py:112:    """业务异常：API 层统一翻译成 {"error": {"code","message","detail"}} 信封。"""
+  backend\app\registry\service.py:113:
+  backend\app\registry\service.py:114:    def __init__(self, code: str, message: str, detail: Any = None, status: int =
+ 422):
+  backend\app\registry\service.py:115:        super().__init__(message)
+  backend\app\registry\service.py:116:        self.code = code
+  backend\app\registry\service.py:117:        self.message = message
+  backend\app\registry\service.py:118:        self.detail = detail
+  backend\app\registry\service.py:119:        self.status = status
+  backend\app\registry\service.py:120:
+  backend\app\registry\service.py:332:        "publisher_role": role_of(row),
+  backend\app\registry\service.py:333:        "source_group_id": row.source_group_id,
+  backend\app\registry\service.py:334:        "group_reason": (group.group_reason if group is not None else None),
+> backend\app\registry\service.py:335:        "independence_key": row.independence_key,
+  backend\app\registry\service.py:336:        "country": row.country,
+  backend\app\registry\service.py:337:        "languages": row.languages or [],
+  backend\app\registry\service.py:338:        "domain_category": row.domain_category,
+  backend\app\registry\service.py:339:        "endpoint": row.endpoint,
+  backend\app\registry\service.py:340:        "endpoint_kind": row.endpoint_kind,
+  backend\app\registry\service.py:341:        "observed_format": row.observed_format,
+  backend\app\registry\service.py:342:        "access_mode": row.access_mode,
+  backend\app\registry\service.py:343:        "status": row.status,
+  backend\app\registry\service.py:344:        "quality": quality_payload(row),
+  backend\app\registry\service.py:345:        "probe": probe_payload(probe),
+  backend\app\registry\service.py:346:        "health": health_payload(row, health),
+  backend\app\registry\service.py:347:        "needs_manual_review": bool(needs_review),
+  backend\app\registry\service.py:348:        "updated_at": iso_z(row.updated_at),
+  backend\app\registry\service.py:349:    }
+  backend\app\registry\service.py:350:
+  backend\app\registry\service.py:351:
+  backend\app\registry\service.py:352:def source_detail_extra(row: RegistrySource) -> dict:
+  backend\app\registry\service.py:353:    """契约 §2 中 `source` 块额外要求的字段。"""
+  backend\app\registry\service.py:354:    adapter = {"name": row.adapter, "config": row.adapter_config or {},
+  backend\app\registry\service.py:355:               "degradation_path": (row.schedule_rule or {}).get("degradation_pat
+h")}
+  backend\app\registry\service.py:356:    return {
+  backend\app\registry\service.py:357:        "alt_endpoints": row.alt_endpoints or [],
+  backend\app\registry\service.py:358:        "auth_notes": row.auth_notes or "",
+  backend\app\registry\service.py:359:        "rate_policy": row.rate_policy or {},
+  backend\app\registry\service.py:360:        "legal": row.legal or {},
+  backend\app\registry\service.py:383:        "organization_id": row.organization_id,
+  backend\app\registry\service.py:384:        "publisher_id": row.publisher_key,
+  backend\app\registry\service.py:385:        "source_group_id": row.source_group_id or row.source_id,
+> backend\app\registry\service.py:386:        "independence_key": row.independence_key,
+  backend\app\registry\service.py:387:        "display_name": row.display_name,
+  backend\app\registry\service.py:388:        "organization_name": (org.display_name if org is not None else row.displa
+y_name),
+  backend\app\registry\service.py:389:        "publisher_name": row.publisher_name or row.display_name,
+  backend\app\registry\service.py:390:        "publisher_role": role_of(row),
+  backend\app\registry\service.py:391:        "country": row.country or "GLOBAL",
+  backend\app\registry\service.py:392:        "languages": row.languages or ["en"],
+  backend\app\registry\service.py:393:        "domain_category": row.domain_category or "other",
+  backend\app\registry\service.py:394:        "endpoint": row.endpoint,
+  backend\app\registry\service.py:395:        "endpoint_kind": row.endpoint_kind,
+  backend\app\registry\service.py:396:        "access_mode": row.access_mode,
+  backend\app\registry\service.py:397:        "status": row.status,
+  backend\app\registry\service.py:398:        "evidence": row.evidence or [],
+  backend\app\registry\service.py:399:        "observed_format": row.observed_format or "not_probed",
+  backend\app\registry\service.py:400:        "group_reason": (group.group_reason if group is not None else "single"),
+  backend\app\registry\service.py:401:        "quality": quality_payload(row),
+  backend\app\registry\service.py:402:        "probe": probe_payload(probe),
+  backend\app\registry\service.py:403:        "legal": row.legal or {},
+  backend\app\registry\service.py:404:        "rate_policy": row.rate_policy or {},
+  backend\app\registry\service.py:405:        "adapter": {"name": row.adapter, "config": row.adapter_config or {}},
+  backend\app\registry\service.py:406:        "verification": {"method": "live_probe" if (probe is not None and probe.s
+ample_parsed)
+  backend\app\registry\service.py:407:                         else "unverified",
+  backend\app\registry\service.py:408:                         "needs_manual_review": bool(needs_review)},
+  backend\app\registry\service.py:409:        "notes": row.notes or "",
+  backend\app\registry\service.py:410:    }
+  backend\app\registry\service.py:411:    if row.alt_endpoints:
+  backend\app\registry\service.py:425:        "publisher_id": rec.get("publisher_id"),
+  backend\app\registry\service.py:426:        "channel_id": rec.get("channel_id") or "",
+  backend\app\registry\service.py:427:        "source_group_id": rec.get("source_group_id"),
+> backend\app\registry\service.py:428:        "independence_key": rec.get("independence_key"),
+  backend\app\registry\service.py:429:        "group_reason": rec.get("group_reason") or "",
+  backend\app\registry\service.py:430:        "display_name": rec.get("display_name"),
+  backend\app\registry\service.py:431:        "organization_name": rec.get("organization_name"),
+  backend\app\registry\service.py:432:        "publisher_name": rec.get("publisher_name"),
+  backend\app\registry\service.py:433:        "publisher_role": rec.get("publisher_role") or "primary",
+  backend\app\registry\service.py:434:        "country": rec.get("country"),
+  backend\app\registry\service.py:435:        "languages": ";".join(rec.get("languages") or []),
+  backend\app\registry\service.py:436:        "domain_category": rec.get("domain_category"),
+  backend\app\registry\service.py:437:        "endpoint": rec.get("endpoint"),
+  backend\app\registry\service.py:438:        "endpoint_kind": rec.get("endpoint_kind"),
+  backend\app\registry\service.py:439:        "observed_format": rec.get("observed_format") or "",
+  backend\app\registry\service.py:440:        "access_mode": rec.get("access_mode"),
+  backend\app\registry\service.py:441:        "status": rec.get("status"),
+  backend\app\registry\service.py:442:        "probe_http_status": probe.get("http_status") if probe.get("http_status")
+ is not None else "",
+  backend\app\registry\service.py:443:        "probe_sample_obtained": probe.get("sample_obtained"),
+  backend\app\registry\service.py:444:        "probe_sample_parsed": probe.get("sample_parsed"),
+  backend\app\registry\service.py:445:        "probe_text_chars": probe.get("text_chars") if probe.get("text_chars") is
+ not None else "",
+  backend\app\registry\service.py:446:        "probe_date_available": probe.get("date_available"),
+  backend\app\registry\service.py:447:        "quality_score": quality.get("score"),
+  backend\app\registry\service.py:448:        "quality_tier": quality.get("tier"),
+  backend\app\registry\service.py:449:        "needs_manual_review": rec.get("verification", {}).get("needs_manual_revi
+ew", False),
+  backend\app\registry\service.py:450:        "evidence_urls": ";".join(rec.get("evidence") or []),
+  backend\app\registry\service.py:451:        "notes": rec.get("notes") or "",
+  backend\app\registry\service.py:452:    }
+  backend\app\registry\service.py:453:
+  backend\app\registry\service.py:552:                "organization_id": row.organization_id,
+  backend\app\registry\service.py:553:                "display_name": (org.display_name if org is not None else None),
+  backend\app\registry\service.py:554:                "homepage": (org.homepage if org is not None else None),
+> backend\app\registry\service.py:555:                "independence_key": (org.independence_key if org is not None else
+ None),
+  backend\app\registry\service.py:556:                "source_count": int(org_sources or 0),
+  backend\app\registry\service.py:557:                "publisher_count": int(org_publishers or 0),
+  backend\app\registry\service.py:558:            },
+  backend\app\registry\service.py:559:            "publisher": {"publisher_id": row.publisher_key,
+  backend\app\registry\service.py:560:                          "display_name": row.publisher_name, "role": row.role},
+  backend\app\registry\service.py:561:            "group": {
+  backend\app\registry\service.py:562:                "source_group_id": row.source_group_id,
+  backend\app\registry\service.py:563:                "reason": (group.group_reason if group is not None else None),
+  backend\app\registry\service.py:564:                "members": members,
+  backend\app\registry\service.py:565:            },
+  backend\app\registry\service.py:566:        },
+  backend\app\registry\service.py:567:        "probes": [probe_payload(p) | {"probe_id": p.probe_id, "run_kind": p.run_
+kind}
+  backend\app\registry\service.py:568:                   for p in probes],
+  backend\app\registry\service.py:569:        "status_history": [{"from": h.from_status, "to": h.to_status, "at": iso_z
+(h.changed_at),
+  backend\app\registry\service.py:570:                            "by": h.actor, "reason": h.reason or h.reason_code,
+  backend\app\registry\service.py:571:                            "reason_code": h.reason_code} for h in history],
+  backend\app\registry\service.py:572:        "review_items": [{"item_id": r.id, "review_id": r.review_id,
+  backend\app\registry\service.py:573:                          "severity": r.severity, "code": r.reason_code,
+  backend\app\registry\service.py:574:                          "message": r.review_note, "state": r.status,
+  backend\app\registry\service.py:575:                          "created_at": iso_z(r.created_at)} for r in reviews],
+  backend\app\registry\service.py:576:        # 漂移事件由 health/drift 的 owner 提供，这里先给出契约要求的空数组（不伪造数据）
+  backend\app\registry\service.py:577:        "drift_events": [],
+  backend\app\registry\service.py:578:    }
+  backend\app\registry\service.py:579:
+  backend\app\registry\service.py:580:
+  backend\app\registry\service.py:593:            homepage=homepage,
+  backend\app\registry\service.py:594:            canonical_domain=domain or identity.slugify(display_name or organizat
+ion_id),
+  backend\app\registry\service.py:595:            extra_domains=[],
+> backend\app\registry\service.py:596:            independence_key=organization_id,
+  backend\app\registry\service.py:597:        )
+  backend\app\registry\service.py:598:        session.add(org)
+  backend\app\registry\service.py:599:        session.flush()
+  backend\app\registry\service.py:600:        return org
+  backend\app\registry\service.py:601:    if display_name and org.display_name != display_name and org.display_name == 
+organization_id:
+  backend\app\registry\service.py:602:        org.display_name = display_name
+  backend\app\registry\service.py:603:    if country and not org.country:
+  backend\app\registry\service.py:604:        org.country = country
+  backend\app\registry\service.py:605:    if homepage and not org.homepage:
+  backend\app\registry\service.py:606:        org.homepage = homepage
+  backend\app\registry\service.py:607:    if domain and domain != org.canonical_domain:
+  backend\app\registry\service.py:608:        extra = list(org.extra_domains or [])
+  backend\app\registry\service.py:609:        if domain not in extra:
+  backend\app\registry\service.py:610:            extra.append(domain)
+  backend\app\registry\service.py:611:            org.extra_domains = extra
+  backend\app\registry\service.py:612:    return org
+  backend\app\registry\service.py:613:
+  backend\app\registry\service.py:614:
+  backend\app\registry\service.py:615:def ensure_group(session: Session, *, group_id: str, display_name: str, group_rea
+son: str,
+  backend\app\registry\service.py:616:                 organization_id: str | None, member_source_id: str | None = None
+,
+  backend\app\registry\service.py:617:                 evidence_refs: list | None = None, added_by: str = "import") -> 
+SourceGroup:
+  backend\app\registry\service.py:618:    grp = session.get(SourceGroup, group_id)
+  backend\app\registry\service.py:619:    if grp is None:
+> backend\app\registry\service.py:620:        grp = SourceGroup(group_id=group_id, independence_key=group_id,
+  backend\app\registry\service.py:621:                          display_name=display_name or group_id,
+  backend\app\registry\service.py:622:                          group_reason=group_reason or "single",
+  backend\app\registry\service.py:623:                          organization_id=organization_id,
+  backend\app\registry\service.py:624:                          evidence_refs=evidence_refs or [])
+  backend\app\registry\service.py:625:        session.add(grp)
+  backend\app\registry\service.py:626:        session.flush()
+  backend\app\registry\service.py:627:        grp.created_at = grp.created_at or utcnow()
+  backend\app\registry\service.py:628:    if member_source_id:
+  backend\app\registry\service.py:629:        exists = session.execute(
+  backend\app\registry\service.py:630:            select(SourceGroupMember).where(SourceGroupMember.group_id == group_i
+d,
+  backend\app\registry\service.py:631:                                            SourceGroupMember.source_id == member
+_source_id)
+  backend\app\registry\service.py:632:        ).scalars().first()
+  backend\app\registry\service.py:633:        if exists is None:
+  backend\app\registry\service.py:634:            session.add(SourceGroupMember(group_id=group_id, source_id=member_sou
+rce_id,
+  backend\app\registry\service.py:635:                                          member_role="anchor" if group_id == mem
+ber_source_id
+  backend\app\registry\service.py:636:                                          else "member",
+  backend\app\registry\service.py:637:                                          added_by=added_by, confidence=1.0))
+  backend\app\registry\service.py:638:    return grp
+  backend\app\registry\service.py:639:
+  backend\app\registry\service.py:640:
+  backend\app\registry\service.py:641:def ensure_health(session: Session, source_id: str) -> SourceHealth:
+  backend\app\registry\service.py:642:    h = session.get(SourceHealth, source_id)
+  backend\app\registry\service.py:643:    if h is None:
+  backend\app\registry\service.py:644:        h = SourceHealth(source_id=source_id)
+  backend\app\registry\service.py:645:        session.add(h)
+  backend\app\registry\service.py:662:
+  backend\app\registry\service.py:663:
+  backend\app\registry\service.py:664:# ============================================================ 汇总
+> backend\app\registry\service.py:665:def _independence_breakdown(recs: list[dict]) -> dict:
+  backend\app\registry\service.py:666:    """
+  backend\app\registry\service.py:667:    单批记录的口径计算（列表级与域级共用同一份实现，避免出现第二套算法）。
+  backend\app\registry\service.py:668:
+  backend\app\registry\service.py:669:    分母为什么用 primary-only 机构数：`naive_source_count` 把 Crossref、OpenAlex、PubMed、
+  backend\app\registry\service.py:670:    DOI 索引这类**书目索引**也当成了来源，它们共享的是别人的材料，不提供独立一手信号。
+  backend\app\registry\service.py:671:    所以膨胀比 = 入口数 / 只拥有 primary 入口的机构数；索引/转载/人工角色单独计数、
+  backend\app\registry\service.py:672:    参与“总量”但不进入分母。
+  backend\app\registry\service.py:673:    """
+  backend\app\registry\service.py:674:    report = identity.inflation_report(recs)
+  backend\app\registry\service.py:675:    by_role: dict[str, int] = {r: 0 for r in PUBLISHER_ROLES}
+  backend\app\registry\service.py:676:    for rec in recs:
+  backend\app\registry\service.py:677:        role = rec.get("publisher_role") or "primary"
+  backend\app\registry\service.py:678:        by_role[role] = by_role.get(role, 0) + 1
+  backend\app\registry\service.py:679:    primary = [r for r in recs if (r.get("publisher_role") or "primary") == "prim
+ary"]
+  backend\app\registry\service.py:680:    primary_orgs = {r.get("organization_id") for r in primary if r.get("organizat
+ion_id")}
+  backend\app\registry\service.py:681:    return {
+  backend\app\registry\service.py:682:        "naive_source_count": report["source_count"],
+  backend\app\registry\service.py:683:        "publisher_count": report["publisher_count"],
+  backend\app\registry\service.py:684:        "organization_count": report["organization_count"],
+  backend\app\registry\service.py:685:        "group_count": report["group_count"],
+  backend\app\registry\service.py:686:        "primary_source_count": by_role.get("primary", 0),
+  backend\app\registry\service.py:687:        "primary_only_organization_count": len(primary_orgs),
+  backend\app\registry\service.py:688:        "index_role_sources": by_role.get("index", 0) + by_role.get("aggregator",
+ 0),
+  backend\app\registry\service.py:689:        "republisher_role_sources": by_role.get("republisher", 0)
+  backend\app\registry\service.py:690:        + by_role.get("syndication", 0) + by_role.get("mirror", 0),
+  backend\app\registry\service.py:695:    }
+  backend\app\registry\service.py:696:
+  backend\app\registry\service.py:697:
+> backend\app\registry\service.py:698:def independence_summary(session: Session, domain_category: str | None = None) ->
+ dict:
+  backend\app\registry\service.py:699:    """
+  backend\app\registry\service.py:700:    六行表口径（04 文档 §11）+ 角色感知：
+  backend\app\registry\service.py:701:    入口数 / publisher 数 / 机构数 / 分组数 / 仅 primary 机构数 / 膨胀比。
+  backend\app\registry\service.py:702:
+  backend\app\registry\service.py:703:    `publisher_role` 在 v0.6 是第一类字段（06 schema 必填）：只有 primary 才算独立一手来源。
+  backend\app\registry\service.py:704:    实测：141 条种子里 20 条是书目索引，若不加角色判断，`primary_only_organization_count`
+  backend\app\registry\service.py:705:    会从 89 虚高到 109（+20 个假独立机构），弱信号独立性门禁因此被系统性击穿。
+  backend\app\registry\service.py:706:
+  backend\app\registry\service.py:707:    v0.6.1 口径守护（本函数是**唯一**口径出口）：
+> backend\app\registry\service.py:708:      * 独立机构数只由 `publisher_role='primary'` 的行贡献（`_independence_breakdown`），
+  backend\app\registry\service.py:709:        index/aggregator/mirror/syndication/republisher/manual 只进"总量"不进分母；
+  backend\app\registry\service.py:710:      * 新增两项**只读**守卫结论（不改任何计数，只把"账本有问题"暴露出来）：
+  backend\app\registry\service.py:711:        `index_as_publisher_suspects`（声明 primary 但入口是书目索引库）、
+> backend\app\registry\service.py:712:        `crowded_independence_keys`（同一 independence_key 源数超过阈值）。
+  backend\app\registry\service.py:713:    """
+  backend\app\registry\service.py:714:    base = select(RegistrySource.source_id, RegistrySource.organization_id,
+  backend\app\registry\service.py:715:                  RegistrySource.source_group_id, RegistrySource.publisher_key,
+  backend\app\registry\service.py:716:                  RegistrySource.publisher_role, RegistrySource.role,
+  backend\app\registry\service.py:717:                  RegistrySource.domain_category)
+  backend\app\registry\service.py:718:    if domain_category:
+  backend\app\registry\service.py:719:        base = base.where(RegistrySource.domain_category == domain_category)
+  backend\app\registry\service.py:720:    rows = session.execute(base).all()
+  backend\app\registry\service.py:721:    recs = [{"source_id": r[0], "organization_id": r[1], "source_group_id": r[2],
+  backend\app\registry\service.py:722:             "publisher_id": r[3], "publisher_role": (r[4] or r[5] or "primary"),
+  backend\app\registry\service.py:723:             "domain_category": r[6]} for r in rows]
+> backend\app\registry\service.py:724:    out = _independence_breakdown(recs)
+  backend\app\registry\service.py:725:    # 口径自证：分母里的机构必须全部来自 primary 行（防止将来有人把角色过滤写丢）
+  backend\app\registry\service.py:726:    primary_orgs = {r["organization_id"] for r in recs
+  backend\app\registry\service.py:727:                    if (r.get("publisher_role") or "primary") == "primary"
+  backend\app\registry\service.py:728:                    and r.get("organization_id")}
+  backend\app\registry\service.py:729:    assert out["primary_only_organization_count"] == len(primary_orgs), \
+  backend\app\registry\service.py:730:        "独立性口径被破坏：独立机构数只能由 publisher_role='primary' 贡献"
+  backend\app\registry\service.py:731:    by_cat: dict[str, list[dict]] = {}
+  backend\app\registry\service.py:732:    for r in recs:
+  backend\app\registry\service.py:733:        by_cat.setdefault(r["domain_category"] or "other", []).append(r)
+  backend\app\registry\service.py:734:    out["by_domain_category"] = []
+  backend\app\registry\service.py:735:    for cat, items in sorted(by_cat.items()):
+> backend\app\registry\service.py:736:        bd = _independence_breakdown(items)
+  backend\app\registry\service.py:737:        out["by_domain_category"].append({
+  backend\app\registry\service.py:738:            "domain_category": cat,
+  backend\app\registry\service.py:739:            "sources": bd["naive_source_count"],
+  backend\app\registry\service.py:740:            "primary_sources": bd["primary_source_count"],
+  backend\app\registry\service.py:741:            "organizations": bd["organization_count"],
+  backend\app\registry\service.py:742:            "primary_only_organizations": bd["primary_only_organization_count"],
+  backend\app\registry\service.py:743:            "groups": bd["group_count"],
+  backend\app\registry\service.py:744:            "inflation_ratio": bd["inflation_ratio"],
+  backend\app\registry\service.py:745:        })
+  backend\app\registry\service.py:746:    # ---- v0.6.1 守卫结论（只读）
+  backend\app\registry\service.py:747:    suspects = index_as_publisher_suspects(session, domain_category=domain_catego
+ry)
+> backend\app\registry\service.py:748:    crowded = independence_key_crowding(session)
+  backend\app\registry\service.py:749:    out["index_as_publisher_suspects"] = suspects
+  backend\app\registry\service.py:750:    out["index_as_publisher_suspect_count"] = len(suspects)
+> backend\app\registry\service.py:751:    out["crowded_independence_keys"] = crowded
+> backend\app\registry\service.py:752:    out["crowded_independence_key_count"] = len(crowded)
+> backend\app\registry\service.py:753:    out["independence_threshold_source_count"] = guards_independence_threshold()
+  backend\app\registry\service.py:754:    return out
+  backend\app\registry\service.py:755:
+  backend\app\registry\service.py:756:
+  backend\app\registry\service.py:757:# ============================================================ 独立性守卫（v0.6.1）
+> backend\app\registry\service.py:758:def guards_independence_threshold() -> int:
+> backend\app\registry\service.py:759:    """同一 independence_key 允许的源数上限（默认 3，见 guards 的旋钮说明）。"""
+  backend\app\registry\service.py:760:    from . import guards
+> backend\app\registry\service.py:761:    return guards.independence_crowd_threshold()
+  backend\app\registry\service.py:762:
+  backend\app\registry\service.py:763:
+  backend\app\registry\service.py:764:def index_as_publisher_suspects(session: Session, *, domain_category: str | None 
+= None,
+  backend\app\registry\service.py:765:                                limit: int = 500) -> list[dict]:
+  backend\app\registry\service.py:766:    """
+  backend\app\registry\service.py:767:    "索引被误当原始发布者"检测（work item 7 第 2 条）。
+  backend\app\registry\service.py:768:
+  backend\app\registry\service.py:769:    判据：`publisher_role='primary'` **且** endpoint 主机命中已知书目索引库
+  backend\app\registry\service.py:770:    （crossref / openalex / pubmed / doaj / dblp / europepmc / semantic scholar /
+  backend\app\registry\service.py:771:    zenodo / figshare / hal / openaire / dataverse …，名单在 `guards.INDEX_DOMAINS`）。
+  backend\app\registry\service.py:772:    这些入口提供的是**别人的材料**，把它们算作 primary 会直接抬高
+  backend\app\registry\service.py:773:    `independent_source_count`，因此只报告、不自动改库（结论进
+  backend\app\registry\service.py:774:    `INDEX_AS_PUBLISHER_SUSPECT` 复核项，由人决定 index/aggregator 归类）。
+  backend\app\registry\service.py:775:    """
+  backend\app\registry\service.py:776:    from . import guards
+  backend\app\registry\service.py:777:    q = select(RegistrySource.source_id, RegistrySource.display_name,
+  backend\app\registry\service.py:778:               RegistrySource.endpoint, RegistrySource.publisher_role,
+  backend\app\registry\service.py:779:               RegistrySource.role, RegistrySource.organization_id,
+  backend\app\registry\service.py:780:               RegistrySource.domain_category)
+  backend\app\registry\service.py:781:    if domain_category:
+  backend\app\registry\service.py:782:        q = q.where(RegistrySource.domain_category == domain_category)
+  backend\app\registry\service.py:783:    out: list[dict] = []
+  backend\app\registry\service.py:784:    for sid, name, endpoint, role_p, role, org_id, cat in session.execute(q).all(
+):
+  backend\app\registry\service.py:785:        if (role_p or role or "primary") != "primary":
+  backend\app\registry\service.py:786:            continue
+  backend\app\registry\service.py:797:    return out
+  backend\app\registry\service.py:798:
+  backend\app\registry\service.py:799:
+> backend\app\registry\service.py:800:def independence_key_crowding(session: Session, *, threshold: int | None = None) 
+-> list[dict]:
+  backend\app\registry\service.py:801:    """
+  backend\app\registry\service.py:802:    "来源扩充导致独立性膨胀"检测（work item 7 第 3 条）。
+  backend\app\registry\service.py:803:
+> backend\app\registry\service.py:804:    同一 `independence_key` 下源数 > threshold（默认 3）说明"多入口 ≠ 多独立信号"：
+  backend\app\registry\service.py:805:    可能是同机构多栏目、镜像站或同域子站。只报告，是否合并由人决定。
+  backend\app\registry\service.py:806:    """
+> backend\app\registry\service.py:807:    thr = guards_independence_threshold() if threshold is None else int(threshold
+)
+  backend\app\registry\service.py:808:    rows = session.execute(
+> backend\app\registry\service.py:809:        select(RegistrySource.independence_key, func.count(),
+  backend\app\registry\service.py:810:               func.count(func.distinct(RegistrySource.organization_id)),
+  backend\app\registry\service.py:811:               func.count(func.distinct(RegistrySource.publisher_role)))
+  backend\app\registry\service.py:812:        .where(RegistrySource.soft_deleted.is_(False))
+> backend\app\registry\service.py:813:        .group_by(RegistrySource.independence_key)).all()
+> backend\app\registry\service.py:814:    out = [{"independence_key": key, "sources": int(n), "organizations": int(orgs
+ or 0),
+  backend\app\registry\service.py:815:            "publisher_roles": int(roles or 0), "threshold": thr,
+> backend\app\registry\service.py:816:            "reason": "同一 independence_key 已有 %d 个源（>%d），新增源不等于新增独立信号"
+  backend\app\registry\service.py:817:                      % (int(n), thr)}
+  backend\app\registry\service.py:818:           for key, n, orgs, roles in rows if int(n) > thr and key]
+> backend\app\registry\service.py:819:    out.sort(key=lambda r: (-r["sources"], r["independence_key"]))
+  backend\app\registry\service.py:820:    return out
+  backend\app\registry\service.py:821:
+  backend\app\registry\service.py:822:
+> backend\app\registry\service.py:823:def enqueue_independence_reviews(session: Session, *, batch_id: str | None = None
+,
+  backend\app\registry\service.py:824:                                threshold: int | None = None) -> dict:
+  backend\app\registry\service.py:825:    """
+  backend\app\registry\service.py:826:    把两类独立性守卫结论写进复核队列（幂等：`uq_rvw_open` 部分唯一索引天然去重）。
+  backend\app\registry\service.py:827:
+  backend\app\registry\service.py:828:    * `INDEX_AS_PUBLISHER_SUSPECT`：主体是**源**（人能直接看到是哪个入口）；
+> backend\app\registry\service.py:829:    * `INDEPENDENCE_KEY_CROWDED`：主体是**分组键**（subject_type='group'），
+  backend\app\registry\service.py:830:      一个拥挤的 key 只产出一条，避免 20 个源刷 20 条重复复核。
+  backend\app\registry\service.py:831:    """
+  backend\app\registry\service.py:832:    from . import guards, review_service
+  backend\app\registry\service.py:833:    queued_index = 0
+  backend\app\registry\service.py:834:    for item in index_as_publisher_suspects(session):
+  backend\app\registry\service.py:835:        if review_service.enqueue(session, subject_type="source",
+  backend\app\registry\service.py:836:                                  subject_id=item["source_id"],
+  backend\app\registry\service.py:837:                                  code=guards.INDEX_AS_PUBLISHER_SUSPECT,
+  backend\app\registry\service.py:838:                                  severity="warning", message=item["reason"],
+  backend\app\registry\service.py:839:                                  batch_id=batch_id, priority=110,
+  backend\app\registry\service.py:840:                                  evidence_refs=[str(item.get("endpoint"))[:800]]
+):
+  backend\app\registry\service.py:841:            queued_index += 1
+  backend\app\registry\service.py:842:    queued_crowd = 0
+> backend\app\registry\service.py:843:    for item in independence_key_crowding(session, threshold=threshold):
+  backend\app\registry\service.py:844:        if review_service.enqueue(session, subject_type="group",
+> backend\app\registry\service.py:845:                                  subject_id=item["independence_key"],
+> backend\app\registry\service.py:846:                                  code=guards.INDEPENDENCE_KEY_CROWDED,
+  backend\app\registry\service.py:847:                                  severity="warning", message=item["reason"],
+  backend\app\registry\service.py:848:                                  batch_id=batch_id, priority=150,
+> backend\app\registry\service.py:849:                                  evidence_refs=[str(item["independence_key"])]):
+  backend\app\registry\service.py:850:            queued_crowd += 1
+  backend\app\registry\service.py:851:    return {"index_as_publisher_suspect": queued_index,
+> backend\app\registry\service.py:852:            "independence_key_crowded": queued_crowd,
+  backend\app\registry\service.py:853:            "total": queued_index + queued_crowd}
+  backend\app\registry\service.py:854:
+  backend\app\registry\service.py:855:
+  backend\app\registry\service.py:856:def signal_safety_report(records: Iterable[dict], *,
+  backend\app\registry\service.py:857:                         existing_keys: Iterable[str] | None = None) -> dict:
+  backend\app\registry\service.py:858:    """
+  backend\app\registry\service.py:859:    弱信号污染前置报告的 service 侧入口（只读；实现见 `guards.assert_signal_safety`）。
+  backend\app\registry\service.py:860:
+  backend\app\registry\service.py:861:    为什么包一层：Stage F 准入可能只有 DB 里的源列表（没有原始导入记录），
+  backend\app\registry\service.py:862:    这里负责"从库读 → 转成纯记录 → 交给 guards 判定"，保证两条调用路径同一口径。
+  backend\app\registry\service.py:863:    """
+  backend\app\registry\service.py:864:    from . import guards
+  backend\app\registry\service.py:865:    return guards.assert_signal_safety(records, existing_keys=existing_keys)
+  backend\app\registry\service.py:866:
+  backend\app\registry\service.py:867:
+  backend\app\registry\service.py:868:def groups_summary(session: Session, *, organization_id: str | None = None,
+  backend\app\registry\service.py:869:                   reason: str | None = None) -> list[dict]:
+  backend\app\registry\service.py:870:    q = select(SourceGroup).where(SourceGroup.soft_deleted.is_(False))
+  backend\app\registry\service.py:871:    if organization_id:
+  backend\app\registry\service.py:872:        q = q.where(SourceGroup.organization_id == organization_id)
+  backend\app\registry\service.py:873:    if reason:
+  backend\app\registry\service.py:874:        q = q.where(SourceGroup.group_reason == reason)
+  backend\app\registry\service.py:875:    groups = session.execute(q.order_by(SourceGroup.group_id)).scalars().all()
+  backend\app\registry\service.py:876:    ids = [g.group_id for g in groups]
+  backend\app\registry\service.py:877:    members = session.execute(
+  backend\app\registry\service.py:890:            "source_group_id": g.group_id,
+  backend\app\registry\service.py:891:            "display_name": g.display_name,
+  backend\app\registry\service.py:892:            "reason": g.group_reason,
+> backend\app\registry\service.py:893:            "independence_key": g.independence_key,
+  backend\app\registry\service.py:894:            "organization_id": g.organization_id,
+  backend\app\registry\service.py:895:            "member_count": len(rows),
+  backend\app\registry\service.py:896:            "organizations": sorted({o for _, o, _ in rows if o}),
+  backend\app\registry\service.py:897:            "source_ids": [s for s, _, _ in rows],
+  backend\app\registry\service.py:898:            "avg_quality": round(sum(scores) / len(scores), 2) if scores else Non
+e,
+  backend\app\registry\service.py:899:        })
+  backend\app\registry\service.py:900:    return out
+  backend\app\registry\service.py:901:
+  backend\app\registry\service.py:902:
+  backend\app\registry\service.py:903:def organizations_summary(session: Session) -> list[dict]:
+  backend\app\registry\service.py:904:    orgs = session.execute(select(Organization).where(Organization.soft_deleted.i
+s_(False))
+  backend\app\registry\service.py:905:                           .order_by(Organization.organization_id)).scalars().all
+()
+  backend\app\registry\service.py:906:    stats = session.execute(
+  backend\app\registry\service.py:907:        select(RegistrySource.organization_id, func.count(),
+  backend\app\registry\service.py:908:               func.count(func.distinct(RegistrySource.publisher_key)),
+  backend\app\registry\service.py:909:               func.avg(RegistrySource.quality_score))
+  backend\app\registry\service.py:910:        .group_by(RegistrySource.organization_id)).all()
+  backend\app\registry\service.py:911:    by_org = {oid: (int(n), int(p or 0), (round(float(q), 2) if q is not None els
+e None))
+  backend\app\registry\service.py:912:              for oid, n, p, q in stats}
+  backend\app\registry\service.py:913:    out = []
+  backend\app\registry\service.py:914:    for o in orgs:
+  backend\app\registry\service.py:915:        n, p, q = by_org.get(o.organization_id, (0, 0, None))
+  backend\app\registry\service.py:916:        domains = [o.canonical_domain] + [d for d in (o.extra_domains or [])
+  backend\app\registry\service.py:917:                                          if d != o.canonical_domain]
+  backend\app\registry\service.py:918:        out.append({
+  backend\app\registry\service.py:921:            "country": o.country,
+  backend\app\registry\service.py:922:            "canonical_domain": o.canonical_domain,
+  backend\app\registry\service.py:923:            "homepage": o.homepage,
+> backend\app\registry\service.py:924:            "independence_key": o.independence_key,
+  backend\app\registry\service.py:925:            "source_count": n,
+  backend\app\registry\service.py:926:            "publisher_count": p,
+  backend\app\registry\service.py:927:            "avg_quality": q,
+  backend\app\registry\service.py:928:            "domains": [d for d in domains if d],
+  backend\app\registry\service.py:929:        })
+  backend\app\registry\service.py:930:    return out
+  backend\app\registry\service.py:931:
+  backend\app\registry\service.py:932:
+  backend\app\registry\service.py:933:def latest_probe(session: Session, source_id: str) -> ProbeRun | None:
+  backend\app\registry\service.py:934:    return session.execute(select(ProbeRun).where(ProbeRun.source_id == source_id
+)
+  backend\app\registry\service.py:935:                           .order_by(ProbeRun.tested_at.desc(), ProbeRun.id.desc(
+))
+  backend\app\registry\service.py:936:                           .limit(1)).scalars().first()
+  backend\app\registry\service.py:937:
+  backend\app\registry\service.py:938:
+  backend\app\registry\service.py:939:def batch_row(b: ImportBatch) -> dict:
+  backend\app\registry\service.py:940:    return {
+  backend\app\registry\service.py:941:        "batch_id": b.batch_id,
+  backend\app\registry\service.py:942:        "id": b.id,
+  backend\app\registry\service.py:943:        "filename": b.input_filename or b.input_ref,
+  backend\app\registry\service.py:944:        "mode": b.mode,
+  backend\app\registry\service.py:945:        "source_kind": b.source_kind,
+  backend\app\registry\service.py:946:        "status": b.status,
+  backend\app\registry\service.py:947:        "summary": b.diff_summary or {},
+  backend\app\registry\service.py:948:        "total_records": b.total_records,
+  backend\app\registry\service.py:949:        "accepted": b.accepted,
+
+

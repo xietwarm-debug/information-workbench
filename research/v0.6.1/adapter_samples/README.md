@@ -31,14 +31,14 @@
 | `api.worldbank.org` | 4 | 1×连接中断、2×429（Cloudflare 挑战，因脚本加了伪造 `From` 头）、1×200（存档） |
 | `ec.europa.eu` | 3 | 2×406（`format=SDMX` 需要 SDMX 版本化 Accept，仍未取到 ML）、1×200（JSON-stat 存档） |
 | `sdmx.oecd.org` | 3 | 2×404（dataflow 版本对不上）、1×406（该端点不接受 `format=jsondata`） |
-| `github.com` | 6 | 3×本地 TypeError（未发出请求，脚本参数 bug）、3×ConnectTimeout |
+| `github.com` | 6 | 2×本地 TypeError（未发出请求，脚本参数 bug）、2×ConnectTimeout、2×RemoteProtocolError（服务端断开） |
 | `api.github.com` | 2 | 1×本地 TypeError（未发出）、1×200（存档） |
 | `data-api.ecb.europa.eu` | 2 | 2×200（SDMX-ML + SDMX-JSON 存档） |
 
 **诚实说明（超出预算的部分不隐瞒）**：
 - 真实发出的 HTTP 请求约 **17 次**（含 1 次在脚本落盘前做的连通性探测），略超任务书"≤15 次"；
   超出的部分是 World Bank 的 3 次重试与 OECD 的 3 次格式试探（都是 65 B–6.5 KB 的极小响应）。
-- `github.com` 的 3 次与 `api.github.com` 的 1 次是脚本 bug（`httpx.get(http2=...)` 非法参数）
+- `github.com` 的 2 次与 `api.github.com` 的 1 次是脚本 bug（`httpx.get(http2=...)` 非法参数）
   造成的本地异常，**没有产生网络请求**。
 - 同主机两次请求间隔 ≥2.5 s；每个数据集都带过滤条件（1 国家 / 1 时段 / per_page=3），
   没有拉整表；没有任何绕过 robots/WAF 的行为（World Bank 的 429 是 Cloudflare 的 JS 挑战，
@@ -66,3 +66,5 @@ $env:PYTHONPATH="."
 ..\.venv\Scripts\python.exe -X utf8 ..\research\v0.6.1\adapter_samples\_fetch_samples.py
 ```
 `_fetch_samples.py` / `_fetch_github.py` 只是证据生成器，不进入生产代码。
+
+> 审计备注（2026-11-29）：本表原先写成 github.com「3×TypeError + 3×ConnectTimeout」，与 `requests.jsonl` 实录不符；已按台账更正为 2×TypeError + 2×ConnectTimeout + 2×RemoteProtocolError。

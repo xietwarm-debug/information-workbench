@@ -1,0 +1,502 @@
+﻿"""
+ingest_bridge.py 鈥斺€?v0.6 娉ㄥ唽琛ㄦ簮 鈫?`articles` 鐨勬潗鏂欒惤搴撴ˉ锛坴0.6.1 闆嗘垚缂哄彛淇锛?
+涓轰粈涔堥渶瑕佽繖涓枃浠讹紙闂闄堣堪锛夛細
+  v0.6 鐨?`registry_runner.execute_source()` 鍙妸閫傞厤鍣ㄧ粨鏋?*鏁颁竴閬?*灏辫繑鍥炶鏁帮細
+  鏈?`legacy_ep_id` 鐨勬簮琚浆鍙戠粰 `collector_runner.run_one()`锛堢湡姝ｅ啓 `articles`锛夛紝
+  鑰屾病鏈?`legacy_ep_id` 鐨勬簮锛?*鎵€鏈夋柊瀵煎叆鐨勫閮ㄦ簮**锛夐噰瀹屼箣鍚庝粈涔堥兘涓嶈惤搴?鈥斺€?  鏉＄洰琚В鏋愬嚭鏉ャ€佹墦鍗拌繘 outcome锛岀劧鍚庢秷澶便€傛不鐞嗗眰锛堟帰娴?璐ㄩ噺/璋冨害锛夐綈澶囷紝鏉愭枡灞傚嵈鏄┖鐨勩€?
+涓轰粈涔堜笉鍦?`registry_runner` 閲岄噸鍐欎竴閬嶅叆搴撻€昏緫锛?  `articles` 鐨勫啓鍏ュ绾︼紙C1/C2/C3/C6 瑙?architecture_v06 搂1.2锛夌敱 `collector_runner` 瀹氫箟锛?  鍘婚噸涓夊眰璇箟銆乣processing_status`銆乣UserArticleState`銆丗TS銆佷环鍊艰瘎浼扮殑椤哄簭閮戒笉鑳藉悇鍐欎竴濂椼€?  鍥犳鏈ā鍧?*閫愬瓧瀵归綈** `collector_runner.run_one()` 鐨勫叆搴撴锛坉edup/rules/Article/鐘舵€?FTS锛夛紝
+  鍙浛鎹?姝ｆ枃浠庡摢鏉?锛堥€傞厤鍣ㄥ凡缁忕粰鍑烘潯鐩紝涓嶅啀鍙戠綉缁滆姹傦級銆?
+涓?v0.5 鐨勪袱涓繀瑕佸樊寮傦細
+  1. `Article` 鐨?FK(`pub_id/ch_id/ep_id`) 鏄８瀛楃涓?+ `endpoint.ch_id` 鐪熷閿紝
+     鎵€浠ョ函 v0.6 婧愬繀椤诲厛鏈?`publisher/channel/endpoint` 楠ㄦ灦琛屸€斺€?     杩欏氨鏄?`ensure_legacy_triple()`锛?*纭畾鎬?ID銆佹樉寮忔爣娉ㄨ嚜鍔ㄥ垱寤恒€佺粷涓嶈鐩栨棦鏈夋満鏋勮**銆?  2. 璺ㄦ簮鏉愭枡鍘婚噸闈犳柊琛?`material_links`锛坅rchitecture_v06 搂2锛氭潗鏂欐湰浣撲粛鏄?`articles`锛?     涓嶅缓 `materials_v2`锛屽惁鍒欎細鍒囨柇 `quote_verified/char_start/char_end` 瀵?`clean_content`
+     鐨勫紩鐢級銆傛湰妯″潡姣忚惤涓€鏉℃潗鏂欏氨鍐欎竴鏉¤竟锛屼緵 `events/source_identity.py` 涓?     `signals/detector.py` 鍚庨潰鐨勬潗鏂欏彛寰勪娇鐢ㄣ€?"""
+from __future__ import annotations
+
+import json
+import logging
+import threading
+import traceback
+from datetime import datetime, timezone
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ..collectors.base import CollectedItem
+from ..db import session_scope
+from ..models import Article, Channel, Endpoint, Publisher, UserArticleState
+from ..processing import dedup, extract, rules
+from ..processing.text import canonical_url, detect_language
+from . import identity
+from .models import MaterialLink, RegistrySource
+
+log = logging.getLogger("iw.registry.ingest")
+
+# ============================================================ 甯搁噺
+#: 鑷姩鍒涘缓鐨勯鏋惰缁熶竴鎵撹繖涓爣璁帮紙`Publisher.source` / `Endpoint.status_reason` 閲屽彲瑙侊級锛?#: 鐩殑鏄浜虹被涓€鐪煎垎娓?娌荤悊灞傝嚜鍔ㄨˉ鐨勯鏋?涓?Phase-1 鐪熷疄鏈烘瀯琛?銆?AUTO_MARK = "v0.6.1/ingest_bridge"
+#: `endpoint.status` 鏄?Phase-1 浜嬪疄鍒楋紙涓嶅彲琚繍琛屾椂鏀瑰啓锛夛紝鑷姩琛岀敤涓€涓樉鐪肩殑鍙栧€笺€?AUTO_STATUS = "AUTO_REGISTRY"
+
+#: legacy 楠ㄦ灦 ID 鍓嶇紑銆倂0.5 鏄?`[PEC] + sha1[:10]`锛?1 瀛楃灏忓啓鍗佸叚杩涘埗锛夛紝
+#: 杩欓噷鐢?3 瀛楃灏忓啓 ASCII 鍓嶇紑 + base32锛岃倝鐪煎彲杈ㄤ笖**缁濅笉鎾炲彿**銆?PREFIX_PUBLISHER = "rgp"
+PREFIX_CHANNEL = "rgc"
+PREFIX_ENDPOINT = "rge"
+
+#: `material_links.link_kind`锛坅rchitecture_v06 搂2 鍏佽鐨勫彇鍊硷級
+LINK_EXACT = "exact"          # 璇ユ潗鏂欑殑绗竴鏉¤惤鍦拌褰曪紙is_primary_material=True锛?LINK_REPRINT = "reprint"      # 鍚屼竴鏉愭枡锛堥敭鐩稿悓锛夌敱鍙︿竴涓簮/鍙︿竴鏉?URL 鎻愪緵锛堥暅鍍?閫氱杞浇锛?LINK_NEAR_DUP = "near_dup"    # 鍐呭鎸囩汗鍛戒腑鏃㈡湁鏂囩珷锛堜笉鍚?URL 鐨勫悓涓€鍐呭锛?
+_LOCAL_LOCK = threading.RLock()
+
+
+def _write_lock() -> threading.RLock:
+    """澶嶇敤 `collector_runner.WRITE_LOCK` 涓茶鍖栧啓浜嬪姟銆?
+    涓轰粈涔堝繀椤诲叡鐢ㄥ悓涓€鎶婇攣锛氳皟搴﹀櫒鏄嚎绋嬫睜骞跺彂璺戞簮鐨勶紝SQLite 鍗曞簱澶氬啓浼?    "database is locked"锛涗袱鎶婁笉鍚岀殑閿佺瓑浜庢病鏈夐攣銆傚彇涓嶅埌锛堟瀬绔儏鍐典笅鐨勫惊鐜鍏ワ級
+    鏃堕€€鍖栦负鏈ā鍧楃鏈夐攣锛岃涓轰粛鏄覆琛屻€?    """
+    try:
+        from ..services.collector_runner import WRITE_LOCK
+        return WRITE_LOCK
+    except Exception:  # noqa: BLE001 鈥斺€?閿佺己澶变笉璇ラ樆鏂叆搴?        return _LOCAL_LOCK
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _clean(value, limit: int = 200) -> str | None:
+    """鎶婁换鎰忓€兼敹鏁涙垚鍙叆 JSON 鐨勭煭瀛楃涓诧紱绌哄€间竴寰?None锛堜笉缂栭€狅級銆?""
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text[:limit] or None
+
+
+# ============================================================ 1. legacy 楠ㄦ灦锛圥ub/Ch/Ep锛?def _stable_id(kind: str, prefix: str, *parts: str) -> str:
+    """纭畾鎬ч鏋?ID锛歚<prefix><base32(sha256(瑙勮寖鍖栬嚜鐒堕敭))[:12]>`锛?5 瀛楃 鈮?String(16)锛夈€?
+    涓轰粈涔堟淳鐢熻€屼笉鏄殢鏈猴細閲嶅璋冪敤 / 宕╂簝閲嶈窇 / 涓や釜 worker 鍚屾椂棣栭噰閮藉繀椤诲緱鍒?*鍚屼竴琛?*锛?    鍚﹀垯 `articles.ep_id` 浼氭寚鍚戜竴鍫嗗悓涔夐鏋讹紝`uq_endpoint_url_kind` 涔熶細澶╁ぉ鎶ュ啿绐併€?    鑷劧閿彇"鏈烘瀯鍩熷悕 / 閫氶亾鍚?/ 鍏ュ彛 URL"杩欎簺涓庤繍琛岀幆澧冩棤鍏崇殑閲忋€?    """
+    digest = identity.make_id(kind, *parts).split("_", 1)[1]
+    return (prefix + digest)[:16]
+
+
+def _first_lang(src: RegistrySource) -> str | None:
+    langs = src.languages if isinstance(src.languages, list) else []
+    return _clean(langs[0], 40) if langs else None
+
+
+def _resolve_publisher(session: Session, src: RegistrySource, domain: str) -> Publisher:
+    """鍙栵紙鎴栭€狅級鏈潯婧愭墍闇€鐨?`publisher` 琛屻€?
+    澶嶇敤浼樺厛銆佸垱寤哄厹搴曘€?*缁濅笉鏀瑰啓**宸叉湁琛岋細
+      鈶?`legacy_pub_id` 宸叉寚鍚戠湡瀹炶 鈫?鐩存帴鐢紙骞傜瓑锛夛紱
+      鈶?鍚屼竴娉ㄥ唽鍩熷悕鍙懡涓?1 琛?鈫?澶嶇敤锛堝悓涓€鏈烘瀯澶氬叆鍙ｅ繀椤诲叡浜?publisher锛?         鍚﹀垯 `independent_source_count` 浼氳鍏ュ彛鏁拌櫄楂?鈥斺€?A3 搂4.2 鐨勫疄娴?1.58脳锛夛紱
+      鈶?鍚屽悕鍙懡涓?1 琛?鈫?澶嶇敤锛涘懡涓琛岃鏄?鍚屽悕涓嶅悓鏈烘瀯"锛宎mbiguity 鏃跺畞鍙柊寤猴紝
+         涔熶笉鐚滐紙鐚滈敊绛変簬鎶婁袱瀹舵満鏋勫悎骞讹紝涓旀棤娉曡嚜鍔ㄥ洖婊氾級銆?    """
+    if src.legacy_pub_id:
+        row = session.get(Publisher, src.legacy_pub_id)
+        if row is not None:
+            return row
+    name = _clean(src.publisher_name or src.display_name or domain or src.source_id, 300) or "unknown"
+    if domain:
+        hits = session.execute(select(Publisher).where(Publisher.domain == domain)).scalars().all()
+        if len(hits) == 1:
+            return hits[0]
+        same_name = [p for p in hits if (p.name or "").strip() == name.strip()]
+        if len(same_name) == 1:
+            return same_name[0]
+    hits = session.execute(select(Publisher).where(Publisher.name == name)).scalars().all()
+    if len(hits) == 1:
+        return hits[0]
+
+    pub_id = _stable_id("publisher", PREFIX_PUBLISHER, domain or name, name)
+    row = session.get(Publisher, pub_id)
+    if row is not None:                       # 骞跺彂棣栭噰锛氬彟涓€涓嚎绋嬪凡缁忛€犲ソ
+        return row
+    row = Publisher(
+        pub_id=pub_id, name=name, name_local=None, type=None,
+        country=_clean(src.country, 80), lang=_first_lang(src),
+        homepage=("https://%s" % domain) if domain else None,
+        domain=domain or None,
+        # 婧簮锛歅hase-1 鐨?`source` 鍒楀湪杩欓噷琚€熺敤鏉ユ爣娉?鑷姩鍒涘缓"锛屼究浜庡璁′笌娓呯悊
+        source=AUTO_MARK,
+        background="鐢?%s 鑷姩鍒涘缓锛氱函 v0.6 婧愰渶瑕?publisher 琛屾壙杞?articles.pub_id 澶栭敭銆?
+                   "registry_source_id=%s endpoint=%s" % (AUTO_MARK, src.source_id, src.endpoint),
+        publisher_status=AUTO_STATUS,
+        n_channels=0, n_endpoints=0,
+    )
+    session.add(row)
+    session.flush()
+    log.info("ingest_bridge: 鑷姩鍒涘缓 publisher %s (%s)", pub_id, name)
+    return row
+
+
+def _resolve_channel(session: Session, src: RegistrySource, pub: Publisher,
+                     domain: str) -> Channel:
+    """鍙栵紙鎴栭€狅級`channel` 琛岋細鍚屾満鏋?+ 鍚屽叆鍙?URL锛屾垨鍚屾満鏋?+ 鍚屽悕绉版椂澶嶇敤銆?""
+    if src.legacy_ch_id:
+        row = session.get(Channel, src.legacy_ch_id)
+        if row is not None:
+            return row
+    name = _clean(src.display_name or pub.name, 400) or "channel"
+    url = _clean(src.endpoint, 800)
+    if url:
+        hits = session.execute(select(Channel).where(Channel.pub_id == pub.pub_id,
+                                                     Channel.url == url)).scalars().all()
+        if len(hits) == 1:
+            return hits[0]
+    hits = session.execute(select(Channel).where(Channel.pub_id == pub.pub_id,
+                                                 Channel.channel_name == name)).scalars().all()
+    if len(hits) == 1:
+        return hits[0]
+
+    ch_id = _stable_id("channel", PREFIX_CHANNEL, pub.pub_id, name)
+    row = session.get(Channel, ch_id)
+    if row is not None:
+        return row
+    row = Channel(
+        ch_id=ch_id, pub_id=pub.pub_id, pub_name=pub.name, channel_name=name,
+        content_type=_clean(src.domain_category, 40), url=url,
+        lang=_first_lang(src),
+        # Channel.tier 鏄?NOT NULL锛氭湭鐭ユ椂鐢?"U"锛堟湭璇勭骇锛夛紝缁濅笉鍐掑厖 S/A
+        tier=_clean(src.quality_tier, 4) or "U",
+        tier_reason="AUTO: 鐢?%s 鑷姩鍒涘缓锛坮egistry_source_id=%s锛夛紝tier 缁ф壙 registry_sources.quality_tier"
+                    % (AUTO_MARK, src.source_id),
+        access=_clean(src.access_mode, 20), domain=domain or None,
+        status=AUTO_STATUS, n_endpoints=0, n_ok_endpoints=0,
+    )
+    session.add(row)
+    session.flush()
+    if (pub.source or "") == AUTO_MARK:       # 鍙淮鎶よ嚜宸遍€犵殑琛岀殑璁℃暟锛岀粷涓嶅姩鐪熷疄鏈烘瀯琛?        pub.n_channels = (pub.n_channels or 0) + 1
+    log.info("ingest_bridge: 鑷姩鍒涘缓 channel %s (%s)", ch_id, name)
+    return row
+
+
+def _resolve_endpoint(session: Session, src: RegistrySource, pub: Publisher,
+                      ch: Channel, domain: str) -> Endpoint:
+    """鍙栵紙鎴栭€狅級`endpoint` 琛岋細`uq_endpoint_url_kind` 宸插瓨鍦ㄦ椂鐩存帴鎸備笂鍘伙紝涓嶉€犻噸澶嶈銆?""
+    if src.legacy_ep_id:
+        row = session.get(Endpoint, src.legacy_ep_id)
+        if row is not None:
+            return row
+    full_kind = (src.endpoint_kind or "html_list").strip().lower()
+    # `endpoint.kind` 鏄?String(10)锛圥hase-1 濂戠害鍒楋級锛岃秴闀?kind 鎴柇锛?    # 瀹屾暣鍙栧€艰惤鍦?adapter_hint/status_reason 閲岋紝淇濊瘉淇℃伅涓嶄涪銆?    kind = full_kind[:10] or "html_list"
+    url = _clean(src.endpoint, 1000) or "about:blank"
+    row = session.execute(select(Endpoint).where(Endpoint.url == url,
+                                                 Endpoint.kind == kind)).scalars().first()
+    if row is not None:
+        return row
+    ep_id = _stable_id("source", PREFIX_ENDPOINT, ch.ch_id, kind, url)
+    row = session.get(Endpoint, ep_id)
+    if row is not None:
+        return row
+    row = Endpoint(
+        ep_id=ep_id, ch_id=ch.ch_id, pub_id=pub.pub_id, pub_name=pub.name,
+        channel_name=ch.channel_name, kind=kind, url=url, domain=domain or None,
+        tier=_clean(src.quality_tier, 4), access=_clean(src.access_mode, 20),
+        update_freq=str(src.poll_interval_minutes or 360),
+        adapter_hint=_clean("%s | endpoint_kind=%s" % (src.adapter or "", full_kind), 300),
+        status=AUTO_STATUS,
+        status_reason="鐢?%s 鑷姩鍒涘缓锛屼粎鐢ㄤ簬鎵胯浇 articles.pub_id/ch_id/ep_id 澶栭敭銆?
+                      "registry_source_id=%s endpoint_kind=%s" % (AUTO_MARK, src.source_id, full_kind),
+        collection_state="NOT_VERIFIED", consecutive_failures=0,
+    )
+    session.add(row)
+    session.flush()
+    if (pub.source or "") == AUTO_MARK:
+        pub.n_endpoints = (pub.n_endpoints or 0) + 1
+    log.info("ingest_bridge: 鑷姩鍒涘缓 endpoint %s (kind=%s)", ep_id, full_kind)
+    return row
+
+
+def ensure_legacy_triple(session: Session,
+                         registry_source: RegistrySource) -> tuple[str, str, str]:
+    """纭繚鏈潯婧愭湁鍙壙杞?`Article` 澶栭敭鐨?`(pub_id, ch_id, ep_id)`锛屽苟鍐欏洖 `legacy_ep_id`銆?
+    涓轰粈涔堥渶瑕侊細`Article.pub_id/ch_id/ep_id` 鏄８瀛楃涓诧紝浣?`endpoint.ch_id` 鏄湡澶栭敭锛?    `articles` 鍙堟湁 `uq_article_ep_url`锛涚函 v0.6 婧愯嫢涓嶅厛鏈夎繖涓夎锛屼换浣曞叆搴撻兘浼?    IntegrityError 鎴栦骇鐢?鏃犱富鏂囩珷"锛堥潰鏉块噷鏌ヤ笉鍒版満鏋?閫氶亾锛夈€?
+    骞傜瓑淇濊瘉锛歚legacy_ep_id` 宸叉寚鍚戝瓨鍦ㄧ殑 endpoint 涓斿叾 channel 涔熷湪 鈫?鍘熸牱杩斿洖锛?    鍚﹀垯鎸夌‘瀹氭€?ID 澶嶇敤/琛ラ綈缂哄け鐨勯偅鍑犲眰銆?*涓嶄慨鏀逛换浣曟棦鏈?publisher/channel 琛屻€?*
+    """
+    src = registry_source
+    if src.legacy_ep_id:
+        ep = session.get(Endpoint, src.legacy_ep_id)
+        if ep is not None and session.get(Channel, ep.ch_id) is not None:
+            pub_id = ep.pub_id or src.legacy_pub_id or ""
+            return (pub_id, ep.ch_id, ep.ep_id)
+    domain = identity.registrable_domain(identity.host_of(src.endpoint or ""))
+    pub = _resolve_publisher(session, src, domain)
+    ch = _resolve_channel(session, src, pub, domain)
+    ep = _resolve_endpoint(session, src, pub, ch, domain)
+    src.legacy_pub_id = pub.pub_id
+    src.legacy_ch_id = ch.ch_id
+    src.legacy_ep_id = ep.ep_id
+    session.flush()
+    return (pub.pub_id, ch.ch_id, ep.ep_id)
+
+
+# ============================================================ 2. 婧簮 / 鏉愭枡閿?def provenance_shell(src: RegistrySource) -> dict:
+    """璇诲彇鍙璁＄殑婧簮澹炽€?
+    `provider` / `provider_record_id` 鍙粠**宸叉湁瀛楁**閲屽彇锛坄notes` 鐨?JSON 澹虫垨
+    `adapter_config`锛夛紝鍙栦笉鍒板氨鏄?`None`鈥斺€旂粷涓嶇寽娴嬨€佺粷涓嶇敤鏉ユ簮鍚嶉《鏇裤€?    """
+    provider = provider_record = None
+    notes = (src.notes or "").strip()
+    if notes.startswith("{"):
+        try:
+            obj = json.loads(notes)
+        except ValueError:
+            obj = None
+        if isinstance(obj, dict):
+            provider = _clean(obj.get("provider") or obj.get("provider_key"))
+            provider_record = _clean(obj.get("provider_record_id") or obj.get("record_id")
+                                     or obj.get("provider_id"))
+    cfg = src.adapter_config if isinstance(src.adapter_config, dict) else {}
+    provider = provider or _clean(cfg.get("provider") or cfg.get("provider_key"))
+    provider_record = provider_record or _clean(cfg.get("provider_record_id")
+                                               or cfg.get("record_id"))
+    return {
+        "registry_source_id": src.source_id,
+        "provider": provider,
+        "provider_record_id": provider_record,
+        "adapter": _clean(src.adapter, 40),
+        "observed_format": _clean(src.observed_format, 16),
+        "endpoint_kind": _clean(src.endpoint_kind, 20),
+        "access_mode": _clean(src.access_mode, 16),
+        "ingest_bridge": AUTO_MARK,
+    }
+
+
+def material_identity(url: str, title: str | None, body: str | None,
+                      canonical: str | None = None) -> tuple[str, str]:
+    """杩斿洖 `(material_key, material_kind)`锛屼笌 `events/source_identity.py::compute_identity()`
+    鍚屽煙锛坄URL:` / `DOI:` / `ARXIV:` / `REPRINT:` / `TITLE:`锛夈€?
+    涓轰粈涔堜笉鑷繁鍙戞槑涓€濂楋細`signals/detector.py:464` 涓?`events/cluster.py` 宸茬粡鐢?    `articles.source_identity` 浣滀负鏉愭枡鍙ｅ緞锛涘彟閫犱竴濂?ID 浼氳"鍚屼竴鏉愭枡涓ゅ閿?閲嶇幇
+    A3 搂4.5 鎸囧嚭鏉ョ殑鐙珛鎬ч珮浼般€傝绠楀け璐ユ椂閫€鍖栦负 `URL:<瑙勮寖鍖?URL>`锛?    浠嶄繚璇?*璺ㄦ簮鍚?URL 寰楀埌鍚屼竴涓敭**锛堣繖姝ｆ槸 `material_links` 瀛樺湪鐨勬剰涔夛級銆?    """
+    try:
+        from ..events.source_identity import compute_identity
+        ident, kind = compute_identity(article_id=0, url=url, title=title, body=body,
+                                       canonical_url=canonical, meta=None)
+        if ident:
+            return ident[:80], (kind or "UNKNOWN")
+    except Exception:  # noqa: BLE001 鈥斺€?韬唤璁＄畻澶辫触涓嶈兘闃绘柇鍏ュ簱
+        log.debug("ingest_bridge: compute_identity 澶辫触锛岄€€鍖栦负 URL 閿?, exc_info=True)
+    return ("URL:" + (identity.url_key(canonical or url) or canonical or url))[:80], "URL"
+
+
+def material_key_for(url: str, title: str | None, body: str | None,
+                     canonical: str | None = None) -> str:
+    """鍙鏉愭枡閿椂鐨勪究鎹峰寘瑁咃紙`material_links.material_key`锛夈€?""
+    return material_identity(url, title, body, canonical)[0]
+
+
+def _link_material(session: Session, *, article_id: int, material_key: str,
+                   source_id: str, link_kind: str | None = None,
+                   confidence: float = 1.0) -> bool:
+    """鍐欏叆 `material_links` 杈癸紙骞傜瓑锛歚uq_mat_article` 宸插瓨鍦ㄥ垯涓嶉噸澶嶅啓锛夈€?
+    杩斿洖 True = 鏂板啓浜嗕竴鏉¤竟銆?
+    鍞竴閿槸 `(material_key, article_id)` 鈥斺€?琛ㄥ缓妯＄殑鏄?鏉愭枡 鈬?鏂囩珷"锛?*涓嶆槸**"鏉愭枡 鈬?鏉ユ簮"锛?    鍥犳鍚屼竴 canonical URL 琚浜屼釜婧愰噰鍒版椂涓嶄細澶氫竴琛岋紙鏂囩珷鏈韩灏辨槸鍚屼竴琛岋級锛?    鐪熸浼氫骇鐢熺浜屾潯杈圭殑鏄?鍚屼竴浠介€氱/闀滃儚锛孶RL 涓庢爣棰樹笉鍚?锛堝唴瀹规寚绾逛笉鍚?鈫?鏂版枃绔狅紝
+    鏉愭枡閿浉鍚?鈫?涓€鏉?`reprint` 杈癸級銆俙is_primary_material` 鍙粰璇ユ潗鏂欑殑**绗竴鏉?*璁板綍銆?    """
+    key = (material_key or "")[:80]
+    if not key:
+        return False
+    exists = session.execute(
+        select(MaterialLink.id).where(MaterialLink.material_key == key,
+                                      MaterialLink.article_id == article_id).limit(1)
+    ).first()
+    if exists:
+        return False
+    has_primary = session.execute(
+        select(MaterialLink.id).where(MaterialLink.material_key == key).limit(1)
+    ).first()
+    is_primary = not bool(has_primary)
+    if link_kind is None:
+        link_kind = LINK_EXACT if is_primary else LINK_REPRINT
+    session.add(MaterialLink(material_key=key, article_id=article_id, source_id=source_id,
+                             link_kind=link_kind, confidence=confidence,
+                             is_primary_material=is_primary, created_by="ingest_bridge"))
+    session.flush()
+    return True
+
+
+# ============================================================ 3. 姝ｆ枃鍑嗗锛堟棤缃戠粶锛?def _prepare_body(item: CollectedItem, detail_fetcher=None,
+                  budget: list | None = None) -> tuple[str, str, str | None, str | None]:
+    """杩斿洖 `(extraction_status, content, raw_html, note)`锛岃涔変笌
+    `collector_runner._prepare_item()` 鐨?feed 鍏ㄦ枃浼樺厛 鈫?鎽樿鍥為€€ 鈫?璇︽儏椤靛厹搴?涓€鑷淬€?
+    v0.6.1 琛ュ厖锛圫tage G 瀹炴祴鏆撮湶鐨勯棶棰橈級锛氬閮?feed 寰堝鍙湁鏍囬+閾炬帴锛坄summary` 涓虹┖銆?    Atom 鏃?`<content>`锛夛紝鑻ュ彧璧板墠涓ゅ眰锛屽叆搴撴潗鏂欑殑 `clean_content` 闀垮害灏辨槸 0锛?    涓嬫父浜嬩欢鑱氱被涓庡急淇″彿浼氬洜涓?姝ｆ枃涓嶈冻"鐩存帴璺宠繃鈥斺€旂瓑浜?鍏ュ簱浜嗕絾涓嶅彲鐢?銆?    鍥犳澧炲姞**鍙楁帶鐨勮鎯呴〉鍏滃簳**锛氱敱璋冪敤鏂逛紶鍏?`detail_fetcher`锛堝甫 SSRF 瀹堝崼涓庤姹傞绠楋級锛?    骞朵笖鍙湪 `budget[0] > 0` 鏃剁敤锛屾瘡涓?tick 鏈€澶氭姄 `budget[0]` 娆★紝鐢ㄥ畬鍗虫銆?    """
+    if item.content_html and len(item.content_html) > 400:
+        ex = extract.from_feed_html(item.content_html, item.title)
+        if ex.status == "ok":
+            return (ex.status, ex.content or "", item.content_html, ex.note)
+    if item.summary:
+        ex = extract.from_summary_only(item.summary)
+        return (ex.status, ex.content or "", None, ex.note)
+    # ---- 璇︽儏椤靛厹搴曪紙鍙楅绠楃害鏉燂紝涓斿け璐ヤ笉褰卞搷鍏ュ簱锛?---
+    if detail_fetcher is not None and budget is not None and budget[0] > 0 and item.url:
+        budget[0] -= 1
+        try:
+            html = detail_fetcher(item.url)
+        except Exception as exc:  # noqa: BLE001 - 鎶撹鎯呭け璐ョ粷涓嶈兘璁╂暣鏉″叆搴撳け璐?            log.debug("ingest_bridge: 璇︽儏鍏滃簳澶辫触 %s: %s", item.url[:100], exc)
+            html = None
+        if html:
+            ex = extract.from_webpage(item.url, html)
+            if ex.status in ("ok", "partial") and (ex.content or ""):
+                return (ex.status, ex.content or "", html, "璇︽儏椤靛厹搴曟姄鍙?)
+    return ("failed", "", None, "鏃犳鏂囧彲鐢?)
+
+
+# ============================================================ 4. 鍗曟潯鍏ュ簱
+def _ingest_one(session: Session, src: RegistrySource, prov: dict,
+                ids: tuple[str, str, str], item: CollectedItem,
+                run_id: str | None, *, detail_fetcher=None,
+                fetch_budget: list | None = None) -> dict:
+    """钀戒竴鏉?`CollectedItem`銆傝繑鍥?`{"status": "new"|"duplicate"|"skipped", ...}`銆?""
+    pub_id, ch_id, ep_id = ids
+    url = (item.url or "").strip()
+    cu = canonical_url(url)
+    if not cu:
+        # 娌℃湁 URL 灏辨棤娉曞仛绗竴灞傚幓閲嶏紝涔熸棤娉曟弧瓒?articles.original_url NOT NULL
+        return {"status": "skipped", "reason": "鏃?URL锛堜笉鍙幓閲嶏紝涓嶈惤搴擄級"}
+    body_status, body, raw_html, note = _prepare_body(item, detail_fetcher, fetch_budget)
+    body_for_hash = body or item.summary or ""
+    chash = dedup.compute_hash(item.title or "", body_for_hash)
+    mkey, mkind = material_identity(url, item.title, body_for_hash, cu)
+    domain = identity.registrable_domain(identity.host_of(url)) or None
+
+    # 鈶?绗竴灞傜簿纭幓閲嶏細canonical URL锛堣法婧愪篃绠楀悓涓€鏉愭枡 鈥斺€?瑙佹枃浠跺ご 搂2锛?    hit = dedup.find_exact(session, ep_id, url, item.guid, None)
+    kind = "url"
+    if hit is None:
+        hit = session.execute(select(Article).where(Article.content_hash == chash)
+                              .limit(1)).scalars().first()
+        kind = "hash"
+    if hit is not None:
+        # 璺ㄦ簮鍚屼竴 canonical URL = 鍚屼竴鏉愭枡锛堥暅鍍?杞浇锛夛細**涓嶆柊寤?Article**锛屽彧琛ヤ竴鏉¤竟銆?        if kind == "url":
+            link_kind = LINK_EXACT if getattr(hit, "ep_id", None) == ep_id else LINK_REPRINT
+        else:
+            link_kind = LINK_NEAR_DUP
+        linked = _link_material(session, article_id=hit.article_id, material_key=mkey,
+                                source_id=src.source_id, link_kind=link_kind)
+        return {"status": "duplicate", "kind": kind, "article_id": hit.article_id,
+                "linked": linked, "material_key": mkey}
+
+    meta = dict(item.raw or {}) if isinstance(item.raw, dict) else {}
+    meta.update(prov)                       # 婧簮瀛楁姘歌繙瑕嗙洊閫傞厤鍣ㄥ師濮嬪瓧娈?    meta.update({"run_id": _clean(run_id, 64), "material_key": mkey,
+                 "material_kind": mkind,
+                 "extract_note": note, "thin_content": (body_status != "ok")})
+    art = Article(
+        pub_id=pub_id, ch_id=ch_id, ep_id=ep_id,
+        original_url=url[:1200], canonical_url=cu[:1200],
+        original_title=(item.title or "")[:800],
+        original_language=item.language or detect_language(item.title),
+        # 鈽?鏈煡鍙戝竷鏃堕棿蹇呴』鏄?NULL锛氱敤閲囬泦鏃堕棿椤舵浛浼氫吉閫?鍒氬彂鐢?鐨勪簨瀹烇紙models.py 澶撮儴绾︽潫锛?        published_at=item.published_at,
+        updated_at=item.updated_at,
+        discovered_at=_now(), collected_at=_now(),
+        content_type=(item.content_type_hint or src.endpoint_kind or "")[:40] or None,
+        source_tier=_clean(src.quality_tier, 4), primary_domain=domain,
+        source_metadata=meta,
+        extraction_status=body_status,
+        clean_content=(body or "")[:200000],
+        raw_content=(raw_html or "")[:200000] or None,
+        content_hash=chash,
+        processing_status="NEW",
+        # C1 鎺ョ嚎缂哄彛锛坅rchitecture_v06 搂5.3锛夛細鍏ュ簱鍗冲啓鏉愭枡韬唤锛岄伩鍏嶄笅娓?`AID:` 閫€鍖?        source_identity=mkey, source_identity_kind=mkind,
+        # 娉ㄦ剰锛氫粛璁?SUBSCRIPTION 鈥斺€?`signals/detector.py` 鎶?闈?SUBSCRIPTION"褰撲綔涓诲姩鎼滅储閲囨牱锛?        # 娉ㄥ唽琛ㄦ簮灞炰簬**瀹氭椂璁㈤槄寮?*閲囬泦锛屾爣鎴愬埆鐨勫€间細姹℃煋閲囨牱鍋忓樊缁熻锛涙潵婧愮粏鑺傚湪 source_metadata銆?        discovery_method="SUBSCRIPTION",
+    )
+    keep, reason = rules.prefilter(item.title, body, item.summary, url)
+    filtered = not keep
+    if filtered:
+        art.processing_status = "FILTERED"
+        art.source_metadata["filtered_reason"] = reason
+    session.add(art)
+    session.flush()
+
+    # 鈶?绗簩/涓夊眰锛氳繎浼奸噸澶嶏紙鍚屾満鏋?鏃堕棿绐楋級涓庤法婧愮浉鍏崇粍 鈥斺€?鍙湁**鏈夊彂甯冩椂闂?*鏃舵墠鍒わ紝
+    #    鍚﹀垯 dedup 鐨勬椂闂寸獥鏌ヨ浼氶€€鍖栨垚"璺熷叏搴撴瘮"锛屾棦鎱㈠張涓嶅彲瑙ｉ噴銆?    if item.published_at is not None:
+        near, _score = dedup.find_near_duplicate(session, pub_id, item.title or "",
+                                                 item.published_at, body,
+                                                 exclude_id=art.article_id)
+        if near is not None:
+            art.duplicate_of = near.article_id
+        group, _aid = dedup.find_related_group(session, item.title or "", item.published_at,
+                                               pub_id, exclude_id=art.article_id)
+        if group:
+            art.relation_group = group
+    session.add(UserArticleState(article_id=art.article_id))
+
+    # 鈶?浠峰€?鏃堕棿/璇█/棰嗗煙鍒ゅ畾锛堜笌 collector_runner 鍚屼竴璺緞锛岀函瑙勫垯闆舵垚鏈級
+    try:
+        from ..quality import assess_service as _assess
+        pub = session.get(Publisher, pub_id) if pub_id else None
+        fields = _assess.assess_one(
+            art, publisher_name=(pub.name if pub else None),
+            publisher_type=(pub.type if pub else None),
+            publisher_score=(pub.score if pub else None),
+            publisher_domain=(pub.domain if pub else None),
+            channel_domain=art.primary_domain, collector="registry",
+            relation_group_size=1)
+        detail = fields.pop("_value_detail")
+        for k, v in fields.items():
+            setattr(art, k, v)
+        art.source_metadata = dict(art.source_metadata or {}, value_detail=detail)
+        session.flush()
+    except Exception:  # noqa: BLE001 鈥斺€?璇勪及澶辫触缁濅笉鑳藉奖鍝嶅叆搴?        traceback.print_exc()
+
+    linked = _link_material(session, article_id=art.article_id, material_key=mkey,
+                            source_id=src.source_id)      # 閿凡瀛樺湪鍒欒嚜鍔ㄨ涓?reprint 杈?    return {"status": "new", "article_id": art.article_id, "filtered": filtered,
+            "filtered_reason": reason, "material_key": mkey, "linked": linked,
+            "fts": (art.article_id, art.original_title or "", art.title_zh or "",
+                    art.summary_zh or (item.summary or "")[:500], art.clean_content or "")}
+
+
+# ============================================================ 5. 鎵归噺鍏ュ簱
+def ingest_items(registry_source_id: str, items: list[CollectedItem],
+                 *, run_id: str | None = None, detail_fetcher=None,
+                 max_detail_fetches: int = 6) -> dict:
+    """鎶婁竴娆￠€傞厤鍣ㄩ噰闆嗗埌鐨勬潯鐩惤鎴愭潗鏂欙紙`articles` + `material_links`锛夈€?
+    杩斿洖璁℃暟锛坄registry_runner` 鐩存帴骞惰繘 outcome锛夛細
+      `items / new_articles / duplicates / filtered / linked / skipped / errors / legacy_ep_id`
+
+    骞傜瓑锛氬悓涓€鎵规潯鐩啀璺戜竴娆?鈫?`new_articles=0`銆乣duplicates=n`锛圲RL 涓庡唴瀹规寚绾逛袱鏉¤矾寰勯兘浼氬懡涓級锛?    `linked=0`锛坄material_links` 鐨勫敮涓€閿凡瀛樺湪锛夈€傝繖鏍?閲嶈瘯/閲嶅彔 tick"涓嶄細鍒堕€犻噸澶嶆潗鏂欍€?    """
+    stats = {"items": len(items or []), "new_articles": 0, "duplicates": 0, "filtered": 0,
+             "linked": 0, "skipped": 0, "errors": 0, "legacy_ep_id": None,
+             "source_id": registry_source_id, "run_id": run_id, "material_keys": 0}
+    if not items:
+        return stats
+    fts_queue: list[tuple] = []
+    with _write_lock(), session_scope() as session:
+        src = session.get(RegistrySource, registry_source_id)
+        if src is None:
+            log.warning("ingest_bridge: 鏉ユ簮涓嶅瓨鍦?%s", registry_source_id)
+            stats["error"] = "REGISTRY_SOURCE_NOT_FOUND"
+            return stats
+        ids = ensure_legacy_triple(session, src)
+        stats["legacy_ep_id"] = ids[2]
+        prov = provenance_shell(src)
+        fetch_budget: list = [max(0, int(max_detail_fetches or 0))]
+        keys: set[str] = set()
+        for item in items:
+            try:
+                # 姣忔潯涓€涓?SAVEPOINT锛氬崟鏉″潖鏁版嵁涓嶅緱杩炲潗鏁存壒锛圫QLite 鏀寔宓屽浜嬪姟锛?                with session.begin_nested():
+                    res = _ingest_one(session, src, prov, ids, item, run_id,
+                                      detail_fetcher=detail_fetcher,
+                                      fetch_budget=fetch_budget)
+            except Exception as exc:  # noqa: BLE001 鈥斺€?鍧忔潯鐩彧璁拌处锛屼笉鐐告暣杞?                stats["errors"] += 1
+                log.warning("ingest_bridge: 鏉＄洰鍏ュ簱澶辫触 %s: %s", (item.url or "")[:120], exc)
+                continue
+            status = res.get("status")
+            if status == "new":
+                stats["new_articles"] += 1
+                if res.get("filtered"):
+                    stats["filtered"] += 1
+                if res.get("fts"):
+                    fts_queue.append(res["fts"])
+            elif status == "duplicate":
+                stats["duplicates"] += 1
+            else:
+                stats["skipped"] += 1
+            if res.get("linked"):
+                stats["linked"] += 1
+            if res.get("material_key"):
+                keys.add(res["material_key"])
+        stats["material_keys"] = len(keys)
+
+    # FTS 鍦ㄥ啓浜嬪姟鎻愪氦涔嬪悗鍚屾锛坒ts_sync 璧板師鐢熻繛鎺ワ紝鎻愬墠璋冪敤浼氫笌鑷繁浜夐攣锛?    if fts_queue:
+        try:
+            from ..internal.schema import fts_sync
+            for aid, title, title_zh, summary, content in fts_queue:
+                fts_sync(aid, title, title_zh, summary, content)
+        except Exception:  # noqa: BLE001 鈥斺€?FTS 澶辫触涓嶅洖婊氬凡鍏ュ簱鐨勬潗鏂?            traceback.print_exc()
+    log.info("ingest_bridge: %s 鈫?items=%d new=%d dup=%d filtered=%d links=%d",
+             registry_source_id, stats["items"], stats["new_articles"],
+             stats["duplicates"], stats["filtered"], stats["linked"])
+    return stats
+

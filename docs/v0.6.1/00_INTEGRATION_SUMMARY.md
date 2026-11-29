@@ -3,7 +3,7 @@
 > 分支：`dev/v0.6.1`（基于 `dev/v0.5` → `dev/v0.6`）
 > 时间：2026-11-29
 > 一句话结论：**外部 251 条候选 → 真实验证 51% 可用 → 融合去重成 390 条统一登记表 →
-> 首批启用 10 个已证实的来源 → 真实采到 167 条新材料并走完事件与弱信号链路。**
+> 首批启用 10 个已证实的来源 → 真实采到 187 条新材料并走完事件与弱信号链路。**
 > 过程中修掉 1 个"入库但不可用"的隐蔽缺陷与 1 个"默认全开"的安全缺陷，全部留痕。
 
 ---
@@ -16,9 +16,10 @@
 | **去重后来源数** | **390**（跨库端点完全相同的仅 1 对，另 1 组 provider 内部同页合并） | `fusion/out/fusion_stats.json` |
 | **实际验证数** | **251 / 251 全部发起真实请求**（自建 141 沿用 v0.6 两轮实测） | `records/gemini_live_probe.jsonl` |
 | **样本解析成功数** | **128 / 251 = 51.0%**（加自建 75 → 全库 verified 203） | `records/stage_c_final.json`、`stage_g_final_numbers.json` |
+| **独立机构数（primary）** | **242**（390 源 → 275 机构 → 242 独立；膨胀比 1.61，为上界，保守读法 240） |
 | **实际启用数** | **10**（首批核心，全部有 L4 证据） | `records/admission_log.jsonl` |
-| **实际采集入库材料数** | **167 条新材料**（v0.6 基线之后新增） | `records/stage_g_final_numbers.json` |
-| **失败及受限** | 需换端点 49 / 需适配器 39 / 需配置 25 / 受限 36 / 不可用 35 | `records/admission_batches.json` |
+| **实际采集入库材料数** | **187 条新材料**（v0.6 基线之后新增） | `records/stage_g_final_numbers.json` |
+| **失败及受限** | 需换端点 80 / 需适配器 39 / 需配置 15 / 受限 36 / 不可用 35（按 251 条外部来源口径，见 06 §1） | `records/admission_batches.json` |
 
 ---
 
@@ -32,7 +33,7 @@
 | **D** | 补齐高价值适配器 | 新增 SDMX（真实 ECB/Eurostat 样本）、GitHub Releases、更新日志差分；`json_generic` 补 7 处缺口 | `04_ADAPTER_IMPROVEMENTS.md` |
 | **E** | 生产安全与质量门禁 | IP 钉扎消除 DNS TOCTOU、总 deadline、MIME 校验、密钥脱敏、分批提交、独立性守卫、**导入默认关闭** | `05_SECURITY_AND_QUALITY_GATES.md` |
 | **F** | 分批准入 | 核心 50（Tier1 10 + Tier2 40）、需配置 25、受限 36；**默认全关**，首批只开 10 个 | `06_CORE_SUBSCRIPTION_CATALOG.md` |
-| **G** | 真实端到端验收 | 采集 167 条新材料 → 事件 38 → 弱信号"新增 0、更新 20" → 前端 5/5 PASS | `07_END_TO_END_ACCEPTANCE.md` |
+| **G** | 真实端到端验收 | 采集 187 条新材料 → 事件 38 → 弱信号"新增 0、更新 20" → 前端 5/5 PASS | `07_END_TO_END_ACCEPTANCE.md` |
 
 ---
 
@@ -59,7 +60,7 @@ NSF/NIH/CORDIS/UKRI/NSFC/KAKEN 六家不同机构合并成一个"组"。
 ### 2.4 本轮修掉的两个真实缺陷（不掩盖）
 1. **入库但不可用**：第一轮采集落了 167 条材料，`clean_content` 全为 0（Atom 无 `<content>`、RSS 无摘要）。
    下游聚类因"正文不足"直接跳过它们。修复：`ingest_bridge._prepare_body` 增加**受预算约束的详情页兜底**，
-   重采后 167 条中 47 条带正文（Carbon Brief 均值 18,554 字符）。
+   重采后 167 条中 47 条带正文（随后 IETF 映射补 20 条，共 187/52）（Carbon Brief 均值 18,554 字符）。
 2. **默认全开**：`registry_sources.enabled` 的服务端默认值是 1，导致导入后 **390/390 全是 enabled=1**，
    与"全部候选默认关闭"的要求直接冲突。修复：导入时显式 `enabled=False` + `enable_batch.py --reset`（实测归零）。
 

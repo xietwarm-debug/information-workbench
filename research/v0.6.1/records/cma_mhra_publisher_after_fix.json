@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-11-29T13:10:22Z",
+  "mode": "apply",
+  "fix": "v0.6.1/P0-3/fix_cma_mhra_publisher",
+  "cma_source_id": "src_zk6mtbgkivwdxi24",
+  "mhra_source_id": "src_ynmnhfs2ss2qfyo3",
+  "wrong_pub_id": "rgpy5ymwkdmfkypv",
+  "before": {
+    "articles_by_source_and_pub": {
+      "src_zk6mtbgkivwdxi24": {
+        "rgpy5ymwkdmfkypv": 40
+      },
+      "src_ynmnhfs2ss2qfyo3": {
+        "rgpy5ymwkdmfkypv": 40
+      }
+    },
+    "cma_articles_under_wrong_pub": 40,
+    "publisher_rows_total": 1176
+  },
+  "domain": "www.gov.uk",
+  "publisher_name": "Competition and Markets Authority (CMA)",
+  "new_pub_id": "rgpnjbxlnmfv6vdj",
+  "old_pub_id": "rgpy5ymwkdmfkypv",
+  "old_ch_id": "rgck54bfbgufrk3q",
+  "old_ep_id": "rgevgisn7uwnfbi5",
+  "publisher_created": true,
+  "channel_repointed": true,
+  "endpoint_repointed": true,
+  "moved_articles": 40,
+  "publisher_articles_from_other_sources": 0,
+  "after": {
+    "articles_by_source_and_pub": {
+      "src_zk6mtbgkivwdxi24": {
+        "rgpnjbxlnmfv6vdj": 40
+      },
+      "src_ynmnhfs2ss2qfyo3": {
+        "rgpy5ymwkdmfkypv": 40
+      }
+    },
+    "cma_articles_under_wrong_pub": 0,
+    "publisher_rows_total": 1177
+  },
+  "publisher_row": {
+    "pub_id": "rgpnjbxlnmfv6vdj",
+    "name": "Competition and Markets Authority (CMA)",
+    "domain": null,
+    "source": "v0.6.1/ingest_bridge",
+    "status": "AUTO_REGISTRY",
+    "n_channels": 1,
+    "n_endpoints": 1
+  },
+  "mhra_publisher_now": {
+    "pub_id": "rgpy5ymwkdmfkypv",
+    "name": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+    "n_channels": 1,
+    "n_endpoints": 1
+  }
+}

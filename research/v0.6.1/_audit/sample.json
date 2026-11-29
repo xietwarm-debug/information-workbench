@@ -1,0 +1,83 @@
+[
+ {
+  "article_id": 2582,
+  "original_url": "https://www.microsoft.com/en-us/research/podcast/learn-the-rules-the-hacker-mindset/",
+  "original_title": "Learn the rules: The hacker mindset",
+  "published_at": "2026-11-03 17:14:38.000000",
+  "sid": "src_4rwpphaokciwriid",
+  "lc": 41782,
+  "extraction_status": "ok"
+ },
+ {
+  "article_id": 2597,
+  "original_url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm",
+  "original_title": "Federal Reserve Board issues enforcement action with former employee of United Community Bank",
+  "published_at": "2026-11-12 16:00:00.000000",
+  "sid": "src_bz6jjorth5qgnumq",
+  "lc": 0,
+  "extraction_status": "failed"
+ },
+ {
+  "article_id": 2622,
+  "original_url": "https://www.postgresql.org/docs/9.1/release-9-1-24.html",
+  "original_title": "9.1.24",
+  "published_at": "2016-10-27 00:00:00.000000",
+  "sid": "src_frwy2iqspql6gaow",
+  "lc": 0,
+  "extraction_status": "failed"
+ },
+ {
+  "article_id": 2642,
+  "original_url": "https://ourworldindata.org/what-impact-will-climate-change-have-on-malaria",
+  "original_title": "What impact will climate change have on malaria?",
+  "published_at": "2026-10-05 00:00:00.000000",
+  "sid": "src_oqo4lhpvdoant6g7",
+  "lc": 22047,
+  "extraction_status": "ok"
+ },
+ {
+  "article_id": 2653,
+  "original_url": "https://www.carbonbrief.org/cop31-how-ed-miliband-answered-carbon-brief-readers-questions",
+  "original_title": "COP31: How Ed Miliband answered Carbon Brief readers’ questions",
+  "published_at": "2026-11-12 16:55:59.000000",
+  "sid": "src_reg6lgdayyvcecgz",
+  "lc": 0,
+  "extraction_status": "failed"
+ },
+ {
+  "article_id": 2749,
+  "original_url": "https://datatracker.ietf.org/api/v1/doc/document/rfc8339/",
+  "original_title": "Definition of P2MP PW TLV for Label Switched Path (LSP) Ping Mechanisms",
+  "published_at": "2026-05-20 15:13:25.000000",
+  "sid": "src_s5znskllgcdyisjr",
+  "lc": 0,
+  "extraction_status": "failed"
+ },
+ {
+  "article_id": 2574,
+  "original_url": "https://arxiv.org/abs/2611.34928v1",
+  "original_title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
+  "published_at": "2026-11-25 18:59:11.000000",
+  "sid": "src_smasq3bajhqrji35",
+  "lc": 2740,
+  "extraction_status": "ok"
+ },
+ {
+  "article_id": 2679,
+  "original_url": "https://www.gov.uk/drug-safety-update/isotretinoin-updates-to-prescribing-guidance-and-survey-of-services",
+  "original_title": "Isotretinoin – updates to prescribing guidance and survey of services",
+  "published_at": "2025-10-27 11:00:14.000000",
+  "sid": "src_ynmnhfs2ss2qfyo3",
+  "lc": 0,
+  "extraction_status": "failed"
+ },
+ {
+  "article_id": 2719,
+  "original_url": "https://www.gov.uk/cma-cases/referral-of-the-proposed-subsidy-to-the-canal-and-river-trust-by-the-department-for-environment-food-and-rural-affairs",
+  "original_title": "Referral of the proposed subsidy to the Canal & River Trust by the Department for Environment, Food and Rural Affairs",
+  "published_at": "2026-11-16 13:02:23.000000",
+  "sid": "src_zk6mtbgkivwdxi24",
+  "lc": 0,
+  "extraction_status": "failed"
+ }
+]

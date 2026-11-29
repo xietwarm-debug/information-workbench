@@ -1,0 +1,142 @@
+﻿rank,source_id,display_name,organization_name,score,domain_category,access_mode
+1,src_lmijbqacx2mao662,FDA Press Releases RSS,US Food and Drug Administration,0.9333,health,open
+2,src_thysfkuda6pxzc2a,NIST News,NIST,0.9277,engineering,open
+3,src_zun46s4btzapqx37,Nature 最新目录,Springer Nature,0.9261,research,open
+4,src_oqo4lhpvdoant6g7,Our World in Data,Global Change Data Lab,0.9223,social_pop,open
+5,src_reg6lgdayyvcecgz,Carbon Brief,Carbon Brief,0.9223,energy_env,open
+6,src_vipcamyhalkylutp,Pew Research Center,Pew Research Center,0.9223,social_pop,open
+7,src_4rwpphaokciwriid,Microsoft Research Blog,Microsoft,0.9168,ai_compute,open
+8,src_naq6yuyahg4umxuo,NVIDIA Blog,NVIDIA,0.9168,ai_compute,open
+9,src_4xxcfdqa7tgxfn5u,IEEE Spectrum,IEEE,0.9168,ai_compute,open
+10,src_nrtansbr7rldfm7m,GitHub Releases (transformers),GitHub,0.9168,ai_compute,open
+11,src_bz6jjorth5qgnumq,美联储全部新闻稿,Federal Reserve System,0.9168,macro_econ,open
+12,src_sp43fd7dxjbgjzav,美联储货币政策新闻稿,Federal Reserve System,0.9168,macro_econ,open
+13,src_lb2fpvs2xpoyk3ci,UN News (English),United Nations,0.9168,gov_policy,open
+14,src_urmm7xa4ayf2522b,GOV.UK Announcements Atom,UK Government,0.9168,gov_policy,open
+15,src_lnbylbfohuteljie,WHO News,World Health Organization,0.9168,health,open
+16,src_vf2tb5opt7btg3nl,CDC Newsroom RSS,US Centers for Disease Control and Prevention,0.9168,health,open
+17,src_tefhlrilsxkitkrp,NASA Breaking News,NASA,0.9145,engineering,open
+18,src_7zzuasgctrf4ril4,Google AI Blog,Google,0.9134,ai_compute,open
+19,src_t7gkwjsq4lgwc7te,欧洲央行新闻,European Central Bank,0.9113,macro_econ,open
+20,src_w4xjwfc7fcv7usjy,WTO Latest News,World Trade Organization,0.9113,macro_econ,open
+21,src_smasq3bajhqrji35,arXiv API (cat:cs.AI),Cornell University,0.9063,research,open
+22,src_3zqlvrmanm37ydoj,OpenAI News,OpenAI,0.9002,ai_compute,open
+23,src_utsh5mqhhqz4o6my,Google DeepMind Blog,Google DeepMind,0.9002,ai_compute,open
+24,src_7wrdlohrkqxxmeko,Hugging Face Blog,Hugging Face,0.9002,ai_compute,open
+25,src_4adz3hnigtlp3v74,国家发展改革委·新闻发布,国家发展和改革委员会,0.8799,gov_policy,open
+26,src_kwabtz6qfsi26ujb,工业和信息化部·工信动态,工业和信息化部,0.8799,gov_policy,open
+27,src_d263hpqz2brfkja2,中国证监会·要闻,中国证券监督管理委员会,0.8799,gov_policy,open
+28,src_zsps6iaw22kirkgu,香港政府新闻公报,香港特别行政区政府,0.8799,gov_policy,open
+29,src_vf4g6e6jfzzl4dgd,上交所·上市公司公告,上海证券交易所,0.8799,listed_filings,open
+30,src_obbrmfyykyotvbcj,OpenReview API,OpenReview,0.8744,research,open
+31,src_xmkerdudqz6oolhy,国家统计局·最新发布,国家统计局,0.8744,macro_econ,open
+32,src_7rq2mmwwzkfxjtad,国家外汇管理局·新闻,国家外汇管理局,0.8744,macro_econ,open
+33,src_kefwebtciiur2w2x,NOAA NCEI News,NOAA,0.8744,energy_env,open
+34,src_mfpeoijaglzml2pb,Copernicus CDS API（未授权探测）,ECMWF,0.8744,energy_env,open
+35,src_v36xpxwy43elerg5,生态环境部·新闻发布,生态环境部,0.8689,energy_env,open
+36,src_5uezhx33exp74t4t,ASME News,ASME,0.8689,engineering,open
+37,src_rv4hwblmq5pexec2,Ember 电力数据洞察,Ember,0.8689,energy_env,open
+38,src_eim5j3mdi6be5c4g,European Environment Agency Newsroom,European Environment Agency,0.8689,energy_env,open
+39,src_vhtsg7oxyviqcwck,Papers with Code API,Meta,0.8634,ai_compute,open
+40,src_pp2g6oqvx6nguiso,PNAS Early Edition RSS,US National Academy of Sciences,0.8605,research,open
+41,src_qk5jru3yccvsvrdo,Science News RSS,AAAS,0.8578,research,open
+42,src_4b26fsled2rfwlzv,Cell Online Now RSS,Elsevier,0.8578,research,open
+43,src_wmxm7swttgdea6oe,The Lancet Current Issue RSS,Elsevier,0.8578,research,open
+44,src_dhwm4v6m7o4sjb5f,NHS England News,NHS England,0.8578,health,open
+45,src_azeivhxu7lko3njd,NEJM Current Issue RSS,Massachusetts Medical Society,0.8555,research,open
+46,src_h4xbgi5eahcjzrrz,IPCC News,IPCC,0.8523,energy_env,open
+47,src_hfsqekniwjg3madd,European Commission Press Corner,European Commission,0.8468,gov_policy,open
+48,src_mlemp3ymd3rklpnx,EIA Press Releases,US Energy Information Administration,0.8412,energy_env,open
+49,src_gktwnnii2wrxpviv,Harvard Dataverse Search API,Harvard University,0.828,research,open
+50,src_foxjh7xtcxm2fslj,Crossref Works API,Crossref,0.8247,research,open
+51,src_xqwujsnqjegnctsw,Figshare Articles API,Figshare,0.8247,research,open
+52,src_mkoel77i6qevfn6t,GitHub Repository Search API,GitHub,0.8137,ai_compute,open
+53,src_wugnn5rrtcd356ux,bioRxiv API,Cold Spring Harbor Laboratory,0.806,research,open
+54,src_yllckhq4npwaxidm,medRxiv API,Cold Spring Harbor Laboratory,0.806,research,open
+55,src_p5oqwrzsvfm2qqe4,Zenodo Records API,CERN,0.8027,research,open
+56,src_32xt4hnmkvafpoar,Arbeitnow 职位 API,Arbeitnow,0.8027,jobs_demand,open
+57,src_jsgkqac6lwzw7jmp,Federal Register Documents API,US National Archives,0.7918,gov_policy,open
+58,src_rphyzwnyop4j5lol,GOV.UK Search API (HMT),UK Government,0.7863,gov_policy,open
+59,src_hktemu5vyjbjmamn,Anthropic 招聘（Greenhouse）,Anthropic,0.7807,jobs_demand,open
+60,src_rxrunnsuxzy2wtck,HN Who is hiring（Algolia API）,Y Combinator,0.7807,jobs_demand,open
+61,src_qfbjls2ykpeox62e,Federal Register Search RSS,US National Archives,0.7604,gov_policy,open
+62,src_cx2bpubm5aox3vwu,Remotive 远程职位 API,Remotive,0.7587,jobs_demand,open
+63,src_qjmdse4xviu4rfyf,深交所·上市公司公告,深圳证券交易所,0.7549,listed_filings,open
+64,src_issx7wyi7asgoqmu,Wind 金融终端（人工专用）,万得信息,0.7549,listed_filings,manual
+65,src_b5rvsth6a5ugctrl,FRED Releases,Federal Reserve Bank of St. Louis,0.7494,macro_econ,open
+66,src_3dqtbdd27gp2bmh4,US EPA News Releases,US Environmental Protection Agency,0.7494,energy_env,open
+67,src_pq5xw2uye47gh22r,中国知网（人工专用）,CNKI,0.7494,research,manual
+68,src_zsmazsi3vvpcmz2c,中国工程院,中国工程院,0.7439,engineering,open
+69,src_gjpntpvqwuq2xvvt,OpenAlex Works API,OurResearch,0.734,research,free_key
+70,src_tg6h5rxxtafksw4g,Stack Overflow Questions API,Stack Exchange,0.701,ai_compute,free_key
+71,src_4ty36yhklcwefo5i,财政部·财政新闻,中华人民共和国财政部,0.6994,gov_policy,open
+72,src_dq5xifr2nmlo2srv,科学技术部·工作动态,科学技术部,0.6994,gov_policy,open
+73,src_e2vtzxvtntkemwow,GOV.UK Sitemap,UK Government,0.6994,gov_policy,open
+74,src_6cdzwjzh6v3rt6w3,arXiv PDF（样本：Attention Is All You Need）,Cornell University,0.6977,research,open
+75,src_shm6wu6v42xnmafd,Anthropic News,Anthropic,0.6834,ai_compute,open
+76,src_zapat2hhhwu3olwd,CDC Socrata Data API,US Centers for Disease Control and Prevention,0.5305,health,open
+77,src_6khzcuy5kudp3mew,Semantic Scholar Graph API,Allen Institute for AI,0.525,research,open
+78,src_akg6qrip7vhlmgws,Europe PMC REST,EMBL-EBI,0.525,research,open
+79,src_oomndbe5x2gc2thz,DOAJ Articles API,DOAJ,0.525,research,open
+80,src_pdl7hfpuicgywsa3,Dryad Datasets API,Dryad,0.525,research,open
+81,src_hvwpfjij4ih3z74w,World Bank Indicators API,World Bank Group,0.525,macro_econ,open
+82,src_igfzkpvw5sarr623,UK ONS Beta API,UK Office for National Statistics,0.5195,social_pop,open
+83,src_qacgmmwuhfq22ygt,UN Population Data Portal API,United Nations,0.5195,social_pop,open
+84,src_pmgatj47zi6t6hen,HF Daily Papers,Hugging Face,0.514,ai_compute,open
+85,src_uc4lgwvxonjtf5ec,PubMed E-utilities,US National Library of Medicine,0.4865,research,open
+86,src_xpwxys4j752czqnc,openFDA Drug Event API,US Food and Drug Administration,0.4865,health,open
+87,src_f3vbdtwkjbhzpo6a,ClinicalTrials.gov API v2,US National Library of Medicine,0.4865,health,open
+88,src_rfvk6w6acjl7ihsh,HAL Open Archive API,CNRS,0.481,research,open
+89,src_2nfonwdkpmj26gxr,OpenAIRE Publications API,OpenAIRE,0.481,research,open
+90,src_hlumrwsvgx2iyyt2,UNHCR Refugee Data API,UNHCR,0.4755,social_pop,open
+91,src_xrtbcetwum2viy3b,中国政府网·最新政策,国务院,0.4656,gov_policy,open
+92,src_hp2zaah2ndxf6lpc,港交所披露易,香港交易所,0.4656,listed_filings,open
+93,src_nbeufjlabbbh3cg6,dblp Publication Search API,Schloss Dagstuhl,0.4601,research,open
+94,src_cd5iosgp7zxsybo7,US Census ACS API,US Census Bureau,0.4601,social_pop,open
+95,src_s5txvegjlrtlgeoi,国家能源局·能源要闻,国家能源局,0.4546,energy_env,open
+96,src_j7bsx4hmvld3ouet,机器之心,机器之心,0.4491,ai_compute,open
+97,src_4prpulacup2rjvtz,arXiv cs.AI 最新,Cornell University,0.4388,research,open
+98,src_xg7hhbijgtr3v4bi,arXiv cs.LG 最新,Cornell University,0.4388,research,open
+99,src_7pimwctak3suiy5i,Eurostat 数据集 API（nama_10_gdp）,European Commission,0.4273,macro_econ,open
+100,src_n2zzxatkqe3tpu2u,IMF DataMapper API,International Monetary Fund,0.4273,macro_econ,open
+101,src_hfr5gxzltkiypdxd,EUR-Lex AI Act 官方 PDF,European Union,0.4124,gov_policy,open
+102,src_j77ir2sxolpaht6i,国家统计局·发布日程,国家统计局,0.4069,macro_econ,open
+103,src_72i7puolgycgxvdb,UNFCCC News,UNFCCC,0.4069,energy_env,open
+104,src_7bxnl3qjyrspdead,Fraunhofer Research News,Fraunhofer-Gesellschaft,0.4014,engineering,open
+105,src_ufbdg3xe3ag75sp6,人力资源社会保障部,人力资源和社会保障部,0.3844,jobs_demand,open
+106,src_rjj4e7zfzu2e74o2,巨潮资讯·上市公司公告,深圳证券信息有限公司,0.2253,listed_filings,unknown
+107,src_4mpxyz4ld7fvzu3v,NASA APOD API (DEMO_KEY),NASA,0.2198,engineering,unknown
+108,src_w3kxhzjipi44kxel,WHO Global Health Observatory API,World Health Organization,0.2088,health,unknown
+109,src_tv6vjqvxntcx2oww,White House Briefing Room,The White House,0.2008,gov_policy,unknown
+110,src_36irbtpmypiwgugr,SEC EDGAR Submissions API (Apple),US Securities and Exchange Commission,0.2008,listed_filings,free_key
+111,src_oy6j77iimxv2l4by,SEC EDGAR 最新 8-K Atom,US Securities and Exchange Commission,0.2008,listed_filings,free_key
+112,src_yc6c2cjocn6u7xx7,SEC EDGAR 每日索引,US Securities and Exchange Commission,0.2008,listed_filings,free_key
+113,src_hhev3dkzbehcx2ot,SEC EDGAR 全文检索 API,US Securities and Exchange Commission,0.2008,listed_filings,free_key
+114,src_f4muxgnrwizyruqx,LinkedIn 职位（人工专用）,LinkedIn,0.1978,jobs_demand,manual
+115,src_xltxyqdotikb6izu,美国劳工统计局最新发布,US Bureau of Labor Statistics,0.1953,macro_econ,free_key
+116,src_p6k3eajhd5puvu3a,BLS Release Calendar,US Bureau of Labor Statistics,0.1953,macro_econ,free_key
+117,src_cgi2rwrhhuda6twm,国务院政策文件库,国务院,0.1953,gov_policy,free_key
+118,src_z2j3ctnih3babenx,印度新闻局 PIB RSS,Government of India,0.1953,gov_policy,free_key
+119,src_bbzhxjik256uqwjt,UK Companies House API（未授权探测）,UK Companies House,0.1953,listed_filings,free_key
+120,src_2cnjdmomf6hr2pz4,BMJ Recent Articles RSS,British Medical Association,0.1898,research,unknown
+121,src_fp5lgyv4wozixz5x,ChinaXiv 预印本,中国科学院文献情报中心,0.1898,research,free_key
+122,src_nk57kqnj5xmt4m4m,OECD SDMX API,OECD,0.1898,macro_econ,unknown
+123,src_mycqlfjn7kziggy3,海关总署,中华人民共和国海关总署,0.1898,macro_econ,unknown
+124,src_4nm6dqmbkuz2rnd3,国家卫生健康委·新闻,国家卫生健康委员会,0.1898,health,unknown
+125,src_r4a5tg7k5vhchovb,EIA API v2（未授权探测）,US Energy Information Administration,0.1898,energy_env,free_key
+126,src_hwswcbmg7od4klpu,European Medicines Agency News,European Medicines Agency,0.1898,health,unknown
+127,src_7obooqq3pdnna4pe,国家药品监督管理局,国家药品监督管理局,0.1898,health,unknown
+128,src_drjybal62gbfrbex,中国疾病预防控制中心,中国疾病预防控制中心,0.1898,health,unknown
+129,src_tazmhb2tli5n2uys,IMF eLibrary 邮件订阅,International Monetary Fund,0.1898,macro_econ,unknown
+130,src_b6r6id2rxiehhvy2,OECD 邮件通讯,OECD,0.1898,macro_econ,free_key
+131,src_67art6nfaingojao,CERN News,CERN,0.1843,engineering,unknown
+132,src_xdwkwodr5imbjifx,ISO News,ISO,0.1843,engineering,free_key
+133,src_jltbz3rsyekbqcto,IEA News,International Energy Agency,0.1843,energy_env,free_key
+134,src_hubhtcfgotjfx6cp,IRENA News,IRENA,0.1843,energy_env,free_key
+135,src_tz4k3lojqgqdzecz,Meta AI Blog,Meta,0.1788,ai_compute,unknown
+136,src_ipojccwxu42htgd3,中国信息通信研究院,中国信息通信研究院,0.1788,ai_compute,unknown
+137,src_zsl4f62o7bkhnm2o,OpenAI 招聘（Greenhouse）,OpenAI,0.1678,jobs_demand,unknown
+138,src_3hwfu6h3iph7zqvx,商务部·新闻发布,中华人民共和国商务部,0.1458,gov_policy,blocked
+139,src_x72gwnfygcejeccu,中国人民银行·新闻发布,中国人民银行,0.1403,macro_econ,blocked
+140,src_r5lkcinnomh4xfhb,Hacker News Top Stories,Y Combinator,0.1293,ai_compute,blocked
+141,src_vo6w5wkf4rmav3b3,USAJOBS Search API（未授权探测）,US Office of Personnel Management,0.1238,jobs_demand,blocked

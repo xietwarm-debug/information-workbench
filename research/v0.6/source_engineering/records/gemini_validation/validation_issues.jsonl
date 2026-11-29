@@ -1,0 +1,2 @@
+{"severity": "warning", "code": "KIND_UNVERIFIED", "candidate_id": "src_hfr5gxzltkiypdxd", "field": "endpoint_kind", "message": "声明 endpoint_kind=pdf_doc 但实测格式=empty，无法验证"}
+{"severity": "warning", "code": "KIND_UNVERIFIED", "candidate_id": "src_7bxnl3qjyrspdead", "field": "endpoint_kind", "message": "声明 endpoint_kind=rss 但实测格式=empty，无法验证"}

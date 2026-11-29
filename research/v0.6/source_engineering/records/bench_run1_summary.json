@@ -1,0 +1,198 @@
+{
+  "total": 141,
+  "levels": {
+    "official_entry_reachable": {
+      "count": 134,
+      "ratio": "95.04%"
+    },
+    "endpoint_reachable": {
+      "count": 102,
+      "ratio": "72.34%"
+    },
+    "sample_obtained": {
+      "count": 92,
+      "ratio": "65.25%"
+    },
+    "sample_parsed": {
+      "count": 72,
+      "ratio": "51.06%"
+    }
+  },
+  "by_category": {
+    "ai_compute": {
+      "total": 17,
+      "sample_parsed": 14,
+      "sample_obtained": 14,
+      "parsed_ratio": "82.35%"
+    },
+    "energy_env": {
+      "total": 14,
+      "sample_parsed": 9,
+      "sample_obtained": 10,
+      "parsed_ratio": "64.29%"
+    },
+    "engineering": {
+      "total": 8,
+      "sample_parsed": 4,
+      "sample_obtained": 4,
+      "parsed_ratio": "50.00%"
+    },
+    "gov_policy": {
+      "total": 19,
+      "sample_parsed": 12,
+      "sample_obtained": 13,
+      "parsed_ratio": "63.16%"
+    },
+    "health": {
+      "total": 12,
+      "sample_parsed": 4,
+      "sample_obtained": 7,
+      "parsed_ratio": "33.33%"
+    },
+    "jobs_demand": {
+      "total": 8,
+      "sample_parsed": 3,
+      "sample_obtained": 3,
+      "parsed_ratio": "37.50%"
+    },
+    "listed_filings": {
+      "total": 10,
+      "sample_parsed": 3,
+      "sample_obtained": 4,
+      "parsed_ratio": "30.00%"
+    },
+    "macro_econ": {
+      "total": 18,
+      "sample_parsed": 4,
+      "sample_obtained": 7,
+      "parsed_ratio": "22.22%"
+    },
+    "research": {
+      "total": 29,
+      "sample_parsed": 16,
+      "sample_obtained": 24,
+      "parsed_ratio": "55.17%"
+    },
+    "social_pop": {
+      "total": 6,
+      "sample_parsed": 3,
+      "sample_obtained": 6,
+      "parsed_ratio": "50.00%"
+    }
+  },
+  "by_endpoint_kind": {
+    "atom": {
+      "total": 4,
+      "sample_parsed": 2,
+      "parsed_ratio": "50.00%"
+    },
+    "calendar": {
+      "total": 2,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    },
+    "email": {
+      "total": 2,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    },
+    "html_list": {
+      "total": 33,
+      "sample_parsed": 16,
+      "parsed_ratio": "48.48%"
+    },
+    "js_render": {
+      "total": 4,
+      "sample_parsed": 2,
+      "parsed_ratio": "50.00%"
+    },
+    "json_api": {
+      "total": 47,
+      "sample_parsed": 19,
+      "parsed_ratio": "40.43%"
+    },
+    "manual_only": {
+      "total": 3,
+      "sample_parsed": 2,
+      "parsed_ratio": "66.67%"
+    },
+    "pdf_doc": {
+      "total": 2,
+      "sample_parsed": 2,
+      "parsed_ratio": "100.00%"
+    },
+    "rss": {
+      "total": 42,
+      "sample_parsed": 28,
+      "parsed_ratio": "66.67%"
+    },
+    "sitemap": {
+      "total": 1,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    },
+    "xml_api": {
+      "total": 1,
+      "sample_parsed": 1,
+      "parsed_ratio": "100.00%"
+    }
+  },
+  "observed_format": {
+    "n/a": 39,
+    "html": 32,
+    "json": 32,
+    "rss": 28,
+    "atom": 3,
+    "pdf": 2,
+    "text": 2,
+    "csv": 1,
+    "xml_other": 1,
+    "empty": 1
+  },
+  "failure_stages": {
+    "parse/条目可得但字段/正文不足": 20,
+    "http/HTTP 403": 14,
+    "http/HTTP 404": 11,
+    "discovery/入口 2xx 但未发现可解析条目": 10,
+    "policy/robots.txt 明确禁止采集该路径": 4,
+    "http/HTTP 412": 4,
+    "http/HTTP 429": 1,
+    "http/HTTP 406": 1,
+    "http/HTTP 401": 1,
+    "http/HTTP 500": 1,
+    "http/HTTP 999": 1,
+    "transport/TLS": 1
+  },
+  "latency_ms": {
+    "n": 137,
+    "median": 421,
+    "p90": 1734,
+    "max": 6969
+  },
+  "bytes": {
+    "n": 135,
+    "median": 14926,
+    "max": 8388608,
+    "total": 37668884
+  },
+  "redirected_sources": 17,
+  "detail_date_available": {
+    "count": 36,
+    "ratio": "25.53%"
+  },
+  "detail_text_chars": {
+    "n": 46,
+    "median": 3428.0,
+    "min": 0,
+    "max": 52338,
+    "gte_300": 43,
+    "gte_1000": 38
+  },
+  "capability_class": {
+    "direct": 72,
+    "limited": 42,
+    "adapter_needed": 20,
+    "manual_only": 7
+  },
+  "policy_blocked": 4
+}

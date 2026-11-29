@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://information-workbench/schemas/v0.6/source_registry.json",
+  "title": "Information Workbench v0.6 信息来源登记表",
+  "description": "六层来源身份模型（organization / publisher / source / channel / group / material）+ 采集接入描述 + 探测证据 + 治理状态。任何新增来源必须先满足本 schema，再进入独立性计数与弱信号计算。",
+  "type": "object",
+  "required": ["registry_version", "generated_at", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "registry_version": {"type": "string", "pattern": "^v0\\.6"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "generator": {"type": "string"},
+    "notes": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "excluded": {
+      "type": "array",
+      "description": "被显式排除的来源（含排除原因），用于回答『哪些只能人工使用』",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {"type": "string"},
+          "organization": {"type": "string"},
+          "endpoint": {"type": "string"},
+          "reason": {"type": "string", "enum": ["robots_disallow", "tos_prohibits", "paywall", "login_required", "no_public_endpoint", "dead", "unstable_js_only", "duplicate_of_existing"]},
+          "detail": {"type": "string"},
+          "evidence_urls": {"type": "array", "items": {"type": "string", "format": "uri"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id", "organization_id", "publisher_id", "source_group_id", "independence_key",
+        "display_name", "organization_name", "publisher_name", "country", "languages",
+        "domain_category", "endpoint", "endpoint_kind", "access_mode", "status", "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^src_[a-z2-7]{16}$"},
+        "organization_id": {"type": "string", "pattern": "^org_[a-z2-7]{16}$"},
+        "publisher_id": {"type": "string", "pattern": "^pub_[a-z2-7]{16}$"},
+        "channel_id": {"type": "string", "pattern": "^chn_[a-z2-7]{16}$"},
+        "source_group_id": {"type": "string", "pattern": "^(grp|src)_[a-z2-7]{16}$"},
+        "independence_key": {
+          "type": "string",
+          "description": "独立性计数键。默认等于 organization_id；镜像/转载/多语种必须显式归并到同一键。"
+        },
+        "group_reason": {
+          "type": "string",
+          "enum": ["single", "same_org_multi_channel", "same_research_multiple_indexes", "mirror_site", "syndication", "translation", "parent_subsidiary", "html_and_pdf_same_notice", "code_repo_and_project_site"]
+        },
+        "display_name": {"type": "string", "minLength": 2, "maxLength": 160},
+        "organization_name": {"type": "string", "minLength": 2},
+        "publisher_name": {"type": "string", "minLength": 2},
+        "country": {"type": "string", "pattern": "^([A-Z]{2}|GLOBAL)$"},
+        "languages": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "string", "pattern": "^[a-z]{2}(-[A-Za-z]{2,4})?$"}
+        },
+        "domain_category": {
+          "type": "string",
+          "enum": ["ai_compute", "research", "macro_econ", "gov_policy", "listed_filings", "jobs_demand", "engineering", "energy_env", "social_pop", "health", "other"]
+        },
+        "endpoint": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "alt_endpoints": {"type": "array", "items": {"type": "string", "format": "uri"}},
+        "endpoint_kind": {
+          "type": "string",
+          "enum": ["rss", "atom", "json_api", "xml_api", "open_data", "html_list", "html_detail", "pdf_doc", "sitemap", "js_render", "calendar", "email", "manual_only"]
+        },
+        "observed_format": {
+          "type": "string",
+          "enum": ["rss", "atom", "rdf", "xml_other", "json", "html", "pdf", "csv", "text", "binary", "empty", "unknown", "not_probed"]
+        },
+        "access_mode": {"type": "string", "enum": ["open", "free_key", "institutional", "manual", "blocked", "unknown"]},
+        "auth_notes": {"type": "string"},
+        "rate_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min_interval_s": {"type": "number", "minimum": 1},
+            "recommended_poll": {"type": "string", "enum": ["5m", "15m", "1h", "6h", "12h", "24h", "48h", "weekly", "on_release_calendar"]},
+            "honors_robots": {"type": "boolean"},
+            "etag_supported": {"type": "boolean"},
+            "last_modified_supported": {"type": "boolean"}
+          }
+        },
+        "legal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "robots_status": {"type": "string", "enum": ["allowed", "disallowed", "unavailable", "unknown", "not-applicable"]},
+            "terms_url": {"type": "string", "format": "uri"},
+            "license": {"type": "string", "enum": ["open_license", "public_domain", "gov_open_data", "all_rights_reserved_metadata_only", "requires_agreement", "unknown"]},
+            "notes": {"type": "string"}
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["candidate", "probed", "verified", "active", "degraded", "suspended", "dead", "retired"]
+        },
+        "status_changed_at": {"type": "string", "format": "date-time"},
+        "probe": {
+          "type": "object",
+          "description": "最近一次程序化探测的结论（五级判定必须分开记录）",
+          "additionalProperties": false,
+          "properties": {
+            "tested_at": {"type": "string", "format": "date-time"},
+            "http_status": {"type": ["integer", "null"]},
+            "official_entry_reachable": {"type": "boolean"},
+            "endpoint_reachable": {"type": "boolean"},
+            "sample_obtained": {"type": "boolean"},
+            "sample_parsed": {"type": "boolean"},
+            "lts_stable": {"type": ["boolean", "null"], "description": "长期稳定性；单次探测必须为 null"},
+            "sample_count": {"type": ["integer", "null"]},
+            "text_chars": {"type": ["integer", "null"]},
+            "date_available": {"type": "boolean"},
+            "elapsed_ms": {"type": ["integer", "null"]},
+            "bytes": {"type": ["integer", "null"]},
+            "failure_stage": {"type": ["string", "null"]},
+            "failure_reason": {"type": ["string", "null"]}
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "access": {"type": "number", "minimum": 0, "maximum": 1},
+            "metadata": {"type": "number", "minimum": 0, "maximum": 1},
+            "freshness": {"type": "number", "minimum": 0, "maximum": 1},
+            "authority": {"type": "number", "minimum": 0, "maximum": 1},
+            "stability": {"type": "number", "minimum": 0, "maximum": 1},
+            "legal": {"type": "number", "minimum": 0, "maximum": 1},
+            "score": {"type": "number", "minimum": 0, "maximum": 100},
+            "tier": {"type": "string", "enum": ["A", "B", "C", "D", "E"]}
+          }
+        },
+        "adapter": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"type": "string", "enum": ["feed_default", "json_generic", "sitemap_default", "html_trafilatura", "html_readability", "html_selector", "pdf_pymupdf", "playwright_render", "manual"]},
+            "config": {"type": "object"},
+            "degradation_path": {"type": "string", "enum": ["feed_to_sitemap", "html_to_selector", "api_to_html", "js_to_api", "none"]}
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "method": {"type": "string", "enum": ["live_probe", "manual_browse", "official_doc_only", "third_party_report", "unverified"]},
+            "verified_at": {"type": "string", "format": "date-time"},
+            "verified_by": {"type": "string"},
+            "evidence_refs": {"type": "array", "items": {"type": "string"}, "description": "指向 records/ 下实验记录文件或行号"},
+            "needs_manual_review": {"type": "boolean"},
+            "review_reason": {"type": "string"}
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "format": "uri"},
+          "description": "官方入口/文档/实测记录的可点击证据；不得留空"
+        },
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,344 @@
+[
+ {
+  "id": "s9-gov-zuixin-list",
+  "url": "https://www.gov.cn/zhengce/zuixin/",
+  "stratum": "S9",
+  "language": "zh",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "中国政府网·最新政策列表页；同时用于 S1 详情页链接发现"
+ },
+ {
+  "id": "s1-miit-sjdt-list",
+  "url": "https://www.miit.gov.cn/xwdt/gxdt/sjdt/index.html",
+  "stratum": "S9",
+  "language": "zh",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "工信部·司局动态列表页；用于 S1 详情页链接发现"
+ },
+ {
+  "id": "s1-stats-zxfb-list",
+  "url": "https://www.stats.gov.cn/sj/zxfb/",
+  "stratum": "S9",
+  "language": "zh",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "国家统计局·最新发布列表页；用于 S1/S5 链接发现"
+ },
+ {
+  "id": "s3-openai-list",
+  "url": "https://openai.com/news/",
+  "stratum": "S9",
+  "language": "en",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "OpenAI 官方新闻列表页；用于 S3 链接发现"
+ },
+ {
+  "id": "s3-deepmind-blog-list",
+  "url": "https://deepmind.google/discover/blog/",
+  "stratum": "S9",
+  "language": "en",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "Google DeepMind 官方博客列表页"
+ },
+ {
+  "id": "s3-nvidia-blog-list",
+  "url": "https://blogs.nvidia.com/",
+  "stratum": "S9",
+  "language": "en",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "NVIDIA 官方博客列表页"
+ },
+ {
+  "id": "s3-nasa-releases-list",
+  "url": "https://www.nasa.gov/news-release/",
+  "stratum": "S9",
+  "language": "en",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "NASA 官方新闻稿列表页"
+ },
+ {
+  "id": "s2-xinhua-home",
+  "url": "https://www.news.cn/",
+  "stratum": "S9",
+  "language": "zh",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "新华网首页（中文新闻站入口，用于 S2/S1 链接发现）"
+ },
+ {
+  "id": "s2-cninfo-home",
+  "url": "https://www.cninfo.com.cn/new/index",
+  "stratum": "S7",
+  "language": "zh",
+  "page_type": "js_app_shell",
+  "group": "seed",
+  "note": "巨潮资讯网（深交所指定披露平台），Vue SPA 候选"
+ },
+ {
+  "id": "s4-arxiv-1706-03762",
+  "url": "https://arxiv.org/abs/1706.03762",
+  "stratum": "S4",
+  "language": "en",
+  "page_type": "academic_abs",
+  "group": "seed",
+  "note": "arXiv abs：Attention Is All You Need"
+ },
+ {
+  "id": "s4-arxiv-1810-04805",
+  "url": "https://arxiv.org/abs/1810.04805",
+  "stratum": "S4",
+  "language": "en",
+  "page_type": "academic_abs",
+  "group": "seed",
+  "note": "arXiv abs：BERT"
+ },
+ {
+  "id": "s6-arxiv-pdf-1706-03762",
+  "url": "https://arxiv.org/pdf/1706.03762",
+  "stratum": "S6",
+  "language": "en",
+  "page_type": "pdf_academic",
+  "group": "seed",
+  "note": "arXiv 论文 PDF（双栏、含公式与表格）"
+ },
+ {
+  "id": "s6-eurlex-en-pdf-gdpr",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679",
+  "stratum": "S6",
+  "language": "en",
+  "page_type": "pdf_regulation",
+  "group": "seed",
+  "note": "EUR-Lex GDPR 法规 PDF（英）— 实测返回 HTTP 202 空体（反爬/异步），未绕过"
+ },
+ {
+  "id": "s8-eurlex-fr-pdf-gdpr",
+  "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=CELEX:32016R0679",
+  "stratum": "S8",
+  "language": "fr",
+  "page_type": "pdf_regulation",
+  "group": "seed",
+  "note": "EUR-Lex GDPR 法规 PDF（法文版）— 实测 HTTP 202 空体"
+ },
+ {
+  "id": "s8-eurlex-de-pdf-gdpr",
+  "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:32016R0679",
+  "stratum": "S8",
+  "language": "de",
+  "page_type": "pdf_regulation",
+  "group": "seed",
+  "note": "EUR-Lex GDPR 法规 PDF（德文版）— 实测 HTTP 202 空体"
+ },
+ {
+  "id": "s7-apple-docs-swiftui",
+  "url": "https://developer.apple.com/documentation/swiftui",
+  "stratum": "S7",
+  "language": "en",
+  "page_type": "js_app_shell",
+  "group": "seed",
+  "note": "Apple 开发者文档（SPA，静态 HTML 可见文本 0 字）"
+ },
+ {
+  "id": "s7-eu-data-portal",
+  "url": "https://data.europa.eu/data/datasets?locale=en",
+  "stratum": "S7",
+  "language": "en",
+  "page_type": "js_app_shell",
+  "group": "seed",
+  "note": "EU 数据门户检索页（Angular SPA，静态 1599 字节、0 字文本）"
+ },
+ {
+  "id": "s8-nhk-news-list",
+  "url": "https://www3.nhk.or.jp/news/",
+  "stratum": "S9",
+  "language": "ja",
+  "page_type": "list_page",
+  "group": "seed",
+  "note": "NHK 新闻列表页（日文），用于 S8 详情页链接发现"
+ },
+ {
+  "id": "s1-stats-nmjj",
+  "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html",
+  "stratum": "S1",
+  "language": "zh",
+  "page_type": "gov_news_detail",
+  "group": "detail",
+  "note": "国家统计局：10月份国民经济运行总体平稳、向新向优"
+ },
+ {
+  "id": "s1-stats-lirun",
+  "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html",
+  "stratum": "S1",
+  "language": "zh",
+  "page_type": "gov_news_detail",
+  "group": "detail",
+  "note": "国家统计局：1—10月份全国规模以上工业企业利润增长16.0%"
+ },
+ {
+  "id": "s5-stats-houseprice",
+  "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html",
+  "stratum": "S5",
+  "language": "zh",
+  "page_type": "table_heavy",
+  "group": "detail",
+  "note": "国家统计局：70个大中城市商品住宅销售价格变动情况（表格密集）"
+ },
+ {
+  "id": "s5-stats-fai",
+  "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965841.html",
+  "stratum": "S5",
+  "language": "zh",
+  "page_type": "table_heavy",
+  "group": "detail",
+  "note": "国家统计局：全国固定资产投资基本情况（表格密集）"
+ },
+ {
+  "id": "s2-xinhua-detail",
+  "url": "https://www.news.cn/politics/leaders/20261129/f52d475960ec41e996a62a28b6830fef/c.html",
+  "stratum": "S2",
+  "language": "zh",
+  "page_type": "news_detail",
+  "group": "detail",
+  "note": "新华网中文新闻详情页（替代无法免绕过访问的 cninfo/上交所公告页）"
+ },
+ {
+  "id": "s3-openai-gpt-astra",
+  "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+  "stratum": "S3",
+  "language": "en",
+  "page_type": "blog_detail",
+  "group": "detail",
+  "note": "OpenAI 官方博客文章"
+ },
+ {
+  "id": "s3-nvidia-ignite",
+  "url": "https://blogs.nvidia.com/blog/microsoft-ignite-accelerated-computing-azure-windows-pcs/",
+  "stratum": "S3",
+  "language": "en",
+  "page_type": "blog_detail",
+  "group": "detail",
+  "note": "NVIDIA 官方博客文章"
+ },
+ {
+  "id": "s3-nasa-dragonfly",
+  "url": "https://science.nasa.gov/missions/dragonfly/nasas-titan-bound-dragonfly-rotorcraft-gets-its-eyes/",
+  "stratum": "S3",
+  "language": "en",
+  "page_type": "gov_news_detail",
+  "group": "detail",
+  "note": "NASA Science 官方新闻稿"
+ },
+ {
+  "id": "s4-arxiv-2303-08774",
+  "url": "https://arxiv.org/abs/2303.08774",
+  "stratum": "S4",
+  "language": "en",
+  "page_type": "academic_abs",
+  "group": "detail",
+  "note": "arXiv abs：GPT-4 Technical Report"
+ },
+ {
+  "id": "s6-arxiv-pdf-1810-04805",
+  "url": "https://arxiv.org/pdf/1810.04805",
+  "stratum": "S6",
+  "language": "en",
+  "page_type": "pdf_academic",
+  "group": "detail",
+  "note": "arXiv 论文 PDF（含表格）"
+ },
+ {
+  "id": "s6-govinfo-plaw",
+  "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ58/pdf/PLAW-117publ58.pdf",
+  "stratum": "S6",
+  "language": "en",
+  "page_type": "pdf_legislation",
+  "group": "detail",
+  "note": "美国 GPO 公法 PDF（EUR-Lex 被反爬挡住后的法规类 PDF 替代，见报告说明）"
+ },
+ {
+  "id": "s6-irs-f1040",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+  "stratum": "S6",
+  "language": "en",
+  "page_type": "pdf_form_table",
+  "group": "detail",
+  "note": "美国 IRS 1040 表格 PDF（表格/表单密集）"
+ },
+ {
+  "id": "s7-apple-docs-uikit",
+  "url": "https://developer.apple.com/documentation/uikit",
+  "stratum": "S7",
+  "language": "en",
+  "page_type": "js_app_shell",
+  "group": "detail",
+  "note": "Apple 开发者文档第二个 SPA 页面"
+ },
+ {
+  "id": "s8-nhk-detail",
+  "url": "https://news.web.nhk/newsweb/na/nd-20261129de83222",
+  "stratum": "S8",
+  "language": "ja",
+  "page_type": "news_detail",
+  "group": "detail",
+  "note": "NHK 日文新闻详情页"
+ },
+ {
+  "id": "s8-fr-xinhua-list",
+  "url": "https://french.news.cn/index.htm",
+  "stratum": "S9",
+  "language": "fr",
+  "page_type": "list_page",
+  "group": "detail",
+  "note": "新华社法文频道首页（法文），用于 S8 详情发现；原 gouvernement.fr/actualites 返回 403 已保留为反例"
+ },
+ {
+  "id": "s8-de-list",
+  "url": "https://www.bundesregierung.de/breg-de/aktuelles",
+  "stratum": "S9",
+  "language": "de",
+  "page_type": "list_page",
+  "group": "detail",
+  "note": "德国联邦政府·新闻列表页（德文），用于 S8 详情发现"
+ },
+ {
+  "id": "s9-gov-404",
+  "url": "https://www.gov.cn/zhengce/zuixin/this-page-does-not-exist-404.html",
+  "stratum": "S9",
+  "language": "zh",
+  "page_type": "error_404",
+  "group": "detail",
+  "note": "反例：故意请求不存在的路径，验证适配器不会把错误页当正文（实测返回 200 但 0 字节）"
+ },
+ {
+  "id": "s8-nhk-detail-2",
+  "url": "https://news.web.nhk/newsweb/na/nd-20261129de83185",
+  "stratum": "S8",
+  "language": "ja",
+  "page_type": "news_detail",
+  "group": "detail2",
+  "note": "NHK 日文新闻详情页（第二篇）"
+ },
+ {
+  "id": "s9-stats-404",
+  "url": "https://www.stats.gov.cn/sj/zxfb/404-not-found-page.html",
+  "stratum": "S9",
+  "language": "zh",
+  "page_type": "error_404",
+  "group": "detail2",
+  "note": "反例：国家统计局站内不存在的路径，验证适配器不会把错误页当正文"
+ },
+ {
+  "id": "s8-fr-detail",
+  "url": "https://french.news.cn/20261129/07c6db8f866b4f30a23ab8ac0d835e1a/c.html",
+  "stratum": "S8",
+  "language": "fr",
+  "page_type": "news_detail",
+  "group": "detail2",
+  "note": "新华社法文频道新闻详情页（法文）"
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "input": "E:\\Work\\search\\information-workbench\\docs\\v0.6\\source_engineering\\07_VALIDATED_EXPERIMENTAL_SOURCES.json",
+  "schema": "E:\\Work\\search\\information-workbench\\docs\\v0.6\\source_engineering\\06_SOURCE_REGISTRY_SCHEMA.json",
+  "validated_at": "2026-11-29T09:29:47.315049+00:00",
+  "records": 141,
+  "errors": 0,
+  "warnings": 2,
+  "infos": 141,
+  "duplicate_groups": 0,
+  "identity_conflict_groups": 27,
+  "probe_tasks": 0,
+  "manual_review": 2
+}

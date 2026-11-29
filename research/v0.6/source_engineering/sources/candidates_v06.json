@@ -1,0 +1,2421 @@
+{
+  "version": "v0.6-stageB-2",
+  "generated_at": "2026-11-29",
+  "note": "实验样本清单：全部为官方渠道。真实可达性以 records/ 下的实测记录为准，本文件不代表已验证。endpoint_kind 为『设计预期接入方式』，实测格式由探测工具判定。",
+  "sources": [
+    {
+      "candidate_id": "openai_news_rss",
+      "display_name": "OpenAI News",
+      "organization": "OpenAI",
+      "publisher": "OpenAI",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://openai.com/news/rss.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://openai.com/news/"
+      ]
+    },
+    {
+      "candidate_id": "anthropic_news_html",
+      "display_name": "Anthropic News",
+      "organization": "Anthropic",
+      "publisher": "Anthropic",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://www.anthropic.com/news",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，无官方 RSS",
+      "evidence_urls": [
+        "https://www.anthropic.com/news"
+      ]
+    },
+    {
+      "candidate_id": "deepmind_blog_rss",
+      "display_name": "Google DeepMind Blog",
+      "organization": "Google DeepMind",
+      "publisher": "Google DeepMind",
+      "country": "UK",
+      "domain_category": "ai_compute",
+      "endpoint": "https://deepmind.google/blog/rss.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://deepmind.google/discover/blog/"
+      ]
+    },
+    {
+      "candidate_id": "google_ai_blog_rss",
+      "display_name": "Google AI Blog",
+      "organization": "Google",
+      "publisher": "Google",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://blog.google/technology/ai/rss/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://blog.google/technology/ai/"
+      ]
+    },
+    {
+      "candidate_id": "msr_blog_rss",
+      "display_name": "Microsoft Research Blog",
+      "organization": "Microsoft",
+      "publisher": "Microsoft Research",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://www.microsoft.com/en-us/research/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.microsoft.com/en-us/research/blog/"
+      ]
+    },
+    {
+      "candidate_id": "meta_ai_blog_rss",
+      "display_name": "Meta AI Blog",
+      "organization": "Meta",
+      "publisher": "Meta AI",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://ai.meta.com/blog/rss/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://ai.meta.com/blog/"
+      ]
+    },
+    {
+      "candidate_id": "hf_blog_rss",
+      "display_name": "Hugging Face Blog",
+      "organization": "Hugging Face",
+      "publisher": "Hugging Face",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://huggingface.co/blog/feed.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://huggingface.co/blog"
+      ]
+    },
+    {
+      "candidate_id": "hf_daily_papers_api",
+      "display_name": "HF Daily Papers",
+      "organization": "Hugging Face",
+      "publisher": "Hugging Face",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://huggingface.co/api/daily_papers",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 JSON API，无文档契约",
+      "evidence_urls": [
+        "https://huggingface.co/papers"
+      ]
+    },
+    {
+      "candidate_id": "nvidia_blog_rss",
+      "display_name": "NVIDIA Blog",
+      "organization": "NVIDIA",
+      "publisher": "NVIDIA",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://blogs.nvidia.com/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://blogs.nvidia.com/"
+      ]
+    },
+    {
+      "candidate_id": "ieee_spectrum_rss",
+      "display_name": "IEEE Spectrum",
+      "organization": "IEEE",
+      "publisher": "IEEE Spectrum",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://spectrum.ieee.org/feeds/feed.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（部分文章付费墙，仅取标题/摘要）",
+      "evidence_urls": [
+        "https://spectrum.ieee.org/"
+      ]
+    },
+    {
+      "candidate_id": "github_repo_search_api",
+      "display_name": "GitHub Repository Search API",
+      "organization": "GitHub",
+      "publisher": "GitHub",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://api.github.com/search/repositories?q=created:%3E2026-06-01+stars:%3E300&sort=stars&order=desc&per_page=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "未认证 10 req/min，需自定义 UA",
+      "evidence_urls": [
+        "https://docs.github.com/en/rest/search"
+      ]
+    },
+    {
+      "candidate_id": "github_releases_atom",
+      "display_name": "GitHub Releases (transformers)",
+      "organization": "GitHub",
+      "publisher": "Hugging Face",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://github.com/huggingface/transformers/releases.atom",
+      "endpoint_kind": "atom",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 Atom",
+      "evidence_urls": [
+        "https://github.com/huggingface/transformers/releases"
+      ]
+    },
+    {
+      "candidate_id": "hn_topstories_api",
+      "display_name": "Hacker News Top Stories",
+      "organization": "Y Combinator",
+      "publisher": "Hacker News",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://hacker-news.firebaseio.com/v0/topstories.json",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 JSON（ID 列表，需二次取 item）",
+      "evidence_urls": [
+        "https://github.com/HackerNews/API"
+      ]
+    },
+    {
+      "candidate_id": "stackexchange_so_api",
+      "display_name": "Stack Overflow Questions API",
+      "organization": "Stack Exchange",
+      "publisher": "Stack Overflow",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://api.stackexchange.com/2.3/questions?site=stackoverflow&pagesize=5&order=desc&sort=activity",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，配额 300/日未认证",
+      "evidence_urls": [
+        "https://api.stackexchange.com/docs"
+      ]
+    },
+    {
+      "candidate_id": "jiqizhixin_rss",
+      "display_name": "机器之心",
+      "organization": "机器之心",
+      "publisher": "机器之心",
+      "country": "CN",
+      "domain_category": "ai_compute",
+      "endpoint": "https://www.jiqizhixin.com/rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.jiqizhixin.com/"
+      ]
+    },
+    {
+      "candidate_id": "caict_html",
+      "display_name": "中国信息通信研究院",
+      "organization": "中国信息通信研究院",
+      "publisher": "中国信息通信研究院",
+      "country": "CN",
+      "domain_category": "ai_compute",
+      "endpoint": "http://www.caict.ac.cn/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开，无 RSS",
+      "evidence_urls": [
+        "http://www.caict.ac.cn/"
+      ]
+    },
+    {
+      "candidate_id": "paperswithcode_api",
+      "display_name": "Papers with Code API",
+      "organization": "Meta",
+      "publisher": "Papers with Code",
+      "country": "US",
+      "domain_category": "ai_compute",
+      "endpoint": "https://paperswithcode.com/api/v1/papers/?page_size=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 API（项目维护状态需核实）",
+      "evidence_urls": [
+        "https://paperswithcode.com/api/v1/docs/"
+      ]
+    },
+    {
+      "candidate_id": "arxiv_cs_ai_rss",
+      "display_name": "arXiv cs.AI 最新",
+      "organization": "Cornell University",
+      "publisher": "arXiv",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://rss.arxiv.org/rss/cs.AI",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://arxiv.org/list/cs.AI/recent"
+      ]
+    },
+    {
+      "candidate_id": "arxiv_cs_lg_rss",
+      "display_name": "arXiv cs.LG 最新",
+      "organization": "Cornell University",
+      "publisher": "arXiv",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://rss.arxiv.org/rss/cs.LG",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://arxiv.org/list/cs.LG/recent"
+      ]
+    },
+    {
+      "candidate_id": "arxiv_api_xml",
+      "display_name": "arXiv API (cat:cs.AI)",
+      "organization": "Cornell University",
+      "publisher": "arXiv",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=5",
+      "endpoint_kind": "xml_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 Atom XML API，建议 3s 间隔",
+      "evidence_urls": [
+        "https://info.arxiv.org/help/api/"
+      ]
+    },
+    {
+      "candidate_id": "biorxiv_api",
+      "display_name": "bioRxiv API",
+      "organization": "Cold Spring Harbor Laboratory",
+      "publisher": "bioRxiv",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://api.biorxiv.org/details/biorxiv/2026-11-20/2026-11-28/0",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 JSON API",
+      "evidence_urls": [
+        "https://api.biorxiv.org/"
+      ]
+    },
+    {
+      "candidate_id": "medrxiv_api",
+      "display_name": "medRxiv API",
+      "organization": "Cold Spring Harbor Laboratory",
+      "publisher": "medRxiv",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://api.medrxiv.org/details/medrxiv/2026-11-20/2026-11-28/0",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 JSON API",
+      "evidence_urls": [
+        "https://api.medrxiv.org/"
+      ]
+    },
+    {
+      "candidate_id": "crossref_api",
+      "display_name": "Crossref Works API",
+      "organization": "Crossref",
+      "publisher": "Crossref",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://api.crossref.org/works?rows=5&sort=published&order=desc",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，礼貌池需 mailto",
+      "evidence_urls": [
+        "https://api.crossref.org/swagger-ui/index.html"
+      ]
+    },
+    {
+      "candidate_id": "openalex_api",
+      "display_name": "OpenAlex Works API",
+      "organization": "OurResearch",
+      "publisher": "OpenAlex",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://api.openalex.org/works?per_page=5&sort=publication_date:desc",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，建议带 mailto",
+      "evidence_urls": [
+        "https://docs.openalex.org/"
+      ]
+    },
+    {
+      "candidate_id": "semanticscholar_api",
+      "display_name": "Semantic Scholar Graph API",
+      "organization": "Allen Institute for AI",
+      "publisher": "Semantic Scholar",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://api.semanticscholar.org/graph/v1/paper/search?query=large%20language%20model&limit=5&fields=title,publicationDate,externalIds",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，1 req/s 无 key",
+      "evidence_urls": [
+        "https://api.semanticscholar.org/api-docs/"
+      ]
+    },
+    {
+      "candidate_id": "pubmed_esearch",
+      "display_name": "PubMed E-utilities",
+      "organization": "US National Library of Medicine",
+      "publisher": "NCBI",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=oncology&retmode=json&retmax=5&sort=pub_date",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，3 req/s 无 key",
+      "evidence_urls": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK25497/"
+      ]
+    },
+    {
+      "candidate_id": "europepmc_api",
+      "display_name": "Europe PMC REST",
+      "organization": "EMBL-EBI",
+      "publisher": "Europe PMC",
+      "country": "UK",
+      "domain_category": "research",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=oncology&format=json&pageSize=5&sort=P_PDATE_D%20desc",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://europepmc.org/RestfulWebService"
+      ]
+    },
+    {
+      "candidate_id": "doaj_api",
+      "display_name": "DOAJ Articles API",
+      "organization": "DOAJ",
+      "publisher": "DOAJ",
+      "country": "SE",
+      "domain_category": "research",
+      "endpoint": "https://doaj.org/api/search/articles/computing?pageSize=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://doaj.org/api/v3/docs"
+      ]
+    },
+    {
+      "candidate_id": "dblp_api",
+      "display_name": "dblp Publication Search API",
+      "organization": "Schloss Dagstuhl",
+      "publisher": "dblp",
+      "country": "DE",
+      "domain_category": "research",
+      "endpoint": "https://dblp.org/search/publ/api?q=machine+learning&format=json&h=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://dblp.org/faq/How+to+use+the+dblp+search+API.html"
+      ]
+    },
+    {
+      "candidate_id": "openreview_api",
+      "display_name": "OpenReview API",
+      "organization": "OpenReview",
+      "publisher": "OpenReview",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://api2.openreview.net/notes?limit=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（部分 venue 需登录）",
+      "evidence_urls": [
+        "https://docs.openreview.net/"
+      ]
+    },
+    {
+      "candidate_id": "zenodo_api",
+      "display_name": "Zenodo Records API",
+      "organization": "CERN",
+      "publisher": "Zenodo",
+      "country": "CH",
+      "domain_category": "research",
+      "endpoint": "https://zenodo.org/api/records?size=5&sort=mostrecent",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://developers.zenodo.org/"
+      ]
+    },
+    {
+      "candidate_id": "figshare_api",
+      "display_name": "Figshare Articles API",
+      "organization": "Figshare",
+      "publisher": "Figshare",
+      "country": "UK",
+      "domain_category": "research",
+      "endpoint": "https://api.figshare.com/v2/articles?page_size=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://docs.figshare.com/"
+      ]
+    },
+    {
+      "candidate_id": "dryad_api",
+      "display_name": "Dryad Datasets API",
+      "organization": "Dryad",
+      "publisher": "Dryad",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://datadryad.org/api/v2/datasets?per_page=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://datadryad.org/api"
+      ]
+    },
+    {
+      "candidate_id": "hal_api",
+      "display_name": "HAL Open Archive API",
+      "organization": "CNRS",
+      "publisher": "HAL",
+      "country": "FR",
+      "domain_category": "research",
+      "endpoint": "https://api.archives-ouvertes.fr/search/?q=*:*&rows=5&wt=json",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "access_note": "公开，多语种",
+      "evidence_urls": [
+        "https://api.archives-ouvertes.fr/docs"
+      ]
+    },
+    {
+      "candidate_id": "openaire_api",
+      "display_name": "OpenAIRE Publications API",
+      "organization": "OpenAIRE",
+      "publisher": "OpenAIRE",
+      "country": "GR",
+      "domain_category": "research",
+      "endpoint": "https://api.openaire.eu/search/publications?format=json&size=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://graph.openaire.eu/docs/"
+      ]
+    },
+    {
+      "candidate_id": "dataverse_harvard_api",
+      "display_name": "Harvard Dataverse Search API",
+      "organization": "Harvard University",
+      "publisher": "Harvard Dataverse",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://dataverse.harvard.edu/api/search?q=*&per_page=5&type=dataset",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://guides.dataverse.org/en/latest/api/"
+      ]
+    },
+    {
+      "candidate_id": "arxiv_pdf_sample",
+      "display_name": "arXiv PDF（样本：Attention Is All You Need）",
+      "organization": "Cornell University",
+      "publisher": "arXiv",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://arxiv.org/pdf/1706.03762",
+      "endpoint_kind": "pdf_doc",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 PDF",
+      "evidence_urls": [
+        "https://arxiv.org/abs/1706.03762"
+      ]
+    },
+    {
+      "candidate_id": "nature_rss",
+      "display_name": "Nature 最新目录",
+      "organization": "Springer Nature",
+      "publisher": "Nature",
+      "country": "UK",
+      "domain_category": "research",
+      "endpoint": "https://www.nature.com/nature.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（正文付费墙，仅元数据）",
+      "evidence_urls": [
+        "https://www.nature.com/nature.rss"
+      ]
+    },
+    {
+      "candidate_id": "science_rss",
+      "display_name": "Science News RSS",
+      "organization": "AAAS",
+      "publisher": "Science",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://www.science.org/rss/news_current.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（正文付费墙）",
+      "evidence_urls": [
+        "https://www.science.org/"
+      ]
+    },
+    {
+      "candidate_id": "pnas_rss",
+      "display_name": "PNAS Early Edition RSS",
+      "organization": "US National Academy of Sciences",
+      "publisher": "PNAS",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://www.pnas.org/action/showFeed?ui=0&mi=0&ai=0&jc=pnas&type=etoc&feed=rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开元数据",
+      "evidence_urls": [
+        "https://www.pnas.org/"
+      ]
+    },
+    {
+      "candidate_id": "cell_current_rss",
+      "display_name": "Cell Online Now RSS",
+      "organization": "Elsevier",
+      "publisher": "Cell Press",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://www.cell.com/cell/current.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开元数据，正文付费",
+      "evidence_urls": [
+        "https://www.cell.com/cell/home"
+      ]
+    },
+    {
+      "candidate_id": "nejm_current_rss",
+      "display_name": "NEJM Current Issue RSS",
+      "organization": "Massachusetts Medical Society",
+      "publisher": "NEJM",
+      "country": "US",
+      "domain_category": "research",
+      "endpoint": "https://www.nejm.org/action/showFeed?ui=0&mi=0&ai=0&jc=nejm&type=etoc&feed=rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开元数据，正文付费",
+      "evidence_urls": [
+        "https://www.nejm.org/"
+      ]
+    },
+    {
+      "candidate_id": "lancet_current_rss",
+      "display_name": "The Lancet Current Issue RSS",
+      "organization": "Elsevier",
+      "publisher": "The Lancet",
+      "country": "UK",
+      "domain_category": "research",
+      "endpoint": "https://www.thelancet.com/rssfeed/lancet_current.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开元数据，正文付费",
+      "evidence_urls": [
+        "https://www.thelancet.com/"
+      ]
+    },
+    {
+      "candidate_id": "bmj_recent_rss",
+      "display_name": "BMJ Recent Articles RSS",
+      "organization": "British Medical Association",
+      "publisher": "The BMJ",
+      "country": "UK",
+      "domain_category": "research",
+      "endpoint": "https://www.bmj.com/rss/recent.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开元数据",
+      "evidence_urls": [
+        "https://www.bmj.com/"
+      ]
+    },
+    {
+      "candidate_id": "chinaxiv_html",
+      "display_name": "ChinaXiv 预印本",
+      "organization": "中国科学院文献情报中心",
+      "publisher": "ChinaXiv",
+      "country": "CN",
+      "domain_category": "research",
+      "endpoint": "http://www.chinaxiv.org/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开，无稳定 RSS（需核实）",
+      "evidence_urls": [
+        "http://www.chinaxiv.org/"
+      ]
+    },
+    {
+      "candidate_id": "cern_news_rss",
+      "display_name": "CERN News",
+      "organization": "CERN",
+      "publisher": "CERN",
+      "country": "CH",
+      "domain_category": "engineering",
+      "endpoint": "https://home.cern/news/rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（入口待核实）",
+      "evidence_urls": [
+        "https://home.cern/news"
+      ]
+    },
+    {
+      "candidate_id": "fed_press_all_rss",
+      "display_name": "美联储全部新闻稿",
+      "organization": "Federal Reserve System",
+      "publisher": "Federal Reserve Board",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.federalreserve.gov/feeds/feeds.htm"
+      ]
+    },
+    {
+      "candidate_id": "fed_press_monetary_rss",
+      "display_name": "美联储货币政策新闻稿",
+      "organization": "Federal Reserve System",
+      "publisher": "Federal Reserve Board",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.federalreserve.gov/feeds/feeds.htm"
+      ]
+    },
+    {
+      "candidate_id": "bls_latest_rss",
+      "display_name": "美国劳工统计局最新发布",
+      "organization": "US Bureau of Labor Statistics",
+      "publisher": "BLS",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.bls.gov/feed/bls_latest.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.bls.gov/feed/"
+      ]
+    },
+    {
+      "candidate_id": "ecb_press_rss",
+      "display_name": "欧洲央行新闻",
+      "organization": "European Central Bank",
+      "publisher": "ECB",
+      "country": "DE",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.ecb.europa.eu/rss/press.html",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.ecb.europa.eu/press/html/index.en.html"
+      ]
+    },
+    {
+      "candidate_id": "eurostat_api_json",
+      "display_name": "Eurostat 数据集 API（nama_10_gdp）",
+      "organization": "European Commission",
+      "publisher": "Eurostat",
+      "country": "LU",
+      "domain_category": "macro_econ",
+      "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开发布 API",
+      "evidence_urls": [
+        "https://ec.europa.eu/eurostat/web/main/data/web-services"
+      ]
+    },
+    {
+      "candidate_id": "worldbank_api_json",
+      "display_name": "World Bank Indicators API",
+      "organization": "World Bank Group",
+      "publisher": "World Bank",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://api.worldbank.org/v2/country/CHN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+      ]
+    },
+    {
+      "candidate_id": "imf_datamapper_api",
+      "display_name": "IMF DataMapper API",
+      "organization": "International Monetary Fund",
+      "publisher": "IMF",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.imf.org/external/datamapper/api/v1/NGDPD",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.imf.org/external/datamapper/api/help"
+      ]
+    },
+    {
+      "candidate_id": "oecd_sdmx_api",
+      "display_name": "OECD SDMX API",
+      "organization": "OECD",
+      "publisher": "OECD",
+      "country": "FR",
+      "domain_category": "macro_econ",
+      "endpoint": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.STES?format=jsondata",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 SDMX",
+      "evidence_urls": [
+        "https://data.oecd.org/api/sdmx-json-documentation/"
+      ]
+    },
+    {
+      "candidate_id": "us_census_api",
+      "display_name": "US Census ACS API",
+      "organization": "US Census Bureau",
+      "publisher": "US Census Bureau",
+      "country": "US",
+      "domain_category": "social_pop",
+      "endpoint": "https://api.census.gov/data/2022/acs/acs5?get=NAME,B01001_001E&for=state:06",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（无 key 限流）",
+      "evidence_urls": [
+        "https://www.census.gov/data/developers.html"
+      ]
+    },
+    {
+      "candidate_id": "ons_api_json",
+      "display_name": "UK ONS Beta API",
+      "organization": "UK Office for National Statistics",
+      "publisher": "ONS",
+      "country": "UK",
+      "domain_category": "social_pop",
+      "endpoint": "https://api.beta.ons.gov.uk/v1/datasets?limit=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://developer.ons.gov.uk/"
+      ]
+    },
+    {
+      "candidate_id": "fred_releases_rss",
+      "display_name": "FRED Releases",
+      "organization": "Federal Reserve Bank of St. Louis",
+      "publisher": "FRED",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://fred.stlouisfed.org/releases",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开；正式取数需 API key",
+      "evidence_urls": [
+        "https://fred.stlouisfed.org/docs/api/fred/"
+      ]
+    },
+    {
+      "candidate_id": "pbc_html",
+      "display_name": "中国人民银行·新闻发布",
+      "organization": "中国人民银行",
+      "publisher": "中国人民银行",
+      "country": "CN",
+      "domain_category": "macro_econ",
+      "endpoint": "http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页，无 RSS",
+      "evidence_urls": [
+        "http://www.pbc.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "stats_gov_cn_html",
+      "display_name": "国家统计局·最新发布",
+      "organization": "国家统计局",
+      "publisher": "国家统计局",
+      "country": "CN",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.stats.gov.cn/sj/zxfb/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.stats.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "stats_gov_cn_calendar",
+      "display_name": "国家统计局·发布日程",
+      "organization": "国家统计局",
+      "publisher": "国家统计局",
+      "country": "CN",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.stats.gov.cn/sj/fbrc/",
+      "endpoint_kind": "calendar",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开发布日历（路径需实测确认）",
+      "evidence_urls": [
+        "https://www.stats.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "bls_release_calendar",
+      "display_name": "BLS Release Calendar",
+      "organization": "US Bureau of Labor Statistics",
+      "publisher": "BLS",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.bls.gov/schedule/news_release/",
+      "endpoint_kind": "calendar",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开发布日历，可用于精准调度",
+      "evidence_urls": [
+        "https://www.bls.gov/schedule/"
+      ]
+    },
+    {
+      "candidate_id": "mof_cn_html",
+      "display_name": "财政部·财政新闻",
+      "organization": "中华人民共和国财政部",
+      "publisher": "财政部",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.mof.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "customs_cn_html",
+      "display_name": "海关总署",
+      "organization": "中华人民共和国海关总署",
+      "publisher": "海关总署",
+      "country": "CN",
+      "domain_category": "macro_econ",
+      "endpoint": "http://www.customs.gov.cn/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "http://www.customs.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "safe_cn_html",
+      "display_name": "国家外汇管理局·新闻",
+      "organization": "国家外汇管理局",
+      "publisher": "国家外汇管理局",
+      "country": "CN",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.safe.gov.cn/safe/whxw/index.html",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（路径需实测确认）",
+      "evidence_urls": [
+        "https://www.safe.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "mofcom_html",
+      "display_name": "商务部·新闻发布",
+      "organization": "中华人民共和国商务部",
+      "publisher": "商务部",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "http://www.mofcom.gov.cn/xwfb/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "http://www.mofcom.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "ndrc_html",
+      "display_name": "国家发展改革委·新闻发布",
+      "organization": "国家发展和改革委员会",
+      "publisher": "国家发展改革委",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.ndrc.gov.cn/xwdt/xwfb/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.ndrc.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "un_news_rss",
+      "display_name": "UN News (English)",
+      "organization": "United Nations",
+      "publisher": "UN News",
+      "country": "US",
+      "domain_category": "gov_policy",
+      "endpoint": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://news.un.org/en/rss-feeds"
+      ]
+    },
+    {
+      "candidate_id": "wto_news_rss",
+      "display_name": "WTO Latest News",
+      "organization": "World Trade Organization",
+      "publisher": "WTO",
+      "country": "CH",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.wto.org/english/res_e/rss_e.htm"
+      ]
+    },
+    {
+      "candidate_id": "gov_cn_policy_html",
+      "display_name": "中国政府网·最新政策",
+      "organization": "国务院",
+      "publisher": "中国政府网",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.gov.cn/zhengce/zuixin/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（JS 渲染风险）",
+      "evidence_urls": [
+        "https://www.gov.cn/zhengce/"
+      ]
+    },
+    {
+      "candidate_id": "gov_cn_policyku_html",
+      "display_name": "国务院政策文件库",
+      "organization": "国务院",
+      "publisher": "中国政府网",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.gov.cn/zhengce/zhengceku/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（JS 渲染风险）",
+      "evidence_urls": [
+        "https://www.gov.cn/zhengce/zhengceku/"
+      ]
+    },
+    {
+      "candidate_id": "miit_html",
+      "display_name": "工业和信息化部·工信动态",
+      "organization": "工业和信息化部",
+      "publisher": "工信部",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.miit.gov.cn/xwdt/gxdt/sjdt/index.html",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.miit.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "most_html",
+      "display_name": "科学技术部·工作动态",
+      "organization": "科学技术部",
+      "publisher": "科技部",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.most.gov.cn/kjbgz/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.most.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "nhc_html",
+      "display_name": "国家卫生健康委·新闻",
+      "organization": "国家卫生健康委员会",
+      "publisher": "国家卫健委",
+      "country": "CN",
+      "domain_category": "health",
+      "endpoint": "http://www.nhc.gov.cn/xcs/yqtb/list.shtml",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "http://www.nhc.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "mee_html",
+      "display_name": "生态环境部·新闻发布",
+      "organization": "生态环境部",
+      "publisher": "生态环境部",
+      "country": "CN",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.mee.gov.cn/ywdt/xwfb/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.mee.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "nea_html",
+      "display_name": "国家能源局·能源要闻",
+      "organization": "国家能源局",
+      "publisher": "国家能源局",
+      "country": "CN",
+      "domain_category": "energy_env",
+      "endpoint": "http://www.nea.gov.cn/xwzx/nyyw.htm",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "http://www.nea.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "csrc_html",
+      "display_name": "中国证监会·要闻",
+      "organization": "中国证券监督管理委员会",
+      "publisher": "中国证监会",
+      "country": "CN",
+      "domain_category": "gov_policy",
+      "endpoint": "http://www.csrc.gov.cn/csrc/c100028/common_list.shtml",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（JS 渲染风险）",
+      "evidence_urls": [
+        "http://www.csrc.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "federalregister_api",
+      "display_name": "Federal Register Documents API",
+      "organization": "US National Archives",
+      "publisher": "Federal Register",
+      "country": "US",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.federalregister.gov/developers/documentation/api/v1"
+      ]
+    },
+    {
+      "candidate_id": "federalregister_rss",
+      "display_name": "Federal Register Search RSS",
+      "organization": "US National Archives",
+      "publisher": "Federal Register",
+      "country": "US",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.federalregister.gov/documents/search.rss?conditions%5Bterm%5D=artificial+intelligence",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.federalregister.gov/reader-aids/using-federalregister-gov/feeds"
+      ]
+    },
+    {
+      "candidate_id": "whitehouse_feed",
+      "display_name": "White House Briefing Room",
+      "organization": "The White House",
+      "publisher": "White House",
+      "country": "US",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.whitehouse.gov/briefing-room/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.whitehouse.gov/briefing-room/"
+      ]
+    },
+    {
+      "candidate_id": "govuk_announcements_atom",
+      "display_name": "GOV.UK Announcements Atom",
+      "organization": "UK Government",
+      "publisher": "GOV.UK",
+      "country": "UK",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.gov.uk/search/news-and-communications.atom",
+      "endpoint_kind": "atom",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.gov.uk/government/announcements"
+      ]
+    },
+    {
+      "candidate_id": "govuk_search_api",
+      "display_name": "GOV.UK Search API (HMT)",
+      "organization": "UK Government",
+      "publisher": "GOV.UK",
+      "country": "UK",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.gov.uk/api/search.json?filter_organisations=hm-treasury&count=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://docs.publishing.service.gov.uk/repos/finder-frontend/search-api.html"
+      ]
+    },
+    {
+      "candidate_id": "govuk_sitemap",
+      "display_name": "GOV.UK Sitemap",
+      "organization": "UK Government",
+      "publisher": "GOV.UK",
+      "country": "UK",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.gov.uk/sitemap.xml",
+      "endpoint_kind": "sitemap",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.gov.uk/sitemap.xml"
+      ]
+    },
+    {
+      "candidate_id": "ec_presscorner_rss",
+      "display_name": "European Commission Press Corner",
+      "organization": "European Commission",
+      "publisher": "European Commission",
+      "country": "BE",
+      "domain_category": "gov_policy",
+      "endpoint": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（入口需核实）",
+      "evidence_urls": [
+        "https://ec.europa.eu/commission/presscorner/home/en"
+      ]
+    },
+    {
+      "candidate_id": "eurolex_ai_act_pdf",
+      "display_name": "EUR-Lex AI Act 官方 PDF",
+      "organization": "European Union",
+      "publisher": "EUR-Lex",
+      "country": "BE",
+      "domain_category": "gov_policy",
+      "endpoint": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689",
+      "endpoint_kind": "pdf_doc",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开法规 PDF",
+      "evidence_urls": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      ]
+    },
+    {
+      "candidate_id": "ipcc_feed",
+      "display_name": "IPCC News",
+      "organization": "IPCC",
+      "publisher": "IPCC",
+      "country": "CH",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.ipcc.ch/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.ipcc.ch/"
+      ]
+    },
+    {
+      "candidate_id": "unfccc_news_html",
+      "display_name": "UNFCCC News",
+      "organization": "UNFCCC",
+      "publisher": "UNFCCC",
+      "country": "DE",
+      "domain_category": "energy_env",
+      "endpoint": "https://unfccc.int/news",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（JS 渲染风险）",
+      "evidence_urls": [
+        "https://unfccc.int/news"
+      ]
+    },
+    {
+      "candidate_id": "info_gov_hk_html",
+      "display_name": "香港政府新闻公报",
+      "organization": "香港特别行政区政府",
+      "publisher": "政府新闻处",
+      "country": "HK",
+      "domain_category": "gov_policy",
+      "endpoint": "https://www.info.gov.hk/gia/general/today.htm",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.info.gov.hk/gia/general/today.htm"
+      ]
+    },
+    {
+      "candidate_id": "pib_india_rss",
+      "display_name": "印度新闻局 PIB RSS",
+      "organization": "Government of India",
+      "publisher": "PIB",
+      "country": "IN",
+      "domain_category": "gov_policy",
+      "endpoint": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（入口需核实）",
+      "evidence_urls": [
+        "https://pib.gov.in/"
+      ]
+    },
+    {
+      "candidate_id": "sec_submissions_api",
+      "display_name": "SEC EDGAR Submissions API (Apple)",
+      "organization": "US Securities and Exchange Commission",
+      "publisher": "SEC EDGAR",
+      "country": "US",
+      "domain_category": "listed_filings",
+      "endpoint": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，但要求 User-Agent 带联系方式",
+      "evidence_urls": [
+        "https://www.sec.gov/edgar/sec-api-documentation"
+      ],
+      "http_headers": {
+        "User-Agent": "InformationWorkbenchSourceResearch/0.6 (source-engineering research; contact: xietwarm-debug@users.noreply.github.com)"
+      }
+    },
+    {
+      "candidate_id": "sec_current_8k_atom",
+      "display_name": "SEC EDGAR 最新 8-K Atom",
+      "organization": "US Securities and Exchange Commission",
+      "publisher": "SEC EDGAR",
+      "country": "US",
+      "domain_category": "listed_filings",
+      "endpoint": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&company=&dateb=&owner=include&count=40&output=atom",
+      "endpoint_kind": "atom",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，需 UA",
+      "evidence_urls": [
+        "https://www.sec.gov/edgar/searchedgar/currentevents.htm"
+      ],
+      "http_headers": {
+        "User-Agent": "InformationWorkbenchSourceResearch/0.6 (source-engineering research; contact: xietwarm-debug@users.noreply.github.com)"
+      }
+    },
+    {
+      "candidate_id": "sec_daily_index_html",
+      "display_name": "SEC EDGAR 每日索引",
+      "organization": "US Securities and Exchange Commission",
+      "publisher": "SEC EDGAR",
+      "country": "US",
+      "domain_category": "listed_filings",
+      "endpoint": "https://www.sec.gov/Archives/edgar/daily-index/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，需 UA",
+      "evidence_urls": [
+        "https://www.sec.gov/os/accessing-edgar-data"
+      ],
+      "http_headers": {
+        "User-Agent": "InformationWorkbenchSourceResearch/0.6 (source-engineering research; contact: xietwarm-debug@users.noreply.github.com)"
+      }
+    },
+    {
+      "candidate_id": "sec_fulltext_search_api",
+      "display_name": "SEC EDGAR 全文检索 API",
+      "organization": "US Securities and Exchange Commission",
+      "publisher": "SEC EDGAR",
+      "country": "US",
+      "domain_category": "listed_filings",
+      "endpoint": "https://efts.sec.gov/LATEST/search-index?q=%22artificial+intelligence%22&forms=8-K",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（端点待确认，正式入口为 efts.sec.gov/LATEST/search-index）",
+      "evidence_urls": [
+        "https://efts.sec.gov/LATEST/search-index?q=test"
+      ],
+      "http_headers": {
+        "User-Agent": "InformationWorkbenchSourceResearch/0.6 (source-engineering research; contact: xietwarm-debug@users.noreply.github.com)"
+      }
+    },
+    {
+      "candidate_id": "cninfo_disclosure",
+      "display_name": "巨潮资讯·上市公司公告",
+      "organization": "深圳证券信息有限公司",
+      "publisher": "巨潮资讯网",
+      "country": "CN",
+      "domain_category": "listed_filings",
+      "endpoint": "http://www.cninfo.com.cn/new/disclosure",
+      "endpoint_kind": "js_render",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页 + 内部 JSON 接口（需实测）",
+      "evidence_urls": [
+        "http://www.cninfo.com.cn/"
+      ]
+    },
+    {
+      "candidate_id": "sse_announcement",
+      "display_name": "上交所·上市公司公告",
+      "organization": "上海证券交易所",
+      "publisher": "上交所",
+      "country": "CN",
+      "domain_category": "listed_filings",
+      "endpoint": "http://www.sse.com.cn/disclosure/listedinfo/announcement/",
+      "endpoint_kind": "js_render",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（JS + 内部接口）",
+      "evidence_urls": [
+        "http://www.sse.com.cn/disclosure/listedinfo/announcement/"
+      ]
+    },
+    {
+      "candidate_id": "szse_announcement",
+      "display_name": "深交所·上市公司公告",
+      "organization": "深圳证券交易所",
+      "publisher": "深交所",
+      "country": "CN",
+      "domain_category": "listed_filings",
+      "endpoint": "http://www.szse.cn/disclosure/listed/notice/index.html",
+      "endpoint_kind": "js_render",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（JS + 内部接口）",
+      "evidence_urls": [
+        "http://www.szse.cn/disclosure/listed/notice/index.html"
+      ]
+    },
+    {
+      "candidate_id": "hkexnews_index",
+      "display_name": "港交所披露易",
+      "organization": "香港交易所",
+      "publisher": "HKEXnews",
+      "country": "HK",
+      "domain_category": "listed_filings",
+      "endpoint": "https://www1.hkexnews.hk/index.htm",
+      "endpoint_kind": "js_render",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "access_note": "公开网页（JS）",
+      "evidence_urls": [
+        "https://www1.hkexnews.hk/"
+      ]
+    },
+    {
+      "candidate_id": "companieshouse_api_nokey",
+      "display_name": "UK Companies House API（未授权探测）",
+      "organization": "UK Companies House",
+      "publisher": "Companies House",
+      "country": "UK",
+      "domain_category": "listed_filings",
+      "endpoint": "https://api.company-information.service.gov.uk/search/companies?q=openai",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "需免费 API Key（预期 401，用于验证鉴权识别）",
+      "evidence_urls": [
+        "https://developer.company-information.service.gov.uk/"
+      ]
+    },
+    {
+      "candidate_id": "greenhouse_anthropic",
+      "display_name": "Anthropic 招聘（Greenhouse）",
+      "organization": "Anthropic",
+      "publisher": "Anthropic",
+      "country": "US",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开招聘板 API",
+      "evidence_urls": [
+        "https://boards.greenhouse.io/anthropic"
+      ]
+    },
+    {
+      "candidate_id": "greenhouse_openai",
+      "display_name": "OpenAI 招聘（Greenhouse）",
+      "organization": "OpenAI",
+      "publisher": "OpenAI",
+      "country": "US",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/openai/jobs",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 JSON API；board slug 需按公司实际 slug 发现，猜测会 404",
+      "evidence_urls": [
+        "https://boards.greenhouse.io/openai"
+      ]
+    },
+    {
+      "candidate_id": "remotive_api",
+      "display_name": "Remotive 远程职位 API",
+      "organization": "Remotive",
+      "publisher": "Remotive",
+      "country": "US",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://remotive.com/api/remote-jobs?limit=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 API",
+      "evidence_urls": [
+        "https://remotive.com/api/remote-jobs"
+      ]
+    },
+    {
+      "candidate_id": "arbeitnow_api",
+      "display_name": "Arbeitnow 职位 API",
+      "organization": "Arbeitnow",
+      "publisher": "Arbeitnow",
+      "country": "DE",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://www.arbeitnow.com/api/job-board-api",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "access_note": "公开 API",
+      "evidence_urls": [
+        "https://www.arbeitnow.com/api"
+      ]
+    },
+    {
+      "candidate_id": "hn_hiring_algolia",
+      "display_name": "HN Who is hiring（Algolia API）",
+      "organization": "Y Combinator",
+      "publisher": "Hacker News",
+      "country": "US",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://hn.algolia.com/api/v1/search?query=%22Ask%20HN%3A%20Who%20is%20hiring%22&tags=story",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://hn.algolia.com/api"
+      ]
+    },
+    {
+      "candidate_id": "usajobs_api",
+      "display_name": "USAJOBS Search API（未授权探测）",
+      "organization": "US Office of Personnel Management",
+      "publisher": "USAJOBS",
+      "country": "US",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://data.usajobs.gov/api/search?Keyword=engineer&ResultsPerPage=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "需 API Key + User-Agent 邮箱（预期 4xx，用于验证鉴权识别）",
+      "evidence_urls": [
+        "https://developer.usajobs.gov/"
+      ]
+    },
+    {
+      "candidate_id": "mohrss_html",
+      "display_name": "人力资源社会保障部",
+      "organization": "人力资源和社会保障部",
+      "publisher": "人社部",
+      "country": "CN",
+      "domain_category": "jobs_demand",
+      "endpoint": "http://www.mohrss.gov.cn/SYrlzyhshbzb/zwgk/szrs/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "http://www.mohrss.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "nist_news_rss",
+      "display_name": "NIST News",
+      "organization": "NIST",
+      "publisher": "NIST",
+      "country": "US",
+      "domain_category": "engineering",
+      "endpoint": "https://www.nist.gov/news-events/news/rss.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（入口需核实）",
+      "evidence_urls": [
+        "https://www.nist.gov/news-events/news"
+      ]
+    },
+    {
+      "candidate_id": "fraunhofer_rss",
+      "display_name": "Fraunhofer Research News",
+      "organization": "Fraunhofer-Gesellschaft",
+      "publisher": "Fraunhofer",
+      "country": "DE",
+      "domain_category": "engineering",
+      "endpoint": "https://www.fraunhofer.de/en/press/research-news.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "access_note": "公开（入口需核实）",
+      "evidence_urls": [
+        "https://www.fraunhofer.de/en/press.html"
+      ]
+    },
+    {
+      "candidate_id": "asme_news_html",
+      "display_name": "ASME News",
+      "organization": "ASME",
+      "publisher": "ASME",
+      "country": "US",
+      "domain_category": "engineering",
+      "endpoint": "https://www.asme.org/about-asme/news",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.asme.org/"
+      ]
+    },
+    {
+      "candidate_id": "iso_news_html",
+      "display_name": "ISO News",
+      "organization": "ISO",
+      "publisher": "ISO",
+      "country": "CH",
+      "domain_category": "engineering",
+      "endpoint": "https://www.iso.org/news",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.iso.org/news"
+      ]
+    },
+    {
+      "candidate_id": "cae_cn_html",
+      "display_name": "中国工程院",
+      "organization": "中国工程院",
+      "publisher": "中国工程院",
+      "country": "CN",
+      "domain_category": "engineering",
+      "endpoint": "http://www.cae.cn/cae/html/main/col56/column_56_1.html",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页（路径需实测确认）",
+      "evidence_urls": [
+        "http://www.cae.cn/"
+      ]
+    },
+    {
+      "candidate_id": "nasa_breaking_rss",
+      "display_name": "NASA Breaking News",
+      "organization": "NASA",
+      "publisher": "NASA",
+      "country": "US",
+      "domain_category": "engineering",
+      "endpoint": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.nasa.gov/rss/dyn/breaking_news.rss"
+      ]
+    },
+    {
+      "candidate_id": "nasa_apod_api",
+      "display_name": "NASA APOD API (DEMO_KEY)",
+      "organization": "NASA",
+      "publisher": "NASA",
+      "country": "US",
+      "domain_category": "engineering",
+      "endpoint": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开演示 key（限流）",
+      "evidence_urls": [
+        "https://api.nasa.gov/"
+      ]
+    },
+    {
+      "candidate_id": "eia_press_rss",
+      "display_name": "EIA Press Releases",
+      "organization": "US Energy Information Administration",
+      "publisher": "EIA",
+      "country": "US",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.eia.gov/rss/press_rss.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（入口需核实）",
+      "evidence_urls": [
+        "https://www.eia.gov/pressroom/"
+      ]
+    },
+    {
+      "candidate_id": "eia_api_v2_nokey",
+      "display_name": "EIA API v2（未授权探测）",
+      "organization": "US Energy Information Administration",
+      "publisher": "EIA",
+      "country": "US",
+      "domain_category": "energy_env",
+      "endpoint": "https://api.eia.gov/v2/electricity/rto/region-data/data/?frequency=hourly&data[0]=value",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "需免费 API Key（预期 4xx）",
+      "evidence_urls": [
+        "https://www.eia.gov/opendata/documentation.php"
+      ]
+    },
+    {
+      "candidate_id": "iea_news_rss",
+      "display_name": "IEA News",
+      "organization": "International Energy Agency",
+      "publisher": "IEA",
+      "country": "FR",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.iea.org/rss/news",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开（入口需核实）",
+      "evidence_urls": [
+        "https://www.iea.org/news"
+      ]
+    },
+    {
+      "candidate_id": "irena_news_html",
+      "display_name": "IRENA News",
+      "organization": "IRENA",
+      "publisher": "IRENA",
+      "country": "AE",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.irena.org/News",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.irena.org/News"
+      ]
+    },
+    {
+      "candidate_id": "epa_news_html",
+      "display_name": "US EPA News Releases",
+      "organization": "US Environmental Protection Agency",
+      "publisher": "EPA",
+      "country": "US",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.epa.gov/newsreleases",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.epa.gov/newsreleases"
+      ]
+    },
+    {
+      "candidate_id": "ourworldindata_atom",
+      "display_name": "Our World in Data",
+      "organization": "Global Change Data Lab",
+      "publisher": "Our World in Data",
+      "country": "UK",
+      "domain_category": "social_pop",
+      "endpoint": "https://ourworldindata.org/atom.xml",
+      "endpoint_kind": "atom",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://ourworldindata.org/"
+      ]
+    },
+    {
+      "candidate_id": "carbonbrief_rss",
+      "display_name": "Carbon Brief",
+      "organization": "Carbon Brief",
+      "publisher": "Carbon Brief",
+      "country": "UK",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.carbonbrief.org/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.carbonbrief.org/"
+      ]
+    },
+    {
+      "candidate_id": "ember_insights_html",
+      "display_name": "Ember 电力数据洞察",
+      "organization": "Ember",
+      "publisher": "Ember",
+      "country": "UK",
+      "domain_category": "energy_env",
+      "endpoint": "https://ember-energy.org/latest-insights/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://ember-energy.org/"
+      ]
+    },
+    {
+      "candidate_id": "noaa_ncei_news",
+      "display_name": "NOAA NCEI News",
+      "organization": "NOAA",
+      "publisher": "NCEI",
+      "country": "US",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.ncei.noaa.gov/news",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.ncei.noaa.gov/news"
+      ]
+    },
+    {
+      "candidate_id": "copernicus_cds_api",
+      "display_name": "Copernicus CDS API（未授权探测）",
+      "organization": "ECMWF",
+      "publisher": "Copernicus CDS",
+      "country": "UK",
+      "domain_category": "energy_env",
+      "endpoint": "https://cds.climate.copernicus.eu/api",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "需注册账号（预期 4xx）",
+      "evidence_urls": [
+        "https://cds.climate.copernicus.eu/"
+      ]
+    },
+    {
+      "candidate_id": "eea_newsroom",
+      "display_name": "European Environment Agency Newsroom",
+      "organization": "European Environment Agency",
+      "publisher": "EEA",
+      "country": "DK",
+      "domain_category": "energy_env",
+      "endpoint": "https://www.eea.europa.eu/en/newsroom",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.eea.europa.eu/"
+      ]
+    },
+    {
+      "candidate_id": "pew_research_feed",
+      "display_name": "Pew Research Center",
+      "organization": "Pew Research Center",
+      "publisher": "Pew Research Center",
+      "country": "US",
+      "domain_category": "social_pop",
+      "endpoint": "https://www.pewresearch.org/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.pewresearch.org/"
+      ]
+    },
+    {
+      "candidate_id": "unhcr_api",
+      "display_name": "UNHCR Refugee Data API",
+      "organization": "UNHCR",
+      "publisher": "UNHCR",
+      "country": "CH",
+      "domain_category": "social_pop",
+      "endpoint": "https://api.unhcr.org/population/v1/population/?limit=5&yearFrom=2023",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://api.unhcr.org/docs/"
+      ]
+    },
+    {
+      "candidate_id": "un_population_api",
+      "display_name": "UN Population Data Portal API",
+      "organization": "United Nations",
+      "publisher": "UN DESA Population Division",
+      "country": "US",
+      "domain_category": "social_pop",
+      "endpoint": "https://population.un.org/dataportalapi/api/v1/indicators",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://population.un.org/dataportalapi/index.html"
+      ]
+    },
+    {
+      "candidate_id": "who_news_rss",
+      "display_name": "WHO News",
+      "organization": "World Health Organization",
+      "publisher": "WHO",
+      "country": "CH",
+      "domain_category": "health",
+      "endpoint": "https://www.who.int/rss-feeds/news-english.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.who.int/news"
+      ]
+    },
+    {
+      "candidate_id": "who_gho_api",
+      "display_name": "WHO Global Health Observatory API",
+      "organization": "World Health Organization",
+      "publisher": "WHO",
+      "country": "CH",
+      "domain_category": "health",
+      "endpoint": "https://ghoapi.azureedge.net/api/Indicator?$top=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开 OData",
+      "evidence_urls": [
+        "https://www.who.int/data/gho/info/gho-odata-api"
+      ]
+    },
+    {
+      "candidate_id": "cdc_newsroom_rss",
+      "display_name": "CDC Newsroom RSS",
+      "organization": "US Centers for Disease Control and Prevention",
+      "publisher": "CDC",
+      "country": "US",
+      "domain_category": "health",
+      "endpoint": "https://tools.cdc.gov/api/v2/resources/media/132608.rss",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.cdc.gov/media/index.html"
+      ]
+    },
+    {
+      "candidate_id": "cdc_data_api",
+      "display_name": "CDC Socrata Data API",
+      "organization": "US Centers for Disease Control and Prevention",
+      "publisher": "CDC",
+      "country": "US",
+      "domain_category": "health",
+      "endpoint": "https://data.cdc.gov/api/views/metadata/v1?limit=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://data.cdc.gov/"
+      ]
+    },
+    {
+      "candidate_id": "fda_press_rss",
+      "display_name": "FDA Press Releases RSS",
+      "organization": "US Food and Drug Administration",
+      "publisher": "FDA",
+      "country": "US",
+      "domain_category": "health",
+      "endpoint": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.fda.gov/news-events/newsroom/press-announcements"
+      ]
+    },
+    {
+      "candidate_id": "openfda_api",
+      "display_name": "openFDA Drug Event API",
+      "organization": "US Food and Drug Administration",
+      "publisher": "openFDA",
+      "country": "US",
+      "domain_category": "health",
+      "endpoint": "https://api.fda.gov/drug/event.json?limit=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开，无 key 240 req/min",
+      "evidence_urls": [
+        "https://open.fda.gov/apis/"
+      ]
+    },
+    {
+      "candidate_id": "clinicaltrials_v2_api",
+      "display_name": "ClinicalTrials.gov API v2",
+      "organization": "US National Library of Medicine",
+      "publisher": "ClinicalTrials.gov",
+      "country": "US",
+      "domain_category": "health",
+      "endpoint": "https://clinicaltrials.gov/api/v2/studies?pageSize=5",
+      "endpoint_kind": "json_api",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://clinicaltrials.gov/data-api/about-api"
+      ]
+    },
+    {
+      "candidate_id": "nhs_england_feed",
+      "display_name": "NHS England News",
+      "organization": "NHS England",
+      "publisher": "NHS England",
+      "country": "UK",
+      "domain_category": "health",
+      "endpoint": "https://www.england.nhs.uk/feed/",
+      "endpoint_kind": "rss",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开",
+      "evidence_urls": [
+        "https://www.england.nhs.uk/news/"
+      ]
+    },
+    {
+      "candidate_id": "ema_news_html",
+      "display_name": "European Medicines Agency News",
+      "organization": "European Medicines Agency",
+      "publisher": "EMA",
+      "country": "NL",
+      "domain_category": "health",
+      "endpoint": "https://www.ema.europa.eu/en/news-events/news",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "en"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.ema.europa.eu/"
+      ]
+    },
+    {
+      "candidate_id": "nmpa_html",
+      "display_name": "国家药品监督管理局",
+      "organization": "国家药品监督管理局",
+      "publisher": "NMPA",
+      "country": "CN",
+      "domain_category": "health",
+      "endpoint": "https://www.nmpa.gov.cn/yaopin/ypjgdt/index.html",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.nmpa.gov.cn/"
+      ]
+    },
+    {
+      "candidate_id": "chinacdc_html",
+      "display_name": "中国疾病预防控制中心",
+      "organization": "中国疾病预防控制中心",
+      "publisher": "中国疾控中心",
+      "country": "CN",
+      "domain_category": "health",
+      "endpoint": "https://www.chinacdc.cn/jkzt/",
+      "endpoint_kind": "html_list",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "公开网页",
+      "evidence_urls": [
+        "https://www.chinacdc.cn/"
+      ]
+    },
+    {
+      "candidate_id": "imf_newsletter_email",
+      "display_name": "IMF eLibrary 邮件订阅",
+      "organization": "International Monetary Fund",
+      "publisher": "IMF",
+      "country": "US",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.elibrary.imf.org/subscribe",
+      "endpoint_kind": "email",
+      "languages": [
+        "en"
+      ],
+      "access_note": "仅邮件订阅，无法程序化采集（人工/邮箱解析）",
+      "evidence_urls": [
+        "https://www.elibrary.imf.org/"
+      ]
+    },
+    {
+      "candidate_id": "oecd_newsletter_email",
+      "display_name": "OECD 邮件通讯",
+      "organization": "OECD",
+      "publisher": "OECD",
+      "country": "FR",
+      "domain_category": "macro_econ",
+      "endpoint": "https://www.oecd.org/en/about/newsletters.html",
+      "endpoint_kind": "email",
+      "languages": [
+        "en"
+      ],
+      "access_note": "仅邮件订阅",
+      "evidence_urls": [
+        "https://www.oecd.org/"
+      ]
+    },
+    {
+      "candidate_id": "linkedin_jobs_manual",
+      "display_name": "LinkedIn 职位（人工专用）",
+      "organization": "LinkedIn",
+      "publisher": "LinkedIn",
+      "country": "US",
+      "domain_category": "jobs_demand",
+      "endpoint": "https://www.linkedin.com/jobs/",
+      "endpoint_kind": "manual_only",
+      "languages": [
+        "en"
+      ],
+      "access_note": "用户协议禁止自动化抓取；仅人工检索使用",
+      "evidence_urls": [
+        "https://www.linkedin.com/legal/user-agreement"
+      ]
+    },
+    {
+      "candidate_id": "cnki_manual",
+      "display_name": "中国知网（人工专用）",
+      "organization": "CNKI",
+      "publisher": "中国知网",
+      "country": "CN",
+      "domain_category": "research",
+      "endpoint": "https://www.cnki.net/",
+      "endpoint_kind": "manual_only",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "订阅制，禁止批量下载；仅机构授权人工检索",
+      "evidence_urls": [
+        "https://www.cnki.net/"
+      ]
+    },
+    {
+      "candidate_id": "wind_manual",
+      "display_name": "Wind 金融终端（人工专用）",
+      "organization": "万得信息",
+      "publisher": "Wind",
+      "country": "CN",
+      "domain_category": "listed_filings",
+      "endpoint": "https://www.wind.com.cn/",
+      "endpoint_kind": "manual_only",
+      "languages": [
+        "zh"
+      ],
+      "access_note": "商业授权终端，无公开 API",
+      "evidence_urls": [
+        "https://www.wind.com.cn/"
+      ]
+    }
+  ]
+}

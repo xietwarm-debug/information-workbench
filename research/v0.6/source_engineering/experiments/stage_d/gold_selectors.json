@@ -1,0 +1,42 @@
+{
+  "_comment": "人工眼检后的 gold 标准：selector 是正文容器的 CSS 选择器；confidence 低者一律排除在准确率分母之外（见 report）。rendered=true 表示 gold 取自 Playwright 渲染后的 DOM（S7）。",
+  "docs": {
+    "s1-stats-nmjj":        {"selector": "div.detail-text-content", "rendered": false, "confidence": "high",   "include": true,  "notes": "国家统计局详情页；同页有 div.mobile-content 重复副本，此处只取桌面版容器，排除日期/字号按钮等 chrome"},
+    "s1-stats-lirun":       {"selector": "div.detail-text-content", "rendered": false, "confidence": "high",   "include": true,  "notes": "同上"},
+    "s5-stats-houseprice":  {"selector": "div.detail-text-content", "rendered": false, "confidence": "high",   "include": true,  "notes": "正文几乎全为表格（12 个 <table>），gold 含表格数字"},
+    "s5-stats-fai":         {"selector": "div.detail-text-content", "rendered": false, "confidence": "high",   "include": true,  "notes": "正文含 4 个表格 + 说明文字"},
+
+    "s2-xinhua-detail":     {"selector": "div#detail", "rendered": false, "confidence": "high",   "include": true,  "notes": "新华网正文容器 div#detail（比 div.main-left 更紧，去掉左侧栏）"},
+
+    "s3-openai-gpt-astra":  {"selector": "main#main article", "rendered": false, "confidence": "high",   "include": true,  "notes": "OpenAI 博客正文 article，含标题与导语"},
+    "s3-nvidia-ignite":     {"selector": "div.entry-content", "rendered": false, "confidence": "high",   "include": true,  "notes": "NVIDIA 博客正文容器"},
+    "s3-nasa-dragonfly":    {"selector": "main#primary", "rendered": false, "confidence": "high",   "include": true,  "notes": "NASA Science 文章主体，含 '4 min read'/作者/日期等少量 chrome"},
+
+    "s4-arxiv-1706-03762":  {"selector": "div#abs", "rendered": false, "confidence": "medium", "include": true,  "notes": "arXiv abs 页的 gold 只含标题/作者/摘要块；论文全文在 PDF 里，故 gold 天然较短（摘要页语义）"},
+    "s4-arxiv-1810-04805":  {"selector": "div#abs", "rendered": false, "confidence": "medium", "include": true,  "notes": "同上"},
+    "s4-arxiv-2303-08774":  {"selector": "div#abs", "rendered": false, "confidence": "medium", "include": true,  "notes": "同上"},
+
+    "s8-nhk-detail":        {"selector": "main", "rendered": false, "confidence": "medium", "include": true,  "notes": "NHK 详情页用 CSS-module 哈希类名（esl7kn2s 等不稳定），故取语义 main；含标题/时间/正文"},
+    "s8-nhk-detail-2":      {"selector": "main", "rendered": false, "confidence": "medium", "include": true,  "notes": "同上"},
+    "s8-fr-detail":         {"selector": "div#detailContent", "rendered": false, "confidence": "high",   "include": true,  "notes": "新华社法文频道正文容器"},
+
+    "s7-apple-docs-swiftui":{"selector": "main", "rendered": true, "confidence": "medium", "include": true,  "notes": "静态 HTML 可见文本 0 字；gold 取渲染后 DOM 的 main。该页是框架文档目录页，正文以符号列表为主"},
+    "s7-apple-docs-uikit":  {"selector": "main", "rendered": true, "confidence": "medium", "include": true,  "notes": "同上"},
+    "s7-eu-data-portal":    {"selector": "body", "rendered": true, "confidence": "low",    "include": false, "notes": "渲染后是数据集检索结果列表，没有单一正文；无法可靠隔离，排除出准确率分母"},
+    "s2-cninfo-home":       {"selector": "body", "rendered": true, "confidence": "low",    "include": false, "notes": "Vue SPA 门户首页（含 {{item...}} 模板占位），无正文；排除出准确率分母，仅用于 JS 实验与误报检查"},
+
+    "s9-gov-zuixin-list":   {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：政策列表页，正文由 JS/AJAX 注入，静态仅 62 字导航"},
+    "s1-miit-sjdt-list":    {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：工信部列表页，静态 93 字导航"},
+    "s1-stats-zxfb-list":   {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：统计局发布列表页"},
+    "s3-openai-list":       {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：OpenAI 新闻列表页（卡片式，静态 636 字）"},
+    "s3-deepmind-blog-list":{"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：DeepMind 博客列表页"},
+    "s3-nvidia-blog-list":  {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：NVIDIA 博客列表页"},
+    "s3-nasa-releases-list":{"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：NASA 新闻稿列表页"},
+    "s2-xinhua-home":       {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：新华网首页（导航 + 频道目录）"},
+    "s8-de-list":           {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：德国联邦政府 Aktuelles 列表页（含 cookie 提示）"},
+    "s8-fr-list":           {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：gouvernement.fr 返回 HTTP 403，响应体是二进制/乱码"},
+    "s8-fr-xinhua-list":    {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：新华社法文频道列表页"},
+    "s8-nhk-news-list":     {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：NHK 新闻列表页"},
+    "s9-stats-404":         {"selector": "body", "rendered": false, "confidence": "low", "include": false, "notes": "反例：nginx 404 页（26 字）"}
+  }
+}

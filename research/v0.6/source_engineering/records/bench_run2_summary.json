@@ -1,0 +1,196 @@
+{
+  "total": 141,
+  "levels": {
+    "official_entry_reachable": {
+      "count": 134,
+      "ratio": "95.04%"
+    },
+    "endpoint_reachable": {
+      "count": 105,
+      "ratio": "74.47%"
+    },
+    "sample_obtained": {
+      "count": 96,
+      "ratio": "68.09%"
+    },
+    "sample_parsed": {
+      "count": 76,
+      "ratio": "53.90%"
+    }
+  },
+  "by_category": {
+    "ai_compute": {
+      "total": 17,
+      "sample_parsed": 13,
+      "sample_obtained": 14,
+      "parsed_ratio": "76.47%"
+    },
+    "energy_env": {
+      "total": 14,
+      "sample_parsed": 9,
+      "sample_obtained": 10,
+      "parsed_ratio": "64.29%"
+    },
+    "engineering": {
+      "total": 8,
+      "sample_parsed": 5,
+      "sample_obtained": 5,
+      "parsed_ratio": "62.50%"
+    },
+    "gov_policy": {
+      "total": 19,
+      "sample_parsed": 12,
+      "sample_obtained": 14,
+      "parsed_ratio": "63.16%"
+    },
+    "health": {
+      "total": 12,
+      "sample_parsed": 4,
+      "sample_obtained": 7,
+      "parsed_ratio": "33.33%"
+    },
+    "jobs_demand": {
+      "total": 8,
+      "sample_parsed": 4,
+      "sample_obtained": 4,
+      "parsed_ratio": "50.00%"
+    },
+    "listed_filings": {
+      "total": 10,
+      "sample_parsed": 3,
+      "sample_obtained": 4,
+      "parsed_ratio": "30.00%"
+    },
+    "macro_econ": {
+      "total": 18,
+      "sample_parsed": 7,
+      "sample_obtained": 8,
+      "parsed_ratio": "38.89%"
+    },
+    "research": {
+      "total": 29,
+      "sample_parsed": 17,
+      "sample_obtained": 24,
+      "parsed_ratio": "58.62%"
+    },
+    "social_pop": {
+      "total": 6,
+      "sample_parsed": 2,
+      "sample_obtained": 6,
+      "parsed_ratio": "33.33%"
+    }
+  },
+  "by_endpoint_kind": {
+    "atom": {
+      "total": 4,
+      "sample_parsed": 3,
+      "parsed_ratio": "75.00%"
+    },
+    "calendar": {
+      "total": 2,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    },
+    "email": {
+      "total": 2,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    },
+    "html_list": {
+      "total": 34,
+      "sample_parsed": 17,
+      "parsed_ratio": "50.00%"
+    },
+    "js_render": {
+      "total": 4,
+      "sample_parsed": 2,
+      "parsed_ratio": "50.00%"
+    },
+    "json_api": {
+      "total": 47,
+      "sample_parsed": 19,
+      "parsed_ratio": "40.43%"
+    },
+    "manual_only": {
+      "total": 3,
+      "sample_parsed": 2,
+      "parsed_ratio": "66.67%"
+    },
+    "pdf_doc": {
+      "total": 2,
+      "sample_parsed": 1,
+      "parsed_ratio": "50.00%"
+    },
+    "rss": {
+      "total": 41,
+      "sample_parsed": 31,
+      "parsed_ratio": "75.61%"
+    },
+    "sitemap": {
+      "total": 1,
+      "sample_parsed": 0,
+      "parsed_ratio": "0.00%"
+    },
+    "xml_api": {
+      "total": 1,
+      "sample_parsed": 1,
+      "parsed_ratio": "100.00%"
+    }
+  },
+  "observed_format": {
+    "n/a": 36,
+    "html": 34,
+    "json": 32,
+    "rss": 31,
+    "atom": 4,
+    "empty": 2,
+    "pdf": 1,
+    "xml_other": 1
+  },
+  "failure_stages": {
+    "parse/条目可得但字段/正文不足": 20,
+    "http/HTTP 403": 14,
+    "discovery/入口 2xx 但未发现可解析条目": 9,
+    "http/HTTP 404": 8,
+    "policy/robots.txt 明确禁止采集该路径": 4,
+    "http/HTTP 412": 4,
+    "http/HTTP 429": 1,
+    "http/HTTP 406": 1,
+    "http/HTTP 401": 1,
+    "http/HTTP 500": 1,
+    "transport/TLS": 1,
+    "http/HTTP 999": 1
+  },
+  "latency_ms": {
+    "n": 137,
+    "median": 405,
+    "p90": 1686,
+    "max": 4234
+  },
+  "bytes": {
+    "n": 134,
+    "median": 15393.5,
+    "max": 16777216,
+    "total": 44710303
+  },
+  "redirected_sources": 17,
+  "detail_date_available": {
+    "count": 40,
+    "ratio": "28.37%"
+  },
+  "detail_text_chars": {
+    "n": 51,
+    "median": 3366,
+    "min": 0,
+    "max": 52338,
+    "gte_300": 48,
+    "gte_1000": 43
+  },
+  "capability_class": {
+    "direct": 76,
+    "limited": 38,
+    "adapter_needed": 20,
+    "manual_only": 7
+  },
+  "policy_blocked": 4
+}

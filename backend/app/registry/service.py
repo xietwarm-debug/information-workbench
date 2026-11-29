@@ -32,6 +32,8 @@ from .models import (ImportBatch, Organization, ProbeRun, RegistryChannel, Regis
 SOURCE_KINDS = (
     "rss", "atom", "json_api", "xml_api", "open_data", "html_list", "html_detail",
     "pdf_doc", "sitemap", "js_render", "calendar", "email", "manual_only",
+    # ---- v0.6.1 新增接入方式（Stage D）----
+    "sdmx", "github_releases", "changelog_diff",
 )
 ACCESS_MODES = ("open", "free_key", "institutional", "manual", "blocked", "unknown")
 STATUSES = ("candidate", "probed", "verified", "active", "degraded", "suspended", "dead",
@@ -47,7 +49,9 @@ GROUP_REASONS = ("single", "same_org_multi_channel", "same_research_multiple_ind
                  "html_and_pdf_same_notice", "code_repo_and_project_site")
 QUALITY_TIERS = ("A", "B", "C", "D", "E")
 ADAPTER_NAMES = ("feed_default", "json_generic", "sitemap_default", "html_trafilatura",
-                 "html_readability", "html_selector", "pdf_pymupdf", "playwright_render", "manual")
+                 "html_readability", "html_selector", "pdf_pymupdf", "playwright_render", "manual",
+                 # v0.6.1：SDMX 统计、GitHub Releases、更新日志差分
+                 "sdmx", "github_releases", "changelog_diff")
 REVIEW_STATES = ("open", "in_progress", "resolved", "rejected", "expired")
 SORT_OPTIONS = ("quality_desc", "quality_asc", "name_asc", "updated_desc", "status_asc",
                 "probe_desc")
@@ -699,6 +703,13 @@ def independence_summary(session: Session, domain_category: str | None = None) -
     `publisher_role` 在 v0.6 是第一类字段（06 schema 必填）：只有 primary 才算独立一手来源。
     实测：141 条种子里 20 条是书目索引，若不加角色判断，`primary_only_organization_count`
     会从 89 虚高到 109（+20 个假独立机构），弱信号独立性门禁因此被系统性击穿。
+
+    v0.6.1 口径守护（本函数是**唯一**口径出口）：
+      * 独立机构数只由 `publisher_role='primary'` 的行贡献（`_independence_breakdown`），
+        index/aggregator/mirror/syndication/republisher/manual 只进"总量"不进分母；
+      * 新增两项**只读**守卫结论（不改任何计数，只把"账本有问题"暴露出来）：
+        `index_as_publisher_suspects`（声明 primary 但入口是书目索引库）、
+        `crowded_independence_keys`（同一 independence_key 源数超过阈值）。
     """
     base = select(RegistrySource.source_id, RegistrySource.organization_id,
                   RegistrySource.source_group_id, RegistrySource.publisher_key,
@@ -711,6 +722,12 @@ def independence_summary(session: Session, domain_category: str | None = None) -
              "publisher_id": r[3], "publisher_role": (r[4] or r[5] or "primary"),
              "domain_category": r[6]} for r in rows]
     out = _independence_breakdown(recs)
+    # 口径自证：分母里的机构必须全部来自 primary 行（防止将来有人把角色过滤写丢）
+    primary_orgs = {r["organization_id"] for r in recs
+                    if (r.get("publisher_role") or "primary") == "primary"
+                    and r.get("organization_id")}
+    assert out["primary_only_organization_count"] == len(primary_orgs), \
+        "独立性口径被破坏：独立机构数只能由 publisher_role='primary' 贡献"
     by_cat: dict[str, list[dict]] = {}
     for r in recs:
         by_cat.setdefault(r["domain_category"] or "other", []).append(r)
@@ -726,7 +743,126 @@ def independence_summary(session: Session, domain_category: str | None = None) -
             "groups": bd["group_count"],
             "inflation_ratio": bd["inflation_ratio"],
         })
+    # ---- v0.6.1 守卫结论（只读）
+    suspects = index_as_publisher_suspects(session, domain_category=domain_category)
+    crowded = independence_key_crowding(session)
+    out["index_as_publisher_suspects"] = suspects
+    out["index_as_publisher_suspect_count"] = len(suspects)
+    out["crowded_independence_keys"] = crowded
+    out["crowded_independence_key_count"] = len(crowded)
+    out["independence_threshold_source_count"] = guards_independence_threshold()
     return out
+
+
+# ============================================================ 独立性守卫（v0.6.1）
+def guards_independence_threshold() -> int:
+    """同一 independence_key 允许的源数上限（默认 3，见 guards 的旋钮说明）。"""
+    from . import guards
+    return guards.independence_crowd_threshold()
+
+
+def index_as_publisher_suspects(session: Session, *, domain_category: str | None = None,
+                                limit: int = 500) -> list[dict]:
+    """
+    "索引被误当原始发布者"检测（work item 7 第 2 条）。
+
+    判据：`publisher_role='primary'` **且** endpoint 主机命中已知书目索引库
+    （crossref / openalex / pubmed / doaj / dblp / europepmc / semantic scholar /
+    zenodo / figshare / hal / openaire / dataverse …，名单在 `guards.INDEX_DOMAINS`）。
+    这些入口提供的是**别人的材料**，把它们算作 primary 会直接抬高
+    `independent_source_count`，因此只报告、不自动改库（结论进
+    `INDEX_AS_PUBLISHER_SUSPECT` 复核项，由人决定 index/aggregator 归类）。
+    """
+    from . import guards
+    q = select(RegistrySource.source_id, RegistrySource.display_name,
+               RegistrySource.endpoint, RegistrySource.publisher_role,
+               RegistrySource.role, RegistrySource.organization_id,
+               RegistrySource.domain_category)
+    if domain_category:
+        q = q.where(RegistrySource.domain_category == domain_category)
+    out: list[dict] = []
+    for sid, name, endpoint, role_p, role, org_id, cat in session.execute(q).all():
+        if (role_p or role or "primary") != "primary":
+            continue
+        hit = guards.index_domain_of(endpoint or "")
+        if not hit:
+            continue
+        out.append({"source_id": sid, "display_name": name, "endpoint": endpoint,
+                    "matched_index_domain": hit, "organization_id": org_id,
+                    "domain_category": cat,
+                    "reason": "publisher_role=primary 但入口是索引库（%s），可能虚抬独立机构数"
+                              % hit})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def independence_key_crowding(session: Session, *, threshold: int | None = None) -> list[dict]:
+    """
+    "来源扩充导致独立性膨胀"检测（work item 7 第 3 条）。
+
+    同一 `independence_key` 下源数 > threshold（默认 3）说明"多入口 ≠ 多独立信号"：
+    可能是同机构多栏目、镜像站或同域子站。只报告，是否合并由人决定。
+    """
+    thr = guards_independence_threshold() if threshold is None else int(threshold)
+    rows = session.execute(
+        select(RegistrySource.independence_key, func.count(),
+               func.count(func.distinct(RegistrySource.organization_id)),
+               func.count(func.distinct(RegistrySource.publisher_role)))
+        .where(RegistrySource.soft_deleted.is_(False))
+        .group_by(RegistrySource.independence_key)).all()
+    out = [{"independence_key": key, "sources": int(n), "organizations": int(orgs or 0),
+            "publisher_roles": int(roles or 0), "threshold": thr,
+            "reason": "同一 independence_key 已有 %d 个源（>%d），新增源不等于新增独立信号"
+                      % (int(n), thr)}
+           for key, n, orgs, roles in rows if int(n) > thr and key]
+    out.sort(key=lambda r: (-r["sources"], r["independence_key"]))
+    return out
+
+
+def enqueue_independence_reviews(session: Session, *, batch_id: str | None = None,
+                                threshold: int | None = None) -> dict:
+    """
+    把两类独立性守卫结论写进复核队列（幂等：`uq_rvw_open` 部分唯一索引天然去重）。
+
+    * `INDEX_AS_PUBLISHER_SUSPECT`：主体是**源**（人能直接看到是哪个入口）；
+    * `INDEPENDENCE_KEY_CROWDED`：主体是**分组键**（subject_type='group'），
+      一个拥挤的 key 只产出一条，避免 20 个源刷 20 条重复复核。
+    """
+    from . import guards, review_service
+    queued_index = 0
+    for item in index_as_publisher_suspects(session):
+        if review_service.enqueue(session, subject_type="source",
+                                  subject_id=item["source_id"],
+                                  code=guards.INDEX_AS_PUBLISHER_SUSPECT,
+                                  severity="warning", message=item["reason"],
+                                  batch_id=batch_id, priority=110,
+                                  evidence_refs=[str(item.get("endpoint"))[:800]]):
+            queued_index += 1
+    queued_crowd = 0
+    for item in independence_key_crowding(session, threshold=threshold):
+        if review_service.enqueue(session, subject_type="group",
+                                  subject_id=item["independence_key"],
+                                  code=guards.INDEPENDENCE_KEY_CROWDED,
+                                  severity="warning", message=item["reason"],
+                                  batch_id=batch_id, priority=150,
+                                  evidence_refs=[str(item["independence_key"])]):
+            queued_crowd += 1
+    return {"index_as_publisher_suspect": queued_index,
+            "independence_key_crowded": queued_crowd,
+            "total": queued_index + queued_crowd}
+
+
+def signal_safety_report(records: Iterable[dict], *,
+                         existing_keys: Iterable[str] | None = None) -> dict:
+    """
+    弱信号污染前置报告的 service 侧入口（只读；实现见 `guards.assert_signal_safety`）。
+
+    为什么包一层：Stage F 准入可能只有 DB 里的源列表（没有原始导入记录），
+    这里负责"从库读 → 转成纯记录 → 交给 guards 判定"，保证两条调用路径同一口径。
+    """
+    from . import guards
+    return guards.assert_signal_safety(records, existing_keys=existing_keys)
 
 
 def groups_summary(session: Session, *, organization_id: str | None = None,

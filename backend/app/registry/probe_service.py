@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 from ..config import settings
 from ..db import session_scope
 from ..models import Endpoint, utcnow
-from . import adapters, health_service, identity, service
+from . import adapters, guards, health_service, identity, service
 from .adapters.base import AdapterContext, UnknownAdapterError
 from .fetch import (DailyRequestBudget, RequestBudget, UnsafeURLError, check_robots,
                     daily_budget, default_client, resolve_host, sniff_format)
@@ -145,6 +145,14 @@ def persist_probe(source_id: str, record: dict, issues: list[dict],
     """
     pid = probe_id or record.get("probe_id") or _new_probe_id()
     record["probe_id"] = pid
+    # v0.6.1（审计 P1-5）：整条 record 统一走 guards.redact_obj() 再落库。
+    # 为什么不是逐字段挑着改：同一份 record 里 final_url / headers / error_message /
+    # failure.detail / issues[].message / text_sample 都可能带凭据，挑着改必然漏一个；
+    # 递归脱敏后 return 给前端/日志的也是同一份净化记录（单一事实，不出现"库干净但接口脏"）。
+    safe = guards.redact_obj(record)
+    safe["probe_id"] = pid
+    record.clear()
+    record.update(safe)
     levels = record.get("levels") or {}
     failure = record.get("failure") or {}
     with session_scope() as session:
@@ -159,7 +167,8 @@ def persist_probe(source_id: str, record: dict, issues: list[dict],
             capability_score=record.get("capability_score"),
             capability_class=record.get("capability_class"),
             http_status=record.get("http_status"),
-            final_url=redact_url((record.get("final_url") or ""))[:1000] or None,
+            final_url=guards.redact(guards.redact_url((record.get("final_url") or "")))[:1000]
+            or None,
             redirect_count=record.get("redirect_count"),
             content_type=(record.get("content_type") or "")[:120] or None,
             observed_format=(record.get("observed_format") or "")[:16] or None,
@@ -191,8 +200,9 @@ def persist_probe(source_id: str, record: dict, issues: list[dict],
                 severity=(issue.get("severity") or "warning")[:8],
                 code=(issue.get("code") or "UNKNOWN")[:48],
                 field=((str(issue["field"])[:60]) if issue.get("field") else None),
-                message=((str(issue["message"])[:600]) if issue.get("message") else None),
-                evidence_ref=((str(issue["evidence_ref"])[:200])
+                message=(guards.redact(str(issue["message"]))[:600]
+                         if issue.get("message") else None),
+                evidence_ref=((guards.redact_url(str(issue["evidence_ref"]))[:200])
                               if issue.get("evidence_ref") else None)))
         # 越权声明审计：单次探测不允许出现 lts_stable
         if record.get("lts_stable") is not None or levels.get("lts_stable") is not None:
@@ -237,28 +247,22 @@ def latest_probe(source_id: str) -> dict | None:
 
 
 # ============================================================ 主流程
-SENSITIVE_QUERY_KEYS = ("api_key", "apikey", "api-key", "key", "token", "access_token",
-                        "auth", "signature", "sig", "password")
+# 凭据类查询参数：**单一实现已迁到** `guards.SENSITIVE_QUERY_KEYS`（本别名只为兼容旧引用）
+SENSITIVE_QUERY_KEYS = tuple(guards.SENSITIVE_QUERY_KEYS)
 
 
 def redact_url(url: str) -> str:
-    """把 URL 查询串里的密钥类参数替换成 ***，用于落库与前端展示。
+    """
+    把 URL 查询串里的密钥类参数替换成 ***，用于落库与前端展示。
+
+    实现已统一到 `guards.redact_url()`（v0.6.1 审计 P1-5：脱敏只能有一个实现，
+    否则 probe/import/日志三处口径必然漂移）。保留本函数名是因为 API/测试已引用它。
 
     为什么必须做：`api_auth` 适配器支持 `query_key` 方式传密钥，而探测记录会保存
     `final_url`——不脱敏就等于把凭据明文写进 `probe_runs`（审计实测可复现）。
     只脱敏值，保留参数名，便于排查"这个源有没有带 key"。
     """
-    if not url or "?" not in url:
-        return url or ""
-    base, _, query = url.partition("?")
-    out: list[str] = []
-    for part in query.split("&"):
-        name, sep, _value = part.partition("=")
-        if sep and name.strip().lower() in SENSITIVE_QUERY_KEYS:
-            out.append("%s=***" % name)
-        else:
-            out.append(part)
-    return "%s?%s" % (base, "&".join(out))
+    return guards.redact_url(url)
 
 
 def _now(now: datetime | None) -> datetime:    return health_service._naive(now) or datetime.now(timezone.utc).replace(tzinfo=None)  # noqa: SLF001
@@ -440,6 +444,29 @@ def probe_source(
                        run_kind=run_kind, probe_id=record["probe_id"])
         return {"probe_run_id": run_id, "cached": False, "result": record}
 
+    # ---------------- js_render 总闸（默认禁用，审计 P1-6） ----------------
+    # 为什么在 probe 侧硬闸而不是"由适配器自己判断"：适配器的 `page.goto` 会自行跟随 30x
+    # 并加载页面内任意子资源（含 169.254.169.254 / 内网 / file: / data:），一旦启用就等于
+    # 绕过逐跳 SSRF。本文件**不在** adapters/（另一位工程师负责接线 page.route 守卫），
+    # 所以这里保持"未实现即禁用"：禁用时不发任何请求，也不把"没渲染"当成功。
+    if str(getattr(adapter, "kind", "")) == "js_render" and not guards.js_render_enabled():
+        record["failure"] = {"stage": "policy", "reason": "JS_RENDER_DISABLED",
+                             "detail": "Playwright 渲染默认禁用（IW_REGISTRY_JS_RENDER=false）；"
+                                       "启用前必须先接线 page.route 子请求守卫"}
+        record["reason_code"] = "JS_RENDER_DISABLED"
+        record["js_render"] = {"enabled": False, "routed": False,
+                               "subrequest_guard": "guards.route_guard"}
+        issues.append({"code": "JS_RENDER_DISABLED", "severity": "warning",
+                       "field": "endpoint_kind",
+                       "message": "该源声明 js_render，但渲染总闸关闭（默认策略）；"
+                                  "已改用其他适配器或人工路径，不得声称已解析渲染内容"})
+        _finalize_record(record, snapshot, t_start, adapter_name=adapter.adapter_name)
+        _apply_outcome(source_id, record, ok=False, error_type="ADAPTER", now=now_dt,
+                       run_kind=run_kind, probe_id=record["probe_id"])
+        run_id = persist_probe(source_id, record, issues, run_kind=run_kind, actor=actor) \
+            if store_record else None
+        return {"probe_run_id": run_id, "cached": False, "result": record}
+
     ctx = AdapterContext(source_id=source_id, endpoint_url=snapshot["endpoint"],
                          config=snapshot["adapter_config"], http=client, budget=budget,
                          etag=snapshot["etag"], last_modified=snapshot["last_modified"],
@@ -471,9 +498,30 @@ def probe_source(
         record["failure"] = {"stage": _failure_stage(result), "reason": result.error_type,
                              "detail": (result.error_message or "")[:500]}
 
-    # ---------------- 详情页样本（每源最多 1 次请求） ----------------
+    # ---------------- MIME 交叉校验（与格式检测共用同一份证据） ----------------
+    # 关键约束：**格式结论不在这里产生**。`detect.format` 来自 `fetch.sniff_format()`（唯一来源），
+    # 这里只用 `guards.check_mime()` 比对"声明的 Content-Type vs 实测格式/magic 证据"，
+    # 因此不会出现"probe 说 json、mime 检查说 html"这类互相矛盾的两套结论。
+    mime_mismatch = False
+    if result.http_status is not None and result.http_status < 400:
+        detect = result.raw.get("detect") or {}
+        verdict = guards.check_mime(result.content_type or "",
+                                    sniffed_format=detect.get("format"),
+                                    evidence=detect.get("evidence") or [])
+        record["mime"] = verdict.as_dict()
+        record["mime_mismatch"] = not verdict.ok
+        mime_mismatch = not verdict.ok
+        if mime_mismatch:
+            issues.append({"code": "MIME_MISMATCH", "severity": "warning",
+                           "field": "content_type",
+                           "message": "声明 Content-Type=%r 与实际内容不一致（%s：%s）；"
+                                      "按不匹配留痕处理，不静默解析"
+                                      % (verdict.declared, verdict.issue,
+                                         ",".join(verdict.evidence[:3]))})
+
+    # ---------------- 详情页样本（每源最多 1 次请求；MIME 不匹配时不追正文） ----------------
     if detail and result.ok and result.sample_obtained and not result.sample_parsed \
-            and budget.remaining > 0:
+            and budget.remaining > 0 and not mime_mismatch:
         target = adapter.detail_url(result)
         if target and url_key(target) != url_key(snapshot["endpoint"]):
             drec = _probe_detail(target, client, budget, record, snapshot)
@@ -481,6 +529,9 @@ def probe_source(
                 record["levels"]["sample_parsed"] = True
 
     record["levels"] = evaluate_levels(record)
+    if mime_mismatch:
+        # 声明与内容不符 → 不得声称"已解析"（否则等于静默接受 html 冒充 json）
+        record["levels"]["sample_parsed"] = False
     record["recommended_strategy"] = _recommend(record, declared_kind=snapshot["endpoint_kind"])
     _finalize_record(record, snapshot, t_start, adapter_name=adapter.adapter_name)
     if not record.get("failure") and not record["levels"]["sample_parsed"]:
@@ -534,6 +585,15 @@ def _probe_detail(target: str, client, budget: RequestBudget, record: dict,
         return None
     det = sniff_format(out.content, out.content_type)
     drec["format"] = det.fmt
+    # 详情页这一步有真实 body，可以做 magic-byte 交叉校验（同一函数 guards.check_mime）
+    detail_mime = guards.check_mime(out.content_type, body=out.content)
+    drec["mime"] = detail_mime.as_dict()
+    if not detail_mime.ok:
+        # 声明与字节不符：留痕并**不**喂给正文抽取器（不静默解析）
+        drec["mime_mismatch"] = True
+        drec["text_chars"] = 0
+        record["detail"] = drec
+        return drec
     if det.fmt == "pdf":
         from .adapters.pdf import extract_pdf_text
         pdf = extract_pdf_text(out.content)

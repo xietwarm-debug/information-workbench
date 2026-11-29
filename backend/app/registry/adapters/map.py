@@ -31,9 +31,28 @@ KIND_TO_ADAPTER: dict[str, str] = {
     "calendar": "html_list",       # 发布日历页本质是 HTML 列表（日历只影响调度，不影响解析）
     "email": "manual",             # 邮件源不能程序化采集 → 人工通道
     "manual_only": "manual",
+    # ---- v0.6.1：三个可直接声明的接入方式（已登记进 service.SOURCE_KINDS）----
+    # lead 侧已完成单点登记：service.SOURCE_KINDS / import_service.KIND_COMPAT / ADAPTER_NAMES
+    "sdmx": "sdmx",
+    "github_releases": "github_releases",
+    "changelog_diff": "changelog_diff",
 }
 
+# ---- 声明 kind 之外的"可选适配器 kind"（v0.6.1 新增） ----
+# 这 3 个 kind 目前**不在** `service.SOURCE_KINDS`（13 个声明值是既有契约，本期不改），
+# 因此它们不能直接写进 `registry_sources.endpoint_kind`（import_service 会校验）；
+# 它们通过两条路可达：
+#   ① `sdmx`      —— 声明 `json_api`/`xml_api` + 响应实测是 SDMX/JSON-stat 时由 json 适配器自动分流；
+#   ② `github_releases` —— 声明 `atom`/`rss` 且入口是 github.com 时，由 `recommend_adapter` 建议改用；
+#   ③ `changelog_diff`   —— 声明 `html_detail` 且 content_types 含 changelog/release_notes 时同上。
+# 若要"直接声明"，需在 service.SOURCE_KINDS / import_service._KIND_FORMATS / ADAPTER_NAMES 各加一项，
+# 那是本文件之外的单点改动，已作为交付说明报给 lead。
+EXTRA_ADAPTER_KINDS = ("sdmx", "github_releases", "changelog_diff")
+
 # ---- 退化路径：当前接入方式失效时的下一选择（None = 已无更弱路径） ----
+# 注意：这里是**适配器 kind**（不是声明 kind）。v0.6.1 新增的三个适配器
+# （sdmx / github_releases / changelog_diff）也必须有退化声明，否则 governance 层
+# 不知道该往哪退，会出现"适配器报错但无人知道下一步"的空转。
 DEGRADATION: dict[str, str | None] = {
     "feed": "feed_to_html_list",
     "json": "json_to_html_list",
@@ -43,6 +62,12 @@ DEGRADATION: dict[str, str | None] = {
     "pdf": "pdf_to_html_detail",
     "js_render": "js_render_to_html_list",
     "api_auth": "api_auth_to_json",
+    # SDMX 统计 API 挂掉 → 先用普通 JSON 接口（同一机构通常还有 JSON/CSV 端点）→ 再退 HTML 元数据页
+    "sdmx": "sdmx_to_json",
+    # releases.atom 不可用 → REST；再不行 → 通用 feed；最后 HTML releases 列表页
+    "github_releases": "github_releases_to_atom",
+    # 正文抽不出变化 → 按普通 HTML 详情页处理（只存最新快照，不做 diff）
+    "changelog_diff": "changelog_diff_to_html_detail",
     "manual": None,
 }
 
@@ -56,6 +81,9 @@ DEGRADATION_TARGET: dict[str, str | None] = {
     "pdf": "html_detail",
     "js_render": "html_list",
     "api_auth": "json",
+    "sdmx": "json",                    # sdmx → json → html_list
+    "github_releases": "feed",         # github_releases → feed → html_list
+    "changelog_diff": "html_detail",   # changelog_diff → html_detail
     "manual": None,
 }
 
@@ -70,6 +98,40 @@ FORMAT_TO_ADAPTER: dict[str, str] = {
     "pdf": "pdf",
     "csv": "json",
     "text": "html_list",
+    # 以下三个键是给"将来 observed_format 枚举扩展"预留的（当前 fetch.sniff_format 不会产出），
+    # 提前放在表里可以保证扩展时不必再改逻辑，只需改 service.OBSERVED_FORMATS。
+    "sdmx_json": "sdmx",
+    "sdmx_ml": "sdmx",
+    "jsonstat": "sdmx",
+}
+
+# ---- 交付表 content_types → 推荐适配器 kind（软映射，不参与 resolve_adapter 的硬判定） ----
+# 用途：Gemini 交付表（251 条）里 `content_types` 是"这个源该用什么语义解析"的唯一线索。
+# `import_service` 校验 `endpoint_kind` 时只认 service.SOURCE_KINDS 的 13 个值，
+# 所以这张表目前**不改变**任何既有声明 kind；它的消费者是"导入后升级建议"与维护脚本，
+# 让运维能看出"这个 xml_api 源其实是 SDMX，应该走 sdmx 适配器"。
+CONTENT_TYPE_TO_ADAPTER: dict[str, str] = {
+    "sdmx_api": "sdmx",
+    "time_series_api": "sdmx",
+    "statistical_database": "sdmx",
+    "open_data": "json",
+    "csv_tables": "json",
+    "bulk_data": "json",
+    "json_api": "json",
+    "xml_api": "json",
+    "rss": "feed",
+    "atom_feed": "feed",
+    "pdf_document": "pdf",
+    "changelog": "changelog_diff",
+    "release_notes": "changelog_diff",
+    "api_updates": "changelog_diff",
+    "releases": "github_releases",
+}
+
+# 主机 → 推荐适配器（GitHub releases 是最能从 URL 直接判定的形态）
+HOST_TO_ADAPTER: dict[str, str] = {
+    "github.com": "github_releases",
+    "api.github.com": "github_releases",
 }
 
 _ENSURED = False
@@ -127,10 +189,55 @@ def degradation_target(kind: str | None) -> str | None:
 
 
 def kind_table() -> list[dict]:
-    """完整声明表（接口 `/registry/health/overview` 的说明性字段与测试断言用）。"""
+    """完整声明表（接口 `/registry/health/overview` 的说明性字段与测试断言用）。
+
+    行数恒等于 `service.SOURCE_KINDS` 的长度（13）：新增适配器**不新增声明 kind**，
+    而是挂在既有声明 kind 的解析路径上（见 `adapter_table()` 与 `recommend_adapter()`）。
+    """
     return [{"endpoint_kind": k, "adapter": v, "degradation_path": DEGRADATION.get(v),
              "degradation_target": DEGRADATION_TARGET.get(v)}
             for k, v in sorted(KIND_TO_ADAPTER.items())]
+
+
+def adapter_table() -> list[dict]:
+    """适配器 kind 视角的表（含 v0.6.1 新增的 sdmx / github_releases / changelog_diff）。
+
+    与 `kind_table()` 的区别：`kind_table()` 是"声明 kind → 适配器"（13 行，契约锁定），
+    本函数是"适配器 → 退化路径"（可成长）。两者都对外可审计，避免"新适配器注册了但没人知道"。
+    """
+    rows = []
+    for kind in sorted(DEGRADATION):
+        rows.append({"adapter": kind, "degradation_path": DEGRADATION.get(kind),
+                     "degradation_target": DEGRADATION_TARGET.get(kind),
+                     "selectable_as_endpoint_kind": kind in KIND_TO_ADAPTER.values()})
+    return rows
+
+
+def recommend_adapter(content_types: list[str] | None = None,
+                      url: str | None = None) -> dict:
+    """
+    按交付表的线索推荐适配器（**只建议，不自动改写配置**）。
+
+    判定顺序：URL 主机（GitHub）> content_types 命中 > 无建议。
+    返回 `{"adapter", "reason", "requires_endpoint_kind"}`；`requires_endpoint_kind` 为 True
+    表示该适配器目前没有独立的声明 kind（需要同时在 `service.SOURCE_KINDS` 里增加才能直接声明，
+    否则走"既有声明 kind + 自动分流"的路径，例如 SDMX 经 `json_api` 进入）。
+    """
+    host = ""
+    if url:
+        from urllib.parse import urlsplit
+        host = (urlsplit(url).hostname or "").lower()
+    if host in HOST_TO_ADAPTER:
+        kind = HOST_TO_ADAPTER[host]
+        return {"adapter": kind, "reason": "url_host=%s" % host,
+                "requires_endpoint_kind": kind not in KIND_TO_ADAPTER.values()}
+    for ct in (content_types or []):
+        key = str(ct).strip().lower()
+        if key in CONTENT_TYPE_TO_ADAPTER:
+            kind = CONTENT_TYPE_TO_ADAPTER[key]
+            return {"adapter": kind, "reason": "content_type=%s" % key,
+                    "requires_endpoint_kind": kind not in KIND_TO_ADAPTER.values()}
+    return {"adapter": None, "reason": "no_signal", "requires_endpoint_kind": False}
 
 
 def resolve_adapter(declared: str | None, *, observed_format: str | None = None) -> Adapter:

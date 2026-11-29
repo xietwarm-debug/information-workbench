@@ -24,16 +24,17 @@ import hashlib
 import io
 import json
 import re
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..models import utcnow
-from . import identity, service
+from . import guards, identity, service
 from .models import ImportBatch, ProbeRun, RegistrySource
 
 SCHEMA_VERSION = "v0.6"
@@ -57,6 +58,11 @@ KIND_COMPAT = {
     "sitemap": {"xml_other", "text", "html"}, "js_render": {"html"},
     "calendar": {"html", "json"}, "email": {"html", "text"},
     "manual_only": {"html", "text", "json", "rss", "atom", "xml_other", "csv", "pdf"},
+    # v0.6.1 新增（Stage D）：SDMX 统计接口返回 xml_other/json；GitHub Releases 走 atom；
+    # 更新日志差分面向 HTML 页面。
+    "sdmx": {"xml_other", "json", "csv", "text"},
+    "github_releases": {"atom", "json", "rss"},
+    "changelog_diff": {"html", "json", "text"},
 }
 UNVERIFIED_FORMATS = ("empty", "unknown", "not_probed")
 STRICT_MISMATCH_KINDS = ("rss", "atom", "json_api", "pdf_doc")
@@ -344,6 +350,54 @@ def record_key(rec: dict) -> str:
         rec.get("endpoint") or "")
 
 
+def _secret_params(url: str) -> list[tuple[str, str]]:
+    """列出 URL 里的（凭据参数名, 值）对。"""
+    if not url or "?" not in str(url):
+        return []
+    query = str(url).partition("?")[2]
+    out: list[tuple[str, str]] = []
+    for part in query.split("&"):
+        name, sep, value = part.partition("=")
+        if sep and name.strip().lower() in guards.BLOCKING_SECRET_QUERY_KEYS:
+            out.append((name.strip().lower(), value))
+    return out
+
+
+def _real_secrets(url: str) -> list[str]:
+    """只返回**不像**占位值的凭据参数名（占位值只记 warning，不阻断交付物导入）。"""
+    return [name for name, value in _secret_params(url)
+            if not guards.looks_like_placeholder_secret(value)]
+
+
+def _sanitize_payload(records: list[dict]) -> list[dict]:
+    """
+    `import_batches.payload` 落库前的最后一道闸（审计 P1-5）。
+
+    只对**含真实凭据**的记录做脱敏（这类记录已被 `SECRET_IN_ENDPOINT` 判为 error，
+    commit 会被 0-error 规则挡住，所以脱敏不会污染将要落库的源）；
+    其余记录原样保留——否则 `api_key=DEMO_KEY` 这种公开演示参数会被抹成 `***`，
+    payload 就再也无法用于回看/重提交（把审计痕迹抹掉也是一种失真）。
+    """
+    out: list[dict] = []
+    for rec in records:
+        urls = [str(rec.get("endpoint") or "")] + _alt_urls(rec)
+        if any(_real_secrets(u) for u in urls):
+            out.append(guards.redact_obj(rec))
+        else:
+            out.append(rec)
+    return out
+
+
+def _alt_urls(rec: dict) -> list[str]:
+    out: list[str] = []
+    for item in rec.get("alt_endpoints") or []:
+        if isinstance(item, str):
+            out.append(item)
+        elif isinstance(item, dict) and isinstance(item.get("url"), str):
+            out.append(item["url"])
+    return out
+
+
 def validate_records(records: list[dict], *, with_schema: bool = True) -> dict:
     """逐条 schema + 语义校验 + 跨记录重复检查（与 gemini_validate 同码同义）。"""
     issues: list[dict] = []
@@ -380,6 +434,28 @@ def validate_records(records: list[dict], *, with_schema: bool = True) -> dict:
             if " " in ep:
                 issues.append(_issue("error", "URL_SPACE", cid, "endpoint 含空格（未编码）",
                                      "endpoint"))
+            # v0.6.1（审计 P1-5）：凭据**绝不能**从文件进来。
+            # 一旦 endpoint 里带真实 api_key/token，它会原样落进 registry_sources.endpoint
+            # 与 import_batches.payload；正确做法是 auth_ref 只写环境变量名。
+            # 公开演示值（`api_key=DEMO_KEY`）只记 warning：交付物里确实存在这种入口，
+            # 把它当密钥拦掉会把 141 条种子/251 条外源整体判死（口径见 guards）。
+            real_secrets = sorted(set(_real_secrets(ep)))
+            if real_secrets:
+                issues.append(_issue("error", "SECRET_IN_ENDPOINT", cid,
+                                     "endpoint 的查询串含凭据类参数（%s）：请改用 auth_ref 指向"
+                                     "环境变量，禁止把密钥写进导入文件"
+                                     % ", ".join(real_secrets), "endpoint"))
+            elif _secret_params(ep):
+                # 只记 info：公开演示参数不是缺陷，但必须能在 dry-run 的 issues 里看到，
+                # 且不改变 warning/error 的既有计数口径（交付物统计可比性）。
+                issues.append(_issue("info", "SECRET_IN_ENDPOINT_DEMO", cid,
+                                     "endpoint 的查询串含公开演示类参数（%s）：确认非真实凭据"
+                                     % ", ".join(sorted({n for n, _v in _secret_params(ep)})),
+                                     "endpoint"))
+            for extra_url in _alt_urls(rec):
+                if _real_secrets(extra_url):
+                    issues.append(_issue("error", "SECRET_IN_ENDPOINT", cid,
+                                         "alt_endpoints 的查询串含凭据类参数", "alt_endpoints"))
 
         ev = rec.get("evidence") or rec.get("evidence_urls") or []
         if not ev and rec.get("status") in ("verified", "active"):
@@ -686,14 +762,16 @@ def run_dry_run(session: Session, *, content: str | bytes, fmt: str, mode: str =
                       "create": [p["source_id"] for p in preview if p["action"] == "create"][:500],
                       "update": [p["source_id"] for p in preview if p["action"] == "update"][:500],
                       "skip": [p["source_id"] for p in preview if p["action"] == "skip"][:500]},
-        validator_report={"issues": validation["issues"][:500],
-                          "duplicates": validation["duplicates"],
-                          "identity_conflicts": validation["identity_conflicts"]},
+        validator_report=guards.redact_obj({"issues": validation["issues"][:500],
+                                            "duplicates": validation["duplicates"],
+                                            "identity_conflicts": validation["identity_conflicts"]}),
         # 只保留前 PAYLOAD_MAX_RECORDS 条完整记录用于回看/重提交。
         # 审计实测：不限量时 58 MiB 的导入会让 import_batches 单行 60 MB、RSS +152 MiB，
         # commit 读回时再把整份 JSON 载入内存；限 2000 条后最坏约 6 MB，且字段完整
         # （commit 需要 verification/probe/quality 等做二次校验，不能裁剪字段）。
-        payload=records[:PAYLOAD_MAX_RECORDS],
+        # v0.6.1：真实凭据不可能留在 payload（参见 `_sanitize_payload`）；
+        # 含真实凭据的记录本身已被 `SECRET_IN_ENDPOINT` 判为 error，commit 会直接拒绝。
+        payload=_sanitize_payload(records[:PAYLOAD_MAX_RECORDS]),
         status="dry_run", started_by=actor, finished_at=utcnow(),
     )
     session.add(batch)
@@ -738,6 +816,10 @@ def _apply_record(session: Session, rec: dict, *, actor: str, batch_id: str) -> 
         row = RegistrySource(source_id=sid, created_by=actor, **values)
         row.organization_id = org.organization_id
         row.status_changed_at = now
+        # v0.6.1 铁律：**导入不等于启用**。所有新导入来源默认关闭、不排期，
+        # 必须经准入流程（Stage F）显式 enabled=True 才会被调度器认领。
+        row.enabled = False
+        row.next_run_at = None
         session.add(row)
         session.flush()
         service.record_initial_status(session, row.source_id, row.status, actor=actor,
@@ -791,12 +873,59 @@ def _apply_record(session: Session, rec: dict, *, actor: str, batch_id: str) -> 
     return "update", existing.source_id
 
 
-def commit_batch(session: Session, batch_ref: str | int, *, actor: str = "user") -> dict:
+def _claim_commit(session: Session, batch: ImportBatch) -> bool:
+    """
+    原子抢占：`dry_run → committing`（审计 P2-3/P1-3）。
+
+    为什么必须是条件 UPDATE 而不是先读后写：两个并发 commit 请求各自读到的都是
+    `status='dry_run'`，先读后写会让**两个都返回 committed**；条件 UPDATE + rowcount
+    只有一个能拿到，另一个直接 409。
+    """
+    res = session.execute(
+        text("UPDATE import_batches SET status='committing' "
+             "WHERE batch_id=:b AND status='dry_run'"), {"b": batch.batch_id})
+    claimed = int(res.rowcount or 0) == 1
+    session.flush()
+    if claimed:
+        batch.status = "committing"
+    return claimed
+
+
+def _progress_summary(batch: ImportBatch, *, done: int, total: int, created: int,
+                      updated: int, skipped: int, chunks: int) -> dict:
+    """把进度写进 `import_batches.diff_summary.commit_progress`（可观测、可断点续跑判断）。"""
+    base = dict(batch.diff_summary or {})
+    base["commit_progress"] = {
+        "done": done, "total": total, "chunks": chunks,
+        "created": created, "updated": updated, "skipped": skipped,
+        "chunk_size": int(guards.import_commit_chunk()),
+        "updated_at": utcnow().isoformat(timespec="seconds"),
+    }
+    return base
+
+
+def commit_batch(session: Session, batch_ref: str | int, *, actor: str = "user",
+                 chunk_size: int | None = None, enqueue_reviews: bool = True) -> dict:
+    """
+    提交一个 dry-run 批次（v0.6.1：**分批短事务**，审计 P1-3/P2-3）。
+
+    为什么不再用一个事务写完：审计实测单事务 commit 42s 持写锁，期间所有写入
+    （采集入库/调度器/人工复核）都被 SQLite 写锁堵到 `busy_timeout` 后报 500。
+    现在每 `chunk_size`（默认 200，`guards.import_commit_chunk()`）条提交一次独立事务，
+    并把进度写回 `import_batches.diff_summary.commit_progress`：
+      * 单次持锁时间从"整批"降到"一批 200 条"，其它写路径的阻塞窗口同比缩短；
+      * 中途失败时已经提交的分片**保留**（行级 diff 保证重跑幂等），错误记在
+        `import_batches.error`，状态置 `failed`，不会假装成功。
+    返回里带 `chunks / max_chunk_ms / commit_ms` 三组实测数字，便于回归断言与运维观测。
+    """
     batch = resolve_batch(session, batch_ref)
     if batch is None:
         raise ImportError_("IMPORT_BATCH_NOT_FOUND", "导入批次不存在：%s" % batch_ref, None, status=404)
     if batch.status == "committed":
-        raise ImportError_("IMPORT_ALREADY_COMMITTED", "该批次已提交，不能重复提交", 
+        raise ImportError_("IMPORT_ALREADY_COMMITTED", "该批次已提交，不能重复提交",
+                           {"batch_id": batch.batch_id}, status=409)
+    if batch.status == "committing":
+        raise ImportError_("IMPORT_COMMIT_IN_PROGRESS", "该批次正在提交（另一个请求已抢占）",
                            {"batch_id": batch.batch_id}, status=409)
     # 先用当前的校验结论守卫：有 error 就不许落库（契约 §7：commit 前必须 0 error）
     records = list(batch.payload or [])
@@ -806,17 +935,57 @@ def commit_batch(session: Session, batch_ref: str | int, *, actor: str = "user")
         raise ImportError_("IMPORT_SCHEMA_ERROR", "校验未通过，commit 前必须修复全部错误",
                            {"errors": errors[:50], "count": len(errors)}, status=422)
 
+    if not _claim_commit(session, batch):
+        # 抢占失败 = 另一个请求已经把它推进去了（或刚刚完成）
+        session.rollback()
+        raise ImportError_("IMPORT_ALREADY_COMMITTED", "该批次已被其它请求提交或正在提交",
+                           {"batch_id": batch.batch_id}, status=409)
+    session.commit()          # 立刻落地 "committing" 标记：不把状态跟整批数据绑在一个长事务里
+
+    chunk = int(guards.import_commit_chunk() if chunk_size is None else chunk_size)
+    chunk = max(1, chunk)
     created = updated = skipped = 0
-    for rec in records:
-        # 行级留痕的 actor 固定为 "import"（架构 §2.3 的 actor 枚举），
-        # 真正的操作人在 import_batches.started_by 上，两者分工明确。
-        action, _sid = _apply_record(session, rec, actor="import", batch_id=batch.batch_id)
-        if action == "create":
-            created += 1
-        elif action == "update":
-            updated += 1
-        else:
-            skipped += 1
+    chunks = 0
+    max_chunk_ms = 0
+    t_commit = time.monotonic()
+    try:
+        for start in range(0, len(records), chunk):
+            t_chunk = time.monotonic()
+            for rec in records[start:start + chunk]:
+                # 行级留痕的 actor 固定为 "import"（架构 §2.3 的 actor 枚举），
+                # 真正的操作人在 import_batches.started_by 上，两者分工明确。
+                action, _sid = _apply_record(session, rec, actor="import",
+                                             batch_id=batch.batch_id)
+                if action == "create":
+                    created += 1
+                elif action == "update":
+                    updated += 1
+                else:
+                    skipped += 1
+            chunks += 1
+            done = min(start + chunk, len(records))
+            batch.diff_summary = _progress_summary(
+                batch, done=done, total=len(records), created=created, updated=updated,
+                skipped=skipped, chunks=chunks)
+            batch.accepted = created + updated
+            session.commit()      # ← 短事务边界：200 条一次，写锁立即释放
+            max_chunk_ms = max(max_chunk_ms, int((time.monotonic() - t_chunk) * 1000))
+            # 让出写锁的间隙（SQLite busy handler 非 FIFO，零间隔会让外部写者连续几轮抢不到）
+            gap_ms = guards.import_commit_gap_ms()
+            if gap_ms and start + chunk < len(records):
+                time.sleep(gap_ms / 1000.0)
+    except Exception as exc:      # noqa: BLE001 - 中途失败必须留下可审计状态
+        session.rollback()
+        batch = resolve_batch(session, batch_ref) or batch
+        batch.status = "failed"
+        batch.error = ("分片提交失败（已完成 %d/%d 条，已提交分片保留）：%s: %s"
+                       % (created + updated + skipped, len(records), type(exc).__name__,
+                          str(exc)[:1500]))
+        batch.finished_at = utcnow()
+        session.commit()
+        raise
+
+    commit_ms = int((time.monotonic() - t_commit) * 1000)
     # 校验期发现的问题进复核队列（人工决策留痕；open 唯一索引天然去重）
     from . import review_service
     queued = 0
@@ -827,6 +996,10 @@ def commit_batch(session: Session, batch_ref: str | int, *, actor: str = "user")
                                code=issue["code"], severity=issue["severity"],
                                message=issue["message"], batch_id=batch.batch_id)
         queued += 1
+    # v0.6.1 独立性守卫（work item 7）：索引误判 + 独立性膨胀，导入后立刻留痕
+    independence = (service.enqueue_independence_reviews(session, batch_id=batch.batch_id)
+                    if enqueue_reviews else {"index_as_publisher_suspect": 0,
+                                             "independence_key_crowded": 0, "total": 0})
     batch.status = "committed"
     batch.mode = "commit"
     batch.committed_at = utcnow()
@@ -834,13 +1007,19 @@ def commit_batch(session: Session, batch_ref: str | int, *, actor: str = "user")
     batch.accepted = created + updated
     batch.diff_summary = {**(batch.diff_summary or {}),
                           "commit": {"created": created, "updated": updated,
-                                     "skipped": skipped},
-                          "review_queued": queued}
+                                     "skipped": skipped, "chunks": chunks,
+                                     "max_chunk_ms": max_chunk_ms, "commit_ms": commit_ms},
+                          "review_queued": queued,
+                          "independence_reviews": independence["total"]}
+    session.commit()
     probe_queued = sum(1 for r in records
                        if r.get("endpoint") and r.get("endpoint_kind") != "manual_only")
     return {"batch_id": batch.batch_id, "id": batch.id, "status": "committed",
             "created": created, "updated": updated, "skipped": skipped,
-            "probe_queued": probe_queued, "review_queued": queued}
+            "probe_queued": probe_queued, "review_queued": queued,
+            "chunks": chunks, "max_chunk_ms": max_chunk_ms, "commit_ms": commit_ms,
+            "chunk_size": chunk,
+            "independence_reviews": independence}
 
 
 def resolve_batch(session: Session, batch_ref: str | int) -> ImportBatch | None:

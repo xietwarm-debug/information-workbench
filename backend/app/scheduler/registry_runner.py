@@ -79,19 +79,74 @@ def _load_snapshot(source_id: str) -> dict | None:
         }
 
 
+def _has_runtime_subscription(ep_id: str) -> bool:
+    """该 endpoint 是否带有 v0.5 运行时订阅（= 它真的是一个"老采集源"）。
+
+    为什么必须判这一条：`registry/ingest_bridge.ensure_legacy_triple()` 会给纯 v0.6 源补一根
+    骨架 `endpoint`（只为满足 `articles.ep_id` 外键）并把它写进 `registry_sources.legacy_ep_id`，
+    但**不会**建 `Subscription`。若只看 `legacy_ep_id` 就转发给 `collector_runner.run_one()`，
+    结果是"首采成功、次采全部以『端点或订阅不存在』失败"——比缺口本身更糟。
+    因此转发条件收紧为"有 legacy_ep_id **且** 有运行时订阅"，老源的行为完全不变。
+    """
+    from sqlalchemy import select
+
+    from ..models import Subscription
+    with session_scope() as session:
+        row = session.execute(select(Subscription)
+                              .where(Subscription.ep_id == ep_id)).scalars().first()
+        return row is not None
+
+
+def _detail_fetcher(client):
+    """给 ingest_bridge 用的详情页抓取器：走同一个 HttpClient（SSRF 守卫 + 主机限速 + 预算）。"""
+    def _fetch(url: str) -> str | None:
+        try:
+            out = client.get(url)
+        except Exception:  # noqa: BLE001
+            return None
+        if not out.ok or not out.content:
+            return None
+        try:
+            enc = (out.headers or {}).get("content-type", "") or ""
+            return out.content.decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            return None
+    return _fetch
+
+
+def _ingest(source_id: str, items, run_id: str, client=None) -> dict:
+    """把适配器条目落成材料（`articles` + `material_links`）。
+
+    入库异常只记录、不改变采集成功事实：健康/漂移/退避基于"取回是否成功"，
+    把入库失败也算成采集失败会让一个坏条目把整条源打进熔断。
+    """
+    try:
+        from ..registry.ingest_bridge import ingest_items
+        return ingest_items(source_id, items, run_id=run_id,
+                            detail_fetcher=_detail_fetcher(client)
+                            if client is not None else None)
+    except Exception as exc:  # noqa: BLE001
+        log.exception("registry ingest failed: %s", source_id)
+        return {"error": "INGEST_FAILED", "error_message": "%s: %s" % (type(exc).__name__,
+                                                                       str(exc)[:200])}
+
+
 def execute_source(source_id: str, *, now: datetime | None = None,
                    daily=None) -> dict:
     """
-    真实执行器：按源类型选路（有 legacy_ep_id → 走 v0.5 `collector_runner.run_one`，
-    纯 v0.6 源 → 走本层适配器）。返回统一的 outcome 字典。
+    真实执行器：按源类型选路（有 legacy_ep_id 且确有运行时订阅 → 走 v0.5
+    `collector_runner.run_one`，纯 v0.6 源 → 走本层适配器 + `ingest_bridge` 落库）。
+    返回统一的 outcome 字典。
 
     为什么不自己重新实现入库：`collection_jobs` / `articles` 的写入契约（C12/C6）由
     `collector_runner` 负责，v0.6 只替换"选谁、什么时候采"，不替换"怎么入库"。
+    纯 v0.6 源没有 endpoint/订阅可转发，因此由 `ingest_bridge` **复用同一套去重与入库语义**，
+    只把结果写进 `articles`（v0.6.1 之前这里只数数、什么都不落库）。
     """
     snap = _load_snapshot(source_id)
     if snap is None:
         return {"ok": False, "error_type": "INTERNAL", "error_message": "来源不存在"}
-    if snap["legacy_ep_id"]:
+    if snap["legacy_ep_id"] and _has_runtime_subscription(snap["legacy_ep_id"]):
         from ..services import collector_runner
         res = collector_runner.run_one(snap["legacy_ep_id"], trigger="registry")
         return {"ok": bool(res.get("ok")), "items": int(res.get("fetched") or 0),
@@ -125,7 +180,19 @@ def execute_source(source_id: str, *, now: datetime | None = None,
                     row.last_modified = result.last_modified[:120]
                 if result.cursor:
                     row.cursor = result.cursor[:300]
+    # v0.6.1：适配器只"把字节变成条目"，落成材料是这一步的事。
+    # 仅走适配器路径才入库 —— 上面的 legacy 转发已经在 collector_runner 里写过库，绝不双写。
+    run_id = "regrun-" + uuid.uuid4().hex[:10]
+    counts: dict = {}
+    if result.ok and result.items:
+        counts = _ingest(source_id, result.items, run_id, client)
     return {"ok": bool(result.ok), "items": len(result.items),
+            "new_articles": int(counts.get("new_articles") or 0),
+            "duplicates": int(counts.get("duplicates") or 0),
+            "filtered": int(counts.get("filtered") or 0),
+            "linked": int(counts.get("linked") or 0),
+            "ingest_error": counts.get("error"),
+            "run_id": run_id if counts else None,
             "error_type": result.error_type, "http_status": result.http_status,
             "reason_code": result.reason_code, "note": result.note,
             "text_chars": result.text_chars, "date_coverage": _date_coverage(result),

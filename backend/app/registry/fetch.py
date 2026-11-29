@@ -13,6 +13,16 @@ fetch.py —— 受控 HTTP 客户端（单一安全入口：限速 / 重试 / �
 2. DNS 解析出的**每一个**地址都必须是公网地址，任一命中私有/保留网段即拒绝；
 3. 每次重定向都重新做 1+2；
 4. robots.txt 明确 Disallow 的路径不采集（取不到时按 allow 处理但记录状态）。
+
+v0.6.1 加固（审计 P2-1 / 慢速吐字节 / MIME 混装）：
+5. **IP 钉扎**：`pin_url()` 把"校验时解析出的 IP"直接作为连接目标（`https://<ip>/...` +
+   `Host` 头 + TLS `sni_hostname`），彻底消除"校验一次、httpx 连接时再解析一次"的
+   DNS TOCTOU 窗口；每一跳重定向都重新解析 + 重新钉扎；钉扎后连不上记
+   `reason_code=PINNED_CONNECT_FAILED`；
+6. **整体 deadline**（默认 30s，`guards.total_deadline_s()`）：在**每个流式分块**之间检查，
+   持续慢速吐字节的服务器也不能把请求拖过 deadline，超时记 `reason_code=TIMEOUT_TOTAL`；
+7. **MIME 白名单 + magic 交叉校验**：`guards.check_mime()` 只比对"声明 vs 实际"，
+   不产生第二套格式结论（格式仍唯一定义在 `sniff_format()`）。
 """
 from __future__ import annotations
 
@@ -31,9 +41,10 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 from ..config import settings
+from . import guards
 
 MAX_BODY_BYTES = 16 * 1024 * 1024      # 单响应体上限 16 MiB（超出即截断并记 truncated）
-DEFAULT_TIMEOUT = (10.0, 30.0)         # (connect, read)
+DEFAULT_TIMEOUT = (10.0, 30.0)         # (connect, read) —— 单次读超时，不等于整次取回上限
 ALLOWED_SCHEMES = ("http", "https")
 
 # 任何解析结果落进这些网段都视为 SSRF 风险（逐段移植 se_v06/safety.py:22-44）
@@ -154,6 +165,109 @@ def assert_safe_url(url: str) -> DNSResult:
 def origin_of(url: str) -> str:
     parts = urlsplit(url)
     return urlunsplit((parts.scheme, parts.netloc, "", "", ""))
+
+
+# ============================================================ 1b. IP 钉扎（消除 DNS TOCTOU）
+REASON_PINNED_CONNECT_FAILED = "PINNED_CONNECT_FAILED"
+REASON_TIMEOUT_TOTAL = "TIMEOUT_TOTAL"
+
+
+@dataclass(frozen=True)
+class PinnedTarget:
+    """
+    一次"已校验 → 钉扎"的连接目标（审计 P2-1）。
+
+    字段含义：
+      * `url`         逻辑 URL（含域名，用于日志/落库/审计）；
+      * `request_url` 实际发出的 URL（主机部分是**已校验的 IP 字面量**），
+        因此 httpx 连接时不会、也无法再解析一次域名 —— TOCTOU 窗口被物理消除；
+      * `host_header` 仍然发原始域名的 `Host`，虚拟主机/反代行为不变；
+      * `sni`         https 时用于 TLS SNI **与证书校验**（证书仍按域名验证）。
+    """
+    url: str
+    scheme: str
+    host: str
+    ip: str
+    port: int
+    host_header: str
+    request_url: str
+    resolved: tuple[str, ...] = ()
+
+    @property
+    def sni(self) -> str | None:
+        return self.host if self.scheme == "https" else None
+
+    def as_dict(self) -> dict:
+        return {"url": self.url, "host": self.host, "ip": self.ip, "port": self.port,
+                "host_header": self.host_header, "resolved": list(self.resolved),
+                "sni": self.sni}
+
+
+def _ip_literal(ip: str) -> str:
+    return "[%s]" % ip if ":" in ip else ip
+
+
+def pin_url(url: str, *, prefer_ipv4: bool = True) -> PinnedTarget:
+    """
+    校验并**钉扎**：返回"必须连哪个 IP"的不可变目标（支持 IPv4 / IPv6）。
+
+    设计约束（不得绕过）：
+      * 校验只有一步：`assert_safe_url()`（协议/主机/全部解析地址公网）——本函数不复制
+        任何 SSRF 规则，避免出现第二套判断；因此测试里替换 `assert_safe_url` 的桩
+        依然对钉扎生效（生产实现一字未改）。
+      * 钉扎用的 IP **就是** `assert_safe_url()` 返回的那一份 `DNSResult`，
+        绝不再解析第二次 —— 这正是审计 P2-1 的修复点。
+      * 同一主机可能同时有 A/AAAA：默认 IPv4 优先（与 httpx/requests 的默认行为一致，
+        IPv6-only 站点自然回落到第一条 v6 地址），全部地址都已校验过，选哪个都安全。
+    """
+    dns = assert_safe_url(url)
+    parts = urlsplit(url)
+    scheme = parts.scheme.lower()
+    host = (parts.hostname or "").lower().rstrip(".")
+    addrs = list(dns.addresses or [])
+    if not addrs:
+        raise UnsafeURLError("dns returned no address for %s" % host)
+    ip = addrs[0]
+    if prefer_ipv4:
+        ip = next((a for a in addrs if ipaddress.ip_address(a).version == 4), addrs[0])
+    try:
+        port = parts.port or (443 if scheme == "https" else 80)
+    except ValueError as exc:                     # 非法端口（如 :99999）
+        raise UnsafeURLError("bad port in url: %s" % exc) from exc
+    default_port = (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
+    netloc = _ip_literal(ip) if default_port else "%s:%d" % (_ip_literal(ip), port)
+    host_header = host if default_port else "%s:%d" % (host, port)
+    request_url = urlunsplit((scheme, netloc, parts.path or "/", parts.query, ""))
+    return PinnedTarget(url=url, scheme=scheme, host=host, ip=ip, port=port,
+                        host_header=host_header, request_url=request_url,
+                        resolved=tuple(addrs))
+
+
+class _PinnedTransport(httpx.BaseTransport):
+    """
+    把连接固定到已校验 IP 的传输层。
+
+    实现要点：
+      * URL 的主机部分已是 IP 字面量 ⇒ httpcore 直接用该 IP 连接，不会再走 getaddrinfo；
+      * `Host` 头由调用方显式给出（见 `PinnedTarget.host_header`），虚拟主机不受影响；
+      * https 时通过 httpcore 的 `sni_hostname` 扩展注入域名：它同时作为 TLS SNI
+        **和** 证书主机名校验依据（`httpcore/_sync/connection.py:107,151`），
+        所以"连 IP"不等于"降级证书校验"。
+    """
+
+    def __init__(self, *, sni: str | None, verify: bool | dict | str = True):
+        self._inner = httpx.HTTPTransport(verify=verify, retries=0, http2=False)
+        self._sni = sni
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        if self._sni:
+            extensions = dict(request.extensions or {})
+            extensions["sni_hostname"] = self._sni
+            request.extensions = extensions
+        return self._inner.handle_request(request)
+
+    def close(self) -> None:              # pragma: no cover - 仅资源释放
+        self._inner.close()
 
 
 # ============================================================ 2. robots.txt
@@ -600,6 +714,12 @@ class FetchOutcome:
     not_modified: bool = False
     waited_ms: int = 0
     reason_code: str | None = None
+    # v0.6.1：钉扎证据 + MIME 结论（审计 P2-1 + 响应体/MIME 校验）
+    pinned_ip: str | None = None
+    resolved_ips: list[str] = field(default_factory=list)
+    mime: dict = field(default_factory=dict)
+    mime_ok: bool = True
+    mime_issue: str | None = None
 
     def as_record(self) -> dict:
         return {
@@ -610,7 +730,9 @@ class FetchOutcome:
             "bytes_received": self.bytes_received, "error_type": self.error_type,
             "error_message": self.error_message, "etag": self.etag,
             "last_modified": self.last_modified, "not_modified": self.not_modified,
-            "waited_ms": self.waited_ms,
+            "waited_ms": self.waited_ms, "reason_code": self.reason_code,
+            "pinned_ip": self.pinned_ip, "resolved_ips": self.resolved_ips[:8],
+            "mime": self.mime, "mime_ok": self.mime_ok, "mime_issue": self.mime_issue,
         }
 
 
@@ -627,31 +749,48 @@ class HttpClient:
     def __init__(self, *, user_agent: str | None = None, min_interval: float | None = None,
                  timeout: tuple[float, float] = DEFAULT_TIMEOUT,
                  max_bytes: int = MAX_BODY_BYTES, max_redirects: int = 5, retries: int = 2,
-                 total_deadline_s: float = 40.0, verify_tls: bool = True,
-                 daily: DailyRequestBudget | None = None, sleep: bool = True):
+                 total_deadline_s: float | None = None, verify_tls: bool = True,
+                 daily: DailyRequestBudget | None = None, sleep: bool = True,
+                 pin_dns: bool = True):
         self.ua = user_agent or getattr(settings, "user_agent", "InformationWorkbench/0.6")
         self.limiter = HostRateLimiter(min_interval)
         self.timeout = timeout
         self.max_bytes = max_bytes
         self.max_redirects = max_redirects
         self.retries = retries
-        self.total_deadline_s = total_deadline_s
+        # 整体 deadline：默认取 guards 的 30s（单次 read timeout 不能当整体上限用）。
+        self.total_deadline_s = float(guards.total_deadline_s()
+                                      if total_deadline_s is None else total_deadline_s)
         self.verify_tls = verify_tls
         self.daily = daily
         self.sleep = sleep
+        # IP 钉扎总开关（默认开）。关掉只允许在"本机 pipe/代理"这类无法钉扎的场景，
+        # 且必须由调用方显式承担 TOCTOU 风险；生产路径不得关闭。
+        self.pin_dns = bool(pin_dns)
         self._lock = threading.Lock()
         self.stats = {"requests": 0, "bytes": 0, "errors": 0, "retries": 0, "blocked": 0}
 
     # ---- 内部工具
-    def _client(self) -> httpx.Client:
+    def _client(self, pin: PinnedTarget | None = None) -> httpx.Client:
+        headers = {"User-Agent": self.ua,
+                   "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, "
+                             "application/json;q=0.9, text/html;q=0.8, application/pdf;q=0.7, "
+                             "*/*;q=0.5",
+                   "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"}
+        if pin is None:
+            return httpx.Client(
+                timeout=httpx.Timeout(self.timeout[1], connect=self.timeout[0]),
+                follow_redirects=False, max_redirects=0, verify=self.verify_tls,
+                headers=headers)
+        # 钉扎路径：连接目标 = 已校验 IP，Host / SNI 仍是域名（证书仍按域名校验）。
         return httpx.Client(
+            transport=_PinnedTransport(sni=pin.sni, verify=self.verify_tls),
             timeout=httpx.Timeout(self.timeout[1], connect=self.timeout[0]),
-            follow_redirects=False, max_redirects=0, verify=self.verify_tls,
-            headers={"User-Agent": self.ua,
-                     "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, "
-                               "application/json;q=0.9, text/html;q=0.8, application/pdf;q=0.7, "
-                               "*/*;q=0.5",
-                     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"})
+            follow_redirects=False, max_redirects=0, headers=headers)
+
+    def _pin(self, url: str) -> PinnedTarget | None:
+        """按开关钉扎；关闭钉扎时返回 None（调用方退回域名直连）。"""
+        return pin_url(url) if self.pin_dns else None
 
     def _bump(self, key: str, n: int = 1) -> None:
         with self._lock:
@@ -672,16 +811,18 @@ class HttpClient:
     # ---- robots 取回（固定 512KB 上限）
     def get_text_probe(self, url: str, timeout: float = 10.0) -> tuple[int | None, str | None]:
         try:
-            assert_safe_url(url)
+            pin = self._pin(url)
         except UnsafeURLError:
             return None, None
         if not self._take_daily(FetchOutcome(requested_url=url)):
             return None, None
+        headers = {"Host": pin.host_header} if pin is not None else None
+        target = pin.request_url if pin is not None else url
         try:
-            with self._client() as c:
+            with self._client(pin) as c:
                 # 流式读取并在 512KB 处截断：不能先 r.content 再切片，
                 # 否则一个 120MB 的 robots.txt 会先整块进内存（实测 +125MB RSS）。
-                with c.stream("GET", url, timeout=timeout) as r:
+                with c.stream("GET", target, timeout=timeout, headers=headers) as r:
                     chunks: list[bytes] = []
                     total = 0
                     for chunk in r.iter_bytes(32 * 1024):
@@ -704,7 +845,7 @@ class HttpClient:
         out = FetchOutcome(requested_url=url)
         t_start = time.monotonic()
         try:
-            assert_safe_url(url)
+            first_pin = self._pin(url)      # 校验 + 钉扎（SSRF 唯一入口，协议/主机/全部地址）
         except UnsafeURLError as exc:
             out.error_type = "SSRF_BLOCKED"
             out.error_message = str(exc)
@@ -726,20 +867,61 @@ class HttpClient:
 
         current = url
         attempt = 0
+        pin = first_pin
         while True:
             attempt += 1
             out.attempts = attempt
-            out.waited_ms += int(self.limiter.wait(urlsplit(current).hostname or "",
-                                                   sleep=self.sleep) * 1000)
-            if time.monotonic() - t_start > self.total_deadline_s:
-                out.error_type = "TIMEOUT_READ"
+            remaining = self.total_deadline_s - (time.monotonic() - t_start)
+            if remaining <= 0:
+                out.error_type = "TIMEOUT"
                 out.error_message = "整体 wall-clock 超过 %.1fs" % self.total_deadline_s
+                out.reason_code = REASON_TIMEOUT_TOTAL
                 self._bump("errors")
                 break
+            host_now = urlsplit(current).hostname or ""
+            out.waited_ms += int(self.limiter.wait(host_now, sleep=self.sleep) * 1000)
+            remaining = self.total_deadline_s - (time.monotonic() - t_start)
+            if remaining <= 0:
+                out.error_type = "TIMEOUT"
+                out.error_message = "整体 wall-clock 超过 %.1fs（含限速等待）" % self.total_deadline_s
+                out.reason_code = REASON_TIMEOUT_TOTAL
+                self._bump("errors")
+                break
+            if attempt > 1:
+                # 重试与每一跳重定向都**重新解析 + 重新钉扎**（不允许复用上一次的解析结果）；
+                # 未开启钉扎时仍保留逐跳 assert_safe_url，安全标准不因开关而降级。
+                try:
+                    if self.pin_dns:
+                        pin = self._pin(current)
+                    else:
+                        assert_safe_url(current)
+                        pin = None
+                except UnsafeURLError as exc:
+                    out.error_type = ("SSRF_BLOCKED_REDIRECT" if out.redirect_chain
+                                      else "SSRF_BLOCKED")
+                    out.error_message = str(exc)
+                    out.reason_code = "BLOCKED"
+                    out.status = None
+                    self._bump("blocked")
+                    break
+            out.reason_code = None            # 上一轮失败的原因码不得粘到本轮结论上
+            if pin is not None:
+                out.pinned_ip = pin.ip
+                out.resolved_ips = list(pin.resolved)
+            target = pin.request_url if pin is not None else current
+            send_headers = dict(headers)
+            if pin is not None:
+                send_headers["Host"] = pin.host_header
+            # 单次 read timeout 只能是"本次剩余预算"与"配置读超时"的较小者，
+            # 否则 30s 的读超时会突破整体 deadline（慢速吐字节场景的核心漏洞）。
+            read_timeout = max(1.0, min(float(self.timeout[1]), remaining))
             t0 = time.monotonic()
             try:
-                with self._client() as c:
-                    with c.stream("GET", current, headers=headers) as resp:
+                with self._client(pin) as c:
+                    with c.stream("GET", target, headers=send_headers,
+                                  timeout=httpx.Timeout(read_timeout,
+                                                        connect=min(float(self.timeout[0]),
+                                                                    read_timeout))) as resp:
                         status = resp.status_code
                         out.elapsed_ms += int((time.monotonic() - t0) * 1000)
                         self._bump("requests")
@@ -753,22 +935,20 @@ class HttpClient:
                             nxt = urljoin(current, location)
                             out.redirect_chain.append({"from": current, "to": nxt,
                                                        "status": status})
-                            try:
-                                assert_safe_url(nxt)
-                            except UnsafeURLError as exc:
-                                out.error_type = "SSRF_BLOCKED_REDIRECT"
-                                out.error_message = str(exc)
-                                out.reason_code = "BLOCKED"
-                                out.status = status
-                                self._bump("blocked")
-                                break
+                            # 注意：这里**不**预先 assert_safe_url，而是交给下一轮循环顶部的
+                            # `_pin()` 做"校验 + 钉扎"。否则同一跳会解析两次 DNS，第二次的
+                            # 结果才是连接目标 —— 那正是审计 P2-1 要消除的 TOCTOU 形态。
+                            # `_pin()` 在发出任何请求之前执行，因此"被拒的重定向不发第二次请求"
+                            # 这一既有安全性质不变（错误码仍是 SSRF_BLOCKED_REDIRECT）。
                             current = nxt
                             continue
 
                         out.status = status
                         out.reason = resp.reason_phrase
                         out.headers = {k.lower(): v for k, v in resp.headers.items()}
-                        out.final_url = str(resp.url)
+                        # final_url 记**逻辑 URL**（含域名），不用钉扎后的 IP URL：
+                        # 落库/展示/漂移比较都必须看到真实目标，IP 只出现在 pinned_ip 里。
+                        out.final_url = current
                         out.content_type = out.headers.get("content-type", "")
                         out.etag = out.headers.get("etag")
                         out.last_modified = out.headers.get("last-modified")
@@ -798,6 +978,7 @@ class HttpClient:
                         chunks: list[bytes] = []
                         total = 0
                         truncated = False
+                        deadline_hit = False
                         for chunk in resp.iter_bytes():
                             if not chunk:
                                 continue
@@ -806,20 +987,52 @@ class HttpClient:
                             if total >= self.max_bytes:
                                 truncated = True
                                 break
+                            # 分块之间检查整体 deadline：持续慢速吐字节也不能拖过上限
+                            if time.monotonic() - t_start > self.total_deadline_s:
+                                deadline_hit = True
+                                break
                         body = b"".join(chunks)[: self.max_bytes]
                         out.content = body
                         out.bytes_received = len(body)
-                        out.truncated = truncated
+                        out.truncated = truncated or deadline_hit
+                        if deadline_hit:
+                            out.ok = False
+                            out.error_type = "TIMEOUT"
+                            out.error_message = ("整体 wall-clock 超过 %.1fs：对端持续慢速吐字节，"
+                                                 "已中断（已收 %d 字节）"
+                                                 % (self.total_deadline_s, len(body)))
+                            out.reason_code = REASON_TIMEOUT_TOTAL
+                            self._bump("errors")
+                            break
+                        verdict = guards.check_mime(out.content_type, body=body)
+                        out.mime = verdict.as_dict()
+                        out.mime_ok = verdict.ok
+                        out.mime_issue = verdict.issue
+                        if verdict.issue and guards.mime_strict():
+                            # 严格模式：MIME 白名单/magic 不匹配 → 不把内容交给解析器
+                            out.ok = False
+                            out.error_type = "PARSE"
+                            out.reason_code = verdict.issue
+                            out.error_message = ("Content-Type 与实际内容不一致（%s）：declared=%r "
+                                                 "evidence=%s" % (verdict.issue, verdict.declared,
+                                                                  ",".join(verdict.evidence[:3])))
+                            self._bump("errors")
+                            break
                         out.ok = True
                         self._bump("bytes", len(body))
                         break
             except (httpx.ConnectTimeout, httpx.ReadTimeout) as exc:
-                out.error_type = "TIMEOUT_CONNECT" if isinstance(
-                    exc, httpx.ConnectTimeout) else "TIMEOUT_READ"
+                is_connect = isinstance(exc, httpx.ConnectTimeout)
+                out.error_type = "TIMEOUT_CONNECT" if is_connect else "TIMEOUT_READ"
                 out.error_message = str(exc)[:400]
+                if is_connect and out.pinned_ip:
+                    # 钉扎后的连接失败要说清是"连不上被钉扎的 IP"，而不是笼统的网络错误
+                    out.reason_code = REASON_PINNED_CONNECT_FAILED
             except httpx.HTTPError as exc:
                 out.error_type = "CONNECT"
                 out.error_message = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+                if out.pinned_ip:
+                    out.reason_code = REASON_PINNED_CONNECT_FAILED
             # 传输层异常分支：按需重试
             out.status = None
             if attempt <= self.retries:
@@ -830,47 +1043,63 @@ class HttpClient:
             self._bump("errors")
             break
 
+        # 错误文本里可能带完整 URL（含查询串）：落库/日志前统一脱敏（审计 P1-5）
+        out.error_message = guards.redact(out.error_message)
         out.total_ms = int((time.monotonic() - t_start) * 1000)
         return out
 
     def head(self, url: str) -> FetchOutcome:
-        """HEAD 探测（部分站点不支持 HEAD，失败时由调用方回落 GET）。"""
+        """HEAD 探测（部分站点不支持 HEAD，失败时由调用方回落 GET；同样走 IP 钉扎）。"""
         out = FetchOutcome(requested_url=url)
         try:
-            assert_safe_url(url)
+            pin = self._pin(url)
         except UnsafeURLError as exc:
             out.error_type = "SSRF_BLOCKED"
             out.error_message = str(exc)
             return out
         if not self._take_daily(out):
             return out
+        if pin is not None:
+            out.pinned_ip = pin.ip
+            out.resolved_ips = list(pin.resolved)
         self.limiter.wait(urlsplit(url).hostname or "", sleep=self.sleep)
         t0 = time.monotonic()
         try:
-            with self._client() as c:
-                r = c.head(url)
+            headers = {"Host": pin.host_header} if pin is not None else None
+            target = pin.request_url if pin is not None else url
+            with self._client(pin) as c:
+                r = c.head(target, headers=headers)
             self._bump("requests")
             out.status = r.status_code
             out.ok = r.status_code < 400
             out.headers = {k.lower(): v for k, v in r.headers.items()}
             out.content_type = out.headers.get("content-type", "")
-            out.final_url = str(r.url)
+            out.final_url = url
             out.etag = out.headers.get("etag")
             out.last_modified = out.headers.get("last-modified")
+            verdict = guards.check_mime(out.content_type)     # HEAD 无 body，只做白名单
+            out.mime = verdict.as_dict()
+            out.mime_ok = verdict.ok
+            out.mime_issue = verdict.issue
             if r.status_code >= 400:
                 out.error_type = "HTTP_%d" % r.status_code
         except httpx.HTTPError as exc:
             out.error_type = type(exc).__name__
             out.error_message = str(exc)[:400]
+            if out.pinned_ip:
+                out.reason_code = REASON_PINNED_CONNECT_FAILED
+        out.error_message = guards.redact(out.error_message)   # 审计 P1-5：日志/落库前脱敏
         out.elapsed_ms = int((time.monotonic() - t_start) * 1000)
         out.total_ms = out.elapsed_ms
         return out
 
 
 def default_client(*, min_interval: float | None = None, daily: DailyRequestBudget | None = None,
-                   retries: int = 2, sleep: bool = True) -> HttpClient:
+                   retries: int = 2, sleep: bool = True,
+                   total_deadline_s: float | None = None) -> HttpClient:
     """按配置造一个客户端（探测/采集/调度共用同一套参数来源）。"""
     return HttpClient(min_interval=min_interval, retries=retries, daily=daily, sleep=sleep,
+                      total_deadline_s=total_deadline_s,
                       timeout=(float(getattr(settings, "http_timeout", 25)) * 0.4,
                                float(getattr(settings, "http_timeout", 25))),
                       max_bytes=int(getattr(settings, "max_response_bytes", MAX_BODY_BYTES)))

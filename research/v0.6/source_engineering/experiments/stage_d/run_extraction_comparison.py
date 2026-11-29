@@ -13,15 +13,18 @@ run_extraction_comparison.py — Stage D 主实验：在冻结语料上横向比
 
 指标定义（写进报告，也写进 records/stage_d_summary.json 的 metric_definitions）：
   norm_text         = re.sub(r"\s+", " ", text).strip()   —— 所有长度比较都在归一化文本上算
-  usable            = norm_len >= 300
-                      AND nav_ratio <= 0.25            (_text_metrics 的导航词行占比)
-                      AND short_line_ratio <= 0.50     (行内 ≤12 字的碎行占比，作为"主要是导航/链接列表"的代理)
-                      AND dup_line_ratio <= 0.30       (重复行占比，防模板化噪声冒充正文)
+  sentences         = 在 norm_text 上按 [。！？!?] 切块（无标点的纯表格文本会成为一个大块）
+  nav_sentence_ratio= 含导航词（se_v06.html_extract.NAV_WORDS）的句子 / 句子总数
+  usable            = norm_len >= 300 AND nav_sentence_ratio <= 0.25
+                      —— 之所以用"句子级导航词占比"而不是行级：不同适配器的换行粒度差 3 个数量级
+                      （selector 把每个 <td> 拆成一行），行级指标会把"表格拆得细"误判成"导航噪声"。
+                      行级指标（nav_ratio / dup_line_ratio / frag_ratio）仍记录，作为诊断项而非判据。
   completeness      = min(1.0, norm_len / gold_norm_len)
   raw_ratio         = norm_len / gold_norm_len                          (不截断)
   overshoot_frac    = max(0, norm_len - gold_norm_len) / max(1, norm_len)
   precision_proxy   = 1 - overshoot_frac                                （>1.15 倍记为样板泄漏）
-  nav_ratio         见 se_v06.html_extract._text_metrics
+  frag_ratio        = 行内 ≤12 字的碎行占比（诊断项：受影响于适配器换行粒度）
+  nav_ratio         见 se_v06.html_extract._text_metrics（行级，诊断项）
   boilerplate_lines = 命中 se_v06.html_extract.BOILERPLATE_LINE 的行数
   table_rows        = "至少 3 个 token 且数字 token 占比 ≥50%" 的行数（抽取器把表格拍平后的代理指标）
   table_retention   = min(1.0, 抽取行数/gold 行数)（仅对 S5 与含表 gold 有意义）
@@ -89,6 +92,11 @@ def short_line_ratio(text: str) -> float:
     return round(sum(1 for l in ls if len(l) <= 12) / len(ls), 4)
 
 
+def numeric_tokens(text: str) -> int:
+    """数字 token 个数（换行无关 → 可跨适配器比较）。"""
+    return sum(1 for t in norm(text).split() if NUMTOK.match(t))
+
+
 def table_rows(text: str) -> int:
     n = 0
     for l in lines_of(text):
@@ -105,18 +113,43 @@ def boilerplate_lines(text: str) -> int:
     return sum(1 for l in lines_of(text) if BOILERPLATE_LINE.match(l))
 
 
+SENT_SPLIT = re.compile(r"[。！？]|[.!?](?=\s)|[\n\r]+")
+NAV_WORDS = (
+    "首页", "登录", "注册", "订阅", "分享", "评论", "推荐阅读", "相关阅读", "Copyright",
+    "版权所有", "隐私政策", "服务条款", "联系我们", "关于我们", "网站地图", "广告",
+    "Sign in", "Sign up", "Log in", "Subscribe", "Newsletter", "Cookie", "Privacy Policy",
+    "Terms of Service", "All rights reserved", "Share", "Advertisement", "Skip to content",
+    "Read more", "More", "Home", "Menu", "Search",
+)
+
+
+def sentences(text: str) -> list[str]:
+    n = norm(text)
+    parts = [p.strip() for p in SENT_SPLIT.split(n) if p.strip()]
+    return parts or ([n] if n else [])
+
+
+def nav_sentence_ratio(text: str) -> float:
+    ss = sentences(text)
+    if not ss:
+        return 1.0
+    return round(sum(1 for s in ss if any(w in s for w in NAV_WORDS)) / len(ss), 4)
+
+
 def metrics(text: str) -> dict:
     m = _text_metrics(text)
     m["norm_len"] = len(norm(text))
     m["short_line_ratio"] = short_line_ratio(text)
     m["boilerplate_lines"] = boilerplate_lines(text)
     m["table_rows"] = table_rows(text)
+    m["numeric_tokens"] = numeric_tokens(text)
+    m["nav_sentence_ratio"] = nav_sentence_ratio(text)
+    m["sentences"] = len(sentences(text))
     return m
 
 
 def usable(m: dict) -> bool:
-    return (m["norm_len"] >= 300 and m["nav_ratio"] <= 0.25
-            and m["short_line_ratio"] <= 0.50 and m["dup_line_ratio"] <= 0.30)
+    return m["norm_len"] >= 300 and m["nav_sentence_ratio"] <= 0.25
 
 
 def day_of(s: str | None) -> str | None:
@@ -193,10 +226,13 @@ def html_adapters(doc, html_static, html_rendered, gold_text, gold_date, page_ti
             "nav_word_hits": m["nav_word_hits"],
             "dup_line_ratio": m["dup_line_ratio"],
             "short_line_ratio": m["short_line_ratio"],
+            "nav_sentence_ratio": m["nav_sentence_ratio"],
+            "sentences": m["sentences"],
             "boilerplate_lines": m["boilerplate_lines"],
             "link_density": m.get("link_density", 0.0),
             "table_rows": m["table_rows"],
             "table_retention": (round(min(1.0, m["table_rows"] / gold_rows), 3) if gold_rows else None),
+            "numeric_tokens": m["numeric_tokens"],
             "usable": usable(m),
             "completeness": round(min(1.0, r), 4),
             "raw_ratio": round(r, 4),
@@ -250,9 +286,12 @@ def pdf_adapters(doc, data: bytes, gold_text, gold_date, page_title):
             "nav_ratio": m["nav_ratio"],
             "dup_line_ratio": m["dup_line_ratio"],
             "short_line_ratio": m["short_line_ratio"],
+            "nav_sentence_ratio": m["nav_sentence_ratio"],
+            "sentences": m["sentences"],
             "boilerplate_lines": m["boilerplate_lines"],
             "table_rows": m["table_rows"],
             "table_retention": (round(min(1.0, m["table_rows"] / gold_rows), 3) if gold_rows else None),
+            "numeric_tokens": m["numeric_tokens"],
             "has_tables": res.get("has_tables"),
             "usable": usable(m),
             "completeness": round(min(1.0, r), 4),
@@ -266,8 +305,8 @@ def pdf_adapters(doc, data: bytes, gold_text, gold_date, page_title):
             "date": day_of(res.get("date")),
             "date_source": res.get("date_source"),
             "date_ok": None if not gold_date else (day_of(res.get("date")) == gold_date),
-            "error_class": classify(row, gold_rows, doc),
         })
+        row["error_class"] = classify(row, gold_rows, doc)
         rows.append(row)
     return rows
 
@@ -311,26 +350,23 @@ def base_row(doc, adapter, gold_norm_len, gold_date, page_title, gold_rows) -> d
         "gold_include_in_accuracy": (doc.get("gold") or {}).get("include_in_accuracy"),
         "gold_date": gold_date,
         "gold_table_rows": gold_rows,
+        "gold_numeric_tokens": gold_rows and None or None,
     }
 
 
 def classify(row: dict, gold_rows: int, doc: dict) -> str:
     if row.get("error") and not row.get("norm_len"):
         return "error_output"
-    if row.get("norm_len", 0) == 0:
+    if not row.get("norm_len"):
         return "empty_output"
     if not row.get("usable"):
         if row.get("norm_len", 0) < 300:
             return "too_short"
-        if row.get("nav_ratio", 0) > 0.25:
+        if row.get("nav_sentence_ratio", 0) > 0.25:
             return "nav_dominant"
-        if row.get("dup_line_ratio", 0) > 0.30:
-            return "duplicate_dominant"
-        if row.get("short_line_ratio", 0) > 0.50:
-            return "fragment_list"
-    if row.get("overshoot_frac", 0) > 0.15:
+    if (row.get("overshoot_frac") or 0) > 0.15:
         return "overshoot_boilerplate"
-    if row.get("completeness", 0) < 0.5:
+    if (row.get("completeness") or 0) < 0.5:
         return "incomplete"
     return "ok"
 
@@ -400,10 +436,12 @@ def main() -> int:
                     "norm_len": m["norm_len"], "paragraphs": m["paragraphs"],
                     "nav_ratio": m["nav_ratio"], "dup_line_ratio": m["dup_line_ratio"],
                     "short_line_ratio": m["short_line_ratio"],
+                    "nav_sentence_ratio": m["nav_sentence_ratio"], "sentences": m["sentences"],
                     "boilerplate_lines": m["boilerplate_lines"],
                     "table_rows": m["table_rows"],
                     "table_retention": (round(min(1.0, m["table_rows"] / max(1, table_rows(gold_text))), 3)
                                         if table_rows(gold_text) else None),
+                    "numeric_tokens": m["numeric_tokens"],
                     "usable": usable(m),
                     "completeness": round(min(1.0, r), 4), "raw_ratio": round(r, 4),
                     "overshoot_frac": round(max(0.0, m["norm_len"] - len(norm(gold_text))) / max(1, m["norm_len"]), 4),
@@ -420,9 +458,13 @@ def main() -> int:
                 grow["error_class"] = classify(grow, table_rows(gold_text), doc)
             drows.append(grow)
 
+        gnum = numeric_tokens(gold_text)
         for r in drows:
             r["date_module"] = date_mod
             r["date_module_ok"] = None if not gold_date else (date_mod == gold_date)
+            r["gold_numeric_tokens"] = gnum
+            r["numeric_recovery"] = (round(min(1.0, (r.get("numeric_tokens") or 0) / gnum), 4)
+                                     if gnum else None)
         rows.extend(drows)
         docs_meta.append({
             "doc_id": doc["id"], "stratum": doc.get("stratum"), "language": doc.get("language"),
@@ -483,6 +525,7 @@ def build_summary(rows, docs_meta, manifest) -> dict:
             return {}
         incl = [r for r in rs if r.get("gold_include_in_accuracy")]
         dated = [r for r in rs if r.get("date_ok") is not None]
+        titled = sum(1 for r in rs if r.get("title_ok") is not None)
         return {
             "n": n,
             "usable_rate": round(sum(1 for r in rs if r.get("usable")) / n, 4),
@@ -493,11 +536,16 @@ def build_summary(rows, docs_meta, manifest) -> dict:
             "overshoot_gt_1_15": sum(1 for r in rs if (r.get("overshoot_frac") or 0) > 0.15),
             "median_ms": int(st.median([r.get("runtime_ms") or 0 for r in rs])),
             "mean_rss_delta_mb": round(sum(r.get("rss_delta_mb") or 0 for r in rs) / n, 2),
-            "title_acc": (round(sum(1 for r in rs if r.get("title_ok")) / n, 4)),
+            "title_acc": (round(sum(1 for r in rs if r.get("title_ok")) / max(1, titled), 4)),
+            "title_n": titled,
             "author_present_rate": round(sum(1 for r in rs if r.get("author_present")) / n, 4),
             "date_acc": (round(sum(1 for r in dated if r.get("date_ok")) / len(dated), 4) if dated else None),
             "date_n": len(dated),
             "date_module_acc": (round(sum(1 for r in dated if r.get("date_module_ok")) / len(dated), 4) if dated else None),
+            "numeric_recovery_mean": (
+                round(sum(r["numeric_recovery"] for r in rs if r.get("numeric_recovery") is not None)
+                      / max(1, sum(1 for r in rs if r.get("numeric_recovery") is not None)), 4)
+                if any(r.get("numeric_recovery") is not None for r in rs) else None),
             "table_retention_mean": (
                 round(sum(r["table_retention"] for r in rs if r.get("table_retention") is not None)
                       / max(1, sum(1 for r in rs if r.get("table_retention") is not None)), 4)
@@ -548,10 +596,11 @@ def build_summary(rows, docs_meta, manifest) -> dict:
                             for l in sorted({d["language"] for d in docs_meta})},
         },
         "metric_definitions": {
-            "usable": "norm_len>=300 and nav_ratio<=0.25 and short_line_ratio<=0.50 and dup_line_ratio<=0.30",
+            "usable": "norm_len>=300 and nav_sentence_ratio<=0.25（句子级导航词占比；行级指标仅作诊断）",
             "completeness": "min(1, norm_len/gold_norm_len)；gold_norm_len 来自 corpus/gold/<id>.txt（空白归一化）",
             "overshoot": ">1.15 倍 gold 记为样板/导航泄漏；precision_proxy = 1 - overshoot_frac",
-            "table_retention": "行内 token>=3 且数字 token 占比>=50% 的行数 / gold 同法行数",
+            "table_retention": "【仅诊断】行内 token>=3 且数字 token 占比>=50% 的行数 / gold 同法行数；因 gold 文本已做空白归一化、行结构与适配器不可比，主指标请用 numeric_recovery",
+            "numeric_recovery": "min(1, 抽取文本的数字 token 数 / gold 的数字 token 数)；数字 token 切分与换行无关，故可跨适配器比较，用来衡量表格/数值是否被保住",
             "title_acc": "适配器标题与页面 <title>（去掉站点后缀）归一化后相等或互相包含",
             "date_acc": "仅统计 gold_date 非空的文档；日粒度 UTC",
         },

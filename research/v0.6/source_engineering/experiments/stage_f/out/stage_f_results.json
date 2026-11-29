@@ -1,6 +1,6 @@
 {
   "schema": "se_v06.stage_f.scheduler_sim/1",
-  "generated_at": "2026-11-29T17:16:59+0800",
+  "generated_at": "2026-11-29T17:54:56+0800",
   "window_hours": 48.0,
   "inputs": {
     "bench_records": {
@@ -9,7 +9,7 @@
       "records_used": 141,
       "sha256": "b2119195c5ea69923c2163887b58def1e5f55a8386760a6470289f123d159bb4",
       "bytes": 863673,
-      "mtime": "2026-11-29T17:11:22+0800",
+      "mtime": "2026-11-29T17:30:47+0800",
       "note": "该文件为 probe 批次产物；本脚本读取运行时已落盘的全部行（若上游仍在追加，records_used 即本脚本实际使用的行数）。"
     },
     "population_census": {

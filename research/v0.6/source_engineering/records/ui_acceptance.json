@@ -1,0 +1,72 @@
+{
+  "base": "http://127.0.0.1:8099",
+  "source_id": "src_lmijbqacx2mao662",
+  "results": [
+    {
+      "route": "/sources/registry",
+      "name": "注册中心列表",
+      "url": "http://127.0.0.1:8099/sources/registry",
+      "rows": 27,
+      "min_rows": 5,
+      "missing_text": [],
+      "leaks": [],
+      "console_errors": [],
+      "stuck_loading": false,
+      "body_len": 5136,
+      "passed": true
+    },
+    {
+      "route": "/sources/registry/{source_id}",
+      "name": "来源详情",
+      "url": "http://127.0.0.1:8099/sources/registry/src_lmijbqacx2mao662",
+      "rows": 12,
+      "min_rows": 3,
+      "missing_text": [],
+      "leaks": [],
+      "console_errors": [],
+      "stuck_loading": false,
+      "body_len": 1525,
+      "passed": true
+    },
+    {
+      "route": "/sources/import",
+      "name": "批量导入",
+      "url": "http://127.0.0.1:8099/sources/import",
+      "rows": 3,
+      "min_rows": 1,
+      "missing_text": [],
+      "leaks": [],
+      "console_errors": [],
+      "stuck_loading": false,
+      "body_len": 991,
+      "passed": true
+    },
+    {
+      "route": "/sources/health",
+      "name": "健康总览",
+      "url": "http://127.0.0.1:8099/sources/health",
+      "rows": 66,
+      "min_rows": 3,
+      "missing_text": [],
+      "leaks": [],
+      "console_errors": [],
+      "stuck_loading": false,
+      "body_len": 3160,
+      "passed": true
+    },
+    {
+      "route": "/sources/review",
+      "name": "人工复核",
+      "url": "http://127.0.0.1:8099/sources/review",
+      "rows": 2,
+      "min_rows": 1,
+      "missing_text": [],
+      "leaks": [],
+      "console_errors": [],
+      "stuck_loading": false,
+      "body_len": 792,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

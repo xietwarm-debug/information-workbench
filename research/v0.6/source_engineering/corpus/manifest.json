@@ -40,7 +40,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "同上"
-      }
+      },
+      "gold_date": "2026-11-27",
+      "gold_date_evidence": "详情区可见 '2026/11/27 09:30'",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s1-stats-nmjj",
@@ -81,7 +84,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "国家统计局详情页；同页有 div.mobile-content 重复副本，此处只取桌面版容器，排除日期/字号按钮等 chrome"
-      }
+      },
+      "gold_date": "2026-11-16",
+      "gold_date_evidence": "详情区可见 '2026/11/16 10:00'；正文首行 '（2026年11月16日）'",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s2-xinhua-detail",
@@ -122,7 +128,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "新华网正文容器 div#detail（比 div.main-left 更紧，去掉左侧栏）"
-      }
+      },
+      "gold_date": "2026-11-29",
+      "gold_date_evidence": "页面发布时间 '2026-11-29'（URL 路径亦为 20261129）",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-nasa-dragonfly",
@@ -163,7 +172,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "NASA Science 文章主体，含 '4 min read'/作者/日期等少量 chrome"
-      }
+      },
+      "gold_date": "2026-11-24",
+      "gold_date_evidence": "正文 'Nov 24, 2026'；article:published_time 2026-11-24T10:44:38-05:00",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-nvidia-ignite",
@@ -204,7 +216,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "NVIDIA 博客正文容器"
-      }
+      },
+      "gold_date": "2026-11-19",
+      "gold_date_evidence": "正文顶部 'November 19, 2026 by Dave Salvator'；article:published_time 2026-11-19T20:00:15Z",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-openai-gpt-astra",
@@ -245,7 +260,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "OpenAI 博客正文 article，含标题与导语"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "页面无可见日期，也无 datePublished/og 日期元数据",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s4-arxiv-1706-03762",
@@ -286,7 +304,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "arXiv abs 页的 gold 只含标题/作者/摘要块；论文全文在 PDF 里，故 gold 天然较短（摘要页语义）"
-      }
+      },
+      "gold_date": "2017-06-12",
+      "gold_date_evidence": "[Submitted on 12 Jun 2017 (v1), last revised 2 Aug 2023]",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s4-arxiv-1810-04805",
@@ -327,7 +348,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "同上"
-      }
+      },
+      "gold_date": "2018-10-11",
+      "gold_date_evidence": "[Submitted on 11 Oct 2018 (v1), last revised 24 May 2019]",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s4-arxiv-2303-08774",
@@ -368,7 +392,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "同上"
-      }
+      },
+      "gold_date": "2023-03-15",
+      "gold_date_evidence": "[Submitted on 15 Mar 2023 (v1), last revised 4 Mar 2024]",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s5-stats-fai",
@@ -409,7 +436,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "正文含 4 个表格 + 说明文字"
-      }
+      },
+      "gold_date": "2026-11-16",
+      "gold_date_evidence": "详情区可见 '2026/11/16 10:00'",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s5-stats-houseprice",
@@ -450,7 +480,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "正文几乎全为表格（12 个 <table>），gold 含表格数字"
-      }
+      },
+      "gold_date": "2026-11-16",
+      "gold_date_evidence": "详情区可见 '2026/11/16 09:30'",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s6-arxiv-pdf-1706-03762",
@@ -491,7 +524,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "PDF：gold 为 PyMuPDF 全文（15 页）抽取长度，作为“上限”参考；PDF 抽取器之间是同一后端的同口径对比"
-      }
+      },
+      "gold_date": "2017-06-12",
+      "gold_date_evidence": "论文提交日（arXiv abs 页同号）；PDF 内 creationDate 为 2024-04-10（重打包时间），正文无日期",
+      "gold_date_confidence": "medium"
     },
     {
       "id": "s6-arxiv-pdf-1810-04805",
@@ -532,7 +568,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "PDF：gold 为 PyMuPDF 全文（16 页）抽取长度，作为“上限”参考；PDF 抽取器之间是同一后端的同口径对比"
-      }
+      },
+      "gold_date": "2018-10-11",
+      "gold_date_evidence": "论文提交日（arXiv abs 页同号）",
+      "gold_date_confidence": "medium"
     },
     {
       "id": "s6-eurlex-en-pdf-gdpr",
@@ -604,7 +643,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "PDF：gold 为 PyMuPDF 全文（1039 页）抽取长度，作为“上限”参考；PDF 抽取器之间是同一后端的同口径对比"
-      }
+      },
+      "gold_date": "2021-11-15",
+      "gold_date_evidence": "首页 'PUBLIC LAW 117–58—NOV. 15, 2021'",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s6-irs-f1040",
@@ -645,7 +687,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "PDF：gold 为 PyMuPDF 全文（2 页）抽取长度，作为“上限”参考；PDF 抽取器之间是同一后端的同口径对比"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "表单标注 'Form 1040 2025'，无具体发布日",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s2-cninfo-home",
@@ -686,7 +731,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "Vue SPA 门户首页（含 {{item...}} 模板占位），无正文；排除出准确率分母，仅用于 JS 实验与误报检查"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "门户首页（行情/公告入口），无单一发布时间",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s7-apple-docs-swiftui",
@@ -727,7 +775,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "静态 HTML 可见文本 0 字；gold 取渲染后 DOM 的 main。该页是框架文档目录页，正文以符号列表为主"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "技术文档页，无发布时间",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s7-apple-docs-uikit",
@@ -768,7 +819,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "同上"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "同上",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s7-eu-data-portal",
@@ -809,7 +863,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "渲染后是数据集检索结果列表，没有单一正文；无法可靠隔离，排除出准确率分母"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "数据集检索页，无发布时间",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s8-eurlex-de-pdf-gdpr",
@@ -912,7 +969,10 @@
         "confidence": "high",
         "include_in_accuracy": true,
         "notes": "新华社法文频道正文容器"
-      }
+      },
+      "gold_date": "2026-11-29",
+      "gold_date_evidence": "页面发布时间 '2026-11-29'（电头写 28 novembre，为事件日）",
+      "gold_date_confidence": "medium"
     },
     {
       "id": "s8-nhk-detail",
@@ -953,7 +1013,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "NHK 详情页用 CSS-module 哈希类名（esl7kn2s 等不稳定），故取语义 main；含标题/时间/正文"
-      }
+      },
+      "gold_date": "2026-11-29",
+      "gold_date_evidence": "正文 '2026年11月29日 16:13'；time 标签 2026-11-29T16:13:46+09:00",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s8-nhk-detail-2",
@@ -994,7 +1057,10 @@
         "confidence": "medium",
         "include_in_accuracy": true,
         "notes": "同上"
-      }
+      },
+      "gold_date": "2026-11-29",
+      "gold_date_evidence": "正文 '2026年11月29日 11:56'；time 标签同",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s1-miit-sjdt-list",
@@ -1035,7 +1101,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：工信部列表页，静态 93 字导航"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s1-stats-zxfb-list",
@@ -1076,7 +1145,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：统计局发布列表页"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s2-xinhua-home",
@@ -1117,7 +1189,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：新华网首页（导航 + 频道目录）"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "门户首页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-deepmind-blog-list",
@@ -1158,7 +1233,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：DeepMind 博客列表页"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-nasa-releases-list",
@@ -1199,7 +1277,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：NASA 新闻稿列表页"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-nvidia-blog-list",
@@ -1240,7 +1321,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：NVIDIA 博客列表页"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s3-openai-list",
@@ -1281,7 +1365,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：OpenAI 新闻列表页（卡片式，静态 636 字）"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s8-de-list",
@@ -1322,7 +1409,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：德国联邦政府 Aktuelles 列表页（含 cookie 提示）"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s8-fr-list",
@@ -1364,7 +1454,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：gouvernement.fr 返回 HTTP 403，响应体是二进制/乱码"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "403 错误页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s8-fr-xinhua-list",
@@ -1405,7 +1498,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：新华社法文频道列表页"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s8-nhk-news-list",
@@ -1446,7 +1542,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：NHK 新闻列表页"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s9-gov-404",
@@ -1518,7 +1617,10 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：政策列表页，正文由 JS/AJAX 注入，静态仅 62 字导航"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "列表页",
+      "gold_date_confidence": "high"
     },
     {
       "id": "s9-stats-404",
@@ -1559,8 +1661,57 @@
         "confidence": "low",
         "include_in_accuracy": false,
         "notes": "反例：nginx 404 页（26 字）"
-      }
+      },
+      "gold_date": null,
+      "gold_date_evidence": "404 页",
+      "gold_date_confidence": "high"
     }
   ],
-  "doc_count": 35
+  "doc_count": 35,
+  "corpus_meta": {
+    "docs_with_bytes": 35,
+    "formats": {
+      "html": 31,
+      "pdf": 4
+    },
+    "languages": {
+      "de": 1,
+      "en": 17,
+      "fr": 3,
+      "ja": 3,
+      "zh": 11
+    },
+    "strata": {
+      "S1": 2,
+      "S2": 1,
+      "S3": 3,
+      "S4": 3,
+      "S5": 2,
+      "S6": 4,
+      "S7": 4,
+      "S8": 3,
+      "S9": 13
+    },
+    "total_bytes": 13349911,
+    "gold_excluded_from_accuracy": [
+      "s2-cninfo-home",
+      "s7-eu-data-portal",
+      "s1-miit-sjdt-list",
+      "s1-stats-zxfb-list",
+      "s2-xinhua-home",
+      "s3-deepmind-blog-list",
+      "s3-nasa-releases-list",
+      "s3-nvidia-blog-list",
+      "s3-openai-list",
+      "s8-de-list",
+      "s8-fr-list",
+      "s8-fr-xinhua-list",
+      "s8-nhk-news-list",
+      "s9-gov-zuixin-list",
+      "s9-stats-404"
+    ],
+    "report": "_notes/stage_d_extraction_report.md",
+    "results": "records/stage_d_extraction_results.jsonl",
+    "corpus_build_requests": "records/stage_d_fetch_accounting.json"
+  }
 }

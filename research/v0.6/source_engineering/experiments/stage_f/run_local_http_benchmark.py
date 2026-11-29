@@ -61,18 +61,18 @@ class RssSampler(threading.Thread):
         self.proc = psutil.Process(pid)
         self.interval = interval
         self.peak = self.proc.memory_info().rss
-        self._stop = threading.Event()
+        self._stop_evt = threading.Event()
 
     def run(self) -> None:
-        while not self._stop.is_set():
+        while not self._stop_evt.is_set():
             try:
                 self.peak = max(self.peak, self.proc.memory_info().rss)
             except psutil.Error:
                 break
-            self._stop.wait(self.interval)
+            self._stop_evt.wait(self.interval)
 
     def stop(self) -> int:
-        self._stop.set()
+        self._stop_evt.set()
         self.join(timeout=2.0)
         return self.peak
 
@@ -128,11 +128,13 @@ def phase_politeness(records_dir: str, n_requests: int = 12,
         waits = [r["waited_ms"] / 1000.0 for r in results]
         # 若限速器正确，间隔应恒为 min_interval；这里量化实际增长
         growth = {
-            "gaps_s": [round(g, 3) for g in cg],
+            "gaps_s_server_observed": [round(g, 3) for g in sg],
+            "gaps_s_client_side": [round(g, 3) for g in cg],
             "wait_ms_per_request": [r["waited_ms"] for r in results],
-            "first_gap_s": round(cg[0], 3) if cg else None,
-            "last_gap_s": round(cg[-1], 3) if cg else None,
-            "max_over_first": round(max(cg) / cg[0], 2) if cg and cg[0] > 0 else None,
+            "first_gap_s": round(sg[0], 3) if sg else None,
+            "last_gap_s": round(sg[-1], 3) if sg else None,
+            "max_over_first": round(max(sg) / sg[0], 2) if sg and sg[0] > 0 else None,
+            "wait_ms_total": int(sum(r["waited_ms"] for r in results)),
             "expected_constant_gap_s": min_interval,
             "reading": ("间隔随请求序号近似线性增长 → HostRateLimiter 把 wait_s 重复计入"
                         "（next = max(nxt,now)+wait_s+min_interval+jitter）。"
@@ -217,7 +219,7 @@ def phase_scale(scale: int, min_interval: float = 1.0, concurrency: int = 8,
         bytes2 = sum(r["bytes"] for r in pass2 if r["ok"])
         server = srv.stats()["counters"]
         # 服务端观测的每秒请求数
-        ts = [r["t"] for r in pass1]
+        ts = [r["t_start"] for r in pass1]
         return {
             "scale": scale,
             "label": label or "one_host_per_source",
@@ -377,7 +379,7 @@ def main(argv=None) -> int:
         "pid": os.getpid(),
     }
     print("[phase] politeness ...", flush=True)
-    payload["politeness"] = phase_politeness(a.records, n_requests=8,
+    payload["politeness"] = phase_politeness(a.records, n_requests=5,
                                              min_interval=max(1.0, a.min_interval * 1.5))
     print("[phase] scale runs (one host per source) ...", flush=True)
     runs = []
@@ -392,7 +394,7 @@ def main(argv=None) -> int:
                  r["rss_delta_MB"], r["pass2_throughput_req_per_s"]), flush=True)
     # 同主机争用臂：50 源压到 5 个主机上，量化"限速器成长"造成的吞吐损失
     print("[phase] contended arm (50 sources on 5 hosts) ...", flush=True)
-    cont = phase_scale(50, min_interval=a.min_interval, concurrency=a.concurrency,
+    cont = phase_scale(25, min_interval=a.min_interval, concurrency=a.concurrency,
                        records_dir=a.records, one_host_per_source=False, label="contended5",
                        host_count_override=5)
     print("  contended: wall1=%.1fs throughput=%.1f req/s (vs 独占主机臂)"

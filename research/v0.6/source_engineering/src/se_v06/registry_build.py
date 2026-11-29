@@ -492,6 +492,7 @@ def build(candidates_path: str | Path, records_path: str | Path) -> dict:
             "channel_id": channel_id,
             "source_group_id": source_group_id,
             "independence_key": organization_id if role == "primary" else source_group_id,
+            "publisher_role": role,
             "group_reason": group_reason,
             "display_name": c["display_name"],
             "organization_name": org_name,
@@ -596,7 +597,7 @@ def to_csv(registry: dict, path: str | Path) -> None:
     import csv
 
     cols = ["source_id", "organization_id", "publisher_id", "channel_id", "source_group_id",
-            "independence_key", "group_reason", "display_name", "organization_name",
+            "independence_key", "publisher_role", "group_reason", "display_name", "organization_name",
             "publisher_name", "country", "languages", "domain_category", "endpoint",
             "endpoint_kind", "observed_format", "access_mode", "status",
             "probe_http_status", "probe_sample_obtained", "probe_sample_parsed",
@@ -610,7 +611,8 @@ def to_csv(registry: dict, path: str | Path) -> None:
             q = s.get("quality") or {}
             w.writerow([
                 s["source_id"], s["organization_id"], s["publisher_id"], s.get("channel_id", ""),
-                s.get("source_group_id", ""), s.get("independence_key", ""), s.get("group_reason", ""),
+                s.get("source_group_id", ""), s.get("independence_key", ""),
+                s.get("publisher_role", ""), s.get("group_reason", ""),
                 s["display_name"], s["organization_name"], s["publisher_name"], s["country"],
                 ";".join(s.get("languages") or []), s["domain_category"], s["endpoint"],
                 s["endpoint_kind"], s.get("observed_format", ""), s.get("access_mode", ""),

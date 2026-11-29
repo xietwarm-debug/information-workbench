@@ -1,0 +1,111 @@
+[
+  {
+    "doc_id": "s3-openai-list",
+    "stratum": "S9",
+    "adapter": "trafilatura",
+    "url": "https://openai.com/news/",
+    "gold_chars": 2295,
+    "extracted_chars": 665,
+    "extra": {
+      "title": "OpenAI News",
+      "usable_self": true
+    },
+    "head_600": "--- ⏎ title: OpenAI News ⏎ url: https://openai.com/news/ ⏎ hostname: openai.com ⏎ description: Stay up to speed on the rapid advancement of AI technology and the benefits it offers to humanity. ⏎ sitename: OpenAI ⏎ date: \"2026-11-24\" ⏎ fingerprint: cc402d95d4e8cdfa ⏎ language: en ⏎ image: https://images.ctfassets.net/kftzwdyauwt9/6iFRMxhUWyxFR6zpThf2Am/1f826b5095ca8854064989ecec465049/SEO_Banner_2400x1350_04.png?w=1600&h=900&fit=fill ⏎ pagetype: website ⏎ filedate: \"2026-11-29\" ⏎ --- ⏎ ScienceNov 24, 2026 ⏎ ScienceNov 24, 2026 ⏎ SecurityNov 23, 2026 ⏎ ResearchNov 22, 2026 ⏎ ResearchNov 20, 2026 ⏎ EngineeringNov 19, 2026 ⏎ Intellig",
+    "tail_300": "5049/SEO_Banner_2400x1350_04.png?w=1600&h=900&fit=fill ⏎ pagetype: website ⏎ filedate: \"2026-11-29\" ⏎ --- ⏎ ScienceNov 24, 2026 ⏎ ScienceNov 24, 2026 ⏎ SecurityNov 23, 2026 ⏎ ResearchNov 22, 2026 ⏎ ResearchNov 20, 2026 ⏎ EngineeringNov 19, 2026 ⏎ Intelligence AgeNov 18, 2026 ⏎ ResearchNov 18, 2026 ⏎ EngineeringNov 18, 2026"
+  },
+  {
+    "doc_id": "s8-de-list",
+    "stratum": "S9",
+    "adapter": "production_layered",
+    "url": "https://www.bundesregierung.de/breg-de/aktuelles",
+    "gold_chars": 5512,
+    "extracted_chars": 678,
+    "extra": {
+      "status": "ok",
+      "method": "trafilatura",
+      "note": "trafilatura 网页提取"
+    },
+    "head_600": "Wir nutzen auf unserer Internetseite das Open-Source-Software-Tool Matomo. Mit Matomo werden keine Daten an Server übermittelt, die außerhalb der Kontrolle des Bundespresseamts liegen. ⏎  ⏎ Das Tool verwendet Cookies. Mit diesen Cookies können wir Besuche zählen. Diese Textdateien werden auf Ihrem Computer gespeichert und machen es dem Bundespresseamt möglich, die Nutzung seiner Webseite zu analysieren. Ihre IP-Adresse ist für uns eine anonyme Kennung; wir haben keine technische Möglichkeit, Sie damit als angemeldeten Nutzer zu identifizieren. Sie bleiben als Nutzer anonym. ⏎  ⏎ Wenn Sie mit der Auswe",
+    "tail_300": "Webseite zu analysieren. Ihre IP-Adresse ist für uns eine anonyme Kennung; wir haben keine technische Möglichkeit, Sie damit als angemeldeten Nutzer zu identifizieren. Sie bleiben als Nutzer anonym. ⏎  ⏎ Wenn Sie mit der Auswertung Ihrer Daten einverstanden sind, dann aktivieren Sie bitte diesen Cookie."
+  },
+  {
+    "doc_id": "s1-stats-lirun",
+    "stratum": "S1",
+    "adapter": "readability",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html",
+    "gold_chars": 5880,
+    "extracted_chars": 6230,
+    "extra": {
+      "title": "2026年1-10月份全国规模以上工业企业利润增长16.0%"
+    },
+    "head_600": "1—10月份，全国规模以上工业企业实现利润总额67373.6亿元，同比增长16.0%（按可比口径计算，详见附注二）。 　　1—10月份，规模以上工业企业中，国有控股企业实现利润总额21080.3亿元，同比增长13.0%；股份制企业实现利润总额52426.6亿元，增长21.4%；外商及港澳台投资企业实现利润总额14678.7亿元，增长0.2%；私营企业实现利润总额17589.3亿元，增长11.4%。 　　1—10月份，采矿业实现利润总额9936.1亿元，同比增长38.8%；制造业实现利润总额51137.5亿元，增长17.5%；电力、热力、燃气及水生产和供应业实现利润总额6299.9亿元，下降14.8%。 　　1—10月份，主要行业利润情况如下：计算机、通信和其他电子设备制造业利润同比增长1.0倍，有色金属冶炼和压延加工业增长71.7%，煤炭开采和洗选业增长61.4%，化学原料和化学制品制造业增长50.3%，石油和天然气开采业增长22.8%，纺织业增长5.4%，通用设备制造业增长2.9%，石油、煤炭及其他燃料加工业由亏转盈，专用设备制造业下降2.9%，电气机械和器材制造业下降8.0%，黑色金属冶炼和压延加工业下降14.2%，电力、热力生产和供应业下降18.4%，农副食品加工业下降19.5%，汽车制造业下降26.0%，非金属矿物制品业下降46.7%。 　　1—10月份，规模以上工业企业实",
+    "tail_300": "定期对规模以上工业企业调查范围进行调整。每年有部分企业达到规模标准纳入调查范围，也有部分企业因规模变小而退出调查范围，还有新建投产企业、破产、注（吊）销企业等变化。（二）加强统计执法，对统计执法检查中发现的不符合规模以上工业统计要求的企业进行了清理，对相关基数依规进行了修正。（三）加强数据质量管理，剔除跨地区、跨行业重复统计数据。 　　三、统计范围 　　规模以上工业企业，即年主营业务收入为2000万元及以上的工业法人单位。 　　四、调查方法 　　规模以上工业企业财务状况报表按月进行全面调查（1月份数据免报）。 　　五、行业分类标准 　　执行国民经济行业分类标准（GB/T 4754-2017）。"
+  },
+  {
+    "doc_id": "s1-stats-nmjj",
+    "stratum": "S1",
+    "adapter": "bs4_heuristic",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html",
+    "gold_chars": 6484,
+    "extracted_chars": 16341,
+    "extra": {
+      "title": "10月份国民经济运行总体平稳、向新向优 - 国家统计局"
+    },
+    "head_600": "2026/11/16 10:00 ⏎  ⏎ Aa ⏎ 分享到： ⏎  ⏎ （ 2026 年 11 月 16 日） ⏎ 国家统计局 ⏎  ⏎ 10 月份，在以习近平同志为核心的党中央坚强领导下，各地区各部门认真贯彻落实党中央和国务院决策部署，坚持稳中求进工作总基调，强化存量政策和增量政策协同，扎实推进高质量发展，生产供给平稳增长，市场销售规模扩大，对外贸易快速增长，就业物价总体稳定，新质生产力茁壮成长，国民经济运行延续总体平稳、向新向优发展态势。 ⏎  ⏎ 一、工业生产较快增长，装备制造业和高技术制造业支撑明显 ⏎  ⏎ 10 月份，全国规模以上工业增加值同比增长 4.8% ，环比增长 0.21% 。分三大门类看，采矿业增加值同比增长 0.7% ，制造业增长 5.4% ，电力、热力、燃气及水生产和供应业增长 4.4% 。装备制造业增加值同比增长 10.6% ，高技术制造业增加值增长 17.6% ，分别快于全部规模以上工业增加值 5.8 和 12.8 个百分点。分经济类型看，国有控股企业增加值同比增长 2.1% ；股份制企业增长 5.2% ，外商及港澳台投资企业增长 3.0% ；私营企业增长 3.2% 。分产品看， 3D 打印设备、锂离子电池、工业机器人产品产量同比分别增长 85.9% 、 30.0% 、 26.0% 。 1 — 10 月份，全国规模以上工业增加值同比增长 5.3% 。 10 月份，制造业采购经理指数为 49.3% ",
+    "tail_300": ".0 ⏎ 注： 1. 规模以上工业增加值及其分类项目增长速度按可比价计算；其他指标除特殊说明外，增长速度均按现价计算。 2. 进出口数据来源于海关总署。 3. 失业率累计数据为各月平均值。 4. 此表中部分数据因四舍五入，存在总计与分项合计不等的情况。 5. 更加详细数据信息，请见国家统计局官方网站。 ⏎ 注： ⏎ 1. 规模以上工业增加值及其分类项目增长速度按可比价计算；其他指标除特殊说明外，增长速度均按现价计算。 ⏎ 2. 进出口数据来源于海关总署。 ⏎ 3. 失业率累计数据为各月平均值。 ⏎ 4. 此表中部分数据因四舍五入，存在总计与分项合计不等的情况。 ⏎ 5. 更加详细数据信息，请见国家统计局官方网站。 ⏎  ⏎ 附图"
+  },
+  {
+    "doc_id": "s4-arxiv-1706-03762",
+    "stratum": "S4",
+    "adapter": "trafilatura",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "gold_chars": 1794,
+    "extracted_chars": 4670,
+    "extra": {
+      "title": "Attention Is All You Need",
+      "usable_self": true
+    },
+    "head_600": "--- ⏎ title: Attention Is All You Need ⏎ author: Ashish Vaswani; Noam Shazeer; Niki Parmar; Jakob Uszkoreit; Llion Jones; Aidan N Gomez; Lukasz Kaiser; Illia Polosukhin ⏎ url: https://arxiv.org/abs/1706.03762v7 ⏎ hostname: arxiv.org ⏎ description: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurr",
+    "tail_300": " work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. ⏎ Have an idea for a project that will add value for arXiv's community? Learn more about arXivLabs."
+  },
+  {
+    "doc_id": "s7-apple-docs-swiftui",
+    "stratum": "S7",
+    "adapter": "trafilatura",
+    "url": "https://developer.apple.com/documentation/swiftui",
+    "gold_chars": 7016,
+    "extracted_chars": 589,
+    "extra": {
+      "title": "SwiftUI",
+      "usable_self": true
+    },
+    "head_600": "--- ⏎ title: SwiftUI ⏎ url: https://developer.apple.com/documentation/swiftui ⏎ hostname: apple.com ⏎ description: Declare the user interface and behavior for your app on every platform. ⏎ sitename: Apple Developer Documentation ⏎ fingerprint: \"3f885f5a94879bab\" ⏎ language: en ⏎ image: https://developer.apple.com/tutorials/developer-og.jpg ⏎ pagetype: website ⏎ filedate: \"2026-11-29\" ⏎ --- ⏎ This page requires JavaScript. ⏎ Please turn on JavaScript in your browser and refresh the page to view its content. ⏎ Automated tools and assistive tools: ⏎ A Markdown version of the page content is available: View Markdown",
+    "tail_300": ""
+  },
+  {
+    "doc_id": "s5-stats-houseprice",
+    "stratum": "S5",
+    "adapter": "selector_oracle",
+    "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html",
+    "gold_chars": 11193,
+    "extracted_chars": 11445,
+    "extra": {
+      "title": null
+    },
+    "head_600": "表 ⏎ 1 ⏎ ： ⏎ 2026 ⏎ 年 ⏎ 10 ⏎ 月 ⏎ 70 ⏎ 个大中城市新建商品住宅销售价格指数 ⏎ 城市 ⏎ 环比 ⏎ 同比 ⏎ 1-10 ⏎ 月平均 ⏎ 城市 ⏎ 环比 ⏎ 同比 ⏎ 1-10 ⏎ 月平均 ⏎ 上月 ⏎ =100 ⏎ 上年同月 ⏎ =100 ⏎ 上年同期 ⏎ =100 ⏎ 上月 ⏎ =100 ⏎ 上年同月 ⏎ =100 ⏎ 上年同期 ⏎ =100 ⏎ 北　　京 ⏎ 99.9 ⏎ 97.4 ⏎ 97.7 ⏎ 唐　　山 ⏎ 99.7 ⏎ 94.7 ⏎ 94.0 ⏎ 天　　津 ⏎ 99.7 ⏎ 96.8 ⏎ 95.7 ⏎ 秦 皇 岛 ⏎ 99.8 ⏎ 94.8 ⏎ 94.8 ⏎ 石 家 庄 ⏎ 100.0 ⏎ 96.7 ⏎ 95.7 ⏎ 包　　头 ⏎ 99.9 ⏎ 94.5 ⏎ 93.0 ⏎ 太　　原 ⏎ 100.1 ⏎ 99.0 ⏎ 98.3 ⏎ 丹　　东 ⏎ 99.8 ⏎ 97.5 ⏎ 97.6 ⏎ 呼和浩特 ⏎ 99.7 ⏎ 96.2 ⏎ 96.1 ⏎ 锦　　州 ⏎ 100.0 ⏎ 98.0 ⏎ 97.2 ⏎ 沈　　阳 ⏎ 100.2 ⏎ 100.5 ⏎ 100.0 ⏎ 吉　　林 ⏎ 100.1 ⏎ 99.2 ⏎ 98.3 ⏎ 大　　连 ⏎ 100.3 ⏎ 101.3 ⏎ 99.8 ⏎ 牡 丹 江 ⏎ 100.1 ⏎ 98.4 ⏎ 98.2 ⏎ 长　　春 ⏎ 99.5 ⏎ 99.0 ⏎ 98.5 ⏎ 无　　锡 ⏎ 99.6 ⏎ 97.7 ⏎ 96.1 ⏎ 哈 尔 滨 ⏎ 99.7 ⏎ 97.4 ⏎ 97.4 ⏎ 徐　　州 ⏎ 100.1 ⏎ 98.7 ⏎ 96.0 ⏎ 上　　海 ⏎ 100.2 ⏎ 102.7 ⏎ 103.4 ⏎ 扬　　州 ⏎ 99.5 ⏎ 96.9 ⏎ 95.5 ⏎ 南　　京 ⏎ 100.5 ⏎ 100.7 ⏎ 97.6 ⏎ 温　　州 ⏎ 100.0 ⏎ 97.2 ⏎ 96.1 ⏎ 杭　　州 ⏎ 100",
+    "tail_300": "品住宅销售价格调查为全面调查，基础数据采用当地房地产管理部门的网签数据；二手住宅销售价格调查为重点调查和典型调查相结合，基础数据来源于房地产经纪机构或房屋居住服务平台等相关企业上报和调查员实地采价。 ⏎ 3. ⏎ 价格指数的计算方法详见《房地产价格统计报表制度》。 ⏎ 4. ⏎ 如某城市当月无成交，则视为价格水平总体无变动。 ⏎ 5. ⏎ 按照统计制度规定， ⏎ 2026 ⏎ 年 ⏎ 1 ⏎ 月起， ⏎ 70 ⏎ 个大中城市房地产价格统计调查开始使用 ⏎ 2025 ⏎ 年作为新一轮对比基期，各城市基本分类权数有所调整，以更好反映住宅销售结构变动。经测算，本次基期轮换对 ⏎ 70 ⏎ 个大中城市商品住宅销售价格各月同比指数影响平均在 ⏎ 0.03 ⏎ 个百分点以内。"
+  },
+  {
+    "doc_id": "s2-xinhua-home",
+    "stratum": "S9",
+    "adapter": "bs4_heuristic",
+    "url": "https://www.news.cn/",
+    "gold_chars": 6679,
+    "extracted_chars": 454,
+    "extra": {
+      "title": "新华网_让新闻离你更近"
+    },
+    "head_600": "新华社主办 版权所有：新华网股份有限公司 Copyright © 2000 - XINHUANET.com All Rights Reserved. ⏎ 本站所刊登的新华社及新华网各种新闻﹑信息和各种专题专栏资料，均为新华网版权所有，未经协议授权禁止下载使用。 ⏎ 关于新华社 公司官网 联系我们 我要链接 版权声明 法律顾问 商务合作 技术服务中心 新华云 | 违法和不良信息举报电话：（010）63070940 ⏎ 互联网新闻信息许可证10120170002 增值电信业务经营许可证B1-20243258 广播电视节目制作经营许可证（京）字第01567号 信息网络传播视听节目许可证0103020 网络文化经营许可证京网文【2023】4677-132号 网络出版服务许可证（京）字第133号 京ICP证010042号-2 药品医疗器械网络信息服务备案 ⏎               （京）网药械信息备字（2025）第00202号 京公网安备：11010602203185号 中国互联网视听节目服务自律公约 可信网站认证",
+    "tail_300": ""
+  }
+]

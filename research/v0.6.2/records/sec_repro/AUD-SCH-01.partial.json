@@ -1,0 +1,106 @@
+{
+  "schema": "iw.v062.sec_repro/1",
+  "before": {
+    "budget_1_two_redirects": {
+      "client_accepts_budget_kwarg": false,
+      "configured_budget": 1,
+      "real_requests_sent": 3,
+      "daily_used": 0,
+      "per_source_budget_used": 0,
+      "stats": {
+        "requests": 3,
+        "bytes": 41,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0
+      },
+      "redirect_chain": 2,
+      "ok": true,
+      "reason_code": null,
+      "error_type": null
+    },
+    "daily_per_attempt": {
+      "real_requests": 3,
+      "daily_used": 1,
+      "stats": {
+        "requests": 3,
+        "bytes": 41,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0
+      }
+    },
+    "cancel_check": {
+      "client_accepts_cancel_check": false,
+      "cancel_calls": 0,
+      "real_requests_sent": 3,
+      "reason_code": null,
+      "error_type": null,
+      "stats": {
+        "requests": 3,
+        "bytes": 41,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0
+      }
+    },
+    "severity_claim": "daily.take(1) 在 get 循环外：一次 get 内 3 次真实请求只扣 1；RequestBudget 未按 attempt 扣减；无 cancel_check 钩子"
+  },
+  "git_head": "dcca5bb199285b6d7fec6d793336ccec75effb9a",
+  "labels_recorded": [
+    "after",
+    "before"
+  ],
+  "after": {
+    "budget_1_two_redirects": {
+      "client_accepts_budget_kwarg": true,
+      "configured_budget": 1,
+      "real_requests_sent": 1,
+      "daily_used": 1,
+      "per_source_budget_used": 1,
+      "stats": {
+        "requests": 1,
+        "bytes": 0,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0,
+        "attempts": 1,
+        "budget_denied": 1
+      },
+      "redirect_chain": 1,
+      "ok": false,
+      "reason_code": "REQUEST_BUDGET",
+      "error_type": "REQUEST_BUDGET"
+    },
+    "daily_per_attempt": {
+      "real_requests": 3,
+      "daily_used": 3,
+      "stats": {
+        "requests": 3,
+        "bytes": 41,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0,
+        "attempts": 3,
+        "budget_denied": 0
+      }
+    },
+    "cancel_check": {
+      "client_accepts_cancel_check": true,
+      "cancel_calls": 2,
+      "real_requests_sent": 1,
+      "reason_code": "CANCELLED",
+      "error_type": "CANCELLED",
+      "stats": {
+        "requests": 1,
+        "bytes": 0,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0,
+        "attempts": 1,
+        "budget_denied": 0
+      }
+    },
+    "severity_claim": "daily.take(1) 在 get 循环外：一次 get 内 3 次真实请求只扣 1；RequestBudget 未按 attempt 扣减；无 cancel_check 钩子"
+  }
+}

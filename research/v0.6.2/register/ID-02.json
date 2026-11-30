@@ -1,0 +1,74 @@
+{
+  "defect_id": "ID-02",
+  "phase": "C",
+  "original_severity": "P2",
+  "title": "生产与研究 organization_id_for 语义漂移",
+  "audit_locator": {
+    "file": "backend/app/registry/identity.py",
+    "line": 177
+  },
+  "original_evidence": {
+    "trigger": "对不同 GitHub/gov.uk/Zenodo/arXiv 机构与中英文同机构分别调用两端函数",
+    "reproduction_steps": [
+      "python research/v0.6.2/scripts/identity_repro.py",
+      "脚本从 git 基线 e7a4ead 取出两端原始实现（不是用新实现冒充旧实现），跑同一组 10 个对抗用例并逐项比较"
+    ],
+    "actual_result": "基线 10 个用例里 5 个两端不同键（GitHub 租户、gov.uk 部门、Zenodo 租户、arXiv 作者、中英文同机构）；7 个用例结果与预期语义不符（生产把不同机构按平台域合并、把同机构中英写法拆开）",
+    "expected_result": "同一确定身份输入两端同键；平台只是托管位置，不是机构",
+    "raw_evidence": [
+      "research/v0.6.2/records/identity_repro/before.json",
+      "research/v0.6.2/records/identity_repro/after.json"
+    ],
+    "impact_scope": "生产与研究 organization_id_for 语义漂移",
+    "uncertainties": "审计未发现生产 organization_id_for 的实际业务调用点，故原评级 P2 未变；本次修复的是架构缺口（唯一规则 + 逐项对拍）"
+  },
+  "audit_claimed_root_cause": "生产仍按域名，研究已改平台名单+name slug",
+  "audit_recommended_fix": "共享版本化身份规则及人工 alias，建立平台/多域/多语言回归集",
+  "acceptance_criteria": "两端逐项对拍通过且错误合并、错误拆分均有独立断言",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "research/v0.6.2/records/identity_repro/before.json（ID-02：parity 失败 5/10，语义错误 7/10）",
+    "research/v0.6.2/records/identity_repro/after.json（ID-02：parity 失败 0/10，语义错误 0/10）"
+  ],
+  "root_cause": "机构身份规则三处硬编码且互不一致：生产 backend/app/registry/identity.py::organization_id_for 只按 registrable domain 定键（平台域即机构）；研究 research/v0.6/source_engineering/src/se_v06/registry.py 已改为'平台名单 + 名称 slug'，但平台名单与法律后缀写在代码里；research/v0.6.1/fixes/fix_org_identity.py 又复用另一份。没有共享的规则文件，也没有逐项对拍测试，所以漂移不可见。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "config/source_identity.rules.v1.json（新增：platform_domains / legal_form_suffixes / name_aliases / organizations / review —— 唯一真源，带 version 字段）",
+    "backend/app/identity_service/rules.py（新增：唯一规则加载器与归一化原语；生产与研究都从这里取）",
+    "backend/app/identity_service/resolver.py（新增：resolve_organization —— 绑定→域名→名称→平台名称 slug→新域名，附 rule/status/uncertain）",
+    "backend/app/registry/identity.py（organization_id_for/publisher_id_for 转调唯一实现；MULTI_SUFFIXES 等原语改为转调 rules；不再自带平台域名清单）",
+    "research/v0.6/source_engineering/src/se_v06/registry.py（PLATFORM_DOMAINS/LEGAL_FORM_SUFFIXES/organization_slug/organization_id_for 改为按文件路径加载同一引擎，删除硬编码平台域名清单）",
+    "backend/tests/test_v062_identity.py（新增：逐项对拍 + 错误合并/错误拆分断言）",
+    "research/v0.6/source_engineering/tests/test_v062_identity_parity.py（新增：研究侧单独运行也证明读同一规则文件）",
+    "research/v0.6.2/scripts/build_identity_rules.py（新增：规则文件生成器，可复算）"
+  ],
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "**不需要 alembic revision**：本项只改代码与规则文件（organization_id 的值由 ID-01 的数据迁移负责，两者共用同一解析服务）。规则文件升级路径：改 config/source_identity.rules.v1.json → 提升 version/dev version → 重跑 identity_migration.py --apply 与 rebuild_delivery.py → 跑两端对拍测试。研究侧按文件路径加载 backend/app/identity_service（只用标准库，不需要 SQLAlchemy），因此没有第二份算法副本。"
+  },
+  "regression_tests": [
+    "backend/tests/test_v062_identity.py::test_production_and_research_agree_item_by_item（10 个对抗用例逐项对拍）",
+    "backend/tests/test_v062_identity.py::test_production_and_research_agree_on_whole_delivery（390 条交付记录逐条对拍）",
+    "backend/tests/test_v062_identity.py::test_wrong_merge_and_wrong_split_are_both_ruled_out（参数化 10 例，错误合并与错误拆分各有独立断言）",
+    "backend/tests/test_v062_identity.py::test_platform_domain_is_never_the_organization_key",
+    "backend/tests/test_v062_identity.py::test_undecidable_multi_domain_is_flagged_not_merged",
+    "backend/tests/test_v062_identity.py::test_rules_file_is_versioned_and_shared_by_both_ends",
+    "research/.../tests/test_v062_identity_parity.py::test_platform_domains_come_from_the_rules_file",
+    "research/.../tests/test_v062_identity_parity.py::test_declared_language_alias_merges_and_undeclared_does_not",
+    "research/.../tests/test_v062_identity_parity.py::test_world_bank_boundary_is_preserved"
+  ],
+  "test_results": {
+    "backend_test_v062_identity": "30 passed（其中 ID-02 相关 14 项）",
+    "research_tests": "64 passed（基线 50 + 新增 14）",
+    "parity_measure": "10/10 用例两端同键；390/390 交付记录两端同键",
+    "semantic_measure": "错误合并 0、错误拆分 0（GitHub/gov.uk/Zenodo/arXiv 租户分开；中英显式 alias 合并；未声明中英对不合并；World Bank 与 World Bank Group 边界保留）",
+    "backend_full_suite": "545 passed / 5 failed / 1 skipped（当次全量；失败项归属见 research/v0.6.2/records/identity_repro/test_attribution.json）"
+  },
+  "commit_sha": null,
+  "rollback_method": "代码回滚：git revert 本次提交即可（规则文件是新增文件，删除后 identity.py/se_v06 会因找不到引擎而显式报错，不会静默退化成旧的域名规则）。数据层面无迁移（见 migration.notes）。",
+  "remaining_risks": "① '同机构多域名'仍需显式 alias 才能合并（acme.com vs acme.org 会拆成两个机构并标 needs_review）——这是有意的保守取舍；② 中英别名只覆盖显式声明项（国家统计局/世界银行/IMF），其余中英对照不自动合并；③ 两参旧接口 organization_id_for(legal_name, homepage) 看不到 publisher_name，多品牌机构行（Zenodo/CERN、Cell Press/Elsevier）要传第三个参数才会落到发布主体机构，已用测试固定该行为；④ 研究侧按相对路径加载引擎，若把 se_v06 单独拷出仓库会显式报错（设计如此，避免静默使用旧规则）。",
+  "resolution_status": "FIXED",
+  "verified_by": null,
+  "verified_at": null
+}

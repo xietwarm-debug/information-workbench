@@ -1,0 +1,331 @@
+{
+  "generated_at": "2026-11-30T03:30:03.196661+00:00",
+  "corpus": {
+    "samples": 13,
+    "frozen_bytes": 2621460,
+    "note": "回放零网络：所有指标来自冻结字节 + 临时库"
+  },
+  "metrics": {
+    "条目获取率": 1.0,
+    "完整正文获取率": 0.117,
+    "摘要获取率": 0.816,
+    "结构化数据获取率": 1.0,
+    "有效证据材料比例": 0.074,
+    "请求消耗_冻结构建": 13,
+    "请求消耗_回放": 0,
+    "请求消耗_台账合计": 66,
+    "重复请求率": 0.288,
+    "补全成功率_回放": 0.5
+  },
+  "counts": {
+    "materials": 282,
+    "fulltext": 33,
+    "summary_only": 197,
+    "metadata_only": 52,
+    "partial": 0,
+    "valid_evidence": 21,
+    "queue": {
+      "total": 249,
+      "by_state": {
+        "PENDING": 249
+      },
+      "due": 249,
+      "done": 0,
+      "dead": 0
+    }
+  },
+  "per_sample": [
+    {
+      "slug": "arxiv_cs_ai_atom",
+      "kind": "atom",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=10",
+      "tail_anchor": "Overall, exploiting causal support and representational geom",
+      "min_entries": 8,
+      "min_paragraphs_longest": 0,
+      "entries": 10,
+      "ok": true,
+      "reported_text_chars": 1902,
+      "forwarded_summary": 10,
+      "forwarded_content_html": 10,
+      "item_quality": {
+        "with_link": 10,
+        "with_date": 10,
+        "with_content_gt_300": 10,
+        "with_body_text": 10,
+        "forwarded_summary": 10,
+        "forwarded_content_html": 10,
+        "total_sampled": 10
+      }
+    },
+    {
+      "slug": "carbonbrief_rss",
+      "kind": "rss",
+      "url": "https://www.carbonbrief.org/feed/",
+      "tail_anchor": "Agenda adopted! Moments ago in Antalya, Turkey, COP31 presid",
+      "min_entries": 9,
+      "min_paragraphs_longest": 1,
+      "entries": 12,
+      "ok": true,
+      "reported_text_chars": 147074,
+      "forwarded_summary": 12,
+      "forwarded_content_html": 12,
+      "item_quality": {
+        "with_link": 12,
+        "with_date": 12,
+        "with_content_gt_300": 12,
+        "with_body_text": 12,
+        "forwarded_summary": 12,
+        "forwarded_content_html": 12,
+        "total_sampled": 12
+      }
+    },
+    {
+      "slug": "cma_cases_atom",
+      "kind": "atom",
+      "url": "https://www.gov.uk/cma-cases.atom",
+      "tail_anchor": null,
+      "min_entries": 40,
+      "min_paragraphs_longest": 0,
+      "entries": 50,
+      "ok": true,
+      "reported_text_chars": 0,
+      "forwarded_summary": 0,
+      "forwarded_content_html": 0,
+      "item_quality": {
+        "with_link": 50,
+        "with_date": 50,
+        "with_content_gt_300": 0,
+        "with_body_text": 0,
+        "forwarded_summary": 0,
+        "forwarded_content_html": 0,
+        "total_sampled": 50
+      }
+    },
+    {
+      "slug": "fed_press_all_rss",
+      "kind": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "tail_anchor": "Federal Reserve Board announces enforcement action against A",
+      "min_entries": 16,
+      "min_paragraphs_longest": 0,
+      "entries": 20,
+      "ok": true,
+      "reported_text_chars": 224,
+      "forwarded_summary": 20,
+      "forwarded_content_html": 2,
+      "item_quality": {
+        "with_link": 20,
+        "with_date": 20,
+        "with_content_gt_300": 2,
+        "with_body_text": 20,
+        "forwarded_summary": 20,
+        "forwarded_content_html": 2,
+        "total_sampled": 20
+      }
+    },
+    {
+      "slug": "html_article_a",
+      "kind": "html",
+      "url": "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+      "tail_anchor": "Full text decisions on undertakings and relevant merger situ",
+      "min_entries": 1,
+      "min_paragraphs_longest": 7,
+      "entries": 1,
+      "ok": true,
+      "status": "ok",
+      "chars": 3636,
+      "paragraphs": 14,
+      "nav_ratio": 0.0,
+      "anchor_present": false
+    },
+    {
+      "slug": "html_article_b",
+      "kind": "html",
+      "url": "https://www.gov.uk/drug-safety-update/number-medsafetyweek-2-to-8-november-2026-dont-ignore-suspected-side-effects-report-them-updates-to-the-yellow-card-website-and-app",
+      "tail_anchor": "Article citation: MHRA Drug Safety Update volume 20, issue 3",
+      "min_entries": 1,
+      "min_paragraphs_longest": 12,
+      "entries": 1,
+      "ok": true,
+      "status": "ok",
+      "chars": 7506,
+      "paragraphs": 39,
+      "nav_ratio": 0.037,
+      "anchor_present": true
+    },
+    {
+      "slug": "ietf_datatracker_json",
+      "kind": "json",
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/?format=json&limit=5",
+      "tail_anchor": null,
+      "min_entries": 1,
+      "min_paragraphs_longest": null,
+      "entries": 1,
+      "ok": true,
+      "structured_keys": [
+        "meta",
+        "objects"
+      ]
+    },
+    {
+      "slug": "mhra_drug_safety_atom",
+      "kind": "atom",
+      "url": "https://www.gov.uk/drug-safety-update.atom",
+      "tail_anchor": "Following a review of these cases and associated evidence, t",
+      "min_entries": 40,
+      "min_paragraphs_longest": 0,
+      "entries": 50,
+      "ok": true,
+      "reported_text_chars": 227,
+      "forwarded_summary": 50,
+      "forwarded_content_html": 34,
+      "item_quality": {
+        "with_link": 50,
+        "with_date": 50,
+        "with_content_gt_300": 34,
+        "with_body_text": 50,
+        "forwarded_summary": 50,
+        "forwarded_content_html": 34,
+        "total_sampled": 50
+      }
+    },
+    {
+      "slug": "msr_blog_feed",
+      "kind": "rss",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "tail_anchor": "The post Can AI help build a healthier future? appeared firs",
+      "min_entries": 8,
+      "min_paragraphs_longest": 77,
+      "entries": 10,
+      "ok": true,
+      "reported_text_chars": 54358,
+      "forwarded_summary": 10,
+      "forwarded_content_html": 10,
+      "item_quality": {
+        "with_link": 10,
+        "with_date": 10,
+        "with_content_gt_300": 10,
+        "with_body_text": 10,
+        "forwarded_summary": 10,
+        "forwarded_content_html": 10,
+        "total_sampled": 10
+      }
+    },
+    {
+      "slug": "openai_news_rss",
+      "kind": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "tail_anchor": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll ",
+      "min_entries": 48,
+      "min_paragraphs_longest": 0,
+      "entries": 60,
+      "ok": true,
+      "reported_text_chars": 226,
+      "forwarded_summary": 58,
+      "forwarded_content_html": 1,
+      "item_quality": {
+        "with_link": 60,
+        "with_date": 60,
+        "with_content_gt_300": 1,
+        "with_body_text": 58,
+        "forwarded_summary": 58,
+        "forwarded_content_html": 1,
+        "total_sampled": 60
+      }
+    },
+    {
+      "slug": "owid_atom",
+      "kind": "atom",
+      "url": "https://ourworldindata.org/atom.xml",
+      "tail_anchor": "Organic farming often wins when we compare impacts on one un",
+      "min_entries": 8,
+      "min_paragraphs_longest": 0,
+      "entries": 10,
+      "ok": true,
+      "reported_text_chars": 153,
+      "forwarded_summary": 10,
+      "forwarded_content_html": 0,
+      "item_quality": {
+        "with_link": 10,
+        "with_date": 10,
+        "with_content_gt_300": 0,
+        "with_body_text": 10,
+        "forwarded_summary": 10,
+        "forwarded_content_html": 0,
+        "total_sampled": 10
+      }
+    },
+    {
+      "slug": "postgres_versions_rss",
+      "kind": "rss",
+      "url": "https://www.postgresql.org/versions.rss",
+      "tail_anchor": "9.6.24 is the latest release in the 9.6 series.",
+      "min_entries": 24,
+      "min_paragraphs_longest": 0,
+      "entries": 30,
+      "ok": true,
+      "reported_text_chars": 76,
+      "forwarded_summary": 30,
+      "forwarded_content_html": 0,
+      "item_quality": {
+        "with_link": 30,
+        "with_date": 30,
+        "with_content_gt_300": 0,
+        "with_body_text": 30,
+        "forwarded_summary": 30,
+        "forwarded_content_html": 0,
+        "total_sampled": 30
+      }
+    },
+    {
+      "slug": "un_news_rss",
+      "kind": "rss",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "tail_anchor": "The Security Council on Tuesday is weighing these changes, w",
+      "min_entries": 24,
+      "min_paragraphs_longest": 0,
+      "entries": 30,
+      "ok": true,
+      "reported_text_chars": 458,
+      "forwarded_summary": 30,
+      "forwarded_content_html": 23,
+      "item_quality": {
+        "with_link": 30,
+        "with_date": 30,
+        "with_content_gt_300": 23,
+        "with_body_text": 30,
+        "forwarded_summary": 30,
+        "forwarded_content_html": 23,
+        "total_sampled": 30
+      }
+    }
+  ],
+  "backfill_replay": {
+    "claimed": 2,
+    "filled": 1,
+    "improved_partial": 0,
+    "failed": 1,
+    "reasons": {
+      "fetch_empty": 1
+    },
+    "success_rate": 0.5
+  },
+  "criteria": {
+    "valid_evidence": "grade==FULLTEXT 且 ≥200 字 且 段落≥3 且 导航行占比≤0.15 且（有锚句时）正文包含该锚句",
+    "tail_anchor": "取自冻结样本原始 markup（feed: 最长条目正文；html: article/main 内 最后一个非导航 <p>），与正文提取器无关",
+    "paragraphs": "按行切块，≥60 字的块计一段"
+  },
+  "d4_real_network": {
+    "attempted": 10,
+    "succeeded": 10,
+    "success_rate": 1.0,
+    "versions_written": 10,
+    "requests": 10,
+    "protected_field_drift": {
+      "published_at_changed": 0,
+      "provenance_missing": 0,
+      "checked": 10
+    },
+    "note": "D4 修复演练（真实网络、10 条 aclanthology 文章页）：补全成功率 = 1.0"
+  }
+}

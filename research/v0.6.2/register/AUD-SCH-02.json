@@ -1,0 +1,78 @@
+{
+  "defect_id": "AUD-SCH-02",
+  "phase": "B",
+  "severity": "P1",
+  "title": "认领后暂停不能阻止新采集请求",
+  "status": "FIXED_PENDING_VERIFY",
+  "root_cause": "_load_snapshot 不读 enabled/status；execute_source 只检查源是否存在；队列 worker 没有任何暂停检查点，因此『已认领/排队中』的源在用户停用后照常 collect 并发出真实请求。",
+  "root_cause_agrees_with_audit": true,
+  "fix_summary": [
+    "admission.py 新增暂停闸门：pause_state() 只查一列级轻量查询（enabled/status/soft_deleted，raw sqlite 单行 SELECT），缓存 TTL 默认 500ms（registry_pause_check_cache_ms，夹在 0..1s）；note_pause() 让同进程缓存立刻失效（PATCH 停用后不需要等 TTL）。",
+    "execute_source 三段闸门：① 读快照前 ② 读快照后、转发 legacy 前 ③ 传给 HttpClient 的 cancel_check（每次真实请求前调用，DB 轻量查询）。",
+    "_load_snapshot 增加 enabled/status/soft_deleted，任何非可调度态直接零请求退出。",
+    "暂停 outcome 统一为 {cancelled: true, claim_state: 'released', released: true, reason_code: 'PAUSED_AFTER_CLAIM', http_attempts: 0, budget_used: 0}；tick 侧 _release_cancelled() 释放认领 + 写 source_status_history(PAUSED_CANCEL) 留痕，且**不**记失败（暂停不是对端故障，不能触发退避/熔断）。",
+    "run_due_sources 增加 cancelled / released 计数并透出到 results（含 claim_state）。"
+  ],
+  "call_sites": [
+    "backend/app/registry/admission.py:472 pause_state()（轻量查询 + ≤1s 缓存）",
+    "backend/app/registry/admission.py:432 note_pause()（同进程即时失效）",
+    "backend/app/registry/admission.py:512 cancel_check()（给 HttpClient 的每次请求前钩子）",
+    "backend/app/scheduler/registry_runner.py:420 execute_source 闸门 1（快照前）",
+    "backend/app/scheduler/registry_runner.py:430 execute_source 闸门 2（快照后 / legacy 转发前 :435）",
+    "backend/app/scheduler/registry_runner.py:462 _build_client(cancel_check=admission.cancel_check(...)) —— 每次真实请求前复查",
+    "backend/app/scheduler/registry_runner.py:677 run_due_sources._one 认领后执行前复查 + :596 _release_cancelled()（释放认领 + 留痕）",
+    "backend/app/api/registry.py:372 PATCH 停用后 admission.note_pause()（同进程立刻生效）"
+  ],
+  "reproduction_evidence": [
+    "research/v0.6.2/records/adm_repro/before.json → paused_execution: adapter_collect_calls=1, external_http_requests=1, outcome.ok=true（基线复现审计原反例）",
+    "research/v0.6.2/records/adm_repro/after.json → paused_execution: adapter_collect_calls=0, external_http_requests=0, outcome={cancelled:true, claim_state:'released', reason_code:'PAUSED_AFTER_CLAIM'}"
+  ],
+  "concurrency_fence": {
+    "how": "不是『认领前暂停』，而是真正的栅栏：① 单元/集成用例里让适配器在第一次 fetch_once 之前调用 patch_source(enabled=false)（等价于用户在执行瞬间按下停止）；② tick 用例走 run_due_sources：认领发生在 tick 内部，执行器在跑 execute_source 之前把源置 enabled=false；③ 另有直接改库（模拟另一进程停用）+ TTL 与 note_pause 的缓存语义用例。",
+    "results": {
+      "adapter_collect_calls": 1,
+      "external_http_requests": 0,
+      "outcome.http_attempts": 0,
+      "outcome.budget_used": 0,
+      "outcome.cancelled": true,
+      "outcome.claim_state": "released",
+      "claim_released_in_db": true,
+      "trace_reason_code": "PAUSED_CANCEL",
+      "tick_counters": {"cancelled": 1, "released": 1}
+    }
+  },
+  "modified_files": [
+    "backend/app/registry/admission.py (NEW)",
+    "backend/app/scheduler/registry_runner.py",
+    "backend/app/api/registry.py（停用后 note_pause 接线）",
+    "backend/tests/test_v062_budget.py (NEW)",
+    "backend/tests/test_v062_admission.py (NEW，含 tick 栅栏用例)",
+    "research/v0.6.2/experiments/adm_repro.py (NEW)"
+  ],
+  "regression_tests": [
+    "tests/test_v062_budget.py::test_pause_between_claim_and_first_request_sends_nothing",
+    "tests/test_v062_budget.py::test_tick_releases_claim_when_paused_mid_run",
+    "tests/test_v062_budget.py::test_paused_source_is_not_claimed_again",
+    "tests/test_v062_budget.py::test_pause_gate_cache_is_short_and_immediately_invalidated",
+    "tests/test_v062_admission.py::test_scheduler_skips_paused_source_after_claim",
+    "tests/test_v062_admission.py::test_disable_is_always_allowed_and_cancels"
+  ],
+  "test_results": {
+    "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
+    "result": "24 passed（lead 独立复跑 24 passed）"
+  },
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "无 schema 变更。审计提到的 cancelled_version 列未落地为字段：同进程用 note_pause() 的版本号+缓存失效表达『取消版本』，跨进程用 ≤1s TTL 兜底（等价语义、零迁移）。"
+  },
+  "rollback_method": "回退 registry_runner.execute_source 的三段闸门与 _release_cancelled 即可（admission.pause_state/cancel_check 保留亦不影响其它路径）。",
+  "remaining_risks": [
+    "跨进程暂停最多滞后一个缓存 TTL（≤500ms 默认，可调到 0）。『已在途的请求』按设计允许读完并记录，所以网络层最多再多 1 个已发出请求。",
+    "闸门依赖 registry_sources.enabled/status 的语义；若别的写入路径（外部脚本直接 SQL）改这两个字段，需要额外调用 admission.note_pause() 才能立即生效（否则等 TTL）。",
+    "legacy 转发路径（collector_runner.run_one）只在转发前检查一次，转发内部无法逐请求复查（v0.5 模块不归本项所有）。",
+    "tick 的硬截止仍只阻止『未开始』的工作；本项没有新增在途请求的强制中断（只有暂停闸门阻止新请求）。"
+  ],
+  "verified_by": null,
+  "verified_at": null
+}

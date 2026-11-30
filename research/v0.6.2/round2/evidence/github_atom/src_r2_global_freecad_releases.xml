@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/FreeCAD/FreeCAD/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/FreeCAD/FreeCAD/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/FreeCAD/FreeCAD/releases.atom"/>
+  <title>Release notes from FreeCAD</title>
+  <updated>2026-11-27T07:27:17Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/26.3rc3</id>
+    <updated>2026-11-27T11:21:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3rc3"/>
+    <title>FreeCAD 26.3 Release Candidate 3</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;This is the third release candidate for FreeCAD 26.3, and if nothing new turns up, the last one.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;There are no open blockers for 26.3. Unless a new one is reported in the coming days, the stable release follows in the next weeks.&lt;/p&gt;
+&lt;p&gt;Changes since RC2: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/26.3rc2...26.3rc3&quot;&gt;&lt;tt&gt;26.3rc2...26.3rc3&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;That makes this week the last opportunity to catch anything before 26.3 goes out to everyone. If you have been meaning to test and have not got round to it, this is the build to do it with, and this is the week.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Report anything new and not yet reported (please search first): &lt;a href=&quot;https://github.com/FreeCAD/FreeCAD/issues&quot;&gt;https://github.com/FreeCAD/FreeCAD/issues&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;If something worked in 1.1 and does not work here, say so explicitly and name the version it last worked in. Regressions are still the most valuable category.&lt;/li&gt;
+&lt;li&gt;If you reported something in RC1 or RC2, please confirm it is fixed in this build.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Anything reported after the stable release is still worth reporting. Fixes are backported to the release branch and ship in the monthly patch releases, the first of which is 26.3.1.&lt;/p&gt;
+&lt;p&gt;📋 What is new in 26.3: &lt;a href=&quot;https://wiki.freecad.org/Release_notes_26.3&quot; rel=&quot;nofollow&quot;&gt;https://wiki.freecad.org/Release_notes_26.3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Some defaults and behaviours changed, so it is worth reading the release notes. This is still a release candidate: keep backups of anything you open with it.&lt;/p&gt;
+&lt;p&gt;🦾 If you want to help the community make data-driven decisions about FreeCAD changes, install the optional Telemetry addon from the Addon Manager.&lt;/p&gt;
+&lt;p&gt;Weekly development builds are published alongside these and appear above this release in the list as 27.1.0-dev, so make sure you are testing this tag and not a weekly.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;The assets below are populated automatically as the builds complete.&lt;/em&gt;&lt;/p&gt;</content>
+    <author>
+      <name>maxwxyz</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/6246609?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.11.26</id>
+    <updated>2026-11-26T12:41:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.26"/>
+    <title>Development Build weekly-2026.11.26</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.25...weekly-2026.11.26&quot;&gt;&lt;tt&gt;weekly-2026.11.25...weekly-2026.11.26&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.11.25</id>
+    <updated>2026-11-25T13:27:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.25"/>
+    <title>Development Build weekly-2026.11.25</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.18...weekly-2026.11.25&quot;&gt;&lt;tt&gt;weekly-2026.11.18...weekly-2026.11.25&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.11.18</id>
+    <updated>2026-11-18T15:19:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.18"/>
+    <title>Development Build weekly-2026.11.18</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.11...weekly-2026.11.18&quot;&gt;&lt;tt&gt;weekly-2026.11.11...weekly-2026.11.18&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.11.11</id>
+    <updated>2026-11-11T17:54:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.11"/>
+    <title>Development Build weekly-2026.11.11</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.04...weekly-2026.11.11&quot;&gt;&lt;tt&gt;weekly-2026.11.04...weekly-2026.11.11&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.11.04</id>
+    <updated>2026-11-04T05:58:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.04"/>
+    <title>Development Build weekly-2026.11.04</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.10.28...weekly-2026.11.04&quot;&gt;&lt;tt&gt;weekly-2026.10.28...weekly-2026.11.04&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.10.28</id>
+    <updated>2026-10-28T10:02:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.10.28"/>
+    <title>Development Build weekly-2026.10.28</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.10.21...weekly-2026.10.28&quot;&gt;&lt;tt&gt;weekly-2026.10.21...weekly-2026.10.28&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.10.21</id>
+    <updated>2026-10-21T04:34:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.10.21"/>
+    <title>Development Build weekly-2026.10.21</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.10.14...weekly-2026.10.21&quot;&gt;&lt;tt&gt;weekly-2026.10.14...weekly-2026.10.21&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/26.3rc2</id>
+    <updated>2026-10-18T15:01:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3rc2"/>
+    <title>FreeCAD 26.3 Release Candidate 2</title>
+    <content type="html">&lt;p&gt;&lt;strong&gt;This is the second release candidate for FreeCAD 26.3.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;It carries the fixes made since RC1, including the blockers reported by people who tested it. Thank you to everyone who filed a report in the past week: that is exactly what the release candidates are for, and it worked.&lt;/p&gt;
+&lt;p&gt;Changes since RC1: &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/26.3rc1...26.3rc2&quot;&gt;&lt;tt&gt;26.3rc1...26.3rc2&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Testing is still wanted.&lt;/strong&gt; If you tested RC1, please check that what you reported is actually fixed here, and that nothing near it broke. If you have not tested yet, this is the better build to start with.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Report anything new and not yet reported (please search first): &lt;a href=&quot;https://github.com/FreeCAD/FreeCAD/issues&quot;&gt;https://github.com/FreeCAD/FreeCAD/issues&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Regressions against 1.1 remain the most valuable reports. If something worked in 1.1 and does not work here, say so explicitly.&lt;/li&gt;
+&lt;li&gt;Translators: the user interface is frozen, so the strings in Crowdin are the ones that will ship.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Still open blockers for 26.3: &lt;a href=&quot;https://github.com/FreeCAD/FreeCAD/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Blocker%22&quot;&gt;https://github.com/FreeCAD/FreeCAD/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22Blocker%22&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;If you are a developer and want to help, pick an issue from that list or any other bug report, write a fix, and open a pull request against main, or build and test open PRs carrying the 26.3 milestone. Patches are discussed at the weekly merge meetings on Mondays: &lt;a href=&quot;https://www.freecad.org/events.php&quot; rel=&quot;nofollow&quot;&gt;https://www.freecad.org/events.php&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;If you want to help review PRs, follow the order in &lt;a href=&quot;https://github.com/orgs/FreeCAD/projects/40/views/11&quot;&gt;https://github.com/orgs/FreeCAD/projects/40/views/11&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;📋 What is new in 26.3: &lt;a href=&quot;https://wiki.freecad.org/Release_notes_26.3&quot; rel=&quot;nofollow&quot;&gt;https://wiki.freecad.org/Release_notes_26.3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Some defaults and behaviours changed, so it is worth reading the release notes before opening older documents with this build. Please do not use a release candidate for production work, and keep backups of anything you open with it.&lt;/p&gt;
+&lt;p&gt;🦾 If you want to help the community make data-driven decisions about FreeCAD changes, install the optional Telemetry addon from the Addon Manager.&lt;/p&gt;
+&lt;p&gt;Weekly development builds are published alongside these and appear above this release in the list as 27.1.0-dev, so make sure you are testing this tag and not a weekly.&lt;/p&gt;</content>
+    <author>
+      <name>maxwxyz</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/6246609?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5736080/weekly-2026.10.14</id>
+    <updated>2026-10-14T06:18:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.10.14"/>
+    <title>Development Build weekly-2026.10.14</title>
+    <content type="html">&lt;div class=&quot;markdown-alert markdown-alert-important&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-report mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Important&lt;/p&gt;&lt;p&gt;Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Changes since last weekly:&lt;/strong&gt; &lt;a class=&quot;commit-link&quot; href=&quot;https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.10.07...weekly-2026.10.14&quot;&gt;&lt;tt&gt;weekly-2026.10.07...weekly-2026.10.14&lt;/tt&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;How-to use&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Download the appropriate asset for your OS below&lt;/li&gt;
+&lt;li&gt;Unpack the bundle to any folder on your system&lt;/li&gt;
+&lt;li&gt;Launch the application
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;&lt;br&gt;
+Run &lt;code&gt;\bin\freecad.exe&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;&lt;br&gt;
+Launch &lt;code&gt;/FreeCAD.app&lt;/code&gt; in the extracted directory&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;br&gt;
+Open the &lt;code&gt;*.AppImage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+</feed>

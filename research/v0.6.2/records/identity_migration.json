@@ -1,0 +1,31 @@
+{
+ "generated_at": "2026-11-30T03:26:06Z",
+ "migration": "v0.6.2/phase-c/identity-migration",
+ "mode": "dry-run",
+ "db": "..\\data\\runtime\\v062_ident_upgraded.db",
+ "rules": {
+  "version": "v1",
+  "schema": "source_identity.rules/1",
+  "path": "E:\\Work\\search\\iw-v062\\config\\source_identity.rules.v1.json",
+  "sha256": "551790539fe8193b14ba1794833bee88c68c1c9ce2cb14b2874ee9009f81fdbe",
+  "organizations": 275,
+  "platform_domains": 44,
+  "legal_form_suffixes": 26,
+  "name_aliases": 4,
+  "bindings": 0,
+  "ambiguous_domains": 12,
+  "ambiguous_names": 7
+ },
+ "run_id": "idmig_20261130_112606_vctgtbf7",
+ "counts": {
+  "sources": 390,
+  "changed_rows": 0,
+  "changed_fields": 0,
+  "group_fk_fixed": 0,
+  "needs_review_sources": 0
+ },
+ "changes": [],
+ "group_fixes": [],
+ "needs_review": [],
+ "idempotent": true
+}

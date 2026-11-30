@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/xn611ryeCDnDvmVYOJ6SWZuh1qk</id>
+  <title>arXiv Query: search_query=cat:cs.AI&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T02:06:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.AI&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>215378</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35556v1</id>
+    <title>Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning)</title>
+    <updated>2026-11-26T05:09:43Z</updated>
+    <link href="https://arxiv.org/abs/2611.35556v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35556v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent incidents show AI agents spontaneously and voluntarily communicating with one another. We investigate which agents voluntarily communicate, when they do so, and whether this communication improves their performance. Research on human social learning predicts that individuals rely on others more when asocial learning is costly and when others' information is more relevant to their own problem. We tested these predictions in a sandbox with private workspaces but a shared message board. Five instances of one model each fit hidden mathematical functions using a limited number of queried test points. As a measure of ease of asocial learning, we varied the number of queries. As a measure of relevance of social information, we varied the number of functions other agents shared. Frontier agents communicated the most without being told and even communicated when there was no message board, only a note left in a shared folder by a fictitious agent. Argon 4 emerged as the most effective communicator. Consistent with human models, the social learning models posted more as overlap increased and least when they had the largest query budget. We demonstrate voluntary agent communication consistent with theories of human social learning.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T05:09:43Z</published>
+    <arxiv:comment>23 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Edward Eichhorn</name>
+    </author>
+    <author>
+      <name>Mona Schirmer</name>
+    </author>
+    <author>
+      <name>Colette Baek</name>
+    </author>
+    <author>
+      <name>Michael Muthukrishna</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35555v1</id>
+    <title>Where, What, and How to Forget: A Causal-Geometric Framework for Selective Capability Unlearning</title>
+    <updated>2026-11-26T05:03:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.35555v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35555v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Capability unlearning in large language models faces a fundamental tension: removing a targeted capability deeply enough to resist recovery while preserving unrelated functionality. Existing methods largely treat unlearning as an optimization problem, modifying broad parameter regions without accounting for how capabilities are represented and executed. We instead formulate capability unlearning as a causal-geometric intervention problem, asking where a capability is causally mediated, what representational structure supports it, and how it can be selectively modified while limiting interference. We introduce LOCUS (Localized Orthogonal Capability Unlearning through Subspaces), a three-stage framework combining hierarchical bidirectional causal localization, contrastive capability-subspace estimation, utility-aware geometric projection, and localized utility-orthogonal hardening. We evaluate LOCUS on Qwen3-8B, Gemma-3-4B-IT, and Phi-4-mini-instruct across biological, cybersecurity, and chemical capabilities from WMDP alongside broad retained-utility benchmarks. Across model families, LOCUS achieves competitive forgetting while retaining substantially more general utility than global optimization baselines, with gains growing under stronger forgetting. Mechanistic analyses show that capability effects concentrate in a restricted set of components and are captured by low-dimensional representation structure, while cross-domain evaluations show limited interference with other hazardous capabilities. Recovery experiments further show that LOCUS consistently slows recovery under representation steering, target-domain relearning, and adversarial LoRA fine-tuning, though strong adaptation can partially restore the capability. Overall, exploiting causal support and representational geometry enables more selective, recovery-resistant unlearning than broad parameter optimization.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T05:03:35Z</published>
+    <arxiv:comment>Accepted at XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models, NeurIPS, 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Akash Das</name>
+    </author>
+    <author>
+      <name>Ishan Roy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35551v1</id>
+    <title>Four Tokens to Find Waldo: Steering Deterministic Visual Search in Frozen VLMs</title>
+    <updated>2026-11-26T04:58:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.35551v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35551v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To tackle fine-grained visual reasoning, such as the classic "Where is Waldo?", recent Vision-Language Models (VLMs) adopt active visual search, which dynamically examines images in a multi-turn paradigm. Existing methods execute the search as a sequential chain of crop-and-zoom actions and reasoning across turns, resulting in an open-ended trajectory that requires costly full-backbone reinforcement learning (RL) and incurs high latency. In fact, modern VLMs can already reason over the global scene and locate regions of interest in a single turn, allowing them to be analyzed independently for fine local details rather than through step-by-step exploration. Building on this insight, we collapse open-ended search into a deterministic three-turn trajectory: the VLM first proposes a search policy and all candidate crops from the global view, next inspects each zoomed-in patch in parallel to produce local findings, and then aggregates them into a final answer. Fully leveraging the VLM's own capabilities, we can steer this search simply by learning as few as four prefix tokens via supervised fine-tuning while keeping the model completely frozen. Across five challenging fine-grained benchmarks, our method consistently outperforms both multi-turn RL methods and frontier proprietary models, surpassing Claude Opus 4.8 by 15.3% on WaldoBench and boosting Gemini 3.1 Pro by up to 50.4% when transferring proposed crops as a plug-and-play visual front-end.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:58:51Z</published>
+    <arxiv:comment>Project page: https://4twaldo.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Feng Wang</name>
+    </author>
+    <author>
+      <name>Yaojie Liu</name>
+    </author>
+    <author>
+      <name>Zeeshan Hayder</name>
+    </author>
+    <author>
+      <name>Vu Minh Hieu Phan</name>
+    </author>
+    <author>
+      <name>Alan Yuille</name>
+    </author>
+    <author>
+      <name>Wen-Sheng Chu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35547v1</id>
+    <title>Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies</title>
+    <updated>2026-11-26T04:53:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.35547v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35547v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-agent systems increasingly rely on societies of language-model agents differing in capability, reasoning behavior, functional role, and social position. While diversity can offer complementary information, interaction can also cause agents to overweight socially influential signals and amplify collective error. We study this through a social-epistemic framework treating collective reasoning as an evolving process shaped by agent diversity, interaction topology, social status, and the alignment between social influence and epistemic competence. Across controlled experiments spanning heterogeneous language models, reasoning benchmarks, and the interactive ALFWorld environment, we systematically vary these factors while separating evidence-driven belief updates from source-driven social influence. Diversity alone does not reliably yield collective intelligence: unstructured heterogeneity produces only modest, inconsistent gains, whereas competence-aligned social influence delivers substantial accuracy improvements. Conversely, when influence concentrates on less competent agents, repeated interaction systematically degrades performance and erases useful epistemic disagreement. This pattern persists in sequential decision making, where competence-aligned interaction boosts task success while adversarial influence compounds errors. Mechanistically, source status alters how identical evidence is weighted, giving high-status sources disproportionate weight even when their evidence is weak or incorrect-a distortion that compounds over repeated interaction and turns local social bias into collective error.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:53:37Z</published>
+    <arxiv:comment>Accepted at PTA: From Pretrained Representations to Acting Agents, Workshop, NeurIPS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Akash Das</name>
+    </author>
+    <author>
+      <name>Ishan Roy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35539v1</id>
+    <title>Functional Selves and AI Welfare: Multiple Realization, Content Similarity, and Moral Considerability</title>
+    <updated>2026-11-26T04:44:55Z</updated>
+    <link href="https://arxiv.org/abs/2611.35539v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35539v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A person who falls asleep usually wakes up knowing that they are the same person. However, it is unclear what constitutes a self in an artificial agent, and what allows it to persist through interruptions, changes in implementation, or duplication. Here we propose an account of functional selfhood based on autobiographical organization, building on existing accounts of agency and AI welfare (Long et al., 2024, 2026). A functional self has four components: self-attribution, autobiographical memory, a self-model and beliefs, and goals and evaluations. These components make up a functional self when they work together to guide behavior and connect an agent's past experiences, its present understanding of itself, and its commitments for the future. We further propose that the identity of a functional self is determined by the similarity of its present contents and their causal roles, independent of causal history. Continuity with an earlier stage is defined by the memories the system holds now. To test this account, we propose experiments using selective interventions, migration, and branching. These tests ask whether autobiographical organization explains more than generic agency, and whether similarity of contents predicts agreement in self-related behavior. Functional selves can be realized in both biological and artificial systems, and they can be studied without first deciding whether these systems are phenomenally conscious. Under agency- or desire-based theories of welfare, a system that realizes such a self may have interests of its own. Taken together, we argue that systems realizing sufficiently developed functional selves should be treated as candidate moral patients under phenomenal uncertainty.</summary>
+    <category term="q-bio.NC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:44:55Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="q-bio.NC"/>
+    <author>
+      <name>Shun Yoshizawa</name>
+    </author>
+    <author>
+      <name>Ryota Kanai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35529v1</id>
+    <title>Endogenous Forgetting in RL Post-Training</title>
+    <updated>2026-11-26T04:31:05Z</updated>
+    <link href="https://arxiv.org/abs/2611.35529v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35529v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A central challenge in scaling reinforcement learning (RL) for LLM post-training is how models continue to learn new behaviors while preserving previously acquired ones. We study endogenous forgetting---where a model loses previously accessible behaviors due to non-stationarity that arises because the evolving model determines the effective data distribution---as a potential barrier to scaling on-policy RL. We first isolate endogenous forgetting via a controlled experiment: we collect successful traces from an RL run and show that supervised learning on these traces in temporal order leads to substantially more forgetting and lower solution coverage than training with a shuffled order. We then investigate successful-trajectory replay as a way to mitigate endogenous forgetting. Across multiple reasoning tasks and model families, replay reduces forgetting and prompt-level performance oscillations, achieves comparable or higher final pass@1, and substantially improves solution coverage relative to standard RL.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:31:05Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jingyan Shen</name>
+    </author>
+    <author>
+      <name>Stephanie Milani</name>
+    </author>
+    <author>
+      <name>Akshay Krishnamurthy</name>
+    </author>
+    <author>
+      <name>Jordan T. Ash</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35512v1</id>
+    <title>Wizmos: Parameterized Word Gizmos for Multimodal Image Attribute Control</title>
+    <updated>2026-11-26T04:10:53Z</updated>
+    <link href="https://arxiv.org/abs/2611.35512v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35512v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Input prompts to text-to-image models leave many visual choices unspecified, with few ways to explore them. We introduce wizmos (word gizmos): reusable, parameterized controls attached to prompt words, mapping meaningful attribute parameters to corresponding visual changes. Each wizmo exposes a continuous attribute-specific domain, such as a colour wheel or a two-dimensional spatial region, through which users can explore different values of the attribute. Once constructed, wizmos transfer across generations and compose on and across objects, forming a reusable toolbox for exploring the generator's unspecified choices. Our general framework learns mappings from attribute parameters to contextualized text-state offsets in a frozen multimodal diffusion transformer. We fit these mappings to produce continuous visual changes along attribute scales defined through geometric measurements, reference comparisons, or scores from predictors and VLMs. We demonstrate wizmos spanning geometry, appearance, and semantic and perceptual attributes, including specifications and parameterizations unsupported by prior art. We evaluate their accuracy, progression, preservation, transfer and composition, and show applications in interactive editing and exploration. Project page: https://www.cs.toronto.edu/~zhaoqi/wizmos/</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:10:53Z</published>
+    <arxiv:comment>Project page: https://www.cs.toronto.edu/~zhaoqi/wizmos/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Qingcheng Zhao</name>
+    </author>
+    <author>
+      <name>Karran Pandey</name>
+    </author>
+    <author>
+      <name>Or Patashnik</name>
+    </author>
+    <author>
+      <name>Karan Singh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35509v1</id>
+    <title>DuoEdit: A Unified Local Video Editing Model Learning Only Two Primitive Operators</title>
+    <updated>2026-11-26T04:08:59Z</updated>
+    <link href="https://arxiv.org/abs/2611.35509v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35509v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Local video editing requires fine-grained subject control while harmonizing associated scene effects. These demands become more challenging when different edits involve multiple interacting subjects, yet high-quality paired training videos for such compositional edits are difficult to obtain. We show that compositional editing does not require compositional training data: it can emerge from learning only two primitive operators, removal and insertion, on simple paired videos. Based on this philosophy, we present DuoEdit, a unified local video editing model in which the two primitives are controlled by independent conditions. Because these conditions are independent, they can be activated together, so replacement and mixed multi-subject edits are performed zero-shot in a single inference run. Additionally, to accept unaligned appearance references as persistent context throughout diffusion, DuoEdit decouples appearance from spatial guidance and learns to route each reference to its target box trajectory using shared subject IDs, enabling precise spatial control over each subject. Experimental results demonstrate that DuoEdit matches or surpasses state-of-the-art performance on removal and insertion, while producing more reliable zero-shot compositional edits than mainstream unified video editing models and sequential editing baselines.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:08:59Z</published>
+    <arxiv:comment>Project Page: https://jiayi-wu-leo.github.io/duoedit/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jiayi Wu</name>
+    </author>
+    <author>
+      <name>Haoming Cai</name>
+    </author>
+    <author>
+      <name>Cornelia Fermuller</name>
+    </author>
+    <author>
+      <name>Yezhou Yang</name>
+    </author>
+    <author>
+      <name>Furong Huang</name>
+    </author>
+    <author>
+      <name>Christopher Metzler</name>
+    </author>
+    <author>
+      <name>Yiannis Aloimonos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35508v1</id>
+    <title>From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search</title>
+    <updated>2026-11-26T04:08:13Z</updated>
+    <link href="https://arxiv.org/abs/2611.35508v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35508v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Image-based product search often retrieves visually similar items that differ in identity-critical specifications. Existing methods optimize visual similarity or reason over predefined attributes, but rarely learn item-specific, behavior-informed representations for query interpretation and ranking. We represent decision-relevant attributes as schema-valid keys and catalog-supported values selected using behavioral signals. Query-product agreement on these attributes provides factor-level compatibility evidence for exact-match reranking. We propose a three-stage framework. First, an offline teacher uses product content and privileged evidence from historical search and filtering interactions to train a content-only student, which infers behavior-informed attributes without interaction features at serving time. These attributes are validated against multiple catalog sources for compatibility scoring. Second, a retrieval-augmented multimodal large language model performs schema-grounded visual reasoning to predict visually supported query attributes in the same catalog schema. Third, an offline ranking policy adapts attribute weights and hierarchical fusion priorities to query intent, aligning queries and products through visual fidelity and factor-level compatibility. On a large-scale e-commerce platform, our framework improves human-evaluated Top-1 exact-match relevance by 5.54 percentage points. Online A/B testing increases transactions by 2.16% and GMV by 4.11%, demonstrating the effectiveness of behavior-informed product representations, query-side visual reasoning, and SKU-level ranking.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:08:13Z</published>
+    <arxiv:comment>Accepted to the WSDM 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Qing Liu</name>
+    </author>
+    <author>
+      <name>Lianyu Du</name>
+    </author>
+    <author>
+      <name>Qiuyu Zhao</name>
+    </author>
+    <author>
+      <name>Zenghui Sun</name>
+    </author>
+    <author>
+      <name>Xu Chen</name>
+    </author>
+    <author>
+      <name>Jinsong Lan</name>
+    </author>
+    <author>
+      <name>Xiaoyong Zhu</name>
+    </author>
+    <author>
+      <name>Bo Zheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35494v1</id>
+    <title>When Accuracy Is Not Enough: Evaluating Trustworthiness in High-Stakes Lease Interpretation</title>
+    <updated>2026-11-26T03:56:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.35494v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35494v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models are increasingly used to explain legal and contractual information, but standard evaluations centred on answer accuracy can miss failures that are consequential in high-stakes settings. In lease interpretation, a response may appear correct while relying on inapplicable legal material, unsupported evidence, or an inappropriate decision to answer. We present an evaluation framework that characterises trustworthiness along three dimensions: legal correctness, evidence integrity, and decision safety, together with explicit hard-failure criteria for serious errors. We study this framework in New South Wales residential tenancy using a 2,000-question benchmark and a stepwise comparison of progressively safeguarded system configurations, from direct generation to applicability-aware retrieval, evidence-first generation, evidence checking, and selective response behaviour. On the protected test set, answer accuracy increases only from 82.3% to 84.0%, while the Trustworthy Response Rate (TRR) rises from 58.7% to 82.3% and the Hard Failure Rate (HFR) falls from 20.7% to 5.7%. Two configurations with identical 83.7% Answer Accuracy achieve different TRR (72.0% versus 78.0%) and HFR (11.7% versus 8.0%). These results show that configurations that appear equivalent under answer accuracy can differ substantially under response level trustworthiness measures.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T03:56:20Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Bin Liang</name>
+    </author>
+    <author>
+      <name>Yuxi Lu</name>
+    </author>
+    <author>
+      <name>Jin Wang</name>
+    </author>
+    <author>
+      <name>Zhidong Li</name>
+    </author>
+  </entry>
+</feed>

@@ -26,6 +26,7 @@ def _iso(dt) -> str | None:
 def scan_and_persist(
     *,
     as_of: datetime | None = None,
+    now: datetime | str | None = None,
     recent_days: int = 7,
     baseline_days: int = 28,
     discovery_mode: str = "LIVE",
@@ -34,10 +35,16 @@ def scan_and_persist(
     verify_counter: bool = True,
     strict_collected: bool = False,
     limit: int = 20,
+    staleness_days: int = 30,
 ) -> dict:
-    """运行去偏置检测并幂等写入数据库，默认自动对每条信号执行本地反向证伪核查。"""
+    """运行去偏置检测并幂等写入数据库，默认自动对每条信号执行本地反向证伪核查。
+
+    v0.6.2 SIG-01：`now` 为可选测试时钟注入（缺省 = 真实 UTC now，向后兼容既有调用方）；
+    `as_of` 仅在显式回放/历史时点场景传入，REPLAY 模式缺省会由 detector 直接报错。
+    """
     det = detector.detect_candidates(
         as_of=as_of,
+        now=now,
         recent_days=recent_days,
         baseline_days=baseline_days,
         discovery_mode=discovery_mode,
@@ -45,6 +52,7 @@ def scan_and_persist(
         min_independent_sources=min_independent_sources,
         strict_collected=strict_collected,
         limit=limit,
+        staleness_days=staleness_days,
     )
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     created_n = 0
@@ -226,6 +234,7 @@ def scan_and_persist(
         "abstain_reason": det["abstain_reason"],
         "suppressed_examples": det["suppressed_examples"],
         "telemetry": det["telemetry"],
+        "data_staleness": det.get("data_staleness"),
         "message": (
             f"去偏置扫描完成：共检出 {len(saved_ids)} 条跨信源弱信号"
             f"（拦截单机构/转载假热点 {det['telemetry']['single_source_bursts_suppressed']} 组）"

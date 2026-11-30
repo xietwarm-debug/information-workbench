@@ -1,0 +1,45 @@
+{
+ "generated_at": "2026-11-30T03:26:00Z",
+ "files": {
+  "empty_db": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_ident_empty.db",
+  "upgraded_db": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_ident_upgraded.db",
+  "delivery": "E:\\Work\\search\\iw-v062\\research\\v0.6.2\\fusion\\out\\merged_registry_with_probes.v2.json"
+ },
+ "empty_import": {
+  "db": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_ident_empty.db",
+  "dry_run": {
+   "total": 390,
+   "valid": 390,
+   "errors": 0,
+   "warnings": 8,
+   "new": 390,
+   "updated": 0,
+   "identity_drift": 0,
+   "identity_needs_review": 0
+  },
+  "commit": {
+   "status": "committed",
+   "created": 390,
+   "updated": 0,
+   "skipped": 0
+  }
+ },
+ "empty_db": {
+  "path": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_ident_empty.db",
+  "sources": 390,
+  "organizations": 275,
+  "groups": 343
+ },
+ "upgraded_db": {
+  "path": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_ident_upgraded.db",
+  "sources": 390,
+  "organizations": 275,
+  "groups": 343
+ },
+ "compared_sources": 390,
+ "empty_vs_upgraded_diff_rows": 0,
+ "delivery_vs_upgraded_diff_rows": 0,
+ "consistent": true,
+ "diffs": [],
+ "delivery_diffs": []
+}

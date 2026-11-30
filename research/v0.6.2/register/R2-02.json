@@ -1,0 +1,94 @@
+{
+  "defect_id": "R2-02",
+  "title": "52 条 discovery_method 枚举与自身交接契约不一致（B_VALUE_CHAIN / C_INSTITUTION_NETWORK / D_EVENT_BACKTRACE）",
+  "severity": "P2",
+  "owner": "fix-r2-g",
+  "status": "FIXED_IN_ISOLATED_POOL",
+  "summary": "上游 107 条记录里有 52 条用了三个自造枚举值（B_VALUE_CHAIN 30、C_INSTITUTION_NETWORK 20、D_EVENT_BACKTRACE 2），与 round2_09_IMPLEMENTATION_HANDOFF.md §2 声明的 7 个契约值不一致。本轮不删除任何一条，而是加一层显式别名映射：discovery_method 规范化为契约值，discovery_method_raw 逐字保留 provider 原值；映射表由单测锁定，未知值抛 DiscoveryMethodError（不静默丢弃、不默认兜底）。",
+  "reproduction_status": "REPRODUCED_THEN_FIXED",
+  "reproduction_evidence": {
+    "script": "research/v0.6.2/round2/scripts/r2_repro_check.py → r2_normalize.py",
+    "record": "research/v0.6.2/records/r2_repro/before.json; research/v0.6.2/records/r2_repro/after_normalize.json",
+    "how_before_was_recorded": "before 只读上游压缩包内的 02_NEW_SOURCE_REGISTRY.json（51 键 × 107 行），枚举白名单用正则从 09_IMPLEMENTATION_HANDOFF.md 正文抽取（不是抄我方常量），因此“契约真值”与“实现真值”是两条独立来源；再与审计 round2_recomputed.json 逐条对拍（invalid 的 52 个 source_id 集合完全相等）。",
+    "before": {
+      "rows": 107,
+      "keys": 51,
+      "discovery_method_counts": {
+        "B_VALUE_CHAIN": 30,
+        "E_MULTILINGUAL": 23,
+        "F_INTERFACE_DISCOVERY": 22,
+        "C_INSTITUTION_NETWORK": 20,
+        "A_CITATION_CHAIN": 9,
+        "D_EVENT_BACKTRACE": 2,
+        "G_REVERSE_VERIFICATION": 1
+      },
+      "out_of_contract_records": 52,
+      "distinct_values": 7,
+      "unified_schema_pass": 0,
+      "note": "51 键是 provider 记录形状，与我方 06_SOURCE_REGISTRY_SCHEMA.json 的 34 个治理字段不同构，因此当时**不存在**任何一份 schema 能让 107 条逐条通过校验。"
+    },
+    "after": {
+      "rows": 107,
+      "keys": 52,
+      "discovery_method_counts": {
+        "B_SUPPLY_CHAIN": 30,
+        "E_MULTILINGUAL": 23,
+        "F_INTERFACE_DISCOVERY": 22,
+        "C_INSTITUTIONAL_NETWORK": 20,
+        "A_CITATION_CHAIN": 9,
+        "D_EVENT_BACKTRACK": 2,
+        "G_REVERSE_VERIFICATION": 1
+      },
+      "out_of_contract_records": 0,
+      "unified_schema_pass": 107,
+      "unified_schema_fail": 0,
+      "mapped_records": 52,
+      "raw_equals_canonical": 55,
+      "total_unchanged": true
+    }
+  },
+  "root_cause": "交付物与交接文档在两处独立演化：02_NEW_SOURCE_REGISTRY.json 由研究侧按'价值链/机构网络/事件回溯'的自造命名写出，而 09_IMPLEMENTATION_HANDOFF.md §2 的枚举表在契约侧已改名为 SUPPLY_CHAIN / INSTITUTIONAL_NETWORK / BACKTRACK；两侧没有共同的枚举校验点，也没有任何 CI 断言，于是拼写差异一路带到了交付物里。审计的复算脚本用的是契约枚举，因此一眼看出 52 条越界。",
+  "root_cause_agrees_with_audit": true,
+  "mapping_table": [
+    {"raw": "B_VALUE_CHAIN", "canonical": "B_SUPPLY_CHAIN", "records": 30},
+    {"raw": "C_INSTITUTION_NETWORK", "canonical": "C_INSTITUTIONAL_NETWORK", "records": 20},
+    {"raw": "D_EVENT_BACKTRACE", "canonical": "D_EVENT_BACKTRACK", "records": 2}
+  ],
+  "modified_files": [
+    {"file": "research/v0.6.2/round2/scripts/r2_schema.py", "status": "new", "key_lines": "CANONICAL_DISCOVERY(7) / DISCOVERY_ALIASES(3) / normalize_discovery_method() / DiscoveryMethodError / validate_record()"},
+    {"file": "research/v0.6.2/round2/scripts/r2_normalize.py", "status": "new", "key_lines": "build() 保留 51 原键 + 追加 discovery_method_raw；107 条逐条 validate_record"},
+    {"file": "research/v0.6.2/round2/data/06_SOURCE_REGISTRY_SCHEMA_V062.json", "status": "new", "key_lines": "$defs.source 52 字段、additionalProperties=false、discovery_method 只接受 7 个契约值"},
+    {"file": "research/v0.6.2/round2/data/discovery_method_mapping.json", "status": "new", "key_lines": "别名表 + 每条的判定依据 + 未知值策略"},
+    {"file": "backend/tests/test_v062_round2.py", "status": "new", "key_lines": "test_alias_table_is_exactly_the_three_audited_values / test_unknown_discovery_method_raises_instead_of_silent_drop / test_all_107_records_pass_unified_schema / test_normalized_counts_and_raw_preserved"},
+    {"file": "research/v0.6.2/scripts/import_round2.py", "status": "new", "key_lines": "导入前二次 schema 校验；discovery_method_raw 必须存在，否则整批拒绝"}
+  ],
+  "evidence": [
+    "research/v0.6.2/records/r2_repro/before.json（复算 MATCH：52 条越界、值分布 30/20/2、与审计 source_id 集合相等）",
+    "research/v0.6.2/records/r2_repro/after_normalize.json（107/107 通过，0 越界，52 条映射，55 条 raw==canonical）",
+    "research/v0.6.2/round2/data/round2_normalized.json（107 × 52 入库真值）",
+    "research/v0.6.2/round2/data/discovery_method_mapping.json（别名表 + 依据）",
+    "backend/tests/test_v062_round2.py（映射表/未知值/全量校验/保真 4 组断言）"
+  ],
+  "verification": {
+    "unit_tests": [
+      "别名表取值被锁死为审计认定的 3 条（多一条即失败）",
+      "B_VALUE_CHAIN→B_SUPPLY_CHAIN / C_INSTITUTION_NETWORK→C_INSTITUTIONAL_NETWORK / D_EVENT_BACKTRACE→D_EVENT_BACKTRACK",
+      "Z_MADE_UP_CHAIN / None / 小写 b_value_chain → 均抛 DiscoveryMethodError",
+      "107 条逐条通过 v0.6.2 统一 schema（0 失败）",
+      "字段数 44 + 7 + 1 = 52；第一轮 44 字段一个不少、无未声明字段",
+      "映射后总数仍 107；52 条 raw != canonical 且 raw 命中别名表",
+      "幂等：对规范化结果再跑一次规范化，值不变、mapped=False"
+    ],
+    "commands": [
+      "python research/v0.6.2/round2/scripts/r2_repro_check.py   # verdict MATCH",
+      "python research/v0.6.2/round2/scripts/r2_normalize.py     # verdict PASS",
+      "pytest backend/tests/test_v062_round2.py -k 'discovery or schema or repro'"
+    ]
+  },
+  "residual_risk": [
+    "原始记录仍用自造枚举（我方只做规范化，不改上游字节）；若上游第三轮沿用旧命名，别名表需要扩展并补依据——届时若出现无法判定的新值，导入会整批失败而不是静默降级，属预期行为。",
+    "`discovery_method` 目前只做字符串规范化，没有反向校验“该记录的发现路径是否真的与枚举语义相符”（例如 E_MULTILINGUAL 是否真有多语种证据），语义正确性仍依赖人工抽查。",
+    "provider 记录 ID 形如 `src_r2_*`，不符合我方 `src_<b32[16]>` 规范，因此我方 source_id 一律重算；这意味着“同一个来源”在我方与上游是两套 ID，跨轮对账必须走 provenance.provider_record_id。",
+    "52 条映射是拼写层修正，未经上游书面确认；已保留 raw 值，可随时逐字回滚。"
+  ]
+}

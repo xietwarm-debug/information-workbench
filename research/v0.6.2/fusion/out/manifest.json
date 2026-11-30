@@ -1,0 +1,33 @@
+{
+ "generated_at": "2026-11-30T03:11:27Z",
+ "source": "research\\v0.6.1\\fusion\\out\\merged_registry_with_probes.json",
+ "output": "research\\v0.6.2\\fusion\\out\\merged_registry_with_probes.v2.json",
+ "records": 390,
+ "rules": {
+  "version": "v1",
+  "schema": "source_identity.rules/1",
+  "path": "E:\\Work\\search\\iw-v062\\config\\source_identity.rules.v1.json",
+  "sha256": "551790539fe8193b14ba1794833bee88c68c1c9ce2cb14b2874ee9009f81fdbe",
+  "organizations": 275,
+  "platform_domains": 44,
+  "legal_form_suffixes": 26,
+  "name_aliases": 4,
+  "bindings": 0,
+  "ambiguous_domains": 12,
+  "ambiguous_names": 7
+ },
+ "changed_fields": {
+  "organization_id": 70,
+  "publisher_id": 0,
+  "source_group_id": 0,
+  "independence_key": 56,
+  "publisher_role": 0
+ },
+ "organization_rule_histogram": {
+  "domain": 309,
+  "name_slug": 4,
+  "name": 77
+ },
+ "needs_review": 0,
+ "note": "以审定映射（规则文件 + identity_service.resolver）重建身份字段；v0.6.1 原文件保持不变以便追溯"
+}

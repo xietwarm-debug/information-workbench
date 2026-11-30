@@ -79,6 +79,11 @@ export interface ArticleCard {
   lang_method?: string | null;
   lang_confidence?: number | null;
   value_detail?: ValueDetail | null;
+  // ---- v0.6.2 可读材料 / 正文完整度（后端逐步落地；缺失时前端按 extraction_status + 字数兼容判定）
+  content_completeness?: string | null;
+  content_len?: number | null;
+  publisher_role?: string | null;
+  is_primary_material?: boolean | null;
 }
 
 export interface ArticleValue {
@@ -130,6 +135,8 @@ export interface ArticleDetail extends Omit<ArticleCard, "publisher" | "language
   clean_content: string | null;
   canonical_url: string | null;
   source_metadata: Record<string, unknown>;
+  /** v0.6.2：登记来源 ID（后端 /articles/{id} 若已透出则直接跳注册中心详情） */
+  registry_source_id?: string | null;
   channel: {
     ch_id: string; name: string; content_type: string | null; tier: string;
     tier_reason: string | null; update_freq: string | null; access: string | null;

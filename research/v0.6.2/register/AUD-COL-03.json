@@ -1,0 +1,48 @@
+{
+  "defect_id": "AUD-COL-03",
+  "phase": "D",
+  "severity": "P1",
+  "title": "任意非空摘要阻止可用原文抓取（且摘要被当成正文）",
+  "status": "FIXED",
+  "audit_baseline": "e7a4ead / v0.6.1 独立审计 03_COLLECTION_QUALITY_AUDIT.md + evidence/collection_probe.json#summary_short_circuit；ingest_bridge.py:523（summary 分支无条件 return）",
+  "root_cause": "`_prepare_body()` 的第二层 `if item.summary: return from_summary_only(...)` 无条件返回，详情兜底只对“完全无摘要”的条目可达；摘要还被记为 extraction_status='partial' 与正文混为一谈，没有任何字段区分“摘要”和“完整原文”。",
+  "audit_case": {
+    "input": "18 字摘要 + 同一 URL 上可提取 342~1706 字的详情页；详情预算=1",
+    "before": {"status": "partial", "body_chars": 18, "detail_calls": [], "budget_remaining": 1},
+    "after": {"status": "ok", "grade": "FULLTEXT", "body_chars": 1706, "contains_tail_sentence": true, "detail_calls": ["https://…/short"], "budget_remaining": 0, "summary_kept": "Short teaser only, eighteen"},
+    "after_detail_failure": {"status": "partial", "grade": "SUMMARY", "body_chars": 27, "summary_is_fulltext": false}
+  },
+  "fix": {
+    "files": ["backend/app/registry/ingest_bridge.py", "backend/app/registry/fulltext_backfill.py"],
+    "design": [
+      "_prepare_body 重写为分级返回 `BodyPlan(status, grade, content, raw_html, note, method, summary_text, fetched)`：完整原文优先（L1 feed 全文）→ 详情兜底 → **摘要仅作兜底候选**，只要还没到 FULLTEXT 且预算可用就允许抓详情",
+      "显式分级 FULLTEXT / PARTIAL / SUMMARY / STRUCTURED / METADATA / MISSING（`grade_of()` 是唯一折算入口）；摘要一律记 SUMMARY，**绝不标成完整原文**",
+      "写入侧：`articles.content_grade` 新列 + `source_metadata.content_grade/content_source/summary_chars/detail_fetched`；extraction_status 保持 v0.4 语义（FULLTEXT→ok，其余→partial/failed）",
+      "详情失败 → 保留 SUMMARY/partial 摘要并把 失败原因写入队列（fetch_error/fetch_empty/blocked/no_gain），`max_attempts` 到顶即 DEAD（无无限重试）",
+      "结构化记录（SDMX/JSON record/sitemap）单独记 STRUCTURED，不冒充全文（沿用 v0.4.1 的 dataset_like 口径）"
+    ]
+  },
+  "acceptance": [
+    {"criterion": "短摘要 + 可用详情 → 得到完整原文", "result": "PASS（18 字摘要 → FULLTEXT 1706 字，含尾部句子，1 次详情请求，预算正确扣减）"},
+    {"criterion": "详情失败才保留 partial 摘要", "result": "PASS（grade=SUMMARY / status=partial / 27 字 / 摘要原文完整保留）"},
+    {"criterion": "无无限重试", "result": "PASS（持续失败材料在 max_attempts=2 后置 DEAD，累计请求=2，后续轮次 0 请求）"},
+    {"criterion": "分级矩阵可复核", "result": "PASS（ok+500字=FULLTEXT；partial+500=PARTIAL；summary+18=SUMMARY；summary+500 仍=SUMMARY；structured=STRUCTURED；仅标题=METADATA；无标题无时间=MISSING）"}
+  ],
+  "evidence": {
+    "before": "research/v0.6.2/records/col_repro/before.json#col03_summary_short_circuit",
+    "after": "research/v0.6.2/records/col_repro/after.json#col03_summary_is_fallback",
+    "repro_script": ["research/v0.6.2/experiments/col_repro_before.py", "research/v0.6.2/experiments/col_repro_after.py"]
+  },
+  "tests": [
+    "backend/tests/test_v062_collection.py::test_col03_short_summary_is_fallback_not_terminal",
+    "backend/tests/test_v062_collection.py::test_col03_detail_failure_keeps_partial_summary",
+    "backend/tests/test_v062_collection.py::test_col03_grade_matrix_is_explicit",
+    "backend/tests/test_v062_collection.py::test_col03_no_infinite_retry_on_persistent_failure"
+  ],
+  "impact_surface": "ingest_bridge.py（_prepare_body 返回值由元组改为 BodyPlan，仅本模块与 fulltext_backfill 使用，无其它调用方）+ fulltext_backfill.py（分级常量/grade_of）。extraction_status 的既有取值域不变，因此 api/**、signals/**、events/** 的读取语义不受影响；新增分级只增字段。",
+  "remaining_risks": [
+    "`extraction_status='partial'` 现在既可能是 PARTIAL 也可能是 SUMMARY——只读旧字段的第三方消费者需要改看 content_grade",
+    "分级阈值（200 字全文线、80 字摘要线）沿用 v0.2.1 口径，未用真实语料重新校准",
+    "“详情页其实只是摘要页/列表页”的站点仍可能被判 PARTIAL（取决于提取器质量），未做站点级校验"
+  ]
+}

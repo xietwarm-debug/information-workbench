@@ -1,0 +1,162 @@
+{
+  "schema": "iw.v062.sec_repro/1",
+  "before": {
+    "cross_host": {
+      "url": "http://other.repro.example:4397/ok.txt",
+      "ok": true,
+      "final_url": "http://other.repro.example:4397/ok.txt",
+      "hop1_headers": {
+        "authorization": "Bearer FAKE-AUDIT-TOKEN",
+        "cookie": "sid=FAKE-AUDIT-COOKIE",
+        "x_api_key": "FAKE-AUDIT-KEY"
+      },
+      "hop1_requests": 1,
+      "hop2_requests": 1,
+      "hop2_received": [
+        {
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        }
+      ],
+      "authorization_leaked": true,
+      "cookie_leaked": true,
+      "api_key_leaked": true,
+      "auth_headers_dropped": []
+    },
+    "same_host": {
+      "ok": true,
+      "redirect_chain": 2,
+      "received": [
+        {
+          "path": "/r1",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        },
+        {
+          "path": "/r2",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        },
+        {
+          "path": "/hop2",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        }
+      ],
+      "authorization_kept": true,
+      "cookie_kept": true,
+      "auth_headers_dropped": []
+    },
+    "https_downgrade": {
+      "requests": [
+        {
+          "url": "https://93.184.216.34/start",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        },
+        {
+          "url": "http://93.184.216.34/ok",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        }
+      ],
+      "ok": true,
+      "hop2_authorization": "Bearer FAKE-AUDIT-TOKEN",
+      "authorization_leaked": true,
+      "auth_headers_dropped": []
+    },
+    "severity_claim": "跨源/降级跳仍携带 Authorization+Cookie+X-Api-Key（审计 AUD-SEC-01）"
+  },
+  "git_head": "dcca5bb199285b6d7fec6d793336ccec75effb9a",
+  "labels_recorded": [
+    "after",
+    "before"
+  ],
+  "after": {
+    "cross_host": {
+      "url": "http://other.repro.example:4466/ok.txt",
+      "ok": true,
+      "final_url": "http://other.repro.example:4466/ok.txt",
+      "hop1_headers": {
+        "authorization": "Bearer FAKE-AUDIT-TOKEN",
+        "cookie": "sid=FAKE-AUDIT-COOKIE",
+        "x_api_key": "FAKE-AUDIT-KEY"
+      },
+      "hop1_requests": 1,
+      "hop2_requests": 1,
+      "hop2_received": [
+        {
+          "authorization": null,
+          "cookie": null,
+          "x_api_key": null
+        }
+      ],
+      "authorization_leaked": false,
+      "cookie_leaked": false,
+      "api_key_leaked": false,
+      "auth_headers_dropped": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    "same_host": {
+      "ok": true,
+      "redirect_chain": 2,
+      "received": [
+        {
+          "path": "/r1",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        },
+        {
+          "path": "/r2",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        },
+        {
+          "path": "/hop2",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        }
+      ],
+      "authorization_kept": true,
+      "cookie_kept": true,
+      "auth_headers_dropped": []
+    },
+    "https_downgrade": {
+      "requests": [
+        {
+          "url": "https://93.184.216.34/start",
+          "authorization": "Bearer FAKE-AUDIT-TOKEN",
+          "cookie": "sid=FAKE-AUDIT-COOKIE",
+          "x_api_key": "FAKE-AUDIT-KEY"
+        },
+        {
+          "url": "http://93.184.216.34/ok",
+          "authorization": null,
+          "cookie": null,
+          "x_api_key": null
+        }
+      ],
+      "ok": true,
+      "hop2_authorization": null,
+      "authorization_leaked": false,
+      "auth_headers_dropped": [
+        "Authorization",
+        "Cookie",
+        "X-Api-Key"
+      ]
+    },
+    "severity_claim": "跨源/降级跳仍携带 Authorization+Cookie+X-Api-Key（审计 AUD-SEC-01）"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "label": "before",
+  "code_root": "E:\\Work\\Knowledge-OS\\information-workbench-audit",
+  "scope": "OFFLINE synthetic SQLite fixtures; production detector/falsifier/opportunity; no network/LLM",
+  "generated_at": "2026-11-30T11:03:03",
+  "SIG-01_live_default_clock_stale_db": {
+    "ok": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "candidate_count": 1,
+    "candidate_modes": [
+      "LIVE"
+    ],
+    "telemetry": {
+      "as_of": "2025-01-01 00:00:00",
+      "recent_start": "2024-12-25 00:00:00",
+      "baseline_start": "2024-11-27 00:00:00",
+      "discovery_mode": "LIVE",
+      "strict_collected": false,
+      "unknown_date_filtered": 0,
+      "future_after_cutoff_masked": 0,
+      "active_search_filtered": 0,
+      "backfill_recent_filtered": 0,
+      "marketing_or_dup_filtered": 0,
+      "single_source_bursts_suppressed": 0,
+      "recent_eligible_articles": 6,
+      "recent_distinct_materials": 6,
+      "baseline_eligible_articles": 0,
+      "baseline_distinct_materials": 0
+    },
+    "data_staleness": null,
+    "supports_clock_injection": true,
+    "first_candidate": {
+      "signal_id": "WS8d3be63562e76728",
+      "discovery_mode": "LIVE",
+      "window_start": "2024-12-25 00:00:00",
+      "window_end": "2025-01-01 00:00:00",
+      "independent_source_count": 2
+    }
+  },
+  "SIG-01_replay_2025_window": {
+    "ok": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "candidate_count": 1,
+    "candidate_modes": [
+      "REPLAY"
+    ],
+    "telemetry": {
+      "as_of": "2025-01-10 00:00:00",
+      "recent_start": "2024-12-27 00:00:00",
+      "baseline_start": "2024-11-29 00:00:00",
+      "discovery_mode": "REPLAY",
+      "strict_collected": false,
+      "unknown_date_filtered": 0,
+      "future_after_cutoff_masked": 0,
+      "active_search_filtered": 0,
+      "backfill_recent_filtered": 0,
+      "marketing_or_dup_filtered": 0,
+      "single_source_bursts_suppressed": 0,
+      "recent_eligible_articles": 6,
+      "recent_distinct_materials": 6,
+      "baseline_eligible_articles": 0,
+      "baseline_distinct_materials": 0
+    },
+    "data_staleness": null,
+    "supports_clock_injection": true,
+    "first_candidate": {
+      "signal_id": "WS05a27ce149d4f8c6",
+      "discovery_mode": "REPLAY",
+      "window_start": "2024-12-27 00:00:00",
+      "window_end": "2025-01-10 00:00:00",
+      "independent_source_count": 2
+    }
+  },
+  "SIG-01_replay_missing_as_of": {
+    "ok": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "candidate_count": 1,
+    "candidate_modes": [
+      "REPLAY"
+    ],
+    "telemetry": {
+      "as_of": "2025-01-01 00:00:00",
+      "recent_start": "2024-12-25 00:00:00",
+      "baseline_start": "2024-11-27 00:00:00",
+      "discovery_mode": "REPLAY",
+      "strict_collected": false,
+      "unknown_date_filtered": 0,
+      "future_after_cutoff_masked": 0,
+      "active_search_filtered": 0,
+      "backfill_recent_filtered": 0,
+      "marketing_or_dup_filtered": 0,
+      "single_source_bursts_suppressed": 0,
+      "recent_eligible_articles": 6,
+      "recent_distinct_materials": 6,
+      "baseline_eligible_articles": 0,
+      "baseline_distinct_materials": 0
+    },
+    "data_staleness": null,
+    "supports_clock_injection": true,
+    "first_candidate": {
+      "signal_id": "WS05a27ce149d4f8c6",
+      "discovery_mode": "REPLAY",
+      "window_start": "2024-12-25 00:00:00",
+      "window_end": "2025-01-01 00:00:00",
+      "independent_source_count": 2
+    }
+  },
+  "SIG-01_injected_clock_live": {
+    "error": "TypeError: detect_candidates() got an unexpected keyword argument 'now'",
+    "candidates": [],
+    "supports_clock_injection": false
+  },
+  "SIG-01_fresh_db_live_default": {
+    "ok": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "candidate_count": 1,
+    "candidate_modes": [
+      "LIVE"
+    ],
+    "telemetry": {
+      "as_of": "2026-11-29 00:00:00",
+      "recent_start": "2026-11-22 00:00:00",
+      "baseline_start": "2026-10-25 00:00:00",
+      "discovery_mode": "LIVE",
+      "strict_collected": false,
+      "unknown_date_filtered": 0,
+      "future_after_cutoff_masked": 0,
+      "active_search_filtered": 0,
+      "backfill_recent_filtered": 0,
+      "marketing_or_dup_filtered": 0,
+      "single_source_bursts_suppressed": 0,
+      "recent_eligible_articles": 6,
+      "recent_distinct_materials": 6,
+      "baseline_eligible_articles": 0,
+      "baseline_distinct_materials": 0
+    },
+    "data_staleness": null,
+    "supports_clock_injection": true,
+    "first_candidate": {
+      "signal_id": "WS8d3be63562e76728",
+      "discovery_mode": "LIVE",
+      "window_start": "2026-11-22 00:00:00",
+      "window_end": "2026-11-29 00:00:00",
+      "independent_source_count": 2
+    }
+  },
+  "SIG-02_counter_quotes": {
+    "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.": {
+      "impact": "FALSIFIES",
+      "quote_snippet": "Coding agents were not abandoned;",
+      "reason": null,
+      "flags": null
+    },
+    "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.": {
+      "impact": "FALSIFIES",
+      "quote_snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+      "reason": null,
+      "flags": null
+    },
+    "Coding agents were never abandoned by any vendor; the rumour was false.": {
+      "impact": "FALSIFIES",
+      "quote_snippet": "Coding agents were never abandoned by any vendor;",
+      "reason": null,
+      "flags": null
+    },
+    "Our independent experiment confirms the results were not reproducible; we abandoned the approach after repeated severe failures.": {
+      "impact": "NONE",
+      "quote_snippet": null,
+      "reason": null,
+      "flags": null
+    },
+    "The proposed agentic AI conformance specification was formally retracted and cancelled after security auditors disproved its isolation guarantees under concurrent tool calls.": {
+      "impact": "FALSIFIES",
+      "quote_snippet": "The proposed agentic AI conformance specification was formally retracted and cancelled after security auditors disproved its isolation guarantees under concurrent tool calls.",
+      "reason": null,
+      "flags": null
+    },
+    "Independent replication across three cloud providers disproved and debunked the agentic AI conformance benchmark results due to severe evaluation harness leakage.": {
+      "impact": "FALSIFIES",
+      "quote_snippet": "Independent replication across three cloud providers disproved and debunked the agentic AI conformance benchmark results due to severe evaluation harness leakage.",
+      "reason": null,
+      "flags": null
+    }
+  },
+  "SIG-03_audit_sentences": {
+    "Success probability is 99%.": "Success probability is 99%.",
+    "预计收入为500万元。": "预计收入为500万元。",
+    "ROI 50% guaranteed": "【定性需求待实证，不作无根据规模估算】 50% guaranteed",
+    "Annual revenue will reach $500 million.": "Annual revenue will reach $500 million.",
+    "2024 年营收 12.3 亿美元，来源：公司年报": "2024 年营收 12.3 亿美元，来源：公司年报",
+    "Annual revenue was $12.3 billion in 2024, according to the audited annual report.": "Annual revenue was $12.3 billion in 2024, according to the audited annual report."
+  }
+}

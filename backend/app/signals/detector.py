@@ -5,6 +5,9 @@ signals/detector.py —— 去偏置弱信号候选检测引擎（Stage D §12.1
   1. 严格时间门禁：仅允许 `published_at IS NOT NULL` 且 `published_at <= as_of` 的记录进入时间序列；
      LIVE 模式下近期窗口严格限定 `time_state IN ('NEW', 'UPDATED')`，隔离 `BACKFILL` 与 `UNKNOWN_DATE`；
      REPLAY 模式下严格屏蔽所有 `published_at > as_of`（及可选 `collected_at > as_of`）的未来数据，零未来泄漏。
+  1b. 时钟真实性（v0.6.2 SIG-01）：LIVE 默认截止时间**取真实 UTC now**（`now=` 可注入测试时钟），
+     绝不回退成库内 `MAX(published_at)`；REPLAY **必须显式**给出 `as_of`，缺参数直接 `ValueError`；
+     数据停更时返回 `data_staleness`（采集停滞/缺少近期证据），不让历史材料伪装成"近期变化"。
   2. 主动搜索采样偏差隔离：`discovery_method != 'SUBSCRIPTION'`（如 `EVENT_SEARCH`）全部统计进
      `active_search_filtered_count`，绝不允许主动搜索抓取的密集网页自我印证成“新趋势”。
   3. 原始材料与转载去重：调用 `source_identity.count_independent_sources_for_articles()` 执行
@@ -222,7 +225,7 @@ def _parse_dt(val: str | datetime | None) -> datetime | None:
     if val is None:
         return None
     if isinstance(val, datetime):
-        return val.replace(tzinfo=None) if val.tzinfo else val
+        return val.astimezone(timezone.utc).replace(tzinfo=None) if val.tzinfo else val
     s = str(val).strip()
     if not s:
         return None
@@ -236,6 +239,25 @@ def _parse_dt(val: str | datetime | None) -> datetime | None:
             return datetime.strptime(s_norm[:10], "%Y-%m-%d")
         except ValueError:
             return None
+
+
+def utc_now() -> datetime:
+    """真实 UTC now（naive，与库内 `published_at` 的存储口径一致）。
+
+    v0.6.2 SIG-01：LIVE 默认截止时间只能来自真实时钟，绝不能回退为库内最新发布日期。
+    """
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def resolve_clock(now: datetime | str | None = None) -> datetime:
+    """解析注入时钟：支持 datetime / ISO 字符串 / 返回 datetime 的可调用对象（clock 依赖）。"""
+    if now is None:
+        return utc_now()
+    raw = now() if callable(now) else now
+    dt = _parse_dt(raw)
+    if dt is None:
+        raise ValueError(f"非法时钟注入值 {raw!r}：需 datetime、ISO 时间字符串或返回 datetime 的可调用对象。")
+    return dt
 
 
 def _norm_concept(raw: str) -> str:
@@ -312,9 +334,62 @@ def _extract_verified_quote(clean_content: str | None, keywords: list[str]) -> d
     return {"quote_verified": False, "snippet": None, "char_start": None, "char_end": None}
 
 
+def _compute_data_staleness(
+    con,
+    *,
+    as_of_dt: datetime,
+    as_of_source: str,
+    recent_start: datetime,
+    recent_eligible_articles: int,
+    staleness_days: int,
+) -> dict:
+    """如实计算数据新鲜度：最新发布日期 / 距截止天数 / 是否采集停滞（v0.6.2 SIG-01）。
+
+    设计纪律：数据停更 **不得** 反向把 `as_of` 拖回历史，也不得把历史材料判定为"近期变化"，
+    只在返回结构里如实标注"采集停滞 / 缺少近期证据"，把解释权交给前端与研究流程。
+    """
+    row = con.execute(
+        "SELECT MAX(published_at), MAX(collected_at) FROM articles "
+        "WHERE published_at IS NOT NULL AND COALESCE(time_state,'') <> 'FUTURE_DATE'"
+    ).fetchone()
+    latest_pub = _parse_dt(row[0]) if row else None
+    latest_col = _parse_dt(row[1]) if row else None
+    days_since = None
+    if latest_pub is not None:
+        days_since = max(0, (as_of_dt - latest_pub).days)
+    threshold = max(1, int(staleness_days))
+    stalled = latest_pub is None or (days_since is not None and days_since > threshold)
+    has_recent = int(recent_eligible_articles or 0) > 0
+    if stalled:
+        note = (
+            f"采集停滞/缺少近期证据：库内最新材料发布于 {latest_pub.isoformat(sep=' ') if latest_pub else '无'}"
+            f"（距截止时间 {days_since if days_since is not None else '未知'} 天 > 阈值 {threshold} 天），"
+            f"近期窗口（{recent_start.strftime('%Y-%m-%d')} 起）内有效材料 {int(recent_eligible_articles or 0)} 份；"
+            "系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。"
+        )
+    else:
+        note = (
+            f"存在近期证据：库内最新材料发布于 {latest_pub.isoformat(sep=' ') if latest_pub else '无'}"
+            f"（距截止时间 {days_since} 天 ≤ 阈值 {threshold} 天），"
+            f"近期窗口内有效材料 {int(recent_eligible_articles or 0)} 份。"
+        )
+    return {
+        "as_of": as_of_dt.isoformat(sep=" "),
+        "as_of_source": as_of_source,
+        "latest_published_at": latest_pub.isoformat(sep=" ") if latest_pub else None,
+        "latest_collected_at": latest_col.isoformat(sep=" ") if latest_col else None,
+        "days_since_latest_publication": days_since,
+        "stale_threshold_days": threshold,
+        "collection_stalled": bool(stalled),
+        "has_recent_evidence": has_recent,
+        "note": note,
+    }
+
+
 def detect_candidates(
     *,
     as_of: datetime | None = None,
+    now: datetime | str | None = None,
     recent_days: int = 7,
     baseline_days: int = 28,
     discovery_mode: str = "LIVE",
@@ -322,21 +397,41 @@ def detect_candidates(
     min_independent_sources: int = 2,
     strict_collected: bool = False,
     limit: int = 20,
+    staleness_days: int = 30,
+    future_tolerance_hours: float = 12.0,
 ) -> dict:
-    """执行去偏置弱信号检测（兼容 LIVE 实时库与 REPLAY 历史截止时间回放）。"""
+    """执行去偏置弱信号检测（兼容 LIVE 实时库与 REPLAY 历史截止时间回放）。
+
+    时钟语义（v0.6.2 SIG-01 修复）：
+      · `as_of` 显式给出：以该时刻为截止（REPLAY 语义），不做任何回退推断；
+      · `as_of` 缺省 + `discovery_mode="LIVE"`：截止时间 = **真实 UTC now**（或 `now=` 注入的测试时钟），
+        绝不再使用 `MAX(published_at)` 回退到历史，因此"旧库无新料"只会得到 0 条实时信号；
+      · `as_of` 缺省 + `discovery_mode="REPLAY"`：直接 `ValueError`（REPLAY 必须显式指定历史窗口，禁止猜测）。
+    返回结构中含 `data_staleness`（采集停滞 / 缺少近期证据），供前端如实呈现数据新鲜度。
+    """
     con = raw_connect()
     try:
-        if as_of is None:
-            max_pub_row = con.execute(
-                "SELECT MAX(published_at) FROM articles "
-                "WHERE published_at IS NOT NULL AND COALESCE(time_state,'') <> 'FUTURE_DATE'"
-            ).fetchone()
-            as_of_dt = _parse_dt(max_pub_row[0]) or datetime.now(timezone.utc).replace(tzinfo=None)
-            now_cap = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=12)
-            if as_of_dt > now_cap:
-                as_of_dt = now_cap
+        mode = (discovery_mode or "LIVE").upper()
+        now_dt = resolve_clock(now)
+        if as_of is not None:
+            parsed_as_of = _parse_dt(as_of)
+            if parsed_as_of is None:
+                raise ValueError(f"非法 as_of={as_of!r}：需可解析的 datetime / ISO 时间字符串。")
+            as_of_dt = parsed_as_of
+            as_of_source = "REPLAY_EXPLICIT" if mode == "REPLAY" else "EXPLICIT"
+        elif mode == "REPLAY":
+            raise ValueError(
+                "REPLAY 模式必须显式提供历史截止时间 as_of=...："
+                "禁止依据数据库最新发布日期自动推断回放窗口（v0.6.2 SIG-01）。"
+            )
         else:
-            as_of_dt = _parse_dt(as_of) or datetime.now(timezone.utc).replace(tzinfo=None)
+            as_of_dt = now_dt
+            as_of_source = "REAL_NOW"
+
+        # 未来数据容忍窗口：仅 LIVE 真实时钟生效（容忍 ≤12h 的时区/发布提前偏差），
+        # REPLAY / 显式截止时间一律 0 容忍，保证零未来泄漏。
+        tol = timedelta(hours=max(0.0, float(future_tolerance_hours))) if as_of_source == "REAL_NOW" else timedelta(0)
+        window_end_dt = as_of_dt + tol
 
         recent_start = as_of_dt - timedelta(days=max(1, int(recent_days)))
         baseline_start = recent_start - timedelta(days=max(7, int(baseline_days)))
@@ -344,6 +439,10 @@ def detect_candidates(
         # 统计被门禁拦截的偏置样本数（完全透明可审计）
         telemetry = {
             "as_of": as_of_dt.isoformat(sep=" "),
+            "as_of_source": as_of_source,
+            "now": now_dt.isoformat(sep=" "),
+            "window_end": window_end_dt.isoformat(sep=" "),
+            "future_tolerance_hours": round(tol.total_seconds() / 3600.0, 2),
             "recent_start": recent_start.isoformat(sep=" "),
             "baseline_start": baseline_start.isoformat(sep=" "),
             "discovery_mode": discovery_mode,
@@ -448,8 +547,8 @@ def detect_candidates(
                 telemetry["unknown_date_filtered"] += 1
                 continue
 
-            # 零未来泄漏硬门禁：发布时间（以及 strict_collected 模式下的采集时间）不得晚于 as_of_dt
-            if pub_dt > as_of_dt or (strict_collected and col_dt is not None and col_dt > as_of_dt):
+            # 零未来泄漏硬门禁：发布时间（以及 strict_collected 模式下的采集时间）不得晚于窗口截止
+            if pub_dt > window_end_dt or (strict_collected and col_dt is not None and col_dt > window_end_dt):
                 telemetry["future_after_cutoff_masked"] += 1
                 continue
 
@@ -464,7 +563,7 @@ def detect_candidates(
             rec["mat_key"] = rec["source_identity"] or f"AID:{aid}"
             rec["pub_key"] = rec["pub_id"] or rec["pub_name"] or f"PUB:{aid}"
 
-            if recent_start < pub_dt <= as_of_dt:
+            if recent_start < pub_dt <= window_end_dt:
                 # LIVE 模式下额外检查 time_state：BACKFILL 补采旧闻不得冒充今日/近期新趋势
                 if discovery_mode.upper() == "LIVE" and tstate == "BACKFILL":
                     telemetry["backfill_recent_filtered"] += 1
@@ -482,17 +581,32 @@ def detect_candidates(
         telemetry["baseline_eligible_articles"] = len(baseline_arts)
         telemetry["baseline_distinct_materials"] = baseline_total_mats
 
+        data_staleness = _compute_data_staleness(
+            con,
+            as_of_dt=as_of_dt,
+            as_of_source=as_of_source,
+            recent_start=recent_start,
+            recent_eligible_articles=len(recent_arts),
+            staleness_days=staleness_days,
+        )
+        telemetry["data_staleness_days"] = data_staleness["days_since_latest_publication"]
+        telemetry["collection_stalled"] = data_staleness["collection_stalled"]
+
         if recent_total_mats < 6:
+            stale_suffix = ""
+            if data_staleness["collection_stalled"]:
+                stale_suffix = " " + data_staleness["note"]
             return {
                 "ok": True,
                 "abstained": True,
                 "abstain_reason": (
                     f"近期窗口有效订阅材料仅 {recent_total_mats} 份（低于最低统计门槛 6 份），"
-                    "系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。"
+                    "系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。" + stale_suffix
                 ),
                 "candidates": [],
                 "suppressed_examples": [],
                 "telemetry": telemetry,
+                "data_staleness": data_staleness,
             }
 
         # 提取每篇文章对应的具体候选概念键
@@ -775,6 +889,7 @@ def detect_candidates(
                 "secondary_domains": sec_doms,
                 "state": state,
                 "discovery_mode": discovery_mode.upper(),
+                "as_of_source": as_of_source,
                 "window_start": recent_start,
                 "window_end": as_of_dt,
                 "what_changed": what_changed,
@@ -844,6 +959,7 @@ def detect_candidates(
             "candidates": deduped,
             "suppressed_examples": suppressed_examples,
             "telemetry": telemetry,
+            "data_staleness": data_staleness,
         }
     finally:
         con.close()

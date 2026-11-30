@@ -1,0 +1,76 @@
+{
+  "defect_id": "ID-01",
+  "phase": "C",
+  "original_severity": "P1",
+  "title": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+  "audit_locator": {
+    "file": "backend/app/registry/import_service.py",
+    "line": 615
+  },
+  "original_evidence": {
+    "trigger": "比较 merged_registry.json 与 runtime-copy.db 的同 source_id organization_id",
+    "reproduction_steps": [
+      "python research/v0.6.2/scripts/identity_repro.py（before 段读 v0.6.1 交付文件 + 本代理库副本 data/runtime/v062_ident.db）",
+      "比较 v0.6.1 交付文件与运行库同 source_id 的 organization_id / independence_key"
+    ],
+    "actual_result": "复现一致：390 条中 70 条 organization_id 不同（另 56 条 independence_key 不同，0 条 publisher/group 不同）",
+    "expected_result": "标准重新导入可复现最终关系（空库导入 == 升级库）",
+    "raw_evidence": [
+      "research/v0.6.2/records/identity_repro/before.json",
+      "research/v0.6.2/records/identity_repro/summary.json"
+    ],
+    "impact_scope": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+    "uncertainties": "70 条 group 待复核是记录中的待办，不等于 70 条已证实错误；本次未在生产主副本上执行重导入"
+  },
+  "audit_claimed_root_cause": "导入直接接受文件ID；平台修复为独立运行库脚本",
+  "audit_recommended_fix": "以审定身份映射生成版本化数据迁移，并重建交付文件",
+  "acceptance_criteria": "空库导入和升级库逐 source_id 比较 org/group/publisher/material link 一致",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "research/v0.6.2/records/identity_repro/before.json（ID-01：v0.6.1_delivery.diff_counts.organization_id = 70）",
+    "research/v0.6.2/records/identity_repro/after.json（ID-01：v0.6.2_delivery.diff_counts.organization_id = 0）"
+  ],
+  "root_cause": "① 机构重键（v0.6.1 research/v0.6.1/fixes/fix_org_identity.py）只作用于运行库，融合交付文件仍写旧平台域机构 ID；② import_service.row_values() 原样接受文件里的 organization_id（identity.py:615 一带），没有重算，于是同一文件在空库与升级库上落到不同机构；③ 机构键的规则本身分散在三处硬编码（生产 identity.py / 研究 se_v06 / fixes 脚本），无法一次重算全部对齐。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "config/source_identity.rules.v1.json（新增：唯一版本化规则文件，含 275 家机构审定注册表）",
+    "backend/app/identity_service/__init__.py（新增）",
+    "backend/app/identity_service/rules.py（新增：规则加载 + 归一化原语，唯一实现）",
+    "backend/app/identity_service/resolver.py（新增：resolve_organization/publisher/material/classify_reference/independence）",
+    "backend/app/registry/identity.py（organization_id_for 改为转调唯一解析服务；原语改为转调 rules）",
+    "backend/app/registry/import_service.py（仅身份相关：新增 resolve_record_identity()，row_values 用解析结果，dry-run 新增 identity_drift / identity_needs_review 计数与 IDENTITY_ORG_DRIFT / IDENTITY_ORG_UNCERTAIN / PUBLISHER_ON_PLATFORM_HOST 三个 issue）",
+    "research/v0.6.2/scripts/build_identity_rules.py（新增：从审定运行库生成规则文件，可复算）",
+    "research/v0.6.2/scripts/identity_migration.py（新增：幂等迁移 + JSONL 审计日志 + --rollback）",
+    "research/v0.6.2/scripts/rebuild_delivery.py（新增：重建 v2 交付文件 + 空库/升级库对账）",
+    "research/v0.6.2/fusion/out/merged_registry_with_probes.v2.json（新增交付文件，390 条）",
+    "research/v0.6.2/records/identity_migration.json、identity_migration_log.jsonl、identity_review.json、delivery_rebuild.json、empty_vs_upgraded.json（新增记录）"
+  ],
+  "migration": {
+    "required": true,
+    "revision": null,
+    "notes": "**不需要 alembic revision**：本次只改数据（registry_sources.organization_id / publisher_key / independence_key，source_groups.organization_id，organizations 行），没有新增/修改任何表或列（复核留痕复用既有 review_queue 表）。因此不改 backend/migrations/versions/，也不改 models.py。版本化数据迁移=research/v0.6.2/scripts/identity_migration.py：① 幂等（目标值只由规则文件决定；第二次运行 changed_rows=0、group_fk_fixed=0，已实测）；② 审计日志 research/v0.6.2/records/identity_migration_log.jsonl（head + 每处改动 before/after/规则/证据）；③ 可回滚（--rollback 逆放最后一次 applied run；整库回滚=从 --backup-dir 的 sqlite 在线备份恢复，路径写在日志 head.backup）。执行顺序：identity_migration.py --apply → rebuild_delivery.py rebuild → rebuild_delivery.py verify。"
+  },
+  "regression_tests": [
+    "backend/tests/test_v062_identity.py::test_delivery_v2_is_schema_importable_and_zero_drift",
+    "backend/tests/test_v062_identity.py::test_delivery_v2_records_platform_and_organization_separately",
+    "backend/tests/test_v062_identity.py::test_import_dry_run_reports_identity_drift_instead_of_silently_accepting",
+    "research/v0.6/source_engineering/tests/test_v062_identity_parity.py::test_research_side_reproduces_delivery_identities"
+  ],
+  "test_results": {
+    "backend_full_suite": "545 passed / 5 failed / 1 skipped（当次全量；5 项失败均属其它代理在途改动，见 research/v0.6.2/records/identity_repro/test_attribution.json；排除本代理新增测试模块后为 515 passed / 6 failed，说明 collection 的 3 项与本项无关）",
+    "backend_test_v062_identity": "30 passed",
+    "research_tests": "64 passed（基线 50 + 新增 14）",
+    "empty_vs_upgraded": "compared_sources=390, empty_vs_upgraded_diff_rows=0, delivery_vs_upgraded_diff_rows=0, consistent=true",
+    "empty_db": "390 sources / 275 organizations / 343 groups",
+    "upgraded_db": "390 sources / 275 organizations / 343 groups",
+    "migration_first_run": "changed_rows=0（升级库已是审定键）, group_fk_fixed=70（70 行 → 59 个不同 group 行）",
+    "migration_second_run": "changed_rows=0, group_fk_fixed=0 → 幂等",
+    "rollback_check": "research/v0.6.2/records/identity_rollback_check.json：probe A 幂等 PASS、probe B 回滚 PASS（59 个 group 行还原、343/343 group 与 390/390 source 回到迁前值）"
+  },
+  "commit_sha": null,
+  "rollback_method": "① python research/v0.6.2/scripts/identity_migration.py --db <db> --rollback（按 JSONL 日志逆放最后一次 apply：逐行还原 organization_id/publisher_key/independence_key/source_group_id，恢复 source_groups.organization_id，把迁移中新建的 organization 标软删）；② 整库恢复：copy data/runtime/backups/<db>_pre_identity_<ts>.db <db>（备份在 apply 前自动生成，路径见日志 head.backup）。交付文件回滚：v2 文件是新增文件，删除即可；v0.6.1 原文件未被改写。",
+  "remaining_risks": "① 机构键的'同机构多域名'（方向二）仍可能拆成两个机构：无显式 alias 时按域名键并标 needs_review（宁可漏并不可错并），已列在 identity_review.json；② 70 条分组只修了 organization_id 外键，未并组（并组=改变事件级独立性口径，必须人工裁决），已逐条写入 review_queue（reason=IDENTITY_GROUP_REVIEW）与本记录；③ 8 个同名 publisher 跨 org 保留为不同机构（needs_review 逐条列出）；④ 导入默认 shadow 模式（报告漂移而非强制改名），强制模式需 IW_SOURCE_IDENTITY_ENFORCE=1。",
+  "resolution_status": "FIXED",
+  "verified_by": null,
+  "verified_at": null
+}

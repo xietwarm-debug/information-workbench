@@ -1,0 +1,70 @@
+{
+  "defect_id": "DEP-02",
+  "phase": "F",
+  "original_severity": "P2",
+  "title": "PDF 测试要求依赖不存在，安装真实能力后反而失败",
+  "audit_locator": {
+    "file": "backend/tests/test_v06_probe_health.py",
+    "line": 315
+  },
+  "original_evidence": {
+    "trigger": "在装了 pypdf 7.2.0 的环境跑后端全量测试",
+    "reproduction_steps": [
+      "pip install pypdf==7.2.0",
+      "cd backend && python -m pytest tests/test_v06_probe_health.py -q",
+      "pip uninstall -y pypdf && 重跑同一用例（通过）"
+    ],
+    "actual_result": "有 pypdf 时 test_pdf_adapter_real_fixture_and_unsupported_runtime 失败（hard assert capabilities()==[]）；卸载后通过",
+    "expected_result": "PDF 有库/无库两种能力状态都有确定性测试，与开发机装没装包无关",
+    "raw_evidence": [
+      "docs/audit/v0.6.1/evidence/backend-pdf-without-library.log（只读审计证据）",
+      "docs/audit/v0.6.1/evidence/pdf-uninstall.log",
+      "docs/audit/v0.6.1/evidence/pdf-restore.log",
+      "research/v0.6.2/records/deploy_repro/tests_without_pypdf.log",
+      "research/v0.6.2/records/deploy_repro/tests_with_pypdf.log"
+    ],
+    "impact_scope": "PDF 采集能力的回归信号不可信：装了对的包反而红，卸载（能力退化）却绿",
+    "uncertainties": "本机 venv 默认不含 pypdf；有库矩阵用桩模块确定性覆盖，真库矩阵装了才跑"
+  },
+  "audit_claimed_root_cause": "测试把'本机缺包'当成不变量（capabilities()==[]）",
+  "audit_recommended_fix": "无库/有库两套确定性测试，并补受控资源限制用例",
+  "acceptance_criteria": "有/无库两矩阵都通过，且与开发者本机装没装包无关",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "research/v0.6.2/records/deploy_repro/tests_without_pypdf.log（无库：545 passed / 5 failed（他组）/ 1 skipped）",
+    "research/v0.6.2/records/deploy_repro/tests_with_pypdf.log（有库：见文件尾行）"
+  ],
+  "root_cause": "用例把'环境里没有 PDF 库'写成了断言（`assert pdfmod.capabilities() == []`），于是环境一变（装了 pypdf）测试就红；而真实能力路径（pypdf 抽取）反而从来没有被确定性覆盖过 —— 测试依赖开发者机器的偶然状态，不是被测代码。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "backend/tests/test_v062_pdf_matrix.py（新增：无库矩阵 / 有库矩阵（确定性桩 + 真库可选）/ zip 炸弹资源限制矩阵 / 预算常量断言 / 本地夹具自检，共 8 个用例）",
+    "backend/tests/test_v06_probe_health.py（仅 PDF 能力断言那一处：把 hard assert capabilities()==[] 改为 monkeypatch 三重打桩模拟无库；docstring 同步）"
+  ],
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "只改测试，不动业务代码与 schema"
+  },
+  "regression_tests": [
+    "backend/tests/test_v062_pdf_matrix.py::test_no_library_matrix_is_deterministic",
+    "backend/tests/test_v062_pdf_matrix.py::test_no_library_adapter_reports_unsupported_without_faking",
+    "backend/tests/test_v062_pdf_matrix.py::test_with_library_matrix_via_stub",
+    "backend/tests/test_v062_pdf_matrix.py::test_with_library_matrix_real_pypdf_if_installed",
+    "backend/tests/test_v062_pdf_matrix.py::test_adapter_with_library_marks_fulltext",
+    "backend/tests/test_v062_pdf_matrix.py::test_zip_bomb_pdf_fails_fast_with_bounded_memory",
+    "backend/tests/test_v062_pdf_matrix.py::test_builtin_caps_are_declared_and_applied",
+    "backend/tests/test_v06_probe_health.py::test_pdf_adapter_real_fixture_and_unsupported_runtime"
+  ],
+  "test_results": {
+    "pdf_matrix_without_pypdf": "7 passed, 1 skipped（真库用例按预期 skip）",
+    "pdf_matrix_with_pypdf": "8 passed（真库用例实跑）",
+    "both_states_green": true,
+    "backend_full_without_pypdf": "549 passed / 2 failed（全部为其他组在飞改动：test_v06_1_ingest×2 依赖 app/scheduler/registry_runner.default_client，B 组重构后该属性不存在）/ 1 skipped",
+    "backend_full_with_pypdf": "550 passed / 2 failed（同两条，与本组无关）/ 0 skipped",
+    "note": "两状态下 PDF 相关用例数字完全一致（矩阵结论不随装机环境变化）"
+  },
+  "commit_sha": null,
+  "rollback_method": "无数据变更；如需还原测试口径，git checkout backend/tests/test_v06_probe_health.py",
+  "remaining_risks": "① 内置兜底解析器（app/registry/adapters/pdf.py::_with_builtin）的逐字节反转义是 Python 循环，8 MiB/流的硬上限下最坏约 12s（实测 96 MiB 炸弹 13.5s、峰值内存 ~160 MiB 瞬时）；上限本身生效（文本被截断到 8 MiB），但若要更快应改 bytearray.translate 或加字符预算 —— 属适配器 owner 的优化项，本组只在测试里把边界钉住。② 有库矩阵优先用桩保证确定性；真库用例在装 fitz 的机器上会 skip（优先级不同但契约相同）。",
+  "resolution_status": "FIXED"
+}

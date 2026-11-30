@@ -1,0 +1,73 @@
+{
+  "defect_id": "AUD-SEC-02",
+  "title": "错误响应绕过响应体上限与总 deadline（成功/错误/robots 未共享有界读取器）",
+  "severity": "P1",
+  "owner": "fix-sec-a",
+  "reproduction_status": "REPRODUCED_THEN_FIXED",
+  "reproduction_evidence": {
+    "script": "research/v0.6.2/experiments/sec_repro.py",
+    "record": "research/v0.6.2/records/sec_repro/AUD-SEC-02.json",
+    "topology": "本地回环 http.server（含 404 大响应体、404 4MiB、500 慢速吐字节、gzip 8MiB 全零）+ httpx.MockTransport 计数流（复刻审计 security_probe.py 的形状）；只连 127.0.0.1/127.0.0.2。",
+    "before": {
+      "reader_impl": "httpx.iter_bytes（无统一读取器）",
+      "error_404_mock": {"configured_max_bytes": 1024, "offered_bytes": 32768, "stream_consumed": 32768, "stored_bytes": 32768, "truncated": false},
+      "error_404_loopback": {"configured_max_bytes": 1024, "server_body_bytes": 32768, "stored_bytes": 32768},
+      "error_404_huge": {"server_body_bytes": 4194304, "server_bytes_written": 4194304, "stored_bytes": 65536},
+      "error_500_slow": {"total_deadline_s": 1.0, "elapsed_s": 4.05, "reason_code": null, "truncated": false},
+      "gzip_bomb": {"configured_max_bytes": 4096, "decompressed_source_bytes": 8388608, "decompressed_bytes_pulled": 8388608, "stored_bytes": 4096},
+      "robots_big": {"server_body_bytes": 1048576, "returned_chars": 524288, "reader_result": null}
+    },
+    "after": {
+      "reader_impl": "netguard.read_bounded",
+      "error_404_mock": {"configured_max_bytes": 1024, "stream_consumed": 1024, "stored_bytes": 1024, "truncated": true},
+      "error_404_loopback": {"server_body_bytes": 32768, "stored_bytes": 1024, "truncated": true},
+      "error_404_huge": {"server_body_bytes": 4194304, "server_bytes_written": 196608, "stored_bytes": 1024, "truncated": true, "raw_bytes_consumed": 65536},
+      "error_500_slow": {"total_deadline_s": 1.0, "elapsed_s": 1.03, "reason_code": "TIMEOUT_TOTAL", "truncated": true},
+      "gzip_bomb": {"decompressed_source_bytes": 8388608, "decoded_total": 4096, "raw_bytes": 8176, "stored_bytes": 4096, "truncated": true},
+      "robots_big": {"server_body_bytes": 1048576, "returned_chars": 524288, "reader_result": {"raw_bytes": 524288, "bytes_out": 524288, "truncated": true, "chunks": 8}}
+    },
+    "numbers_summary": "错误体：32768→1024 字节（32 倍→1 倍上限）；4MiB 错误体服务器实际写出 4194304→196608 字节（客户端提前断开）；慢速 500：4.05s→1.03s 且 reason_code=TIMEOUT_TOTAL；gzip：解压产出 8388608→4096 字节（压缩输入仅 8176 字节）；robots 与成功/错误路径共用同一读取器。"
+  },
+  "root_cause": "错误分支 `resp.read()[: 64 * 1024]`（baseline fetch.py:972）先把整个响应体**无上限读完**再切片，且不与成功分支的流式上限/整体 deadline 复用；成功分支用 httpx 的 `iter_bytes()`（自动解压在应用层判断之前发生，8MiB 全零 gzip 一次展开 8388608 字节）；robots 分支另有一份自己的循环。三条路径三套行为。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    {
+      "file": "backend/app/registry/netguard.py",
+      "status": "new",
+      "key_lines": "111 ReadResult / 132 _BoundedDecoder（zlib max_length 有界解压，含 raw deflate 回退）/ 191 read_bounded（分块 + 输出上限 + 原始字节上限 + 分块间 deadline）"
+    },
+    {
+      "file": "backend/app/registry/fetch.py",
+      "status": "modified",
+      "key_lines": "64-66 BODY_READER/MAX_ERROR_BODY_BYTES/ROBOTS_MAX_BYTES；937 robots 读取；1093 错误路径；1119 成功路径；441 sniff_format 解析上限 MAX_PARSE_BYTES=4MiB 并留痕 parse_truncated_bytes；FetchOutcome 增加 content_encoding/raw_bytes/body_truncated_reason"
+    }
+  ],
+  "regression_tests": [
+    "tests/test_v062_security.py::test_sec02_error_body_respects_max_bytes",
+    "tests/test_v062_security.py::test_sec02_error_body_stream_is_bounded",
+    "tests/test_v062_security.py::test_sec02_slow_error_stream_respects_total_deadline",
+    "tests/test_v062_security.py::test_sec02_gzip_bomb_output_is_bounded",
+    "tests/test_v062_security.py::test_sec02_robots_uses_the_same_bounded_reader",
+    "tests/test_v062_security.py::test_sec02_success_full_body_is_not_truncated",
+    "tests/test_v062_security.py::test_sec02_read_bounded_units"
+  ],
+  "test_results": {
+    "new_file": "tests/test_v062_security.py: 25 passed",
+    "adjacent_suites": "同上 4 个安全/健康测试文件合计 76 passed（含 test_v06_1_security.py 的慢速吐字节与 MIME 用例）",
+    "full_suite": "457 passed / 18 failed / 2 errors；对照运行（无本改动）432 passed / 18 failed / 2 errors，失败集合相同",
+    "baseline": "361 passed（e7a4ead）"
+  },
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "无 schema 变更。行为变更点：错误体上限由“64KB 切片”改为 min(64KB, max_bytes) 且受整体 deadline；成功路径的 gzip/deflate 由本仓库有界解压（未知编码 br/zstd 不解压、按不透明字节受上限并留痕 encoding_unsupported）。"
+  },
+  "rollback_method": "git revert 本次提交；或还原 fetch.py 并删除 netguard.py。回滚后错误路径恢复为 resp.read() 无上限读取（审计反例重新出现）。",
+  "remaining_risks": [
+    "解压只在应用层有界进行：`br`/`zstd` 等未安装解码器时不透明透传（受同一字节上限约束，但内容不可直接解析），已记 encoding_unsupported，不假装解压。",
+    "deadline 是“分块间检查 + 单次 read timeout”的组合，不是可抢占的线程中断；若对端在一个分块内长时间不吐字节，仍受 httpx read timeout（默认 30s，且被 remaining 收窄）约束，最坏情况略超 deadline 一个分块的等待时间。",
+    "DNS 解析（resolve_host）仍同步阻塞且不应用 timeout（审计已记录的既有边界），本次未改。",
+    "解析阶段只限制输入长度（4 MiB 前缀），未做 CPU/内存隔离；第三方解析库的资源隔离仍属 Phase 后续。"
+  ],
+  "resolution_status": "FIXED"
+}

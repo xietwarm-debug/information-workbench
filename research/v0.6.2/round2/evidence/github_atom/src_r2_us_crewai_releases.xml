@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/crewAIInc/crewAI/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/crewAIInc/crewAI/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/crewAIInc/crewAI/releases.atom"/>
+  <title>Release notes from crewAI</title>
+  <updated>2026-11-24T03:54:49Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.45</id>
+    <updated>2026-11-24T03:54:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.45"/>
+    <title>1.15.45</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add ability to save HTML or markdown output as a PDF artifact.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix dependency issue by bumping e2b for Python &amp;gt;=3.11 to pull patched wcmatch.&lt;/li&gt;
+&lt;li&gt;Wrap file-like inputs in &lt;code&gt;normalize_input_files&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Reject negative checkpoint prune retention counts.&lt;/li&gt;
+&lt;li&gt;Report MongoDB tool&#39;s real environment variables.&lt;/li&gt;
+&lt;li&gt;Enable Bedrock S3 uploads with &lt;code&gt;prefer_upload&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Validate foreign models against the target schema.&lt;/li&gt;
+&lt;li&gt;Preserve narrow dimensions when resizing images.&lt;/li&gt;
+&lt;li&gt;Reject empty credentials and use constant-time comparison in server authentication.&lt;/li&gt;
+&lt;li&gt;Make &lt;code&gt;HyperbrowserLoadTool&lt;/code&gt; parameters optional in its schema.&lt;/li&gt;
+&lt;li&gt;Keep fields with explicit non-null defaults as non-nullable.&lt;/li&gt;
+&lt;li&gt;Maintain a streamed Azure delta when its chunk also carries usage.&lt;/li&gt;
+&lt;li&gt;Reject non-positive text chunk sizes.&lt;/li&gt;
+&lt;li&gt;Drop credentials on cross-origin redirects.&lt;/li&gt;
+&lt;li&gt;Stop chunking once a chunk reaches the end of the text.&lt;/li&gt;
+&lt;li&gt;Serialize enums by value in &lt;code&gt;CrewJSONEncoder&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Never cache &lt;code&gt;save_artifact&lt;/code&gt; tool results.&lt;/li&gt;
+&lt;li&gt;Set &lt;code&gt;from_cache&lt;/code&gt; on the native tool finished event.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Document that anthropic file blocks carry no cache control.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Ayushraj06-bit/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Ayushraj06-bit&quot;&gt;Ayush Kumar Jha (@Ayushraj06-bit)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Kelvin-Waititu/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Kelvin-Waititu&quot;&gt;Kelvin-Waititu&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Kiko0301/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Kiko0301&quot;&gt;Kiko0301&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/MaiAditya/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/MaiAditya&quot;&gt;Aditya Gupta (@MaiAditya)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/SDLSY/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/SDLSY&quot;&gt;SDLSY (@SDLSY)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Sakura-798/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Sakura-798&quot;&gt;Sakura-798&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/YeChenglin8888/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/YeChenglin8888&quot;&gt;yechenglin (@YeChenglin8888)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/gabemilani/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/gabemilani&quot;&gt;Gabe Milani (@gabemilani)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/houyunsun/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/houyunsun&quot;&gt;Houyun Sun (@houyunsun)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/jjhong011001/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/jjhong011001&quot;&gt;JJ H (@jjhong011001)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/kushagra0526/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/kushagra0526&quot;&gt;Kushagra Pratap Singh (@kushagra0526)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lkuko/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lkuko&quot;&gt;AILICute (@lkuko)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/nazek52/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/nazek52&quot;&gt;Rymbek Nazerke (@nazek52)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/nurlanmnn/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/nurlanmnn&quot;&gt;Nurlan Mammadli (@nurlanmnn)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>joaomdmoura</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/667063?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.44</id>
+    <updated>2026-11-19T17:59:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.44"/>
+    <title>1.15.44</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add capability to save files as versioned, shareable artifacts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix inline agent and crew action references relative to the flow file.&lt;/li&gt;
+&lt;li&gt;Stop duplicating kept separators when merging chunks.&lt;/li&gt;
+&lt;li&gt;Isolate nested defaults from a shared flow declaration.&lt;/li&gt;
+&lt;li&gt;Restrict Pillow to PNG, JPEG, GIF, and WEBP when opening images.&lt;/li&gt;
+&lt;li&gt;Reset cache eviction order on clear.&lt;/li&gt;
+&lt;li&gt;Treat a docs path on GitHub as a repository.&lt;/li&gt;
+&lt;li&gt;Exit with the script&#39;s status when crewai train fails.&lt;/li&gt;
+&lt;li&gt;Relax av pin to ensure current FFmpeg installs.&lt;/li&gt;
+&lt;li&gt;Keep a deeply nested span that the run app cannot render as text in one step.&lt;/li&gt;
+&lt;li&gt;Stop stamping cache_control on every anthropic file block.&lt;/li&gt;
+&lt;li&gt;Detect vision for any Claude 3+ model and geo profile.&lt;/li&gt;
+&lt;li&gt;Export structured output from non-str guardrail results.&lt;/li&gt;
+&lt;li&gt;Enforce cwd containment for all FilePath paths.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Teach the flow skill to save and read artifacts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/HanYuanLu/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/HanYuanLu&quot;&gt;HanYuanLu&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Kiko0301/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Kiko0301&quot;&gt;Kiko0301&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/adityajai119/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/adityajai119&quot;&gt;T Mohan Aditya (@adityajai119)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/anilkr09/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/anilkr09&quot;&gt;anilkr09&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/gabemilani/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/gabemilani&quot;&gt;Gabe Milani (@gabemilani)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/kuquert/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/kuquert&quot;&gt;Marcus Kuquert (@kuquert)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/nurlanmnn/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/nurlanmnn&quot;&gt;Nurlan Mammadli (@nurlanmnn)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/willnhansen/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/willnhansen&quot;&gt;willnhansen&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>Vidit-Ostwal</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/110953813?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.43</id>
+    <updated>2026-11-19T04:12:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.43"/>
+    <title>1.15.43</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix detection of multimodal support for Claude 5.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update snapshot and changelog for v1.15.42.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/anubhavlal07/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/anubhavlal07&quot;&gt;Anubhav Lal (@anubhavlal07)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>joaomdmoura</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/667063?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.42</id>
+    <updated>2026-11-18T16:38:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.42"/>
+    <title>1.15.42</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Make ChromaDB an optional extra&lt;/li&gt;
+&lt;li&gt;Default Knowledge to local Qdrant and decouple storage from ChromaDB&lt;/li&gt;
+&lt;li&gt;Pick tools for standalone agents and add them later&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Store output_json values as JSON to prevent date issues in .json and output_file&lt;/li&gt;
+&lt;li&gt;Give each Flow its own ID from an initial_state instance&lt;/li&gt;
+&lt;li&gt;Honor max_execution_time without waiting for the worker&lt;/li&gt;
+&lt;li&gt;Save task outputs that hold URLs and other Pydantic types&lt;/li&gt;
+&lt;li&gt;Read the experiment baseline as UTF-8&lt;/li&gt;
+&lt;li&gt;Prefix sanitized tool names that start with a digit&lt;/li&gt;
+&lt;li&gt;Count scoped LanceDB records exactly above 50,000 rows&lt;/li&gt;
+&lt;li&gt;Report Serply&#39;s hybrid flag from its own field&lt;/li&gt;
+&lt;li&gt;Let TavilyResearchTool&#39;s configured defaults apply&lt;/li&gt;
+&lt;li&gt;Normalize flat Chroma metadata filters&lt;/li&gt;
+&lt;li&gt;Handle CSV record newlines without translating cell values&lt;/li&gt;
+&lt;li&gt;Load JSON crew and agent files saved with a UTF-8 BOM&lt;/li&gt;
+&lt;li&gt;Preserve validated converter output in the configured format&lt;/li&gt;
+&lt;li&gt;Read and write .env as UTF-8&lt;/li&gt;
+&lt;li&gt;Keep a streamed delta when its chunk also carries usage&lt;/li&gt;
+&lt;li&gt;Honor caller-provided Weaviate headers&lt;/li&gt;
+&lt;li&gt;Exit with the UV status when crewai install fails&lt;/li&gt;
+&lt;li&gt;Read pyproject.toml as UTF-8 in project helpers&lt;/li&gt;
+&lt;li&gt;Accept an LLM mapping in agents.yaml&lt;/li&gt;
+&lt;li&gt;Raise soupsieve floor to 4.0 for &lt;a title=&quot;CVE-2026-126190&quot; data-hovercard-type=&quot;advisory&quot; data-hovercard-url=&quot;/advisories/GHSA-mmhr-3c5m-f64f/hovercard&quot; href=&quot;https://github.com/advisories/GHSA-mmhr-3c5m-f64f&quot;&gt;CVE-2026-126190&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Align crew endpoint path with runtime example&lt;/li&gt;
+&lt;li&gt;Update FAQ links to AMP headings&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/HhH666-ux/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/HhH666-ux&quot;&gt;电大老baby (@HhH666-ux)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Kiko0301/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Kiko0301&quot;&gt;Kiko0301&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Pranav-Singh-Devloper/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Pranav-Singh-Devloper&quot;&gt;Pranav Singh (@Pranav-Singh-Devloper)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/TejasLamba2006/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/TejasLamba2006&quot;&gt;Tejas Lamba (@TejasLamba2006)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Varshith-Kali/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Varshith-Kali&quot;&gt;Varshith (@Varshith-Kali)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/adityajai119/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/adityajai119&quot;&gt;T Mohan Aditya (@adityajai119)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ats3v/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ats3v&quot;&gt;Georgi Atsev (@ats3v)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/bballhaus/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/bballhaus&quot;&gt;Brooke Ballhaus (@bballhaus)&lt;/a&gt;, @github-actions[bot], &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/iris-clawd/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/iris-clawd&quot;&gt;iris-clawd&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/jjhong011001/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/jjhong011001&quot;&gt;JJ H (@jjhong011001)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lakers-abing/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lakers-abing&quot;&gt;lakers-abing&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lorenzejay/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lorenzejay&quot;&gt;Lorenze Jay (@lorenzejay)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lxcxjxhx/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lxcxjxhx&quot;&gt;Hyacinth-of-Security (@lxcxjxhx)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/xu-song/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/xu-song&quot;&gt;Xu Song (@xu-song)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>Vidit-Ostwal</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/110953813?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.41</id>
+    <updated>2026-11-12T18:42:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.41"/>
+    <title>1.15.41</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Allow approved private URL hosts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix projects to depend on PyMuPDF 2.x.&lt;/li&gt;
+&lt;li&gt;Drop a real storage URL from the URL read tests.&lt;/li&gt;
+&lt;li&gt;Keep earlier step outputs across a human-feedback resume.&lt;/li&gt;
+&lt;li&gt;Strip cache_breakpoint marker on the LiteLLM path.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Snapshot and changelog for v1.15.40.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/gabemilani/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/gabemilani&quot;&gt;Gabe Milani (@gabemilani)&lt;/a&gt;, @github-actions[bot], &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lorenzejay/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lorenzejay&quot;&gt;Lorenze Jay (@lorenzejay)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>Vidit-Ostwal</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/110953813?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.40</id>
+    <updated>2026-11-11T22:19:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.40"/>
+    <title>1.15.40</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Remove chromadb from the embedding function layer.&lt;/li&gt;
+&lt;li&gt;Add exact historical state lookup by row id.&lt;/li&gt;
+&lt;li&gt;Wire jsonl into rag data type discovery.&lt;/li&gt;
+&lt;li&gt;Scaffold standalone agents as JSON by default.&lt;/li&gt;
+&lt;li&gt;Add backend record lifecycle and pagination tests.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Run after_llm_call hooks on async calls.&lt;/li&gt;
+&lt;li&gt;Stop an agent whose apps CrewAI AMP cannot resolve.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update Arize agent evaluation guide URL.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/AadeshSalecha/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/AadeshSalecha&quot;&gt;Aadesh Salecha (@AadeshSalecha)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Kiko0301/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Kiko0301&quot;&gt;Kiko0301&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/arizedatngo/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/arizedatngo&quot;&gt;Dat Daryl Ngo (@arizedatngo)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/bballhaus/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/bballhaus&quot;&gt;Brooke Ballhaus (@bballhaus)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/chang-amy/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/chang-amy&quot;&gt;Amy Chang (@chang-amy)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/factory-droid/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/factory-droid&quot;&gt;factory-droid&lt;/a&gt;[bot], &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lorenzejay/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lorenzejay&quot;&gt;Lorenze Jay (@lorenzejay)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/sallyw02/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/sallyw02&quot;&gt;sallyw02&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>lorenzejay</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/63378463?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.39</id>
+    <updated>2026-11-09T01:07:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.39"/>
+    <title>1.15.39</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Document the &lt;code&gt;apps_not_connected&lt;/code&gt; error on &lt;code&gt;/kickoff&lt;/code&gt; and &lt;code&gt;/status&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>joaomdmoura</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/667063?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.38</id>
+    <updated>2026-11-08T19:39:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.38"/>
+    <title>1.15.38</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Make gpt-6-luna crewAI&#39;s default model everywhere&lt;/li&gt;
+&lt;li&gt;Read spreadsheet URLs in an agent&#39;s input with tools over every row&lt;/li&gt;
+&lt;li&gt;Tag eval usage spans with target and a per-evaluation id&lt;/li&gt;
+&lt;li&gt;Add --no-open to crewai eval for headless use&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Count a crewai eval run that exits with an error as run_failed&lt;/li&gt;
+&lt;li&gt;Create the project .env owner-only when crewai eval turns tracing on&lt;/li&gt;
+&lt;li&gt;Upload a failed anonymous run that crewai eval started&lt;/li&gt;
+&lt;li&gt;Check openai-compatible providers&#39; API key on the first call&lt;/li&gt;
+&lt;li&gt;Scope memoized crew methods to their instance&lt;/li&gt;
+&lt;li&gt;Exit non-zero when crewai run&#39;s project script fails&lt;/li&gt;
+&lt;li&gt;Eval asks to share the trace with Enter meaning yes, and explains why&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Document required_inputs on GET /inputs and which flow fields are inputs&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>joaomdmoura</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/667063?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.37</id>
+    <updated>2026-11-07T02:18:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.37"/>
+    <title>1.15.37</title>
+    <content type="html">&lt;h2&gt;What&#39;s Changed&lt;/h2&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add functionality to read spreadsheets for agents in crewai-files.&lt;/li&gt;
+&lt;li&gt;Scaffold and load standalone agent projects.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update RagTool description for better parsing by Mintlify.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vidit-Ostwal/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vidit-Ostwal&quot;&gt;Vidit Ostwal (@Vidit-Ostwal)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lorenzejay/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lorenzejay&quot;&gt;Lorenze Jay (@lorenzejay)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>joaomdmoura</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/667063?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/710601088/1.15.36</id>
+    <updated>2026-11-06T04:40:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.36"/>
+    <title>1.15.36</title>
+    <content type="html">&lt;h1&gt;What&#39;s Changed&lt;/h1&gt;
+&lt;h3&gt;Features&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Add experimental conversational Agent sessions.&lt;/li&gt;
+&lt;li&gt;Ask for a missing API key when crewai run starts.&lt;/li&gt;
+&lt;li&gt;Record the error class when crewai run cannot load a project.&lt;/li&gt;
+&lt;li&gt;Name the apps CrewAI AMP cannot resolve for an agent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Bug Fixes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Fix async call execution in the caller&#39;s context for sync tools.&lt;/li&gt;
+&lt;li&gt;Resolve issue with empty value precedence in the run&#39;s key check.&lt;/li&gt;
+&lt;li&gt;Stop a JSON crew run cleanly when its API key is missing.&lt;/li&gt;
+&lt;li&gt;Call GPT-6 Astra and GPT-6.1 Sol tools through the Responses API.&lt;/li&gt;
+&lt;li&gt;Handle the sourcedAnswer output shape correctly.&lt;/li&gt;
+&lt;li&gt;Drop None metadata values before writing to ChromaDB.&lt;/li&gt;
+&lt;li&gt;Add the chosen provider&#39;s crewai extra to new projects.&lt;/li&gt;
+&lt;li&gt;Pin crewai-files in the file-processing extra like its siblings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Documentation&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Update snapshot and changelog for v1.15.35.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Contributors&lt;/h2&gt;
+&lt;p&gt;&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Kiko0301/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Kiko0301&quot;&gt;Kiko0301&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/StoyanD/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/StoyanD&quot;&gt;Stoyan Dimitrov (@StoyanD)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/joaomdmoura/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/joaomdmoura&quot;&gt;João Moura (@joaomdmoura)&lt;/a&gt;, &lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lorenzejay/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lorenzejay&quot;&gt;Lorenze Jay (@lorenzejay)&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>joaomdmoura</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/667063?s=60&amp;v=4"/>
+  </entry>
+</feed>

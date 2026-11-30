@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:www.gov.uk,2005:/cma-cases</id>
+  <link rel="alternate" type="text/html" href="https://www.gov.uk"/>
+  <link rel="self" type="application/atom+xml" href="https://www.gov.uk/cma-cases.atom"/>
+  <title>Competition and Markets Authority cases and projects</title>
+  <updated>2026-11-26T14:00:42+00:00</updated>
+  <author>
+    <name>HM Government</name>
+  </author>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry</id>
+    <updated>2026-11-26T14:00:42+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry"/>
+    <title>The Brink’s Company / NCR Atleos Corporation merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/private-dental-services-market-study</id>
+    <updated>2026-11-26T07:00:08+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/private-dental-services-market-study"/>
+    <title>Private dental services market study</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/anti-competitive-conduct-in-relation-to-the-supply-of-fragrances-51257</id>
+    <updated>2026-11-25T14:00:05+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/anti-competitive-conduct-in-relation-to-the-supply-of-fragrances-51257"/>
+    <title>Anti-competitive conduct in relation to the supply of fragrances (51257)</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/global-slash-alight-merger-inquiry</id>
+    <updated>2026-11-25T13:00:26+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/global-slash-alight-merger-inquiry"/>
+    <title>Global / Alight merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/appliances-direct-consumer-protection-enforcement-case</id>
+    <updated>2026-11-25T12:01:25+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/appliances-direct-consumer-protection-enforcement-case"/>
+    <title>Appliances Direct: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/wayfair-consumer-protection-enforcement-case</id>
+    <updated>2026-11-25T12:00:48+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/wayfair-consumer-protection-enforcement-case"/>
+    <title>Wayfair: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/akzonobel-slash-axalta-merger-inquiry</id>
+    <updated>2026-11-25T07:31:09+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/akzonobel-slash-axalta-merger-inquiry"/>
+    <title>AkzoNobel / Axalta merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/mccormick-slash-unilever-merger-inquiry</id>
+    <updated>2026-11-25T07:00:26+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/mccormick-slash-unilever-merger-inquiry"/>
+    <title>McCormick / Unilever merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/mobile-radio-network-services</id>
+    <updated>2026-11-24T13:02:50+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/mobile-radio-network-services"/>
+    <title>Mobile radio network services </title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/review-of-the-mobile-radio-network-services-market-investigation-order-2023</id>
+    <updated>2026-11-24T13:02:36+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/review-of-the-mobile-radio-network-services-market-investigation-order-2023"/>
+    <title>Review of the Mobile Radio Network Services Market Investigation Order 2023</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/bae-systems-undertakings-review-2026</id>
+    <updated>2026-11-23T12:00:40+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/bae-systems-undertakings-review-2026"/>
+    <title>BAE Systems undertakings review (2026)</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/viagogo-consumer-protection-enforcement-case</id>
+    <updated>2026-11-19T10:00:07+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/viagogo-consumer-protection-enforcement-case"/>
+    <title>viagogo: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/vivisol-slash-air-liquide-home-oxygen-services-business-merger-inquiry</id>
+    <updated>2026-11-19T07:00:13+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/vivisol-slash-air-liquide-home-oxygen-services-business-merger-inquiry"/>
+    <title>Vivisol / Air Liquide (home oxygen services business) merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/nexfibre-slash-substantial-merger-inquiry</id>
+    <updated>2026-11-18T15:04:01+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/nexfibre-slash-substantial-merger-inquiry"/>
+    <title>nexfibre / Substantial merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/bannatyne-health-club-consumer-protection-enforcement-case</id>
+    <updated>2026-11-18T11:00:21+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/bannatyne-health-club-consumer-protection-enforcement-case"/>
+    <title>Bannatyne Health Club: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/secret-escapes-limited-consumer-protection-enforcement-case</id>
+    <updated>2026-11-18T11:00:18+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/secret-escapes-limited-consumer-protection-enforcement-case"/>
+    <title>Secret Escapes Limited: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/caledonian-leisure-ltd-trading-as-caledonian-travel-consumer-protection-enforcement-case</id>
+    <updated>2026-11-18T11:00:13+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/caledonian-leisure-ltd-trading-as-caledonian-travel-consumer-protection-enforcement-case"/>
+    <title>Caledonian Leisure Ltd trading as Caledonian Travel: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/ocs-slash-mitie-merger-inquiry</id>
+    <updated>2026-11-18T10:30:50+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/ocs-slash-mitie-merger-inquiry"/>
+    <title>OCS / Mitie merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/referral-of-the-proposed-subsidy-to-sunderland-city-council-by-the-north-east-mayoral-strategic-authority</id>
+    <updated>2026-11-17T13:00:08+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/referral-of-the-proposed-subsidy-to-sunderland-city-council-by-the-north-east-mayoral-strategic-authority"/>
+    <title>Referral of the proposed subsidy to Sunderland City Council by the North East Mayoral Strategic Authority</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/strategic-review-of-cma-markets-remedies</id>
+    <updated>2026-11-16T14:00:38+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/strategic-review-of-cma-markets-remedies"/>
+    <title>Strategic review of CMA markets remedies</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/referral-of-the-proposed-subsidy-to-the-canal-and-river-trust-by-the-department-for-environment-food-and-rural-affairs</id>
+    <updated>2026-11-16T13:02:23+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/referral-of-the-proposed-subsidy-to-the-canal-and-river-trust-by-the-department-for-environment-food-and-rural-affairs"/>
+    <title>Referral of the proposed subsidy to the Canal &amp; River Trust by the Department for Environment, Food and Rural Affairs</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/mari-slash-atg-entertainment-merger-inquiry</id>
+    <updated>2026-11-16T12:00:44+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/mari-slash-atg-entertainment-merger-inquiry"/>
+    <title>Mari / ATG Entertainment merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/pilgrims-slash-walkers-deli-and-sausage-co-merger-inquiry</id>
+    <updated>2026-11-11T12:01:14+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/pilgrims-slash-walkers-deli-and-sausage-co-merger-inquiry"/>
+    <title>Pilgrim’s / Walkers Deli &amp; Sausage Co merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/proposed-recommendation-that-the-secretary-of-state-replace-the-assimilated-technology-transfer-block-exemption</id>
+    <updated>2026-11-10T14:09:36+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/proposed-recommendation-that-the-secretary-of-state-replace-the-assimilated-technology-transfer-block-exemption"/>
+    <title> Final recommendation that the Secretary of State replace the Assimilated Technology Transfer Block Exemption</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/co-operative-group-slash-southern-co-operative-merger-inquiry</id>
+    <updated>2026-11-10T12:01:26+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/co-operative-group-slash-southern-co-operative-merger-inquiry"/>
+    <title>Co-operative Group / Southern Co-operative merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/trainline-consumer-protection-enforcement-case</id>
+    <updated>2026-11-09T12:33:41+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/trainline-consumer-protection-enforcement-case"/>
+    <title>Trainline: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/energy-licence-modification-appeals-2026</id>
+    <updated>2026-11-05T14:00:13+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/energy-licence-modification-appeals-2026"/>
+    <title>Energy licence modification appeals 2026</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/googles-general-search-and-search-advertising-services</id>
+    <updated>2026-11-05T13:31:23+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/googles-general-search-and-search-advertising-services"/>
+    <title>Google's general search and search advertising services</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/apples-mobile-platform</id>
+    <updated>2026-11-05T13:30:39+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/apples-mobile-platform"/>
+    <title>Apple’s mobile platform</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/googles-mobile-platform</id>
+    <updated>2026-11-05T13:29:57+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/googles-mobile-platform"/>
+    <title>Google’s mobile platform</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/nrg-fleet-services-slash-specialist-fleet-services-merger-inquiry</id>
+    <updated>2026-11-04T14:00:50+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/nrg-fleet-services-slash-specialist-fleet-services-merger-inquiry"/>
+    <title>NRG Fleet Services / Specialist Fleet Services merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/sky-slash-itv-merger-inquiry</id>
+    <updated>2026-11-04T13:52:01+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/sky-slash-itv-merger-inquiry"/>
+    <title>Sky / ITV merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/referral-of-the-proposed-strategic-charging-infrastructure-scheme-by-the-office-for-zero-emission-vehicles</id>
+    <updated>2026-11-04T13:01:29+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/referral-of-the-proposed-strategic-charging-infrastructure-scheme-by-the-office-for-zero-emission-vehicles"/>
+    <title>Referral of the proposed Strategic Charging Infrastructure Scheme by the Office for Zero Emission Vehicles</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/suspected-abuse-of-a-dominant-position-in-relation-to-metas-commercial-terms</id>
+    <updated>2026-10-30T12:06:12+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-in-relation-to-metas-commercial-terms"/>
+    <title>Suspected abuse of a dominant position in relation to Meta’s commercial terms</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/abp-slash-dovecote-park-merger-inquiry</id>
+    <updated>2026-10-29T12:02:05+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/abp-slash-dovecote-park-merger-inquiry"/>
+    <title>ABP / Dovecote Park merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/peoplesafe-slash-soloprotect-merger-inquiry</id>
+    <updated>2026-10-29T11:01:48+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/peoplesafe-slash-soloprotect-merger-inquiry"/>
+    <title>Peoplesafe / SoloProtect merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/aramark-slash-entier-merger-inquiry</id>
+    <updated>2026-10-27T13:00:32+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/aramark-slash-entier-merger-inquiry"/>
+    <title>Aramark / Entier merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/macquarie-asset-management-slash-energy-assets-group-merger-inquiry</id>
+    <updated>2026-10-27T12:31:57+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/macquarie-asset-management-slash-energy-assets-group-merger-inquiry"/>
+    <title>Macquarie Asset Management / Energy Assets Group merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/prologis-slash-segro-merger-inquiry</id>
+    <updated>2026-10-27T07:00:14+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/prologis-slash-segro-merger-inquiry"/>
+    <title>Prologis / SEGRO merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/firstcash-slash-ramsdens-merger-inquiry</id>
+    <updated>2026-10-26T11:01:40+00:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/firstcash-slash-ramsdens-merger-inquiry"/>
+    <title>FirstCash / Ramsdens merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/potential-designation-of-aldi-and-lidl-under-the-groceries-market-investigation-controlled-land-order-2010</id>
+    <updated>2026-10-22T10:00:33+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/potential-designation-of-aldi-and-lidl-under-the-groceries-market-investigation-controlled-land-order-2010"/>
+    <title>Potential designation of Aldi and Lidl under the Groceries Market Investigation (Controlled Land) Order 2010 </title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/referral-of-the-proposed-critical-chemicals-resilience-fund-subsidy-scheme-by-the-department-for-business-innovation-science-and-trade</id>
+    <updated>2026-10-21T13:00:33+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/referral-of-the-proposed-critical-chemicals-resilience-fund-subsidy-scheme-by-the-department-for-business-innovation-science-and-trade"/>
+    <title>Referral of the proposed Critical Chemicals Resilience Fund subsidy scheme by the Department for Business, Innovation, Science and Trade</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/intersurgical-slash-teleflex-acute-care-and-interventional-urology-businesses-merger-inquiry</id>
+    <updated>2026-10-20T10:00:42+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/intersurgical-slash-teleflex-acute-care-and-interventional-urology-businesses-merger-inquiry"/>
+    <title>Intersurgical / Teleflex (acute care and interventional urology businesses) merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/bt-slash-talktalk-merger-inquiry</id>
+    <updated>2026-10-19T15:31:52+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/bt-slash-talktalk-merger-inquiry"/>
+    <title>BT / TalkTalk merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/rwe-energy-code-modification-appeal</id>
+    <updated>2026-10-19T14:00:20+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/rwe-energy-code-modification-appeal"/>
+    <title>RWE energy code modification appeal </title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/daily-mail-and-general-trust-plc-slash-telegraph-media-group-merger-inquiry</id>
+    <updated>2026-10-16T11:47:36+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/daily-mail-and-general-trust-plc-slash-telegraph-media-group-merger-inquiry"/>
+    <title>Daily Mail and General Trust plc / Telegraph Media Group merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/redbird-imi-slash-telegraph-media-group-merger-inquiry</id>
+    <updated>2026-10-16T11:47:28+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/redbird-imi-slash-telegraph-media-group-merger-inquiry"/>
+    <title>RedBird IMI / Telegraph Media Group merger inquiry</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/microsofts-business-software-ecosystem</id>
+    <updated>2026-10-16T10:02:50+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/microsofts-business-software-ecosystem"/>
+    <title>Microsoft’s business software ecosystem</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/veterinary-services-market-for-pets-review</id>
+    <updated>2026-10-15T11:30:21+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/veterinary-services-market-for-pets-review"/>
+    <title>Veterinary services for household pets</title>
+    <summary type="html"/>
+  </entry>
+  <entry>
+    <id>tag:www.gov.uk,2005:/cma-cases/golds-gym-uk-limited-consumer-protection-enforcement-case</id>
+    <updated>2026-10-14T10:00:45+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.gov.uk/cma-cases/golds-gym-uk-limited-consumer-protection-enforcement-case"/>
+    <title>Gold’s Gym (UK) Limited: consumer protection enforcement case</title>
+    <summary type="html"/>
+  </entry>
+</feed>

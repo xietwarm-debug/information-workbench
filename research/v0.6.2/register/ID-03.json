@@ -1,0 +1,71 @@
+{
+  "defect_id": "ID-03",
+  "phase": "C",
+  "original_severity": "P1",
+  "title": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+  "audit_locator": {
+    "file": "backend/app/events/source_identity.py",
+    "line": 220
+  },
+  "original_evidence": {
+    "trigger": "同一 organization 两条不同 pub_id 的文章，或不同原始机构共用索引 publisher",
+    "reproduction_steps": [
+      "python research/v0.6.2/scripts/identity_repro.py（ID-03 段）",
+      "对比 publisher_key_of 的旧口径 PUB:<pub_id> 与新口径 ORG:<organization_id>/GROUP:/UNCERTAIN:"
+    ],
+    "actual_result": "基线 publisher_key_of() 只返回 PUB:<pub_id>：同机构两个入口算 2 个独立源；索引/聚合/镜像/转载角色与一手来源同权；机构未知时也无从表达不确定",
+    "expected_result": "按原始机构与来源角色计数：同机构多入口=1、同平台多独立机构=2、同论文多索引不增数、未知保留不确定",
+    "raw_evidence": [
+      "research/v0.6.2/records/identity_repro/before.json",
+      "research/v0.6.2/records/identity_repro/after.json"
+    ],
+    "impact_scope": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+    "uncertainties": "运行快照中'同 org 多 legacy pub'实测为 0，因此不能声称现有信号已虚增；本项修的是口径缺口（旧模型无法表达机构/角色），并已用合成条件复现"
+  },
+  "audit_claimed_root_cause": "桥接写入 material_links，但事件/信号读取链仍旧模型",
+  "audit_recommended_fix": "实现唯一独立性解析服务，读取 registry/link 组织、材料、角色，未知保留不确定",
+  "acceptance_criteria": "同机构不同栏目/语言为1；同平台独立机构正确区分；同论文索引不增数",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "research/v0.6.2/records/identity_repro/before.json（ID-03：old_semantics=PUB:<pub_id>，无法表达机构/角色）",
+    "research/v0.6.2/records/identity_repro/after.json（ID-03.behavior：同机构两栏目=1、同平台两机构=2、同论文两索引=0、索引+原始机构=1、两真实机构=2、未知角色 uncertain=true 且不计独立）"
+  ],
+  "root_cause": "events/source_identity.py 的 publisher_key_of() 只用 article.pub_id 生成 PUB:<pub_id>；count_independent_sources_for_articles() 在这个键上做二分图匹配；signals/detector.py 的 pub_key/熵同样只用 pub_id。整条读取链从不读 registry_sources.organization_id / publisher_role / source_group_id，也不读 material_links 的来源归属，因此 v0.6 建的机构图在事件/信号层完全没被消费。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "backend/app/identity_service/resolver.py（新增 resolve_independence() 与 count_independent()：ORG/GROUP/UNCERTAIN 键空间、角色过滤、未知不猜 primary）",
+    "backend/app/events/source_identity.py（publisher_key_of 改为返回独立性键；新增 _RegistryLookup 一次查询 registry_sources + material_links；新增 independence_of_article()/count_independent_detail()/uncertainty 统计；compute_event_counts 增加 independent_organization_count / uncertain_independence_count；legacy 无治理数据行退回 LEGACY:<pub_id> 并标 basis=legacy_pub_id、uncertain=true）"
+  ],
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "**不需要 alembic revision**：没有新增表/列（复用既有 registry_sources.publisher_role、material_links.source_id、source_groups.independence_key）。事件四维计数在下一次 recompute_event_stats / compute_event_counts 时按新口径重算；如需批量刷新历史事件，运行 app.events.source_identity.compute_event_counts(event_id, persist=True) 或 cluster.recompute_event_stats（不在本次改动范围，属调用方运维动作）。"
+  },
+  "regression_tests": [
+    "backend/tests/test_v062_identity.py::test_independence_same_org_multiple_channels_counts_once",
+    "backend/tests/test_v062_identity.py::test_independence_same_platform_two_orgs_counts_twice",
+    "backend/tests/test_v062_identity.py::test_independence_same_paper_across_indexes_does_not_inflate",
+    "backend/tests/test_v062_identity.py::test_independence_two_real_organizations_positive_case",
+    "backend/tests/test_v062_identity.py::test_independence_unknown_is_uncertain_not_primary",
+    "backend/tests/test_v062_identity.py::test_count_independent_sources_uses_registry_roles（端到端：同机构两条不同 pub_id → 1）",
+    "backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts（既有周边回归仍绿）"
+  ],
+  "test_results": {
+    "backend_test_v062_identity": "30 passed（其中 ID-03 相关 6 项）",
+    "behavior_after": {
+      "same_org_two_columns": 1,
+      "same_platform_two_orgs": 2,
+      "same_paper_two_indexes": 0,
+      "index_plus_primary": 1,
+      "two_real_independent_orgs": 2,
+      "unknown_role": "independent=false, uncertain=true"
+    },
+    "backend_full_suite": "545 passed / 5 failed / 1 skipped（同上）"
+  },
+  "commit_sha": null,
+  "rollback_method": "git revert 本次提交即可（纯代码，无数据迁移）。回滚后 publisher_key_of 重新返回 PUB:<pub_id>，事件计数回到旧口径；已持久化的事件四维计数不受影响（下次重算会回到旧值）。",
+  "remaining_risks": "① **signals/detector.py 的 publisher_entropy / baseline_pubs 仍按 pub_id**（该文件属 SIG-01/02/03 的修复范围，本人未改动）：detector 的 independent_source_count 已经通过 si.count_independent_sources_for_articles() 拿到新口径，但熵抑制仍是 pub_id 粒度——已在本记录暴露，建议由 signals 负责人把 detector.py:465 的 pub_key 换成 identity_service.resolver.resolve_independence(...).key；② 无 v0.6 治理记录的 legacy 文章（v0.5 数据）退回 LEGACY:<pub_id> 口径并标 uncertain=true：不静默丢数据，但也不假装那是机构级独立性；③ 运行库现有 2758 篇文章多为 legacy 采集，Registry 覆盖率决定新口径的实际生效比例（可用 count_independent_detail 的 legacy 计数监控）。",
+  "resolution_status": "FIXED",
+  "verified_by": null,
+  "verified_at": null
+}

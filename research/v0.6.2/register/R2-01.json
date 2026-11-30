@@ -1,0 +1,95 @@
+{
+  "defect_id": "R2-01",
+  "title": "结构化采集端点仍包含发布网页与 API 文档页（19 条 GitHub /releases HTML 入口 + 1 条 OCDS 文档页）",
+  "severity": "P1",
+  "owner": "fix-r2-g",
+  "status": "FIXED_IN_ISOLATED_POOL",
+  "summary": "审计指出的 20 条记录（19 条 GitHub `/{owner}/{repo}/releases` + `src_r2_uk_find_a_tender_ocds` 的 `/apidocumentation/1.0/GET-ocdsRecordPackages`）本质上是“给人看的页面”，不是可解析的机器端点。本轮为每条派生明确的机器端点（GitHub → releases.atom / api.github.com；OCDS → 官方 release package 资源），逐条做一次真实网络解析并留档（最终 URL / MIME / HTTP 状态 / 发布时间 / 主体片段 / 分页与增量方式 / 请求次数）；原始研究入口逐字保留在 alt_endpoints 与 evidence。20/20 全部取得真实样本并达到 SAMPLE_VALIDATED。",
+  "reproduction_status": "REPRODUCED_THEN_FIXED",
+  "reproduction_evidence": {
+    "script": "research/v0.6.2/round2/scripts/r2_repro_check.py → r2_endpoints.py",
+    "record": "research/v0.6.2/records/r2_repro/before.json; research/v0.6.2/round2/data/r2_endpoint_derivation.json; research/v0.6.2/records/round2_http_ledger.jsonl",
+    "how_before_was_recorded": "before 用正则 `^https?://github\\.com/([^/]+)/([^/]+)/releases/?$` 扫 107 条的 collection_endpoints 与 publication_url（不读审计结论），命中 19 条且与审计 github_releases_html_endpoints 的 source_id 集合完全相等；OCDS 那条按“端点路径含 apidocumentation”单独识别。",
+    "before": {
+      "github_html_endpoints": 19,
+      "github_ids": [
+        "src_r2_global_ardupilot_releases", "src_r2_global_autoware_releases",
+        "src_r2_global_freecad_releases", "src_r2_global_llamacpp_releases",
+        "src_r2_global_moveit2_releases", "src_r2_global_opencv_releases",
+        "src_r2_global_px4_releases", "src_r2_global_ros2_releases",
+        "src_r2_global_sglang_releases", "src_r2_us_amd_rocm_rn",
+        "src_r2_us_crewai_releases", "src_r2_us_deepspeed_releases",
+        "src_r2_us_hf_transformers_releases", "src_r2_us_intel_openvino_releases",
+        "src_r2_us_langgraph_releases", "src_r2_us_nvidia_isaaclab_releases",
+        "src_r2_us_nvidia_tensorrt_releases", "src_r2_us_ollama_releases",
+        "src_r2_us_ray_releases"
+      ],
+      "ocds_doc_page_endpoint": "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsRecordPackages",
+      "note": "两类端点的共同缺陷：没有条目级发布时间、没有稳定的分页/增量契约，HTML 页的 DOM 一变就断。"
+    },
+    "after": {
+      "github_derived": "https://github.com/{o}/{r}/releases.atom（主）+ https://api.github.com/repos/{o}/{r}/releases（备，需 GITHUB_TOKEN 才有 5000/h）",
+      "github_sample_validated": 19,
+      "github_failed": 0,
+      "ocds_derived": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom={iso8601}&limit=100（主）+ ?cursor={cursor}（翻页）",
+      "ocds_sample_validated": true,
+      "ocds_sample": {
+        "http_status": 200,
+        "mime": "application/json",
+        "bytes": 1059274,
+        "releases_in_page": 100,
+        "date_available": true,
+        "first_items": [
+          {"ocid": "ocds-h6vhtk-078fe5", "date": "2026-11-29T13:22:13Z", "buyer": "Home Office", "title": "Business Analytical Services for System Design Unit"},
+          {"ocid": "ocds-h6vhtk-07c63d", "date": "2026-11-29T12:00:18Z", "buyer": "Barley Lane Primary School", "value": 1350000, "currency": "GBP"},
+          {"ocid": "ocds-h6vhtk-07baab", "date": "2026-11-29T07:26:03Z", "buyer": "Natural England", "value": 49500, "currency": "GBP"}
+        ],
+        "allowed_params_echoed_by_server": ["stages", "limit", "cursor", "updatedFrom", "updatedTo"]
+      },
+      "requests": 20,
+      "verification_status_counts": {"SAMPLE_VALIDATED": 20}
+    }
+  },
+  "root_cause": "研究阶段把“人能看懂发布的页面”当成了“程序能采的端点”：GitHub 的 `/releases` 是渲染页面（数据在 atom/API 后面），FTS 的 `/apidocumentation/1.0/GET-ocdsRecordPackages` 是文档章节页（真正的数据在 `/api/1.0/ocdsReleasePackages`）。交付物里 `collection_methods` 甚至写了 ATOM/REST_API，说明研究者知道有机器接口，但 `collection_endpoints` 填的仍是浏览页——字段语义（“采集入口” vs “研究入口”）没有被强制区分。",
+  "root_cause_agrees_with_audit": true,
+  "derivation_rules": {
+    "github": "owner/repo 从原 HTML 端点正则提取，喂给 releases.atom；api.github.com 作 alt（需 token）",
+    "ocds": "官方 OCDS release package 资源 + updatedFrom/updatedTo 时间窗 + cursor 翻页；文档页保留为契约参考",
+    "keep_original": "publication_url 与原始 collection_endpoints 一律写进 alt_endpoints / evidence / provider_payload"
+  },
+  "modified_files": [
+    {"file": "research/v0.6.2/round2/scripts/r2_endpoints.py", "status": "new", "key_lines": "derive_github() / derive_ocds() / parse_atom() / parse_ocds() / SAMPLE_VALIDATED 判定"},
+    {"file": "research/v0.6.2/round2/data/r2_endpoint_derivation.json", "status": "new", "key_lines": "20 条逐条：original_research_entry / derived / attempt / sample / enable_decision"},
+    {"file": "research/v0.6.2/round2/evidence/github_atom/*.xml", "status": "new", "key_lines": "19 份 atom 原始响应"},
+    {"file": "research/v0.6.2/round2/evidence/ocds/fts_release_packages_p1.json", "status": "new", "key_lines": "1 份 OCDS release package 原始响应（1.06MB）"},
+    {"file": "research/v0.6.2/scripts/import_round2.py", "status": "new", "key_lines": "plan_row()：主端点为 HTML 页时用机器端点替换 endpoint，原页降级进 alt_endpoints（不删除）"},
+    {"file": "backend/tests/test_v062_round2.py", "status": "new", "key_lines": "test_19_github_html_endpoints_all_derived / test_ocds_doc_page_replaced_by_release_packages_endpoint / test_never_sample_validated_without_a_real_sample / test_derivation_records_full_evidence_per_attempt"}
+  ],
+  "evidence": [
+    "research/v0.6.2/records/r2_repro/before.json（19 条 HTML 入口与审计集合相等）",
+    "research/v0.6.2/round2/data/r2_endpoint_derivation.json（20/20 SAMPLE_VALIDATED，含最终 URL/MIME/状态/发布时间/条目）",
+    "research/v0.6.2/records/round2_http_ledger.jsonl（20 次 endpoint_verify 请求逐条留痕）",
+    "research/v0.6.2/round2/evidence/github_atom/*.xml + evidence/ocds/fts_release_packages_p1.json（原始响应）"
+  ],
+  "verification": {
+    "live_samples": "19/19 GitHub atom 各解析出 10 条带 published 时间的真实 Release；OCDS 单页 100 条 release，含 tender.value/currency/buyer/date",
+    "tests": [
+      "19 条均派生 releases.atom 且带 api.github.com 备选端点",
+      "OCDS 主端点不再含 apidocumentation，且带 updatedFrom/cursor 语义",
+      "SAMPLE_VALIDATED 只在 entries≥1 且 date_available 且 HTTP 200 时出现（否则必须 keep_disabled）",
+      "每次尝试都记录 requested_url/final_url/mime/http_status/elapsed_ms/requests，且分页与增量方式写在 adapter_config",
+      "导入后原始研究入口仍可在 alt_endpoints/evidence 中检索到"
+    ],
+    "commands": [
+      "python research/v0.6.2/round2/scripts/r2_endpoints.py",
+      "pytest backend/tests/test_v062_round2.py -k 'github or ocds or sample_validated or derivation'"
+    ]
+  },
+  "residual_risk": [
+    "GitHub atom 只给最近 10 条且无分页，发布会话密集的仓库（llama.cpp 等）会漏条目；要完整必须用 api.github.com + GITHUB_TOKEN + ETag 条件请求（本轮未配 token，api 路径只做了连通性验证，未做全量比对）。",
+    "OCDS 只验证了 release package 列表页（limit=100），未做游标连续翻页的端到端校验；`awards`/`classification`(CPV) 在城市级小额合同上常为空，字段可用率需按品类统计。",
+    "`src_r2_us_amd_rocm_rn` 与 `src_r2_global_ros2_releases` 的主端点本就是官方文档页（HTML_MONITOR 合法），因此 atom 只作为 alt 通道，主通道仍是 HTML 差分，稳定性弱于 atom。",
+    "20 条记录全部仍未启用（enabled=false / candidate），准入需要人工或 Phase B 的统一准入服务逐条跑真实 probe —— 本轮的“真实样本”不等于生产准入。",
+    "试采中发现同类问题不止审计列出的 20 条：`src_r2_jp_meti_iip` 的登记端点返回 METI 软 404 错误页（HTTP 200 + 4.2KB「存在しません」），`src_r2_us_faa_uas_data` 403、`src_r2_ar_indec_stats` 连接超时；这三条未纳入 R2-01 修复范围，已记入台账并保持禁用。"
+  ]
+}

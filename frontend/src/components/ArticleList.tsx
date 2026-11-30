@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { ArticleCard } from "../types";
-import { ContentKindChip, Highlight, TimeStateChip, ValueTierBadge } from "./ui";
+import { ContentKindChip, ContentStateChip, Highlight, TimeStateChip, ValueTierBadge } from "./ui";
 import {
   TABULAR_NUM_CLASS,
   cleanSummary,
@@ -9,6 +9,7 @@ import {
   formatRelativeShanghai,
 } from "../lib/format";
 import { sourceTierMeta } from "../lib/labels";
+import { contentStateOfCard } from "../lib/materialView";
 
 export type Density = "compact" | "summary";
 
@@ -51,7 +52,16 @@ export default function ArticleList({
         const tierInfo = a.tier ? sourceTierMeta(a.tier) : null;
 
         return (
-          <li key={a.article_id} id={`art-${a.article_id}`}>
+          <li
+            key={a.article_id}
+            id={`art-${a.article_id}`}
+            data-testid="article-row"
+            data-article-id={a.article_id}
+            data-domain={a.domain ?? ""}
+            data-extraction-status={a.extraction_status ?? ""}
+            data-content-state={contentStateOfCard(a)}
+            data-time-state={a.time_state ?? ""}
+          >
             <button
               type="button"
               onClick={() => onSelect(a.article_id)}
@@ -99,6 +109,7 @@ export default function ArticleList({
                       </span>
                     )}
                     <ContentKindChip kind={a.content_kind} label={a.content_kind_zh} />
+                    <ContentStateChip state={contentStateOfCard(a)} />
                     <span className="max-w-[150px] truncate font-medium text-slate-600 dark:text-slate-300">
                       {a.publisher ? cleanTitle(a.publisher) : "未知机构"}
                     </span>
@@ -121,11 +132,6 @@ export default function ArticleList({
                       </span>
                     )}
                     {isDup && <span className="chip text-slate-400">同源重复</span>}
-                    {a.extraction_status === "failed" && (
-                      <span className="chip text-slate-400" title="正文提取失败，仅保留标题与来源">
-                        正文缺失
-                      </span>
-                    )}
                   </div>
                 </div>
               </div>

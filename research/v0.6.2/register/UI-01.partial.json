@@ -1,0 +1,108 @@
+{
+  "defect_id": "UI-01",
+  "phase": "F",
+  "partial": true,
+  "partial_scope": "本组只做**数据侧 + 受控分类校验**：领域污染迁移、独立主机字段、受控词表断言。`backend/app/registry/ingest_bridge.py` 的写入代码行由 Phase D 组修改（本组不改该文件）。",
+  "original_severity": "P2",
+  "title": "注册中心采集把站点域名写进研究领域，污染领域筛选",
+  "audit_locator": {
+    "file": "backend/app/registry/ingest_bridge.py",
+    "line": 592
+  },
+  "original_evidence": {
+    "trigger": "注册中心采集含正文条目后查看领域菜单",
+    "reproduction_steps": [
+      "独立 SQL：select article_id, primary_domain from articles where primary_domain like '%.%'",
+      "python research/v0.6.2/scripts/domain_migration.py --dry-run（本组复算脚本）"
+    ],
+    "actual_result": "复现一致：57 条被污染（www.gov.uk 43 / microsoft.com 5 / ourworldindata.org 5 / carbonbrief.org 4）；领域分布共 17 个取值，其中 4 个是主机名",
+    "expected_result": "研究领域为受控分类，主机名单列存储；无法判定保留 UNKNOWN",
+    "raw_evidence": [
+      "docs/audit/v0.6.1/evidence/ui-domain-recount.json（只读审计证据，57 行）",
+      "research/v0.6.2/records/domain_migration.json（迁移前后分布 + 逐行映射）"
+    ],
+    "impact_scope": "领域筛选、领域活跃度、个人关注排序全部失真（点'www.gov.uk'筛到的是站点）",
+    "uncertainties": "领域归属未做人工语义标注：来源受控分类优先，内容推断仅兜底"
+  },
+  "audit_claimed_root_cause": "ingest 将 registrable_domain 赋给 articles.primary_domain 并传入领域评估",
+  "audit_recommended_fix": "分离来源域名与研究领域，重算受影响文章",
+  "acceptance_criteria": "领域菜单无主机名；旧数据迁移后筛选取到正确文章；未知保留 UNKNOWN；迁移可回滚",
+  "reproduction_status": "REPRODUCED",
+  "root_cause": "同一列承担两个语义：`articles.primary_domain` 既放研究领域（受控词表）又放 registrable domain（主机）。筛选按该列分组，菜单就出现主机名。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files_by_this_group": [
+    "backend/app/registry/domain_taxonomy.py（新增：受控领域词表唯一实现 —— 12 个研究领域 + UNKNOWN、11 个注册中心分类码→领域映射、主机名识别、normalize/assert 校验、迁移口径 resolve_migrated_domain）",
+    "research/v0.6.2/scripts/domain_migration.py（新增：幂等 dry-run/apply/rollback，全量回填 source_host，57 行领域重映射，写 research/v0.6.2/records/domain_migration.json）",
+    "backend/app/models.py（Article 增加 source_host 映射，一行 + 注释；列本身由 0014_v062_fulltext 建）",
+    "backend/tests/test_v062_deployment.py::test_domain_taxonomy_accepts_only_controlled_values",
+    "backend/tests/test_v062_deployment.py::test_domain_migration_is_idempotent_and_records"
+  ],
+  "code_line_owner": {
+    "file": "backend/app/registry/ingest_bridge.py",
+    "owner": "Phase D",
+    "status": "D 组已在工作区改掉该赋值（controlled_primary_domain() + 写 source_host），但其中'受控分类'目前直接返回注册中心分类码（如 ai_compute），与 12 个研究领域词表不是同一套；建议改为 `domain_taxonomy.domain_for_category(cat)` 以与迁移口径一致（本组不修改该文件）"
+  },
+  "migration": {
+    "required": true,
+    "revision": "0015_v062_data_migration_log",
+    "notes": "`articles.source_host` 列由 Phase D 的 alembic `0014_v062_fulltext` 建立，本组不重复建列；本组新增 `0015_v062_data_migration_log`（迁移台账）。数据迁移本身是 research/v0.6.2/scripts/domain_migration.py，也被 scripts/migrate_v062.py --steps domain 作为插件调用（同一实现）。"
+  },
+  "domain_distribution": {
+    "before": {
+      "信息技术与人工智能": 722,
+      "生命科学与医疗健康": 470,
+      "数学与基础科学": 303,
+      "经济、金融与资本市场": 281,
+      "政治、政策与法律": 219,
+      "工程、制造与基础设施": 153,
+      "商业、产业与企业动态": 130,
+      "能源、资源与生态环境": 107,
+      "国际关系与地缘政治": 64,
+      "教育与社会发展": 55,
+      "人文、历史与文化": 43,
+      "人口与社会趋势": 22,
+      "(NULL)": 132,
+      "www.gov.uk": 43,
+      "microsoft.com": 5,
+      "ourworldindata.org": 5,
+      "carbonbrief.org": 4
+    },
+    "after": {
+      "信息技术与人工智能": 727,
+      "生命科学与医疗健康": 496,
+      "数学与基础科学": 303,
+      "经济、金融与资本市场": 281,
+      "政治、政策与法律": 236,
+      "工程、制造与基础设施": 153,
+      "商业、产业与企业动态": 130,
+      "能源、资源与生态环境": 111,
+      "国际关系与地缘政治": 64,
+      "教育与社会发展": 55,
+      "人文、历史与文化": 43,
+      "人口与社会趋势": 27,
+      "(NULL)": 132
+    },
+    "host_form_values_removed": [
+      "www.gov.uk",
+      "microsoft.com",
+      "ourworldindata.org",
+      "carbonbrief.org"
+    ],
+    "rows_migrated": 57,
+    "basis": {
+      "source_category": 57
+    },
+    "articles_source_host_filled": 2757,
+    "articles_without_url": 1,
+    "unknown_kept": "UNKNOWN 为唯一保留值；分类码 research/other 无领域语义 → UNKNOWN（本次 0 条落在该分支）"
+  },
+  "test_results": {
+    "backend_test_v062_deployment_taxonomy": "passed（12 领域+UNKNOWN 合法；主机名/分类码/自由文本/None 一律 IllegalDomain）",
+    "domain_migration_dry_run": "57 行 → 0 行（二次执行）；受控词表校验：12 个取值，非法 无",
+    "rollback_roundtrip": "rollback --apply 退回 57 行（主机名重现），再 apply 后主机形态=0"
+  },
+  "commit_sha": null,
+  "rollback_method": "python research/v0.6.2/scripts/domain_migration.py --rollback --apply（按 records/domain_migration.json 逐行还原 primary_domain；只还原当前值仍等于迁移结果的行，冲突行列出不动）。整库回滚见 DEP-01 的 --rollback-from-backup。",
+  "remaining_risks": "① 新采集的写入口径仍由 D 组负责：若 controlled_primary_domain 继续返回分类码（ai_compute 等），菜单里会出现分类码而不是研究领域 —— 数据侧已可表达，只差 D 组调用 domain_taxonomy.domain_for_category()；② NULL（132 条未判定）保持 NULL，不强行改写为 UNKNOWN：NULL=未分析，UNKNOWN=已判定但归不了类；③ 前端 H 组已有 looksLikeHostname() 兜底折叠，属展示层保险，不替代数据修复。",
+  "resolution_status": "FIXED（数据侧；代码行由 D 组）"
+}

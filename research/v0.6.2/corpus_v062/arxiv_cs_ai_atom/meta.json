@@ -1,0 +1,29 @@
+{
+  "slug": "arxiv_cs_ai_atom",
+  "kind": "atom",
+  "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=10",
+  "org": "arXiv",
+  "fetched": true,
+  "requests_used": 10,
+  "bytes": 25343,
+  "sha256": "b89b1aaad33214f22e0225b0e820122e9d1c9c6614a61afdd5e047615b5d18ec",
+  "frozen_at": "2026-11-30T03:19:07.109862+00:00",
+  "expect": {
+    "min_entries": 8,
+    "observed_entries": 10,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": false,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "Overall, exploiting causal support and representational geom",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://arxiv.org/abs/2611.35556v1",
+      "https://arxiv.org/abs/2611.35555v1",
+      "https://arxiv.org/abs/2611.35551v1",
+      "https://arxiv.org/abs/2611.35547v1",
+      "https://arxiv.org/abs/2611.35539v1"
+    ]
+  }
+}

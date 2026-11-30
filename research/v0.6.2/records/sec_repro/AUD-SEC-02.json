@@ -1,0 +1,130 @@
+{
+  "schema": "iw.v062.sec_repro/1",
+  "before": {
+    "reader_impl": "httpx.iter_bytes（无统一读取器）",
+    "error_404_mock": {
+      "configured_max_bytes": 1024,
+      "offered_bytes": 32768,
+      "stream_consumed": 32768,
+      "stored_bytes": 32768,
+      "truncated": false,
+      "error_type": "HTTP_404"
+    },
+    "error_404_loopback": {
+      "configured_max_bytes": 1024,
+      "server_body_bytes": 32768,
+      "stored_bytes": 32768,
+      "truncated": false,
+      "error_type": "HTTP_404"
+    },
+    "error_404_huge": {
+      "configured_max_bytes": 1024,
+      "server_body_bytes": 4194304,
+      "server_bytes_written": 4194304,
+      "stored_bytes": 65536,
+      "truncated": false,
+      "raw_bytes_consumed": 0
+    },
+    "error_500_slow": {
+      "total_deadline_s": 1.0,
+      "elapsed_s": 4.05,
+      "stored_bytes": 40,
+      "error_type": "HTTP_500",
+      "reason_code": null,
+      "truncated": false
+    },
+    "gzip_bomb": {
+      "configured_max_bytes": 4096,
+      "decompressed_source_bytes": 8388608,
+      "decompressed_bytes_pulled": 8388608,
+      "stored_bytes": 4096,
+      "truncated": true,
+      "content_encoding": "gzip",
+      "raw_bytes_consumed": 0,
+      "reader_result": null
+    },
+    "robots_big": {
+      "status": 200,
+      "returned_chars": 524288,
+      "server_body_bytes": 1048576,
+      "reader_result": null
+    },
+    "severity_claim": "错误/压缩/robots 路径不共享有界读取器：max_bytes=1024 时仍完整消费并保留 32768 字节；解压输出无独立上限"
+  },
+  "git_head": "dcca5bb199285b6d7fec6d793336ccec75effb9a",
+  "labels_recorded": [
+    "after",
+    "before"
+  ],
+  "after": {
+    "reader_impl": "netguard.read_bounded",
+    "error_404_mock": {
+      "configured_max_bytes": 1024,
+      "offered_bytes": 32768,
+      "stream_consumed": 1024,
+      "stored_bytes": 1024,
+      "truncated": true,
+      "error_type": "HTTP_404"
+    },
+    "error_404_loopback": {
+      "configured_max_bytes": 1024,
+      "server_body_bytes": 32768,
+      "stored_bytes": 1024,
+      "truncated": true,
+      "error_type": "HTTP_404"
+    },
+    "error_404_huge": {
+      "configured_max_bytes": 1024,
+      "server_body_bytes": 4194304,
+      "server_bytes_written": 196608,
+      "stored_bytes": 1024,
+      "truncated": true,
+      "raw_bytes_consumed": 65536
+    },
+    "error_500_slow": {
+      "total_deadline_s": 1.0,
+      "elapsed_s": 1.03,
+      "stored_bytes": 11,
+      "error_type": "HTTP_500",
+      "reason_code": "TIMEOUT_TOTAL",
+      "truncated": true
+    },
+    "gzip_bomb": {
+      "configured_max_bytes": 4096,
+      "decompressed_source_bytes": 8388608,
+      "decompressed_bytes_pulled": 0,
+      "stored_bytes": 4096,
+      "truncated": true,
+      "content_encoding": "gzip",
+      "raw_bytes_consumed": 8176,
+      "reader_result": {
+        "raw_bytes": 8176,
+        "bytes_out": 4096,
+        "decoded_total": 4096,
+        "truncated": true,
+        "deadline_hit": false,
+        "encoding": "gzip",
+        "encoding_unsupported": false,
+        "chunks": 1,
+        "decode_error": null
+      }
+    },
+    "robots_big": {
+      "status": 200,
+      "returned_chars": 524288,
+      "server_body_bytes": 1048576,
+      "reader_result": {
+        "raw_bytes": 524288,
+        "bytes_out": 524288,
+        "decoded_total": 0,
+        "truncated": true,
+        "deadline_hit": false,
+        "encoding": "",
+        "encoding_unsupported": false,
+        "chunks": 8,
+        "decode_error": null
+      }
+    },
+    "severity_claim": "错误/压缩/robots 路径不共享有界读取器：max_bytes=1024 时仍完整消费并保留 32768 字节；解压输出无独立上限"
+  }
+}

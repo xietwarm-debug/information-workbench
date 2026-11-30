@@ -1,0 +1,29 @@
+{
+  "slug": "openai_news_rss",
+  "kind": "rss",
+  "url": "https://openai.com/news/rss.xml",
+  "org": "OpenAI",
+  "fetched": true,
+  "requests_used": 1,
+  "bytes": 870107,
+  "sha256": "56e0280b3c130670a73f6689c93d3d22615472fd9fe5194b96c0f0acffdc8d39",
+  "frozen_at": "2026-11-30T03:18:47.510204+00:00",
+  "expect": {
+    "min_entries": 48,
+    "observed_entries": 60,
+    "expect_summary_ratio_min": 0.773,
+    "expect_content_field": false,
+    "observed_summary_ratio": 0.967,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll ",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "https://openai.com/index/searching-for-distant-planets-with-astra",
+      "https://openai.com/business/customer-stories/intentful-dots",
+      "https://openai.com/business/customer-stories/ifood",
+      "https://openai.com/business/customer-stories/clay-plugins-openai"
+    ]
+  }
+}

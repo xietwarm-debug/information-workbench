@@ -1,0 +1,23 @@
+{
+  "note": "DEP-01 before：标准 setup 只跑 Phase-1 import_sources",
+  "dbs": [
+    {
+      "db": "data\\runtime\\v062_deploy_empty.db",
+      "tables": 79,
+      "registry_sources": 390,
+      "organizations": 301,
+      "source_groups": 343,
+      "source_group_members": 390,
+      "registry_channels": 390,
+      "publisher": 1170,
+      "channel": 2830,
+      "endpoint": 2983,
+      "articles": 0,
+      "subscriptions": 55,
+      "import_batches": 1,
+      "source_health": 390,
+      "alembic_version": "0015_v062_data_migration_log",
+      "quick_check": "ok"
+    }
+  ]
+}

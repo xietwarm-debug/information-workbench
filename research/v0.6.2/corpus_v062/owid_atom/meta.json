@@ -1,0 +1,29 @@
+{
+  "slug": "owid_atom",
+  "kind": "atom",
+  "url": "https://ourworldindata.org/atom.xml",
+  "org": "Our World in Data",
+  "fetched": true,
+  "requests_used": 4,
+  "bytes": 9460,
+  "sha256": "db3b49875fc202ddfac0031fff53f3e929e3a940187a6657955b66adf3f77b09",
+  "frozen_at": "2026-11-30T03:18:58.566229+00:00",
+  "expect": {
+    "min_entries": 8,
+    "observed_entries": 10,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": false,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "Organic farming often wins when we compare impacts on one un",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+      "https://ourworldindata.org/no-matter-how-you-ask-more-americans-are-negative-than-positive-about-ai",
+      "https://ourworldindata.org/around-half-of-people-will-experience-a-mental-health-issue-in-their-lifetime",
+      "https://ourworldindata.org/how-much-development-aid-is-spent-on-climate-change",
+      "https://ourworldindata.org/when-do-people-experience-mental-health-conditions-for-the-first-time"
+    ]
+  }
+}

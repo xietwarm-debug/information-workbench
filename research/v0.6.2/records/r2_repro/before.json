@@ -1,0 +1,308 @@
+{
+  "generated_at": "2026-11-30T03:26:03+00:00",
+  "upstream": {
+    "zip": "E:\\Work\\Knowledge-OS\\information-workbench-audit\\docs\\audit\\v0.6.1\\evidence\\round2_original.zip",
+    "zip_sha256": "66555bf4e53e73b2912109f62dd1035ca85ba48b6cb16ae2dc4c33947c89da31",
+    "audit_reported_zip_sha256": "66555bf4e53e73b2912109f62dd1035ca85ba48b6cb16ae2dc4c33947c89da31",
+    "zip_sha256_match": true,
+    "review_copy": "E:\\Work\\Knowledge-OS\\information-workbench-audit\\docs\\audit\\v0.6.1\\evidence\\round2_records_review_copy.json",
+    "review_copy_sha256": "0fe0f352f2a51fa2b4711ac715d17bd48b0190ce890a4f8e0293ab138f7adbbe",
+    "records_json_sha256": "6c20c4ff3e59703887969e3738b98aaec279a17e91fd9b4262891f0388532038"
+  },
+  "schema": {
+    "keys": 51,
+    "key_list": [
+      "access_cost",
+      "api_documentation_url",
+      "authentication",
+      "business_opportunity_value",
+      "collection_endpoints",
+      "collection_methods",
+      "content_types",
+      "country",
+      "default_enabled",
+      "description",
+      "discovery_batch",
+      "discovery_method",
+      "domain",
+      "fulltext_available",
+      "grouping_evidence_urls",
+      "historical_data_available",
+      "identity_confidence",
+      "independent_crosscheck_sources",
+      "knowledge_value",
+      "known_biases",
+      "languages",
+      "license",
+      "limitations",
+      "name",
+      "notes",
+      "official_website",
+      "organization_id",
+      "original_name",
+      "original_reference_url",
+      "parent_source_id",
+      "previous_source_id",
+      "publication_schedule",
+      "publication_url",
+      "publisher_id",
+      "publisher_name",
+      "quality_score",
+      "quality_tier",
+      "rate_limit",
+      "recommended_poll_interval_minutes",
+      "recommended_usage",
+      "region",
+      "score_breakdown",
+      "source_group_id",
+      "source_id",
+      "source_type",
+      "subdomains",
+      "usage_restrictions",
+      "verification_date",
+      "verification_evidence_urls",
+      "verification_status",
+      "weak_signal_value"
+    ],
+    "discovery_enum_from_handoff": [
+      "A_CITATION_CHAIN",
+      "B_SUPPLY_CHAIN",
+      "C_INSTITUTIONAL_NETWORK",
+      "D_EVENT_BACKTRACK",
+      "E_MULTILINGUAL",
+      "F_INTERFACE_DISCOVERY",
+      "G_REVERSE_VERIFICATION"
+    ],
+    "enum_source": "regex:[A-G]_[A-Z_]{4,} over 09_IMPLEMENTATION_HANDOFF.md"
+  },
+  "recomputed": {
+    "rows": 107,
+    "invalid_discovery_enum_count": 52,
+    "invalid_discovery_enum_values": {
+      "B_VALUE_CHAIN": 30,
+      "C_INSTITUTION_NETWORK": 20,
+      "D_EVENT_BACKTRACE": 2
+    },
+    "invalid_discovery_enum_ids": [
+      "src_r2_af_afdb_aih",
+      "src_r2_au_trove_nla_api",
+      "src_r2_de_ifr_world_robotics",
+      "src_r2_eu_easa_drones",
+      "src_r2_eu_ebi_chembl_api",
+      "src_r2_eu_ebi_ensembl_api",
+      "src_r2_global_ardupilot_releases",
+      "src_r2_global_aseanstats",
+      "src_r2_global_astm_standards",
+      "src_r2_global_autoware_releases",
+      "src_r2_global_freecad_releases",
+      "src_r2_global_gleif_lei_api",
+      "src_r2_global_iea_data_browser",
+      "src_r2_global_indeed_hiring_lab",
+      "src_r2_global_jodi_oil_gas",
+      "src_r2_global_kicad_tags",
+      "src_r2_global_llamacpp_releases",
+      "src_r2_global_mlcommons_mlperf",
+      "src_r2_global_moveit2_releases",
+      "src_r2_global_ocp_contributions",
+      "src_r2_global_opencv_releases",
+      "src_r2_global_px4_releases",
+      "src_r2_global_riscv_specs",
+      "src_r2_global_ros2_releases",
+      "src_r2_global_sglang_releases",
+      "src_r2_global_unctadstat",
+      "src_r2_global_undesa_wpp",
+      "src_r2_global_wfp_hungermap_api",
+      "src_r2_jp_meti_iip",
+      "src_r2_nl_asml_investor_news",
+      "src_r2_sg_gebiz_procurement",
+      "src_r2_sg_mpa_port_stats",
+      "src_r2_tw_tsmc_press",
+      "src_r2_us_amd_rocm_rn",
+      "src_r2_us_caiso_oasis",
+      "src_r2_us_census_bfs",
+      "src_r2_us_crewai_releases",
+      "src_r2_us_deepspeed_releases",
+      "src_r2_us_doe_osti_api",
+      "src_r2_us_faa_uas_data",
+      "src_r2_us_hf_transformers_releases",
+      "src_r2_us_intel_openvino_releases",
+      "src_r2_us_langgraph_releases",
+      "src_r2_us_nasa_ads_api",
+      "src_r2_us_nvidia_cuda_rn",
+      "src_r2_us_nvidia_isaaclab_releases",
+      "src_r2_us_nvidia_tensorrt_releases",
+      "src_r2_us_ollama_releases",
+      "src_r2_us_ray_releases",
+      "src_r2_us_stanford_helm",
+      "src_r2_us_usda_fas_psd",
+      "src_r2_us_usitc_dataweb_api"
+    ],
+    "github_releases_html_count": 19,
+    "github_releases_html": [
+      {
+        "source_id": "src_r2_global_ardupilot_releases",
+        "url": "https://github.com/ArduPilot/ardupilot/releases",
+        "owner": "ArduPilot",
+        "repo": "ardupilot"
+      },
+      {
+        "source_id": "src_r2_global_autoware_releases",
+        "url": "https://github.com/autowarefoundation/autoware/releases",
+        "owner": "autowarefoundation",
+        "repo": "autoware"
+      },
+      {
+        "source_id": "src_r2_global_freecad_releases",
+        "url": "https://github.com/FreeCAD/FreeCAD/releases",
+        "owner": "FreeCAD",
+        "repo": "FreeCAD"
+      },
+      {
+        "source_id": "src_r2_global_llamacpp_releases",
+        "url": "https://github.com/ggml-org/llama.cpp/releases",
+        "owner": "ggml-org",
+        "repo": "llama.cpp"
+      },
+      {
+        "source_id": "src_r2_global_moveit2_releases",
+        "url": "https://github.com/ros-planning/moveit2/releases",
+        "owner": "ros-planning",
+        "repo": "moveit2"
+      },
+      {
+        "source_id": "src_r2_global_opencv_releases",
+        "url": "https://github.com/opencv/opencv/releases",
+        "owner": "opencv",
+        "repo": "opencv"
+      },
+      {
+        "source_id": "src_r2_global_px4_releases",
+        "url": "https://github.com/PX4/PX4-Autopilot/releases",
+        "owner": "PX4",
+        "repo": "PX4-Autopilot"
+      },
+      {
+        "source_id": "src_r2_global_ros2_releases",
+        "url": "https://github.com/ros2/ros2/releases",
+        "owner": "ros2",
+        "repo": "ros2"
+      },
+      {
+        "source_id": "src_r2_global_sglang_releases",
+        "url": "https://github.com/sgl-project/sglang/releases",
+        "owner": "sgl-project",
+        "repo": "sglang"
+      },
+      {
+        "source_id": "src_r2_us_amd_rocm_rn",
+        "url": "https://github.com/ROCm/ROCm/releases",
+        "owner": "ROCm",
+        "repo": "ROCm"
+      },
+      {
+        "source_id": "src_r2_us_crewai_releases",
+        "url": "https://github.com/crewAIInc/crewAI/releases",
+        "owner": "crewAIInc",
+        "repo": "crewAI"
+      },
+      {
+        "source_id": "src_r2_us_deepspeed_releases",
+        "url": "https://github.com/deepspeedai/DeepSpeed/releases",
+        "owner": "deepspeedai",
+        "repo": "DeepSpeed"
+      },
+      {
+        "source_id": "src_r2_us_hf_transformers_releases",
+        "url": "https://github.com/huggingface/transformers/releases",
+        "owner": "huggingface",
+        "repo": "transformers"
+      },
+      {
+        "source_id": "src_r2_us_intel_openvino_releases",
+        "url": "https://github.com/openvinotoolkit/openvino/releases",
+        "owner": "openvinotoolkit",
+        "repo": "openvino"
+      },
+      {
+        "source_id": "src_r2_us_langgraph_releases",
+        "url": "https://github.com/langchain-ai/langgraph/releases",
+        "owner": "langchain-ai",
+        "repo": "langgraph"
+      },
+      {
+        "source_id": "src_r2_us_nvidia_isaaclab_releases",
+        "url": "https://github.com/isaac-sim/IsaacLab/releases",
+        "owner": "isaac-sim",
+        "repo": "IsaacLab"
+      },
+      {
+        "source_id": "src_r2_us_nvidia_tensorrt_releases",
+        "url": "https://github.com/NVIDIA/TensorRT/releases",
+        "owner": "NVIDIA",
+        "repo": "TensorRT"
+      },
+      {
+        "source_id": "src_r2_us_ollama_releases",
+        "url": "https://github.com/ollama/ollama/releases",
+        "owner": "ollama",
+        "repo": "ollama"
+      },
+      {
+        "source_id": "src_r2_us_ray_releases",
+        "url": "https://github.com/ray-project/ray/releases",
+        "owner": "ray-project",
+        "repo": "ray"
+      }
+    ],
+    "corrections_count": 25,
+    "corrections_by_issue_type": {
+      "THEMATIC_SOURCE_GROUP_CONFLATION": 18,
+      "SINGLE_ARTICLE_URL_INSTEAD_OF_CHANNEL": 2,
+      "SINGLE_PDF_URL_INSTEAD_OF_CHANNEL": 1,
+      "DYNAMIC_SESSION_ID_IN_URL": 1,
+      "SINGLE_NEWS_ITEM_URL_INSTEAD_OF_CHANNEL": 1,
+      "SINGLE_REPORT_DETAIL_URL": 1,
+      "SINGLE_DATE_ARTICLE_URL": 1
+    },
+    "discovery_method_all_values": {
+      "B_VALUE_CHAIN": 30,
+      "C_INSTITUTION_NETWORK": 20,
+      "F_INTERFACE_DISCOVERY": 22,
+      "A_CITATION_CHAIN": 9,
+      "E_MULTILINGUAL": 23,
+      "D_EVENT_BACKTRACE": 2,
+      "G_REVERSE_VERIFICATION": 1
+    },
+    "default_enabled_true": 0
+  },
+  "audit_reported": {
+    "rows": 107,
+    "keys": 51,
+    "invalid_discovery_enum_count": 52,
+    "github_releases_html_count": 19,
+    "corrections_count": 25,
+    "discovery_values": {
+      "B_VALUE_CHAIN": 30,
+      "C_INSTITUTION_NETWORK": 20,
+      "F_INTERFACE_DISCOVERY": 22,
+      "A_CITATION_CHAIN": 9,
+      "E_MULTILINGUAL": 23,
+      "D_EVENT_BACKTRACE": 2,
+      "G_REVERSE_VERIFICATION": 1
+    }
+  },
+  "verification": {
+    "rows_107": true,
+    "keys_51": true,
+    "review_copy_rows_match": true,
+    "invalid_52": true,
+    "invalid_ids_match_audit": true,
+    "invalid_value_split_match": true,
+    "github_19": true,
+    "github_ids_match_audit": true,
+    "corrections_25": true,
+    "corrections_match_audit": true,
+    "all_enabled_false": true
+  },
+  "verdict": "MATCH"
+}

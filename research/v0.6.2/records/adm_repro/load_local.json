@@ -1,0 +1,240 @@
+{
+  "at": "2026-11-30T04:06:47.281555+00:00",
+  "db": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\iw_v062_load.db",
+  "note": "全部为 127.0.0.1 本地假来源；非 loopback 仍被 SSRF 守卫拒绝",
+  "deviations": {
+    "host_rate_limiter": "关闭（同一 loopback 主机桶会串行化全部源）",
+    "daily_budget": "persist=False 的内存实例（避免 200 次 app_settings 写）",
+    "external_network": "0 —— 断言 loopback-only 的 SSRF 桩"
+  },
+  "results": [
+    {
+      "sources": 50,
+      "tick_limit": 40,
+      "concurrency": 4,
+      "ticks": 4,
+      "tick_stats": [
+        {
+          "claimed": 40,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 33,
+          "cancelled": 0,
+          "elapsed_ms": 60671
+        },
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51907
+        },
+        {
+          "claimed": 37,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 31,
+          "cancelled": 0,
+          "elapsed_ms": 52139
+        },
+        {
+          "claimed": 31,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 24,
+          "cancelled": 0,
+          "elapsed_ms": 60453
+        }
+      ],
+      "claimed": 148,
+      "ran": 26,
+      "ok": 26,
+      "failed": 0,
+      "skipped_deadline": 122,
+      "cancelled": 0,
+      "server_requests": 26,
+      "sum_http_attempts": 78,
+      "sum_budget_used": 78,
+      "budget_consistent": true,
+      "avg_requests_per_source": 0.52,
+      "elapsed_ms": 225234,
+      "elapsed_ms_per_source": 4504.68,
+      "requests_per_source_budget": 3,
+      "budget_denied": 26,
+      "detail_attempts": 0,
+      "unexpected_external_requests": 0
+    },
+    {
+      "sources": 100,
+      "tick_limit": 40,
+      "concurrency": 4,
+      "ticks": 5,
+      "tick_stats": [
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51953
+        },
+        {
+          "claimed": 40,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 33,
+          "cancelled": 0,
+          "elapsed_ms": 60609
+        },
+        {
+          "claimed": 40,
+          "ran": 8,
+          "ok": 8,
+          "failed": 0,
+          "skipped_deadline": 32,
+          "cancelled": 0,
+          "elapsed_ms": 60546
+        },
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51938
+        },
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51827
+        }
+      ],
+      "claimed": 200,
+      "ran": 33,
+      "ok": 33,
+      "failed": 0,
+      "skipped_deadline": 167,
+      "cancelled": 0,
+      "server_requests": 33,
+      "sum_http_attempts": 97,
+      "sum_budget_used": 97,
+      "budget_consistent": true,
+      "avg_requests_per_source": 0.33,
+      "elapsed_ms": 276952,
+      "elapsed_ms_per_source": 2769.52,
+      "requests_per_source_budget": 3,
+      "budget_denied": 32,
+      "detail_attempts": 0,
+      "unexpected_external_requests": 0
+    },
+    {
+      "sources": 200,
+      "tick_limit": 40,
+      "concurrency": 4,
+      "ticks": 8,
+      "tick_stats": [
+        {
+          "claimed": 40,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 33,
+          "cancelled": 0,
+          "elapsed_ms": 60640
+        },
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51828
+        },
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51936
+        },
+        {
+          "claimed": 40,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 33,
+          "cancelled": 0,
+          "elapsed_ms": 51968
+        },
+        {
+          "claimed": 40,
+          "ran": 8,
+          "ok": 8,
+          "failed": 0,
+          "skipped_deadline": 32,
+          "cancelled": 0,
+          "elapsed_ms": 52063
+        },
+        {
+          "claimed": 40,
+          "ran": 6,
+          "ok": 6,
+          "failed": 0,
+          "skipped_deadline": 34,
+          "cancelled": 0,
+          "elapsed_ms": 51922
+        },
+        {
+          "claimed": 40,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 33,
+          "cancelled": 0,
+          "elapsed_ms": 60750
+        },
+        {
+          "claimed": 40,
+          "ran": 7,
+          "ok": 7,
+          "failed": 0,
+          "skipped_deadline": 33,
+          "cancelled": 0,
+          "elapsed_ms": 60484
+        }
+      ],
+      "claimed": 320,
+      "ran": 54,
+      "ok": 54,
+      "failed": 0,
+      "skipped_deadline": 266,
+      "cancelled": 0,
+      "server_requests": 54,
+      "sum_http_attempts": 156,
+      "sum_budget_used": 156,
+      "budget_consistent": true,
+      "avg_requests_per_source": 0.27,
+      "elapsed_ms": 441734,
+      "elapsed_ms_per_source": 2208.67,
+      "requests_per_source_budget": 3,
+      "budget_denied": 51,
+      "detail_attempts": 0,
+      "unexpected_external_requests": 0
+    }
+  ]
+}

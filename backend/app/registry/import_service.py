@@ -23,6 +23,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import time
 from functools import lru_cache
@@ -33,11 +34,18 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from ..config import settings
+from ..identity_service import resolver as identity_resolver
 from ..models import utcnow
 from . import guards, identity, service
 from .models import ImportBatch, ProbeRun, RegistrySource
 
 SCHEMA_VERSION = "v0.6"
+
+#: 解析规则里"由审定注册表给出"的那几类——只有它们的结论可以覆盖文件里的 ID。
+#: 其余（name_slug / domain_new / name_new）是**兜底推出来的新键**，若文件已给出
+#: organization_id 就以文件为准，避免把尚未审定的行静默改名（ID-01 的可复现性 vs
+#: ID-02 的单一语义，两边都不牺牲）。
+AUTHORITATIVE_IDENTITY_RULES = ("binding", "domain", "name", "alias_language")
 
 # 落进 import_batches.payload 的字段白名单（用于回看与重提交；不存全量原文）
 PAYLOAD_FIELDS = (
@@ -522,6 +530,31 @@ def validate_records(records: list[dict], *, with_schema: bool = True) -> dict:
                                  "source_group_id 与 source_id 不同但缺少 group_reason",
                                  "group_reason"))
 
+        # ---- 身份解析（v0.6.2 ID-01/ID-02）：文件声明 vs 唯一解析服务
+        # 冲突用 info（不改变既有 error/warning 计数口径），不确定性用 warning
+        # （因为它会让独立性口径不可靠，必须被人看见）。
+        if org or rec.get("organization_name"):
+            try:
+                ident = resolve_record_identity(rec)
+            except Exception:  # noqa: BLE001 —— 解析失败不能阻断校验
+                ident = None
+            if ident is not None:
+                if ident["drift"]:
+                    issues.append(_issue("info", "IDENTITY_ORG_DRIFT", cid,
+                                         "文件 organization_id=%s 与解析结果 %s 不一致（规则 %s），"
+                                         "导入以审定解析结果为准"
+                                         % (ident["declared_organization_id"],
+                                            ident["organization_id"], ident["organization_rule"]),
+                                         "organization_id"))
+                if ident["organization_uncertain"]:
+                    issues.append(_issue("info", "IDENTITY_ORG_UNCERTAIN", cid,
+                                         "机构身份未审定（规则 %s）：保留不确定，需人工确认"
+                                         % ident["organization_rule"], "organization_id"))
+                if ident["platform_host"]:
+                    issues.append(_issue("info", "PUBLISHER_ON_PLATFORM_HOST", cid,
+                                         "发布入口位于托管平台 %s：平台是托管位置，不是机构"
+                                         % ident["platform_host"], "endpoint"))
+
     # ---- 跨记录：重复端点 / 身份冲突 / 机构多 publisher
     ep_map: dict[str, list[str]] = {}
     name_map: dict[str, list[str]] = {}
@@ -558,6 +591,87 @@ def validate_records(records: list[dict], *, with_schema: bool = True) -> dict:
                                  % len(pubs), "publisher_id"))
     return {"issues": issues, "duplicates": duplicates,
             "identity_conflicts": identity_conflicts}
+
+
+# ============================================================ 2b. 身份（唯一解析服务）
+def record_homepages(rec: dict) -> list[str]:
+    """记录里所有可能的"官方入口"：endpoint 优先，其后是 alt_endpoints。"""
+    out: list[str] = []
+    ep = str(rec.get("endpoint") or "").strip()
+    if ep:
+        out.append(ep)
+    for item in (rec.get("alt_endpoints") or []):
+        if isinstance(item, str) and item.strip():
+            out.append(item.strip())
+        elif isinstance(item, dict) and str(item.get("url") or "").strip():
+            out.append(str(item["url"]).strip())
+    return out
+
+
+def identity_enforcement() -> bool:
+    """导入时是否**强制**采用解析结果覆盖文件里的 organization_id。
+
+    默认关闭（`shadow` 模式）：默认行为是"照文件落库 + 报告不一致"，因为
+      * 交付文件已经由 `research/v0.6.2/scripts/identity_migration.py` 回写成审定映射，
+        空库导入与升级库逐行一致（ID-01 验收）；
+      * 若默认强制覆盖，历史交付物（如 141 条 seed 里以平台域为机构键的行）会在导入时
+        静默改名，破坏"导入前可预览、导入后可复算"的可比性。
+    需要"以解析结果为准"的场景（CI 严格校验、迁移演练）显式打开：
+        `IW_SOURCE_IDENTITY_ENFORCE=1`
+    """
+    return str(os.environ.get("IW_SOURCE_IDENTITY_ENFORCE", "0")).strip().lower() in (
+        "1", "true", "yes", "on")
+
+
+def resolve_record_identity(rec: dict) -> dict:
+    """用**唯一解析服务**算出这条记录应有的机构 / 发布主体，并报告它与文件声明的关系。
+
+    为什么导入时还要重算（审计 ID-01 根因"导入直接接受文件ID"）：
+      * 文件里的 `organization_id` 是某一次生成时的快照，平台域名当机构键的那批行
+        （v0.6.1 实测 70 行）与运行库不一致，于是"空库导入"与"升级库"对不上；
+      * 重算后两端**走同一条规则**，文件只作为"声明值"，冲突时按下面的优先级处置：
+          - 审定注册表给出的结论（binding/domain/name/alias_language）→ **以解析结果为准**；
+          - 兜底推出来的新键（name_slug/domain_new/name_new）→ 文件有值就尊重文件；
+          - `identity_enforcement()` 为假（默认 shadow）时，一律保留文件的声明值，
+            只把不一致报成 `IDENTITY_ORG_DRIFT`（info）供人工/CI 复核；
+      * 解析不出来（uncertain）时**保留不确定**：不改名、留 info 交人工复核。
+    """
+    homepages = record_homepages(rec)
+    legal = str(rec.get("organization_name") or "").strip()
+    publisher_name = str(rec.get("publisher_name") or "").strip()
+    resolution = identity_resolver.resolve_organization(
+        legal or publisher_name,
+        homepages[0] if homepages else "",
+        publisher_name=publisher_name or None,
+        extra_homepages=homepages[1:])
+    declared = str(rec.get("organization_id") or "").strip()
+    authoritative = (resolution.rule in AUTHORITATIVE_IDENTITY_RULES
+                     and not resolution.uncertain)
+    if identity_enforcement() and authoritative:
+        resolved = resolution.organization_id
+        source = "resolver"
+    else:
+        resolved = declared or resolution.organization_id
+        source = "file" if declared else "resolver"
+    pub = identity_resolver.resolve_publisher(publisher_name or legal,
+                                              homepages[0] if homepages else "",
+                                              organization_id=resolved)
+    publisher_key = str(rec.get("publisher_id") or "").strip() or pub.publisher_key
+    return {
+        "organization_id": resolved,
+        "organization_source": source,
+        "declared_organization_id": declared,
+        "would_be_organization_id": resolution.organization_id,
+        "authoritative": authoritative,
+        "organization_rule": resolution.rule,
+        "organization_status": resolution.status,
+        "organization_uncertain": resolution.uncertain,
+        "organization_evidence": resolution.evidence,
+        "publisher_key": publisher_key,
+        "publisher_key_resolved": pub.publisher_key,
+        "platform_host": resolution.platform_host or pub.platform_host,
+        "drift": bool(declared) and declared != resolution.organization_id,
+    }
 
 
 # ============================================================ 3. 记录 → 行
@@ -605,6 +719,7 @@ def row_values(rec: dict) -> dict:
     endpoint = rec.get("endpoint") or ""
     probe = rec.get("probe") or {}
     dims, score, tier = _quality_dims(rec)
+    ident = resolve_record_identity(rec)
     if score is None and probe:
         dims = identity.normalized_dims(
             service.quality_from_probe(probe, legal=1.0 if (rec.get("legal") or {}).get(
@@ -612,11 +727,19 @@ def row_values(rec: dict) -> dict:
         score, tier = identity.quality_score(dims)
     values = {
         "display_name": (rec.get("display_name") or "").strip(),
-        "organization_id": rec.get("organization_id"),
-        "publisher_key": rec.get("publisher_id"),
+        # v0.6.2（ID-01/ID-02）：机构与发布主体走**唯一解析服务**，不再原样接受文件 ID
+        "organization_id": ident["organization_id"],
+        "publisher_key": ident["publisher_key"],
         "publisher_name": rec.get("publisher_name"),
         "source_group_id": rec.get("source_group_id") or record_key(rec),
-        "independence_key": rec.get("independence_key") or rec.get("organization_id"),
+        # 项目约定（se_v06.SourceRecord 注释 / fix_org_identity）：primary 行 = organization_id，
+        # 非 primary 行 = source_group_id。用**解析后的**机构键，避免文件旧值带进独立性计数。
+        "independence_key": (
+            rec.get("independence_key")
+            if rec.get("independence_key") and ident["organization_id"] == rec.get("organization_id")
+            else (ident["organization_id"]
+                  if (rec.get("publisher_role") or ROLE_DEFAULT) == "primary"
+                  else (rec.get("source_group_id") or record_key(rec)))),
         # publisher_role 是独立性计数的第一类字段；role 是早期草稿列，写入时保持同步
         "publisher_role": rec.get("publisher_role") or ROLE_DEFAULT,
         "role": rec.get("publisher_role") or rec.get("role") or ROLE_DEFAULT,
@@ -724,6 +847,11 @@ def _summarize(records: list[dict], validation: dict, counts: dict) -> dict:
         "warnings": len(warnings),
         "duplicates": len(validation["duplicates"]),
         "identity_conflicts": len(validation["identity_conflicts"]),
+        # v0.6.2（ID-01）：身份解析口径单独计数——文件声明与审定解析不一致的行数，
+        # 以及"保留不确定"的行数。它们是 info 级 issue，不改变 error/warning 计数。
+        "identity_drift": sum(1 for i in issues if i["code"] == "IDENTITY_ORG_DRIFT"),
+        "identity_needs_review": sum(1 for i in issues
+                                     if i["code"] == "IDENTITY_ORG_UNCERTAIN"),
         "new": counts["create"],
         "updated": counts["update"],
         "skipped": counts["skip"],

@@ -30,10 +30,11 @@ import re
 import threading
 import traceback
 import unicodedata
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from ..collectors.base import CollectedItem
@@ -42,6 +43,10 @@ from ..models import Article, Channel, Endpoint, Publisher, UserArticleState
 from ..processing import dedup, extract, rules
 from ..processing.text import canonical_url, detect_language
 from . import identity
+from .fulltext_backfill import (GRADE_FULLTEXT, GRADE_METADATA, GRADE_MISSING,
+                                GRADE_RANK, GRADE_STRUCTURED, GRADE_SUMMARY, GRADE_PARTIAL,
+                                FULLTEXT_MIN_CHARS, _current_grade, backfill_round, enqueue,
+                                ensure_schema, grade_of, host_of, is_fillable)
 from .models import MaterialLink, RegistrySource
 
 log = logging.getLogger("iw.registry.ingest")
@@ -504,38 +509,158 @@ def _link_material(session: Session, *, article_id: int, material_key: str,
     return True
 
 
-# ============================================================ 3. 正文准备（无网络）
-def _prepare_body(item: CollectedItem, detail_fetcher=None,
-                  budget: list | None = None) -> tuple[str, str, str | None, str | None]:
-    """返回 `(extraction_status, content, raw_html, note)`，语义与
-    `collector_runner._prepare_item()` 的"feed 全文优先 → 摘要回退 → 详情页兜底"一致。
+# ============================================================ 3. 正文准备（分级 + 受控详情兜底）
+@dataclass
+class BodyPlan:
+    """一条材料的"正文计划"：分级 + 实际文本 + 是否还需要抓详情。
 
-    v0.6.1 补充（Stage G 实测暴露的问题）：外部 feed 很多只有标题+链接（`summary` 为空、
-    Atom 无 `<content>`），若只走前两层，入库材料的 `clean_content` 长度就是 0，
-    下游事件聚类与弱信号会因为"正文不足"直接跳过——等于"入库了但不可用"。
-    因此增加**受控的详情页兜底**：由调用方传入 `detail_fetcher`（带 SSRF 守卫与请求预算），
-    并且只在 `budget[0] > 0` 时用，每个 tick 最多抓 `budget[0]` 次，用完即止。
+    v0.6.2（AUD-COL-03）把 v0.6.1 的 `(status, content, html, note)` 元组升级成分级对象：
+    摘要不再是终点，而是**兜底**；完整原文优先；调用方据此决定是否入队补全。
     """
+    status: str = "failed"        # extraction_status（ok/partial/failed/skipped）
+    grade: str = GRADE_METADATA   # 分级（FULLTEXT/PARTIAL/SUMMARY/STRUCTURED/METADATA/MISSING）
+    content: str = ""
+    raw_html: str | None = None
+    note: str | None = None
+    method: str | None = None
+    summary_text: str = ""        # 官方摘要原文（即便已拿到全文也保留，供 FTS/展示）
+    fetched: bool = False         # 本次是否发过详情请求
+    fetch_error: str | None = None
+
+
+def _item_is_structured(item: CollectedItem) -> bool:
+    """条目是否是"原始结构化记录"（JSON/SDMX/记录页），而不是散文文章。"""
+    raw = item.raw if isinstance(item.raw, dict) else {}
+    if raw.get("structured") or raw.get("structured_record"):
+        return True
+    hint = " ".join(str(raw.get(k) or "") for k in
+                    ("observed_format", "record_kind")).lower()
+    hint += " " + str(item.content_type_hint or "").lower()
+    return any(t in hint for t in ("sdmx", "json_record", "record", "sitemap"))
+
+
+def _prepare_body(item: CollectedItem, detail_fetcher=None,
+                  budget: list | None = None, *, allow_fetch: bool = True) -> BodyPlan:
+    """决定一条材料的正文：**完整原文优先 → 细节兜底 → 摘要兜底**。
+
+    v0.6.1 的三处病灶（v0.6.2 修复，逐条对应审计）：
+      * COL-01/03：任何非空 `summary` 都无条件 `return`，于是"短摘要 + 可用详情"永远拿不到
+        原文（审计反例：18 字摘要、0 次详情请求、预算 1 从未使用）。现在摘要只是候选，
+        只要还没拿到 FULLTEXT 且预算可用就**允许**抓详情；
+      * 详情抓到的正文不再因"入库分支"被丢弃——分级与文本一起返回，由调用方落库/回填；
+      * 分级显式区分 FULLTEXT / PARTIAL / SUMMARY / STRUCTURED / METADATA / MISSING，
+        **摘要永远不被标成完整原文**（验收要求）。
+    """
+    summary_text = item.summary or ""
+    candidates: list[BodyPlan] = []
+
+    # ---- L1：feed/API 自带全文（content:encoded / Atom content）----
     if item.content_html and len(item.content_html) > 400:
         ex = extract.from_feed_html(item.content_html, item.title)
-        if ex.status == "ok":
-            return (ex.status, ex.content or "", item.content_html, ex.note)
-    if item.summary:
-        ex = extract.from_summary_only(item.summary)
-        return (ex.status, ex.content or "", None, ex.note)
-    # ---- 详情页兜底（受预算约束，且失败不影响入库）----
-    if detail_fetcher is not None and budget is not None and budget[0] > 0 and item.url:
+        chars = len(ex.content or "")
+        if ex.status == "ok" and chars >= FULLTEXT_MIN_CHARS:
+            # 已有完整原文 → **不再抓详情页**（零详情请求，COL-01 验收）
+            return BodyPlan(status="ok", grade=GRADE_FULLTEXT, content=ex.content or "",
+                            raw_html=item.content_html, note=ex.note,
+                            method=ex.method or "feed_fulltext", summary_text=summary_text)
+        if ex.content:
+            candidates.append(BodyPlan(
+                status="partial",
+                grade=grade_of(extraction_status="partial", chars=chars),
+                content=ex.content, raw_html=item.content_html, note=ex.note,
+                method=ex.method or "feed_fulltext", summary_text=summary_text))
+
+    # ---- L7：官方摘要（**兜底**，不是终点）----
+    if summary_text:
+        ex = extract.from_summary_only(summary_text)
+        if ex.content:
+            candidates.append(BodyPlan(
+                status=ex.status, grade=grade_of(extraction_status="partial",
+                                                 chars=len(ex.content), from_summary=True),
+                content=ex.content, raw_html=None, note=ex.note,
+                method=ex.method or "summary_fallback", summary_text=summary_text))
+
+    has_fulltext = any(c.grade == GRADE_FULLTEXT for c in candidates)
+
+    # ---- 详情页兜底（受预算约束；只有还没拿到全文时才花这次请求）----
+    if (not has_fulltext) and allow_fetch and detail_fetcher is not None \
+            and budget is not None and budget[0] > 0 and item.url:
         budget[0] -= 1
+        fetch_error = None
         try:
             html = detail_fetcher(item.url)
         except Exception as exc:  # noqa: BLE001 - 抓详情失败绝不能让整条入库失败
             log.debug("ingest_bridge: 详情兜底失败 %s: %s", item.url[:100], exc)
             html = None
+            fetch_error = "%s: %s" % (type(exc).__name__, str(exc)[:150])
         if html:
             ex = extract.from_webpage(item.url, html)
-            if ex.status in ("ok", "partial") and (ex.content or ""):
-                return (ex.status, ex.content or "", html, "详情页兜底抓取")
-    return ("failed", "", None, "无正文可用")
+            chars = len(ex.content or "")
+            if ex.status == "ok" and chars >= FULLTEXT_MIN_CHARS:
+                return BodyPlan(status="ok", grade=GRADE_FULLTEXT, content=ex.content or "",
+                                raw_html=html, note=ex.note or "详情页抓取",
+                                method=ex.method or "webpage", summary_text=summary_text,
+                                fetched=True)
+            if ex.content:
+                candidates.append(BodyPlan(
+                    status="partial",
+                    grade=grade_of(extraction_status="partial", chars=chars),
+                    content=ex.content, raw_html=html,
+                    note=ex.note or "详情页抓取(未达全文质量线)",
+                    method=ex.method or "webpage", summary_text=summary_text, fetched=True))
+        else:
+            fetch_error = fetch_error or "详情页无内容"
+
+    if candidates:
+        candidates.sort(key=lambda c: (GRADE_RANK.get(c.grade, 0), len(c.content)),
+                        reverse=True)
+        best = candidates[0]
+        if not best.summary_text:
+            best.summary_text = summary_text
+        return best
+
+    # ---- 什么都没有：区分"只有结构化记录" / "只有元数据" / "连元数据都没" ----
+    structured = _item_is_structured(item)
+    grade = GRADE_STRUCTURED if structured else (
+        GRADE_METADATA if (item.title or item.published_at) else GRADE_MISSING)
+    return BodyPlan(status="failed" if grade != GRADE_STRUCTURED else "partial",
+                    grade=grade, content="", raw_html=None,
+                    note=("无散文正文，仅原始结构化记录" if structured else "无正文可用"),
+                    method="structured_record" if structured else "none",
+                    summary_text=summary_text)
+
+
+# ============================================================ 3b. 受控研究领域（UI-01）
+#: `registry_sources.domain_category` 的合法取值（导入侧的受控词表）。
+REGISTRY_DOMAIN_CATEGORIES = frozenset({
+    "ai_compute", "macro_econ", "gov_policy", "research", "engineering", "health",
+    "energy_env", "other", "jobs_demand", "listed_filings", "social_pop",
+})
+#: 受控**研究领域**词表（`quality/value.py` 的内容推断词表）。域名/主机名一律不属于这里。
+try:
+    from ..quality.value import DOMAIN_MEDIUM as _DM, DOMAIN_STRONG as _DS
+    RESEARCH_DOMAINS = frozenset(_DS) | frozenset(_DM)
+except Exception:  # noqa: BLE001
+    RESEARCH_DOMAINS = frozenset()
+UNKNOWN_DOMAIN = "UNKNOWN"
+
+
+def controlled_primary_domain(inferred: str | None, domain_category: str | None) -> str:
+    """`articles.primary_domain` 的**唯一**写入口径（UI-01）。
+
+    v0.6.1 把 `registrable_domain(url)` 直接写进 `primary_domain`，于是领域菜单里出现
+    `carbonbrief.org` / `www.gov.uk` 这类主机名（审计副本实测 57 条）。现在：
+      1. 内容推断出的**受控研究领域**优先（`quality.value` 词表，`domain_method='content'`）；
+      2. 否则用注册表的受控分类 `domain_category`（必须命中白名单，原样写入）；
+      3. 都不成立 → `UNKNOWN`（**绝不**回落成域名）。
+    站点主机不丢：写 `articles.source_host` + `source_metadata.source_host`。
+    """
+    if inferred and inferred in RESEARCH_DOMAINS:
+        return inferred
+    cat = (domain_category or "").strip()
+    if cat in REGISTRY_DOMAIN_CATEGORIES:
+        return cat
+    return UNKNOWN_DOMAIN
 
 
 # ============================================================ 4. 单条入库
@@ -543,42 +668,62 @@ def _ingest_one(session: Session, src: RegistrySource, prov: dict,
                 ids: tuple[str, str, str], item: CollectedItem,
                 run_id: str | None, *, detail_fetcher=None,
                 fetch_budget: list | None = None) -> dict:
-    """落一条 `CollectedItem`。返回 `{"status": "new"|"duplicate"|"skipped", ...}`。"""
+    """落一条 `CollectedItem`。返回 `{"status": "new"|"duplicate"|"skipped", ...}`。
+
+    ★ v0.6.2 关键顺序（AUD-COL-02）：**先去重，再决定要不要花预算抓详情**。
+      v0.6.1 是先抓详情再判重，于是固定顺序列表每轮都把预算花在列表最前面那几条旧条目上，
+      抓回来的正文落在 duplicate 分支被整段丢弃（审计：3 轮 ×1 次请求，3 条材料仍全空）。
+      现在 duplicate 分支**一次请求都不发**：缺正文的材料只入队，由本轮/后轮的公平队列消费预算。
+    """
     pub_id, ch_id, ep_id = ids
     url = (item.url or "").strip()
     cu = canonical_url(url)
     if not cu:
         # 没有 URL 就无法做第一层去重，也无法满足 articles.original_url NOT NULL
         return {"status": "skipped", "reason": "无 URL（不可去重，不落库）"}
-    body_status, body, raw_html, note = _prepare_body(item, detail_fetcher, fetch_budget)
-    body_for_hash = body or item.summary or ""
-    chash = dedup.compute_hash(item.title or "", body_for_hash)
-    mkey, mkind = material_identity(url, item.title, body_for_hash, cu)
     domain = identity.registrable_domain(identity.host_of(url)) or None
+    site_host = host_of(url) or domain
 
     # ① 第一层精确去重：canonical URL（跨源也算同一材料 —— 见文件头 §2）
     hit = dedup.find_exact(session, ep_id, url, item.guid, None)
     kind = "url"
     if hit is None:
-        hit = session.execute(select(Article).where(Article.content_hash == chash)
+        chash0 = dedup.compute_hash(item.title or "", item.summary or "")
+        hit = session.execute(select(Article).where(Article.content_hash == chash0)
                               .limit(1)).scalars().first()
         kind = "hash"
+
     if hit is not None:
-        # 跨源同一 canonical URL = 同一材料（镜像/转载）：**不新建 Article**，只补一条边。
-        if kind == "url":
-            link_kind = LINK_EXACT if getattr(hit, "ep_id", None) == ep_id else LINK_REPRINT
-        else:
-            link_kind = LINK_NEAR_DUP
-        linked = _link_material(session, article_id=hit.article_id, material_key=mkey,
-                                source_id=src.source_id, link_kind=link_kind)
-        return {"status": "duplicate", "kind": kind, "article_id": hit.article_id,
-                "linked": linked, "material_key": mkey}
+        return _handle_duplicate(session, src, ids, item, hit, kind, url, cu)
+
+    # ② 新条目：现在才允许花钱（去重之后）
+    plan = _prepare_body(item, detail_fetcher, fetch_budget)
+    body = plan.content
+    body_for_hash = body or item.summary or ""
+    chash = dedup.compute_hash(item.title or "", body_for_hash)
+    if body:
+        # 抓回正文后按**真实内容指纹**再判一次（摘要指纹弱的条目不会因此漏判）
+        near_hit = session.execute(select(Article).where(Article.content_hash == chash)
+                                   .limit(1)).scalars().first()
+        if near_hit is not None:
+            return _handle_duplicate(session, src, ids, item, near_hit, "hash", url, cu)
+    mkey, mkind = material_identity(url, item.title, body_for_hash, cu)
 
     meta = dict(item.raw or {}) if isinstance(item.raw, dict) else {}
     meta.update(prov)                       # 溯源字段永远覆盖适配器原始字段
     meta.update({"run_id": _clean(run_id, 64), "material_key": mkey,
                  "material_kind": mkind,
-                 "extract_note": note, "thin_content": (body_status != "ok")})
+                 "extract_note": plan.note, "extract_method": plan.method,
+                 # ★ AUD-COL-03：分级是材料的**显式字段**（摘要不再冒充完整原文）
+                 "content_grade": plan.grade,
+                 "content_chars": len(plan.content or ""),
+                 "content_source": plan.method,
+                 "summary_chars": len(plan.summary_text or ""),
+                 "detail_fetched": bool(plan.fetched),
+                 "thin_content": plan.grade != GRADE_FULLTEXT,
+                 # ★ UI-01：站点主机与受控研究领域分开存（primary_domain 不再写域名）
+                 "source_host": site_host,
+                 "domain_category": _clean(src.domain_category, 24)})
     art = Article(
         pub_id=pub_id, ch_id=ch_id, ep_id=ep_id,
         original_url=url[:1200], canonical_url=cu[:1200],
@@ -589,11 +734,14 @@ def _ingest_one(session: Session, src: RegistrySource, prov: dict,
         updated_at=item.updated_at,
         discovered_at=_now(), collected_at=_now(),
         content_type=(item.content_type_hint or src.endpoint_kind or "")[:40] or None,
-        source_tier=_clean(src.quality_tier, 4), primary_domain=domain,
+        source_tier=_clean(src.quality_tier, 4),
+        # ★ UI-01：primary_domain 只写受控研究领域（内容推断 → 注册表分类 → UNKNOWN），
+        #   站点主机写独立列 source_host + source_metadata.source_host。
+        primary_domain=controlled_primary_domain(None, src.domain_category),
         source_metadata=meta,
-        extraction_status=body_status,
-        clean_content=(body or "")[:200000],
-        raw_content=(raw_html or "")[:200000] or None,
+        extraction_status=plan.status,
+        clean_content=(plan.content or "")[:200000],
+        raw_content=(plan.raw_html or "")[:200000] or None,
         content_hash=chash,
         processing_status="NEW",
         # C1 接线缺口（architecture_v06 §5.3）：入库即写材料身份，避免下游 `AID:` 退化
@@ -609,6 +757,10 @@ def _ingest_one(session: Session, src: RegistrySource, prov: dict,
         art.source_metadata["filtered_reason"] = reason
     session.add(art)
     session.flush()
+    # 分级 / 站点主机写独立列（列由 `fulltext_backfill.ensure_schema()` 幂等补齐）
+    session.execute(text("UPDATE articles SET content_grade=:g, source_host=:h "
+                         "WHERE article_id=:aid"),
+                    {"g": plan.grade, "h": site_host, "aid": art.article_id})
 
     # ② 第二/三层：近似重复（同机构+时间窗）与跨源相关组 —— 只有**有发布时间**时才判，
     #    否则 dedup 的时间窗查询会退化成"跟全库比"，既慢又不可解释。
@@ -632,8 +784,11 @@ def _ingest_one(session: Session, src: RegistrySource, prov: dict,
             art, publisher_name=(pub.name if pub else None),
             publisher_type=(pub.type if pub else None),
             publisher_score=(pub.score if pub else None),
-            publisher_domain=(pub.domain if pub else None),
-            channel_domain=art.primary_domain, collector="registry",
+            # ★ UI-01：领域评估函数**不再收到域名参数**（域名不是研究领域）。
+            #   v0.6.1 把 registrable_domain 当 channel_domain 传进去，`infer_domain` 会把它
+            #   原样"继承"成 primary_domain，领域菜单因此出现 carbonbrief.org / www.gov.uk。
+            publisher_domain=None,
+            channel_domain=None, collector="registry",
             relation_group_size=1)
         detail = fields.pop("_value_detail")
         for k, v in fields.items():
@@ -643,12 +798,60 @@ def _ingest_one(session: Session, src: RegistrySource, prov: dict,
     except Exception:  # noqa: BLE001 —— 评估失败绝不能影响入库
         traceback.print_exc()
 
+    # ★ UI-01：无论评估结果如何，primary_domain 一律收敛到"受控研究领域"
+    inferred = art.primary_domain if (art.source_metadata or {}).get("domain_method") == "content" \
+        else None
+    art.primary_domain = controlled_primary_domain(inferred, src.domain_category)
+    session.execute(text("UPDATE articles SET primary_domain=:d WHERE article_id=:aid"),
+                    {"d": art.primary_domain, "aid": art.article_id})
+    if (art.source_metadata or {}).get("domain_method") != "content":
+        art.source_metadata = dict(art.source_metadata or {},
+                                   domain_method="registry_category"
+                                   if art.primary_domain != UNKNOWN_DOMAIN else "unknown",
+                                   domain_source="registry_sources.domain_category")
+
     linked = _link_material(session, article_id=art.article_id, material_key=mkey,
                             source_id=src.source_id)      # 键已存在则自动记为 reprint 边
+    # ★ AUD-COL-02/03：正文没到 FULLTEXT 的新材料同样进补全队列（跨轮次公平补全）
+    queued = "skipped"
+    if is_fillable(plan.grade):
+        queued = enqueue(session, article_id=art.article_id, url=url, grade=plan.grade,
+                         source_id=src.source_id, reason="新入库材料正文未达全文线")
     return {"status": "new", "article_id": art.article_id, "filtered": filtered,
             "filtered_reason": reason, "material_key": mkey, "linked": linked,
+            "grade": plan.grade, "queued": queued, "fetched": plan.fetched,
             "fts": (art.article_id, art.original_title or "", art.title_zh or "",
                     art.summary_zh or (item.summary or "")[:500], art.clean_content or "")}
+
+
+def _handle_duplicate(session: Session, src: RegistrySource, ids: tuple[str, str, str],
+                      item: CollectedItem, hit: Article, kind: str, url: str,
+                      cu: str) -> dict:
+    """重复条目：**不发任何详情请求**，只补材料边；缺正文就进公平补全队列。
+
+    审计 AUD-COL-02 的反例正是在这里丢东西：v0.6.1 先花预算抓详情，抓回来发现是重复条目
+    就整段丢弃（正文落不进库、预算却已花掉）。现在：
+      * 去重之后才可能花钱（顺序反过来）；
+      * 既有材料已经有完整正文 → 不消耗预算、不入队（验收要求 2）；
+      * 既有材料缺正文 → 入队，由 `backfill_round()` 用**公平轮转**消费预算并**版本化回填**。
+    """
+    pub_id, ch_id, ep_id = ids
+    body_for_hash = item.summary or ""
+    plan = _prepare_body(item, None, None, allow_fetch=False)
+    body_for_hash = plan.content or body_for_hash
+    mkey, _mkind = material_identity(url, item.title, body_for_hash, cu)
+    link_kind = (LINK_EXACT if getattr(hit, "ep_id", None) == ep_id else LINK_REPRINT) \
+        if kind == "url" else LINK_NEAR_DUP
+    linked = _link_material(session, article_id=hit.article_id, material_key=mkey,
+                            source_id=src.source_id, link_kind=link_kind)
+    queued = "skipped"
+    hit_grade = _current_grade(hit)
+    if is_fillable(hit_grade):          # 既有材料已经有全文 → 不入队、不花预算
+        queued = enqueue(session, article_id=hit.article_id, url=url, grade=hit_grade,
+                         source_id=src.source_id, reason="重复条目命中但既有材料缺正文")
+    return {"status": "duplicate", "kind": kind, "article_id": hit.article_id,
+            "linked": linked, "material_key": mkey, "grade": hit_grade,
+            "queued": queued, "fetched": False}
 
 
 # ============================================================ 5. 批量入库
@@ -665,10 +868,15 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
     """
     stats = {"items": len(items or []), "new_articles": 0, "duplicates": 0, "filtered": 0,
              "linked": 0, "skipped": 0, "errors": 0, "legacy_ep_id": None,
-             "source_id": registry_source_id, "run_id": run_id, "material_keys": 0}
+             "source_id": registry_source_id, "run_id": run_id, "material_keys": 0,
+             # ---- v0.6.2：内容分级 / 详情请求 / 补全队列计数（Phase D 验收口径）----
+             "grade_counts": {}, "fulltext_articles": 0, "summary_only": 0,
+             "metadata_only": 0, "detail_fetches": 0, "queued_for_backfill": 0,
+             "detail_budget_left": 0, "backfill": None, "backfill_requests": 0}
     if not items:
         return stats
     fts_queue: list[tuple] = []
+    touched_ids: list[int] = []
     with _write_lock(), session_scope() as session:
         src = session.get(RegistrySource, registry_source_id)
         if src is None:
@@ -677,6 +885,7 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
             return stats
         ids = ensure_legacy_triple(session, src)
         stats["legacy_ep_id"] = ids[2]
+        ensure_schema(session)          # 补全队列/正文版本表 + articles 新列（幂等）
         prov = provenance_shell(src)
         fetch_budget: list = [max(0, int(max_detail_fetches or 0))]
         keys: set[str] = set()
@@ -706,7 +915,23 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
                 stats["linked"] += 1
             if res.get("material_key"):
                 keys.add(res["material_key"])
+            if res.get("grade"):
+                g = res["grade"]
+                stats["grade_counts"][g] = stats["grade_counts"].get(g, 0) + 1
+                if g == GRADE_FULLTEXT:
+                    stats["fulltext_articles"] += 1
+                elif g == GRADE_SUMMARY:
+                    stats["summary_only"] += 1
+                elif g in (GRADE_METADATA, GRADE_MISSING):
+                    stats["metadata_only"] += 1
+            if res.get("fetched"):
+                stats["detail_fetches"] += 1
+            if res.get("queued") == "inserted":
+                stats["queued_for_backfill"] += 1
+            if res.get("article_id"):
+                touched_ids.append(int(res["article_id"]))
         stats["material_keys"] = len(keys)
+        stats["detail_budget_left"] = fetch_budget[0]
 
     # FTS 在写事务提交之后同步（fts_sync 走原生连接，提前调用会与自己争锁）
     if fts_queue:
@@ -716,7 +941,21 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
                 fts_sync(aid, title, title_zh, summary, content)
         except Exception:  # noqa: BLE001 —— FTS 失败不回滚已入库的材料
             traceback.print_exc()
-    log.info("ingest_bridge: %s → items=%d new=%d dup=%d filtered=%d links=%d",
-             registry_source_id, stats["items"], stats["new_articles"],
-             stats["duplicates"], stats["filtered"], stats["linked"])
+
+    # ★ AUD-COL-02：本批没用完的详情预算交给**公平补全队列**（而不是留在列表顺序上）。
+    #   队列跨轮次持久化：固定顺序的旧条目第二轮起不会再抢到预算，缺正文的旧材料轮转补全。
+    if detail_fetcher is not None and fetch_budget[0] > 0:
+        try:
+            stats["backfill"] = backfill_round(
+                detail_fetcher, fetch_budget[0],
+                article_ids=sorted(set(touched_ids)) or None)
+            stats["backfill_requests"] = stats["backfill"].get("fetched", 0)
+        except Exception:  # noqa: BLE001 —— 补全失败绝不影响本次入库结果
+            log.warning("ingest_bridge: 补全队列本轮失败", exc_info=True)
+
+    log.info("ingest_bridge: %s → items=%d new=%d dup=%d filtered=%d links=%d "
+             "fulltext=%d queued=%d backfill=%s", registry_source_id, stats["items"],
+             stats["new_articles"], stats["duplicates"], stats["filtered"],
+             stats["linked"], stats["fulltext_articles"], stats["queued_for_backfill"],
+             stats.get("backfill_requests"))
     return stats

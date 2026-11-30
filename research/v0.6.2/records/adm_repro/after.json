@@ -1,0 +1,658 @@
+{
+  "label": "after",
+  "at": "2026-11-30T03:18:44.950536Z",
+  "baseline": "e7a4ead",
+  "db": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_adm.db",
+  "backend": "E:\\Work\\search\\iw-v062\\backend",
+  "admission": {
+    "steps": [
+      {
+        "request": {
+          "status": "probed"
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [
+          "status"
+        ],
+        "status": "probed",
+        "enabled": false
+      },
+      {
+        "request": {
+          "status": "verified"
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [
+          "status"
+        ],
+        "status": "verified",
+        "enabled": false
+      },
+      {
+        "request": {
+          "status": "active",
+          "enabled": true
+        },
+        "http_status": 409,
+        "kind": "JSONResponse",
+        "code": "ADMISSION_DENIED",
+        "message": "准入未通过（NO_PROBE）：NO_PROBE: 从未做过真实 probe：无证据不得启用; PROBE_STALE: 无 probe 可判新鲜度; NO_PARSED_SAMPLE: 无 probe 可判样本; QUALITY_TOO_LOW: 质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": false,
+            "code": "NO_PROBE",
+            "message": "从未做过真实 probe：无证据不得启用",
+            "detail": {
+              "probe_id": null
+            }
+          },
+          {
+            "name": "probe_fresh",
+            "ok": false,
+            "code": "PROBE_STALE",
+            "message": "无 probe 可判新鲜度",
+            "detail": {
+              "age_hours": null,
+              "max_age_hours": 168.0
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": false,
+            "code": "NO_PARSED_SAMPLE",
+            "message": "无 probe 可判样本",
+            "detail": {
+              "sample_obtained": false,
+              "sample_parsed": false
+            }
+          },
+          {
+            "name": "quality",
+            "ok": false,
+            "code": "QUALITY_TOO_LOW",
+            "message": "质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+            "detail": {
+              "score": 0.0,
+              "tier": "E",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://example.com/repro"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_xnby4eyj7vlinr4p"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=unknown（按允许处理，已在 probe 记录）",
+            "detail": {
+              "robots_status": null
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ]
+      },
+      {
+        "request": {
+          "enabled": true
+        },
+        "http_status": 422,
+        "kind": "JSONResponse",
+        "code": "ADMISSION_DENIED",
+        "message": "准入未通过（NO_PROBE）：NO_PROBE: 从未做过真实 probe：无证据不得启用; PROBE_STALE: 无 probe 可判新鲜度; NO_PARSED_SAMPLE: 无 probe 可判样本; QUALITY_TOO_LOW: 质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": false,
+            "code": "NO_PROBE",
+            "message": "从未做过真实 probe：无证据不得启用",
+            "detail": {
+              "probe_id": null
+            }
+          },
+          {
+            "name": "probe_fresh",
+            "ok": false,
+            "code": "PROBE_STALE",
+            "message": "无 probe 可判新鲜度",
+            "detail": {
+              "age_hours": null,
+              "max_age_hours": 168.0
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": false,
+            "code": "NO_PARSED_SAMPLE",
+            "message": "无 probe 可判样本",
+            "detail": {
+              "sample_obtained": false,
+              "sample_parsed": false
+            }
+          },
+          {
+            "name": "quality",
+            "ok": false,
+            "code": "QUALITY_TOO_LOW",
+            "message": "质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+            "detail": {
+              "score": 0.0,
+              "tier": "E",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://example.com/repro"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_xnby4eyj7vlinr4p"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=unknown（按允许处理，已在 probe 记录）",
+            "detail": {
+              "robots_status": null
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ]
+      },
+      {
+        "request": {
+          "status": "active"
+        },
+        "http_status": 409,
+        "kind": "JSONResponse",
+        "code": "ADMISSION_DENIED",
+        "message": "准入未通过（NO_PROBE）：NO_PROBE: 从未做过真实 probe：无证据不得启用; PROBE_STALE: 无 probe 可判新鲜度; NO_PARSED_SAMPLE: 无 probe 可判样本; QUALITY_TOO_LOW: 质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": false,
+            "code": "NO_PROBE",
+            "message": "从未做过真实 probe：无证据不得启用",
+            "detail": {
+              "probe_id": null
+            }
+          },
+          {
+            "name": "probe_fresh",
+            "ok": false,
+            "code": "PROBE_STALE",
+            "message": "无 probe 可判新鲜度",
+            "detail": {
+              "age_hours": null,
+              "max_age_hours": 168.0
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": false,
+            "code": "NO_PARSED_SAMPLE",
+            "message": "无 probe 可判样本",
+            "detail": {
+              "sample_obtained": false,
+              "sample_parsed": false
+            }
+          },
+          {
+            "name": "quality",
+            "ok": false,
+            "code": "QUALITY_TOO_LOW",
+            "message": "质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+            "detail": {
+              "score": 0.0,
+              "tier": "E",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://example.com/repro"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_xnby4eyj7vlinr4p"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=unknown（按允许处理，已在 probe 记录）",
+            "detail": {
+              "robots_status": null
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ]
+      }
+    ],
+    "final_state": {
+      "status": "verified",
+      "enabled": false,
+      "quality_score": 0.0
+    },
+    "probe_rows": 0,
+    "in_due_candidates": false,
+    "only_enabled_on_candidate": {
+      "http_status": 422,
+      "kind": "JSONResponse",
+      "code": "ADMISSION_DENIED",
+      "message": "准入未通过（STATUS_NOT_ADMITTABLE）：STATUS_NOT_ADMITTABLE: status=candidate 不可启用（需 verified/active/degraded）; NO_PROBE: 从未做过真实 probe：无证据不得启用; PROBE_STALE: 无 probe 可判新鲜度; NO_PARSED_SAMPLE: 无 probe 可判样本",
+      "checks": [
+        {
+          "name": "source_exists",
+          "ok": true,
+          "code": "OK",
+          "message": "来源存在于注册表",
+          "detail": {}
+        },
+        {
+          "name": "not_deleted",
+          "ok": true,
+          "code": "OK",
+          "message": "未软删除",
+          "detail": {}
+        },
+        {
+          "name": "status_admittable",
+          "ok": false,
+          "code": "STATUS_NOT_ADMITTABLE",
+          "message": "status=candidate 不可启用（需 verified/active/degraded）",
+          "detail": {
+            "status": "candidate",
+            "allowed": [
+              "verified",
+              "active",
+              "degraded"
+            ]
+          }
+        },
+        {
+          "name": "probe_present",
+          "ok": false,
+          "code": "NO_PROBE",
+          "message": "从未做过真实 probe：无证据不得启用",
+          "detail": {
+            "probe_id": null
+          }
+        },
+        {
+          "name": "probe_fresh",
+          "ok": false,
+          "code": "PROBE_STALE",
+          "message": "无 probe 可判新鲜度",
+          "detail": {
+            "age_hours": null,
+            "max_age_hours": 168.0
+          }
+        },
+        {
+          "name": "sample_parsed",
+          "ok": false,
+          "code": "NO_PARSED_SAMPLE",
+          "message": "无 probe 可判样本",
+          "detail": {
+            "sample_obtained": false,
+            "sample_parsed": false
+          }
+        },
+        {
+          "name": "quality",
+          "ok": false,
+          "code": "QUALITY_TOO_LOW",
+          "message": "质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）",
+          "detail": {
+            "score": 0.0,
+            "tier": "E",
+            "min_score": 50.0
+          }
+        },
+        {
+          "name": "role_primary",
+          "ok": true,
+          "code": "OK",
+          "message": "publisher_role=primary",
+          "detail": {
+            "publisher_role": "primary"
+          }
+        },
+        {
+          "name": "not_index_pseudo_primary",
+          "ok": true,
+          "code": "OK",
+          "message": "入口不是已知索引库",
+          "detail": {
+            "matched_index_domain": null,
+            "endpoint": "https://example.com/repro"
+          }
+        },
+        {
+          "name": "organization",
+          "ok": true,
+          "code": "OK",
+          "message": "已归属机构",
+          "detail": {
+            "organization_id": "org_xnby4eyj7vlinr4p"
+          }
+        },
+        {
+          "name": "robots_allowed",
+          "ok": true,
+          "code": "OK",
+          "message": "robots=unknown（按允许处理，已在 probe 记录）",
+          "detail": {
+            "robots_status": null
+          }
+        },
+        {
+          "name": "access_mode",
+          "ok": true,
+          "code": "OK",
+          "message": "access_mode=open 可自动采集",
+          "detail": {
+            "access_mode": "open",
+            "allowed": [
+              "open",
+              "free_key",
+              "public",
+              "rss",
+              "api_public"
+            ],
+            "auth_ref": false
+          }
+        },
+        {
+          "name": "signal_safety",
+          "ok": true,
+          "code": "OK",
+          "message": "弱信号独立性风险=low",
+          "detail": {
+            "risk_level": "low",
+            "blocking": false,
+            "projected_independent_gain": 1,
+            "index_as_publisher": [],
+            "reasons": []
+          }
+        }
+      ]
+    },
+    "admitted_via_patch": false
+  },
+  "paused_execution": {
+    "claimed_in_queue": true,
+    "pause_result": {
+      "http_status": 200,
+      "kind": "dict",
+      "changed": [
+        "enabled"
+      ],
+      "status": "verified",
+      "enabled": false
+    },
+    "adapter_collect_calls": 0,
+    "external_http_requests": 0,
+    "adapter_reported_attempts": 0,
+    "outcome": {
+      "ok": false,
+      "error_type": "CANCELLED",
+      "reason_code": "PAUSED_AFTER_CLAIM",
+      "cancelled": true,
+      "claim_state": "released",
+      "released": true,
+      "budget_used": 0,
+      "budget_left": 0,
+      "budget_denied": 0,
+      "http_attempts": 0,
+      "skipped": true
+    },
+    "db_after": {
+      "enabled": false,
+      "claimed_at": "2026-11-30 03:18:45.001671"
+    },
+    "client_stats": {}
+  }
+}

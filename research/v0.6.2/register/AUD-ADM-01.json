@@ -1,0 +1,111 @@
+{
+  "defect_id": "AUD-ADM-01",
+  "phase": "B",
+  "severity": "P1",
+  "title": "人工状态迁移可绕过准入证据与弱信号安全门",
+  "status": "FIXED_PENDING_VERIFY",
+  "root_cause": "PATCH {status} 只校验状态图；`enabled` 可在通用字段循环里直接赋值；`guards.assert_signal_safety()` 只有只读包装、没有任何生产调用。导入/迁移/批量启用各自实现自己的『准入』，研究脚本（enable_batch.py）因此事实上充当了安全边界。",
+  "root_cause_agrees_with_audit": true,
+  "fix_summary": [
+    "新增唯一生产准入服务 backend/app/registry/admission.py：admit() 做八项结构化检查并返回 AdmissionDecision(ok, code, checks[])，apply_admission()/enable_source() 是唯一写 enabled/active 的落库点。",
+    "普通 PATCH 不再能直接写 enabled：enabled=false→true 与 status→active 都必须先过 admit()，不合格返回 409（状态迁移冲突）/422（纯属性写入）并带 {decision_code, failed_codes, checks} 结构。",
+    "拒绝启用写复核队列 ADMISSION_DENIED（不静默失败）；通过启用写 evidence 准入回执（probe_id + 全量 checks）+ source_status_history。",
+    "批量启用改走同一服务：research/v0.6.2/scripts/enable_batch.py（v0.6.1 历史脚本一字未改，副本改造）调用 admission.enable_source()。",
+    "新增只读预检端点 GET /api/v1/registry/sources/{id}/admission（同一 admit()，预检通过 ⇔ 启用会成功）。"
+  ],
+  "checks": [
+    "source_exists / not_deleted",
+    "status_admittable（仅 verified / active / degraded 可启用）",
+    "probe_present（存在真实 probe 记录）",
+    "probe_fresh（默认 168h，可配 registry_admission_probe_max_age_hours）",
+    "sample_parsed（sample_parsed=True 且无 failure_reason）",
+    "quality（score >= 50 且 tier != E，可配 registry_admission_min_quality）",
+    "role_primary（publisher_role=primary）",
+    "not_index_pseudo_primary（primary 但 endpoint 命中 guards.INDEX_DOMAINS）",
+    "organization（organization_id 非空）",
+    "robots_allowed（probe.robots_status / legal.robots_status 非 disallowed）",
+    "access_mode（默认 {open, free_key, public, rss, api_public}）",
+    "signal_safety（guards.assert_signal_safety() 的 blocking 必须为 False —— 唯一生产调用点）",
+    "body_available（require_text=True 时才检查 probe.text_chars）"
+  ],
+  "call_sites": [
+    "backend/app/api/registry.py:250 patch_source → admission.admit()（enabled=true 或 status→active 且状态确有变化时）",
+    "backend/app/api/registry.py:353 patch_source → admission.apply_admission()（enabled 的唯一落库点）",
+    "backend/app/api/registry.py:372 patch_source → admission.note_pause()（停用/改状态后立刻失效暂停缓存）",
+    "backend/app/api/registry.py:391 GET /registry/sources/{id}/admission → admission.admit()（只读预检）",
+    "backend/app/registry/admission.py:381 enable_source()（API/CLI/批量共用的『admit + 落库』）",
+    "research/v0.6.2/scripts/enable_batch.py enable_ids() → admission.admit()/apply_admission()/enqueue_denial()",
+    "backend/app/registry/import_service.py:821 导入 commit 保持 enabled=False（未改动，回归断言 test_import_commit_defaults_to_disabled）",
+    "迁移/建库默认值 server_default=0（回归断言 test_schema_default_enabled_is_zero）",
+    "backend/app/scheduler/registry_runner.py:420/677 调度认领与执行前 → admission.pause_state()（暂停闸门；证据准入在启用时已强制）"
+  ],
+  "reproduction_evidence": [
+    "research/v0.6.2/records/adm_repro/before.json（基线 e7a4ead + 基线 fetch/adapters 副本，--backend 同一脚本）",
+    "research/v0.6.2/records/adm_repro/after.json（修复后，同一脚本、同一库副本）",
+    "research/v0.6.2/experiments/adm_repro.py（before/after 同一用例：probed→verified→active+enabled 链 + 仅 enabled 攻击 + 认领后暂停）"
+  ],
+  "before_after": {
+    "before": {
+      "chain_http_status": [200, 200, 200, 200, 200],
+      "only_enabled_on_candidate": 200,
+      "probe_rows": 0,
+      "final_state": {"status": "active", "enabled": true, "quality_score": 0.0},
+      "in_due_candidates": true
+    },
+    "after": {
+      "chain_http_status": [200, 200, 409, 422, 409],
+      "denied_codes": ["ADMISSION_DENIED"],
+      "only_enabled_on_candidate": 422,
+      "probe_rows": 0,
+      "final_state": {"status": "verified", "enabled": false, "quality_score": 0.0},
+      "in_due_candidates": false
+    }
+  },
+  "modified_files": [
+    "backend/app/registry/admission.py (NEW)",
+    "backend/app/api/registry.py",
+    "backend/app/scheduler/registry_runner.py (仅暂停闸门与 note_pause 接线)",
+    "research/v0.6.2/scripts/enable_batch.py (NEW, v0.6.1 的副本改造)",
+    "backend/tests/test_v062_admission.py (NEW)",
+    "research/v0.6.2/experiments/adm_repro.py (NEW)"
+  ],
+  "not_modified": [
+    "backend/app/registry/fetch.py / adapters/** / ingest_bridge.py / identity* / signals/** / frontend/**（他人所有，未触碰）",
+    "research/v0.6.1/enable_batch.py（历史脚本，未改动）"
+  ],
+  "regression_tests": [
+    "tests/test_v062_admission.py::test_patch_cannot_make_zero_evidence_candidate_schedulable",
+    "tests/test_v062_admission.py::test_candidate_cannot_be_enabled_directly",
+    "tests/test_v062_admission.py::test_index_pseudo_primary_cannot_be_enabled",
+    "tests/test_v062_admission.py::test_stale_probe_cannot_be_enabled",
+    "tests/test_v062_admission.py::test_no_body_cannot_be_enabled_when_text_required",
+    "tests/test_v062_admission.py::test_non_primary_role_cannot_be_enabled",
+    "tests/test_v062_admission.py::test_blocked_access_mode_cannot_be_enabled",
+    "tests/test_v062_admission.py::test_robots_disallow_cannot_be_enabled",
+    "tests/test_v062_admission.py::test_qualified_source_is_admitted_and_scheduled（正例：合格源能启用）",
+    "tests/test_v062_admission.py::test_disable_is_always_allowed_and_cancels",
+    "tests/test_v062_admission.py::test_scheduler_skips_paused_source_after_claim",
+    "tests/test_v062_admission.py::test_import_commit_defaults_to_disabled",
+    "tests/test_v062_admission.py::test_schema_default_enabled_is_zero",
+    "tests/test_v062_admission.py::test_enable_batch_script_uses_admission_service"
+  ],
+  "test_results": {
+    "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
+    "result": "24 passed (lead 独立复跑同样 24 passed)",
+    "note": "只新增测试；未删改任何既有准入/调度测试断言。全量 361+ 由 lead 统一跑（并行改动期间全量曾因他人文件报 NameError/网络用例失败，与本项无关）。"
+  },
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "无表结构变更；准入回执写入既有 registry_sources.evidence(JSON)。既有 enabled=1 的源不回改（保持原状，不回退线上行为）。"
+  },
+  "rollback_method": "回退 backend/app/api/registry.py 与 backend/app/scheduler/registry_runner.py 的 admission 接线并删除 backend/app/registry/admission.py 即可（无数据迁移、无 schema 变更）。",
+  "remaining_risks": [
+    "质量阈值/探针新鲜度阈值是策略默认值（50 分 / 7 天），可能把合法源挡在门外；可用 settings 覆盖，但默认值需产品确认。",
+    "suspended 状态的源目前不允许经 admit() 恢复启用（需先走治理流程改状态），属刻意的保守选择。",
+    "调度侧每 tick 只做暂停闸门 + 状态/证据前置条件，不重复跑完整证据准入（避免每 tick O(N) 额外查询）；若有人直接改库绕过 PATCH，证据准入不会在 tick 期兜底（暂停闸门会兜底 enabled/status）。",
+    "INDEX_DOMAINS 名单决定『索引伪 primary』判定，名单外的索引站仍可能被误当一手来源。"
+  ],
+  "verified_by": null,
+  "verified_at": null
+}

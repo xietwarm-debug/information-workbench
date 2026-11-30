@@ -1,187 +1,89 @@
 """
-identity.py —— 六层来源身份的纯函数原语（URL 规范化 / 稳定 ID / 独立性计数 / 质量分）
+identity.py —— 六层来源身份的生产侧门面（URL 规范化 / 稳定 ID / 独立性计数 / 质量分）
 
-为什么单独成文件：
-- 这些函数是 v0.6 全链路（导入校验、探测、调度、事件独立性、导出）的公共底座，
-  任何一处口径不一致都会让 07/08 交付物与库内数据不可比（architecture_v06 附录 B）。
-- 因此这里**逐字移植** `research/v0.6/source_engineering/src/se_v06/registry.py` 的实现，
-  不做“优化”。已用 `tests/test_v06_registry.py::test_identity_parity_*` 对 20+ 用例逐值对拍；
-  一旦有人改动这里的算法，对拍测试会立刻失败。
-- 纯函数、无 DB 依赖，便于在导入 dry-run（不碰库）时复用。
+**v0.6.2 Phase C 的重要变化（审计 ID-02）**：
+  这里过去有一份**逐字重复**的 `se_v06/registry.py` 实现，并且 `organization_id_for()`
+  只按 registrable domain 定机构键 —— 于是"同一输入两端不同键"（生产合并 GitHub 租户、
+  研究侧拆开；平台域当机构）。
+  现在：归一化原语与机构解析**只有一份实现**，在 `app/identity_service/`：
+    * `identity_service.rules`    —— 读唯一规则文件 `config/source_identity.rules.v1.json`
+      （平台域名表、通用法律后缀、语言/名称别名、机构 alias 都在文件里，不再硬编码）；
+    * `identity_service.resolver` —— `resolve_organization / resolve_publisher /
+      resolve_material / classify_reference / resolve_independence`。
+  本模块保留原有函数名与签名（导入/探测/调度/导出全链路都在用），内部一律转调上面那份，
+  因此 `identity.organization_id_for(...) == se_v06.registry.organization_id_for(...)`
+  对任何输入都成立（`backend/tests/test_v062_identity.py` 逐项对拍）。
+
+纯函数、无 DB 依赖，便于在导入 dry-run（不碰库）时复用。
 """
 from __future__ import annotations
 
-import base64
-import hashlib
-import re
-import unicodedata
 from typing import Iterable
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from ..identity_service import resolver as _resolver
+from ..identity_service import rules as _rules
 
 # ---------------------------------------------------------------------------
-# 1. 域名与 URL 规范化（与 se_v06.registry 逐值一致）
+# 1. 域名与 URL 规范化（唯一实现见 identity_service.rules）
 # ---------------------------------------------------------------------------
 
-# 常见多段公共后缀（不引入 PSL 依赖，覆盖实验样本集所需）
-MULTI_SUFFIXES = {
-    "gov.cn", "edu.cn", "ac.cn", "org.cn", "net.cn", "com.cn", "mil.cn",
-    "co.uk", "org.uk", "ac.uk", "gov.uk", "nhs.uk", "me.uk", "net.uk",
-    "com.au", "net.au", "org.au", "edu.au", "gov.au",
-    "co.jp", "or.jp", "ac.jp", "go.jp", "ne.jp", "lg.jp",
-    "co.kr", "or.kr", "ac.kr", "go.kr",
-    "com.hk", "org.hk", "gov.hk", "edu.hk",
-    "com.tw", "org.tw", "gov.tw", "edu.tw",
-    "com.sg", "gov.sg", "edu.sg",
-    "co.in", "gov.in", "ac.in",
-    "com.br", "gov.br", "org.br",
-    "com.mx", "gob.mx",
-    "co.za", "gov.za",
-    "gv.at", "ac.at", "or.at",
-    "admin.ch", "gouv.fr", "asso.fr",
-    "com.tr", "gov.tr",
-    "com.ru", "gov.ru",
-    "go.th", "or.th",
-    "gov.sa", "com.sa",
-    "gov.ae",
-    "gc.ca", "on.ca", "qc.ca",
-    "govt.nz", "co.nz", "org.nz",
-    "gov.ie",
-    "europa.eu", "ec.europa.eu",
-}
-
-TRACKING_PARAMS = {
-    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
-    "fbclid", "gclid", "yclid", "msclkid", "mc_cid", "mc_eid", "_ga", "_gl",
-    "spm", "ref", "ref_src", "referrer", "from", "share_token", "wt.mc_id",
-}
-
-DEFAULT_PORTS = {"http": "80", "https": "443"}
-INDEX_FILES = {"index.html", "index.htm", "index.php", "default.aspx", "default.html",
-               "default.asp", "index.jsp"}
+MULTI_SUFFIXES = _rules.MULTI_SUFFIXES
+TRACKING_PARAMS = _rules.TRACKING_PARAMS
+DEFAULT_PORTS = _rules.DEFAULT_PORTS
+INDEX_FILES = _rules.INDEX_FILES
+ID_PREFIX = _rules.ID_PREFIX
 
 
 def registrable_domain(host: str) -> str:
     """尽力而为的 eTLD+1。用于镜像发现与机构层级比较。"""
-    host = (host or "").strip().strip(".").lower()
-    if not host:
-        return ""
-    if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host):
-        return host
-    parts = host.split(".")
-    if len(parts) <= 2:
-        return host
-    two = ".".join(parts[-2:])
-    three = ".".join(parts[-3:])
-    if two in MULTI_SUFFIXES:
-        return three
-    return two
+    return _rules.registrable_domain(host)
 
 
 def host_of(url: str) -> str:
-    try:
-        return (urlsplit(url).hostname or "").lower()
-    except ValueError:
-        return ""
+    return _rules.host_of(url)
 
 
 def normalize_url(url: str, keep_query: bool = True) -> str:
-    """
-    规范化：
-      * scheme/host 小写，去默认端口，去 userinfo
-      * 去 fragment
-      * 丢弃跟踪参数，其余查询参数排序（保留可判定的语义参数）
-      * 去 index.html / default.aspx 之类默认文档
-      * 路径百分号编码规范化，合并重复斜杠，统一尾斜杠（无扩展名时去掉）
-    """
-    if not url or not url.strip():
-        return ""
-    url = url.strip()
-    if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://", url):
-        url = "https://" + url
-    parts = urlsplit(url)
-    scheme = parts.scheme.lower()
-    host = (parts.hostname or "").lower().rstrip(".")
-    if not host:
-        return ""
-    try:
-        host = host.encode("idna").decode("ascii") if any(ord(c) > 127 for c in host) else host
-    except UnicodeError:
-        pass
-    port = parts.port
-    netloc = host if not port or str(port) == DEFAULT_PORTS.get(scheme) else "%s:%d" % (host, port)
-
-    path = parts.path or "/"
-    path = re.sub(r"/{2,}", "/", path)
-    segments = [s for s in path.split("/") if s]
-    if segments and segments[-1].lower() in INDEX_FILES:
-        segments = segments[:-1]
-        path = "/" + "/".join(segments) + "/" if segments else "/"
-    else:
-        path = "/" + "/".join(segments)
-        if not segments:
-            path = "/"
-        elif "." not in segments[-1] and not path.endswith("/"):
-            path = path + "/"
-
-    query = ""
-    if keep_query and parts.query:
-        pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
-                 if k.lower() not in TRACKING_PARAMS]
-        pairs.sort()
-        query = urlencode(pairs, doseq=True)
-
-    return urlunsplit((scheme, netloc, path, query, ""))
+    """规范化：scheme/host 小写、去默认端口、去 fragment、丢跟踪参数、去 index.html。"""
+    return _rules.normalize_url(url, keep_query=keep_query)
 
 
 def url_key(url: str) -> str:
     """去重比较用的最终键（scheme 归一：http/https 视为同一资源）。"""
-    n = normalize_url(url)
-    if not n:
-        return ""
-    parts = urlsplit(n)
-    return urlunsplit(("", parts.netloc, parts.path, parts.query, ""))
+    return _rules.url_key(url)
 
 
 # ---------------------------------------------------------------------------
 # 2. 稳定可复算 ID
 # ---------------------------------------------------------------------------
 
-ID_PREFIX = {
-    "organization": "org",
-    "publisher": "pub",
-    "source": "src",
-    "channel": "chn",
-    "group": "grp",
-    "material": "mat",
-    "review": "rvw",
-    "probe": "prb",
-    "import": "imp",
-}
-
 
 def _digest(text: str, n_bytes: int = 10) -> str:
-    return base64.b32encode(
-        hashlib.sha256(text.encode("utf-8")).digest()[:n_bytes]).decode("ascii").lower()
+    return _rules.digest(text, n_bytes)
 
 
 def make_id(kind: str, *parts: str) -> str:
-    """<prefix>_<base32(sha256(规范化连接串))[:16]>；parts 必须是稳定可复算的自然键。"""
-    if kind not in ID_PREFIX:
-        raise ValueError("unknown id kind: %s" % kind)
-    key = "|".join(p.strip().lower() for p in parts if p is not None)
-    if not key:
-        raise ValueError("empty id key for %s" % kind)
-    return "%s_%s" % (ID_PREFIX[kind], _digest(key, 10)[:16])
+    """`<prefix>_<base32(sha256(规范化连接串))[:16]>`；parts 必须是稳定可复算的自然键。"""
+    return _rules.make_id(kind, *parts)
 
 
 def organization_id_for(legal_name: str, homepage: str = "") -> str:
-    dom = registrable_domain(host_of(homepage)) if homepage else ""
-    return make_id("organization", dom or re.sub(r"\s+", "", legal_name))
+    """机构 ID。**v0.6.2 起改由唯一解析服务决定**（平台域名不再当机构键）。
+
+    与 v0.6.1 的差别：v0.6.1 这里有自己的一套 `dom or slug` 规则，研究侧另有一套
+    （平台名单 + name slug），两边对 GitHub/gov.uk/Zenodo/arXiv 与中英文同机构给出
+    **不同键**（审计 ID-02）。现在两边都调用 `identity_service.resolver.resolve_organization`。
+    """
+    return _resolver.resolve_organization(legal_name, homepage).organization_id
+
+
+def organization_resolution(legal_name: str, homepage: str = "", **kwargs):
+    """带规则名/状态/证据的完整解析结果（导入校验与迁移脚本用）。"""
+    return _resolver.resolve_organization(legal_name, homepage, **kwargs)
 
 
 def publisher_id_for(name: str, homepage: str = "") -> str:
-    dom = registrable_domain(host_of(homepage)) if homepage else ""
-    return make_id("publisher", dom or name, name)
+    return _resolver.resolve_publisher(name, homepage).publisher_key
 
 
 def source_id_for(endpoint: str) -> str:
@@ -206,19 +108,22 @@ def material_id_for(canonical_url: str, published_date: str | None = None) -> st
 
 
 def slugify(text: str) -> str:
-    t = unicodedata.normalize("NFKC", text or "").strip().lower()
-    t = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "-", t)
-    return t.strip("-")[:60] or "channel"
+    return _rules.slugify(text)
 
 
 # ---------------------------------------------------------------------------
 # 3. 独立性计数（保护弱信号去偏置：同一机构/同一材料流只算一次）
 # ---------------------------------------------------------------------------
 
+
 def independence_count(records: Iterable[dict], level: str = "group") -> int:
     """
     level="group": 按 source_group_id 计数（事件级独立性）
     level="org"  : 按 organization_id 计数（信号级独立性，最保守）
+
+    注意：升级到**角色感知**的独立性请用
+    `identity_service.resolver.resolve_independence()` + `count_independent()`
+    ——索引/聚合/镜像/转载角色在那边不计独立来源（审计 ID-03）。
     """
     keys = set()
     for r in records:

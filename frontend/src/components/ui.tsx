@@ -9,6 +9,7 @@ import {
   VALUE_TIER_META,
   getEnumMeta,
 } from "../lib/labels";
+import { CONTENT_STATE_META, ContentState } from "../lib/materialView";
 import {
   TABULAR_NUM_CLASS,
   formatPrecisionDate,
@@ -103,6 +104,39 @@ export function DomainMethodChip({ method }: { method?: string | null }) {
   return (
     <span className={clsx("chip", TONE_STYLES[meta.tone].badge)} title={meta.desc}>
       {meta.label}
+    </span>
+  );
+}
+
+/**
+ * 正文三态标记：完整原文 / 仅摘要 / 正文缺失（v0.6.2）
+ * 语义色沿用 TONE_STYLES，不新增视觉体系。
+ */
+export function ContentStateChip({
+  state,
+  reason,
+}: {
+  state: ContentState;
+  reason?: string | null;
+}) {
+  const meta = CONTENT_STATE_META[state];
+  return (
+    <span
+      data-testid="content-state"
+      data-content-state={state}
+      className={clsx("chip", TONE_STYLES[meta.tone].badge)}
+      title={reason || meta.desc}
+    >
+      {meta.label}
+    </span>
+  );
+}
+
+/** 历史补采角标：沿用时间状态 chip 的语义色，仅强调“非近期新发” */
+export function BackfillChip({ label = "历史补采" }: { label?: string }) {
+  return (
+    <span className={clsx("chip", TONE_STYLES.slate.badge)} title="今日才采集入库、实际发布时间早于观察窗口的历史资料">
+      {label}
     </span>
   );
 }

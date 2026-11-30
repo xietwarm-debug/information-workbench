@@ -1,0 +1,386 @@
+{
+  "generated_at": "2026-11-30T03:11:04+00:00",
+  "budget": {
+    "total": 2,
+    "total_limit": 40,
+    "per_source_limit": 3,
+    "by_source": {
+      "src_r2_global_ocp_contributions": 2
+    }
+  },
+  "ledger_cumulative": {
+    "rows": 35,
+    "by_phase": {
+      "endpoint_verify": 20,
+      "sample": 15
+    },
+    "by_source": {
+      "src_r2_ar_indec_stats": 1,
+      "src_r2_global_ardupilot_releases": 1,
+      "src_r2_global_autoware_releases": 1,
+      "src_r2_global_freecad_releases": 1,
+      "src_r2_global_llamacpp_releases": 1,
+      "src_r2_global_moveit2_releases": 1,
+      "src_r2_global_ocp_contributions": 6,
+      "src_r2_global_oecd_tiva": 3,
+      "src_r2_global_opencv_releases": 1,
+      "src_r2_global_px4_releases": 1,
+      "src_r2_global_ros2_releases": 1,
+      "src_r2_global_sglang_releases": 1,
+      "src_r2_jp_meti_iip": 1,
+      "src_r2_uk_find_a_tender_ocds": 2,
+      "src_r2_us_amd_rocm_rn": 1,
+      "src_r2_us_aws_whats_new_rss": 1,
+      "src_r2_us_crewai_releases": 1,
+      "src_r2_us_deepspeed_releases": 1,
+      "src_r2_us_faa_uas_data": 1,
+      "src_r2_us_hf_transformers_releases": 1,
+      "src_r2_us_intel_openvino_releases": 1,
+      "src_r2_us_langgraph_releases": 1,
+      "src_r2_us_nvidia_isaaclab_releases": 1,
+      "src_r2_us_nvidia_tensorrt_releases": 1,
+      "src_r2_us_ollama_releases": 2,
+      "src_r2_us_ray_releases": 1
+    },
+    "hosts": {
+      "api.github.com": 1,
+      "aws.amazon.com": 1,
+      "github.com": 19,
+      "sdmx.oecd.org": 3,
+      "www.faa.gov": 1,
+      "www.find-tender.service.gov.uk": 2,
+      "www.indec.gob.ar": 1,
+      "www.meti.go.jp": 1,
+      "www.opencompute.org": 6
+    },
+    "per_source_over_limit": [
+      "src_r2_global_ocp_contributions"
+    ],
+    "within_budget": false
+  },
+  "policy": {
+    "min_interval_s": 2.0,
+    "max_per_source": 3,
+    "max_total": 40,
+    "ledger": "research/v0.6.2/records/round2_http_ledger.jsonl"
+  },
+  "samples": [
+    {
+      "source_id": "src_r2_us_ollama_releases",
+      "mechanism": "github_releases",
+      "why_chosen": "GitHub Releases 是 19 条 HTML 入口里体量最大的一类；选 ollama 因其发布频繁、body 带完整更新说明。",
+      "http": {
+        "requested_url": "https://api.github.com/repos/ollama/ollama/releases?per_page=5",
+        "final_url": "https://api.github.com/repos/ollama/ollama/releases?per_page=5",
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 149049,
+        "elapsed_ms": 466,
+        "requests": 1
+      },
+      "sample": {
+        "entries": 5,
+        "date_available": true,
+        "items": [
+          {
+            "title": "v0.40.20 v0.40.20-rc0",
+            "published": "2026-11-28T23:06:39Z",
+            "updated": "2026-11-28T23:06:39Z",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
+            "prerelease": true,
+            "assets": 16,
+            "body_chars": 187,
+            "body_head": "## What's Changed * bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19953 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.19...v0.40.20-rc0"
+          },
+          {
+            "title": "v0.40.19 v0.40.19",
+            "published": "2026-11-26T17:52:02Z",
+            "updated": "2026-11-27T21:47:32Z",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+            "prerelease": false,
+            "assets": 16,
+            "body_chars": 423,
+            "body_head": "## What's Changed * inkling2: faster short histories, draft proposals and conv snapshots by @dhiltgen in https://github.com/ollama/ollama/pull/19881 * mlxrunner: compact Engram history buffers by @pdevine in https://github.com/ollama/ollama/pull/19913 * bump llama-server by @pdevine in https://githu"
+          },
+          {
+            "title": "v0.40.18 v0.40.18",
+            "published": "2026-11-24T04:18:13Z",
+            "updated": "2026-11-24T08:27:44Z",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+            "prerelease": false,
+            "assets": 16,
+            "body_chars": 585,
+            "body_head": "## What's Changed * mlx: fuse Inkling residual mixing on Metal by @dhiltgen in https://github.com/ollama/ollama/pull/19808 * mlxrunner: share tensor helpers and model setup across architectures by @jaingaurav in https://github.com/ollama/ollama/pull/19805 * llama.cpp: version bump b12651 + remove je"
+          }
+        ],
+        "parse_error": null
+      },
+      "needs_adapter": true,
+      "adapter": "github_releases",
+      "adapter_note": "复用后端 registry/adapters/github_releases.py；atom 免认证起量，api 需 GITHUB_TOKEN 才够 60→5000 req/h",
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "extra": {
+        "rate_limit_headers": {
+          "X-RateLimit-Limit": "60",
+          "X-RateLimit-Remaining": "51",
+          "X-RateLimit-Used": "9",
+          "X-RateLimit-Resource": "core",
+          "X-RateLimit-Reset": "1796010798"
+        }
+      }
+    },
+    {
+      "source_id": "src_r2_uk_find_a_tender_ocds",
+      "mechanism": "ocds_procurement",
+      "why_chosen": "OCDS 是本轮唯一需要'契约解析'的采购通道（tender.value/buyer/awards/CPV），原端点还是文档页。",
+      "http": {
+        "requested_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=20",
+        "final_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=20",
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 214756,
+        "elapsed_ms": 2043,
+        "requests": 1
+      },
+      "sample": {
+        "entries": 5,
+        "date_available": true,
+        "items": [
+          {
+            "ocid": "ocds-h6vhtk-078fe5",
+            "date": "2026-11-29T13:22:13Z",
+            "title": "Business Analytical Services for System Design Unit",
+            "buyer": "Home Office",
+            "value_amount": null,
+            "value_currency": null,
+            "cpv": null,
+            "stage": "complete",
+            "awards": 1,
+            "award_value": null
+          },
+          {
+            "ocid": "ocds-h6vhtk-07c63d",
+            "date": "2026-11-29T12:00:18Z",
+            "title": "Catering Tender Barley Lane Primary School",
+            "buyer": "Barley Lane Primary School",
+            "value_amount": 1350000,
+            "value_currency": "GBP",
+            "cpv": null,
+            "stage": "active",
+            "awards": 0,
+            "award_value": null
+          },
+          {
+            "ocid": "ocds-h6vhtk-07baab",
+            "date": "2026-11-29T07:26:03Z",
+            "title": "Integrating nature recovery priorities into Spatial Development Strategy decision-making and place-based delivery",
+            "buyer": "Natural England",
+            "value_amount": 49500,
+            "value_currency": "GBP",
+            "cpv": null,
+            "stage": "active",
+            "awards": 0,
+            "award_value": null
+          }
+        ],
+        "parse_error": null
+      },
+      "needs_adapter": true,
+      "adapter": "json_generic",
+      "adapter_note": "tender.value/buyer/awards/CPV 需 OCDS 1.1 映射；游标翻页",
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "extra": {
+        "page": null,
+        "links": {
+          "next": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=20&updatedTo=2026-11-30T03:08:23&cursor=dXBkYXRlZFRvPTIwMjYtMTEtMzBUMDM6MDg6MjN8bmV4dEN1cnNvcj03NjQ3NTk="
+        },
+        "uri": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=20&updatedTo=2026-11-30T03:08:23",
+        "n_releases": 20
+      }
+    },
+    {
+      "source_id": "src_r2_global_oecd_tiva",
+      "mechanism": "sdmx_statistics",
+      "why_chosen": "SDMX 统计必须按指标取数而不是当新闻正文；TiVA 是投入产出类一手统计。",
+      "http": {
+        "requested_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.STI.PIE,DSD_TIVA_MAINLV%40DF_MAINLV,1.2/all?startPeriod=2026&format=jsondata&firstNObservations=1",
+        "final_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.STI.PIE,DSD_TIVA_MAINLV%40DF_MAINLV,1.2/all?startPeriod=2026&format=jsondata&firstNObservations=1",
+        "status": 500,
+        "mime": "text/plain",
+        "bytes": 21,
+        "elapsed_ms": 965,
+        "requests": 1
+      },
+      "sample": {
+        "entries": 0,
+        "date_available": false,
+        "items": [],
+        "parse_error": "HTTP 500 "
+      },
+      "needs_adapter": true,
+      "adapter": "sdmx",
+      "adapter_note": "SDMX-JSON 需按维度白名单取数（否则全量拉取 OOM）；统计 JSON 不得当新闻正文入库，只落指标/单位/周期/修订/出处",
+      "verification_status_after": "ENDPOINT_REACHABLE",
+      "extra": {
+        "structure_http": 200,
+        "structure_flows_total": 33,
+        "tiva_flows": [
+          "DSD_TIVA_EXGRVA@DF_EXGRVA",
+          "DSD_TIVA_FDVA@DF_FDVA",
+          "DSD_TIVA_IMGRVA@DF_IMGRVA",
+          "DSD_TIVA_MAINLV@DF_MAINLV",
+          "DSD_TIVA_MAINSH@DF_MAINSH"
+        ],
+        "semantic_check": {
+          "value_present": false,
+          "unit_present": false,
+          "stat_period_present": false,
+          "published_present": false,
+          "revision_status_present": false,
+          "attribution_present": false
+        },
+        "structure_request": {
+          "url": "https://sdmx.oecd.org/public/rest/v1/dataflow/OECD.STI.PIE?format=structure",
+          "status": 200,
+          "mime": "application/vnd.sdmx.structure+xml",
+          "bytes": 250265
+        },
+        "data_attempts": [
+          {
+            "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/.?startPeriod=2026&format=jsondata&firstNObservations=1",
+            "status": 500,
+            "mime": "text/plain",
+            "bytes": 21,
+            "syntax": "key=/.（OECD NSI 实现的全维度通配写法）",
+            "body_head": "Internal server error"
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "src_r2_us_aws_whats_new_rss",
+      "mechanism": "official_rss",
+      "why_chosen": "RSS 是最低成本的增量通道，用来对照'结构化 API'与'订阅源'的条目/日期可得性差异。",
+      "http": {
+        "requested_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "final_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "status": 200,
+        "mime": "application/rss+xml",
+        "bytes": 238648,
+        "elapsed_ms": 851,
+        "requests": 1
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "items": [
+          {
+            "title": "AWS Glue Data Catalog now supports built-in lineage for data and AI assets",
+            "published": "Sun, 29 Nov 2026 22:49:00 GMT",
+            "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+            "desc_chars": 1444
+          },
+          {
+            "title": "AWS Certificate Manager announces Essentials and Pro plans",
+            "published": "Sun, 29 Nov 2026 22:30:00 GMT",
+            "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/",
+            "desc_chars": 2329
+          },
+          {
+            "title": "AWS Glue now offers AWS Graviton-based workers, delivering up to 34% lower costs",
+            "published": "Sun, 29 Nov 2026 21:00:00 GMT",
+            "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-graviton-processors-lower-costs/",
+            "desc_chars": 1329
+          }
+        ],
+        "parse_error": null
+      },
+      "needs_adapter": false,
+      "adapter": "feed_default",
+      "adapter_note": "标准 RSS 2.0，feed_default 即可；pubDate 为 RFC822",
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "extra": {
+        "channel_title": "Recent Announcements"
+      }
+    },
+    {
+      "source_id": "src_r2_global_ocp_contributions",
+      "mechanism": "pdf_notice",
+      "why_chosen": "PDF/公告类无机器端点，只能索引页→PDF；按备选池顺序首个命中者入样",
+      "http": {
+        "requested_url": "https://www.opencompute.org/wp-content/uploads/2026/11/Meta-IceCube-OCP-Design-Specification-v1.0.0-final.pdf",
+        "final_url": "https://www.opencompute.org/wp-content/uploads/2026/11/Meta-IceCube-OCP-Design-Specification-v1.0.0-final.pdf",
+        "status": 200,
+        "mime": "application/pdf",
+        "bytes": 3918079,
+        "elapsed_ms": 328,
+        "requests": 1
+      },
+      "sample": {
+        "entries": 1,
+        "date_available": true,
+        "items": [],
+        "parse_error": null,
+        "text_head": "​Network: Switch HW​ ​Meta IceCube OCP Design Spec​ ​1.0.0​ ​Author: Rongchun Zhou, Ivy Wu, Julia Huynh, Kalpak Dhake, Jeremy Chinn, Joel George, Mike​ ​Choi​ ​Date: Nov 11, 2026​ ​Open Compute Project •​​Meta IceCube OCP Design Spec​​1.0.0​ ​Version History​ ​Date​ ​Version #​ ​Author​ ​Description",
+        "date_evidence": "正文：Nov 11, 2026"
+      },
+      "needs_adapter": true,
+      "adapter": "pdf_pymupdf",
+      "adapter_note": "索引页 HTML 解析 + PDF 正文抽取（PyMuPDF）；日期需从正文/文件名双路取",
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "extra": {
+        "index_http": 200,
+        "pdf_url": "https://www.opencompute.org/wp-content/uploads/2026/11/Meta-IceCube-OCP-Design-Specification-v1.0.0-final.pdf",
+        "pages": 34,
+        "text_chars": 1800,
+        "parser": "pymupdf",
+        "date_available": true,
+        "candidates_tried": [
+          {
+            "source_id": "src_r2_global_ocp_contributions",
+            "index": "https://www.opencompute.org/contributions/",
+            "http": 200,
+            "bytes": 157472,
+            "pdf_links": 11,
+            "soft_404": false
+          }
+        ],
+        "prior_failed_sources": [
+          {
+            "source_id": "src_r2_jp_meti_iip",
+            "purpose": "sample_pdf_index",
+            "status": 403,
+            "mime": "text/html",
+            "bytes": 5045,
+            "ts": "2026-11-30T03:08:26+00:00"
+          },
+          {
+            "source_id": "src_r2_us_faa_uas_data",
+            "purpose": "sample_pdf_index",
+            "status": 403,
+            "mime": "text/html",
+            "bytes": 389,
+            "ts": "2026-11-30T03:09:34+00:00"
+          },
+          {
+            "source_id": "src_r2_ar_indec_stats",
+            "purpose": "sample_pdf_index",
+            "status": -1,
+            "mime": null,
+            "bytes": 0,
+            "ts": "2026-11-30T03:09:45+00:00"
+          }
+        ],
+        "dead_endpoint_note": "另有 src_r2_jp_meti_iip（403）、src_r2_us_faa_uas_data（403）、src_r2_ar_indec_stats（连接超时）三家 PDF/公告源在本轮取不到样本，均已记入台账并保持 disabled"
+      }
+    }
+  ],
+  "summary": {
+    "sampled": 5,
+    "with_entries": 4,
+    "date_available": 4,
+    "http_ok": 4,
+    "requests_this_run": 2,
+    "sample_validated": 4
+  }
+}

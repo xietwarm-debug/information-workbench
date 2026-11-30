@@ -24,16 +24,6 @@ from ..signal_models import (
     WeakSignal,
 )
 
-# 严禁出现在机会假设中的伪造商业预测模式
-_FORBIDDEN_FORECAST_RE = re.compile(
-    r"(?:\b(?:TAM|SAM|SOM|CAGR|ROI|IRR|ARR)\b|"
-    r"(?:市场规模|潜在市场|年均复合增长|复合增长率|投资回报率|预计营收|预期收入|商业化空间将达|成功率可达)"
-    r"[^。；\n]{0,30}\d+|"
-    r"\$\s*\d+(?:\.\d+)?\s*(?:billion|trillion|million|bn|mn)\s*(?:market|opportunity|tam)|"
-    r"\d+(?:\.\d+)?\s*(?:万亿|千亿|百亿)(?:元|美元)?(?:市场|规模|空间))",
-    re.I,
-)
-
 SYSTEM_OPPORTUNITY_HYPOTHESIS = """你是严谨的产业与技术研究分析师。请基于给定的早期弱信号、已核实原文引语及反向证伪记录，构建一份**纯定性、可证伪**的《机会假设卡片》（JSON）。
 严格铁律：
 1. 严禁编造任何市场规模（TAM/SAM/SOM）、复合增长率（CAGR）、投资回报率（ROI）、营收预测金额或成功概率百分比！
@@ -45,15 +35,118 @@ SYSTEM_OPPORTUNITY_HYPOTHESIS = """你是严谨的产业与技术研究分析师
    evidence_gaps (字符串数组, 2~4条), risks (字符串数组, 2~4条),
    falsification_conditions (字符串数组, 2~4条), followup_questions (字符串数组, 2~4条)。"""
 
+# ---------------------------------------------------------------------------
+# v0.6.2 SIG-03：结构化声明 + 证据绑定（整句拒绝，而非"删术语留数值"）
+#   一次"预测声明" = 指标术语 + 可量化数值 (+ 预测语气 / 该指标本身即预测性)；
+#   若整句没有可核验出处（来源/年报/公报/according to/audit…），整句拒绝；
+#   有出处的历史事实与原始统计数字必须原样保留。
+# ---------------------------------------------------------------------------
+_SENT_KEEP_RE = re.compile(r".+?(?:[。．！？?；;\n]|\.(?=\s|$)|$)")
+
+# 1) 指标术语（财务 / 市场规模 / 成功率 / 回报率）
+_METRIC_RE = re.compile(
+    r"(?:\b(?:TAM|SAM|SOM|CAGR|ROI|IRR|ARR|NPV|EBITDA|payback\s+period|success\s+probability|"
+    r"success\s+rate|probability\s+of\s+success|likelihood\s+of\s+success|win\s+rate|annual\s+revenue|"
+    r"revenue|turnover|sales|profit\s+margin|gross\s+margin|net\s+income|market\s+(?:size|share|"
+    r"opportunity|value)|addressable\s+market|return\s+on\s+investment|compound\s+annual\s+growth\s+rate|"
+    r"growth\s+rate|valuation|user\s+growth)\b|"
+    r"成功率|成功概率|概率|营收|营业收入|收入|营业额|销售额|毛利|净利|利润|市场规模|市场空间|市场价值|"
+    r"可服务市场|总可及市场|回报率|投资回报|内部收益率|年复合增长|复合增长率|增长率|估值|市值|现金流|回本周期)",
+    re.I,
+)
+# 2) 可量化数值（金额 / 百分比 / 倍数 / 亿万元级规模）
+_QUANTITY_RE = re.compile(
+    r"(?:\$\s*\d|[¥￥]\s*\d|\d+(?:\.\d+)?\s*(?:%|％|倍|\bx\b)|"
+    r"\d+(?:\.\d+)?\s*(?:万亿|千亿|百亿|亿|千万|百万|万|千)\s*(?:美元|美金|人民币|元|港元)?|"
+    r"\d+(?:\.\d+)?\s*(?:billion|million|trillion|bn|mn)\b|\d+(?:\.\d+)?\s*(?:美元|人民币|元))",
+    re.I,
+)
+# 3) 预测/承诺语气（未来时、保证、预计）
+_PREDICTIVE_RE = re.compile(
+    r"(?:\b(?:will\s+(?:reach|hit|grow|be|exceed|achieve|generate|deliver)|is\s+expected\s+to|"
+    r"expected\s+to\s+reach|projected\s+to|is\s+projected|forecast(?:ed)?\s+to|is\s+forecast|"
+    r"is\s+estimated\s+to|estimated\s+at|guaranteed|guarantee|could\s+reach|should\s+reach|"
+    r"grow\s+at|grow\s+by|by\s+20\d\d)\b|"
+    r"预计|预期|预测|将达|将达到|将突破|有望|可达|可达到|保证|确保达到|或将|或达|增速为|年增长)",
+    re.I,
+)
+# 4) 本身即预测性的指标：出现与该指标相邻的数值即为预测声明
+_INHERENT_FORECAST_METRIC_RE = re.compile(
+    r"(?:\b(?:TAM|SAM|SOM|CAGR|ROI|IRR|ARR|NPV|payback\s+period|success\s+probability|success\s+rate|"
+    r"probability\s+of\s+success|likelihood\s+of\s+success|win\s+rate|return\s+on\s+investment|"
+    r"compound\s+annual\s+growth\s+rate|market\s+(?:size|opportunity|value))\b|"
+    r"成功率|成功概率|市场规模|市场空间|市场价值|可服务市场|总可及市场|回报率|投资回报|内部收益率|"
+    r"年复合增长|复合增长率)",
+    re.I,
+)
+# 5) 证据绑定：可核验出处（保留有出处的历史事实与原始统计数字）
+_EVIDENCE_BINDING_RE = re.compile(
+    r"(?:\b(?:according\s+to|as\s+reported\s+by|reported\s+by|per\s+the|sourced\s+from|cited\s+in|"
+    r"source\s*[:：]|sources?\s*[:：])|"
+    r"\b(?:annual\s+report|quarterly\s+report|earnings\s+report|press\s+release|financial\s+statements?|"
+    r"audited|official\s+statistics|statistical\s+bulletin|dataset|filing|10-K|20-F)\b|"
+    r"来源|出处|数据来源|引自|转引自|年报|年度报告|财报|季报|半年报|公报|统计公报|官方统计|招股书|"
+    r"公告|审计报告|披露)",
+    re.I,
+)
+# 6) 出处被明确否认（"无需出处/来源不明/未注明来源"）时，绑定视为无效
+_NO_SOURCE_RE = re.compile(
+    r"(?:无需出处|无出处|没有出处|未注明(?:来源|出处)|无来源|来源不明|来源[:：]?\s*(?:无|不明|未知|缺失|不详)|"
+    r"出处[:：]?\s*(?:无|不明|未知|缺失|不详)|未经核实|不提供出处|"
+    r"without\s+(?:a\s+)?source|no\s+source|source\s+unknown|unverified|uncited|without\s+citation)",
+    re.I,
+)
+# 兼容旧引用名：历史脚本（scripts/v05_live_acceptance.py、scripts/v05_signal_eval.py）用它扫描
+# 已生成卡片里是否残留预测类术语。合并"预测性指标 + 预测语气"，语义比旧的"术语/规模"正则更严、不放宽。
+_FORBIDDEN_FORECAST_RE = re.compile(
+    "|".join(p.pattern for p in (_INHERENT_FORECAST_METRIC_RE, _PREDICTIVE_RE)),
+    re.I,
+)
+
+
+def _split_sentences(text: str) -> list[str]:
+    return [s for s in _SENT_KEEP_RE.findall(str(text or "")) if s.strip()]
+
+
+def _metric_adjacent_quantity(sentence: str) -> bool:
+    """预测性指标术语的相邻窗口（≤28 字符）内出现可量化数值。"""
+    for m in _INHERENT_FORECAST_METRIC_RE.finditer(sentence):
+        if _QUANTITY_RE.search(sentence[m.end(): m.end() + 28]):
+            return True
+        if _QUANTITY_RE.search(sentence[max(0, m.start() - 20): m.start()]):
+            return True
+    return False
+
+
+def is_unbound_forecast_claim(sentence: str) -> bool:
+    """判断单句是否构成"未绑定可核验出处的财务/规模/概率预测声明"（SIG-03 核心判定）。"""
+    s = str(sentence or "")
+    if not s.strip():
+        return False
+    has_quantity = bool(_QUANTITY_RE.search(s))
+    if has_quantity and _EVIDENCE_BINDING_RE.search(s) and not _NO_SOURCE_RE.search(s):
+        return False  # 有出处的历史事实 / 原始统计数字：保留
+    if has_quantity and _metric_adjacent_quantity(s):
+        return True
+    if has_quantity and _METRIC_RE.search(s) and _PREDICTIVE_RE.search(s):
+        return True
+    # 纯预测语气 + 金额/比例，即使未命中具体指标术语（如 "guaranteed 50% returns"）
+    if has_quantity and _PREDICTIVE_RE.search(s):
+        return True
+    return False
+
 
 def sanitize_qualitative_text(text: str | None) -> str:
-    """剥离任何试图混入 TAM/ROI/虚构市场规模数字的语句。"""
+    """整句拒绝未绑定出处的财务/规模/成功率预测（不做术语替换，不留残值）。"""
     if not text:
         return ""
-    cleaned = str(text).strip()
-    if _FORBIDDEN_FORECAST_RE.search(cleaned):
-        cleaned = _FORBIDDEN_FORECAST_RE.sub("【定性需求待实证，不作无根据规模估算】", cleaned)
-    return cleaned
+    raw = str(text).strip()
+    kept: list[str] = []
+    for sent in _split_sentences(raw):
+        if is_unbound_forecast_claim(sent):
+            continue
+        kept.append(sent)
+    return "".join(kept).strip()
 
 
 def sanitize_qualitative_list(items: list | None, fallback: list[str]) -> list[str]:
@@ -65,6 +158,16 @@ def sanitize_qualitative_list(items: list | None, fallback: list[str]) -> list[s
         if len(s) >= 4:
             out.append(s[:260])
     return out[:5] if out else fallback
+
+
+def _clean_or_fallback(value: str | None, fallback_text: str, limit: int | None = None) -> str:
+    """整句拒绝后若字段被清空，回退到规则化定性文案，绝不保留残值。"""
+    s = sanitize_qualitative_text(value or "")
+    if len(s) < 2:
+        s = sanitize_qualitative_text(fallback_text or "")
+    if len(s) < 2:
+        s = "【原文含未绑定出处的财务/规模/成功率预测，已整句阻断；该字段需补充可核验出处后再填】"
+    return s[:limit] if limit else s
 
 
 def _rule_grounded_hypothesis(sig: WeakSignal, quotes: list[str], counters: list[str]) -> dict:
@@ -175,9 +278,10 @@ def build_opportunity_hypothesis(
                 ai_data = None
 
         src = ai_data or fallback
-        title = sanitize_qualitative_text(src.get("title") or fallback["title"])[:290]
-        target_ind = sanitize_qualitative_text(src.get("target_industry") or fallback["target_industry"])[:155]
-        why_now = sanitize_qualitative_text(src.get("why_now_trigger") or fallback["why_now_trigger"])[:800]
+        # v0.6.2 SIG-03：所有字段（含 AI 输出）逐句过"结构化预测声明 + 证据绑定"守卫，命中即整句拒绝
+        title = _clean_or_fallback(src.get("title"), fallback["title"], 290)
+        target_ind = _clean_or_fallback(src.get("target_industry"), fallback["target_industry"], 155)
+        why_now = _clean_or_fallback(src.get("why_now_trigger"), fallback["why_now_trigger"], 800)
         pain_points = sanitize_qualitative_list(src.get("pain_points"), fallback["pain_points"])
         target_users = sanitize_qualitative_list(src.get("target_users"), fallback["target_users"])
         existing_sols = sanitize_qualitative_list(src.get("existing_solutions"), fallback["existing_solutions"])

@@ -1,0 +1,25 @@
+{
+  "http": {
+    "requests": 13,
+    "hosts": {
+      "openai.com": 1,
+      "www.microsoft.com": 1,
+      "www.federalreserve.gov": 1,
+      "ourworldindata.org": 1,
+      "www.carbonbrief.org": 1,
+      "www.gov.uk": 4,
+      "www.postgresql.org": 1,
+      "news.un.org": 1,
+      "export.arxiv.org": 1,
+      "datatracker.ietf.org": 1
+    },
+    "statuses": {
+      "200": 13
+    },
+    "errors": 0,
+    "min_interval_sec": 2.0,
+    "max_requests": 16,
+    "ledger": "E:\\Work\\search\\iw-v062\\research\\v0.6.2\\records\\http_ledger.jsonl"
+  },
+  "frozen_samples": 13
+}

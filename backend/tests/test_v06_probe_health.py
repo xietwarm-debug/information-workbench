@@ -19,6 +19,7 @@ SSRF 说明：`registry.fetch.assert_safe_url()` 是生产唯一入口，本测�
 """
 from __future__ import annotations
 
+import sys
 import time
 from datetime import datetime, timedelta
 
@@ -303,16 +304,27 @@ def test_html_extraction_fallback_order_is_actually_exercised(monkeypatch):
 
 
 # ============================================================ 5. pdf 适配器
-def test_pdf_adapter_real_fixture_and_unsupported_runtime(local):
+def test_pdf_adapter_real_fixture_and_unsupported_runtime(local, monkeypatch):
     """
-    本 venv 没有任何 PDF 库（fitz/pdfminer/pypdf/pdftotext 全缺，实测 capabilities()==[]），
-    所以这里**两条都测**：
+    **内置兜底解析器这条路径**的回归（DEP-02 修正后）：
+
+    v0.6.1 这里断言 `capabilities() == []`（默认"本机没装 PDF 库"），于是审计机装上
+    pypdf 7.2.0 后本用例失败、卸掉又通过 —— 测试结论取决于开发者机器上偶然装了什么包。
+    现在改成**显式模拟无库**（`_has` / `shutil.which` / `sys.modules` 三重打桩），
+    与真实环境彻底解耦；有库/无库两个完整矩阵见 `test_v062_pdf_matrix.py`。
+
+    本用例仍然两条都测：
       a) 真 PDF fixture（测试内现造 2 页 PDF）→ 内置兜底解析器成功抽出文本与页数；
       b) 关掉内置兜底 → reason_code=UNSUPPORTED_RUNTIME（诚实路径，不伪造正文）。
     """
     from app.registry.adapters import pdf as pdfmod
 
-    assert pdfmod.capabilities() == [], "本测试环境不应有 PDF 库；若有请更新本用例的能力断言"
+    # 只模拟"没有 PDF 库"，不假设也不依赖本机装没装（这是 DEP-02 的核心修正点）
+    monkeypatch.setattr(pdfmod, "_has", lambda module: False)
+    monkeypatch.setattr(pdfmod.shutil, "which", lambda name: None)
+    for _mod in ("fitz", "pdfminer.high_level", "pypdf", "PyPDF2"):
+        monkeypatch.setitem(sys.modules, _mod, None)
+    assert pdfmod.capabilities() == [], "打桩后必须探测不到任何 PDF 库"
     data = make_pdf(["Local fixture page one 2026-03-04 public notice",
                      "Local fixture page two 2026-03-05 second page text"])
     assert data.startswith(b"%PDF-")

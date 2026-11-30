@@ -1,0 +1,76 @@
+{
+  "defect_id": "CLAIM-01",
+  "phase": "F",
+  "original_severity": "P2",
+  "title": "发布摘要混用历史探测与当前状态快照",
+  "audit_locator": {
+    "file": "docs/v0.6.1/00_INTEGRATION_SUMMARY.md",
+    "line": 18
+  },
+  "original_evidence": {
+    "trigger": "读 v0.6.1 集成总览的'最终数字'表并尝试复算",
+    "reproduction_steps": [
+      "打开 docs/v0.6.1/00_INTEGRATION_SUMMARY.md §0",
+      "对照 registry 实际状态与 records/ 里的阶段统计文件"
+    ],
+    "actual_result": "同一张表里混着不同口径/时点：'样本解析成功 128/251=51.0%（加自建 75 → 全库 verified 203）' 既是某次网络探测的瞬时结果，又宣称当前库状态；'390 源 → 275 机构 → 242 独立'亦无副本、无脚本、无时间戳可复算",
+    "expected_result": "每个数字都能由第三方在同一份副本上用一个脚本复算出来；历史阶段指标单独标注",
+    "raw_evidence": [
+      "docs/v0.6.1/00_INTEGRATION_SUMMARY.md §0（行 11-22）"
+    ],
+    "impact_scope": "发布结论不可证伪：读者无法判断数字属于哪个提交/哪份库/哪次运行",
+    "uncertainties": "本轮不追溯改写 v0.6.1 文档；只在 v0.6.2 用清单隔离历史口径"
+  },
+  "audit_claimed_root_cause": "发布摘要混用历史阶段探测与当前库快照",
+  "audit_recommended_fix": "生成带 commit/db 副本 sha/时间戳/指标定义/证据清单的发布快照清单",
+  "acceptance_criteria": "任意第三方运行 make_release_manifest.py 可从 manifest 复算出每个数字；文档不再混用",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json（含 db_backup_path/db_backup_sha256/measured_at_utc/metric_definitions/metrics/historical_metrics/evidence_files/test_results）",
+    "research/v0.6.2/records/deploy_repro/manifest_verify.log（--verify 复算结果）"
+  ],
+  "root_cause": "没有一个'同一副本 + 同一脚本 + 同一时刻'的清单：数字来自不同阶段的运行记录，文档作者把它们并到一张表里，读者无法分辨哪些是历史、哪些是当前。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "scripts/make_release_manifest.py（新增：在线备份 → 只读副本算全部指标 → 写 manifest；--verify 用同一脚本复算并逐键比对；--no-copy/--backup 支持第三方离线复算）",
+    "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json（新增：本清单）"
+  ],
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "只加脚本与清单，不动 schema"
+  },
+  "manifest_keys": [
+    "schema",
+    "measured_at_utc",
+    "commit_sha",
+    "commit_sha_short",
+    "branch",
+    "worktree_dirty",
+    "db_backup_path",
+    "db_backup_sha256",
+    "db_backup_bytes",
+    "db_source_path",
+    "config_version{app_version,config_files,config_bundle_sha256}",
+    "python_version",
+    "python_executable",
+    "dependencies{requirements_files,installed_freeze_sha256,installed_package_count}",
+    "metric_definitions{<metric>:{kind,definition}}",
+    "metrics{...}",
+    "historical_metrics{label,measured_for,source_document,metrics{...}}",
+    "evidence_files[{path,bytes,sha256}]",
+    "test_results{runs[{log,passed,failed,skipped}]}",
+    "recompute{principle,command,no_copy_command}"
+  ],
+  "regression_tests": [
+    "scripts/make_release_manifest.py --verify docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json（复算全部 metrics，0 不一致）"
+  ],
+  "test_results": {
+    "manifest_verify": "见 research/v0.6.2/records/deploy_repro/manifest_verify.log",
+    "metrics_from_single_copy": "全部 metrics 均在 db_backup_path 副本上计算；历史阶段指标单独放 historical_metrics 并标注来源文档与 sha256"
+  },
+  "commit_sha": null,
+  "rollback_method": "只新增文件；删除 docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json 与 scripts/make_release_manifest.py 即可（备份副本在 data/runtime/backups/）",
+  "remaining_risks": "① `worktree_dirty=true` 表示清单是在含他组未提交改动的工作区生成的（本轮多组并行），正式发布应在提交后重跑一次使 commit_sha 即交付内容；② 历史指标只做引用不重算（原始运行记录不具备复算条件），已在字段里说明。",
+  "resolution_status": "FIXED"
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "msr_blog_feed",
+  "kind": "rss",
+  "url": "https://www.microsoft.com/en-us/research/feed/",
+  "org": "Microsoft Research",
+  "fetched": true,
+  "requests_used": 2,
+  "bytes": 389306,
+  "sha256": "867ddc55228968c95912c3fbbcf5890fbc559cb8a5fe28417cbe49cf00a3026c",
+  "frozen_at": "2026-11-30T03:18:56.409177+00:00",
+  "expect": {
+    "min_entries": 8,
+    "observed_entries": 10,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": true,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 1.0,
+    "min_paragraphs_longest": 77,
+    "tail_anchor": "The post Can AI help build a healthier future? appeared firs",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://www.microsoft.com/en-us/research/podcast/can-ai-help-build-a-healthier-future/",
+      "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+      "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/"
+    ]
+  }
+}

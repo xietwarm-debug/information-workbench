@@ -1,0 +1,550 @@
+{
+  "schema_version": "round2_corrections_v1",
+  "generated_date": "2026-11-29",
+  "target_previous_registry": "02_SOURCE_REGISTRY.json (Round 1, 251 records)",
+  "policy": "不静默修改第一轮文件；所有修订建议均需由工程代理或维护者审核实测后通过迁移脚本应用。",
+  "summary": {
+    "total_correction_items": 25,
+    "thematic_group_conflicts": 18,
+    "affected_records_in_group_conflicts": 51,
+    "url_granularity_or_stability_defects": 7
+  },
+  "corrections": [
+    {
+      "correction_id": "corr_r1_grp_grp_aviation_safety",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_faa_drs_ads",
+        "src_eu_easa_ads"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_aviation_safety",
+      "distinct_organizations_found": [
+        "org_eu",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_faa_drs_ads": "grp_us_faa",
+        "src_eu_easa_ads": "grp_eu_easa"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_eu, org_us_gov）按共同主题合并至同一 source_group_id='grp_aviation_safety'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_clinical_trials",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_clinicaltrials_api_v2",
+        "src_eu_ctis_api",
+        "src_global_who_ictrp",
+        "src_cn_chictr",
+        "src_in_ctri"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_clinical_trials",
+      "distinct_organizations_found": [
+        "org_cn_chictr",
+        "org_eu",
+        "org_in_gov",
+        "org_un",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_clinicaltrials_api_v2": "grp_us_nlm_nih",
+        "src_eu_ctis_api": "grp_eu_ema",
+        "src_global_who_ictrp": "grp_global_who",
+        "src_cn_chictr": "grp_cn_chictr",
+        "src_in_ctri": "grp_in_icmr_nims"
+      },
+      "rationale": "第一轮将 5 个彼此独立的组织（org_cn_chictr, org_eu, org_in_gov, org_un, org_us_gov）按共同主题合并至同一 source_group_id='grp_clinical_trials'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_consumer_recalls",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_cpsc_recalls_api",
+        "src_eu_safety_gate_rapex",
+        "src_cn_samr_dprc_recalls"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_consumer_recalls",
+      "distinct_organizations_found": [
+        "org_cn_gov",
+        "org_eu",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_cpsc_recalls_api": "grp_us_cpsc",
+        "src_eu_safety_gate_rapex": "grp_eu_dg_just",
+        "src_cn_samr_dprc_recalls": "grp_cn_samr_dprc"
+      },
+      "rationale": "第一轮将 3 个彼此独立的组织（org_cn_gov, org_eu, org_us_gov）按共同主题合并至同一 source_group_id='grp_consumer_recalls'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_digital_libraries",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_loc_json_api",
+        "src_eu_europeana_api",
+        "src_jp_ndl_search_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_digital_libraries",
+      "distinct_organizations_found": [
+        "org_europeana",
+        "org_jp_gov",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_loc_json_api": "grp_us_loc",
+        "src_eu_europeana_api": "grp_eu_europeana",
+        "src_jp_ndl_search_api": "grp_jp_ndl"
+      },
+      "rationale": "第一轮将 3 个彼此独立的组织（org_europeana, org_jp_gov, org_us_gov）按共同主题合并至同一 source_group_id='grp_digital_libraries'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_food_safety",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_eu_rasff_window",
+        "src_us_openfda_food_enforcement",
+        "src_eu_efsa_openfoodtox"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_food_safety",
+      "distinct_organizations_found": [
+        "org_eu",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_eu_rasff_window": "grp_eu_dg_sante",
+        "src_us_openfda_food_enforcement": "grp_us_fda",
+        "src_eu_efsa_openfoodtox": "grp_eu_efsa"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_eu, org_us_gov）按共同主题合并至同一 source_group_id='grp_food_safety'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_global_cve",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_nist_nvd_api",
+        "src_global_mitre_cvelistv5",
+        "src_eu_enisa_euvd"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_global_cve",
+      "distinct_organizations_found": [
+        "org_eu",
+        "org_mitre",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_nist_nvd_api": "grp_us_nist",
+        "src_global_mitre_cvelistv5": "grp_us_mitre",
+        "src_eu_enisa_euvd": "grp_eu_enisa"
+      },
+      "rationale": "第一轮将 3 个彼此独立的组织（org_eu, org_mitre, org_us_gov）按共同主题合并至同一 source_group_id='grp_global_cve'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_global_epidemiology",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_global_who_don",
+        "src_global_who_gho_odata",
+        "src_af_africacdc_briefs"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_global_epidemiology",
+      "distinct_organizations_found": [
+        "org_african_union",
+        "org_un"
+      ],
+      "recommended_value": {
+        "src_global_who_don": "grp_global_who",
+        "src_global_who_gho_odata": "grp_global_who",
+        "src_af_africacdc_briefs": "grp_af_africacdc"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_african_union, org_un）按共同主题合并至同一 source_group_id='grp_global_epidemiology'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_global_patents",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_eu_epo_ops_api",
+        "src_global_wipo_patentscope"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_global_patents",
+      "distinct_organizations_found": [
+        "org_epo",
+        "org_un"
+      ],
+      "recommended_value": {
+        "src_eu_epo_ops_api": "grp_int_epo",
+        "src_global_wipo_patentscope": "grp_global_wipo"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_epo, org_un）按共同主题合并至同一 source_group_id='grp_global_patents'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_internet_telemetry",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_global_ripestat_api",
+        "src_au_apnic_labs"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_internet_telemetry",
+      "distinct_organizations_found": [
+        "org_apnic",
+        "org_ripe_ncc"
+      ],
+      "recommended_value": {
+        "src_global_ripestat_api": "grp_nl_ripe_ncc",
+        "src_au_apnic_labs": "grp_au_apnic"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_apnic, org_ripe_ncc）按共同主题合并至同一 source_group_id='grp_internet_telemetry'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_national_archives",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_nara_catalog_api_v2",
+        "src_uk_tna_discovery_api",
+        "src_jp_jacar_archives"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_national_archives",
+      "distinct_organizations_found": [
+        "org_jp_gov",
+        "org_uk_gov",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_nara_catalog_api_v2": "grp_us_nara",
+        "src_uk_tna_discovery_api": "grp_uk_tna",
+        "src_jp_jacar_archives": "grp_jp_naj_jacar"
+      },
+      "rationale": "第一轮将 3 个彼此独立的组织（org_jp_gov, org_uk_gov, org_us_gov）按共同主题合并至同一 source_group_id='grp_national_archives'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_occupation_taxonomies",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_onet_api_v2",
+        "src_eu_esco_api",
+        "src_cn_mohrss_occupations"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_occupation_taxonomies",
+      "distinct_organizations_found": [
+        "org_cn_gov",
+        "org_eu",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_onet_api_v2": "grp_us_dol_onet",
+        "src_eu_esco_api": "grp_eu_dg_empl",
+        "src_cn_mohrss_occupations": "grp_cn_mohrss"
+      },
+      "rationale": "第一轮将 3 个彼此独立的组织（org_cn_gov, org_eu, org_us_gov）按共同主题合并至同一 source_group_id='grp_occupation_taxonomies'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_open_bibliometrics",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_global_openalex_api",
+        "src_global_crossref_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_open_bibliometrics",
+      "distinct_organizations_found": [
+        "org_crossref",
+        "org_ourresearch"
+      ],
+      "recommended_value": {
+        "src_global_openalex_api": "grp_us_ourresearch",
+        "src_global_crossref_api": "grp_global_crossref"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_crossref, org_ourresearch）按共同主题合并至同一 source_group_id='grp_open_bibliometrics'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_open_museums",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_smithsonian_openaccess_api",
+        "src_us_metmuseum_api",
+        "src_nl_rijksmuseum_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_open_museums",
+      "distinct_organizations_found": [
+        "org_metmuseum",
+        "org_rijksmuseum",
+        "org_smithsonian"
+      ],
+      "recommended_value": {
+        "src_us_smithsonian_openaccess_api": "grp_us_smithsonian",
+        "src_us_metmuseum_api": "grp_us_metmuseum",
+        "src_nl_rijksmuseum_api": "grp_nl_rijksmuseum"
+      },
+      "rationale": "第一轮将 3 个彼此独立的组织（org_metmuseum, org_rijksmuseum, org_smithsonian）按共同主题合并至同一 source_group_id='grp_open_museums'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_open_science_repos",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_global_zenodo_api",
+        "src_global_osf_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_open_science_repos",
+      "distinct_organizations_found": [
+        "org_cern",
+        "org_cos"
+      ],
+      "recommended_value": {
+        "src_global_zenodo_api": "grp_ch_cern_zenodo",
+        "src_global_osf_api": "grp_us_cos"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_cern, org_cos）按共同主题合并至同一 source_group_id='grp_open_science_repos'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_oss_vuln",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_global_osv_api",
+        "src_global_ghsa_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_oss_vuln",
+      "distinct_organizations_found": [
+        "org_alphabet",
+        "org_microsoft"
+      ],
+      "recommended_value": {
+        "src_global_osv_api": "grp_us_google_oss_sec",
+        "src_global_ghsa_api": "grp_us_github"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_alphabet, org_microsoft）按共同主题合并至同一 source_group_id='grp_oss_vuln'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_protein_bioinfo",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_global_uniprot_rest_api",
+        "src_us_rcsb_pdb_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_protein_bioinfo",
+      "distinct_organizations_found": [
+        "org_uniprot_consortium",
+        "org_wwpdb"
+      ],
+      "recommended_value": {
+        "src_global_uniprot_rest_api": "grp_global_uniprot",
+        "src_us_rcsb_pdb_api": "grp_us_rcsb_pdb"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_uniprot_consortium, org_wwpdb）按共同主题合并至同一 source_group_id='grp_protein_bioinfo'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_research_funding",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_nsf_awards_api",
+        "src_us_nih_reporter_api",
+        "src_eu_cordis_opendata",
+        "src_uk_ukri_gtr_api",
+        "src_cn_nsfc_kd",
+        "src_jp_jsps_kaken_api"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_research_funding",
+      "distinct_organizations_found": [
+        "org_cn_gov",
+        "org_eu",
+        "org_jp_jsps",
+        "org_uk_gov",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_nsf_awards_api": "grp_us_nsf",
+        "src_us_nih_reporter_api": "grp_us_nih",
+        "src_eu_cordis_opendata": "grp_eu_op_cordis",
+        "src_uk_ukri_gtr_api": "grp_uk_ukri",
+        "src_cn_nsfc_kd": "grp_cn_nsfc",
+        "src_jp_jsps_kaken_api": "grp_jp_nii_jsps"
+      },
+      "rationale": "第一轮将 5 个彼此独立的组织（org_cn_gov, org_eu, org_jp_jsps, org_uk_gov, org_us_gov）按共同主题合并至同一 source_group_id='grp_research_funding'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_grp_grp_us_courts",
+      "issue_type": "THEMATIC_SOURCE_GROUP_CONFLATION",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_us_courtlistener_api",
+        "src_us_scotus_opinions"
+      ],
+      "affected_field": "source_group_id",
+      "current_value": "grp_us_courts",
+      "distinct_organizations_found": [
+        "org_freelawproject",
+        "org_us_gov"
+      ],
+      "recommended_value": {
+        "src_us_courtlistener_api": "grp_us_freelaw",
+        "src_us_scotus_opinions": "grp_us_scotus"
+      },
+      "rationale": "第一轮将 2 个彼此独立的组织（org_freelawproject, org_us_gov）按共同主题合并至同一 source_group_id='grp_us_courts'。依据第二轮独立性治理规范，同主题/同行业不构成同源关系，否则会导致跨源交叉验证误判为单源回音壁。建议按实际组织/发布主体拆分为独立分组。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理与注册中心维护者确认组织归属关系后批量迁移"
+    },
+    {
+      "correction_id": "corr_r1_url_src_us_openai_safety",
+      "issue_type": "SINGLE_ARTICLE_URL_INSTEAD_OF_CHANNEL",
+      "severity": "MEDIUM",
+      "affected_source_ids": [
+        "src_us_openai_safety"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://openai.com/safety-alignment/beyond-gmean-squared/",
+      "recommended_value": "https://openai.com/safety/",
+      "rationale": "当前 publication_url 指向单篇文章（beyond-gmean-squared），而非 OpenAI Safety 栏目页；建议改为频道级入口并复核更新列表。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    },
+    {
+      "correction_id": "corr_r1_url_src_cn_caict_whitepapers",
+      "issue_type": "SINGLE_PDF_URL_INSTEAD_OF_CHANNEL",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_cn_caict_whitepapers"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://www.caict.ac.cn/kxyj/qwfb/bps/202107/P020210709319866413974.pdf",
+      "recommended_value": "https://www.caict.ac.cn/kxyj/qwfb/bps/",
+      "rationale": "当前 publication_url 指向 2021 年单篇 PDF 文件，无法发现后续新发布的白皮书；建议修正为白皮书目录页。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    },
+    {
+      "correction_id": "corr_r1_url_src_cn_gov_policy_lib",
+      "issue_type": "SINGLE_ARTICLE_URL_INSTEAD_OF_CHANNEL",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_cn_gov_policy_lib"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://www.gov.cn/zhengce/zhengceku/2019-06/28/content_5404170.htm",
+      "recommended_value": "https://www.gov.cn/zhengce/zhengceku/",
+      "rationale": "当前 publication_url 指向 2019 年单条政策文件页面，而非国务院政策文件库总检索/列表入口；建议修正为政策库目录入口。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    },
+    {
+      "correction_id": "corr_r1_url_src_cn_samr_antitrust",
+      "issue_type": "DYNAMIC_SESSION_ID_IN_URL",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_cn_samr_antitrust"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://jyzjz.samr.gov.cn/publicityIndex?sessionid=-731219726",
+      "recommended_value": "https://www.samr.gov.cn/fldys/tzgg/ftj/",
+      "rationale": "当前 URL 包含动态 sessionid=-731219726 参数，会话过期后必然失效；建议剔除 sessionid 参数并由开发代理实测反垄断公告目录页。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    },
+    {
+      "correction_id": "corr_r1_url_src_eu_edpb_decisions",
+      "issue_type": "SINGLE_NEWS_ITEM_URL_INSTEAD_OF_CHANNEL",
+      "severity": "MEDIUM",
+      "affected_source_ids": [
+        "src_eu_edpb_decisions"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://www.edpb.europa.eu/news/interplay-between-the-dsa-and-the-gdpr-edpb-adopts-guidelines_en",
+      "recommended_value": "https://www.edpb.europa.eu/our-work-tools/consistency-findings/register-for-decisions_en",
+      "rationale": "当前 publication_url 指向单条新闻页面，建议核对并修正为 EDPB 决定登记册（Register for Decisions）目录页。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    },
+    {
+      "correction_id": "corr_r1_url_src_eu_safety_gate_rapex",
+      "issue_type": "SINGLE_REPORT_DETAIL_URL",
+      "severity": "MEDIUM",
+      "affected_source_ids": [
+        "src_eu_safety_gate_rapex"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/detail/10000163?lang=en",
+      "recommended_value": "https://ec.europa.eu/safety-gate-alerts/screen/webReport",
+      "rationale": "当前 publication_url 指向单条通报详情（10000163），建议修正为 Safety Gate 周报总览页及官方 XML/CSV 导出接口。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    },
+    {
+      "correction_id": "corr_r1_url_src_cn_mara_price200",
+      "issue_type": "SINGLE_DATE_ARTICLE_URL",
+      "severity": "HIGH",
+      "affected_source_ids": [
+        "src_cn_mara_price200"
+      ],
+      "affected_field": "publication_url",
+      "current_value": "https://scs.moa.gov.cn/jcyj/202611/t20261120_6489637.htm",
+      "recommended_value": "https://www.moa.gov.cn/xw/zxfb/",
+      "rationale": "当前 publication_url 指向单日文章（t20261120_6489637.htm），次日即无法自动发现新期价格指数；建议修正为农业农村部最新发布栏目或批发价格专题入口。",
+      "auto_apply_safe": false,
+      "verification_required": "开发代理在具备外网环境时执行 HTTP GET 实测确认目录页可达与可解析性"
+    }
+  ]
+}

@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/openvinotoolkit/openvino/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/openvinotoolkit/openvino/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/openvinotoolkit/openvino/releases.atom"/>
+  <title>Release notes from openvino</title>
+  <updated>2026-09-23T14:20:47Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.4.1</id>
+    <updated>2026-10-01T13:45:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.1"/>
+    <title>2026.4.1</title>
+    <content type="html">&lt;h2&gt;Summary of major features and improvements&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Improved &lt;code&gt;GroupQueryAttention&lt;/code&gt; support for large language models served through the ONNX frontend:
+&lt;ul&gt;
+&lt;li&gt;Added causal-attention and partial rotary-embedding support to &lt;code&gt;GroupQueryAttention&lt;/code&gt;, broadening coverage of modern LLMs.&lt;/li&gt;
+&lt;li&gt;Extended &lt;code&gt;MatMulNBits&lt;/code&gt; with &lt;code&gt;bfloat16&lt;/code&gt; support and reordered weight/scale/zero-point layouts for correct decoding of more quantized models.&lt;/li&gt;
+&lt;li&gt;Fixed correctness issues in the sliding-window KV-cache path that could produce wrong results:
+&lt;ul&gt;
+&lt;li&gt;an out-of-bounds &lt;code&gt;ScatterUpdate&lt;/code&gt; index that could cause memory corruption or a driver crash on GPUs,&lt;/li&gt;
+&lt;li&gt;incorrect &lt;code&gt;Gather&lt;/code&gt; shape inference for &lt;code&gt;f8e4m3&lt;/code&gt; and other low-precision data types (&lt;code&gt;f8e4m3&lt;/code&gt; &lt;code&gt;Gather&lt;/code&gt; is now enabled for the windowed KV-cache).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Fixed issues:
+&lt;ul&gt;
+&lt;li&gt;GPU:
+&lt;ul&gt;
+&lt;li&gt;Fixed wrong or corrupted results when using remote (zero-copy) output tensors with a transpose at the model output under dynamic shapes.&lt;/li&gt;
+&lt;li&gt;Fixed GRU sequence (RNN) models producing incorrect results with dynamic shapes, and corrected blocked-format reorder offsets.&lt;/li&gt;
+&lt;li&gt;Fixed recursive layout/format propagation through Reshape nodes during GPU graph compilation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;NPU:
+&lt;ul&gt;
+&lt;li&gt;ID 233822: Fixed unexpected application crashes on Intel® Core™ Ultra Series 3 processors on Windows that could occur with certain Intel® NPU PV drivers (32.0.100.4300, 32.0.100.4509, and 32.0.100.4512). It is recommended to migrate to OV 2026.4.1 in case the issue is observed with OV releases 2026.2, 2026.3, or 2026.4.&lt;/li&gt;
+&lt;li&gt;Hardened compiled-blob import against malformed or forged blobs: fixed a possible integer overflow in metadata parsing, bounded recursion in the compatibility-string parser, and rejected forged blobs on import.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;CPU:
+&lt;ul&gt;
+&lt;li&gt;The &lt;code&gt;OV_CPU_MAX_ISA&lt;/code&gt; instruction-set cap now works in release builds (previously debug-only) and is modeled as a feature bitmask.&lt;/li&gt;
+&lt;li&gt;Aligned JIT kernel selection with the &lt;code&gt;OV_CPU_MAX_ISA&lt;/code&gt; cap so operators produce correct results when the ISA is capped.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Core / Frontends:
+&lt;ul&gt;
+&lt;li&gt;Hardened operators against malformed inputs: added index validation to &lt;code&gt;ScatterElementsUpdate&lt;/code&gt;, divide-by-zero and overflow guards to &lt;code&gt;Col2Im&lt;/code&gt; shape inference, and axes validation preventing a potential out-of-bounds write in the ONNX &lt;code&gt;Pad&lt;/code&gt; operator.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can find the OpenVINO™ toolkit 2026.4.1 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4.1/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.4.1/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.4.1&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Release documentation is available here: &lt;a href=&quot;https://docs.openvino.ai/2026&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Release Notes are available here: &lt;a href=&quot;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;*Other names and brands may be claimed as the property of others.&lt;/p&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.4.0</id>
+    <updated>2026-09-18T08:02:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.0"/>
+    <title>2026.4.0</title>
+    <content type="html">&lt;h3&gt;Summary of major features and improvements  &lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;h4&gt;More GenAI coverage and framework integrations to minimize code changes&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;New models supported:
+&lt;ul&gt;
+&lt;li&gt;On CPU: Gemma-3n&lt;/li&gt;
+&lt;li&gt;On CPU, GPU: Kokoro-82M, Qwen3-VL-4B with EAGLE-3, Qwen3-ASR, Muse Glimmer 30B, Qwen3.8 27B, Gemma 4 12B, Hy-MT2-1.8B, DeepSeek OCR-2, and Granite 4.0 H Micro&lt;/li&gt;
+&lt;li&gt;On NPUs: FLUX.2-Klein 4B and Kokoro-82M&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Additional CPU and GPU-enabled models available as early releases: Qwen-Image, Z-Image-Turbo, Granite 4.0 H Tiny, Fun-ASR-Nano, LFM2.5-8B-A1B, MiniCPM5-2B, RF-DETR, BGE Reranker-V2-M3, and BGE M3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;Broader LLM model support and more model compression techniques&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenVINO™ GenAI adds Multi-Token Prediction (MTP) speculative decoding for Gemma 4, Qwen3.5, and Qwen3.6 on CPUs and GPUs, enabling higher throughput and lower latency without sacrificing accuracy.&lt;/li&gt;
+&lt;li&gt;Preview: OpenVINO™ GenAI introduces DFlash acceleration for Qwen models on GPUs, and visual-token support to reduce latency and speed up GenAI pipelines on Intel® Core™ Ultra Series 3 processors.&lt;/li&gt;
+&lt;li&gt;With Tree Drafting (Top-K) for EAGLE-3 now supported in OpenVINO™ GenAI, developers can unlock higher throughput on VLM pipelines compared to Chain Drafting (Top-1).&lt;/li&gt;
+&lt;li&gt;Xe3 integrated graphics optimizations in OpenVINO™ GenAI improve AI inference performance for Gemma 4 models processing long-context inputs on Intel® Core™ Ultra Series 3 processors.&lt;/li&gt;
+&lt;li&gt;OpenVINO extends Instrumentation and Tracing Technology (ITT) profiling support to the NPU, enabling developers to use Intel® VTune™ Profiler to analyze CPU, GPU, and NPU execution through one consistent toolchain.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;More portability and performance to run AI at the edge, in the cloud, or locally.&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenVINO™ GenAI introduces support for ASRPipeline in Node.js, enabling JavaScript developers to run automatic speech recognition (such as Whisper and Qwen3-ASR) with streaming and performance metrics using a pipeline API similar to C++ and Python.&lt;/li&gt;
+&lt;li&gt;Preview: Bounded dynamic-shape support on NPUs now extends to vision workloads such as image super-resolution. This capability has been validated with the ESPCN model.&lt;/li&gt;
+&lt;li&gt;Preview: OpenVINO™ Model Server now includes preview support for idle model management, which unloads models when they are not in use to reduce memory usage.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ Model Server adds support for new agentic models such as Muse Glimmer 30B and Qwen3.8 27B.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Support Change and Deprecation Notices&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Discontinued in 2026.0:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.runtime&lt;/code&gt; namespace has been removed. Please use the &lt;code&gt;openvino&lt;/code&gt; namespace directly.&lt;/li&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.Type.undefined&lt;/code&gt; has been removed. Please use &lt;code&gt;openvino.Type.dynamic&lt;/code&gt; instead.&lt;/li&gt;
+&lt;li&gt;Support for Debian 10 has been discontinued due to the end of its standard support.&lt;/li&gt;
+&lt;li&gt;The PostponedConstant constructor signature has been updated for improved usability:
+&lt;ul&gt;
+&lt;li&gt;Old (removed): Callable[[Tensor], None]&lt;/li&gt;
+&lt;li&gt;New: Callable[[], Tensor]&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO™ GenAI predefined generation configs were removed.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI support for whisper stateless decoder model has been removed. Please use a stateful model.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI StreamerBase &lt;code&gt;put&lt;/code&gt; method, &lt;code&gt;bool&lt;/code&gt; return type for callbacks, and &lt;code&gt;ChunkStreamer&lt;/code&gt; class has been removed.&lt;/li&gt;
+&lt;li&gt;NNCF &lt;code&gt;create_compressed_model()&lt;/code&gt; method is now deprecated and removed in 2026. Please use &lt;code&gt;nncf.prune()&lt;/code&gt; method for unstructured pruning and &lt;code&gt;nncf.quantize()&lt;/code&gt; for INT8 quantization.&lt;/li&gt;
+&lt;li&gt;NNCF optimization methods for TensorFlow models and TensorFlow backend in NNCF are deprecated and removed in 2026. It is recommended to use PyTorch analogous models for training-aware optimization methods and OpenVINO™ IR, PyTorch, and ONNX models for post-training optimization methods from NNCF.&lt;/li&gt;
+&lt;li&gt;The following experimental NNCF methods are deprecated and removed: NAS, Structural Pruning, AutoML, Knowledge Distillation, Mixed-Precision Quantization, Movement Sparsity.&lt;/li&gt;
+&lt;li&gt;CPU plugin now requires support for the AVX2 instruction set as a minimum system requirement. The SSE instruction set will no longer be supported.&lt;/li&gt;
+&lt;li&gt;Dropped support for the TensorFlow Serving (TFS) API in OpenVINO Model Server 2026.3. KServe API is recommended for classic model deployments.&lt;/li&gt;
+&lt;li&gt;Support for Stateful Models was removed in OpenVINO Model Server 2026.3. These capabilities were originally introduced for Kaldi audio models which are no longer applicable. Current audio model support relies on the OpenAI API and pipelines implemented with the OpenVINO™ GenAI library.&lt;/li&gt;
+&lt;li&gt;Support for Python 3.10 will be discontinued in OpenVINO 2026.5, due to its end-of-life (EOL) status.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Deprecated and to be removed in the future:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;auto shape&lt;/code&gt; and &lt;code&gt;auto batch size&lt;/code&gt; (reshaping a model in runtime) will be removed in the future. OpenVINO’s dynamic shape models are recommended instead.&lt;/li&gt;
+&lt;li&gt;Starting with 2026.0 release major internal refactoring of the graph iteration mechanism has been implemented for improved performance and maintainability. The legacy path can be enabled by setting the ONNX_ITERATOR=0 environment variable. This legacy path is deprecated and will be removed in future releases.&lt;/li&gt;
+&lt;li&gt;Modifying runtime information (&lt;code&gt;RTMap&lt;/code&gt;) through read-only &lt;code&gt;ConstOutput&lt;/code&gt; objects in the Python API is deprecated and will be removed in a 2027.0 release. Users should use non-const outputs when updating runtime metadata; attempts to modify &lt;code&gt;RTMap&lt;/code&gt; through &lt;code&gt;ConstOutput&lt;/code&gt; now emit a deprecation warning to ease migration.&lt;/li&gt;
+&lt;li&gt;OpenVINO Model Server:
+&lt;ul&gt;
+&lt;li&gt;The dedicated OpenVINO operator for Kubernetes and OpenShift is now deprecated in favor of the recommended KServe operator. The OpenVINO operator will remain functional in upcoming OpenVINO™ Model Server releases but will no longer be actively developed. Since KServe provides broader capabilities, no loss of functionality is expected. On the contrary, more functionalities will be accessible and migration between other serving solutions and OpenVINO Model Server will be much easier.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_dag.html&quot; rel=&quot;nofollow&quot;&gt;Directed Acyclic Graph Scheduler&lt;/a&gt; will be deprecated in favor of pipelines managed by MediaPipe scheduler and will be removed in 2026.3. That approach gives more flexibility, includes wider range of calculators and has support for using processing accelerators.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;start_chat()&lt;/code&gt; / &lt;code&gt;finish_chat()&lt;/code&gt; APIs are deprecated and will be removed in a future major release. Pass a ChatHistory object directly to &lt;code&gt;generate()&lt;/code&gt; instead.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Acknowledgements&lt;/p&gt;
+&lt;p&gt;Thanks for contributions from the OpenVINO developer community:&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ainergiz/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ainergiz&quot;&gt;@ainergiz&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Akihiro-Tabuchi/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Akihiro-Tabuchi&quot;&gt;@Akihiro-Tabuchi&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/aobolensk/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/aobolensk&quot;&gt;@aobolensk&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ash1shb1sht/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ash1shb1sht&quot;&gt;@ash1shb1sht&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/da3dsoul/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/da3dsoul&quot;&gt;@da3dsoul&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/deepak0x/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/deepak0x&quot;&gt;@deepak0x&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/goyaladitya05/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/goyaladitya05&quot;&gt;@goyaladitya05&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/hrushitfujitsu/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/hrushitfujitsu&quot;&gt;@hrushitfujitsu&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/jatinwadhwa921/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/jatinwadhwa921&quot;&gt;@jatinwadhwa921&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Lagmator22/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Lagmator22&quot;&gt;@Lagmator22&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/lxcxjxhx/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/lxcxjxhx&quot;&gt;@lxcxjxhx&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/mostafafaheem/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/mostafafaheem&quot;&gt;@mostafafaheem&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/NaiveTomcat/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/NaiveTomcat&quot;&gt;@NaiveTomcat&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/nuclearcat/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/nuclearcat&quot;&gt;@nuclearcat&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/odili/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/odili&quot;&gt;@odili&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Passavee-Losripat/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Passavee-Losripat&quot;&gt;@Passavee-Losripat&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/samwebster/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/samwebster&quot;&gt;@samwebster&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/vtanisha/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/vtanisha&quot;&gt;@vtanisha&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;You can find OpenVINO™ toolkit 2026.4 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.4/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.4.0/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.4.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Release documentation is available here: &lt;a href=&quot;https://docs.openvino.ai/2026&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026&lt;/a&gt;&lt;br&gt;
+Release Notes are available here: &lt;a href=&quot;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.3.1</id>
+    <updated>2026-08-26T12:42:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.3.1"/>
+    <title>2026.3.1</title>
+    <content type="html">&lt;h3&gt;Summary of major features and improvements  &lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Functionally enabled Muse-Glimmer-30B model:
+&lt;ul&gt;
+&lt;li&gt;Model card and IR available: &lt;a href=&quot;https://huggingface.co/OpenVINO/Muse-Glimmer-30B-int4-ov&quot; rel=&quot;nofollow&quot;&gt;OpenVINO/Muse-Glimmer-30B-int4-ov · Hugging Face&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Notebooks to try:
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://openvinotoolkit.github.io/openvino_notebooks/?search=Muse-Glimmer-30B&quot; rel=&quot;nofollow&quot;&gt;Muse Glimmer-30B multimodal reasoning with OpenVINO™&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://openvinotoolkit.github.io/openvino_notebooks/?search=Muse-Glimmer-30B&quot; rel=&quot;nofollow&quot;&gt;Create VLM-powered Chatbot using OpenVINO Generate API&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Blogs:
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://medium.com/openvino-toolkit/running-metas-muse-glimmer-30b-locally-with-openvino-genai-756753644b02&quot; rel=&quot;nofollow&quot;&gt;Running Meta’s Muse Glimmer 30B Locally with OpenVINO™ GenAI&lt;/a&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.intel.com/content/www/us/en/developer/articles/community/day-0-local-agentic-ai-with-metas-muse-glimmer.html&quot; rel=&quot;nofollow&quot;&gt;Day 0 Support for Muse Glimmer from Meta on Intel Platforms&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Functionally enabled Qwen3.8-27B model:
+&lt;ul&gt;
+&lt;li&gt;Model card and IR available: &lt;a href=&quot;https://huggingface.co/OpenVINO/Qwen3.8-27B-int4-ov/tree/2026.3.1&quot; rel=&quot;nofollow&quot;&gt;OpenVINO/Qwen3.8-27B-int4-ov · Hugging Face&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Notebook to try: &lt;a href=&quot;https://openvinotoolkit.github.io/openvino_notebooks/?search=Qwen3.8-27B&quot; rel=&quot;nofollow&quot;&gt;Create VLM-powered Chatbot using OpenVINO Generate API&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Blog: &lt;a href=&quot;https://medium.com/openvino-toolkit/day-0-support-for-qwen3-8-27b-run-the-new-model-on-intel-agentic-pcs-with-openvino-from-day-one-19ca7a7790e4&quot; rel=&quot;nofollow&quot;&gt;Day 0 Support for Qwen3.8–27B: Run the New Model on Intel Agentic PCs with OpenVINO™ from Day One&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Fixed issues:
+&lt;ul&gt;
+&lt;li&gt;Property ENABLE_CPU_PINNING supported now on dual-socket Intel® Xeon® 6+ processors (formerly codenamed Clearwater Forest) Windows Servers.&lt;/li&gt;
+&lt;li&gt;Chat template was updated for Gemma 4 models. Now it can be parced by the Minja templating engine.&lt;/li&gt;
+&lt;li&gt;Fixed accuracy issue for the Gemma 4 26B A4B model when the input prompt is long.&lt;/li&gt;
+&lt;li&gt;Fixed accuracy issue for the Gemma 4 31B model when an image is included in the input.&lt;/li&gt;
+&lt;li&gt;Fixed accuracy issue for lfm2-1.2b, lfm2.5-1.2b-instruct models for NPU device target.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can find OpenVINO™ toolkit 2026.3.1 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.3.1/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.3.1/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.3.1&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Release documentation is available here: &lt;a href=&quot;https://docs.openvino.ai/2026&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026&lt;/a&gt;&lt;br&gt;
+Release Notes are available here: &lt;a href=&quot;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.3.0</id>
+    <updated>2026-08-11T09:02:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.3.0"/>
+    <title>2026.3.0</title>
+    <content type="html">&lt;h3&gt;Summary of major features and improvements  &lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;h4&gt;More GenAI coverage and framework integrations to minimize code changes&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;New models supported:
+&lt;ul&gt;
+&lt;li&gt;On CPU, GPU, and NPU: SmolLM3-3B, LFM2-1.2B, LFM2.5-1.2B&lt;/li&gt;
+&lt;li&gt;On CPU and GPU: Harrier OSS-v1-0.6B, Qwen3-8B with EAGLE-3, MiniCPM5-1B, FLUX.2-klein-4B&lt;/li&gt;
+&lt;li&gt;Extended to GPU and NPU: YOLO26&lt;/li&gt;
+&lt;li&gt;Additional models available as early releases on CPU and GPU: Qwen3-ASR, Qwen3-Omni, Gemma-3n, Qwen3-VL-Embedding-8B, Kokoro-82M&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Support for Hugging Face Transformers v5.5, ensuring compatibility with the latest model architectures on Hugging Face&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;Broader LLM model support and more model compression techniques&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenVINO™ GenAI extends the EAGLE-3 speculative decoding pipeline to LLMs and VLMs, enhancing existing continuous batching and adding Top-K sampling to deliver additional token-generation speedups on CPUs, GPUs, and NPUs.&lt;/li&gt;
+&lt;li&gt;Lazy weight loading is enabled for IR and ONNX models to automatically select an optimal loading and compilation path, minimizing peak memory usage during model initialization.&lt;/li&gt;
+&lt;li&gt;Neural Network Compression Framework (NNCF) now supports FP8 quantization for ONNX models, helping developers realize FP8 performance, accuracy, and memory gains while expanding low-precision inference options for production deployments.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI now supports three additional pipelines: Omni for multimodal workloads, ASR for speech recognition, and Embedding for multimodal embedding generation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;More portability and performance to run AI at the edge, in the cloud, or locally.&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Introducing support for Intel® Xeon® 6+ processors (formerly codenamed Clearwater Forest)&lt;/li&gt;
+&lt;li&gt;MoE offloading to disk enabled, allowing 30B MoE models like Qwen3-30B-A3B to run even on devices with 16 GB of memory while maintaining acceptable tokens-per-second (TPS) generation rates.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ Model Server simplifies model deployment and unifies REST API endpoints, reducing command complexity while providing standard v1/chat/completions support for easier integration with other serving frameworks.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ Model Server further improves stability, performance, and accuracy for LLMs such as Qwen3.5/3.6 with linear attention and extends tool-parser support to MiniCPM5-1B and LFM2.5, improving accuracy and reliability.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Support Change and Deprecation Notices&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Discontinued in 2026.0:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.runtime&lt;/code&gt; namespace has been removed. Please use the &lt;code&gt;openvino&lt;/code&gt; namespace directly.&lt;/li&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.Type.undefined&lt;/code&gt; has been removed. Please use &lt;code&gt;openvino.Type.dynamic&lt;/code&gt; instead.&lt;/li&gt;
+&lt;li&gt;Support for Debian 10 has been discontinued due to the end of its standard support.&lt;/li&gt;
+&lt;li&gt;The PostponedConstant constructor signature has been updated for improved usability:
+&lt;ul&gt;
+&lt;li&gt;Old (removed): Callable[[Tensor], None]&lt;/li&gt;
+&lt;li&gt;New: Callable[[], Tensor]&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO™ GenAI predefined generation configs were removed.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI support for whisper stateless decoder model has been removed. Please use a stateful model.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI StreamerBase &lt;code&gt;put&lt;/code&gt; method, &lt;code&gt;bool&lt;/code&gt; return type for callbacks, and &lt;code&gt;ChunkStreamer&lt;/code&gt; class has been removed.&lt;/li&gt;
+&lt;li&gt;NNCF &lt;code&gt;create_compressed_model()&lt;/code&gt; method is now deprecated and removed in 2026. Please use &lt;code&gt;nncf.prune()&lt;/code&gt; method for unstructured pruning and &lt;code&gt;nncf.quantize()&lt;/code&gt; for INT8 quantization.&lt;/li&gt;
+&lt;li&gt;NNCF optimization methods for TensorFlow models and TensorFlow backend in NNCF are deprecated and removed in 2026. It is recommended to use PyTorch analogous models for training-aware optimization methods and OpenVINO™ IR, PyTorch, and ONNX models for post-training optimization methods from NNCF.&lt;/li&gt;
+&lt;li&gt;The following experimental NNCF methods are deprecated and removed: NAS, Structural Pruning, AutoML, Knowledge Distillation, Mixed-Precision Quantization, Movement Sparsity.&lt;/li&gt;
+&lt;li&gt;CPU plugin now requires support for the AVX2 instruction set as a minimum system requirement. The SSE instruction set will no longer be supported.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ migrated builds based on RHEL 8 to RHEL 9.&lt;/li&gt;
+&lt;li&gt;Dropped support for the TensorFlow Serving (TFS) API in OpenVINO Model Server 2026.3. KServe API is recommended for classic model deployments.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Deprecated and to be removed in the future:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;auto shape&lt;/code&gt; and &lt;code&gt;auto batch size&lt;/code&gt; (reshaping a model in runtime) will be removed in the future. OpenVINO’s dynamic shape models are recommended instead.&lt;/li&gt;
+&lt;li&gt;Starting with 2026.0 release major internal refactoring of the graph iteration mechanism has been implemented for improved performance and maintainability. The legacy path can be enabled by setting the ONNX_ITERATOR=0 environment variable. This legacy path is deprecated and will be removed in future releases.&lt;/li&gt;
+&lt;li&gt;OpenVINO Model Server:
+&lt;ul&gt;
+&lt;li&gt;The dedicated OpenVINO operator for Kubernetes and OpenShift is now deprecated in favor of the recommended KServe operator. The OpenVINO operator will remain functional in upcoming OpenVINO™ Model Server releases but will no longer be actively developed. Since KServe provides broader capabilities, no loss of functionality is expected. On the contrary, more functionalities will be accessible and migration between other serving solutions and OpenVINO Model Server will be much easier.&lt;/li&gt;
+&lt;li&gt;Support for &lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_stateful_models.html&quot; rel=&quot;nofollow&quot;&gt;Stateful models&lt;/a&gt; will be deprecated. These capabilities were originally introduced for Kaldi audio models which is no longer relevant. Current audio models support relies on the OpenAI API, and pipelines implemented via OpenVINO GenAI library.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_dag.html&quot; rel=&quot;nofollow&quot;&gt;Directed Acyclic Graph Scheduler&lt;/a&gt; will be deprecated in favor of pipelines managed by MediaPipe scheduler and will be removed in 2026.3. That approach gives more flexibility, includes wider range of calculators and has support for using processing accelerators.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;start_chat()&lt;/code&gt; / &lt;code&gt;finish_chat()&lt;/code&gt; APIs are deprecated and will be removed in a future major release. Pass a ChatHistory object directly to &lt;code&gt;generate()&lt;/code&gt; instead.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can find OpenVINO™ toolkit 2026.3 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.3/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.3.0/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.3.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Acknowledgements&lt;/p&gt;
+&lt;p&gt;Thanks for contributions from the OpenVINO developer community:&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/abhijain1204fujitsu/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/abhijain1204fujitsu&quot;&gt;@abhijain1204fujitsu&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Akihiro-Tabuchi/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Akihiro-Tabuchi&quot;&gt;@Akihiro-Tabuchi&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ankitm3k/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ankitm3k&quot;&gt;@ankitm3k&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/aobolensk/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/aobolensk&quot;&gt;@aobolensk&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/AshutoshSinghIntel/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/AshutoshSinghIntel&quot;&gt;@AshutoshSinghIntel&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/daehyun99/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/daehyun99&quot;&gt;@daehyun99&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ggladilov/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ggladilov&quot;&gt;@ggladilov&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/goyaladitya05/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/goyaladitya05&quot;&gt;@goyaladitya05&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Lagmator22/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Lagmator22&quot;&gt;@Lagmator22&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/pj3iL/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/pj3iL&quot;&gt;@pj3iL&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/pjordanandrsn/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/pjordanandrsn&quot;&gt;@pjordanandrsn&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ssam18/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ssam18&quot;&gt;@ssam18&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/sshekhar563/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/sshekhar563&quot;&gt;@sshekhar563&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Sujanian1304/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Sujanian1304&quot;&gt;@Sujanian1304&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/tknose/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/tknose&quot;&gt;@tknose&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/vmadananth/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/vmadananth&quot;&gt;@vmadananth&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/wine99/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/wine99&quot;&gt;@wine99&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Release documentation is available here: &lt;a href=&quot;https://docs.openvino.ai/2026&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026&lt;/a&gt;&lt;br&gt;
+Release Notes are available here: &lt;a href=&quot;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.2.1</id>
+    <updated>2026-06-17T11:34:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.2.1"/>
+    <title>2026.2.1</title>
+    <content type="html">&lt;h1&gt;Summary of improvements  &lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed issue ID 187077: YOLO26 fails to compile on GPU&lt;/li&gt;
+&lt;li&gt;Resolved an issue in NPU plugin with shared L0 command queue causing violation of app/inference priorities&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can find OpenVINO™ toolkit 2026.2.1 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.2.1/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.2.1/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.2.1&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.2.0</id>
+    <updated>2026-05-28T15:13:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.2.0"/>
+    <title>2026.2.0</title>
+    <content type="html">&lt;h3&gt;Summary of major features and improvements  &lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;h4&gt;More GenAI coverage and framework integrations to minimize code changes&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;New models supported: Gemma 4 E2B and Gemma 4 E4B
+&lt;ul&gt;
+&lt;li&gt;Only on CPUs &amp;amp; GPUs: Qwen3-Coder-Next, Qwen3.5, Qwen3.6, Trinity-mini, LFM2-24B-A2B, LFM2-8B-A1B, LFM2.5-350M​&lt;/li&gt;
+&lt;li&gt;Only on CPUs: YOLO26&lt;/li&gt;
+&lt;li&gt;Only on GPUs: Gemma 4 31B and Gemma 4 26B-A4B&lt;/li&gt;
+&lt;li&gt;Extended to GPUs: GPT-OSS-120B&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Scaled Dot-Product Attention (SDPA) path support added for LFM2 models&lt;/li&gt;
+&lt;li&gt;Support for Hugging Face Transformers v5.0, ensuring compatibility with the latest model architecture for enhanced interoperability.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;Broader LLM model support and more model compression techniques&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenVINO™ GenAI introduces extension support for loading custom extension libraries and registering unsupported operations via the extensions property. This gives developers the flexibility to run models with custom ops that OpenVINO doesn&#39;t support out of the box.&lt;/li&gt;
+&lt;li&gt;INT4 KV-cache compression is enabled for GPUs, with substantial memory reduction when KV cache size is significant, such as with large input prompts exceeding 32K tokens.&lt;/li&gt;
+&lt;li&gt;OpenVINO GenAI significantly reduces model loading times on GPU when using cache blobs — preventing bottlenecks for multi-stage AI pipelines, including agentic use cases that rely on multiple models.&lt;/li&gt;
+&lt;li&gt;Optimized IR read mode with independently managed constant buffers to reduce peak memory usage by avoiding unnecessary duplication of weight data unless required for correctness (Linux support added in this release).&lt;/li&gt;
+&lt;li&gt;Preview: Enhanced XAttention accuracy on CPUs and GPUs through by-channel INT8 KV-cache quantization (compared to by-token INT8 KV-cache), matching the default by-channel INT8 KV cache quantization when XAttention is not enabled.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;More portability and performance to run AI at the edge, in the cloud, or locally.&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenVINO™ GenAI extends its JavaScript API to include a Text-to-Speech pipeline and VLM samples for browser and Node.js developers.&lt;/li&gt;
+&lt;li&gt;Prompt Lookup Decoding extended to vision-language pipelines, delivering significantly faster token generation for multimodal workloads on Intel CPUs and GPUs.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI now has a smaller runtime footprint after eliminating ICU DLL dependencies from tokenization, leading to reduced memory usage, faster startup, and easier deployment.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ Model Server extends tool-calling support to Qwen 3.5 and 3.6 models to enable agentic AI use cases.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ Model Server adds streaming transcription support for speech-to-text, reducing latency for real-time voice applications.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Support Change and Deprecation Notices&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Discontinued in 2026.0:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.runtime&lt;/code&gt; namespace has been removed. Please use the &lt;code&gt;openvino&lt;/code&gt; namespace directly.&lt;/li&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.Type.undefined&lt;/code&gt; has been removed. Please use &lt;code&gt;openvino.Type.dynamic&lt;/code&gt; instead.&lt;/li&gt;
+&lt;li&gt;The PostponedConstant constructor signature has been updated for improved usability:
+&lt;ul&gt;
+&lt;li&gt;Old (removed): Callable[[Tensor], None]&lt;/li&gt;
+&lt;li&gt;New: Callable[[], Tensor]&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO™ GenAI predefined generation configs were removed.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI support for whisper stateless decoder model has been removed. Please use a stateful model.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI StreamerBase &lt;code&gt;put&lt;/code&gt; method, &lt;code&gt;bool&lt;/code&gt; return type for callbacks, and &lt;code&gt;ChunkStreamer&lt;/code&gt; class has been removed.&lt;/li&gt;
+&lt;li&gt;NNCF &lt;code&gt;create_compressed_model()&lt;/code&gt; method is now deprecated and removed in 2026. Please use &lt;code&gt;nncf.prune()&lt;/code&gt; method for unstructured pruning and &lt;code&gt;nncf.quantize()&lt;/code&gt; for INT8 quantization.&lt;/li&gt;
+&lt;li&gt;NNCF optimization methods for TensorFlow models and TensorFlow backend in NNCF are deprecated and removed in 2026. It is recommended to use PyTorch analogous models for training-aware optimization methods and OpenVINO™ IR, PyTorch, and ONNX models for post-training optimization methods from NNCF.&lt;/li&gt;
+&lt;li&gt;The following experimental NNCF methods are deprecated and removed: NAS, Structural Pruning, AutoML, Knowledge Distillation, Mixed-Precision Quantization, Movement Sparsity.&lt;/li&gt;
+&lt;li&gt;CPU plugin now requires support for the AVX2 instruction set as a minimum system requirement. The SSE instruction set will no longer be supported.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ migrated builds based on RHEL 8 to RHEL 9.&lt;/li&gt;
+&lt;li&gt;manylinux2014 upgraded to manylinux_2_28. This aligns with modern toolchain requirements but also means that CentOS 7 will no longer be supported due to glibc incompatibility.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Deprecated and to be removed in the future:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Support for Ubuntu 20.04 has been discontinued due to the end of its standard support.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;auto shape&lt;/code&gt; and &lt;code&gt;auto batch size&lt;/code&gt; (reshaping a model in runtime) will be removed in the future. OpenVINO’s dynamic shape models are recommended instead.&lt;/li&gt;
+&lt;li&gt;With the release of Node.js v22, updated Node.js bindings are now available and compatible with the latest LTS version. These bindings do not support CentOS 7, as they rely on newer system libraries unavailable on legacy systems.&lt;/li&gt;
+&lt;li&gt;Starting with 2026.0 release major internal refactoring of the graph iteration mechanism has been implemented for improved performance and maintainability. The legacy path can be enabled by setting the ONNX_ITERATOR=0 environment variable. This legacy path is deprecated and will be removed in future releases.&lt;/li&gt;
+&lt;li&gt;OpenVINO Model Server:
+&lt;ul&gt;
+&lt;li&gt;The dedicated OpenVINO operator for Kubernetes and OpenShift is now deprecated in favor of the recommended KServe operator. The OpenVINO operator will remain functional in upcoming OpenVINO Model Server releases but will no longer be actively developed. Since KServe provides broader capabilities, no loss of functionality is expected. On the contrary, more functionalities will be accessible and migration between other serving solutions and OpenVINO Model Server will be much easier.&lt;/li&gt;
+&lt;li&gt;TensorFlow Serving (TFS) API support is planned for deprecation. With increasing adoption of the KServe API for classic models and the OpenAI API for generative workloads, usage of the TFS API has significantly declined. Dropping date is to be determined based on the feedback, with a tentative target of mid-2026.&lt;/li&gt;
+&lt;li&gt;Support for &lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_stateful_models.html&quot; rel=&quot;nofollow&quot;&gt;Stateful models&lt;/a&gt; will be deprecated. These capabilities were originally introduced for Kaldi audio models which is no longer relevant. Current audio models support relies on the OpenAI API, and pipelines implemented via OpenVINO GenAI library.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_dag.html&quot; rel=&quot;nofollow&quot;&gt;Directed Acyclic Graph Scheduler&lt;/a&gt; will be deprecated in favor of pipelines managed by MediaPipe scheduler and will be removed in 2026.3. That approach gives more flexibility, includes wider range of calculators and has support for using processing accelerators.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;start_chat()&lt;/code&gt; / &lt;code&gt;finish_chat()&lt;/code&gt; APIs are deprecated and will be removed in a future major release. Pass a ChatHistory object directly to &lt;code&gt;generate()&lt;/code&gt; instead.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can find OpenVINO™ toolkit 2026.2 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.2/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.2.0/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.2.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Acknowledgements&lt;/p&gt;
+&lt;p&gt;Thanks for contributions from the OpenVINO developer community:&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/abbyssoul/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/abbyssoul&quot;&gt;@abbyssoul&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/aobolensk/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/aobolensk&quot;&gt;@aobolensk&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/AshutoshSinghIntel/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/AshutoshSinghIntel&quot;&gt;@AshutoshSinghIntel&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/dbermond/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/dbermond&quot;&gt;@dbermond&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/desertfury/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/desertfury&quot;&gt;@desertfury&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/FarseenSh/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/FarseenSh&quot;&gt;@FarseenSh&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/goyaladitya05/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/goyaladitya05&quot;&gt;@goyaladitya05&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/KarSri7694/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/KarSri7694&quot;&gt;@KarSri7694&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Lagmator22/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Lagmator22&quot;&gt;@Lagmator22&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/mostafafaheem/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/mostafafaheem&quot;&gt;@mostafafaheem&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/om4rrr/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/om4rrr&quot;&gt;@om4rrr&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/pjordanandrsn/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/pjordanandrsn&quot;&gt;@pjordanandrsn&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/reeseliao/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/reeseliao&quot;&gt;@reeseliao&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Sahilbhatane/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Sahilbhatane&quot;&gt;@Sahilbhatane&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ssam18/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ssam18&quot;&gt;@ssam18&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/sshekhar563/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/sshekhar563&quot;&gt;@sshekhar563&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Vishwa2684/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Vishwa2684&quot;&gt;@Vishwa2684&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/vmadananth/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/vmadananth&quot;&gt;@vmadananth&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Release documentation is available here: &lt;a href=&quot;https://docs.openvino.ai/2026&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026&lt;/a&gt;&lt;br&gt;
+Release Notes are available here: &lt;a href=&quot;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.1.2</id>
+    <updated>2026-04-13T14:11:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.1.2"/>
+    <title>Bump product version to 2026.1.2 (#35307)</title>
+    <content type="html">&lt;h3&gt;Details:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;item1&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;...&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Tickets:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;ticket-id&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;AI Assistance:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;AI assistance used: no / yes&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;If yes, summarize how AI was used and what human validation was&lt;br&gt;
+performed (build/tests/manual checks).&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>akladiev</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/13253863?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.1.1</id>
+    <updated>2026-04-07T08:10:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.1.1"/>
+    <title>2026.1.1: 26.1.1 hotfix (#35170)</title>
+    <content type="html">&lt;h3&gt;Details:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;Cherry pick a bug fixing from master branch&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;commit ID: &lt;a class=&quot;commit-link&quot; data-hovercard-type=&quot;commit&quot; data-hovercard-url=&quot;https://github.com/openvinotoolkit/openvino/commit/2f0404d0f13a0e859c00ab71c9949f855dcdcd02/hovercard&quot; href=&quot;https://github.com/openvinotoolkit/openvino/commit/2f0404d0f13a0e859c00ab71c9949f855dcdcd02&quot;&gt;&lt;tt&gt;2f0404d&lt;/tt&gt;&lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Tickets:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;&lt;a class=&quot;issue-link js-issue-link notranslate&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://jira.devtools.intel.com/browse/CVS-184283&quot;&gt;CVS-184283&lt;/a&gt;&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;AI Assistance:&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;AI assistance used:  yes&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;If yes, summarize how AI was used and what human validation was&lt;br&gt;
+performed (build/tests/manual checks).&lt;/em&gt; Use the github agent to cherry&lt;br&gt;
+pick commit from master branch&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Co-authored-by: Andrew Kwangwoong Park &lt;a href=&quot;mailto:andrew.park@intel.com&quot;&gt;andrew.park@intel.com&lt;/a&gt;&lt;br&gt;
+Co-authored-by: peterchen-intel &lt;a href=&quot;mailto:19401820+peterchen-intel@users.noreply.github.com&quot;&gt;19401820+peterchen-intel@users.noreply.github.com&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>peterchen-intel</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/19401820?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.1.0</id>
+    <updated>2026-04-07T16:13:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.1.0"/>
+    <title>2026.1.0</title>
+    <content type="html">&lt;h3&gt;Summary of major features and improvements  &lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;h4&gt;More GenAI coverage and framework integrations to minimize code changes&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;New models supported on CPUs &amp;amp; GPUs: Qwen3 VL&lt;/li&gt;
+&lt;li&gt;New models supported on CPUs: GPT-OSS 120B&lt;/li&gt;
+&lt;li&gt;Preview: Introducing the OpenVINO backend for llama.cpp, which enables optimized inference on Intel CPUs, GPUs, and NPUs. Validated on GGUF models such as Llama-3.2-1B-Instruct-GGUF, Phi-3-mini-4k-instruct-gguf, Qwen2.5-1.5B-Instruct-GGUF, and Mistral-7B-Instruct-v0.3.&lt;/li&gt;
+&lt;li&gt;New notebook: Unified VLM chatbot with video file support and interactive model switching across Qwen3-VL, Qwen2.5-VL, and LLaVa-NeXT-Video.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;Broader LLM model support and more model compression techniques&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenVINO™ GenAI adds TaylorSeer Lite caching for image and video generation, accelerating diffusion-transformer inference across Flux, SD3, and LTX-Video pipelines, aligned with Hugging Face Diffusers.&lt;/li&gt;
+&lt;li&gt;LTX-Video generation on GPU achieves end-to-end acceleration through fusion of RMSNorm and RoPE operators, significantly improving video generation performance.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI adds dynamic LoRA support for Qwen3-VL and VL models with LLM, allowing developers to swap adapters at runtime for efficient serving of multiple model variants in production without reloading the base model.&lt;/li&gt;
+&lt;li&gt;Preview: The release-weights API for ov::Model enables memory reclamation during model compilation on NPUs, delivering dramatically lower peak memory consumption for edge and client deployments. Users must set this property in ov::Model, and it will be applied during compilation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;h4&gt;More portability and performance to run AI at the edge, in the cloud, or locally.&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Introducing support for Intel® Core™ Series 3 processors (formerly codenamed Wildcat Lake) and Intel® Arc™ Pro B70 Graphics with 32GB memory for single-GPU inference on 20-30B parameter LLMs&lt;/li&gt;
+&lt;li&gt;Prompt Lookup Decoding extended to vision-language pipelines, delivering significantly faster token generation for multimodal workloads on Intel CPUs and GPUs.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI now has a smaller runtime footprint after eliminating ICU DLL dependencies from tokenization, leading to reduced memory usage, faster startup, and easier deployment.&lt;/li&gt;
+&lt;li&gt;OpenVINO GenAI introduces WhisperPipeline for Node.js via its NPM package, delivering production-ready speech recognition with word-level audio-to-text transcription.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ Model Server enhances support for Qwen3-MOE and GPT-OSS-20b models, delivering improved performance, accuracy, and robust concurrent request handling with continuous batching. These pre-optimized models are available on Hugging Face for easy deployment. Additionally, the Model Server introduces image inpainting and outpainting capabilities via the /image endpoint for AI image editing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Support Change and Deprecation Notices&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Discontinued in 2026.0:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.runtime&lt;/code&gt; namespace has been removed. Please use the &lt;code&gt;openvino&lt;/code&gt; namespace directly.&lt;/li&gt;
+&lt;li&gt;The deprecated &lt;code&gt;openvino.Type.undefined&lt;/code&gt; has been removed. Please use &lt;code&gt;openvino.Type.dynamic&lt;/code&gt; instead.&lt;/li&gt;
+&lt;li&gt;The PostponedConstant constructor signature has been updated for improved usability:
+&lt;ul&gt;
+&lt;li&gt;Old (removed): Callable[[Tensor], None]&lt;/li&gt;
+&lt;li&gt;New: Callable[[], Tensor]&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO™ GenAI predefined generation configs were removed.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI support for whisper stateless decoder model has been removed. Please use a stateful model.&lt;/li&gt;
+&lt;li&gt;The deprecated OpenVINO GenAI StreamerBase &lt;code&gt;put&lt;/code&gt; method, &lt;code&gt;bool&lt;/code&gt; return type for callbacks, and &lt;code&gt;ChunkStreamer&lt;/code&gt; class has been removed.&lt;/li&gt;
+&lt;li&gt;NNCF &lt;code&gt;create_compressed_model()&lt;/code&gt; method is now deprecated and removed in 2026. Please use &lt;code&gt;nncf.prune()&lt;/code&gt; method for unstructured pruning and &lt;code&gt;nncf.quantize()&lt;/code&gt; for INT8 quantization.&lt;/li&gt;
+&lt;li&gt;NNCF optimization methods for TensorFlow models and TensorFlow backend in NNCF are deprecated and removed in 2026. It is recommended to use PyTorch analogous models for training-aware optimization methods and OpenVINO™ IR, PyTorch, and ONNX models for post-training optimization methods from NNCF.&lt;/li&gt;
+&lt;li&gt;The following experimental NNCF methods are deprecated and removed: NAS, Structural Pruning, AutoML, Knowledge Distillation, Mixed-Precision Quantization, Movement Sparsity.&lt;/li&gt;
+&lt;li&gt;CPU plugin now requires support for the AVX2 instruction set as a minimum system requirement. The SSE instruction set will no longer be supported.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ migrated builds based on RHEL 8 to RHEL 9.&lt;/li&gt;
+&lt;li&gt;manylinux2014 upgraded to manylinux_2_28. This aligns with modern toolchain requirements but also means that CentOS 7 will no longer be supported due to glibc incompatibility.&lt;/li&gt;
+&lt;li&gt;MacOS x86 is no longer supported.&lt;/li&gt;
+&lt;li&gt;APT &amp;amp; YUM Repositories Restructure: Starting with release 2025.1, users can switch to the new repository structure for APT and YUM, which no longer uses year-based subdirectories (like “2025”). The old (legacy) structure is unavailable starting 2026.0. Detailed instructions are available on the relevant documentation pages:
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.openvino.ai/2026/get-started/install-openvino/install-openvino-yum.html&quot; rel=&quot;nofollow&quot;&gt;Installation guide - yum&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.openvino.ai/2026/get-started/install-openvino/install-openvino-apt.html&quot; rel=&quot;nofollow&quot;&gt;Installation guide - apt&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;OpenCV binaries removed from Docker images.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Deprecated and to be removed in the future:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Support for Ubuntu 20.04 has been discontinued due to the end of its standard support.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;auto shape&lt;/code&gt; and &lt;code&gt;auto batch size&lt;/code&gt; (reshaping a model in runtime) will be removed in the future. OpenVINO’s dynamic shape models are recommended instead.&lt;/li&gt;
+&lt;li&gt;With the release of Node.js v22, updated Node.js bindings are now available and compatible with the latest LTS version. These bindings do not support CentOS 7, as they rely on newer system libraries unavailable on legacy systems.&lt;/li&gt;
+&lt;li&gt;Starting with 2026.0 release major internal refactoring of the graph iteration mechanism has been implemented for improved performance and maintainability. The legacy path can be enabled by setting the ONNX_ITERATOR=0 environment variable. This legacy path is deprecated and will be removed in future releases.&lt;/li&gt;
+&lt;li&gt;OpenVINO Model Server:
+&lt;ul&gt;
+&lt;li&gt;The dedicated OpenVINO operator for Kubernetes and OpenShift is now deprecated in favor of the recommended KServe operator. The OpenVINO operator will remain functional in upcoming OpenVINO Model Server releases but will no longer be actively developed. Since KServe provides broader capabilities, no loss of functionality is expected. On the contrary, more functionalities will be accessible and migration between other serving solutions and OpenVINO Model Server will be much easier.&lt;/li&gt;
+&lt;li&gt;TensorFlow Serving (TFS) API support is planned for deprecation. With increasing adoption of the KServe API for classic models and the OpenAI API for generative workloads, usage of the TFS API has significantly declined. Dropping date is to be determined based on the feedback, with a tentative target of mid-2026.&lt;/li&gt;
+&lt;li&gt;Support for &lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_stateful_models.html&quot; rel=&quot;nofollow&quot;&gt;Stateful models&lt;/a&gt; will be deprecated. These capabilities were originally introduced for Kaldi audio models which is no longer relevant. Current audio models support relies on the OpenAI API, and pipelines implemented via OpenVINO GenAI library.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.openvino.ai/2026/model-server/ovms_docs_dag.html&quot; rel=&quot;nofollow&quot;&gt;Directed Acyclic Graph Scheduler&lt;/a&gt; will be deprecated in favor of pipelines managed by MediaPipe scheduler and will be removed in 2026.3. That approach gives more flexibility, includes wider range of calculators and has support for using processing accelerators.&lt;/li&gt;
+&lt;li&gt;OpenVINO™ GenAI:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;start_chat()&lt;/code&gt; / &lt;code&gt;finish_chat()&lt;/code&gt; APIs are deprecated and will be removed in a future major release. Pass a ChatHistory object directly to &lt;code&gt;generate()&lt;/code&gt; instead.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can find OpenVINO™ toolkit 2026.1 release here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://storage.openvinotoolkit.org/repositories/openvino/packages/2026.1/&quot; rel=&quot;nofollow&quot;&gt;Download archives*&lt;/a&gt; with OpenVINO™&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://pypi.org/project/openvino/2026.1.0/&quot; rel=&quot;nofollow&quot;&gt;OpenVINO™&lt;/a&gt; for Python: &lt;code&gt;pip install openvino==2026.1.0&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Acknowledgements&lt;/p&gt;
+&lt;p&gt;Thanks for contributions from the OpenVINO developer community:&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/andersendsa/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/andersendsa&quot;&gt;@andersendsa&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/arunthakur009/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/arunthakur009&quot;&gt;@arunthakur009&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/ItzCobaltboy/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/ItzCobaltboy&quot;&gt;@ItzCobaltboy&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/KarSri7694/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/KarSri7694&quot;&gt;@KarSri7694&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Rahuldrabit/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Rahuldrabit&quot;&gt;@Rahuldrabit&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/samthakur587/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/samthakur587&quot;&gt;@samthakur587&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/satheeshbhukya/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/satheeshbhukya&quot;&gt;@satheeshbhukya&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Shi-pra-19/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Shi-pra-19&quot;&gt;@Shi-pra-19&lt;/a&gt;&lt;br&gt;
+&lt;a class=&quot;user-mention notranslate&quot; data-hovercard-type=&quot;user&quot; data-hovercard-url=&quot;/users/Sujanian1304/hovercard&quot; data-octo-click=&quot;hovercard-link-click&quot; data-octo-dimensions=&quot;link_type:self&quot; href=&quot;https://github.com/Sujanian1304&quot;&gt;@Sujanian1304&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Release documentation is available here: &lt;a href=&quot;https://docs.openvino.ai/2026&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026&lt;/a&gt;&lt;br&gt;
+Release Notes are available here: &lt;a href=&quot;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&quot; rel=&quot;nofollow&quot;&gt;https://docs.openvino.ai/2026/about-openvino/release-notes-openvino.html&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>artanokhov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/55790986?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/153097643/2026.0.2</id>
+    <updated>2026-03-24T12:50:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.0.2"/>
+    <title>Bump product version to 2026.0.2 (#34891)</title>
+    <content type="html">&lt;p&gt;Automated product version bump to 2026.0.2.&lt;/p&gt;</content>
+    <author>
+      <name>ababushk</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/7278796?s=60&amp;v=4"/>
+  </entry>
+</feed>

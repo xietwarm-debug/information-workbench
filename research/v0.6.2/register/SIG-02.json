@@ -1,0 +1,54 @@
+{
+  "defect_id": "SIG-02",
+  "phase": "E",
+  "severity": "P1",
+  "title": "否定句被正则误判为强证伪（“were not abandoned” 直接判 FALSIFIES）",
+  "status": "FIXED",
+  "audit_baseline": "e7a4ead / v0.6.1 独立审计 evidence/identity_signal_results.json counter_quotes：两句话均判 FALSIFIES",
+  "root_cause": "falsifier._extract_counter_quote 用 _STRONG_FALSIFY_RE 做整句单词命中即返回 FALSIFIES，完全没有否定范围、引述他人观点、双重否定、条件/反事实、多语言语境判断。",
+  "audit_case": {
+    "input": "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.",
+    "before": {"impact": "FALSIFIES", "snippet": "Coding agents were not abandoned;"},
+    "after": {"impact": "UNVERIFIED", "reason": "NEGATION_SCOPE_否定句被误读为证伪", "flags": ["NEGATION_SCOPE"], "counted_as_falsify": false},
+    "paired_positive": {"input": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.", "before": "FALSIFIES", "after": "FALSIFIES（正例保留，flags=FIRST_PARTY_EXPERIMENT）"}
+  },
+  "fix": {
+    "files": ["backend/app/signals/falsifier.py"],
+    "design": [
+      "分层判定：先按子句切分（分号/逗号/冒号/转折连词），只在证伪线索词所在子句内统计否定词，避免跨子句否定泄漏",
+      "否定范围 NEGATION_SCOPE（英 not/never/n't/without/denied… + 中 未/没有/并未/并非/从未/否认…）→ UNVERIFIED",
+      "双重否定 DOUBLE_NEGATION（同子句 ≥2 个否定词）→ PENDING_REVIEW",
+      "引用范围：引号内命中 QUOTED_ATTRIBUTION 或引述标记 REPORTED_SPEECH（according to / claims / critics / said / 据…称 / 声称 / 传闻 / 质疑…）→ PENDING_REVIEW",
+      "条件/反事实/将来/传闻弱化（if/unless/would have/may have/appears to/预计将被/或将/一旦…）→ UNVERIFIED",
+      "以上任一成立即绝不返回 FALSIFIES；仅“未受范围影响的直接结论”保留 FALSIFIES",
+      "中文强证伪词表补齐（撤回/撤销/废止/叫停/放弃/驳回/推翻/证伪），使中文语境同样进入范围判定而非被漏检",
+      "持久化层：SCOPE_DOWNGRADED 类型单独记录，不计入 weakens/falsifies 计数，falsification_notes 追加降级说明，返回体新增 scope_downgraded",
+      "公开 classify_claim_scope(sentence) 供测试/实验直接审计单句判定与 flags"
+    ]
+  },
+  "acceptance": [
+    {"criterion": "not abandoned 与 abandoned 成对语料被区分", "result": "PASS（UNVERIFIED vs FALSIFIES）"},
+    {"criterion": "双独立正向否定不产生 FALSIFIED", "result": "PASS（两条独立来源“未被放弃” → falsifies_independent=0，state≠FALSIFIED，scope_downgraded≥1，DB 级用例）"},
+    {"criterion": "真实强证伪仍判 FALSIFIES（正例不可丢）", "result": "PASS（4/4 正例：audit 原句、v0.6.1 retracted+cancelled 句、independent replication disproved 句、中文“正式撤回+独立重复实验”句）"},
+    {"criterion": "语言覆盖", "result": "PASS（英文否定/引述/条件 + 中文否定/双重否定/直接撤回）"},
+    {"criterion": "不确定时降级而非 FALSIFIES", "result": "PASS（12 条成对语料：非正例全部降级到 UNVERIFIED/PENDING_REVIEW，无一 FALSIFIES）"}
+  ],
+  "evidence": {
+    "before": "research/v0.6.2/records/sig_repro/before.json",
+    "after": "research/v0.6.2/records/sig_repro/after.json",
+    "corpus": "research/v0.6.2/records/sig_repro/corpus_checks.json（SIG-02.pairs：12 条，negative_all_not_falsifies=true，positive_all_falsifies=true）",
+    "repro_script": "research/v0.6.2/experiments/sig_corpus_checks.py"
+  },
+  "tests": [
+    "backend/tests/test_v062_signals.py::test_sig02_negation_reported_speech_and_conditionals_are_downgraded（7 条参数化：否定/从未/引述/条件/引号引用/中文否定/中文双重否定）",
+    "backend/tests/test_v062_signals.py::test_sig02_real_strong_falsification_positive_preserved（4 条正例）",
+    "backend/tests/test_v062_signals.py::test_sig02_two_independent_negations_never_falsify_signal（DB 级端到端）"
+  ],
+  "known_limits": "规则/正则分层判定，不是语义模型；暗示式否定（如“该方案早已进入维护期”）、跨句指代、讽刺与隐喻仍可能漏判，此时结果会退化为“命中线索词但无法确认范畴”，需要人工 PENDING_REVIEW。",
+  "remaining_risks": [
+    "真实模型测试未执行（本环境无模型凭据）：未验证 LLM 生成的引述/否定语在真实管道中的分布与误判率",
+    "规则法对隐性否定、跨句指代、反讽无覆盖，未做人工标注集上的精确率/召回率评测",
+    "降级阈值（是否计入 weakens）未用真实信号反向证据集做敏感性分析",
+    "原有 v0.6.1 审计指出的结构化争议主张 quote_verified=True/char_start=0 问题属事件主张路径，不在本缺陷（SIG-02）范围内，未改动"
+  ]
+}

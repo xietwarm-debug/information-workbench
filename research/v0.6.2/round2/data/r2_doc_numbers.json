@@ -1,0 +1,325 @@
+{
+  "generated_at": "2026-11-30T03:26:13+00:00",
+  "normalization": {
+    "before": {
+      "rows": 107,
+      "invalid_discovery_enum_count": 52,
+      "invalid_discovery_enum_values": {
+        "B_VALUE_CHAIN": 30,
+        "C_INSTITUTION_NETWORK": 20,
+        "D_EVENT_BACKTRACE": 2
+      },
+      "github_releases_html_count": 19,
+      "corrections_count": 25
+    },
+    "before_keys": 51,
+    "after": {
+      "rows": 107,
+      "keys": 52,
+      "schema_pass": 107,
+      "schema_fail": 0,
+      "mapped_records": 52,
+      "out_of_contract_records": 0,
+      "raw_equals_canonical": 55
+    },
+    "discovery_after": {
+      "B_SUPPLY_CHAIN": 30,
+      "C_INSTITUTIONAL_NETWORK": 20,
+      "F_INTERFACE_DISCOVERY": 22,
+      "A_CITATION_CHAIN": 9,
+      "E_MULTILINGUAL": 23,
+      "D_EVENT_BACKTRACK": 2,
+      "G_REVERSE_VERIFICATION": 1
+    },
+    "discovery_before": {
+      "B_VALUE_CHAIN": 30,
+      "C_INSTITUTION_NETWORK": 20,
+      "F_INTERFACE_DISCOVERY": 22,
+      "A_CITATION_CHAIN": 9,
+      "E_MULTILINGUAL": 23,
+      "D_EVENT_BACKTRACE": 2,
+      "G_REVERSE_VERIFICATION": 1
+    }
+  },
+  "endpoints": {
+    "github_html": 19,
+    "github_validated": 19,
+    "github_failed": 0,
+    "ocds_validated": true,
+    "requests": 20,
+    "items_per_atom": [
+      10
+    ]
+  },
+  "db": {
+    "path": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_r2.db",
+    "imported_rows": 106,
+    "enabled_true": 0,
+    "status_counts": {
+      "candidate": 106
+    },
+    "next_run_not_null": 0,
+    "endpoint_kind_counts": {
+      "html_list": 12,
+      "github_releases": 17,
+      "atom": 3,
+      "rss": 3,
+      "json_api": 25,
+      "open_data": 38,
+      "pdf_doc": 7,
+      "manual_only": 1
+    },
+    "adapter_counts": {
+      "html_trafilatura": 12,
+      "github_releases": 17,
+      "feed_default": 6,
+      "json_generic": 63,
+      "pdf_pymupdf": 7,
+      "manual": 1
+    },
+    "access_mode_counts": {
+      "open": 91,
+      "free_key": 14,
+      "institutional": 1
+    },
+    "domain_counts": {
+      "ai_compute": 23,
+      "engineering": 13,
+      "macro_econ": 36,
+      "gov_policy": 2,
+      "energy_env": 9,
+      "social_pop": 5,
+      "other": 9,
+      "health": 3,
+      "jobs_demand": 1,
+      "research": 5
+    },
+    "role_counts": {
+      "primary": 95,
+      "index": 11
+    },
+    "review_queue": {
+      "BREAKER_OPEN": 1,
+      "DRIFT_ITEM_COLLAPSE": 1,
+      "INDEPENDENCE_KEY_CROWDED": 12,
+      "INDEX_AS_PUBLISHER_SUSPECT": 13,
+      "KIND_FORMAT_MISMATCH": 1,
+      "KIND_UNVERIFIED": 3,
+      "MANUAL_ACCESS_MODE": 3,
+      "ORG_MANY_PUBLISHERS": 2,
+      "R2_DUPLICATE_CANDIDATE": 38
+    }
+  },
+  "round1_relation": {
+    "links": [
+      {
+        "round2_provider_id": "src_r2_us_gcp_release_notes_rss",
+        "previous_round1_provider_id": "src_us_google_gemini_changelog",
+        "round1_our_source_id": "src_yzms7xe2eqfvqe7j",
+        "round2_endpoint": "https://docs.cloud.google.com/feeds/gcp-release-notes.xml"
+      },
+      {
+        "round2_provider_id": "src_r2_us_hf_transformers_releases",
+        "previous_round1_provider_id": "src_global_huggingface_hub_api",
+        "round1_our_source_id": "src_4phbydvrght4tgfr",
+        "round2_endpoint": "https://github.com/huggingface/transformers/releases"
+      },
+      {
+        "round2_provider_id": "src_r2_us_faa_uas_data",
+        "previous_round1_provider_id": "src_us_faa_drs_ads",
+        "round1_our_source_id": "src_va2k5bplb2yqk5lv",
+        "round2_endpoint": "https://www.faa.gov/uas"
+      },
+      {
+        "round2_provider_id": "src_r2_eu_easa_drones",
+        "previous_round1_provider_id": "src_eu_easa_ads",
+        "round1_our_source_id": "src_4ijt4pfbjs7y4io5",
+        "round2_endpoint": "https://www.easa.europa.eu/en/domain-types/drones-air-mobility"
+      },
+      {
+        "round2_provider_id": "src_r2_us_census_bfs",
+        "previous_round1_provider_id": "src_us_census_data_api",
+        "round1_our_source_id": "src_x7d77kiblhnd72ti",
+        "round2_endpoint": "https://www.census.gov/econ/bfs/data.html"
+      },
+      {
+        "round2_provider_id": "src_r2_global_oecd_tiva",
+        "previous_round1_provider_id": "src_global_oecd_employment_sdmx",
+        "round1_our_source_id": "src_cgfohhqwyhbdspkc",
+        "round2_endpoint": "https://data-explorer.oecd.org/?pg=0&bp=true&snb=15&tm=TIVA"
+      }
+    ],
+    "count": 6,
+    "note": "6 条第二轮记录显式声明 refinement 第一轮记录（previous_source_id）；合并后 390 条 + 本轮 106 条新行，跨轮以 provider_record_id 对账，不重复计数。"
+  },
+  "disabled_reasons": {
+    "primary": {
+      "NO_LIVE_PROBE_YET": 87,
+      "AWAITING_MANUAL_ADMISSION": 20
+    },
+    "all": {
+      "POOL_POLICY_CANDIDATE_ONLY": 107,
+      "NO_LIVE_PROBE_YET": 87,
+      "AWAITING_MANUAL_ADMISSION": 20,
+      "SAMPLED_NO_ENTRIES": 3,
+      "CREDENTIAL_OR_KEY_REQUIRED": 15,
+      "SAMPLED_OK_BUT_DISABLED": 2,
+      "DUPLICATE_OF_EXISTING_SOURCE": 1,
+      "MANUAL_ONLY_CHANNEL": 2,
+      "NON_PRIMARY_ROLE": 11
+    },
+    "note": "107 条全部 disabled；首要原因按 POOL_POLICY / NO_LIVE_PROBE_YET 归类，次要原因按 AWAITING_MANUAL_ADMISSION / CREDENTIAL / DUPLICATE 等叠加计数。"
+  },
+  "samples": [
+    {
+      "source_id": "src_r2_us_ollama_releases",
+      "mechanism": "github_releases",
+      "http_status": 200,
+      "mime": "application/json",
+      "bytes": 149049,
+      "entries": 5,
+      "date_available": true,
+      "adapter": "github_releases",
+      "needs_adapter": true,
+      "status": "SAMPLE_VALIDATED",
+      "first_item": {
+        "title": "v0.40.20 v0.40.20-rc0",
+        "published": "2026-11-28T23:06:39Z",
+        "updated": "2026-11-28T23:06:39Z",
+        "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
+        "prerelease": true,
+        "assets": 16,
+        "body_chars": 187,
+        "body_head": "## What's Changed * bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19953 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.19...v0.40.20-rc0"
+      }
+    },
+    {
+      "source_id": "src_r2_uk_find_a_tender_ocds",
+      "mechanism": "ocds_procurement",
+      "http_status": 200,
+      "mime": "application/json",
+      "bytes": 214756,
+      "entries": 5,
+      "date_available": true,
+      "adapter": "json_generic",
+      "needs_adapter": true,
+      "status": "SAMPLE_VALIDATED",
+      "first_item": {
+        "ocid": "ocds-h6vhtk-078fe5",
+        "date": "2026-11-29T13:22:13Z",
+        "title": "Business Analytical Services for System Design Unit",
+        "buyer": "Home Office",
+        "value_amount": null,
+        "value_currency": null,
+        "cpv": null,
+        "stage": "complete",
+        "awards": 1,
+        "award_value": null
+      }
+    },
+    {
+      "source_id": "src_r2_global_oecd_tiva",
+      "mechanism": "sdmx_statistics",
+      "http_status": 500,
+      "mime": "text/plain",
+      "bytes": 21,
+      "entries": 0,
+      "date_available": false,
+      "adapter": "sdmx",
+      "needs_adapter": true,
+      "status": "ENDPOINT_REACHABLE",
+      "first_item": null
+    },
+    {
+      "source_id": "src_r2_us_aws_whats_new_rss",
+      "mechanism": "official_rss",
+      "http_status": 200,
+      "mime": "application/rss+xml",
+      "bytes": 238648,
+      "entries": 10,
+      "date_available": true,
+      "adapter": "feed_default",
+      "needs_adapter": false,
+      "status": "SAMPLE_VALIDATED",
+      "first_item": {
+        "title": "AWS Glue Data Catalog now supports built-in lineage for data and AI assets",
+        "published": "Sun, 29 Nov 2026 22:49:00 GMT",
+        "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/",
+        "desc_chars": 1444
+      }
+    },
+    {
+      "source_id": "src_r2_global_ocp_contributions",
+      "mechanism": "pdf_notice",
+      "http_status": 200,
+      "mime": "application/pdf",
+      "bytes": 3918079,
+      "entries": 1,
+      "date_available": true,
+      "adapter": "pdf_pymupdf",
+      "needs_adapter": true,
+      "status": "SAMPLE_VALIDATED",
+      "first_item": null
+    }
+  ],
+  "dedup": {
+    "records_with_any_match": 39,
+    "triple_match_records": 1,
+    "endpoint_match_pairs": 1,
+    "domain_match_pairs": 404,
+    "org_match_pairs": 25,
+    "internal_endpoint_dups": 0,
+    "auto_merged": 0,
+    "policy": "重复项一律进人工队列（R2_DUPLICATE_CANDIDATE），脚本不做自动合并"
+  },
+  "budget": {
+    "rows": 35,
+    "by_phase": {
+      "endpoint_verify": 20,
+      "sample": 15
+    },
+    "by_source": {
+      "src_r2_ar_indec_stats": 1,
+      "src_r2_global_ardupilot_releases": 1,
+      "src_r2_global_autoware_releases": 1,
+      "src_r2_global_freecad_releases": 1,
+      "src_r2_global_llamacpp_releases": 1,
+      "src_r2_global_moveit2_releases": 1,
+      "src_r2_global_ocp_contributions": 6,
+      "src_r2_global_oecd_tiva": 3,
+      "src_r2_global_opencv_releases": 1,
+      "src_r2_global_px4_releases": 1,
+      "src_r2_global_ros2_releases": 1,
+      "src_r2_global_sglang_releases": 1,
+      "src_r2_jp_meti_iip": 1,
+      "src_r2_uk_find_a_tender_ocds": 2,
+      "src_r2_us_amd_rocm_rn": 1,
+      "src_r2_us_aws_whats_new_rss": 1,
+      "src_r2_us_crewai_releases": 1,
+      "src_r2_us_deepspeed_releases": 1,
+      "src_r2_us_faa_uas_data": 1,
+      "src_r2_us_hf_transformers_releases": 1,
+      "src_r2_us_intel_openvino_releases": 1,
+      "src_r2_us_langgraph_releases": 1,
+      "src_r2_us_nvidia_isaaclab_releases": 1,
+      "src_r2_us_nvidia_tensorrt_releases": 1,
+      "src_r2_us_ollama_releases": 2,
+      "src_r2_us_ray_releases": 1
+    },
+    "hosts": {
+      "api.github.com": 1,
+      "aws.amazon.com": 1,
+      "github.com": 19,
+      "sdmx.oecd.org": 3,
+      "www.faa.gov": 1,
+      "www.find-tender.service.gov.uk": 2,
+      "www.indec.gob.ar": 1,
+      "www.meti.go.jp": 1,
+      "www.opencompute.org": 6
+    },
+    "per_source_over_limit": [
+      "src_r2_global_ocp_contributions"
+    ],
+    "within_budget": false
+  }
+}

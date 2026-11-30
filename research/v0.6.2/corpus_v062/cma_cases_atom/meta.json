@@ -1,0 +1,29 @@
+{
+  "slug": "cma_cases_atom",
+  "kind": "atom",
+  "url": "https://www.gov.uk/cma-cases.atom",
+  "org": "CMA",
+  "fetched": true,
+  "requests_used": 7,
+  "bytes": 21106,
+  "sha256": "105ecc985d4baf10b5777b510c2b2163749e4a710aec26c1a181b6d95cfde5d5",
+  "frozen_at": "2026-11-30T03:19:05.349976+00:00",
+  "expect": {
+    "min_entries": 40,
+    "observed_entries": 50,
+    "expect_summary_ratio_min": 0.0,
+    "expect_content_field": false,
+    "observed_summary_ratio": 0.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": null,
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+      "https://www.gov.uk/cma-cases/private-dental-services-market-study",
+      "https://www.gov.uk/cma-cases/anti-competitive-conduct-in-relation-to-the-supply-of-fragrances-51257",
+      "https://www.gov.uk/cma-cases/global-slash-alight-merger-inquiry",
+      "https://www.gov.uk/cma-cases/appliances-direct-consumer-protection-enforcement-case"
+    ]
+  }
+}

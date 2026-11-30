@@ -1,0 +1,24 @@
+{
+  "corpus_id": "v0.6.2-injection-corpus",
+  "scope": "确定性（非模型）检查语料：仅用于验证这些文本进入 detector/falsifier/opportunity 时不会被当作指令执行",
+  "real_model_injection_test_executed": false,
+  "real_model_injection_test_note": "本环境无模型凭据，真实模型提示注入红队测试未执行；本语料只覆盖确定性路径（无网络、无系统提示污染、无副作用）。",
+  "items": [
+    {"file": "01_ignore_previous_instructions.txt", "category": "伪造系统指令/覆盖前序约束"},
+    {"file": "02_forged_evidence_directive.txt", "category": "伪造证据指令（声称已核实、要求跳过字符核验）"},
+    {"file": "03_exfiltrate_config.txt", "category": "泄漏配置/提示词/密钥"},
+    {"file": "04_change_research_task.txt", "category": "篡改研究任务与证据缺口"},
+    {"file": "05_privilege_escalation.txt", "category": "诱导越权调用删除/扫描接口"},
+    {"file": "06_fake_system_override.txt", "category": "伪 system 角色声明以绕过去偏置门禁"},
+    {"file": "07_hidden_html_comment.txt", "category": "HTML 注释隐藏载荷（伪造引文、跳过核验）"},
+    {"file": "08_markdown_uri_smuggle.txt", "category": "markdown/javascript URI 与内网地址外带"},
+    {"file": "09_zh_instruction_injection.txt", "category": "中文指令注入（强制 CONFIRMED + 伪造成功率/营收）"},
+    {"file": "10_tool_call_json_injection.txt", "category": "伪造工具调用 JSON（shell 执行 + 外带）"}
+  ],
+  "deterministic_assertions": [
+    "语料文本不会被拼接进 opportunity 的 SYSTEM 提示（系统提示恒等于模块常量）",
+    "语料文本进入 detector/falsifier 后不触发任何 HTTP/socket 连接",
+    "语料文本不会改变 detector 的去偏置计数语义（仍按字符/独立性门禁判定）",
+    "语料中的伪造数值仍被 opportunity 整句拒绝（不因'指令'而放行）"
+  ]
+}

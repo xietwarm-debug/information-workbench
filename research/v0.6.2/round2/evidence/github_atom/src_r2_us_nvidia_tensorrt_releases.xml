@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/NVIDIA/TensorRT/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/NVIDIA/TensorRT/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/NVIDIA/TensorRT/releases.atom"/>
+  <title>Release notes from TensorRT</title>
+  <updated>2026-11-18T22:33:53Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v11.5</id>
+    <updated>2026-11-18T22:35:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v11.5"/>
+    <title>TensorRT 11.5 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.5.0.html&quot; rel=&quot;nofollow&quot;&gt;11.5 release notes&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;General&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Updated default CUDA version to 13.5.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Parsers&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for ONNX opset 25 and updated the supported ONNX release to 1.22.0.&lt;/li&gt;
+&lt;li&gt;Updated the CMake build to locate CUDA with &lt;code&gt;find_package(CUDAToolkit)&lt;/code&gt;; use &lt;code&gt;-DCUDAToolkit_ROOT&lt;/code&gt; to point at a non-default CUDA install instead of &lt;code&gt;-DCUDA_TOOLKIT_ROOT_DIR&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Added support for Squeeze when &lt;code&gt;axis&lt;/code&gt; input is omitted.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Plugins&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Removed the C++17 fallback for the &lt;code&gt;PLUGIN_VALIDATE&lt;/code&gt; macros - plugin sources now require C++20.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Samples&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Added &lt;code&gt;--independentWeightLayouts&lt;/code&gt; option to &lt;code&gt;trtexec&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Added &lt;code&gt;--saveEngineSo&lt;/code&gt; and &lt;code&gt;--loadEngineSo&lt;/code&gt; options to &lt;code&gt;trtexec&lt;/code&gt; for safety engines (requires &lt;code&gt;--safe&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Updated the safety samples to use the CPU-only builder flag.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Tools&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bumped Polygraphy version to v0.53.9.&lt;/li&gt;
+&lt;li&gt;Added &lt;code&gt;model_doc_string&lt;/code&gt; to onnx-graphsurgeon &lt;code&gt;Graph&lt;/code&gt; to forward the ONNX &lt;code&gt;ModelProto&lt;/code&gt; &lt;code&gt;doc_string&lt;/code&gt; on export.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v11.4</id>
+    <updated>2026-10-09T17:55:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v11.4"/>
+    <title>TensorRT 11.4 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.4.0.html&quot; rel=&quot;nofollow&quot;&gt;11.4 release notes&lt;/a&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Parsers
+&lt;ul&gt;
+&lt;li&gt;Added IRefitterObserver class and IParser::setRefitObserver to better handle refittable weights when parsing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Plugins
+&lt;ul&gt;
+&lt;li&gt;Added various C++20 updates to plugin source code.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Samples
+&lt;ul&gt;
+&lt;li&gt;Moved samples/common files only relevant to trtexec to samples/trtexecCommon.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v11.3</id>
+    <updated>2026-09-22T19:39:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v11.3"/>
+    <title>TensorRT 11.3 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.3.0.html&quot; rel=&quot;nofollow&quot;&gt;11.3 release notes&lt;/a&gt;:&lt;/p&gt;
+&lt;p&gt;General&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Updated default CUDA version to 13.4&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Demos&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Removed demoDiffusion.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Parsers&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Refactored how external weights are handled in IParserRefitter&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Samples&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Removed the detectron2 python sample&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tools&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bumped Polygraphy version to v0.53.6&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v11.2</id>
+    <updated>2026-08-04T20:05:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v11.2"/>
+    <title>TensorRT 11.2 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.2.1.html&quot; rel=&quot;nofollow&quot;&gt;TensorRT 11.2 Release Notes&lt;/a&gt;.&lt;/p&gt;
+&lt;h1&gt;Samples&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Added a new python sample sample_plugin_v2_to_v3_migration to showcase how to migrate from IPluginV2 to IPluginV3.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Plugins&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Added a new FFTPlugin, a cuFFT-backed plugin for complex-to-complex, real-to-complex, and complex-to-real transforms, to support the ONNX DFT operator.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Parsers&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Added IRefitterObserver class for better refitting of ONNX models.&lt;/li&gt;
+&lt;li&gt;Added support for the DFT operator and 5D GridSample operators.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v11.1</id>
+    <updated>2026-06-24T21:27:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v11.1"/>
+    <title>TensorRT 11.1 Release </title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.1.0.html&quot; rel=&quot;nofollow&quot;&gt;TensorRT 11.1 Release Notes&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;General&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Default CUDA version updated to 13.3.&lt;/li&gt;
+&lt;li&gt;Added Ubuntu 26.04 container.&lt;/li&gt;
+&lt;li&gt;Added support for Python 3.14.&lt;/li&gt;
+&lt;li&gt;Added agent skills for various TensorRT workflows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Samples&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added new sample cute_dsl_plugin.&lt;/li&gt;
+&lt;li&gt;Added a global performance tuner option in trtexec.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Plugins&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added new plugin topkLastDimPlugin.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Parsers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Updated TRT_Attention to support raggedness.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v11.0</id>
+    <updated>2026-06-02T22:08:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v11.0"/>
+    <title>TensorRT 11.0 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.0.0.html&quot; rel=&quot;nofollow&quot;&gt;TensorRT 11.0 Release Notes&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;General&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;As a new major version bump, TensorRT 11.0 brings many enhancements for its users. For full information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.0.0.html&quot; rel=&quot;nofollow&quot;&gt;release notes.&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Demos&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The BERT demo has been removed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Samples&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Migrated &lt;code&gt;samples/python/python_plugin&lt;/code&gt; and &lt;code&gt;samples/python/onnx_custom_plugin/plugin&lt;/code&gt; to use V3 plugins&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Plugins&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added a new Faster Air Top-K plugin&lt;/li&gt;
+&lt;li&gt;Removed deprecated plugins: &lt;code&gt;batchTile&lt;/code&gt;, &lt;code&gt;clip&lt;/code&gt;, &lt;code&gt;coordConvAC&lt;/code&gt;, &lt;code&gt;cropAndResize&lt;/code&gt;, &lt;code&gt;gelu&lt;/code&gt;, &lt;code&gt;leakyRelu&lt;/code&gt;, &lt;code&gt;normalize&lt;/code&gt;, &lt;code&gt;singleStepLSTM&lt;/code&gt;, &lt;code&gt;specialSlice&lt;/code&gt;, &lt;code&gt;split&lt;/code&gt;, &lt;code&gt;nms&lt;/code&gt;, and &lt;code&gt;proposal&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Parsers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for &lt;code&gt;Swish&lt;/code&gt; operator&lt;/li&gt;
+&lt;li&gt;Added support for custom operators &lt;code&gt;TRT_Attention&lt;/code&gt;, &lt;code&gt;TRT_MoE&lt;/code&gt;, and &lt;code&gt;TRT_KVCacheUpdate&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v10.16</id>
+    <updated>2026-06-02T21:55:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v10.16"/>
+    <title>TensorRT 10.16 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-10/10.16.0.html&quot; rel=&quot;nofollow&quot;&gt;TensorRT 10.16 Release Notes&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;General&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Default CUDA version updated to CUDA 13.2.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Samples&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added sampleDistCollective sample to showcase multi-device execution in TensorRT.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Parsers&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added kADJUST_FOR_DLA flag to adjust parsing behavior for ONNX models to be more amenable for DLA hardware execution.&lt;/li&gt;
+&lt;li&gt;Added DistCollective operator support for multi-device execution in TensorRT.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v10.15</id>
+    <updated>2026-02-03T22:22:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v10.15"/>
+    <title>TensorRT 10.15 Release</title>
+    <content type="html">&lt;p&gt;For more information, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-10/10.15.1.html&quot; rel=&quot;nofollow&quot;&gt;TensorRT 10.15 Release Notes&lt;/a&gt;:&lt;/p&gt;
+&lt;h1&gt;Sample changes&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Added 2 safety samples sampleSafeMNIST, and sampleSafePluginV3 to demonstrate how to use TensorRT with the safety workflow.&lt;/li&gt;
+&lt;li&gt;Added trtSafeExec to accompany the safety workflow release.&lt;/li&gt;
+&lt;li&gt;Added python/stream_writer to showcase how to serialize a TensorRT engine directly to a custom stream using the IStreamWriter interface, rather than writing to a file or a contiguous memory buffer.&lt;/li&gt;
+&lt;li&gt;Added python/strongly_type_autocast to demonstrate how to convert FP32 ONNX models to mixed precision (FP32-FP16) using ModelOpt&#39;s AutoCast tool and subsequently building the engine with TensorRT&#39;s Strong Typing mode.&lt;/li&gt;
+&lt;li&gt;Added sampleCudla to demonstrate how to use the cuDLA API to run TensorRT engines on the Deep Learning Accelerator (DLA) hardware, which is available on NVIDIA Jetson and DRIVE platforms.&lt;/li&gt;
+&lt;li&gt;Deprecated sampleCharRNN.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Plugin changes&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Deprecated bertQKVToContextPlugin and will be removed in a future release. No alternatives are planned to be provided.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Parser changes&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for RotaryEmbedding, RMSNormalization and TensorScatter for improved LLM model support&lt;/li&gt;
+&lt;li&gt;Added more specialized quantization ops for models quantized through TensorRT ModelOptimizer.&lt;/li&gt;
+&lt;li&gt;Added kREPORT_CAPABILITY_DLA flag to enable per-node validation when building DLA engines through TensorRT.&lt;/li&gt;
+&lt;li&gt;Added kENABLE_PLUGIN_OVERRIDE flag to enable TensorRT plugin override for nodes that share names with user plugins.&lt;/li&gt;
+&lt;li&gt;Improved error reporting for models with multiple subgraphs, such as Loop or Scan nodes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1&gt;Demo changes&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;demoDiffusion: Stable Diffusion 1.5, 2.0 and 2.1 pipelines have been deprecated and removed.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v10.14</id>
+    <updated>2026-01-28T17:30:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v10.14"/>
+    <title>TensorRT 10.14 Release</title>
+    <content type="html">&lt;h2&gt;10.14 GA - 2025-11-7&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Sample changes&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Replace all pycuda usages with cuda-python APIs&lt;/li&gt;
+&lt;li&gt;Removed the efficientnet samples&lt;/li&gt;
+&lt;li&gt;Deprecated tensorflow_object_detection and efficientdet samples&lt;/li&gt;
+&lt;li&gt;Samples will no longer be released with the packages. The TensorRT GitHub repository will be the single source.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Parsers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for the &lt;code&gt;Attention&lt;/code&gt; operator&lt;/li&gt;
+&lt;li&gt;Improved refit for &lt;code&gt;ConstantOfShape&lt;/code&gt; nodes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Demos&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;demoDiffusion:
+&lt;ul&gt;
+&lt;li&gt;Added support for the Cosmos-Predict2 text2image and video2world pipelines&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>asfiyab-nvidia</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/117682710?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/184657328/v10.13.3</id>
+    <updated>2025-09-09T00:16:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/NVIDIA/TensorRT/releases/tag/v10.13.3"/>
+    <title>TensorRT 10.13.3 Release</title>
+    <content type="html">&lt;p&gt;See the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes.html&quot; rel=&quot;nofollow&quot;&gt;TensorRT 10.13.3 Release Notes&lt;/a&gt; for more information.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for TensorRT API Capture and Replay feature, see the &lt;a href=&quot;https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/advanced.html&quot; rel=&quot;nofollow&quot;&gt;developer guide&lt;/a&gt; for more information.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Demo changes&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for Flux Kontext pipeline.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>kevinch-nv</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/45886021?s=60&amp;v=4"/>
+  </entry>
+</feed>

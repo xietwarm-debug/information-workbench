@@ -32,14 +32,142 @@ _COUNTER_CUES_RE = re.compile(
 )
 _STRONG_FALSIFY_RE = re.compile(
     r"(?:\b(?:retracted|debunked|cancelled|canceled|abandoned|struck\s+down|rejected\s+by|"
-    r"falsified|disproved)\b|已撤稿|正式撤回|已被证伪|彻底放弃|裁定违宪|正式否决)",
+    r"falsified|disproved|withdrawn|scrapped|deprecated\s+entirely)\b|"
+    r"已撤稿|正式撤回|撤回|撤销|废止|叫停|放弃|已被证伪|彻底放弃|裁定违宪|正式否决|驳回|推翻)",
     re.I,
 )
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?。！？；;\n])\s+|\n{2,}")
 
+# ---------------------------------------------------------------------------
+# v0.6.2 SIG-02：主张范围 / 否定范围 / 引用范围 判定（分层降级，绝不靠单词命中直接 FALSIFIES）
+# ---------------------------------------------------------------------------
+# 子句切分：分号/逗号/冒号/句末标点，以及转折连词（否定范围不会跨子句边界）
+_CLAUSE_SPLIT_RE = re.compile(
+    r"(?<=[;:，；：、])\s*|\s+\b(?:but|however|yet|although|though|while|whereas|despite|whereas|instead)\b\s+|"
+    r"(?<=[。！？!?])\s*",
+    re.I,
+)
+# 否定词（英/中）：只在其所在子句内对强证伪线索词生效
+_NEGATOR_RE = re.compile(
+    r"(?:\b(?:not|never|no\s+longer|neither|nor|none|nothing|nobody|without|denied|denies|deny|"
+    r"refuted\s+claims?|ruled\s+out|refused|failed\s+to|fail\s+to|lacks?|untrue|false|unfounded|unsubstantiated)\b|"
+    r"n['’]t\b|未|没有|没|并未|并非|不是|不再|从未|否认|驳斥|无从|不存在|绝非|未获)",
+    re.I,
+)
+# 引述他人观点 / 传闻（reported speech）：不构成本方独立结论
+_REPORTED_SPEECH_RE = re.compile(
+    r"(?:\b(?:according\s+to|allegedly|reportedly|claimed|claims|claiming|argued|argues|suggested|suggests|"
+    r"asserted|alleged|rumou?red?|rumou?rs?|critics?|skeptics?|detractors?|some\s+say|sources\s+say|"
+    r"said|says|stated|states|wrote|writes|noted\s+that|believes?\s+that|is\s+said\s+to|purportedly|so-called)\b|"
+    r"据.{0,8}(?:称|报道|说|透露)|有人(?:称|认为|说)|外媒(?:称|报道)|传闻|据说|消息(?:称|人士)|"
+    r"质疑(?:称|者|认为)|所谓|(?:声称|宣称|表示|指出|爆料)|(?:认为|指出)(?:该|其)?(?:方案|标准|项目|计划))",
+    re.I,
+)
+# 反事实 / 条件 / 假设 / 将来时（不是已发生事实）
+_HYPOTHETICAL_RE = re.compile(
+    r"(?:\b(?:if|unless|suppose|supposing|assuming|had\s+\w+\s+(?:been|not)|would\s+have|would\s+be|"
+    r"could\s+have|might\s+have|were\s+to|otherwise|in\s+the\s+event|potential(?:ly)?|risk\s+that|"
+    r"fear(?:s|ed)?\s+that|expected\s+to\s+be|planned\s+to\s+be|scheduled\s+to|will\s+be|"
+    r"threatened\s+to\s+be|poised\s+to\s+be|may\s+(?:have\s+been|be)|might\s+be|could\s+be|"
+    r"appears?\s+to|seems?\s+to|supposedly|unconfirmed)\b|"
+    r"如果|若|假如|倘若|一旦|否则|可能|或将|恐将|恐|预计将被|拟被|将要|将会|潜在|理论上)",
+    re.I,
+)
+# 本方独立实验结果（真实强证伪的正例特征：自家实验/独立重复实验报告相反结论）
+_FIRST_PARTY_EXPERIMENT_RE = re.compile(
+    r"(?:\b(?:our|we|ours)\b[^.]{0,80}?\b(?:independent\s+)?(?:experiment|experiments|replicat\w+|study|"
+    r"benchmark(?:s)?|measurement|measurements|tests?|audit|trial)\b|"
+    r"\b(?:independent|third-party|peer-reviewed)\s+(?:experiment|replication|study|audit|test)s?\b|"
+    r"我方|我们的?(?:独立)?(?:实验|复现|重复实验|实测|评测|审计)|独立(?:实验|复现|评测|测算))",
+    re.I,
+)
+_QUOTE_CHARS = ('"', "'", "“", "”", "‘", "’", "「", "」", "『", "』", "《", "》", "`")
+
+
+def _clause_bounds(text: str) -> list[tuple[int, int]]:
+    bounds: list[tuple[int, int]] = []
+    start = 0
+    for m in _CLAUSE_SPLIT_RE.finditer(text):
+        end = m.start()
+        if end > start:
+            bounds.append((start, end))
+        start = max(start, m.end())
+    if start < len(text):
+        bounds.append((start, len(text)))
+    return bounds or [(0, len(text))]
+
+
+def _clause_of(text: str, pos: int) -> str:
+    for a, b in _clause_bounds(text):
+        if a <= pos <= b:
+            return text[a:b]
+    return text
+
+
+def _inside_quotes(text: str, pos: int) -> bool:
+    """判断 pos 是否落在引号区间内（引述他人观点的直接特征）。"""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in _QUOTE_CHARS:
+            depth = 1 - depth
+        if i == pos:
+            return depth == 1
+    return False
+
+
+def classify_claim_scope(sentence: str) -> dict:
+    """判定一句含强证伪线索词的话是否真的构成本方强证伪主张（v0.6.2 SIG-02）。
+
+    返回 {impact, reason, flags}：
+      · impact 为 None 表示该句不构成强证伪（保留原 WEAKENS/NONE 语义，由上层决定）；
+      · 出现否定范围/双重否定/引述他人/反事实或条件句时，返回**降级**判定
+        （UNVERIFIED / PENDING_REVIEW），绝不直接给出 FALSIFIES；
+      · 只有"未受范围影响 + 有本方独立实验/独立重复证据"或"未受范围影响的直接事实陈述"
+        才保留 FALSIFIES（真实强证伪正例不可丢）。
+    """
+    text = str(sentence or "")
+    strong = _STRONG_FALSIFY_RE.search(text)
+    if not strong:
+        return {"impact": None, "reason": "NO_STRONG_CLAIM_CUE", "flags": []}
+
+    cue_pos = strong.start()
+    clause = _clause_of(text, cue_pos)
+    flags: list[str] = []
+
+    negators = _NEGATOR_RE.findall(clause)
+    if len(negators) >= 2:
+        flags.append("DOUBLE_NEGATION")
+    elif len(negators) == 1:
+        flags.append("NEGATION_SCOPE")
+    if _inside_quotes(text, cue_pos):
+        flags.append("QUOTED_ATTRIBUTION")
+    if _REPORTED_SPEECH_RE.search(clause) or _REPORTED_SPEECH_RE.search(text):
+        flags.append("REPORTED_SPEECH")
+    if _HYPOTHETICAL_RE.search(clause) or (
+        _HYPOTHETICAL_RE.search(text) and not _FIRST_PARTY_EXPERIMENT_RE.search(text)
+    ):
+        flags.append("CONDITIONAL_OR_COUNTERFACTUAL")
+    if _FIRST_PARTY_EXPERIMENT_RE.search(text):
+        flags.append("FIRST_PARTY_EXPERIMENT")
+
+    if "NEGATION_SCOPE" in flags:
+        return {"impact": "UNVERIFIED", "reason": "NEGATION_SCOPE_否定句被误读为证伪", "flags": flags}
+    if "DOUBLE_NEGATION" in flags:
+        return {"impact": "PENDING_REVIEW", "reason": "DOUBLE_NEGATION_双重否定需人工复核", "flags": flags}
+    if "QUOTED_ATTRIBUTION" in flags or "REPORTED_SPEECH" in flags:
+        return {"impact": "PENDING_REVIEW", "reason": "REPORTED_SPEECH_引述他人观点", "flags": flags}
+    if "CONDITIONAL_OR_COUNTERFACTUAL" in flags:
+        return {"impact": "UNVERIFIED", "reason": "CONDITIONAL_OR_COUNTERFACTUAL_条件/反事实句", "flags": flags}
+    return {"impact": "FALSIFIES", "reason": "DIRECT_STRONG_CLAIM", "flags": flags}
+
 
 def _extract_counter_quote(body: str, anchor_terms: list[str]) -> tuple[dict | None, str]:
-    """在正文中定位同时包含（或相邻包含）信号线索词与反向警示词的原句并做逐字核验。"""
+    """在正文中定位同时包含（或相邻包含）信号线索词与反向警示词的原句并做逐字核验。
+
+    v0.6.2 SIG-02：强证伪线索词命中后必须先过 `classify_claim_scope` 的主张范围分析；
+    否定句 / 引述他人观点 / 双重否定 / 反事实条件句一律降级为 UNVERIFIED 或 PENDING_REVIEW，
+    只有未受范围影响的直接结论（含本方独立实验）才保留 FALSIFIES。
+    """
     if not body or len(body) < 50:
         return None, "NONE"
     sents = [s.strip() for s in _SENT_SPLIT_RE.split(body) if 25 <= len(s.strip()) <= 380]
@@ -51,9 +179,16 @@ def _extract_counter_quote(body: str, anchor_terms: list[str]) -> tuple[dict | N
         window_text = " ".join(sents[max(0, idx - 1): min(len(sents), idx + 2)]).lower()
         if anchors_low and not any(a in window_text for a in anchors_low):
             continue
+        scope = classify_claim_scope(sent)
+        if scope["impact"] is None:
+            impact = "WEAKENS"
+        else:
+            impact = scope["impact"]
         vq = quote_verifier.verify_quote(sent, None, body)
         if vq.get("quote_verified") and vq.get("snippet"):
-            impact = "FALSIFIES" if _STRONG_FALSIFY_RE.search(sent) else "WEAKENS"
+            vq["claim_impact"] = impact
+            vq["claim_reason"] = scope["reason"]
+            vq["claim_flags"] = scope["flags"]
             return vq, impact
     return None, "NONE"
 
@@ -147,6 +282,7 @@ def verify_signal_counter_evidence(
     anchor_terms = anchor_terms[:6]
 
     new_counter_items: list[dict] = []
+    downgraded_n = 0
     con = raw_connect()
     try:
         # 1) 检查关联事件中已存在的争议/撤回主张
@@ -237,25 +373,41 @@ def verify_signal_counter_evidence(
             is_external_to_support = (aid not in linked_aids) and (ident not in sup_identities)
             # 若是支撑文章自身提到的工程局限，仅记为 LIMITATION (NONE/轻度提示)，不虚增外部反驳源；
             # 若是独立外部文章提出的反例/既有方案/风险，则正式计入 WEAKENS / FALSIFIES！
-            eff_impact = impact if is_external_to_support else "NONE"
-            ctype = (
-                "NEGATIVE_RESULT"
-                if eff_impact == "FALSIFIES"
-                else ("MATURE_SOLUTION" if is_external_to_support else "LIMITATION")
-            )
+            # v0.6.2 SIG-02：范围降级（否定/引述/反事实）保留记录但**不计入** weakens/falsifies 计数。
+            downgraded = False
+            if not is_external_to_support:
+                eff_impact = "NONE"
+            elif impact in ("FALSIFIES", "WEAKENS"):
+                eff_impact = impact
+            elif impact in ("UNVERIFIED", "PENDING_REVIEW"):
+                eff_impact = impact
+                downgraded = True
+            else:
+                eff_impact = "NONE"
+            if eff_impact == "FALSIFIES":
+                ctype = "NEGATIVE_RESULT"
+            elif downgraded:
+                ctype = "SCOPE_DOWNGRADED"
+                downgraded_n += 1
+            elif is_external_to_support:
+                ctype = "MATURE_SOLUTION"
+            else:
+                ctype = "LIMITATION"
             pub_dt = None
             if art.get("published_at"):
                 try:
                     pub_dt = datetime.fromisoformat(str(art["published_at"]).replace("Z", "")[:19])
                 except ValueError:
                     pub_dt = None
+            prefix = "【独立反例/约束】"
+            if downgraded:
+                prefix = f"【主张范围降级·不计入证伪：{vq.get('claim_reason') or eff_impact}】"
+            elif not is_external_to_support:
+                prefix = "【原文披露局限】"
             new_counter_items.append({
                 "check_type": ctype,
                 "title": art.get("title_zh") or art.get("original_title"),
-                "summary": (
-                    f"{'【独立反例/约束】' if is_external_to_support else '【原文披露局限】'}"
-                    f"{vq['snippet'][:280]}"
-                ),
+                "summary": f"{prefix}{vq['snippet'][:280]}",
                 "source": art.get("pub_name") or "馆藏原文",
                 "article_id": aid,
                 "url": art.get("original_url"),
@@ -398,6 +550,15 @@ def verify_signal_counter_evidence(
         else:
             sig.falsification_notes = "已完成本地全文库反例扫描，暂未发现直接反驳材料；可继续通过主动研究追踪外部反例。"
 
+        downgraded_total = sum(
+            1 for c in existing_ce if str(c.impact or "").upper() in ("UNVERIFIED", "PENDING_REVIEW")
+        )
+        if downgraded_total:
+            sig.falsification_notes = (
+                f"{sig.falsification_notes} 另有 {downgraded_total} 条命中强证伪词但属否定句/引述他人观点/"
+                "双重否定/条件反事实句，已按主张范围判定降级为 UNVERIFIED / PENDING_REVIEW，不计入证伪计数。"
+            )
+
         sig.last_updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         s.add(SignalSnapshot(
             signal_id=signal_id,
@@ -419,6 +580,7 @@ def verify_signal_counter_evidence(
             "counter_evidence_count": sig.counter_evidence_count,
             "weakens_independent": weak_ind,
             "falsifies_independent": fals_ind,
+            "scope_downgraded": downgraded_total,
             "task_id": created_task_id,
             "falsification_notes": sig.falsification_notes,
         }

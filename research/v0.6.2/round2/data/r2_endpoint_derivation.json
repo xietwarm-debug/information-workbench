@@ -1,0 +1,1528 @@
+{
+  "generated_at": "2026-11-30T03:07:31+00:00",
+  "defect": "R2-01：结构化采集端点仍包含发布网页与 API 文档页",
+  "policy": {
+    "original_entry_kept": "publication_url / 原 collection_endpoints 逐字保留",
+    "sample_validated_rule": "≥1 条真实条目且发布时间可得；否则不得标 SAMPLE_VALIDATED",
+    "disabled_rule": "未取得真实样本 → enabled=false 且在产物中记录失败原因"
+  },
+  "budget": {
+    "total": 20,
+    "total_limit": 40,
+    "per_source_limit": 3,
+    "by_source": {
+      "src_r2_global_ardupilot_releases": 1,
+      "src_r2_global_autoware_releases": 1,
+      "src_r2_global_freecad_releases": 1,
+      "src_r2_global_llamacpp_releases": 1,
+      "src_r2_global_moveit2_releases": 1,
+      "src_r2_global_opencv_releases": 1,
+      "src_r2_global_px4_releases": 1,
+      "src_r2_global_ros2_releases": 1,
+      "src_r2_global_sglang_releases": 1,
+      "src_r2_uk_find_a_tender_ocds": 1,
+      "src_r2_us_amd_rocm_rn": 1,
+      "src_r2_us_crewai_releases": 1,
+      "src_r2_us_deepspeed_releases": 1,
+      "src_r2_us_hf_transformers_releases": 1,
+      "src_r2_us_intel_openvino_releases": 1,
+      "src_r2_us_langgraph_releases": 1,
+      "src_r2_us_nvidia_isaaclab_releases": 1,
+      "src_r2_us_nvidia_tensorrt_releases": 1,
+      "src_r2_us_ollama_releases": 1,
+      "src_r2_us_ray_releases": 1
+    }
+  },
+  "summary": {
+    "github_html_endpoints": 19,
+    "github_sample_validated": 19,
+    "github_failed": 0,
+    "ocds_derived": true,
+    "ocds_sample_validated": true,
+    "status_counts": {
+      "SAMPLE_VALIDATED": 20
+    },
+    "total_records_touched": 20,
+    "total_requests": 20
+  },
+  "results": [
+    {
+      "source_id": "src_r2_global_ardupilot_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/ArduPilot/ardupilot/releases",
+        "collection_endpoints": [
+          "https://github.com/ArduPilot/ardupilot/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ArduPilot/ardupilot/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ArduPilot/ardupilot/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ArduPilot/ardupilot/releases.atom",
+          "api_url": "https://api.github.com/repos/ArduPilot/ardupilot/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ArduPilot/ardupilot/releases.atom",
+        "final_url": "https://github.com/ArduPilot/ardupilot/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 466,
+        "bytes": 7723,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-19T22:26:35Z",
+        "items": [
+          {
+            "title": "Tracker-4.7.3",
+            "published": "2026-11-19T22:26:35Z",
+            "url": "https://github.com/ArduPilot/ardupilot/releases/tag/Tracker-4.7.3",
+            "content_chars": 227,
+            "content_head": "Tracker-4.7.3 was released on 19-Nov-2026 \nRelease announcement:  https://discuss.ardupilot.org/t/tracker-4-7-3-released/146258"
+          },
+          {
+            "title": "Sub-4.7.3",
+            "published": "2026-11-19T22:25:59Z",
+            "url": "https://github.com/ArduPilot/ardupilot/releases/tag/Sub-4.7.3",
+            "content_chars": 215,
+            "content_head": "Sub-4.7.3 was released on 19-Nov-2026 \nRelease announcement:  https://discuss.ardupilot.org/t/sub-4-7-3-released/146259"
+          },
+          {
+            "title": "Rover-4.7.3",
+            "published": "2026-11-19T22:29:04Z",
+            "url": "https://github.com/ArduPilot/ardupilot/releases/tag/Rover-4.7.3",
+            "content_chars": 265,
+            "content_head": "Rover-4.7.3 was released as the stable firmware for rovers and boats on 19-Nov-2026 \nRelease announcement:  https://discuss.ardupilot.org/t/rover-4-7-3-released/146257"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_autoware_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/autowarefoundation/autoware/releases",
+        "collection_endpoints": [
+          "https://github.com/autowarefoundation/autoware/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/autowarefoundation/autoware/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/autowarefoundation/autoware/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/autowarefoundation/autoware/releases.atom",
+          "api_url": "https://api.github.com/repos/autowarefoundation/autoware/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/autowarefoundation/autoware/releases.atom",
+        "final_url": "https://github.com/autowarefoundation/autoware/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 1094,
+        "bytes": 245379,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-10T00:47:46Z",
+        "items": [
+          {
+            "title": "2.1.0",
+            "published": "2026-11-10T00:47:46Z",
+            "url": "https://github.com/autowarefoundation/autoware/releases/tag/2.1.0",
+            "content_chars": 12213,
+            "content_head": "Autoware 2.1 moves the CUDA base packages into Autoware Core and publishes Docker images for the CUDA layer of Core. \n Highlights \n The CUDA layer of Autoware Core \n The CUDA base packages left Autoware Universe. They are now in the new re"
+          },
+          {
+            "title": "2.0.0",
+            "published": "2026-10-29T11:18:45Z",
+            "url": "https://github.com/autowarefoundation/autoware/releases/tag/2.0.0",
+            "content_chars": 38331,
+            "content_head": "Autoware 2.0 adds AI planning next to the rule-based stack, moves the Autoware Foundation models to Hugging Face, and introduces the Autoware Index and the Autoware Reference Design. \n Highlights \n Choose a rule-based or an AI planner \n Au"
+          },
+          {
+            "title": "1.9.0",
+            "published": "2026-07-16T04:59:59Z",
+            "url": "https://github.com/autowarefoundation/autoware/releases/tag/1.9.0",
+            "content_chars": 13529,
+            "content_head": "Features \n \n [docker] Bake runtime deps into devel images ( #7104 ) \n [docker,ansible] Support NVIDIA Thor (Jetson + DRIVE) on JetPack 7 / SBSA CUDA 13 ( #7108 ) \n [devcontainer] Migrate to docker-compose, add GUI forwarding ( #7098 ) \n [r"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_freecad_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/FreeCAD/FreeCAD/releases",
+        "collection_endpoints": [
+          "https://github.com/FreeCAD/FreeCAD/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/FreeCAD/FreeCAD/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/FreeCAD/FreeCAD/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/FreeCAD/FreeCAD/releases.atom",
+          "api_url": "https://api.github.com/repos/FreeCAD/FreeCAD/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/FreeCAD/FreeCAD/releases.atom",
+        "final_url": "https://github.com/FreeCAD/FreeCAD/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 711,
+        "bytes": 26437,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-27T11:21:33Z",
+        "items": [
+          {
+            "title": "FreeCAD 26.3 Release Candidate 3",
+            "published": "2026-11-27T11:21:33Z",
+            "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3rc3",
+            "content_chars": 1984,
+            "content_head": "This is the third release candidate for FreeCAD 26.3, and if nothing new turns up, the last one.  \n There are no open blockers for 26.3. Unless a new one is reported in the coming days, the stable release follows in the next weeks. \n Chan"
+          },
+          {
+            "title": "Development Build weekly-2026.11.26",
+            "published": "2026-11-26T12:41:37Z",
+            "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.26",
+            "content_chars": 1511,
+            "content_head": "Important  Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment. \n \n  Changes since last weekly:    weekly-2026.11.25...weekly-2026.11.26"
+          },
+          {
+            "title": "Development Build weekly-2026.11.25",
+            "published": "2026-11-25T13:27:21Z",
+            "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.25",
+            "content_chars": 1511,
+            "content_head": "Important  Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment. \n \n  Changes since last weekly:    weekly-2026.11.18...weekly-2026.11.25"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_llamacpp_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/ggml-org/llama.cpp/releases",
+        "collection_endpoints": [
+          "https://github.com/ggml-org/llama.cpp/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ggml-org/llama.cpp/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ggml-org/llama.cpp/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+          "api_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+        "final_url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 1100,
+        "bytes": 94056,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-30T02:07:00Z",
+        "items": [
+          {
+            "title": "b12855",
+            "published": "2026-11-30T02:07:00Z",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12855",
+            "content_chars": 7849,
+            "content_head": "server : include timings in Anthropic /v1/messages responses ( #30244 ) \n Add the timings object to the non-streaming response and to the final \nmessage_delta event of the stream, as the OpenAI chat and Responses \npaths already do. Clien"
+          },
+          {
+            "title": "b12854",
+            "published": "2026-11-30T01:04:47Z",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12854",
+            "content_chars": 7469,
+            "content_head": "common : share the kv arg parser with llama-bench ( #32831 ) \n Assisted-by: Codex \n \n  Website:  \n \n  https://llama.app  \n \n  Attestations:  \n \n  https://github.com/ggml-org/llama.cpp/attestations/73831536  \n \n  macOS/iOS:  \n \n  macOS Ap"
+          },
+          {
+            "title": "b12853",
+            "published": "2026-11-30T00:24:57Z",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12853",
+            "content_chars": 7602,
+            "content_head": "server : pass in --json-schema to chat parsing ( #31862 ) \n \n \n server : apply --json-schema through the chat template \n \n \n server : update comment \n \n \n cont : move field \n \n \n \n  Website:  \n \n  https://llama.app  \n \n  Attestations:"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_moveit2_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/ros-planning/moveit2/releases",
+        "collection_endpoints": [
+          "https://github.com/ros-planning/moveit2/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ros-planning/moveit2/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ros-planning/moveit2/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ros-planning/moveit2/releases.atom",
+          "api_url": "https://api.github.com/repos/ros-planning/moveit2/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ros-planning/moveit2/releases.atom",
+        "final_url": "https://github.com/moveit/moveit2/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 860,
+        "bytes": 5401,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-18T19:46:49Z",
+        "items": [
+          {
+            "title": "2.15.3",
+            "published": "2026-11-18T19:46:49Z",
+            "url": "https://github.com/moveit/moveit2/releases/tag/2.15.3",
+            "content_chars": 13,
+            "content_head": "2.15.3"
+          },
+          {
+            "title": "2.15.2",
+            "published": "2026-09-16T16:54:50Z",
+            "url": "https://github.com/moveit/moveit2/releases/tag/2.15.2",
+            "content_chars": 13,
+            "content_head": "2.15.2"
+          },
+          {
+            "title": "2.5.10",
+            "published": "2026-09-01T17:40:03Z",
+            "url": "https://github.com/moveit/moveit2/releases/tag/2.5.10",
+            "content_chars": 13,
+            "content_head": "2.5.10"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_opencv_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/opencv/opencv/releases",
+        "collection_endpoints": [
+          "https://github.com/opencv/opencv/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/opencv/opencv/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/opencv/opencv/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/opencv/opencv/releases.atom",
+          "api_url": "https://api.github.com/repos/opencv/opencv/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/opencv/opencv/releases.atom",
+        "final_url": "https://github.com/opencv/opencv/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 492,
+        "bytes": 12350,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-07T06:23:20Z",
+        "items": [
+          {
+            "title": "OpenCV 5.1.0",
+            "published": "2026-11-07T06:23:20Z",
+            "url": "https://github.com/opencv/opencv/releases/tag/5.1.0",
+            "content_chars": 150,
+            "content_head": "OpenCV 5.1.0 has been released. \n 🛠️ Change log is  here ."
+          },
+          {
+            "title": "OpenCV 4.14.0",
+            "published": "2026-09-10T09:13:36Z",
+            "url": "https://github.com/opencv/opencv/releases/tag/4.14.0",
+            "content_chars": 403,
+            "content_head": "OpenCV 4.14.0 has been released. \n 🛠️ Change log is  here . \n  NOTE:  Windows-on-Arm binaries have been validated on Qualcomm Snapdragon devices. Devices with private L2 caches, PPL auto-partitioning may fail in some cases. For those, we r"
+          },
+          {
+            "title": "OpenCV 5.0.0",
+            "published": "2026-09-10T09:15:36Z",
+            "url": "https://github.com/opencv/opencv/releases/tag/5.0.0",
+            "content_chars": 815,
+            "content_head": "OpenCV 5.0.0 released! \n OpenCV 5.0.0 overview:  https://opencv.org/opencv-5  \nOpenCV 4.x -&gt; 5.x migration guide:  https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration  \n  NOTE:  The original Android SDK  was built with old NDK"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_px4_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/PX4/PX4-Autopilot/releases",
+        "collection_endpoints": [
+          "https://github.com/PX4/PX4-Autopilot/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/PX4/PX4-Autopilot/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/PX4/PX4-Autopilot/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/PX4/PX4-Autopilot/releases.atom",
+          "api_url": "https://api.github.com/repos/PX4/PX4-Autopilot/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/PX4/PX4-Autopilot/releases.atom",
+        "final_url": "https://github.com/PX4/PX4-Autopilot/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 1033,
+        "bytes": 200399,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-24T02:09:02Z",
+        "items": [
+          {
+            "title": "v1.18.0 - Stable Release",
+            "published": "2026-11-24T02:09:02Z",
+            "url": "https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0",
+            "content_chars": 59226,
+            "content_head": "What's Changed \n This release focuses on the link to the ground station, the navigation solution, and the pilot's ability to step in. MAVLink message signing now follows the standard, and v1.18 is the first PX4 release to ship with a softw"
+          },
+          {
+            "title": "v1.18.0-rc3",
+            "published": "2026-11-24T00:46:24Z",
+            "url": "https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0-rc3",
+            "content_chars": 4862,
+            "content_head": "What's Changed \n This is a pre-release for flight testing,  full release notes can be found here . \n Fixes since rc2: \n \n Return: three fixes to Return with a mission landing, two of them regressions from the v1.18 pre-releases. A reverse"
+          },
+          {
+            "title": "v1.18.0-rc2",
+            "published": "2026-11-17T18:54:58Z",
+            "url": "https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0-rc2",
+            "content_chars": 38207,
+            "content_head": "What's Changed \n This is a pre-release for flight testing,  full release notes can be found here . \n Behaviour changes since rc1: \n \n Battery failsafe: the distance-aware return (\"bingo fuel\") is part of  COM_LOW_BAT_ACT  again. Option 3 n"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_ros2_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/ros2/ros2/releases",
+        "collection_endpoints": [
+          "https://github.com/ros2/ros2/releases",
+          "https://docs.ros.org/en/rolling/Releases.html"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API",
+          "HTML_MONITOR"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ros2/ros2/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ros2/ros2/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ros2/ros2/releases.atom",
+          "api_url": "https://api.github.com/repos/ros2/ros2/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ros2/ros2/releases.atom",
+        "final_url": "https://github.com/ros2/ros2/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 732,
+        "bytes": 18749,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-09-14T18:34:12Z",
+        "items": [
+          {
+            "title": "ROS 2 Humble Hawksbill - Patch Release 15",
+            "published": "2026-09-14T18:34:12Z",
+            "url": "https://github.com/ros2/ros2/releases/tag/release-humble-20260914",
+            "content_chars": 997,
+            "content_head": "These are the binary packages for ROS 2 Humble Hawksbill Patch Release 15 (2026-09-14) \n For runtime dependencies, see the binary package  installation instructions . \nYour system must be up-to-date to be compatible with the downloaded pac"
+          },
+          {
+            "title": "ROS Lyrical Luth - Patch Release 2 (2026/08/07)",
+            "published": "2026-08-08T00:05:41Z",
+            "url": "https://github.com/ros2/ros2/releases/tag/release-lyrical-20260807",
+            "content_chars": 722,
+            "content_head": "These are the binary packages for ROS Lyrical Luth Patch Release 2 (2026/08/07) \n For runtime dependencies, see the  binary package installation instructions . \nYour system must be up-to-date to be compatible with the downloaded packages."
+          },
+          {
+            "title": "ROS Lyrical Luth - Patch Release 1 (2026/06/23)",
+            "published": "2026-06-23T20:32:22Z",
+            "url": "https://github.com/ros2/ros2/releases/tag/release-lyrical-20260623",
+            "content_chars": 722,
+            "content_head": "These are the binary packages for ROS Lyrical Luth Patch Release 1 (2026/06/23) \n For runtime dependencies, see the  binary package installation instructions . \nYour system must be up-to-date to be compatible with the downloaded packages."
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_global_sglang_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/sgl-project/sglang/releases",
+        "collection_endpoints": [
+          "https://github.com/sgl-project/sglang/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/sgl-project/sglang/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/sgl-project/sglang/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/sgl-project/sglang/releases.atom",
+          "api_url": "https://api.github.com/repos/sgl-project/sglang/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/sgl-project/sglang/releases.atom",
+        "final_url": "https://github.com/sgl-project/sglang/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 3469,
+        "bytes": 1515782,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-18T00:34:15Z",
+        "items": [
+          {
+            "title": "router-v0.1.0",
+            "published": "2026-11-18T00:34:15Z",
+            "url": "https://github.com/sgl-project/sglang/releases/tag/router-v0.1.0",
+            "content_chars": 77,
+            "content_head": "[CI] sgl-router: Release the router image and PyPI wheel from router-…"
+          },
+          {
+            "title": "v0.5.23",
+            "published": "2026-11-02T22:14:10Z",
+            "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
+            "content_chars": 194805,
+            "content_head": "Highlights \n  1007 PRs from 257 contributors.  \n New models \n \n \n \n Model \n Type \n Cookbook \n \n \n \n \n Muse Spark Open \n LLM / VLM \n  link  \n \n \n Beam-1.0 \n LLM / VLM \n  link  \n \n \n MiniMax-M3.1-Flash \n LLM / VLM \n  link  \n \n \n MiniCPM-V 4."
+          },
+          {
+            "title": "v0.5.22",
+            "published": "2026-10-19T05:55:53Z",
+            "url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.22",
+            "content_chars": 208930,
+            "content_head": "Highlights \n  950 PRs from 245 contributors.  \n New models \n \n \n \n Model \n Type \n Cookbook \n \n \n \n \n Clef / Clef Flash \n LLM / VLM \n  link  \n \n \n PPLX-Decider v1 / v1.1 \n LLM / VLM \n  link  \n \n \n EmbeddingGemma 2 \n LLM / VLM \n  link"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_amd_rocm_rn",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": false,
+      "original_research_entry": {
+        "publication_url": "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
+        "collection_endpoints": [
+          "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
+          "https://github.com/ROCm/ROCm/releases"
+        ],
+        "collection_methods": [
+          "HTML_MONITOR",
+          "ATOM"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ROCm/ROCm/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ROCm/ROCm/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ROCm/ROCm/releases.atom",
+          "api_url": "https://api.github.com/repos/ROCm/ROCm/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ROCm/ROCm/releases.atom",
+        "final_url": "https://github.com/ROCm/legacy-rocm-build/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 1151,
+        "bytes": 674355,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-07-16T03:35:51Z",
+        "items": [
+          {
+            "title": "ROCm 7.14.0 Release",
+            "published": "2026-07-16T03:35:51Z",
+            "url": "https://github.com/ROCm/legacy-rocm-build/releases/tag/rocm-7.14.0",
+            "content_chars": 51258,
+            "content_head": "ROCm Core SDK 7.14.0 release notes \n ROCm Core SDK 7.14.0 transitions ROCm to  TheRock , a build and release system that introduces a modular architecture to improve flexibility, maintainability, and alignment with community use cases:"
+          },
+          {
+            "title": "test-search",
+            "published": "2026-07-15T16:31:19Z",
+            "url": "https://github.com/ROCm/legacy-rocm-build/releases/tag/test-search",
+            "content_chars": 77,
+            "content_head": "Merge preview stream (7.9, 7.10, 7.11, 7.12, 7.13) and 7.14 docs into…"
+          },
+          {
+            "title": "ROCm 7.2.4 Release",
+            "published": "2026-05-29T21:01:10Z",
+            "url": "https://github.com/ROCm/legacy-rocm-build/releases/tag/rocm-7.2.4",
+            "content_chars": 42569,
+            "content_head": "ROCm 7.2.4 release notes \n ROCm 7.2.4 is a quality release focused on performance and stability fixes for AI inference workloads on AMD Instinct GPUs. \n \n  Release highlights  \n  ROCm binaries  \n \n    \n Release highlights \n The following a"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_crewai_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/crewAIInc/crewAI/releases",
+        "collection_endpoints": [
+          "https://github.com/crewAIInc/crewAI/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/crewAIInc/crewAI/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/crewAIInc/crewAI/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/crewAIInc/crewAI/releases.atom",
+          "api_url": "https://api.github.com/repos/crewAIInc/crewAI/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/crewAIInc/crewAI/releases.atom",
+        "final_url": "https://github.com/crewAIInc/crewAI/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 456,
+        "bytes": 37457,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-24T03:54:54Z",
+        "items": [
+          {
+            "title": "1.15.45",
+            "published": "2026-11-24T03:54:54Z",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.45",
+            "content_chars": 5513,
+            "content_head": "What's Changed \n Features \n \n Add ability to save HTML or markdown output as a PDF artifact. \n \n Bug Fixes \n \n Fix dependency issue by bumping e2b for Python &gt;=3.11 to pull patched wcmatch. \n Wrap file-like inputs in  normalize_input_fi"
+          },
+          {
+            "title": "1.15.44",
+            "published": "2026-11-19T17:59:49Z",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.44",
+            "content_chars": 3631,
+            "content_head": "What's Changed \n Features \n \n Add capability to save files as versioned, shareable artifacts. \n \n Bug Fixes \n \n Fix inline agent and crew action references relative to the flow file. \n Stop duplicating kept separators when merging chunks."
+          },
+          {
+            "title": "1.15.43",
+            "published": "2026-11-19T04:12:47Z",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.43",
+            "content_chars": 1013,
+            "content_head": "What's Changed \n Bug Fixes \n \n Fix detection of multimodal support for Claude 5. \n \n Documentation \n \n Update snapshot and changelog for v1.15.42. \n \n Contributors \n  Vidit Ostwal (@Vidit-Ostwal) ,  Anubhav Lal (@anubhavlal07) ,  João Mour"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_deepspeed_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/deepspeedai/DeepSpeed/releases",
+        "collection_endpoints": [
+          "https://github.com/deepspeedai/DeepSpeed/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/deepspeedai/DeepSpeed/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/deepspeedai/DeepSpeed/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/deepspeedai/DeepSpeed/releases.atom",
+          "api_url": "https://api.github.com/repos/deepspeedai/DeepSpeed/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/deepspeedai/DeepSpeed/releases.atom",
+        "final_url": "https://github.com/deepspeedai/DeepSpeed/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 896,
+        "bytes": 308357,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-28T22:22:02Z",
+        "items": [
+          {
+            "title": "v0.20.2",
+            "published": "2026-11-28T22:22:02Z",
+            "url": "https://github.com/deepspeedai/DeepSpeed/releases/tag/v0.20.2",
+            "content_chars": 19566,
+            "content_head": "What's Changed \n \n Add subchannel FP8/INT8 quantized training for nn.Linear and AutoEP experts by  @PKUWZP  in  #9131  \n Release the GIL during native CPU Adam updates by  @Gxj230958  in  #9035  \n Average qgZ gradients over every rank, not"
+          },
+          {
+            "title": "nightly-last-green: Support quantizer on ROCM and gate fused_glu compatibility (#9168)",
+            "published": "2026-11-28T01:16:00Z",
+            "url": "https://github.com/deepspeedai/DeepSpeed/releases/tag/nightly-last-green",
+            "content_chars": 4736,
+            "content_head": "Changes \n  csrc/includes/reduction_utils.h  \n All behavioral changes are strictly inside  #ifdef __HIP_PLATFORM_AMD__  \n/  #if defined(__HIP_PLATFORM_AMD__)  guards. The only change visible to \nCUDA builds is  #include &lt;utility&gt;  (ne"
+          },
+          {
+            "title": "nightly-cpu-multi-last-green",
+            "published": "2026-11-28T23:32:58Z",
+            "url": "https://github.com/deepspeedai/DeepSpeed/releases/tag/nightly-cpu-multi-last-green",
+            "content_chars": 77,
+            "content_head": "fix(autotp): supplement replicated_with_grad_allreduce for q/k-norm w…"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_hf_transformers_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/huggingface/transformers/releases",
+        "collection_endpoints": [
+          "https://github.com/huggingface/transformers/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/huggingface/transformers/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/huggingface/transformers/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/huggingface/transformers/releases.atom",
+          "api_url": "https://api.github.com/repos/huggingface/transformers/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/huggingface/transformers/releases.atom",
+        "final_url": "https://github.com/huggingface/transformers/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 2105,
+        "bytes": 854053,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-24T16:13:08Z",
+        "items": [
+          {
+            "title": "Patch release v5.24.1",
+            "published": "2026-11-24T16:13:08Z",
+            "url": "https://github.com/huggingface/transformers/releases/tag/v5.24.1",
+            "content_chars": 5965,
+            "content_head": "Patch release v5.24.1 \n A patch to fix a bunch of stuff for vLLM, a few distributed issues, and some model fixes (llama4, dory); see the full list \n vLLM related \n \n Fix backward compatibility of the cache rename for remote code ( #51085 )"
+          },
+          {
+            "title": "Release v5.24.0",
+            "published": "2026-11-21T12:43:39Z",
+            "url": "https://github.com/huggingface/transformers/releases/tag/v5.24.0",
+            "content_chars": 133217,
+            "content_head": "Release v5.24.0 \n New Model additions \n Inkling 2 Mini \n   \n Inkling 2 Mini is a multimodal model from Thinking Machines Lab that accepts text and image inputs and generates text outputs. It is a smaller sibling of Inkling 2 Small, added i"
+          },
+          {
+            "title": "Release v5.23.0",
+            "published": "2026-11-13T14:10:57Z",
+            "url": "https://github.com/huggingface/transformers/releases/tag/v5.23.0",
+            "content_chars": 295235,
+            "content_head": "Release v5.23.0 \n New Model additions \n Inkling2 \n   \n Inkling 2 Small is a multimodal model from Thinking Machines Lab that accepts text and image inputs and generates text outputs, and it is intended for use in English and other language"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_intel_openvino_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/openvinotoolkit/openvino/releases",
+        "collection_endpoints": [
+          "https://github.com/openvinotoolkit/openvino/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/openvinotoolkit/openvino/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/openvinotoolkit/openvino/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/openvinotoolkit/openvino/releases.atom",
+          "api_url": "https://api.github.com/repos/openvinotoolkit/openvino/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/openvinotoolkit/openvino/releases.atom",
+        "final_url": "https://github.com/openvinotoolkit/openvino/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 576,
+        "bytes": 75071,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-10-01T13:45:59Z",
+        "items": [
+          {
+            "title": "2026.4.1",
+            "published": "2026-10-01T13:45:59Z",
+            "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.1",
+            "content_chars": 3411,
+            "content_head": "Summary of major features and improvements \n \n Improved  GroupQueryAttention  support for large language models served through the ONNX frontend:\n \n Added causal-attention and partial rotary-embedding support to  GroupQueryAttention , broa"
+          },
+          {
+            "title": "2026.4.0",
+            "published": "2026-09-18T08:02:03Z",
+            "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.0",
+            "content_chars": 12434,
+            "content_head": "Summary of major features and improvements   \n \n \n More GenAI coverage and framework integrations to minimize code changes \n \n New models supported:\n \n On CPU: Gemma-3n \n On CPU, GPU: Kokoro-82M, Qwen3-VL-4B with EAGLE-3, Qwen3-ASR, Muse G"
+          },
+          {
+            "title": "2026.3.1",
+            "published": "2026-08-26T12:42:38Z",
+            "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.3.1",
+            "content_chars": 3139,
+            "content_head": "Summary of major features and improvements   \n \n Functionally enabled Muse-Glimmer-30B model:\n \n Model card and IR available:  OpenVINO/Muse-Glimmer-30B-int4-ov · Hugging Face  \n Notebooks to try:\n \n  Muse Glimmer-30B multimodal reasoning"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_langgraph_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/langchain-ai/langgraph/releases",
+        "collection_endpoints": [
+          "https://github.com/langchain-ai/langgraph/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/langchain-ai/langgraph/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/langchain-ai/langgraph/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/langchain-ai/langgraph/releases.atom",
+          "api_url": "https://api.github.com/repos/langchain-ai/langgraph/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/langchain-ai/langgraph/releases.atom",
+        "final_url": "https://github.com/langchain-ai/langgraph/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 714,
+        "bytes": 41441,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-25T20:52:34Z",
+        "items": [
+          {
+            "title": "langgraph-cli==0.4.44",
+            "published": "2026-11-25T20:52:34Z",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44",
+            "content_chars": 2204,
+            "content_head": "Changes since cli==0.4.43 \n \n feat(cli): add url to deploy list --json ( #9793 ) \n release(cli): 0.4.44 ( #9794 ) \n fix(cli): omit an empty secrets list when updating a deployment ( #9737 ) \n chore(deps): bump opentelemetry-api from 1.45.1"
+          },
+          {
+            "title": "langgraph==1.2.24",
+            "published": "2026-11-20T01:10:26Z",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+            "content_chars": 986,
+            "content_head": "Changes since 1.2.23 \n \n release(langgraph): 1.2.24 ( #9752 ) \n fix(langgraph): handle  REMOVE_ALL_MESSAGES  in  _messages_delta_reducer  and  None  checkpoints in  DeltaChannel  ( #9735 )"
+          },
+          {
+            "title": "langgraph==1.2.23",
+            "published": "2026-11-19T05:33:06Z",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.23",
+            "content_chars": 2210,
+            "content_head": "Changes since 1.2.22 \n \n release(langgraph): 1.2.23 ( #9742 ) \n release(prebuilt): 1.1.3 ( #9741 ) \n fix(langgraph,prebuilt): give Send-dispatched tool calls the same state as an edge ( #9728 ) \n chore(deps): bump opentelemetry-api from 1."
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_nvidia_isaaclab_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/isaac-sim/IsaacLab/releases",
+        "collection_endpoints": [
+          "https://github.com/isaac-sim/IsaacLab/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/isaac-sim/IsaacLab/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/isaac-sim/IsaacLab/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/isaac-sim/IsaacLab/releases.atom",
+          "api_url": "https://api.github.com/repos/isaac-sim/IsaacLab/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/isaac-sim/IsaacLab/releases.atom",
+        "final_url": "https://github.com/isaac-sim/IsaacLab/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 612,
+        "bytes": 163222,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-10-20T02:32:48Z",
+        "items": [
+          {
+            "title": "v3.0.0",
+            "published": "2026-10-20T02:32:48Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0",
+            "content_chars": 67582,
+            "content_head": "Isaac Lab 3.0 \n  Isaac Lab 3.0 is now generally available.  \n  v3.0.0  is the official Isaac Lab 3.0 release and the recommended baseline for new projects and migrations from Isaac Lab 2.x. \n Isaac Lab 3.0 establishes the foundation for th"
+          },
+          {
+            "title": "Interactive browser demos",
+            "published": "2026-10-27T11:57:11Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/interactive-demos",
+            "content_chars": 2085,
+            "content_head": "Prebuilt Newton WebAssembly simulations, their browser viewer, and exporter source for Isaac Lab documentation. \n The documentation stages one reviewed, commit-named archive and verifies its SHA-256. This release is the permanent bundle co"
+          },
+          {
+            "title": "browser-demos-v6: [Demo] Add standalone NIST assembly playback (#8421)",
+            "published": "2026-10-14T17:19:54Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v6",
+            "content_chars": 5140,
+            "content_head": "Description \n Add  isaaclab demo nist , a standalone ten-part NIST assembly demo \ndriven by an exported TorchScript policy. It runs independent boards \nwith Newton, supports headless playback and Newton GL or RTX viewing, \nand resets each"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_nvidia_tensorrt_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/NVIDIA/TensorRT/releases",
+        "collection_endpoints": [
+          "https://github.com/NVIDIA/TensorRT/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/NVIDIA/TensorRT/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/NVIDIA/TensorRT/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/NVIDIA/TensorRT/releases.atom",
+          "api_url": "https://api.github.com/repos/NVIDIA/TensorRT/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/NVIDIA/TensorRT/releases.atom",
+        "final_url": "https://github.com/NVIDIA/TensorRT/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 478,
+        "bytes": 17100,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-18T22:35:20Z",
+        "items": [
+          {
+            "title": "TensorRT 11.5 Release",
+            "published": "2026-11-18T22:35:20Z",
+            "url": "https://github.com/NVIDIA/TensorRT/releases/tag/v11.5",
+            "content_chars": 1449,
+            "content_head": "For more information, see the  11.5 release notes  \n \n \n General \n \n Updated default CUDA version to 13.5. \n \n \n \n Parsers \n \n Added support for ONNX opset 25 and updated the supported ONNX release to 1.22.0. \n Updated the CMake build to l"
+          },
+          {
+            "title": "TensorRT 11.4 Release",
+            "published": "2026-10-09T17:55:05Z",
+            "url": "https://github.com/NVIDIA/TensorRT/releases/tag/v11.4",
+            "content_chars": 547,
+            "content_head": "For more information, see the  11.4 release notes : \n \n Parsers\n \n Added IRefitterObserver class and IParser::setRefitObserver to better handle refittable weights when parsing. \n \n \n Plugins\n \n Added various C++20 updates to plugin source"
+          },
+          {
+            "title": "TensorRT 11.3 Release",
+            "published": "2026-09-22T19:39:44Z",
+            "url": "https://github.com/NVIDIA/TensorRT/releases/tag/v11.3",
+            "content_chars": 551,
+            "content_head": "For more information, see the  11.3 release notes : \n General \n \n Updated default CUDA version to 13.4 \n \n Demos \n \n Removed demoDiffusion. \n \n Parsers \n \n Refactored how external weights are handled in IParserRefitter \n \n Samples \n \n Remo"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_ollama_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/ollama/ollama/releases",
+        "collection_endpoints": [
+          "https://github.com/ollama/ollama/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ollama/ollama/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ollama/ollama/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ollama/ollama/releases.atom",
+          "api_url": "https://api.github.com/repos/ollama/ollama/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ollama/ollama/releases.atom",
+        "final_url": "https://github.com/ollama/ollama/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 600,
+        "bytes": 18702,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-28T23:06:39Z",
+        "items": [
+          {
+            "title": "v0.40.20",
+            "published": "2026-11-28T23:06:39Z",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
+            "content_chars": 819,
+            "content_head": "What's Changed \n \n bump llama-server by  @pdevine  in  #19953  \n \n  Full Changelog :   v0.40.19...v0.40.20-rc0"
+          },
+          {
+            "title": "v0.40.19",
+            "published": "2026-11-27T21:47:32Z",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+            "content_chars": 2123,
+            "content_head": "What's Changed \n \n inkling2: faster short histories, draft proposals and conv snapshots by  @dhiltgen  in  #19881  \n mlxrunner: compact Engram history buffers by  @pdevine  in  #19913  \n bump llama-server by  @pdevine  in  #19917  \n \n  Ful"
+          },
+          {
+            "title": "v0.40.19-rc0",
+            "published": "2026-11-26T06:20:48Z",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19-rc0",
+            "content_chars": 373,
+            "content_head": "bump llama-server ( #19917 )"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_us_ray_releases",
+      "kind": "github_releases",
+      "primary_endpoint_is_html_gh": true,
+      "original_research_entry": {
+        "publication_url": "https://github.com/ray-project/ray/releases",
+        "collection_endpoints": [
+          "https://github.com/ray-project/ray/releases"
+        ],
+        "collection_methods": [
+          "ATOM",
+          "REST_API"
+        ],
+        "note": "原始研究入口逐字保留（不删除、不改写）"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://github.com/ray-project/ray/releases.atom",
+        "alt_machine_endpoints": [
+          "https://api.github.com/repos/ray-project/ray/releases"
+        ],
+        "endpoint_kind": "github_releases",
+        "adapter": "github_releases",
+        "adapter_config": {
+          "feed_url": "https://github.com/ray-project/ray/releases.atom",
+          "api_url": "https://api.github.com/repos/ray-project/ray/releases",
+          "pagination": "atom 无分页（固定最近 10 条）；api 用 per_page(≤100)+Link rel=next",
+          "incremental": "atom: 用 <entry><updated> 水位线去重；api: If-None-Match/ETag + since",
+          "auth": "atom 免认证；api 未认证 60 次/小时（建议注入 GITHUB_TOKEN）",
+          "requires_token_for_api": true
+        }
+      },
+      "attempt": {
+        "requested_url": "https://github.com/ray-project/ray/releases.atom",
+        "final_url": "https://github.com/ray-project/ray/releases.atom",
+        "mime": "application/atom+xml",
+        "http_status": 200,
+        "elapsed_ms": 1495,
+        "bytes": 527833,
+        "requests": 1,
+        "rate_limit_headers": {}
+      },
+      "sample": {
+        "entries": 10,
+        "date_available": true,
+        "latest_published": "2026-11-23T18:48:03Z",
+        "items": [
+          {
+            "title": "Ray-2.60.1",
+            "published": "2026-11-23T18:48:03Z",
+            "url": "https://github.com/ray-project/ray/releases/tag/ray-2.60.1",
+            "content_chars": 14828,
+            "content_head": "Security fixes \n brotli \n \n   CVE-2026-111497   ( GHSA-9v8h-qqgm-4m35 ): an out-of-bounds write in the Brotli decoder in  brotli  1.0.3 through 1.2.0, fixed in 1.2.1. It is listed in CISA KEV. \n  Python requirements:   brotli , which Ray g"
+          },
+          {
+            "title": "Ray-2.59.2",
+            "published": "2026-11-23T18:45:40Z",
+            "url": "https://github.com/ray-project/ray/releases/tag/ray-2.59.2",
+            "content_chars": 9961,
+            "content_head": "Security fixes \n brotli \n \n   CVE-2026-111497   ( GHSA-9v8h-qqgm-4m35 ): an out-of-bounds write in the Brotli decoder in  brotli  1.0.3 through 1.2.0, fixed in 1.2.1. It is listed in CISA KEV. \n  Python requirements:   brotli , which Ray g"
+          },
+          {
+            "title": "Ray-2.58.2",
+            "published": "2026-11-19T01:39:25Z",
+            "url": "https://github.com/ray-project/ray/releases/tag/ray-2.58.2",
+            "content_chars": 7521,
+            "content_head": "Security fixes \n eMudhra intermediate CA compromise \n The eMudhra intermediate CA keys were reported compromised on October 20, 2026. pip trusts its own vendored certifi bundle in addition to the system store, so updating OS ca-certificate"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    },
+    {
+      "source_id": "src_r2_uk_find_a_tender_ocds",
+      "kind": "ocds_release_packages",
+      "primary_endpoint_is_doc_page": true,
+      "original_research_entry": {
+        "publication_url": "https://www.find-tender.service.gov.uk/Developer/Documentation",
+        "collection_endpoints": [
+          "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsRecordPackages"
+        ],
+        "api_documentation_url": "https://www.find-tender.service.gov.uk/Developer/Documentation",
+        "note": "原文档页入口保留（作为契约文档与人工核验入口），派生端点另存"
+      },
+      "derived": {
+        "primary_machine_endpoint": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom={iso8601}&limit=100",
+        "alt_machine_endpoints": [
+          "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?cursor={cursor}&updatedFrom={iso8601}&limit=100"
+        ],
+        "endpoint_kind": "json_api",
+        "adapter": "json_generic",
+        "adapter_config": {
+          "format": "OCDS 1.1 release packages (json)",
+          "params": {
+            "updatedFrom": "ISO8601",
+            "updatedTo": "ISO8601（可省略，服务端补 now）",
+            "limit": "≤100",
+            "cursor": "上一页返回的 page.next 中的游标",
+            "stages": "可选，过滤招标阶段"
+          },
+          "pagination": "cursor（响应 packages[].uri 与 page.next 里带 cursor）",
+          "incremental": "updatedFrom/updatedTo 时间窗；游标翻完即本轮结束",
+          "extract": "releases[].tender.value / buyer / awards / tender.classification(CPV)",
+          "auth": "免认证，无 API key"
+        }
+      },
+      "attempt": {
+        "requested_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100",
+        "final_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100",
+        "mime": "application/json",
+        "http_status": 200,
+        "elapsed_ms": 4834,
+        "bytes": 1059274,
+        "requests": 1,
+        "rate_limit_headers": {},
+        "server_echo_uri": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedTo=2026-11-30T03:07:29"
+      },
+      "sample": {
+        "entries": 5,
+        "date_available": true,
+        "n_packages": 0,
+        "n_releases": 100,
+        "page_next": null,
+        "items": [
+          {
+            "ocid": "ocds-h6vhtk-078fe5",
+            "date": "2026-11-29T13:22:13Z",
+            "title": "Business Analytical Services for System Design Unit",
+            "buyer": "Home Office",
+            "value_amount": null,
+            "value_currency": null,
+            "classification": null,
+            "stage": "complete"
+          },
+          {
+            "ocid": "ocds-h6vhtk-07c63d",
+            "date": "2026-11-29T12:00:18Z",
+            "title": "Catering Tender Barley Lane Primary School",
+            "buyer": "Barley Lane Primary School",
+            "value_amount": 1350000,
+            "value_currency": "GBP",
+            "classification": null,
+            "stage": "active"
+          },
+          {
+            "ocid": "ocds-h6vhtk-07baab",
+            "date": "2026-11-29T07:26:03Z",
+            "title": "Integrating nature recovery priorities into Spatial Development Strategy decision-making and place-based delivery",
+            "buyer": "Natural England",
+            "value_amount": 49500,
+            "value_currency": "GBP",
+            "classification": null,
+            "stage": "active"
+          }
+        ]
+      },
+      "verification_status_after": "SAMPLE_VALIDATED",
+      "enable_decision": "eligible_for_manual_admission",
+      "failure": null
+    }
+  ]
+}

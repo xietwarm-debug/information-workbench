@@ -1,0 +1,306 @@
+{
+ "generated_at": "2026-11-30T03:12:55Z",
+ "baseline": "e7a4ead",
+ "scope": "当前工作树（v0.6.2 Phase C 修复后）",
+ "defects": {
+  "ID-01": {
+   "v0.6.1_delivery": {
+    "file": "research\\v0.6.1\\fusion\\out\\merged_registry_with_probes.json",
+    "records": 390,
+    "diff_counts": {
+     "organization_id": 70,
+     "publisher_key": 0,
+     "source_group_id": 0,
+     "independence_key": 56
+    },
+    "org_diff_sample": [
+     {
+      "source_id": "src_i2rhp33zrb3dskwa",
+      "file": "org_hlvqajdahaog6jmo",
+      "db": "org_xbbzy4gxbprfkioe"
+     },
+     {
+      "source_id": "src_rfckpjnntsb3bxf3",
+      "file": "org_hlvqajdahaog6jmo",
+      "db": "org_xbbzy4gxbprfkioe"
+     },
+     {
+      "source_id": "src_7hke2poszshmrvfw",
+      "file": "org_hlvqajdahaog6jmo",
+      "db": "org_vcivdoslllapeluw"
+     },
+     {
+      "source_id": "src_au635szxxztagvyi",
+      "file": "org_nmioiuitbrsvlujg",
+      "db": "org_biq6rm6ewjfw2qgx"
+     },
+     {
+      "source_id": "src_67art6nfaingojao",
+      "file": "org_bbs4ovt6thdcekcc",
+      "db": "org_ndjjsltmo3ejaa2c"
+     },
+     {
+      "source_id": "src_uba2uqig6jy52hp7",
+      "file": "org_bbs4ovt6thdcekcc",
+      "db": "org_ndjjsltmo3ejaa2c"
+     },
+     {
+      "source_id": "src_p5oqwrzsvfm2qqe4",
+      "file": "org_bbs4ovt6thdcekcc",
+      "db": "org_34r5tcclcagivesl"
+     },
+     {
+      "source_id": "src_leuci7nldttfclv6",
+      "file": "org_2xybvor2bxfsgtic",
+      "db": "org_mgvb2n2q2txvqgc6"
+     },
+     {
+      "source_id": "src_j5er557njbxfst56",
+      "file": "org_lvfe2ghckomlxajf",
+      "db": "org_cxchquwnbyqhooti"
+     },
+     {
+      "source_id": "src_4wi2kqvcu7exnm65",
+      "file": "org_gjj5s3c6bdkd66vl",
+      "db": "org_nix5l4mh3pps4zl6"
+     }
+    ]
+   },
+   "v0.6.2_delivery": {
+    "file": "research\\v0.6.2\\fusion\\out\\merged_registry_with_probes.v2.json",
+    "records": 390,
+    "diff_counts": {
+     "organization_id": 0,
+     "publisher_key": 0,
+     "source_group_id": 0,
+     "independence_key": 0
+    },
+    "org_diff_sample": []
+   }
+  },
+  "ID-02": [
+   {
+    "case": "same organization two columns",
+    "expected_same": true,
+    "production_same": true,
+    "research_same": true,
+    "production_ids": [
+     "org_cgkcfdni7w6657jg",
+     "org_cgkcfdni7w6657jg"
+    ],
+    "research_ids": [
+     "org_cgkcfdni7w6657jg",
+     "org_cgkcfdni7w6657jg"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "same organization two domains (no alias → undecidable)",
+    "expected_same": null,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_cgkcfdni7w6657jg",
+     "org_pt25tn3mkrrb5b6c"
+    ],
+    "research_ids": [
+     "org_cgkcfdni7w6657jg",
+     "org_pt25tn3mkrrb5b6c"
+    ],
+    "parity": true,
+    "semantic_ok": null
+   },
+   {
+    "case": "Chinese/English same org (declared alias)",
+    "expected_same": true,
+    "production_same": true,
+    "research_same": true,
+    "production_ids": [
+     "org_mr4q2xzh4qpkcfyq",
+     "org_mr4q2xzh4qpkcfyq"
+    ],
+    "research_ids": [
+     "org_mr4q2xzh4qpkcfyq",
+     "org_mr4q2xzh4qpkcfyq"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "Chinese/English undeclared pair (must NOT merge by name)",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_zvlyd7dmt57gbf3x",
+     "org_7n3ododxw4677ztj"
+    ],
+    "research_ids": [
+     "org_zvlyd7dmt57gbf3x",
+     "org_7n3ododxw4677ztj"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "GitHub tenants (platform, different orgs)",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_xbbzy4gxbprfkioe",
+     "org_vcivdoslllapeluw"
+    ],
+    "research_ids": [
+     "org_xbbzy4gxbprfkioe",
+     "org_vcivdoslllapeluw"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "government departments on gov.uk",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_ja4iestiuvfgzowr",
+     "org_kidtqbxtqeeydvz5"
+    ],
+    "research_ids": [
+     "org_ja4iestiuvfgzowr",
+     "org_kidtqbxtqeeydvz5"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "Zenodo tenants",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_ndjjsltmo3ejaa2c",
+     "org_biq6rm6ewjfw2qgx"
+    ],
+    "research_ids": [
+     "org_ndjjsltmo3ejaa2c",
+     "org_biq6rm6ewjfw2qgx"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "arXiv authors",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_ybzyh3sccqhmxt2t",
+     "org_2ib2e57rtkhx26h6"
+    ],
+    "research_ids": [
+     "org_ybzyh3sccqhmxt2t",
+     "org_2ib2e57rtkhx26h6"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "World Bank vs World Bank Group (boundary kept)",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_xngphoxrhzinzpub",
+     "org_atbear6gqg2bvrya"
+    ],
+    "research_ids": [
+     "org_xngphoxrhzinzpub",
+     "org_atbear6gqg2bvrya"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   },
+   {
+    "case": "parent vs subsidiary",
+    "expected_same": false,
+    "production_same": false,
+    "research_same": false,
+    "production_ids": [
+     "org_cgkcfdni7w6657jg",
+     "org_tfbcjetu5jmignru"
+    ],
+    "research_ids": [
+     "org_cgkcfdni7w6657jg",
+     "org_tfbcjetu5jmignru"
+    ],
+    "parity": true,
+    "semantic_ok": true
+   }
+  ],
+  "ID-03": {
+   "orgs_with_multiple_legacy_publishers": 0,
+   "sample": {
+    "organization_id": null,
+    "legacy_pub_ids": [],
+    "old_key_semantics": "PUB:<legacy_pub_id>（每个 legacy 入口算一个独立源）",
+    "old_independent_count": 0,
+    "new_key_semantics": "ORG:<organization_id>（同机构多入口 = 1）",
+    "new_independent_count": 0
+   },
+   "non_independent_role_sources": 46,
+   "note": "审计已确认运行快照里'同 org 多 legacy pub'为 0，即现有数据尚未实际虚增；本项复现的是**口径缺口**（旧口径无法表达机构/角色），不是声称线上数字一定错。",
+   "behavior": {
+    "same_org_two_columns": 1,
+    "same_platform_two_orgs": 2,
+    "same_paper_two_indexes": 1,
+    "index_plus_primary": 1,
+    "two_real_independent_orgs": 2,
+    "unknown_role": {
+     "count": 1,
+     "uncertain": true,
+     "independent": false
+    },
+    "material_identity_note": "URL"
+   }
+  },
+  "SIG-04": {
+   "two_independent_reviews_same_doi": {
+    "keys": [
+     "REPRINT:7aea68fec2509e4faf71e75a",
+     "REPRINT:e3b2cecfe02e051b02295d2d"
+    ],
+    "material_count": 2,
+    "expected": 2,
+    "verdict": "PASS"
+   },
+   "same_paper_two_indexes": {
+    "keys": [
+     "ARXIV:2601.12345",
+     "ARXIV:2601.12345"
+    ],
+    "material_count": 1,
+    "expected": 1,
+    "verdict": "PASS"
+   },
+   "relations": {
+    "material_key": "REPRINT:7aea68fec2509e4faf71e75a",
+    "own_identifiers": [],
+    "cited_identifiers": [
+     "DOI:10.1234/example"
+    ],
+    "relations": [
+     {
+      "type": "cites",
+      "target": "DOI:10.1234/example",
+      "confidence": 0.6,
+      "basis": "body_citation"
+     }
+    ],
+    "relation_type": "cites"
+   }
+  }
+ }
+}

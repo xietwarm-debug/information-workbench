@@ -1,0 +1,29 @@
+{
+  "slug": "postgres_versions_rss",
+  "kind": "rss",
+  "url": "https://www.postgresql.org/versions.rss",
+  "org": "PostgreSQL GDG",
+  "fetched": true,
+  "requests_used": 8,
+  "bytes": 9780,
+  "sha256": "086c471c19a380fa33d8002fc4381ff082bba5f3a36ac4e49c699f5408b38fec",
+  "frozen_at": "2026-11-30T03:19:06.350094+00:00",
+  "expect": {
+    "min_entries": 24,
+    "observed_entries": 30,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": false,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "9.6.24 is the latest release in the 9.6 series.",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://www.postgresql.org/docs/19/release-19.html",
+      "https://www.postgresql.org/docs/18/release-18-7.html",
+      "https://www.postgresql.org/docs/17/release-17-12.html",
+      "https://www.postgresql.org/docs/16/release-16-16.html",
+      "https://www.postgresql.org/docs/15/release-15-20.html"
+    ]
+  }
+}

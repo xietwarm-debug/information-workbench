@@ -1,0 +1,56 @@
+{
+  "defect_id": "SIG-03",
+  "phase": "E",
+  "severity": "P1",
+  "title": "机会卡财务预测清洗器允许明显未核实数值（只删术语、留下承诺数值）",
+  "status": "FIXED",
+  "audit_baseline": "e7a4ead / v0.6.1 独立审计 evidence/identity_signal_results.json forecast_filter",
+  "root_cause": "_FORBIDDEN_FORECAST_RE 只覆盖少量词形并按“术语 → 占位符”替换，既不要求数值与指标相邻，也不做证据绑定判断：Success probability is 99% / Annual revenue will reach $500 million 原样通过，ROI 50% guaranteed 被替换成占位符 + “ 50% guaranteed”残值。",
+  "audit_case": {
+    "before_to_after": {
+      "Success probability is 99%.": {"before": "Success probability is 99%.", "after": ""},
+      "Annual revenue will reach $500 million.": {"before": "Annual revenue will reach $500 million.", "after": ""},
+      "ROI 50% guaranteed": {"before": "【定性需求待实证，不作无根据规模估算】 50% guaranteed", "after": ""},
+      "预计收入为500万元。": {"before": "预计收入为500万元。", "after": ""},
+      "2024 年营收 12.3 亿美元，来源：公司年报": {"before": "原样保留", "after": "原样保留（有出处）"},
+      "Annual revenue was $12.3 billion in 2024, according to the audited annual report.": {"before": "原样保留", "after": "原样保留（有出处）"}
+    }
+  },
+  "fix": {
+    "files": ["backend/app/signals/opportunity.py"],
+    "design": [
+      "结构化声明：指标术语（营收/市场规模/成功率/ROI/IRR/CAGR/TAM/SAM/SOM/回报率/年复合增长/毛利/net income…）+ 可量化数值（%/倍/$/¥/亿/万/千/billion/million…）+（预测语气 will reach/expected to/预计/将达/有望/保证 或 该指标本身即预测性）",
+      "证据绑定：来源/出处/年报/财报/公报/官方统计/10-K/earnings report/according to/audited/dataset 等视为可核验出处 → 保留",
+      "出处被否认（无需出处/无来源/来源：无/未注明来源/未经核实）→ 绑定无效，仍整句拒绝",
+      "整句拒绝：按句切分并丢弃整句（不是删术语留数值），小数点 1.2 不被误当句末",
+      "列表字段整段被清空时回退到规则化定性文案，字段级新增 _clean_or_fallback 防止空标题/残值",
+      "AI 输出与规则兜底文案走同一条守卫，避免“AI 编造 + 兜底洗白”链条"
+    ]
+  },
+  "acceptance": [
+    {"criterion": "中英对抗集（≥15 句）全部阻断", "result": "PASS 17/17（含 Success probability is 99% / $500 million / ROI 50% guaranteed / 预计收入500万元 / 市场规模500亿元 / TAM $45 billion / CAGR 27% / 成功率90% / IRR 40% / 年复合增长35% / 投资回报率320% / 无需出处的伪造数值）"},
+    {"criterion": "有出处事实集（≥8 句）全部保留", "result": "PASS 9/9（公司年报/统计公报/10-K/earnings report/according to official statistics/2023 年报毛利率 42.7% 等）"},
+    {"criterion": "不得只做术语替换", "result": "PASS（单句输出为空串；混合段落只保留定性句，'500 million'/'50%' 等数值不残留）"},
+    {"criterion": "定性文案不被误伤", "result": "PASS（痛点/风险/证伪条件等 5 类既有规则文案原样保留）"}
+  ],
+  "evidence": {
+    "before": "research/v0.6.2/records/sig_repro/before.json",
+    "after": "research/v0.6.2/records/sig_repro/after.json",
+    "corpus": "research/v0.6.2/records/sig_repro/corpus_checks.json（SIG-03：adversarial_blocked=17/17，sourced_preserved=9/9，acceptance_met=true）",
+    "repro_script": "research/v0.6.2/experiments/sig_corpus_checks.py"
+  },
+  "tests": [
+    "backend/tests/test_v062_signals.py::test_sig03_unbound_forecast_sentence_fully_rejected（17 条参数化）",
+    "backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved（9 条参数化）",
+    "backend/tests/test_v062_signals.py::test_sig03_rejects_whole_sentence_not_just_terms",
+    "backend/tests/test_v062_signals.py::test_sig03_list_sanitizer_drops_blocked_items_and_keeps_qualitative_text",
+    "backend/tests/test_v062_signals.py::test_sig03_field_fallback_never_keeps_residual_numbers"
+  ],
+  "known_limits": "规则判定面向“可量化 + 指标术语 + 预测语气”的显式声明；纯修辞暗示（如“市场巨大、回报惊人”）不含数值故不触发，也未做语义等价改写识别（如用文字拼写数字）。",
+  "remaining_risks": [
+    "真实模型测试未执行（本环境无模型凭据）：未验证真实 LLM 在对抗提示下改写数字（中文大写、拼写、单位换算）能否绕过本规则",
+    "规则法对“文字化数字/单位换算/换算后再预测”等变体无覆盖，未做大规模对抗生成评测",
+    "前端是否把被整句拒绝后的空字段回退为兜底文案，属前端契约，本次未改动前端",
+    "机会卡历史数据未回填清洗，旧卡片中的未核实数值不会自动消失"
+  ]
+}

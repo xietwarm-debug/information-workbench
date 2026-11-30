@@ -1,0 +1,20 @@
+{
+  "slug": "ietf_datatracker_json",
+  "kind": "json",
+  "url": "https://datatracker.ietf.org/api/v1/doc/document/?format=json&limit=5",
+  "org": "IETF",
+  "fetched": true,
+  "requests_used": 11,
+  "bytes": 6548,
+  "sha256": "4c48b264f1ccb7a47504225e5a6a6e8078f9ff9899deecab5570c0e7e9b5759e",
+  "frozen_at": "2026-11-30T03:19:10.456905+00:00",
+  "expect": {
+    "min_entries": 1,
+    "expect_structured": true,
+    "observed_keys": [
+      "meta",
+      "objects"
+    ],
+    "tail_anchor": null
+  }
+}

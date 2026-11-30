@@ -1,0 +1,70 @@
+{
+  "defect_id": "AUD-SEC-01",
+  "title": "跨源重定向保留认证头（认证头未按 origin 绑定）",
+  "severity": "P1",
+  "owner": "fix-sec-a",
+  "reproduction_status": "REPRODUCED_THEN_FIXED",
+  "reproduction_evidence": {
+    "script": "research/v0.6.2/experiments/sec_repro.py",
+    "record": "research/v0.6.2/records/sec_repro/AUD-SEC-01.json",
+    "how_before_was_recorded": "同一脚本用 IW_REPRO_BACKEND 指向 git archive e7a4ead 解出的 backend 副本运行（--label before），after 用工作区代码运行（--label after）；两个 label 写进同一份 JSON。",
+    "topology": "两个真实 socket 回环服务器（A=127.0.0.1 origin.v062.example，B=127.0.0.2 other.v062.example），假令牌 Bearer FAKE-AUDIT-TOKEN / Cookie sid=FAKE-AUDIT-COOKIE / X-Api-Key FAKE-AUDIT-KEY，无真实密钥、无外网。",
+    "before": {
+      "cross_host_hop2_received": {
+        "authorization": "Bearer FAKE-AUDIT-TOKEN",
+        "cookie": "sid=FAKE-AUDIT-COOKIE",
+        "x_api_key": "FAKE-AUDIT-KEY"
+      },
+      "cross_host_hop2_authorization_leaked": true,
+      "https_to_http_downgrade_hop2_authorization": "Bearer FAKE-AUDIT-TOKEN",
+      "same_origin_authorization_kept": true,
+      "auth_headers_dropped": []
+    },
+    "after": {
+      "cross_host_hop2_received": {"authorization": null, "cookie": null, "x_api_key": null},
+      "cross_host_hop2_authorization_leaked": false,
+      "https_to_http_downgrade_hop2_authorization": null,
+      "same_origin_authorization_kept": true,
+      "auth_headers_dropped": ["Authorization", "Cookie", "X-Api-Key"],
+      "redirect_chain_evidence": "redirect_chain[-1].auth_headers_dropped == ['Authorization','Cookie','X-Api-Key']"
+    }
+  },
+  "root_cause": "HttpClient.get() 在重定向循环**之外**构造一次 headers（fetch.py:919 `send_headers = dict(headers)`，baseline），每一跳都整体复制，从不比较 scheme/host/port；因此 302 到第二主机、以及 HTTPS→HTTP 降级都携带 Authorization/Cookie/配置的认证头。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    {
+      "file": "backend/app/registry/netguard.py",
+      "status": "new",
+      "key_lines": "51 is_credential_header() / 65 origin_of_url() / 79 same_origin() / 83 scoped_headers()"
+    },
+    {
+      "file": "backend/app/registry/fetch.py",
+      "status": "modified",
+      "key_lines": "980 auth_origin = url；1030 send_headers, dropped = netguard.scoped_headers(...)；968/1024 FetchOutcome.auth_headers_dropped 记录被摘掉的头"
+    }
+  ],
+  "regression_tests": [
+    "tests/test_v062_security.py::test_sec01_cross_host_redirect_drops_credentials",
+    "tests/test_v062_security.py::test_sec01_same_origin_redirect_keeps_credentials",
+    "tests/test_v062_security.py::test_sec01_https_downgrade_drops_credentials",
+    "tests/test_v062_security.py::test_sec01_credential_header_matcher_units"
+  ],
+  "test_results": {
+    "new_file": "tests/test_v062_security.py: 25 passed",
+    "adjacent_suites": "tests/test_v062_security.py + test_v06_1_security.py + test_v06_security_fixes.py + test_v06_probe_health.py: 76 passed",
+    "full_suite": "457 passed / 18 failed / 2 errors（同一工作区在无本改动时对照运行为 432 passed / 18 failed / 2 errors：失败集合完全相同，且全部落在他人负责的 admission/budget/ingest/identity/registry 用例上）",
+    "baseline": "361 passed（e7a4ead）"
+  },
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "纯行为修复，无 schema/配置变更；新增 FetchOutcome.as_record() 字段 auth_headers_dropped（附加字段，旧读取方忽略不影响）。"
+  },
+  "rollback_method": "git revert 本次提交，或单独还原 backend/app/registry/fetch.py 与删除 backend/app/registry/netguard.py（fetch.py 对 netguard 的引用集中在 scoped_headers/read_bounded 两处）。",
+  "remaining_risks": [
+    "认证头判定含名字启发式（含 token/key/auth/session/cookie/signature/secret 等词根）与值形态规则（Bearer/Basic/Digest/Negotiate/Token）；极端自定义头名（如 `X-Cred-Info: abc`）只靠值形态，可能漏判——漏判方向是“多带”而非“误删”，不改变“跨源默认更保守”的结论。",
+    "只处理客户端显式给出的头（extra_headers + accept/etag/last-modified）；httpx cookie jar 未启用（本项目不用），因此不存在库层隐式 cookie 复制路径。",
+    "同源判定基于 URL 字面（scheme+host+port），未跟随 CNAME/证书链；同源但由 CDN 反代到第三方的情形按“同源”处理（与浏览器同源策略一致）。"
+  ],
+  "resolution_status": "FIXED"
+}

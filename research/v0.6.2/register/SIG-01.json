@@ -1,0 +1,52 @@
+{
+  "defect_id": "SIG-01",
+  "phase": "E",
+  "severity": "P1",
+  "title": "LIVE 默认窗口随数据库最新发布日期回退到历史（历史材料被判为“近期变化”）",
+  "status": "FIXED",
+  "audit_baseline": "e7a4ead / v0.6.1 独立审计 06_WEAK_SIGNAL_ADVERSARIAL_AUDIT.md（表内“2025旧数据，默认LIVE时钟 = 1 条 = 失败”）",
+  "root_cause": "detector.detect_candidates 在 as_of 缺省时取 SELECT MAX(published_at) 作为截止时间，只做 now+12h 上限截断；数据停更的旧库因此把窗口整体平移到历史，并把 2025 年材料判成“近期新变化”。REPLAY 同样可以缺参静默猜测窗口。",
+  "audit_case": {
+    "input": "6 篇 published_at=2025-01-01 材料、2 个发布机构（审计内存夹具），在 2026-11-30 执行 detect_candidates(as_of=None)",
+    "before": {"candidates": 1, "discovery_mode": "LIVE", "telemetry_as_of": "2025-01-01 00:00:00", "data_staleness": null},
+    "after": {"candidates": 0, "abstained": true, "telemetry_as_of_source": "REAL_NOW", "telemetry_as_of": "2026-11-30T03:03:08（真实 UTC now）", "data_staleness": {"collection_stalled": true, "has_recent_evidence": false, "days_since_latest_publication": 698, "stale_threshold_days": 30}}
+  },
+  "fix": {
+    "files": ["backend/app/signals/detector.py", "backend/app/signals/service.py"],
+    "design": [
+      "新增 utc_now()/resolve_clock(now)：LIVE 默认截止时间 = 真实 UTC now；now= 支持 datetime/ISO/可调用 clock 注入",
+      "REPLAY 且缺 as_of → 直接 ValueError（禁止依据库内最新发布日期推断回放窗口）",
+      "telemetry 增加 as_of_source(REAL_NOW|EXPLICIT|REPLAY_EXPLICIT)/now/window_end/future_tolerance_hours",
+      "返回结构新增 data_staleness（latest_published_at / days_since_latest_publication / stale_threshold_days / collection_stalled / has_recent_evidence / note），持平时钟绝不回退",
+      "未来数据容忍窗口仅对 REAL_NOW 生效（默认 12h，覆盖时区/提前发布偏差），REPLAY/显式截止一律 0 容忍，零未来泄漏不变",
+      "service.scan_and_persist 新增 now=None、staleness_days=30 透传，默认参数 = 真实 now（向后兼容，API 层无需改动）"
+    ]
+  },
+  "acceptance": [
+    {"criterion": "旧库一年无更新时 LIVE = 0 条实时信号", "result": "PASS（1 → 0，abstained=true）"},
+    {"criterion": "REPLAY 指定 2025 窗口仍能命中正例", "result": "PASS（as_of=2025-01-10, recent_days=14 → 1 条，as_of_source=REPLAY_EXPLICIT）"},
+    {"criterion": "注入时钟可复现", "result": "PASS（now=2025-01-10 连续两次调用 signal_id 完全一致；与 REPLAY 同 concept_key）"},
+    {"criterion": "数据停更如实显示采集停滞/缺少近期证据", "result": "PASS（data_staleness.collection_stalled=true，note 含“采集停滞/缺少近期证据”；同时写入 abstain_reason）"},
+    {"criterion": "历史材料不得被判为近期变化", "result": "PASS（近期窗口 = [now-7d, now]，telemetry.recent_eligible_articles=0）"},
+    {"criterion": "新鲜材料正例不丢", "result": "PASS（6 篇 6 小时前材料在真实 now 下仍检出 1 条）"}
+  ],
+  "evidence": {
+    "before": "research/v0.6.2/records/sig_repro/before.json（用只读旧代码克隆 E:\\Work\\Knowledge-OS\\information-workbench-audit 生成）",
+    "after": "research/v0.6.2/records/sig_repro/after.json",
+    "repro_script": "research/v0.6.2/experiments/sig_repro_audit_cases.py"
+  },
+  "tests": [
+    "backend/tests/test_v062_signals.py::test_sig01_live_default_clock_is_real_now_not_max_published_at",
+    "backend/tests/test_v062_signals.py::test_sig01_replay_requires_explicit_as_of",
+    "backend/tests/test_v062_signals.py::test_sig01_replay_2025_window_and_injected_clock_reproduce_positive",
+    "backend/tests/test_v062_signals.py::test_sig01_fresh_material_still_detected_under_real_now",
+    "backend/tests/test_v062_signals.py::test_sig01_service_scan_and_persist_clock_injection_backward_compatible"
+  ],
+  "impact_surface": "仅 signals/detector.py + signals/service.py；fastapi 层、fetch.py、identity*、ingest_bridge、adapters、frontend 未改动。scan_and_persist 全为新增可选关键字参数（now/staleness_days），既有调用方（API /scan、scheduler、bootstrap）语义变为“真实 now”，这正是缺陷修复目标。",
+  "remaining_risks": [
+    "真实模型测试未执行（本环境无模型凭据）：未验证真实 LLM 生成或抓取流水线下的时钟语义端到端表现",
+    "12h 未来容忍窗口是启发式参数，未用真实抓取时区偏差分布做统计校准",
+    "采集停滞阈值（默认 30 天）未按不同来源节奏做分源校准，可能对低频官方来源偏严",
+    "未在真实运行库（2758 篇材料）上做 LIVE 端到端回归，只做了独立内存夹具 + 审计原用例复现"
+  ]
+}

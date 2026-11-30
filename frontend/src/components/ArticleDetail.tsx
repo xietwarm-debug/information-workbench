@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { api } from "../api";
 import { ArticleDetail } from "../types";
 import {
   ContentKindChip,
+  ContentStateChip,
   DomainMethodChip,
   Empty,
   ErrorBox,
@@ -20,11 +22,13 @@ import {
   TABULAR_NUM_CLASS,
   cleanSummary,
   cleanTitle,
+  decodeHtmlEntities,
   formatCredits,
   formatPercent,
   formatPrecisionDate,
   formatRelativeShanghai,
 } from "../lib/format";
+import { CONTENT_STATE_META, contentStateOf } from "../lib/materialView";
 import {
   EXTRACTION_STATUS_META,
   PROCESSING_STATUS_META,
@@ -136,7 +140,7 @@ export default function ArticleDetailPane({
     return () => window.removeEventListener("keydown", onEsc);
   }, [immersive]);
 
-  const raw = data?.clean_content ?? "";
+  const raw = decodeHtmlEntities(data?.clean_content ?? "");
   const { body, matchCount } = useMemo(() => {
     if (!raw) return { body: null, matchCount: 0 };
     if (!findText || findText.trim().length < 2) return { body: <>{raw}</>, matchCount: 0 };
@@ -196,9 +200,30 @@ export default function ArticleDetailPane({
 
   const extractionMeta = getEnumMeta(EXTRACTION_STATUS_META, data.extraction_status, "提取状态未知");
   const processingMeta = getEnumMeta(PROCESSING_STATUS_META, data.processing_status, "状态未知");
+  // ---- v0.6.2 正文三态：完整原文 / 仅摘要 / 正文缺失
+  const contentState = contentStateOf({
+    content_completeness: data.content_completeness ?? null,
+    extraction_status: data.extraction_status,
+    clean_content: data.clean_content,
+  });
+  const contentStateMeta = CONTENT_STATE_META[contentState];
+  const sourceMeta = (data.source_metadata ?? {}) as Record<string, unknown>;
+  const registrySourceId =
+    (typeof sourceMeta.registry_source_id === "string" && sourceMeta.registry_source_id) ||
+    (typeof data.registry_source_id === "string" && data.registry_source_id) ||
+    null;
+  const originalHost = (() => {
+    try {
+      return new URL(data.url).host;
+    } catch {
+      return data.url;
+    }
+  })();
 
   return (
     <div
+      data-testid="article-detail"
+      data-article-id={data.article_id}
       className={clsx(
         immersive
           ? "fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#0B0F17]"
@@ -421,6 +446,42 @@ export default function ArticleDetailPane({
             reason={an?.score_reason ?? data.score_reason}
             confidence={an?.confidence ?? data.confidence}
           />
+          <ContentStateChip state={contentState} reason={contentStateMeta.desc} />
+        </div>
+
+        {/* 出处一步可达：原文链接 + 登记来源（注册中心详情） */}
+        <div
+          data-testid="provenance-bar"
+          className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400"
+        >
+          <span>
+            原文：
+            <a
+              data-testid="source-link"
+              href={data.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              title={data.url}
+              className="max-w-[38rem] truncate break-all align-bottom font-mono text-emerald-700 underline decoration-emerald-500/40 hover:decoration-current dark:text-emerald-400"
+            >
+              {data.url}
+            </a>
+          </span>
+          <span className="text-slate-400 dark:text-slate-500">站点：{originalHost}</span>
+          {registrySourceId ? (
+            <Link
+              data-testid="registry-link"
+              to={`/sources/registry/${encodeURIComponent(registrySourceId)}`}
+              className="font-mono text-emerald-700 underline decoration-emerald-500/40 hover:decoration-current dark:text-emerald-400"
+              title="打开该材料在信息源注册中心的治理详情"
+            >
+              登记来源 {registrySourceId} ↗
+            </Link>
+          ) : (
+            <span data-testid="registry-link-missing" className="text-slate-400 dark:text-slate-500">
+              登记来源：此条非注册中心采集链路入库
+            </span>
+          )}
         </div>
 
         {/* 五维时间语义栏（统一 UTC+8，未知绝不伪造） */}
@@ -659,21 +720,51 @@ export default function ArticleDetailPane({
           </details>
         ) : null}
 
-        {/* ---------------- ⑨ 完整正文（支持无衬线/衬线切换 + 高亮） ---------------- */}
+        {/* ---------------- ⑨ 正文：完整原文 / 仅摘要 / 正文缺失（三态，不误导） ---------------- */}
         <section className="mt-6">
           <SectionTitle
             extra={
-              <span className="text-[11px] text-slate-400">
-                原文正文 · {extractionMeta.label}
+              <span className="text-[11px] text-slate-400" data-testid="content-state-extra">
+                {contentState === "FULL"
+                  ? `原文正文 · ${extractionMeta.label}`
+                  : `${contentStateMeta.label} · ${extractionMeta.label}`}
               </span>
             }
           >
-            完整正文
+            {contentState === "FULL"
+              ? "完整原文"
+              : contentState === "SUMMARY_ONLY"
+                ? "可用内容（仅摘要，非全文）"
+                : "正文暂缺"}
           </SectionTitle>
-          {body ? (
-            <div className={clsx("read-body", fontCls, fontFamilyCls)}>{body}</div>
+
+          {contentState === "SUMMARY_ONLY" && (
+            <div
+              data-testid="summary-only-notice"
+              className="mb-2 rounded-lg border border-amber-500/35 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-300"
+            >
+              本条只抓到摘要/节选，未获取到可通读正文，因此不以「完整正文」呈现；结论请回到原文核对。
+            </div>
+          )}
+
+          {contentState === "FULL" && body ? (
+            <div data-testid="content-body" className={clsx("read-body", fontCls, fontFamilyCls)}>
+              {body}
+            </div>
+          ) : contentState === "SUMMARY_ONLY" ? (
+            <div data-testid="content-summary">
+              {oneLine && (
+                <p className="text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-100">{oneLine}</p>
+              )}
+              {body && (
+                <div className={clsx("read-body mt-2", fontCls, fontFamilyCls)}>{body}</div>
+              )}
+            </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-slate-300 px-3.5 py-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <div
+              data-testid="content-missing"
+              className="rounded-lg border border-dashed border-slate-300 px-3.5 py-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
+            >
               正文暂未获取（{extractionMeta.label}）。系统仅保留标题与出处，未做任何编造。
               <a
                 className="ml-1.5 text-emerald-700 underline dark:text-emerald-400"
@@ -718,6 +809,7 @@ export default function ArticleDetailPane({
             我的研究笔记
           </SectionTitle>
           <textarea
+            data-testid="note-textarea"
             className="input min-h-[96px] font-sans text-[13px]"
             value={note}
             placeholder="记录你的判断、疑问、后续核实线索…"
@@ -725,11 +817,12 @@ export default function ArticleDetailPane({
             onBlur={() => noteMut.mutate()}
           />
           <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-400">
-            <span>
+            <span data-testid="note-status">
               {noteMut.isPending ? "保存中…" : noteMut.isSuccess ? "已保存至本地笔记库" : "失焦自动保存"}
               {data.channel?.tier_reason && ` · 渠道依据：${data.channel.tier_reason}`}
             </span>
             <button
+              data-testid="note-save"
               type="button"
               className="btn !py-0.5 !px-2 text-[11px]"
               onClick={() => noteMut.mutate()}

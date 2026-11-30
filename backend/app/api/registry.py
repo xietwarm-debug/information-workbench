@@ -27,7 +27,7 @@ from starlette.concurrency import run_in_threadpool
 from ..config import settings
 from ..db import session_scope
 from ..models import utcnow
-from ..registry import import_service, review_service, service
+from ..registry import admission, import_service, review_service, service
 from ..registry.models import (Organization, ProbeRun, RegistrySource, ReviewQueueItem,
                                SourceGroup)
 
@@ -212,10 +212,12 @@ def patch_source(source_id: str, payload: dict):
     # 状态迁移先在独立短事务里判定：非法迁移要 409 **并且**把这次越权尝试留在复核队列，
     # 因此不能和后面的字段更新共用同一个（会回滚的）事务（架构 §6.2）。
     current_status: str | None = None
+    current_enabled: bool = False
     try:
         with session_scope() as s:
             row = _source_or_404(s, source_id)
             current_status = row.status
+            current_enabled = bool(row.enabled)
             if target_status and target_status != current_status \
                     and not service.can_transition(current_status, target_status):
                 review_service.enqueue(s, subject_type="source", subject_id=source_id,
@@ -230,6 +232,38 @@ def patch_source(source_id: str, payload: dict):
                      "状态机不允许 %s → %s" % (current_status, target_status),
                      {"source_id": source_id, "from": current_status, "to": target_status})
 
+    # ---------------------------------------------------------------- 准入闸门（AUD-ADM-01）
+    # 只有"让源变成可被调度器认领"的写入才需要证据准入：
+    #   * `enabled` 由 false → true；
+    #   * `status` 迁移到 `active`。
+    # 停用（enabled=false）/降级/停采永远允许（那只是收紧），但必须让调度器的取消缓存立刻失效。
+    enable_requested = payload.get("enabled") is not None and bool(payload.get("enabled"))
+    active_requested = bool(target_status) and target_status == "active"
+    needs_admission = (enable_requested and not current_enabled) or \
+                      (active_requested and current_status != "active")
+    decision = None
+    if needs_admission:
+        actor = payload.get("actor") or "user"
+        reason = payload.get("reason") or payload.get("notes") or "人工治理动作"
+        try:
+            with session_scope() as s:
+                decision = admission.admit(s, source_id, actor=actor, reason=reason,
+                                           target_enabled=True)
+                if not decision.ok:
+                    # 拒绝启用必须留痕（复核队列），不允许静默失败
+                    admission.enqueue_denial(s, decision)
+        except service.RegistryError as exc:
+            return _fail(exc.status, exc.code, exc.message, exc.detail)
+        if not decision.ok:
+            # 状态迁移冲突 → 409；纯属性写入（enabled）不满足前置条件 → 422
+            code_status = 409 if active_requested else 422
+            return _fail(code_status, "ADMISSION_DENIED",
+                         "准入未通过（%s）：%s" % (decision.code, decision.summary()),
+                         {"source_id": source_id, "decision_code": decision.code,
+                          "failed_codes": [c.code for c in decision.failed],
+                          "checks": [c.as_dict() for c in decision.checks],
+                          "actor": decision.actor, "reason": decision.reason})
+
     try:
         with session_scope() as s:
             row = _source_or_404(s, source_id)
@@ -237,6 +271,10 @@ def patch_source(source_id: str, payload: dict):
             audit: dict[str, tuple] = {}
 
             for key in PATCH_FIELDS:
+                # `enabled` 不允许在这里被直接赋值：开启必须经 `admission.apply_admission()`
+                # （证据准入的唯一落库点，AUD-ADM-01），关闭走下面的显式分支。
+                if key == "enabled":
+                    continue
                 if payload.get(key) is not None and getattr(row, key) != payload[key]:
                     audit[key] = (getattr(row, key), payload[key])
                     setattr(row, key, payload[key])
@@ -308,12 +346,54 @@ def patch_source(source_id: str, payload: dict):
                                    actor=payload.get("actor") or "user")
                 changed.append("status")
 
+            # `enabled` 的两个方向都在这里落地：
+            #   开 → 只能经 `admission.apply_admission()`（decision 已在上面通过）；
+            #   关 → 随时允许（收紧），并且要立刻让调度器的取消缓存失效。
+            if enable_requested and not row.enabled:
+                admission.apply_admission(s, row, decision,
+                                          actor=payload.get("actor") or "user",
+                                          reason=payload.get("reason") or payload.get("notes")
+                                          or "人工治理动作",
+                                          target_status=None)
+                changed.append("enabled")
+            elif payload.get("enabled") is not None and not bool(payload.get("enabled")) \
+                    and row.enabled:
+                audit["enabled"] = (True, False)
+                row.enabled = False
+                changed.append("enabled")
+
             s.flush()
             card = service.snapshot(s, [row])[0]
             card.update(service.source_detail_extra(row))
     except service.RegistryError as exc:
         return _fail(exc.status, exc.code, exc.message, exc.detail)
+    if "enabled" in changed or "status" in changed:
+        # 同进程内的调度器不用等缓存 TTL：暂停/取消立刻生效（AUD-SCH-02）
+        admission.note_pause(source_id)
     return {"source": card, "changed": changed}
+
+
+# ---------------------------------------------------------------- 准入预检（只读）
+@router.get("/registry/sources/{source_id}/admission")
+def get_source_admission(source_id: str, actor: str | None = None):
+    """
+    只读预检：这台源**现在**能不能被启用（六项检查 + 暂停/取消闸门状态）。
+
+    与 `PATCH` 用的是同一个 `admission.admit()`，因此"预检通过 ⇔ 启用会成功"，
+    前端不必靠试错来猜，也方便审计直接取证。
+    """
+    blocked = _guard()
+    if blocked is not None:
+        return blocked
+    try:
+        with session_scope() as s:
+            _source_or_404(s, source_id)
+            decision = admission.admit(s, source_id, actor=actor or "user",
+                                       reason="准入预检（只读）", target_enabled=False)
+    except service.RegistryError as exc:
+        return _fail(exc.status, exc.code, exc.message, exc.detail)
+    return {"source_id": source_id, "admission": decision.as_dict(),
+            "pause": admission.pause_state(source_id, refresh=True).as_dict()}
 
 
 # ============================================================ §6 独立性与分组

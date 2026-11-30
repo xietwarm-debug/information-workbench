@@ -1,0 +1,4665 @@
+{
+ "schema": "source_identity.rules/1",
+ "version": "v1",
+ "generated_at": "2026-11-30T03:03:34Z",
+ "notes": "唯一、版本化的来源身份规则。任何一端（生产 app/identity_service、研究 se_v06）都只读本文件，不得在代码里另写平台域名/法律后缀/机构 alias。改动本文件必须提升 version 并重跑 research/v0.6.2/scripts/identity_migration.py 与空库导入比对。",
+ "platform_domains": [
+  "arxiv.org",
+  "bitbucket.org",
+  "blogspot.com",
+  "ec.europa.eu",
+  "europa.eu",
+  "figshare.com",
+  "gc.ca",
+  "github.com",
+  "github.io",
+  "githubusercontent.com",
+  "gitlab.com",
+  "go.jp",
+  "gov.au",
+  "gov.br",
+  "gov.cn",
+  "gov.hk",
+  "gov.in",
+  "gov.sg",
+  "gov.uk",
+  "huggingface.co",
+  "linkedin.com",
+  "medium.com",
+  "nasa.gov",
+  "netlify.app",
+  "notion.site",
+  "openreview.net",
+  "osf.io",
+  "pages.dev",
+  "readthedocs.io",
+  "sourceforge.net",
+  "substack.com",
+  "tumblr.com",
+  "twitter.com",
+  "un.org",
+  "vercel.app",
+  "webflow.io",
+  "who.int",
+  "wikipedia.org",
+  "wixsite.com",
+  "wordpress.com",
+  "worldbank.org",
+  "x.com",
+  "youtube.com",
+  "zenodo.org"
+ ],
+ "legal_form_suffixes": [
+  "ab",
+  "ag",
+  "as",
+  "bv",
+  "co",
+  "corp",
+  "corporation",
+  "gmbh",
+  "inc",
+  "incorporated",
+  "kg",
+  "kk",
+  "limited",
+  "llc",
+  "ltd",
+  "nv",
+  "oy",
+  "plc",
+  "pty",
+  "sa",
+  "sas",
+  "se",
+  "sl",
+  "spa",
+  "srl",
+  "sro"
+ ],
+ "generic_subdomains": [
+  "amp",
+  "blog",
+  "blogs",
+  "cn",
+  "docs",
+  "en",
+  "investor",
+  "investors",
+  "ir",
+  "m",
+  "media",
+  "mobile",
+  "news",
+  "press",
+  "www",
+  "zh"
+ ],
+ "publisher_roles": {
+  "independent": [
+   "primary"
+  ],
+  "non_independent": [
+   "index",
+   "aggregator",
+   "mirror",
+   "syndication",
+   "republisher",
+   "manual"
+  ],
+  "note": "只有 independent 列表里的角色才算独立一手来源；其余角色退回 group 口径，不增数"
+ },
+ "group_rules": {
+  "independence_level_group": "source_group_id",
+  "independence_level_signal": "organization_id",
+  "same_material_multi_source": 1,
+  "mirror_or_reprint_counts_as": 0,
+  "group_reason_enum": [
+   "single",
+   "same_org_multi_channel",
+   "mirror",
+   "syndication",
+   "multi_language",
+   "index_reprint",
+   "code_repo_and_project_site"
+  ],
+  "note": "分组是材料流口径；同一组的镜像/转载/多语种只算一次。分组变更须写 review_queue"
+ },
+ "material_rules": {
+  "own_identifier_sources": [
+   "structured_metadata",
+   "canonical_url",
+   "url",
+   "header_metadata"
+  ],
+  "header_metadata_chars": 450,
+  "body_citation_relation": "cites",
+  "body_citation_is_identity": false,
+  "note": "SIG-04：正文前 450 字符里出现别人的 DOI 不算自身 DOI；只有结构化元数据或带标签的文头元数据才算。正文引用改成 cites 关系边，不改变材料身份。"
+ },
+ "organizations": [
+  {
+   "organization_id": "org_2354gk7c6cczzag2",
+   "display_name": "香港特别行政区政府物流服务署 (GLD)",
+   "display_name_local": null,
+   "canonical_domain": "gld.gov.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "香港特别行政区政府物流服务署 (GLD)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_24se2ahpwy6wkzc6",
+   "display_name": "国家市场监督管理总局缺陷产品召回技术中心",
+   "display_name_local": null,
+   "canonical_domain": "samrdprc.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家市场监督管理总局缺陷产品召回技术中心"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2bgxfgzoxhjegv2f",
+   "display_name": "U.S. Commodity Futures Trading Commission (CFTC)",
+   "display_name_local": null,
+   "canonical_domain": "cftc.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Commodity Futures Trading Commission (CFTC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2cqwcrz4dw7emozr",
+   "display_name": "中华人民共和国国务院办公厅",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国国务院办公厅"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.cn）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_bs5sbpfcd4hlrk33"
+  },
+  {
+   "organization_id": "org_2ib2e57rtkhx26h6",
+   "display_name": "Hugging Face",
+   "display_name_local": null,
+   "canonical_domain": "huggingface.co",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Hugging Face"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（huggingface.co）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo,org_vypuljntq7qy3mfb"
+  },
+  {
+   "organization_id": "org_2lfpdyxoivgd2u4h",
+   "display_name": "UK Office for National Statistics",
+   "display_name_local": null,
+   "canonical_domain": "ons.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "UK Office for National Statistics",
+    "ONS",
+    "Office for National Statistics (UK)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2lips564widyo7vm",
+   "display_name": "AAAS",
+   "display_name_local": null,
+   "canonical_domain": "science.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "AAAS",
+    "Science"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2mmhmlm2pmpmxmrw",
+   "display_name": "Anthropic",
+   "display_name_local": null,
+   "canonical_domain": "anthropic.com",
+   "extra_domains": [
+    "greenhouse.io",
+    "claude.com"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Anthropic"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2nqdlljfuqpkuij4",
+   "display_name": "Climate TRACE Coalition",
+   "display_name_local": null,
+   "canonical_domain": "climatetrace.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Climate TRACE Coalition"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2nxmhaabvkjzknol",
+   "display_name": "中国临床试验注册中心 (四川大学华西医院)",
+   "display_name_local": null,
+   "canonical_domain": "chictr.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国临床试验注册中心 (四川大学华西医院)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2ps55ty3bglspgjf",
+   "display_name": "Allen Institute for AI",
+   "display_name_local": null,
+   "canonical_domain": "semanticscholar.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Allen Institute for AI",
+    "Semantic Scholar"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2te5satteytrvcoo",
+   "display_name": "Google",
+   "display_name_local": null,
+   "canonical_domain": "blog.google",
+   "extra_domains": [
+    "google.com"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Google"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2vgv5j2qfscmcay5",
+   "display_name": "Harvard University",
+   "display_name_local": null,
+   "canonical_domain": "harvard.edu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Harvard University",
+    "Harvard Dataverse"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2vkgexlerxrqukts",
+   "display_name": "香港特别行政区政府律政司 (DoJ)",
+   "display_name_local": null,
+   "canonical_domain": "elegislation.gov.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "香港特别行政区政府律政司 (DoJ)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_2yga74q7rx3nqmcq",
+   "display_name": "The Metropolitan Museum of Art",
+   "display_name_local": null,
+   "canonical_domain": "github.io",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "The Metropolitan Museum of Art"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.io）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_b3qvw2cvay5ajs5p"
+  },
+  {
+   "organization_id": "org_34r5tcclcagivesl",
+   "display_name": "Zenodo",
+   "display_name_local": null,
+   "canonical_domain": "zenodo.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "Zenodo"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（zenodo.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_bbs4ovt6thdcekcc"
+  },
+  {
+   "organization_id": "org_35new2mswd43r3vi",
+   "display_name": "Ember",
+   "display_name_local": null,
+   "canonical_domain": "ember-energy.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "Ember"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_37nuwwlmsyjgkovh",
+   "display_name": "European Medicines Agency",
+   "display_name_local": null,
+   "canonical_domain": "ema.europa.eu",
+   "extra_domains": [
+    "euclinicaltrials.eu"
+   ],
+   "parent_organization_id": null,
+   "country": "NL",
+   "names": [
+    "European Medicines Agency",
+    "EMA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3fwsfqxownobo4v5",
+   "display_name": "国家卫生健康委员会",
+   "display_name_local": null,
+   "canonical_domain": "nhc.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家卫生健康委员会",
+    "国家卫健委"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3g4yx4bz22camhwm",
+   "display_name": "CNKI",
+   "display_name_local": null,
+   "canonical_domain": "cnki.net",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "CNKI",
+    "中国知网"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3iymigwn25oxllti",
+   "display_name": "Australian Energy Market Operator (AEMO)",
+   "display_name_local": null,
+   "canonical_domain": "aemo.com.au",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "AU",
+   "names": [
+    "Australian Energy Market Operator (AEMO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3jip2q3xg4obz4vp",
+   "display_name": "PostgreSQL Global Development Group",
+   "display_name_local": null,
+   "canonical_domain": "postgresql.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "PostgreSQL Global Development Group"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3kyevtnwtbtilkr3",
+   "display_name": "US National Academy of Sciences",
+   "display_name_local": null,
+   "canonical_domain": "pnas.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US National Academy of Sciences",
+    "PNAS"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3pqw5jp4i7r7hddq",
+   "display_name": "中华人民共和国国家知识产权局 (CNIPA)",
+   "display_name_local": null,
+   "canonical_domain": "cnipa.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国国家知识产权局 (CNIPA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3uspqz443tpjopse",
+   "display_name": "European Data Protection Board (EDPB)",
+   "display_name_local": null,
+   "canonical_domain": "edpb.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Data Protection Board (EDPB)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3vqkdylv5ljvewao",
+   "display_name": "National Diet Library of Japan (NDL)",
+   "display_name_local": null,
+   "canonical_domain": "ndl.go.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "National Diet Library of Japan (NDL)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_3vz6lobuo7fp5h54",
+   "display_name": "European Patent Office (EPO)",
+   "display_name_local": null,
+   "canonical_domain": "epo.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "European Patent Office (EPO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_436525uabz33vxik",
+   "display_name": "Google Open Source Security Team",
+   "display_name_local": null,
+   "canonical_domain": "github.io",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Google Open Source Security Team"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.io）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_f4ekmj7uraanttc7"
+  },
+  {
+   "organization_id": "org_46jamvwxi74bo6yn",
+   "display_name": "OurResearch",
+   "display_name_local": null,
+   "canonical_domain": "openalex.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "OurResearch",
+    "OpenAlex"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_47hem7fkk6zypory",
+   "display_name": "Reserve Bank of India (RBI)",
+   "display_name_local": null,
+   "canonical_domain": "org.in",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "IN",
+   "names": [
+    "Reserve Bank of India (RBI)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_4kghbzztny4hf46q",
+   "display_name": "Wikimedia Foundation",
+   "display_name_local": null,
+   "canonical_domain": "wikidata.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Wikimedia Foundation"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_4l3flkx77jcuev77",
+   "display_name": "Smithsonian Institution",
+   "display_name_local": null,
+   "canonical_domain": "si.edu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Smithsonian Institution"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_4nng3yghr6b4mije",
+   "display_name": "中国政府网",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国政府网"
+   ],
+   "aliases": [
+    "国务院"
+   ],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.cn）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_jsltcbatf7t2t73k"
+  },
+  {
+   "organization_id": "org_4poklptv3uwsyjgk",
+   "display_name": "中华人民共和国财政部",
+   "display_name_local": null,
+   "canonical_domain": "mof.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国财政部",
+    "财政部"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_4tnu6ldpqcutxrgu",
+   "display_name": "Wikimedia Foundation",
+   "display_name_local": null,
+   "canonical_domain": "wikimedia.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Wikimedia Foundation"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_4unqyktpcvhd46dm",
+   "display_name": "IPA & JPCERT/CC",
+   "display_name_local": null,
+   "canonical_domain": "jvn.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "IPA & JPCERT/CC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_52hycd2aemvpttq6",
+   "display_name": "U.S. Department of Labor (National Center for O*NET Development)",
+   "display_name_local": null,
+   "canonical_domain": "onetcenter.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Department of Labor (National Center for O*NET Development)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_56tsyzw2xhxavm4v",
+   "display_name": "Zhipu AI",
+   "display_name_local": null,
+   "canonical_domain": "bigmodel.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "Zhipu AI"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_5aj5nk5jod6xrsqx",
+   "display_name": "中华人民共和国最高人民法院",
+   "display_name_local": null,
+   "canonical_domain": "court.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国最高人民法院"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_5e4hxucuvjahcyca",
+   "display_name": "US Centers for Disease Control and Prevention",
+   "display_name_local": null,
+   "canonical_domain": "cdc.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Centers for Disease Control and Prevention",
+    "CDC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_5g3ryaaqdek4e4tk",
+   "display_name": "IPCC",
+   "display_name_local": null,
+   "canonical_domain": "ipcc.ch",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "IPCC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_5m5duzdhf44zbbt2",
+   "display_name": "Stack Exchange",
+   "display_name_local": null,
+   "canonical_domain": "stackexchange.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Stack Exchange"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_62j4oy5ts24ccj6k",
+   "display_name": "OECD",
+   "display_name_local": null,
+   "canonical_domain": "oecd.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "FR",
+   "names": [
+    "OECD"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_65jccdebawnfdjpu",
+   "display_name": "NHTSA (U.S. Department of Transportation)",
+   "display_name_local": null,
+   "canonical_domain": "nhtsa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "NHTSA (U.S. Department of Transportation)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_674nwsvl35wnknuz",
+   "display_name": "The Rust Project",
+   "display_name_local": null,
+   "canonical_domain": "github.io",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "The Rust Project"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.io）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_b3qvw2cvay5ajs5p"
+  },
+  {
+   "organization_id": "org_6aek46lyxzldr5s7",
+   "display_name": "Autoridad del Canal de Panamá (ACP)",
+   "display_name_local": null,
+   "canonical_domain": "pancanal.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "PA",
+   "names": [
+    "Autoridad del Canal de Panamá (ACP)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_6ccx6eohhfcqy46g",
+   "display_name": "DOAJ",
+   "display_name_local": null,
+   "canonical_domain": "doaj.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "SE",
+   "names": [
+    "DOAJ"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_6cqwernpmc5y474f",
+   "display_name": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "Medicines and Healthcare products Regulatory Agency (MHRA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.uk）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_7ybbttwtu22bvp4u"
+  },
+  {
+   "organization_id": "org_6nrkdhjfddgznt5h",
+   "display_name": "IEEE",
+   "display_name_local": null,
+   "canonical_domain": "ieee.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "IEEE",
+    "IEEE Spectrum",
+    "Institute of Electrical and Electronics Engineers (IEEE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_6rcauxrdqompykkg",
+   "display_name": "Monetary Authority of Singapore (MAS)",
+   "display_name_local": null,
+   "canonical_domain": "mas.gov.sg",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "SG",
+   "names": [
+    "Monetary Authority of Singapore (MAS)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_6xbs7aa3jjiz2ejc",
+   "display_name": "Pew Research Center",
+   "display_name_local": null,
+   "canonical_domain": "pewresearch.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Pew Research Center"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_6zopkgctcwenqbim",
+   "display_name": "JPCERT Coordination Center",
+   "display_name_local": null,
+   "canonical_domain": "jpcert.or.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "JPCERT Coordination Center"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_733j3ba7yrstxl2v",
+   "display_name": "Library of Congress (LoC)",
+   "display_name_local": null,
+   "canonical_domain": "loc.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Library of Congress (LoC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_7iupzn23tjxlifoy",
+   "display_name": "EMBL-EBI",
+   "display_name_local": null,
+   "canonical_domain": "ebi.ac.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "EMBL-EBI",
+    "Europe PMC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_7lsdj4pa73wsviby",
+   "display_name": "OpenReview",
+   "display_name_local": null,
+   "canonical_domain": "openreview.net",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "OpenReview"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（openreview.net）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_oarxdkodzyxqqbeh"
+  },
+  {
+   "organization_id": "org_7nlbkzwsiwrscrfl",
+   "display_name": "UNFCCC",
+   "display_name_local": null,
+   "canonical_domain": "unfccc.int",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DE",
+   "names": [
+    "UNFCCC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_7oo2ncrrpcwi33of",
+   "display_name": "U.S. National Science Foundation (NSF)",
+   "display_name_local": null,
+   "canonical_domain": "research.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. National Science Foundation (NSF)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_7sy756bnfzmkbpq7",
+   "display_name": "台湾行政院主计总处 (DGBAS)",
+   "display_name_local": null,
+   "canonical_domain": "stat.gov.tw",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "TW",
+   "names": [
+    "台湾行政院主计总处 (DGBAS)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_7xetsz5ywg54kkuw",
+   "display_name": "上海证券交易所",
+   "display_name_local": null,
+   "canonical_domain": "sse.com.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "上海证券交易所",
+    "上交所"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_a4lnxsthda3mzbr7",
+   "display_name": "韩国统计厅 (Statistics Korea)",
+   "display_name_local": null,
+   "canonical_domain": "kosis.kr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "KR",
+   "names": [
+    "韩国统计厅 (Statistics Korea)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_a75e4f5kzqaun72l",
+   "display_name": "xAI (SpaceXSI)",
+   "display_name_local": null,
+   "canonical_domain": "x.ai",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "xAI (SpaceXSI)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_abwxzdtxcqhoglem",
+   "display_name": "NOAA",
+   "display_name_local": null,
+   "canonical_domain": "noaa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "NOAA",
+    "NCEI",
+    "National Oceanic and Atmospheric Administration (NOAA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_al5ykg7bb2s7crj3",
+   "display_name": "Government of India",
+   "display_name_local": null,
+   "canonical_domain": "pib.gov.in",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "IN",
+   "names": [
+    "Government of India",
+    "PIB"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_an3jfgrmra3l2ymh",
+   "display_name": "Bank for International Settlements (BIS)",
+   "display_name_local": null,
+   "canonical_domain": "bis.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "Bank for International Settlements (BIS)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_astgmu2gr326gt4v",
+   "display_name": "科学技术部",
+   "display_name_local": null,
+   "canonical_domain": "most.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "科学技术部",
+    "科技部"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_aw45o4o5ehww3tef",
+   "display_name": "IRENA",
+   "display_name_local": null,
+   "canonical_domain": "irena.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "AE",
+   "names": [
+    "IRENA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_aw4gqgavkv3a54o4",
+   "display_name": "Companhia Nacional de Abastecimento (CONAB, Brazil)",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.br",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "BR",
+   "names": [
+    "Companhia Nacional de Abastecimento (CONAB, Brazil)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.br）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_lopx7cmonj2m66r4"
+  },
+  {
+   "organization_id": "org_ayimunhey2ubk7qf",
+   "display_name": "Bank of Korea (BOK)",
+   "display_name_local": null,
+   "canonical_domain": "bok.or.kr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "KR",
+   "names": [
+    "Bank of Korea (BOK)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_b3ffxfsmn3f74dse",
+   "display_name": "国家药品监督管理局医疗器械技术审评中心 (NMPA CMDE)",
+   "display_name_local": null,
+   "canonical_domain": "cmde.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家药品监督管理局医疗器械技术审评中心 (NMPA CMDE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_b3smjbijwohjxmso",
+   "display_name": "国家外汇管理局",
+   "display_name_local": null,
+   "canonical_domain": "safe.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家外汇管理局"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_bayftbqo3ilx24cd",
+   "display_name": "U.S. General Services Administration (GSA)",
+   "display_name_local": null,
+   "canonical_domain": "gsa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. General Services Administration (GSA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_bilc3tle7jjdio7c",
+   "display_name": "中华人民共和国海关总署",
+   "display_name_local": null,
+   "canonical_domain": "customs.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国海关总署",
+    "中华人民共和国海关总署统计分析司",
+    "海关总署"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_biq6rm6ewjfw2qgx",
+   "display_name": "Center for Open Science",
+   "display_name_local": null,
+   "canonical_domain": "osf.io",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Center for Open Science"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（osf.io）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_nmioiuitbrsvlujg"
+  },
+  {
+   "organization_id": "org_bmxw27dakuddtdyz",
+   "display_name": "European Committee for Standardization (CEN & CENELEC)",
+   "display_name_local": null,
+   "canonical_domain": "cencenelec.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Committee for Standardization (CEN & CENELEC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_bsni2kmf5vqfek6h",
+   "display_name": "US National Library of Medicine",
+   "display_name_local": null,
+   "canonical_domain": "nih.gov",
+   "extra_domains": [
+    "clinicaltrials.gov"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US National Library of Medicine",
+    "ClinicalTrials.gov",
+    "NCBI",
+    "National Center for Biotechnology Information (NCBI, NIH)",
+    "U.S. National Institutes of Health (NIH)",
+    "U.S. National Library of Medicine (NLM/NIH)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_btcjeawlal526tut",
+   "display_name": "SEMI (Semiconductor Equipment and Materials International)",
+   "display_name_local": null,
+   "canonical_domain": "semi.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "SEMI (Semiconductor Equipment and Materials International)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_bw63do5hgpv5gyp7",
+   "display_name": "International Telecommunication Union (ITU)",
+   "display_name_local": null,
+   "canonical_domain": "itu.int",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "International Telecommunication Union (ITU)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_bx63zvew2xvjqxq4",
+   "display_name": "South African Reserve Bank (SARB)",
+   "display_name_local": null,
+   "canonical_domain": "resbank.co.za",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "ZA",
+   "names": [
+    "South African Reserve Bank (SARB)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_bzjl6xqsg47mra5v",
+   "display_name": "UK Government Digital Service (GDS)",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "UK Government Digital Service (GDS)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.uk）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_7ybbttwtu22bvp4u"
+  },
+  {
+   "organization_id": "org_clcsa4u24xxcmaqj",
+   "display_name": "Schloss Dagstuhl",
+   "display_name_local": null,
+   "canonical_domain": "dblp.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DE",
+   "names": [
+    "Schloss Dagstuhl",
+    "dblp"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_cmxh2ziogwulase7",
+   "display_name": "香港交易所",
+   "display_name_local": null,
+   "canonical_domain": "hkexnews.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "香港交易所",
+    "HKEXnews"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_cqi6tffxb353i6dv",
+   "display_name": "NVIDIA",
+   "display_name_local": null,
+   "canonical_domain": "nvidia.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "NVIDIA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_cu2gtpev7ocxtxyq",
+   "display_name": "中国物流与采购联合会 (CFLP) / 中国物流信息中心",
+   "display_name_local": null,
+   "canonical_domain": "clic.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国物流与采购联合会 (CFLP) / 中国物流信息中心"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_cwchnp6rsu6ll6me",
+   "display_name": "Stack Overflow",
+   "display_name_local": null,
+   "canonical_domain": "stackoverflow.co",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Stack Overflow"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_cxchquwnbyqhooti",
+   "display_name": "CERN / OpenAIRE",
+   "display_name_local": null,
+   "canonical_domain": "zenodo.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "CERN / OpenAIRE"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（zenodo.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_lvfe2ghckomlxajf"
+  },
+  {
+   "organization_id": "org_d34fnxt4oj7jlokf",
+   "display_name": "US Census Bureau",
+   "display_name_local": null,
+   "canonical_domain": "census.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Census Bureau"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_d3jx4nw5horlxt4b",
+   "display_name": "Global Biodiversity Information Facility (GBIF)",
+   "display_name_local": null,
+   "canonical_domain": "gbif.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DK",
+   "names": [
+    "Global Biodiversity Information Facility (GBIF)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_da6uxqpfm6fwqzru",
+   "display_name": "深圳证券信息有限公司",
+   "display_name_local": null,
+   "canonical_domain": "cninfo.com.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "深圳证券信息有限公司",
+    "巨潮资讯网"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_dinx6bme56ocbju3",
+   "display_name": "NIST",
+   "display_name_local": null,
+   "canonical_domain": "nist.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "NIST"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_drzm3ugtz7bbvr4k",
+   "display_name": "United States Patent and Trademark Office (USPTO)",
+   "display_name_local": null,
+   "canonical_domain": "uspto.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "United States Patent and Trademark Office (USPTO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_dsqhzl73eosgfpbq",
+   "display_name": "日本总务省统计局 (Statistics Bureau of Japan)",
+   "display_name_local": null,
+   "canonical_domain": "e-stat.go.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "日本总务省统计局 (Statistics Bureau of Japan)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_du4hrndlgc6x7bjo",
+   "display_name": "Google DeepMind",
+   "display_name_local": null,
+   "canonical_domain": "deepmind.google",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "Google DeepMind"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_dwiq7e6lfl7rdudy",
+   "display_name": "3GPP / Telecommunications Technology Association (TTA)",
+   "display_name_local": null,
+   "canonical_domain": "tta.or.kr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "KR",
+   "names": [
+    "3GPP / Telecommunications Technology Association (TTA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_dwzqlqptooy2kdhh",
+   "display_name": "Massachusetts Medical Society",
+   "display_name_local": null,
+   "canonical_domain": "nejm.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Massachusetts Medical Society",
+    "NEJM"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_dyz77h4oaf2w3fqp",
+   "display_name": "Attorney-General's Chambers (AGC), Singapore",
+   "display_name_local": null,
+   "canonical_domain": "agc.gov.sg",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "SG",
+   "names": [
+    "Attorney-General's Chambers (AGC), Singapore"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_e3fvemtgumrhxrge",
+   "display_name": "US Environmental Protection Agency",
+   "display_name_local": null,
+   "canonical_domain": "epa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Environmental Protection Agency",
+    "EPA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_e5ykuzz5qqyxwrr5",
+   "display_name": "国家药品监督管理局药品审评中心 (NMPA CDE)",
+   "display_name_local": null,
+   "canonical_domain": "cde.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家药品监督管理局药品审评中心 (NMPA CDE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_eexn536xegjejepl",
+   "display_name": "The White House",
+   "display_name_local": null,
+   "canonical_domain": "whitehouse.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "The White House",
+    "White House"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_efctaj5pn5hfdlo7",
+   "display_name": "Saudi Central Bank (SAMA)",
+   "display_name_local": null,
+   "canonical_domain": "sama.gov.sa",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "SA",
+   "names": [
+    "Saudi Central Bank (SAMA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_efguazg32gqgna6z",
+   "display_name": "World Trade Organization",
+   "display_name_local": null,
+   "canonical_domain": "wto.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "World Trade Organization",
+    "WTO"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_egf5bwqcn4awouau",
+   "display_name": "World Wide Web Consortium (W3C)",
+   "display_name_local": null,
+   "canonical_domain": "w3.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "World Wide Web Consortium (W3C)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_eksq5ll3i2glbt73",
+   "display_name": "United Nations Statistics Division (UNSD)",
+   "display_name_local": null,
+   "canonical_domain": "un.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "United Nations Statistics Division (UNSD)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（un.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_cfp4bfuaermwvzm4"
+  },
+  {
+   "organization_id": "org_equz6omrlmp2k3v2",
+   "display_name": "Microsoft",
+   "display_name_local": null,
+   "canonical_domain": "microsoft.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Microsoft",
+    "Microsoft Research"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_f2knvshsgvoitr3u",
+   "display_name": "UN DESA Population Division",
+   "display_name_local": null,
+   "canonical_domain": "un.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "UN DESA Population Division"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（un.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_cfp4bfuaermwvzm4"
+  },
+  {
+   "organization_id": "org_f2y3t3d6bbfuuwdr",
+   "display_name": "Publications Office of the European Union",
+   "display_name_local": null,
+   "canonical_domain": "cordis.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "LU",
+   "names": [
+    "Publications Office of the European Union"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_fds2xxjab3nt4uwc",
+   "display_name": "Financial Supervisory Service (FSS Korea)",
+   "display_name_local": null,
+   "canonical_domain": "fss.or.kr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "KR",
+   "names": [
+    "Financial Supervisory Service (FSS Korea)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_fhesl2kzwwevnwpf",
+   "display_name": "Taiwan Stock Exchange Corporation (TWSE)",
+   "display_name_local": null,
+   "canonical_domain": "twse.com.tw",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "TW",
+   "names": [
+    "Taiwan Stock Exchange Corporation (TWSE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_fvgwtorx7j7hkli5",
+   "display_name": "ECMWF",
+   "display_name_local": null,
+   "canonical_domain": "copernicus.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "ECMWF",
+    "Copernicus CDS"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_g4qcrycwlaqmqu4y",
+   "display_name": "中国疾病预防控制中心",
+   "display_name_local": null,
+   "canonical_domain": "chinacdc.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国疾病预防控制中心",
+    "中国疾控中心"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_g77enk5ij4kh63qh",
+   "display_name": "UNHCR",
+   "display_name_local": null,
+   "canonical_domain": "unhcr.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "UNHCR"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ga67vznosdm2jyw6",
+   "display_name": "United Nations Economic Commission for Europe (UNECE)",
+   "display_name_local": null,
+   "canonical_domain": "unece.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "United Nations Economic Commission for Europe (UNECE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ge6avrclfb7p3ny3",
+   "display_name": "国家能源局",
+   "display_name_local": null,
+   "canonical_domain": "nea.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家能源局"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ginzxiiylz5xsflq",
+   "display_name": "国家计算机网络应急技术处理协调中心 (CNCERT)",
+   "display_name_local": null,
+   "canonical_domain": "cnvd.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家计算机网络应急技术处理协调中心 (CNCERT)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_gko35s463dn33zz3",
+   "display_name": "Competition and Markets Authority (CMA)",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "Competition and Markets Authority (CMA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.uk）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_7ybbttwtu22bvp4u"
+  },
+  {
+   "organization_id": "org_gmxwws2qko54wfal",
+   "display_name": "UN News",
+   "display_name_local": null,
+   "canonical_domain": "un.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "UN News"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（un.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_cfp4bfuaermwvzm4"
+  },
+  {
+   "organization_id": "org_gp56ty6e76pw2wad",
+   "display_name": "Federal Reserve System",
+   "display_name_local": null,
+   "canonical_domain": "federalreserve.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Federal Reserve System",
+    "Board of Governors of the Federal Reserve System",
+    "Federal Reserve Board"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_gqrrp2uaxuqjdhfo",
+   "display_name": "中国人民银行",
+   "display_name_local": null,
+   "canonical_domain": "pbc.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国人民银行"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_grsb3ny7rfcpnxfk",
+   "display_name": "Elsevier",
+   "display_name_local": null,
+   "canonical_domain": "cell.com",
+   "extra_domains": [
+    "thelancet.com"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Elsevier",
+    "Cell Press",
+    "The Lancet"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_grzmkmiaoajb5ggp",
+   "display_name": "European Telecommunications Standards Institute (ETSI)",
+   "display_name_local": null,
+   "canonical_domain": "etsi.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Telecommunications Standards Institute (ETSI)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_gyhmwut2nwio3yt4",
+   "display_name": "UK Companies House",
+   "display_name_local": null,
+   "canonical_domain": "service.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "UK Companies House",
+    "Companies House"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hccqpccxux4e665u",
+   "display_name": "Alibaba Cloud",
+   "display_name_local": null,
+   "canonical_domain": "aliyun.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "Alibaba Cloud"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hfp7lor3l3nozffl",
+   "display_name": "Huawei",
+   "display_name_local": null,
+   "canonical_domain": "hiascend.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "Huawei"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hg5hsidcyxc55hbs",
+   "display_name": "デジタル庁 (Digital Agency Japan)",
+   "display_name_local": null,
+   "canonical_domain": "e-gov.go.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "デジタル庁 (Digital Agency Japan)",
+    "デジタル庁 / 総務省"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hk6nexnc3az3q3my",
+   "display_name": "ISO",
+   "display_name_local": null,
+   "canonical_domain": "iso.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "ISO"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hl5siqjwupqqjfv5",
+   "display_name": "European Environment Agency",
+   "display_name_local": null,
+   "canonical_domain": "eea.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DK",
+   "names": [
+    "European Environment Agency",
+    "EEA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hlrn77d2oqvt5dz4",
+   "display_name": "International Labour Organization (ILO)",
+   "display_name_local": null,
+   "canonical_domain": "ilo.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "International Labour Organization (ILO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hltxkz4hngjhoogy",
+   "display_name": "中华人民共和国农业农村部市场与信息化司",
+   "display_name_local": null,
+   "canonical_domain": "moa.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国农业农村部市场与信息化司"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hox4xbrxqcswegvn",
+   "display_name": "Bank of Japan (BOJ)",
+   "display_name_local": null,
+   "canonical_domain": "boj.or.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "Bank of Japan (BOJ)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_hz22vzvngutydf4j",
+   "display_name": "vLLM Project",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "vLLM Project"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_b4wemskbwhmthwkk"
+  },
+  {
+   "organization_id": "org_hzun2qgjjv7xrdim",
+   "display_name": "Cold Spring Harbor Laboratory",
+   "display_name_local": null,
+   "canonical_domain": "biorxiv.org",
+   "extra_domains": [
+    "medrxiv.org"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Cold Spring Harbor Laboratory",
+    "Cold Spring Harbor Laboratory (CSHL)",
+    "bioRxiv",
+    "medRxiv"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_i5avjxxbyl2zwm2t",
+   "display_name": "Bank of England (BoE)",
+   "display_name_local": null,
+   "canonical_domain": "bankofengland.co.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "Bank of England (BoE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_icv3iq4tdckjgjtg",
+   "display_name": "ModelScope",
+   "display_name_local": null,
+   "canonical_domain": "modelscope.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "ModelScope"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ieota2hup2bmgemi",
+   "display_name": "机器之心",
+   "display_name_local": null,
+   "canonical_domain": "jiqizhixin.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "机器之心"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ifiekvwiic4zwnhk",
+   "display_name": "International Electrotechnical Commission (IEC)",
+   "display_name_local": null,
+   "canonical_domain": "iec.ch",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "International Electrotechnical Commission (IEC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ih7hx2imqcva5bw7",
+   "display_name": "ISAS / JAXA",
+   "display_name_local": null,
+   "canonical_domain": "jaxa.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "ISAS / JAXA",
+    "Japan Aerospace Exploration Agency (JAXA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ihfgk5oflfwnzgrm",
+   "display_name": "中华人民共和国商务部",
+   "display_name_local": null,
+   "canonical_domain": "mofcom.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国商务部",
+    "商务部"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_inhebyylneyiwd3p",
+   "display_name": "Eurostat",
+   "display_name_local": null,
+   "canonical_domain": "ec.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "LU",
+   "names": [
+    "Eurostat"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（ec.europa.eu）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_w24644atxsdii7db"
+  },
+  {
+   "organization_id": "org_iqmsmokyzccphje2",
+   "display_name": "Europeana Foundation",
+   "display_name_local": null,
+   "canonical_domain": "europeana.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "NL",
+   "names": [
+    "Europeana Foundation"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_itgsw47azko5dtp6",
+   "display_name": "Free Law Project",
+   "display_name_local": null,
+   "canonical_domain": "courtlistener.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Free Law Project"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_itmg7lricpuvxf2o",
+   "display_name": "Consumer Financial Protection Bureau (CFPB)",
+   "display_name_local": null,
+   "canonical_domain": "consumerfinance.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Consumer Financial Protection Bureau (CFPB)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_itz24ruyfseynssj",
+   "display_name": "中国证券监督管理委员会",
+   "display_name_local": null,
+   "canonical_domain": "csrc.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国证券监督管理委员会",
+    "中国证监会"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_iypcy7uqhgt6rvzu",
+   "display_name": "UK Research and Innovation (UKRI)",
+   "display_name_local": null,
+   "canonical_domain": "ukri.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "UK Research and Innovation (UKRI)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_j2orypw5omc6uwry",
+   "display_name": "Model Context Protocol",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "Model Context Protocol"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_j2xqd6gnp5y4dr3v",
+   "display_name": "U.S. Bureau of Economic Analysis (BEA)",
+   "display_name_local": null,
+   "canonical_domain": "bea.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Bureau of Economic Analysis (BEA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_j63sn7erf5m3i2gf",
+   "display_name": "生态环境部",
+   "display_name_local": null,
+   "canonical_domain": "mee.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "生态环境部"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jesyczk7fzetslap",
+   "display_name": "UNESCO Institute for Statistics (UIS)",
+   "display_name_local": null,
+   "canonical_domain": "unesco.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CA",
+   "names": [
+    "UNESCO Institute for Statistics (UIS)",
+    "UNESCO World Heritage Centre"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jf2o3d3kbjnjicza",
+   "display_name": "中国信息安全测评中心",
+   "display_name_local": null,
+   "canonical_domain": "cnnvd.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国信息安全测评中心"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jh2qm5tsfbpx4vws",
+   "display_name": "Y Combinator",
+   "display_name_local": null,
+   "canonical_domain": "firebaseio.com",
+   "extra_domains": [
+    "algolia.com"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Y Combinator",
+    "Hacker News"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jh2wbcpfuhmcslhr",
+   "display_name": "中国工程院",
+   "display_name_local": null,
+   "canonical_domain": "cae.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国工程院"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jhg63vlj4l6f5mwy",
+   "display_name": "Office of the Federal Register (NARA) & GPO",
+   "display_name_local": null,
+   "canonical_domain": "federalregister.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Office of the Federal Register (NARA) & GPO"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jnwu762gqr33zxdh",
+   "display_name": "人力资源和社会保障部",
+   "display_name_local": null,
+   "canonical_domain": "mohrss.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "人力资源和社会保障部",
+    "中华人民共和国人力资源和社会保障部 (MOHRSS)",
+    "人社部"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_jx62dnuuj7f7nqot",
+   "display_name": "US Energy Information Administration",
+   "display_name_local": null,
+   "canonical_domain": "eia.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Energy Information Administration",
+    "EIA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_kc4lm2kvsxm42hit",
+   "display_name": "PyTorch Foundation / Meta",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "PyTorch Foundation / Meta"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_kgrnkgiz2rocwrst",
+   "display_name": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+   "display_name_local": null,
+   "canonical_domain": "hkexnews.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "Hong Kong Exchanges and Clearing Limited (HKEX)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_kh74wdyqpe44i3rq",
+   "display_name": "Reserve Bank of Australia (RBA)",
+   "display_name_local": null,
+   "canonical_domain": "rba.gov.au",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "AU",
+   "names": [
+    "Reserve Bank of Australia (RBA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_kxjhdbg3xshvgk4g",
+   "display_name": "万得信息",
+   "display_name_local": null,
+   "canonical_domain": "wind.com.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "万得信息",
+    "Wind"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_lmadkz2aem24fb4e",
+   "display_name": "Statistics Canada / Statistique Canada",
+   "display_name_local": null,
+   "canonical_domain": "canada.ca",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CA",
+   "names": [
+    "Statistics Canada / Statistique Canada"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_lwl3eawrvpao7upn",
+   "display_name": "ICMR - National Institute of Medical Statistics (India)",
+   "display_name_local": null,
+   "canonical_domain": "nic.in",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "IN",
+   "names": [
+    "ICMR - National Institute of Medical Statistics (India)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_lzrvy7qgd5xv4b3c",
+   "display_name": "The National Archives (UK)",
+   "display_name_local": null,
+   "canonical_domain": "api.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "The National Archives (UK)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_lzzpgjqssvzf6zdf",
+   "display_name": "Supreme Court of the United States",
+   "display_name_local": null,
+   "canonical_domain": "supremecourt.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Supreme Court of the United States"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mbd3wfpoxwkwfoad",
+   "display_name": "国家发展和改革委员会",
+   "display_name_local": null,
+   "canonical_domain": "ndrc.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家发展和改革委员会",
+    "国家发展改革委"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mbzuc6x22qzacezq",
+   "display_name": "National Renewable Energy Laboratory (NREL)",
+   "display_name_local": null,
+   "canonical_domain": "nrel.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "National Renewable Energy Laboratory (NREL)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mgvb2n2q2txvqgc6",
+   "display_name": "CERN / DESY / Fermilab / IHEP / SLAC",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "CERN / DESY / Fermilab / IHEP / SLAC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_2xybvor2bxfsgtic"
+  },
+  {
+   "organization_id": "org_mkanzzyairkaedlp",
+   "display_name": "Banco Central do Brasil (BCB)",
+   "display_name_local": null,
+   "canonical_domain": "bcb.gov.br",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "BR",
+   "names": [
+    "Banco Central do Brasil (BCB)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mkpaxm7a6zdlo2xb",
+   "display_name": "国家市场监督管理总局 / 国家标准化管理委员会",
+   "display_name_local": null,
+   "canonical_domain": "samr.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家市场监督管理总局 / 国家标准化管理委员会",
+    "国家市场监督管理总局反垄断执法二司 (SAMR)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mli2tanw7r5pxbjz",
+   "display_name": "Korea Internet & Security Agency (KISA)",
+   "display_name_local": null,
+   "canonical_domain": "boho.or.kr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "KR",
+   "names": [
+    "Korea Internet & Security Agency (KISA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mqoshzf24g5ahvqh",
+   "display_name": "中华人民共和国司法部 (MOJ)",
+   "display_name_local": null,
+   "canonical_domain": "moj.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中华人民共和国司法部 (MOJ)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mr4q2xzh4qpkcfyq",
+   "display_name": "国家统计局",
+   "display_name_local": null,
+   "canonical_domain": "stats.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家统计局"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_mv5te4gpkesx7zff",
+   "display_name": "Directorate-General for Competition (DG COMP)",
+   "display_name_local": null,
+   "canonical_domain": "ec.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "Directorate-General for Competition (DG COMP)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（ec.europa.eu）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_w24644atxsdii7db"
+  },
+  {
+   "organization_id": "org_n3idg4kaxuzljlof",
+   "display_name": "WHO",
+   "display_name_local": null,
+   "canonical_domain": "who.int",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "WHO"
+   ],
+   "aliases": [
+    "World Health Organization"
+   ],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（who.int）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_2g5zov4ae6l63jvm"
+  },
+  {
+   "organization_id": "org_n55mdar5vaos4uwr",
+   "display_name": "DeepSeek",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "DeepSeek"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_ndjjsltmo3ejaa2c",
+   "display_name": "CERN",
+   "display_name_local": null,
+   "canonical_domain": "zenodo.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "CERN"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（zenodo.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_bbs4ovt6thdcekcc"
+  },
+  {
+   "organization_id": "org_nesr6572bxgs3e4s",
+   "display_name": "U.S. Geological Survey (USGS)",
+   "display_name_local": null,
+   "canonical_domain": "usgs.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Geological Survey (USGS)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nhgpo6byny4hq6xf",
+   "display_name": "US Food and Drug Administration",
+   "display_name_local": null,
+   "canonical_domain": "fda.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Food and Drug Administration",
+    "FDA",
+    "openFDA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nig6m45dc3gttfnx",
+   "display_name": "British Medical Association",
+   "display_name_local": null,
+   "canonical_domain": "bmj.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "British Medical Association",
+    "The BMJ"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ninmn3b2ikorvin6",
+   "display_name": "International Monetary Fund",
+   "display_name_local": null,
+   "canonical_domain": "imf.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "International Monetary Fund",
+    "IMF"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nix5l4mh3pps4zl6",
+   "display_name": "Cloud Native Computing Foundation (CNCF)",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "Cloud Native Computing Foundation (CNCF)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_gjj5s3c6bdkd66vl,org_nqhdxtf54lgp622n"
+  },
+  {
+   "organization_id": "org_nkvfqripzyerowms",
+   "display_name": "Africa Centres for Disease Control and Prevention (Africa CDC)",
+   "display_name_local": null,
+   "canonical_domain": "africacdc.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "ET",
+   "names": [
+    "Africa Centres for Disease Control and Prevention (Africa CDC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_noauudhomprhrq3x",
+   "display_name": "GOV.UK",
+   "display_name_local": null,
+   "canonical_domain": "www.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "GOV.UK"
+   ],
+   "aliases": [
+    "UK Government"
+   ],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（www.gov.uk）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_jjyqxhqtqkr3riwh"
+  },
+  {
+   "organization_id": "org_nqrasuclepk3pngz",
+   "display_name": "US National Archives",
+   "display_name_local": null,
+   "canonical_domain": "federalregister.gov",
+   "extra_domains": [
+    "archives.gov"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US National Archives",
+    "Federal Register",
+    "U.S. National Archives and Records Administration (NARA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nrsgfqckg7ztngdi",
+   "display_name": "Lawrence Berkeley National Laboratory (LBNL / DOE)",
+   "display_name_local": null,
+   "canonical_domain": "materialsproject.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Lawrence Berkeley National Laboratory (LBNL / DOE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nsub7z6xabfgbcya",
+   "display_name": "Federal Reserve Bank of St. Louis",
+   "display_name_local": null,
+   "canonical_domain": "stlouisfed.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Federal Reserve Bank of St. Louis",
+    "FRED"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nts4wuja5t7wabpo",
+   "display_name": "Library of Congress (LoC)",
+   "display_name_local": null,
+   "canonical_domain": "congress.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Library of Congress (LoC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nw7sqsqj26wlyff3",
+   "display_name": "The Linux Kernel Organization",
+   "display_name_local": null,
+   "canonical_domain": "kernel.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "The Linux Kernel Organization"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_nze3gjnmiiggvwpu",
+   "display_name": "RIPE NCC",
+   "display_name_local": null,
+   "canonical_domain": "ripe.net",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "NL",
+   "names": [
+    "RIPE NCC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_oiaz5pgs4ctgdrj4",
+   "display_name": "Sakana AI",
+   "display_name_local": null,
+   "canonical_domain": "sakana.ai",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "Sakana AI"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ojhzf6glhbaioflq",
+   "display_name": "NASA",
+   "display_name_local": null,
+   "canonical_domain": "nasa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "NASA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（nasa.gov）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_u2bafkpdabnnmh46"
+  },
+  {
+   "organization_id": "org_pfdgb7waz6hw3fyy",
+   "display_name": "Federal Aviation Administration (FAA)",
+   "display_name_local": null,
+   "canonical_domain": "faa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Federal Aviation Administration (FAA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_pgqsgutdjunblcfw",
+   "display_name": "Baidu",
+   "display_name_local": null,
+   "canonical_domain": "baidu.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "Baidu"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_po7lki74ccm46mm2",
+   "display_name": "Global Change Data Lab",
+   "display_name_local": null,
+   "canonical_domain": "ourworldindata.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "Global Change Data Lab",
+    "Our World in Data"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_pqnv2eb4i5smkh2e",
+   "display_name": "European Network of Transmission System Operators for Electricity (ENTSO-E)",
+   "display_name_local": null,
+   "canonical_domain": "zendesk.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Network of Transmission System Operators for Electricity (ENTSO-E)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_puv6fm52djquvpn7",
+   "display_name": "全国人民代表大会常务委员会法制工作委员会",
+   "display_name_local": null,
+   "canonical_domain": "npc.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "全国人民代表大会常务委员会法制工作委员会"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_pv7dimhilw6hj45q",
+   "display_name": "工业和信息化部装备工业发展中心",
+   "display_name_local": null,
+   "canonical_domain": "miit-eidc.org.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "工业和信息化部装备工业发展中心"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_pxodimxdnsqzjvc2",
+   "display_name": "U.S. Consumer Product Safety Commission (CPSC)",
+   "display_name_local": null,
+   "canonical_domain": "saferproducts.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Consumer Product Safety Commission (CPSC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_pykhvydmvtlmak67",
+   "display_name": "Federal Trade Commission (FTC)",
+   "display_name_local": null,
+   "canonical_domain": "ftc.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Federal Trade Commission (FTC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_q4xcx7wvfxd5eilf",
+   "display_name": "香港特别行政区政府",
+   "display_name_local": null,
+   "canonical_domain": "info.gov.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "香港特别行政区政府",
+    "政府新闻处"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_q7xfgbntnzkefsb3",
+   "display_name": "The MITRE Corporation",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "The MITRE Corporation"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo,org_pzrsxpqthdqpinbp"
+  },
+  {
+   "organization_id": "org_qbjvi76deqjabk52",
+   "display_name": "Internet Engineering Task Force (IETF)",
+   "display_name_local": null,
+   "canonical_domain": "ietf.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "Internet Engineering Task Force (IETF)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_qgdt4m5etlvgkvqm",
+   "display_name": "日本医药品医疗器械综合机构 (PMDA)",
+   "display_name_local": null,
+   "canonical_domain": "pmda.go.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "日本医药品医疗器械综合机构 (PMDA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_qkiswudszehtfd6o",
+   "display_name": "UK Department for Science, Innovation and Technology",
+   "display_name_local": null,
+   "canonical_domain": "aisi.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "UK Department for Science, Innovation and Technology"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_qkyz6heylkd4zzw4",
+   "display_name": "深圳证券交易所",
+   "display_name_local": null,
+   "canonical_domain": "szse.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "深圳证券交易所",
+    "深交所"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_qmlz4ajkkaidjov4",
+   "display_name": "Meta",
+   "display_name_local": null,
+   "canonical_domain": "meta.com",
+   "extra_domains": [
+    "paperswithcode.com",
+    "github.com"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Meta",
+    "Meta AI",
+    "Papers with Code"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_qqk6grottkvnw23z",
+   "display_name": "US Securities and Exchange Commission",
+   "display_name_local": null,
+   "canonical_domain": "sec.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Securities and Exchange Commission",
+    "SEC EDGAR",
+    "U.S. Securities and Exchange Commission (SEC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_qqyix2sfibl2uue2",
+   "display_name": "LinkedIn",
+   "display_name_local": null,
+   "canonical_domain": "linkedin.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "LinkedIn"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（linkedin.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_nda6kw36ovezcpzu"
+  },
+  {
+   "organization_id": "org_ra7u7owjd4e743wv",
+   "display_name": "国家药品监督管理局",
+   "display_name_local": null,
+   "canonical_domain": "nmpa.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家药品监督管理局",
+    "NMPA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_rczmt3nplrgejv4c",
+   "display_name": "工业和信息化部",
+   "display_name_local": null,
+   "canonical_domain": "miit.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "工业和信息化部",
+    "工信部"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_rlibq23wuai46wg5",
+   "display_name": "대한민국 법제처 (Ministry of Government Legislation)",
+   "display_name_local": null,
+   "canonical_domain": "law.go.kr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "KR",
+   "names": [
+    "대한민국 법제처 (Ministry of Government Legislation)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_rljv7v55w52tktwx",
+   "display_name": "Australian Bureau of Statistics (ABS) & JSA",
+   "display_name_local": null,
+   "canonical_domain": "abs.gov.au",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "AU",
+   "names": [
+    "Australian Bureau of Statistics (ABS) & JSA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_rwlefs4s3zjfbifx",
+   "display_name": "Ecma International TC39",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CH",
+   "names": [
+    "Ecma International TC39"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_s25nntnjkysivpzq",
+   "display_name": "European Commission",
+   "display_name_local": null,
+   "canonical_domain": "ec.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "BE",
+   "names": [
+    "European Commission"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（ec.europa.eu）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_w24644atxsdii7db"
+  },
+  {
+   "organization_id": "org_s2zlpzmxaqlmtevy",
+   "display_name": "Federal Communications Commission (FCC)",
+   "display_name_local": null,
+   "canonical_domain": "fcc.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Federal Communications Commission (FCC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_sjnn6boeh5or7cfo",
+   "display_name": "Remotive",
+   "display_name_local": null,
+   "canonical_domain": "remotive.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Remotive"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_sjnrjptrkjfxxkjm",
+   "display_name": "Springer Nature",
+   "display_name_local": null,
+   "canonical_domain": "nature.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "Springer Nature",
+    "Nature"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_sjrhp5te3x23vi67",
+   "display_name": "香港特别行政区政府统计处 (C&SD)",
+   "display_name_local": null,
+   "canonical_domain": "censtatd.gov.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "香港特别行政区政府统计处 (C&SD)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_smispfuif4f7wcy6",
+   "display_name": "arXiv",
+   "display_name_local": null,
+   "canonical_domain": "arxiv.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "arXiv"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（arxiv.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_f4jur2h5rcmwyx6t"
+  },
+  {
+   "organization_id": "org_sqplwnd2l7ajn5zt",
+   "display_name": "European Union Agency for Cybersecurity (ENISA)",
+   "display_name_local": null,
+   "canonical_domain": "enisa.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Union Agency for Cybersecurity (ENISA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_srf7djht7pnhy7mh",
+   "display_name": "Elexon (UK)",
+   "display_name_local": null,
+   "canonical_domain": "elexon.co.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "Elexon (UK)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_srqk5omfh7kxzm7p",
+   "display_name": "Organization of the Petroleum Exporting Countries (OPEC)",
+   "display_name_local": null,
+   "canonical_domain": "opec.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "AT",
+   "names": [
+    "Organization of the Petroleum Exporting Countries (OPEC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_t4gywyib33ucdb5m",
+   "display_name": "The National Archives (UK)",
+   "display_name_local": null,
+   "canonical_domain": "legislation.gov.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "The National Archives (UK)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tada5m4hwhnxjlip",
+   "display_name": "European Securities and Markets Authority (ESMA)",
+   "display_name_local": null,
+   "canonical_domain": "esma.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Securities and Markets Authority (ESMA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tavaaf4sbl45u5tm",
+   "display_name": "中国政府采购网 (财政部指定)",
+   "display_name_local": null,
+   "canonical_domain": "ccgp.gov.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国政府采购网 (财政部指定)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tizeq54eyzsvwk6m",
+   "display_name": "European Union",
+   "display_name_local": null,
+   "canonical_domain": "eur-lex.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "BE",
+   "names": [
+    "European Union",
+    "EUR-Lex"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tjdtzdi4rjlr3l5k",
+   "display_name": "US Office of Personnel Management",
+   "display_name_local": null,
+   "canonical_domain": "usajobs.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Office of Personnel Management",
+    "USAJOBS"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tlwddxrpf2dufka3",
+   "display_name": "Publications Office of the European Union",
+   "display_name_local": null,
+   "canonical_domain": "ted.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "Publications Office of the European Union"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tsnrck2wnaoe34mu",
+   "display_name": "Arbeitnow",
+   "display_name_local": null,
+   "canonical_domain": "arbeitnow.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DE",
+   "names": [
+    "Arbeitnow"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tsuivffhru6xcwod",
+   "display_name": "Crossref",
+   "display_name_local": null,
+   "canonical_domain": "crossref.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Crossref"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_tusmjq342qfb4rsh",
+   "display_name": "RCSB Protein Data Bank",
+   "display_name_local": null,
+   "canonical_domain": "rcsb.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "RCSB Protein Data Bank"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ugpobnukbi3ti6vo",
+   "display_name": "中国信息通信研究院",
+   "display_name_local": null,
+   "canonical_domain": "caict.ac.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国信息通信研究院"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_upzznfen5rnyyfrh",
+   "display_name": "World Intellectual Property Organization (WIPO)",
+   "display_name_local": null,
+   "canonical_domain": "wipo.int",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "World Intellectual Property Organization (WIPO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_uvyd3oipp3zm6i5l",
+   "display_name": "European Food Safety Authority (EFSA)",
+   "display_name_local": null,
+   "canonical_domain": "efsa.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Food Safety Authority (EFSA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_v4etconxr35bgkq2",
+   "display_name": "National Center for Education Statistics (NCES)",
+   "display_name_local": null,
+   "canonical_domain": "ed.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "National Center for Education Statistics (NCES)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_v4qgfljsqa5hct5o",
+   "display_name": "Rijksmuseum Amsterdam",
+   "display_name_local": null,
+   "canonical_domain": "rijksmuseum.nl",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "NL",
+   "names": [
+    "Rijksmuseum Amsterdam"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_v5azs64wklaqv4tu",
+   "display_name": "Food and Agriculture Organization of the UN (FAO)",
+   "display_name_local": null,
+   "canonical_domain": "fao.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "IT",
+   "names": [
+    "Food and Agriculture Organization of the UN (FAO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vaa6caw6c3akh2wx",
+   "display_name": "Cybersecurity and Infrastructure Security Agency (CISA)",
+   "display_name_local": null,
+   "canonical_domain": "cisa.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Cybersecurity and Infrastructure Security Agency (CISA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vaugjpxv6ndbsyor",
+   "display_name": "CNRS",
+   "display_name_local": null,
+   "canonical_domain": "archives-ouvertes.fr",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "FR",
+   "names": [
+    "CNRS",
+    "HAL"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vcivdoslllapeluw",
+   "display_name": "Baidu",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "Baidu"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_vd4u7sr4npkelcb4",
+   "display_name": "ECMWF / Copernicus Climate Change Service (EU)",
+   "display_name_local": null,
+   "canonical_domain": "copernicus.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "ECMWF / Copernicus Climate Change Service (EU)",
+    "European Space Agency (ESA) / European Commission"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vishnk2vn46azd4z",
+   "display_name": "Figshare",
+   "display_name_local": null,
+   "canonical_domain": "figshare.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "Figshare"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（figshare.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_t6sio6jglv7t34g6"
+  },
+  {
+   "organization_id": "org_viunnrl56si43bl5",
+   "display_name": "国家自然科学基金委员会 (NSFC)",
+   "display_name_local": null,
+   "canonical_domain": "nsfc.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "国家自然科学基金委员会 (NSFC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vjeplivv3tetclxw",
+   "display_name": "Bank of Canada (BoC)",
+   "display_name_local": null,
+   "canonical_domain": "bankofcanada.ca",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CA",
+   "names": [
+    "Bank of Canada (BoC)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vp7fkl6sxtnt2ivq",
+   "display_name": "Carbon Brief",
+   "display_name_local": null,
+   "canonical_domain": "carbonbrief.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "Carbon Brief"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vrwug4q5s2gc4g4i",
+   "display_name": "OpenAQ",
+   "display_name_local": null,
+   "canonical_domain": "openaq.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "OpenAQ"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_vztmnn2fic55iqki",
+   "display_name": "ASME",
+   "display_name_local": null,
+   "canonical_domain": "asme.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "ASME"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_w6wyrl2637wjxkvw",
+   "display_name": "US Bureau of Labor Statistics",
+   "display_name_local": null,
+   "canonical_domain": "bls.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "US Bureau of Labor Statistics",
+    "BLS"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wa7gatvdd5lf5rkw",
+   "display_name": "International Maritime Organization (IMO)",
+   "display_name_local": null,
+   "canonical_domain": "imo.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "International Maritime Organization (IMO)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wallr3vbfi2amgk5",
+   "display_name": "Hong Kong Monetary Authority (HKMA)",
+   "display_name_local": null,
+   "canonical_domain": "hkma.gov.hk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "HK",
+   "names": [
+    "Hong Kong Monetary Authority (HKMA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wc4xpcfodpnqshlo",
+   "display_name": "U.S. Department of the Treasury",
+   "display_name_local": null,
+   "canonical_domain": "treasury.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Department of the Treasury",
+    "U.S. Department of the Treasury - OFAC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wjwewd2wj6ebvind",
+   "display_name": "NHS England",
+   "display_name_local": null,
+   "canonical_domain": "england.nhs.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "UK",
+   "names": [
+    "NHS England"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wmragdpobjxnaowd",
+   "display_name": "APNIC",
+   "display_name_local": null,
+   "canonical_domain": "apnic.net",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "AU",
+   "names": [
+    "APNIC"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wrlrlsobcawiui3p",
+   "display_name": "European Central Bank",
+   "display_name_local": null,
+   "canonical_domain": "ecb.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DE",
+   "names": [
+    "European Central Bank",
+    "ECB"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_wzyejpdj3pkbqzuc",
+   "display_name": "DeepSeek",
+   "display_name_local": null,
+   "canonical_domain": "deepseek.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "DeepSeek"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_x5gepc722kmllu2b",
+   "display_name": "World Organisation for Animal Health (WOAH)",
+   "display_name_local": null,
+   "canonical_domain": "woah.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "FR",
+   "names": [
+    "World Organisation for Animal Health (WOAH)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_x64ec2zi66txzilh",
+   "display_name": "U.S. Department of Agriculture (USDA NASS)",
+   "display_name_local": null,
+   "canonical_domain": "usda.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. Department of Agriculture (USDA NASS)",
+    "U.S. Department of Agriculture (USDA OCE)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_x7lro55yelrbehni",
+   "display_name": "Financial Services Agency of Japan (FSA)",
+   "display_name_local": null,
+   "canonical_domain": "edinet-fsa.go.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "Financial Services Agency of Japan (FSA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_xaqzlhkshawntxgh",
+   "display_name": "OpenAIRE",
+   "display_name_local": null,
+   "canonical_domain": "openaire.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GR",
+   "names": [
+    "OpenAIRE"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_xbbzy4gxbprfkioe",
+   "display_name": "Alibaba Cloud",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "Alibaba Cloud"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_xefjj7ulh3bsdiru",
+   "display_name": "U.S. International Trade Administration (ITA) / BIS",
+   "display_name_local": null,
+   "canonical_domain": "trade.gov",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "U.S. International Trade Administration (ITA) / BIS"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_xgf4tod6pof3co6v",
+   "display_name": "National Archives of Japan (JACAR)",
+   "display_name_local": null,
+   "canonical_domain": "archives.go.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "National Archives of Japan (JACAR)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_xnby4eyj7vlinr4p",
+   "display_name": "OpenAI",
+   "display_name_local": null,
+   "canonical_domain": "openai.com",
+   "extra_domains": [
+    "greenhouse.io"
+   ],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "OpenAI"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_xngphoxrhzinzpub",
+   "display_name": "World Bank",
+   "display_name_local": null,
+   "canonical_domain": "worldbank.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "World Bank"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（worldbank.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_axilk7cqrmo7ti65"
+  },
+  {
+   "organization_id": "org_xzyzf5ykxsynfe23",
+   "display_name": "Financial Conduct Authority (FCA)",
+   "display_name_local": null,
+   "canonical_domain": "fca.org.uk",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "Financial Conduct Authority (FCA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ya5d3wyznzg53hm6",
+   "display_name": "International Energy Agency",
+   "display_name_local": null,
+   "canonical_domain": "iea.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "FR",
+   "names": [
+    "International Energy Agency",
+    "IEA"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ycybbhmuhhpfp7r4",
+   "display_name": "GitHub",
+   "display_name_local": null,
+   "canonical_domain": "github.com",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "GitHub"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（github.com）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_hlvqajdahaog6jmo"
+  },
+  {
+   "organization_id": "org_yfaejkwd3k4r7uou",
+   "display_name": "Mistral AI",
+   "display_name_local": null,
+   "canonical_domain": "mistral.ai",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "FR",
+   "names": [
+    "Mistral AI"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_yh5hlillla7ss2zg",
+   "display_name": "Famine Early Warning Systems Network (FEWS NET)",
+   "display_name_local": null,
+   "canonical_domain": "fews.net",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Famine Early Warning Systems Network (FEWS NET)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_ymhln4itknts7dll",
+   "display_name": "Dryad",
+   "display_name_local": null,
+   "canonical_domain": "datadryad.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "US",
+   "names": [
+    "Dryad"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_z22mulg4aaa3iqcf",
+   "display_name": "Python Software Foundation",
+   "display_name_local": null,
+   "canonical_domain": "python.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "Python Software Foundation"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_z2snkmmmgrq4p7fu",
+   "display_name": "European Union Aviation Safety Agency (EASA)",
+   "display_name_local": null,
+   "canonical_domain": "easa.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "European Union Aviation Safety Agency (EASA)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_z2ziklhyrjchdw3g",
+   "display_name": "Publications Office of the European Union",
+   "display_name_local": null,
+   "canonical_domain": "op.europa.eu",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "EU",
+   "names": [
+    "Publications Office of the European Union"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_z4t2nth7nyfhvlxl",
+   "display_name": "Fraunhofer-Gesellschaft",
+   "display_name_local": null,
+   "canonical_domain": "fraunhofer.de",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "DE",
+   "names": [
+    "Fraunhofer-Gesellschaft",
+    "Fraunhofer"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_zjaloazneekmqh34",
+   "display_name": "UniProt Consortium (EMBL-EBI / SIB / PIR)",
+   "display_name_local": null,
+   "canonical_domain": "uniprot.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GB",
+   "names": [
+    "UniProt Consortium (EMBL-EBI / SIB / PIR)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_zlq3bpr7p5uiwf2c",
+   "display_name": "NII / JSPS (日本学术振兴会)",
+   "display_name_local": null,
+   "canonical_domain": "nii.ac.jp",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "JP",
+   "names": [
+    "NII / JSPS (日本学术振兴会)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_zmu4ji52buprjtoj",
+   "display_name": "The World Bank Group",
+   "display_name_local": null,
+   "canonical_domain": "worldbank.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "GLOBAL",
+   "names": [
+    "The World Bank Group"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": "由 v0.6.1/P0-1/fix_org_identity 重建：P0-1 平台域名（worldbank.org）不得作为机构键，按机构名 slug 归一化。rekeyed_from=org_axilk7cqrmo7ti65"
+  },
+  {
+   "organization_id": "org_zodieqf6r46orkwu",
+   "display_name": "鹏城实验室 (Peng Cheng Laboratory)",
+   "display_name_local": null,
+   "canonical_domain": "pcl.ac.cn",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "鹏城实验室 (Peng Cheng Laboratory)"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  },
+  {
+   "organization_id": "org_zvlyd7dmt57gbf3x",
+   "display_name": "中国科学院文献情报中心",
+   "display_name_local": null,
+   "canonical_domain": "chinaxiv.org",
+   "extra_domains": [],
+   "parent_organization_id": null,
+   "country": "CN",
+   "names": [
+    "中国科学院文献情报中心",
+    "ChinaXiv"
+   ],
+   "aliases": [],
+   "status": "confirmed",
+   "evidence": ""
+  }
+ ],
+ "name_aliases": [
+  {
+   "alias": "国家统计局",
+   "organization_id": "org_mr4q2xzh4qpkcfyq",
+   "lang": "zh",
+   "lang_name": "en",
+   "canonical_name": "National Bureau of Statistics of China",
+   "status": "confirmed",
+   "evidence": "国家统计局官网 stats.gov.cn 英文名为 National Bureau of Statistics of China（同一机构的中英写法）"
+  },
+  {
+   "alias": "National Bureau of Statistics of China",
+   "organization_id": "org_mr4q2xzh4qpkcfyq",
+   "lang": "en",
+   "lang_name": "zh",
+   "canonical_name": "国家统计局",
+   "status": "confirmed",
+   "evidence": "同上：中英写法互为别名，只有此条显式声明才合并"
+  },
+  {
+   "alias": "世界银行",
+   "organization_id": "org_xngphoxrhzinzpub",
+   "lang": "zh",
+   "lang_name": "en",
+   "canonical_name": "World Bank",
+   "status": "confirmed",
+   "evidence": "世界银行（World Bank）是世界银行集团成员机构；本文件只把中英写法合并，不改 World Bank 与 World Bank Group 的机构边界（该边界见 review.world_bank_group）"
+  },
+  {
+   "alias": "国际货币基金组织",
+   "organization_id": "org_ninmn3b2ikorvin6",
+   "lang": "zh",
+   "lang_name": "en",
+   "canonical_name": "International Monetary Fund",
+   "status": "confirmed",
+   "evidence": "国际货币基金组织官网 imf.org 英文名为 International Monetary Fund（同一机构的中英写法）"
+  }
+ ],
+ "organization_bindings": [],
+ "review": {
+  "same_publisher_name_cross_org": [
+   {
+    "publisher_name": "Alibaba Cloud",
+    "organization_ids": [
+     "org_hccqpccxux4e665u",
+     "org_xbbzy4gxbprfkioe"
+    ],
+    "domains": [
+     "aliyun.com",
+     "github.com"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Baidu",
+    "organization_ids": [
+     "org_pgqsgutdjunblcfw",
+     "org_vcivdoslllapeluw"
+    ],
+    "domains": [
+     "baidu.com",
+     "github.com"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "DeepSeek",
+    "organization_ids": [
+     "org_n55mdar5vaos4uwr",
+     "org_wzyejpdj3pkbqzuc"
+    ],
+    "domains": [
+     "deepseek.com",
+     "github.com"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Library of Congress (LoC)",
+    "organization_ids": [
+     "org_733j3ba7yrstxl2v",
+     "org_nts4wuja5t7wabpo"
+    ],
+    "domains": [
+     "congress.gov",
+     "loc.gov"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Publications Office of the European Union",
+    "organization_ids": [
+     "org_f2y3t3d6bbfuuwdr",
+     "org_tlwddxrpf2dufka3",
+     "org_z2ziklhyrjchdw3g"
+    ],
+    "domains": [
+     "cordis.europa.eu",
+     "op.europa.eu",
+     "ted.europa.eu"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Stack Overflow",
+    "organization_ids": [
+     "org_5m5duzdhf44zbbt2",
+     "org_cwchnp6rsu6ll6me"
+    ],
+    "domains": [
+     "stackexchange.com",
+     "stackoverflow.co"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "The National Archives (UK)",
+    "organization_ids": [
+     "org_lzrvy7qgd5xv4b3c",
+     "org_t4gywyib33ucdb5m"
+    ],
+    "domains": [
+     "api.gov.uk",
+     "legislation.gov.uk"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Wikimedia Foundation",
+    "organization_ids": [
+     "org_4kghbzztny4hf46q",
+     "org_4tnu6ldpqcutxrgu"
+    ],
+    "domains": [
+     "wikidata.org",
+     "wikimedia.org"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   }
+  ],
+  "non_merge_decisions": [
+   {
+    "organization_id": "org_smispfuif4f7wcy6",
+    "display_name": "arXiv",
+    "rejected_alias": "Cornell University",
+    "rejected_as_organization": "Cornell University",
+    "decision": "不合并（不同机构/运营关系）",
+    "reason": "arXiv 由康奈尔大学图书馆运营，但 arXiv ≠ Cornell University；运营方关系应记为 related_organization，不是同一机构",
+    "status": "needs_review"
+   },
+   {
+    "organization_id": "org_xngphoxrhzinzpub",
+    "display_name": "World Bank",
+    "rejected_alias": "World Bank Group",
+    "rejected_as_organization": "World Bank Group",
+    "decision": "不合并（不同机构/运营关系）",
+    "reason": "world bankslash group 是集团母体，World Bank 是成员机构；审计明确要求该边界由人工证据裁决，不得按名称相似合并",
+    "status": "needs_review"
+   }
+  ],
+  "world_bank_group": {
+   "status": "needs_review",
+   "policy": "World Bank 与 World Bank Group（含 'The World Bank Group'）在库内是**三个**不同 organization_id；本文件不合并，域名 worldbank.org 因多机构声明被排除出域名索引，解析只能靠审定名/publisher_name 或显式 alias",
+   "organization_ids": [
+    "org_axilk7cqrmo7ti65",
+    "org_xngphoxrhzinzpub",
+    "org_zmu4ji52buprjtoj"
+   ]
+  },
+  "ambiguity_policy": "歧义域名/名称一律不进索引：宁可不合并（漏并）也不误合并（错并）；真需要合并只能在 name_aliases / organization_bindings 里显式声明",
+  "ambiguous_domains": {
+   "www.gov.cn": [
+    "org_2cqwcrz4dw7emozr",
+    "org_4nng3yghr6b4mije"
+   ],
+   "greenhouse.io": [
+    "org_2mmhmlm2pmpmxmrw",
+    "org_xnby4eyj7vlinr4p"
+   ],
+   "github.io": [
+    "org_2yga74q7rx3nqmcq",
+    "org_436525uabz33vxik",
+    "org_674nwsvl35wnknuz"
+   ],
+   "zenodo.org": [
+    "org_34r5tcclcagivesl",
+    "org_cxchquwnbyqhooti",
+    "org_ndjjsltmo3ejaa2c"
+   ],
+   "www.gov.uk": [
+    "org_6cqwernpmc5y474f",
+    "org_bzjl6xqsg47mra5v",
+    "org_gko35s463dn33zz3",
+    "org_noauudhomprhrq3x"
+   ],
+   "hkexnews.hk": [
+    "org_cmxh2ziogwulase7",
+    "org_kgrnkgiz2rocwrst"
+   ],
+   "un.org": [
+    "org_eksq5ll3i2glbt73",
+    "org_f2knvshsgvoitr3u",
+    "org_gmxwws2qko54wfal"
+   ],
+   "copernicus.eu": [
+    "org_fvgwtorx7j7hkli5",
+    "org_vd4u7sr4npkelcb4"
+   ],
+   "github.com": [
+    "org_hz22vzvngutydf4j",
+    "org_j2orypw5omc6uwry",
+    "org_kc4lm2kvsxm42hit",
+    "org_mgvb2n2q2txvqgc6",
+    "org_n55mdar5vaos4uwr",
+    "org_nix5l4mh3pps4zl6",
+    "org_q7xfgbntnzkefsb3",
+    "org_qmlz4ajkkaidjov4",
+    "org_rwlefs4s3zjfbifx",
+    "org_vcivdoslllapeluw",
+    "org_xbbzy4gxbprfkioe",
+    "org_ycybbhmuhhpfp7r4"
+   ],
+   "ec.europa.eu": [
+    "org_inhebyylneyiwd3p",
+    "org_mv5te4gpkesx7zff",
+    "org_s25nntnjkysivpzq"
+   ],
+   "federalregister.gov": [
+    "org_jhg63vlj4l6f5mwy",
+    "org_nqrasuclepk3pngz"
+   ],
+   "worldbank.org": [
+    "org_xngphoxrhzinzpub",
+    "org_zmu4ji52buprjtoj"
+   ]
+  },
+  "ambiguous_names": {
+   "wikimedia foundation": [
+    "org_4kghbzztny4hf46q",
+    "org_4tnu6ldpqcutxrgu"
+   ],
+   "library of congress (loc": [
+    "org_733j3ba7yrstxl2v",
+    "org_nts4wuja5t7wabpo"
+   ],
+   "publications office of the european union": [
+    "org_f2y3t3d6bbfuuwdr",
+    "org_tlwddxrpf2dufka3",
+    "org_z2ziklhyrjchdw3g"
+   ],
+   "alibaba cloud": [
+    "org_hccqpccxux4e665u",
+    "org_xbbzy4gxbprfkioe"
+   ],
+   "the national archives (uk": [
+    "org_lzrvy7qgd5xv4b3c",
+    "org_t4gywyib33ucdb5m"
+   ],
+   "deepseek": [
+    "org_n55mdar5vaos4uwr",
+    "org_wzyejpdj3pkbqzuc"
+   ],
+   "baidu": [
+    "org_pgqsgutdjunblcfw",
+    "org_vcivdoslllapeluw"
+   ]
+  }
+ }
+}

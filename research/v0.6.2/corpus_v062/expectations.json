@@ -1,0 +1,298 @@
+{
+  "generated_at": "2026-11-30T03:19:53.506280+00:00",
+  "note": "tail_anchor / paragraphs 由**原始 markup** 计算，与正文提取器无关；min_entries 取观测值的 80%（下界）。",
+  "recomputed": true,
+  "samples": [
+    {
+      "slug": "arxiv_cs_ai_atom",
+      "kind": "atom",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=10",
+      "org": "arXiv",
+      "fetched": true,
+      "min_entries": 8,
+      "observed_entries": 10,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": false,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "Overall, exploiting causal support and representational geom",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://arxiv.org/abs/2611.35556v1",
+        "https://arxiv.org/abs/2611.35555v1",
+        "https://arxiv.org/abs/2611.35551v1",
+        "https://arxiv.org/abs/2611.35547v1",
+        "https://arxiv.org/abs/2611.35539v1"
+      ]
+    },
+    {
+      "slug": "carbonbrief_rss",
+      "kind": "rss",
+      "url": "https://www.carbonbrief.org/feed/",
+      "org": "Carbon Brief",
+      "fetched": true,
+      "min_entries": 9,
+      "observed_entries": 12,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": true,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 1.0,
+      "min_paragraphs_longest": 1,
+      "tail_anchor": "Agenda adopted! Moments ago in Antalya, Turkey, COP31 presid",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://www.carbonbrief.org/sinking-african-megacities-will-expose-seven-million-people-to-flooding-by-2050",
+        "https://www.carbonbrief.org/media-reaction-who-is-to-blame-for-cop31-failure",
+        "https://www.carbonbrief.org/cb-live-carbon-brief-journalists-discuss-key-cop31-outcomes",
+        "https://www.carbonbrief.org/cop31-key-outcomes-for-food-forests-oceans-and-nature-at-the-un-climate-talks-in-antalya",
+        "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya"
+      ]
+    },
+    {
+      "slug": "cma_cases_atom",
+      "kind": "atom",
+      "url": "https://www.gov.uk/cma-cases.atom",
+      "org": "CMA",
+      "fetched": true,
+      "min_entries": 40,
+      "observed_entries": 50,
+      "expect_summary_ratio_min": 0.0,
+      "expect_content_field": false,
+      "observed_summary_ratio": 0.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": null,
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+        "https://www.gov.uk/cma-cases/private-dental-services-market-study",
+        "https://www.gov.uk/cma-cases/anti-competitive-conduct-in-relation-to-the-supply-of-fragrances-51257",
+        "https://www.gov.uk/cma-cases/global-slash-alight-merger-inquiry",
+        "https://www.gov.uk/cma-cases/appliances-direct-consumer-protection-enforcement-case"
+      ]
+    },
+    {
+      "slug": "fed_press_all_rss",
+      "kind": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "org": "Federal Reserve Board",
+      "fetched": true,
+      "min_entries": 16,
+      "observed_entries": 20,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": false,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "Federal Reserve Board announces enforcement action against A",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm"
+      ]
+    },
+    {
+      "slug": "html_article_a",
+      "kind": "html",
+      "url": "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+      "org": null,
+      "fetched": true,
+      "min_entries": 1,
+      "tail_anchor": "Full text decisions on undertakings and relevant merger situ",
+      "min_paragraphs_longest": 7,
+      "anchor_source": "raw_article_region_last_p",
+      "observed_paragraphs": 13
+    },
+    {
+      "slug": "html_article_b",
+      "kind": "html",
+      "url": "https://www.gov.uk/drug-safety-update/number-medsafetyweek-2-to-8-november-2026-dont-ignore-suspected-side-effects-report-them-updates-to-the-yellow-card-website-and-app",
+      "org": null,
+      "fetched": true,
+      "min_entries": 1,
+      "tail_anchor": "Article citation: MHRA Drug Safety Update volume 20, issue 3",
+      "min_paragraphs_longest": 12,
+      "anchor_source": "raw_article_region_last_p",
+      "observed_paragraphs": 20
+    },
+    {
+      "slug": "ietf_datatracker_json",
+      "kind": "json",
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/?format=json&limit=5",
+      "org": "IETF",
+      "fetched": true,
+      "min_entries": 1,
+      "expect_structured": true,
+      "observed_keys": [
+        "meta",
+        "objects"
+      ],
+      "tail_anchor": null
+    },
+    {
+      "slug": "mhra_drug_safety_atom",
+      "kind": "atom",
+      "url": "https://www.gov.uk/drug-safety-update.atom",
+      "org": "MHRA",
+      "fetched": true,
+      "min_entries": 40,
+      "observed_entries": 50,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": false,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "Following a review of these cases and associated evidence, t",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://www.gov.uk/drug-safety-update/duvyzat-r-v-givinostat-interim-advice-on-risk-mitigation-measures-following-reports-of-deaths-in-patients-while-taking-givinostat",
+        "https://www.gov.uk/drug-safety-update/number-medsafetyweek-2-to-8-november-2026-dont-ignore-suspected-side-effects-report-them-updates-to-the-yellow-card-website-and-app",
+        "https://www.gov.uk/drug-safety-update/ixchiq-chikungunya-vaccine-uk-marketing-authorisation-withdrawn-following-safety-review",
+        "https://www.gov.uk/drug-safety-update/antidepressants-new-safety-measures-for-all-patients-to-improve-communication-of-the-risk-of-suicidal-thoughts-and-behaviours-and-persistent-sexual-dysfunction",
+        "https://www.gov.uk/drug-safety-update/filters-should-be-used-during-the-administration-of-parenteral-nutrition-for-patients-in-all-care-settings"
+      ]
+    },
+    {
+      "slug": "msr_blog_feed",
+      "kind": "rss",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "org": "Microsoft Research",
+      "fetched": true,
+      "min_entries": 8,
+      "observed_entries": 10,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": true,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 1.0,
+      "min_paragraphs_longest": 77,
+      "tail_anchor": "The post Can AI help build a healthier future? appeared firs",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://www.microsoft.com/en-us/research/podcast/can-ai-help-build-a-healthier-future/",
+        "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+        "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+        "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+        "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/"
+      ]
+    },
+    {
+      "slug": "openai_news_rss",
+      "kind": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "org": "OpenAI",
+      "fetched": true,
+      "min_entries": 48,
+      "observed_entries": 60,
+      "expect_summary_ratio_min": 0.773,
+      "expect_content_field": false,
+      "observed_summary_ratio": 0.967,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll ",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+        "https://openai.com/index/searching-for-distant-planets-with-astra",
+        "https://openai.com/business/customer-stories/intentful-dots",
+        "https://openai.com/business/customer-stories/ifood",
+        "https://openai.com/business/customer-stories/clay-plugins-openai"
+      ]
+    },
+    {
+      "slug": "owid_atom",
+      "kind": "atom",
+      "url": "https://ourworldindata.org/atom.xml",
+      "org": "Our World in Data",
+      "fetched": true,
+      "min_entries": 8,
+      "observed_entries": 10,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": false,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "Organic farming often wins when we compare impacts on one un",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+        "https://ourworldindata.org/no-matter-how-you-ask-more-americans-are-negative-than-positive-about-ai",
+        "https://ourworldindata.org/around-half-of-people-will-experience-a-mental-health-issue-in-their-lifetime",
+        "https://ourworldindata.org/how-much-development-aid-is-spent-on-climate-change",
+        "https://ourworldindata.org/when-do-people-experience-mental-health-conditions-for-the-first-time"
+      ]
+    },
+    {
+      "slug": "postgres_versions_rss",
+      "kind": "rss",
+      "url": "https://www.postgresql.org/versions.rss",
+      "org": "PostgreSQL GDG",
+      "fetched": true,
+      "min_entries": 24,
+      "observed_entries": 30,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": false,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "9.6.24 is the latest release in the 9.6 series.",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://www.postgresql.org/docs/19/release-19.html",
+        "https://www.postgresql.org/docs/18/release-18-7.html",
+        "https://www.postgresql.org/docs/17/release-17-12.html",
+        "https://www.postgresql.org/docs/16/release-16-16.html",
+        "https://www.postgresql.org/docs/15/release-15-20.html"
+      ]
+    },
+    {
+      "slug": "un_news_rss",
+      "kind": "rss",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "org": "UN News",
+      "fetched": true,
+      "min_entries": 24,
+      "observed_entries": 30,
+      "expect_summary_ratio_min": 0.8,
+      "expect_content_field": false,
+      "observed_summary_ratio": 1.0,
+      "observed_content_ratio": 0.0,
+      "min_paragraphs_longest": 0,
+      "tail_anchor": "The Security Council on Tuesday is weighing these changes, w",
+      "anchor_source": "longest_item_raw_markup",
+      "links": [
+        "https://news.un.org/feed/view/en/story/2026/11/1168896",
+        "https://news.un.org/feed/view/en/story/2026/11/1168892",
+        "https://news.un.org/feed/view/en/story/2026/11/1168895",
+        "https://news.un.org/feed/view/en/story/2026/11/1168881",
+        "https://news.un.org/feed/view/en/story/2026/11/1168894"
+      ]
+    }
+  ],
+  "http": {
+    "requests": 13,
+    "hosts": {
+      "openai.com": 1,
+      "www.microsoft.com": 1,
+      "www.federalreserve.gov": 1,
+      "ourworldindata.org": 1,
+      "www.carbonbrief.org": 1,
+      "www.gov.uk": 4,
+      "www.postgresql.org": 1,
+      "news.un.org": 1,
+      "export.arxiv.org": 1,
+      "datatracker.ietf.org": 1
+    },
+    "statuses": {
+      "200": 13
+    },
+    "errors": 0,
+    "min_interval_sec": 2.0,
+    "max_requests": 16,
+    "ledger": "E:\\Work\\search\\iw-v062\\research\\v0.6.2\\records\\http_ledger.jsonl"
+  },
+  "frozen_samples": 13
+}

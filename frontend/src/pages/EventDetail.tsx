@@ -20,7 +20,9 @@ import {
   SourceIndependenceStrip,
   TimeSemanticsBar,
 } from "../components/EvidenceBadge";
-import { SectionTitle } from "../components/ui";
+import { ContentStateChip, SectionTitle } from "../components/ui";
+import { MaterialViewBar } from "../components/MaterialViewBar";
+import { contentStateOfCard, splitMaterials } from "../lib/materialView";
 import {
   TABULAR_NUM_CLASS,
   cleanSummary,
@@ -122,6 +124,7 @@ export default function EventDetail() {
   const qc = useQueryClient();
 
   const [previewArticleId, setPreviewArticleId] = useState<number | null>(null);
+  const [showAllMaterials, setShowAllMaterials] = useState(false);
   const [editTitle, setEditTitle] = useState("");
   const [mergeWith, setMergeWith] = useState("");
   const [note, setNote] = useState("");
@@ -319,6 +322,9 @@ export default function EventDetail() {
     previewArticleId !== null
       ? d.articles.find((a) => a.article_id === previewArticleId) ?? null
       : null;
+  // v0.6.2：原始材料清单默认只显示可读一手材料（未来 / 无正文 / 纯索引隐藏）
+  const materialSplit = splitMaterials(d.articles, showAllMaterials);
+  const materialRows = materialSplit.visible;
 
   return (
     <div className="mx-auto max-w-[1480px] p-3 lg:p-4">
@@ -1000,11 +1006,21 @@ export default function EventDetail() {
 
           {/* 原始材料清单与拆分/合并 */}
           <section className="card p-3.5" id="evidence">
-            <SectionTitle extra={<span className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>{d.articles.length} 篇</span>}>
+            <SectionTitle extra={<span className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>{materialRows.length} / {d.articles.length} 篇</span>}>
               原始材料清单
             </SectionTitle>
+            <div className="mb-2">
+              <MaterialViewBar
+                total={d.articles.length}
+                hiddenCount={materialSplit.hiddenCount}
+                counts={materialSplit.counts}
+                showAll={showAllMaterials}
+                onChange={setShowAllMaterials}
+                compact
+              />
+            </div>
             <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
-              {d.articles.map((a) => {
+              {materialRows.map((a) => {
                 const relMeta = getEnumMeta(EVENT_RELATION_TYPE_META, a.relation_type, a.relation_label);
                 const contribMeta = a.contribution_type
                   ? getEnumMeta(EVENT_CONTRIBUTION_META, a.contribution_type, a.contribution_type)
@@ -1033,6 +1049,7 @@ export default function EventDetail() {
                       {a.time_state === "BACKFILL" && (
                         <span className="chip">历史补采</span>
                       )}
+                      <ContentStateChip state={contentStateOfCard(a)} />
                     </div>
                     <div className="mt-1 font-medium leading-snug text-slate-800 dark:text-slate-100">
                       {cleanTitle(a.title_zh || a.title)}

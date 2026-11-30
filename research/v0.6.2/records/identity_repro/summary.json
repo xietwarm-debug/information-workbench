@@ -1,0 +1,30 @@
+{
+ "generated_at": "2026-11-30T03:12:55Z",
+ "baseline": "e7a4ead",
+ "ID-01": {
+  "before_org_diff_rows": 70,
+  "after_org_diff_rows": 0,
+  "note": "before = v0.6.1 交付文件与运行库；after = v0.6.2 重建文件与（已迁移的）运行库"
+ },
+ "ID-02": {
+  "before_parity_failures": 5,
+  "after_parity_failures": 0,
+  "before_wrong_cases": 7,
+  "after_wrong_cases": 0,
+  "cases": 10
+ },
+ "ID-03": {
+  "old_semantics": "PUB:<pub_id>",
+  "new_semantics": "ORG:<organization_id> / GROUP:<...> / UNCERTAIN:<...>",
+  "same_org_two_columns_after": 1,
+  "same_platform_two_orgs_after": 2,
+  "same_paper_two_indexes_after": 1,
+  "two_real_independent_orgs_after": 2
+ },
+ "SIG-04": {
+  "before_review_material_count": 1,
+  "after_review_material_count": 2,
+  "same_paper_two_indexes_after": 1,
+  "cites_edges_after": 1
+ }
+}

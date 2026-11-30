@@ -23,6 +23,19 @@ v0.6.1 加固（审计 P2-1 / 慢速吐字节 / MIME 混装）：
    持续慢速吐字节的服务器也不能把请求拖过 deadline，超时记 `reason_code=TIMEOUT_TOTAL`；
 7. **MIME 白名单 + magic 交叉校验**：`guards.check_mime()` 只比对"声明 vs 实际"，
    不产生第二套格式结论（格式仍唯一定义在 `sniff_format()`）。
+
+v0.6.2 Phase A 加固（独立审计 AUD-SEC-01/02、AUD-SCH-01 的 fetch 侧）：
+8. **认证头按 origin 绑定**：`netguard.scoped_headers()` 以原始 URL 的 origin
+   （scheme+host+port）为凭据作用域；跨源（含 HTTPS→HTTP 降级）的每一跳移除
+   `Authorization` / `Cookie` / `Proxy-Authorization` 与 `extra_headers` 的凭据类键，
+   同源保留。被摘掉的头记在 `FetchOutcome.auth_headers_dropped` 里（可审计）；
+9. **统一有界读取器**：成功 / 错误（≥400）/ robots 三条路径共用 `netguard.read_bounded()`
+   —— 分块 + 硬上限 + 每次分块之间检查整体 deadline + **有界解压**（压缩炸弹不会因为
+   "压缩后很小"而绕过）；格式识别只看前 `MAX_PARSE_BYTES` 并留痕；
+10. **按 attempt 计账 + 取消钩子**：每一次**真实请求发出前**原子扣减每源 `RequestBudget`
+    与 `DailyRequestBudget`（重定向、重试、robots、详情、分页都算），预算耗尽返回
+    `REQUEST_BUDGET` 且不发请求；`cancel_check()` 返回 True 时以 `CANCELLED` 停止
+    （钩子只提供机制，暂停策略由调度侧决定）。
 """
 from __future__ import annotations
 
@@ -41,11 +54,17 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 from ..config import settings
-from . import guards
+from . import guards, netguard
 
 MAX_BODY_BYTES = 16 * 1024 * 1024      # 单响应体上限 16 MiB（超出即截断并记 truncated）
 DEFAULT_TIMEOUT = (10.0, 30.0)         # (connect, read) —— 单次读超时，不等于整次取回上限
 ALLOWED_SCHEMES = ("http", "https")
+
+# v0.6.2（审计 AUD-SEC-02）：成功 / 错误 / robots 三条读取路径**共用** netguard.read_bounded
+BODY_READER = "netguard.read_bounded"
+MAX_ERROR_BODY_BYTES = 64 * 1024       # 错误响应体上限：与成功路径同一个读取器，只是上限更小
+ROBOTS_MAX_BYTES = 512 * 1024          # robots.txt 上限（沿用 v0.6.1 的 512KB）
+MAX_PARSE_BYTES = 4 * 1024 * 1024      # 解析阶段上限：格式/编码识别最多看 4 MiB 前缀
 
 # 任何解析结果落进这些网段都视为 SSRF 风险（逐段移植 se_v06/safety.py:22-44）
 _BLOCKED_NETS = [
@@ -420,8 +439,20 @@ def decode_bytes(data: bytes, content_type: str = "") -> DetectResult:
 
 
 def sniff_format(data: bytes, content_type: str = "") -> DetectResult:
-    """magic bytes → header mime → 正文特征；返回值直接进 probe_runs.observed_format。"""
+    """
+    magic bytes → header mime → 正文特征；返回值直接进 probe_runs.observed_format。
+
+    v0.6.2（AUD-SEC-02 "解析阶段限制资源"）：格式/编码识别只看前 `MAX_PARSE_BYTES`（4 MiB）。
+    超限时**不**静默截断：`parse_truncated_bytes` 会写进 evidence，便于审计区分
+    "真的只有这么长" 和 "解析器只看了前缀"。
+    """
+    parse_truncated = 0
+    if len(data) > MAX_PARSE_BYTES:
+        parse_truncated = len(data) - MAX_PARSE_BYTES
+        data = data[:MAX_PARSE_BYTES]
     det = decode_bytes(data, content_type)
+    if parse_truncated:
+        det.evidence.append("parse_truncated_bytes=%d" % parse_truncated)
     mime = det.mime
     stripped = data
     for bom in (b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff"):
@@ -720,6 +751,11 @@ class FetchOutcome:
     mime: dict = field(default_factory=dict)
     mime_ok: bool = True
     mime_issue: str | None = None
+    # v0.6.2（AUD-SEC-01 / AUD-SEC-02）：跨源跳被摘掉的凭据头 + 有界读取证据
+    auth_headers_dropped: list[str] = field(default_factory=list)
+    content_encoding: str = ""
+    raw_bytes: int = 0
+    body_truncated_reason: str | None = None
 
     def as_record(self) -> dict:
         return {
@@ -733,6 +769,9 @@ class FetchOutcome:
             "waited_ms": self.waited_ms, "reason_code": self.reason_code,
             "pinned_ip": self.pinned_ip, "resolved_ips": self.resolved_ips[:8],
             "mime": self.mime, "mime_ok": self.mime_ok, "mime_issue": self.mime_issue,
+            "auth_headers_dropped": self.auth_headers_dropped,
+            "content_encoding": self.content_encoding, "raw_bytes": self.raw_bytes,
+            "body_truncated_reason": self.body_truncated_reason,
         }
 
 
@@ -751,7 +790,8 @@ class HttpClient:
                  max_bytes: int = MAX_BODY_BYTES, max_redirects: int = 5, retries: int = 2,
                  total_deadline_s: float | None = None, verify_tls: bool = True,
                  daily: DailyRequestBudget | None = None, sleep: bool = True,
-                 pin_dns: bool = True):
+                 pin_dns: bool = True, budget: RequestBudget | None = None,
+                 cancel_check=None):
         self.ua = user_agent or getattr(settings, "user_agent", "InformationWorkbench/0.6")
         self.limiter = HostRateLimiter(min_interval)
         self.timeout = timeout
@@ -767,8 +807,15 @@ class HttpClient:
         # IP 钉扎总开关（默认开）。关掉只允许在"本机 pipe/代理"这类无法钉扎的场景，
         # 且必须由调用方显式承担 TOCTOU 风险；生产路径不得关闭。
         self.pin_dns = bool(pin_dns)
+        # v0.6.2（AUD-SCH-01）：每源请求预算 + 取消钩子。
+        # 预算在**每一次真实请求发出前**原子扣减（1 次尝试 = 1 次计账：重定向、重试、
+        # robots、详情、分页全部计入）；`cancel_check()` 返回 True 时以 CANCELLED 停止，
+        # 不再发出新请求（调用方可以把它接成"认领后暂停"的检查点，策略由 Phase B 决定）。
+        self.budget = budget
+        self.cancel_check = cancel_check
         self._lock = threading.Lock()
-        self.stats = {"requests": 0, "bytes": 0, "errors": 0, "retries": 0, "blocked": 0}
+        self.stats = {"requests": 0, "bytes": 0, "errors": 0, "retries": 0, "blocked": 0,
+                      "attempts": 0, "budget_denied": 0}
 
     # ---- 内部工具
     def _client(self, pin: PinnedTarget | None = None) -> httpx.Client:
@@ -796,46 +843,102 @@ class HttpClient:
         with self._lock:
             self.stats[key] = self.stats.get(key, 0) + n
 
+    @property
+    def budget_ref(self) -> RequestBudget | None:
+        """
+        每源预算句柄（**与 `self.budget` 是同一个对象**，只读别名）。
+
+        为什么留这个别名：调度侧（Phase B）需要在"同一个对象"上核对
+        `stats["attempts"]` 与预算扣减次数，并且要能在认领后把预算调到耗尽；
+        别名让调用方从 client 上取句柄，而不必把预算对象另存一份（另存一份必然会漂移）。
+        """
+        return self.budget
+
+    # ---- 取消 + 预算（v0.6.2：每一次真实请求之前调用，扣账与取消都发生在"发出前"）
+    def _check_cancel(self, out: FetchOutcome) -> bool:
+        """`cancel_check()` 返回 True → 停止，不发新请求（error_type/reason_code=CANCELLED）。"""
+        if self.cancel_check is None:
+            return False
+        try:
+            cancelled = bool(self.cancel_check())
+        except Exception as exc:                      # noqa: BLE001
+            # 钩子本身出错不能让采集"继续跑"：按未取消处理但留痕，避免静默吞掉检查点。
+            self._bump("cancel_check_error")
+            out.error_message = "cancel_check() 抛异常：%s: %s" % (type(exc).__name__,
+                                                                   str(exc)[:120])
+            return False
+        if not cancelled:
+            return False
+        out.error_type = "CANCELLED"
+        out.reason_code = "CANCELLED"
+        out.error_message = "取消检查点返回 True：本轮不再发出新请求（已发请求允许读完）"
+        return True
+
+    def _charge_attempt(self, out: FetchOutcome, *, url: str) -> bool:
+        """
+        每次**真实发出**请求之前的原子扣账：每源 `RequestBudget` + 全量 `DailyRequestBudget`。
+
+        为什么必须在循环内、发出前：审计 AUD-SCH-01 的缺陷正是"预算在 `get()` 循环外扣一次"，
+        于是一次 `get` 里的 3 次真实请求只扣了 1 次；重试 / 重定向 / robots / 详情 / 分页
+        都是真实请求，必须逐次计账。预算耗尽时**不发请求**并返回 REQUEST_BUDGET。
+        """
+        if self._check_cancel(out):
+            return False
+        try:
+            if self.budget is not None:
+                self.budget.take(1)
+            if self.daily is not None:
+                self.daily.take(1)
+            return True
+        except BudgetExhausted as exc:
+            self._bump("budget_denied")
+            out.error_type = "REQUEST_BUDGET"
+            out.error_message = "%s（未发出的请求：%s）" % (str(exc), url)
+            out.reason_code = exc.reason_code
+            return False
+
     def _take_daily(self, out: FetchOutcome) -> bool:
+        """
+        兼容入口：**只**扣一次每日预算（不含取消检查 / 每源预算），保留给历史调用点。
+
+        新的取回路径必须用 `_charge_attempt()`（含取消检查 + 每源预算 + 每日预算），
+        否则会重新落到审计 AUD-SCH-01 的"按 get 扣一次"旧口径。
+        """
         if self.daily is None:
             return True
         try:
             self.daily.take(1)
             return True
         except BudgetExhausted as exc:
+            self._bump("budget_denied")
             out.error_type = "REQUEST_BUDGET"
             out.error_message = str(exc)
             out.reason_code = exc.reason_code
             return False
 
-    # ---- robots 取回（固定 512KB 上限）
+    # ---- robots 取回（固定 512KB 上限 + 整体 deadline，与其它路径共用读取器）
     def get_text_probe(self, url: str, timeout: float = 10.0) -> tuple[int | None, str | None]:
+        out = FetchOutcome(requested_url=url)
         try:
             pin = self._pin(url)
         except UnsafeURLError:
             return None, None
-        if not self._take_daily(FetchOutcome(requested_url=url)):
+        if not self._charge_attempt(out, url=url):
             return None, None
+        deadline_at = time.monotonic() + float(self.total_deadline_s)
         headers = {"Host": pin.host_header} if pin is not None else None
         target = pin.request_url if pin is not None else url
         try:
             with self._client(pin) as c:
-                # 流式读取并在 512KB 处截断：不能先 r.content 再切片，
-                # 否则一个 120MB 的 robots.txt 会先整块进内存（实测 +125MB RSS）。
                 with c.stream("GET", target, timeout=timeout, headers=headers) as r:
-                    chunks: list[bytes] = []
-                    total = 0
-                    for chunk in r.iter_bytes(32 * 1024):
-                        if not chunk:
-                            continue
-                        chunks.append(chunk)
-                        total += len(chunk)
-                        if total >= 512 * 1024:
-                            break
-                    body = b"".join(chunks)[: 512 * 1024]
+                    self._bump("attempts")
+                    # 与成功/错误路径**同一个**读取器：分块 + 硬上限 + 分块间 deadline 检查。
+                    # 不能先 r.read()/r.content 再切片，否则一个 120MB 的 robots.txt 会先整块进内存。
+                    read = netguard.read_bounded(r, max_bytes=ROBOTS_MAX_BYTES,
+                                                 deadline_at=deadline_at)
                     status = r.status_code
                 self._bump("requests")
-                return status, body.decode("utf-8", "replace")
+                return status, read.body.decode("utf-8", "replace")
         except Exception:  # noqa: BLE001
             return None, None
 
@@ -860,9 +963,8 @@ class HttpClient:
             out.total_ms = int((time.monotonic() - t_start) * 1000)
             self._bump("blocked")
             return out
-        if not self._take_daily(out):
-            out.total_ms = int((time.monotonic() - t_start) * 1000)
-            return out
+        # 预算与取消检查已下沉到循环内（每一次真实请求之前扣账，见 `_charge_attempt`）：
+        # 审计 AUD-SCH-01 的"3 次请求只扣 1 次"就是因为这里在循环外扣一次。
 
         headers: dict[str, str] = dict(extra_headers or {})
         if accept:
@@ -871,6 +973,11 @@ class HttpClient:
             headers["If-None-Match"] = etag
         if last_modified:
             headers["If-Modified-Since"] = last_modified
+        # v0.6.2（AUD-SEC-01）：凭据头的作用域**绑定到原始请求 origin**。
+        # 每一跳都用 `netguard.scoped_headers()` 重新计算：跨源（scheme/host/port 任一变化，
+        # 含 HTTPS→HTTP 降级）移除 Authorization / Cookie / Proxy-Authorization 及
+        # extra_headers 里的凭据类键；同源保留。
+        auth_origin = url
 
         current = url
         attempt = 0
@@ -915,14 +1022,26 @@ class HttpClient:
             if pin is not None:
                 out.pinned_ip = pin.ip
                 out.resolved_ips = list(pin.resolved)
+            # v0.6.2（AUD-SCH-01）：每一次**真实请求发出前**做取消检查 + 原子扣账。
+            # 预算耗尽 / 取消 → 不发出请求，直接带着 REQUEST_BUDGET / CANCELLED 结束。
+            if not self._charge_attempt(out, url=current):
+                break
             target = pin.request_url if pin is not None else current
-            send_headers = dict(headers)
+            send_headers, dropped = netguard.scoped_headers(headers, auth_origin=auth_origin,
+                                                           request_url=current)
+            if dropped:
+                for _name in dropped:
+                    if _name not in out.auth_headers_dropped:
+                        out.auth_headers_dropped.append(_name)
+                if out.redirect_chain:
+                    out.redirect_chain[-1].setdefault("auth_headers_dropped", list(dropped))
             if pin is not None:
                 send_headers["Host"] = pin.host_header
             # 单次 read timeout 只能是"本次剩余预算"与"配置读超时"的较小者，
             # 否则 30s 的读超时会突破整体 deadline（慢速吐字节场景的核心漏洞）。
             read_timeout = max(1.0, min(float(self.timeout[1]), remaining))
             t0 = time.monotonic()
+            self._bump("attempts")        # 真实发出计数（Phase B 用它比对"请求数 == 扣账数"）
             try:
                 with self._client(pin) as c:
                     with c.stream("GET", target, headers=send_headers,
@@ -968,11 +1087,24 @@ class HttpClient:
                             out.ok = False
                             out.error_type = "HTTP_%d" % status
                             out.error_message = "%d %s" % (status, resp.reason_phrase)
-                            try:
-                                out.content = resp.read()[: 64 * 1024]
-                                out.bytes_received = len(out.content)
-                            except Exception:  # noqa: BLE001
-                                pass
+                            # v0.6.2（AUD-SEC-02）：错误路径也走**同一个**有界读取器
+                            # （分块 + 硬上限 + 分块间 deadline 检查）。原实现 `resp.read()`
+                            # 先无限读完再切 64KB：max_bytes=1024 时仍会消费并保留 32768 字节。
+                            err_read = netguard.read_bounded(
+                                resp, max_bytes=min(MAX_ERROR_BODY_BYTES, self.max_bytes),
+                                deadline_at=t_start + self.total_deadline_s)
+                            out.content = err_read.body
+                            out.bytes_received = err_read.bytes_out
+                            out.raw_bytes = err_read.raw_bytes
+                            out.content_encoding = err_read.encoding
+                            out.truncated = err_read.truncated or err_read.deadline_hit
+                            out.body_truncated_reason = (
+                                "deadline" if err_read.deadline_hit else
+                                "max_bytes" if err_read.truncated else None)
+                            if err_read.deadline_hit:
+                                out.reason_code = REASON_TIMEOUT_TOTAL
+                                out.error_message += "（错误体读取命中整体 deadline %.1fs）" \
+                                                     % self.total_deadline_s
                             self._bump("errors")
                             if (status in TRANSIENT_STATUS or 500 <= status < 600) \
                                     and attempt <= self.retries:
@@ -982,27 +1114,21 @@ class HttpClient:
                                 continue
                             break
 
-                        chunks: list[bytes] = []
-                        total = 0
-                        truncated = False
-                        deadline_hit = False
-                        for chunk in resp.iter_bytes():
-                            if not chunk:
-                                continue
-                            chunks.append(chunk)
-                            total += len(chunk)
-                            if total >= self.max_bytes:
-                                truncated = True
-                                break
-                            # 分块之间检查整体 deadline：持续慢速吐字节也不能拖过上限
-                            if time.monotonic() - t_start > self.total_deadline_s:
-                                deadline_hit = True
-                                break
-                        body = b"".join(chunks)[: self.max_bytes]
+                        # v0.6.2（AUD-SEC-02）：成功路径与错误/robots 共用 `netguard.read_bounded`
+                        # —— 分块 + 硬上限 + 每次分块之间检查整体 deadline + 有界解压。
+                        body_read = netguard.read_bounded(
+                            resp, max_bytes=self.max_bytes,
+                            deadline_at=t_start + self.total_deadline_s)
+                        body = body_read.body
                         out.content = body
-                        out.bytes_received = len(body)
-                        out.truncated = truncated or deadline_hit
-                        if deadline_hit:
+                        out.bytes_received = body_read.bytes_out
+                        out.raw_bytes = body_read.raw_bytes
+                        out.content_encoding = body_read.encoding
+                        out.truncated = body_read.truncated or body_read.deadline_hit
+                        out.body_truncated_reason = (
+                            "deadline" if body_read.deadline_hit else
+                            "max_bytes" if body_read.truncated else None)
+                        if body_read.deadline_hit:
                             out.ok = False
                             out.error_type = "TIMEOUT"
                             out.error_message = ("整体 wall-clock 超过 %.1fs：对端持续慢速吐字节，"
@@ -1064,13 +1190,14 @@ class HttpClient:
             out.error_type = "SSRF_BLOCKED"
             out.error_message = str(exc)
             return out
-        if not self._take_daily(out):
+        if not self._charge_attempt(out, url=url):
             return out
         if pin is not None:
             out.pinned_ip = pin.ip
             out.resolved_ips = list(pin.resolved)
         self.limiter.wait(urlsplit(url).hostname or "", sleep=self.sleep)
         t0 = time.monotonic()
+        self._bump("attempts")
         try:
             headers = {"Host": pin.host_header} if pin is not None else None
             target = pin.request_url if pin is not None else url

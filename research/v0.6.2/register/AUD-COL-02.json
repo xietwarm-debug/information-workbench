@@ -1,0 +1,57 @@
+{
+  "defect_id": "AUD-COL-02",
+  "phase": "D",
+  "severity": "P1",
+  "title": "重复旧条目耗尽详情预算且成功正文不回填",
+  "status": "FIXED",
+  "audit_baseline": "e7a4ead / v0.6.1 独立审计 03_COLLECTION_QUALITY_AUDIT.md + evidence/collection_probe.json#repeat_cycles；ingest_bridge.py:553（_prepare_body 在 URL 去重之前调用）",
+  "root_cause": "`_ingest_one()` 先 `_prepare_body()`（会花详情预算）再判 URL 去重；固定顺序的列表每轮都从最前面几条旧条目开始，预算全被它们吃掉；抓回来的正文发现是 duplicate 分支后整段丢弃，既有材料永远不会被回填——于是“3 轮 ×1 次请求，3 条材料仍全空”。",
+  "audit_case": {
+    "input": "固定顺序 3 条初始空正文材料 + 每次 ingest 详情预算=1，连续 4~5 轮",
+    "before": {"rounds": 3, "detail_requests_per_round": [1, 1, 1], "fetched_urls": ["…-0", "…-0", "…-0"], "bodies_after_3_rounds": [0, 0, 0], "materials_filled": 0, "wasted_bodies": "抓到 342 字正文后落在 duplicate 分支丢弃"},
+    "after": {"rounds": 3, "detail_requests_per_round": [1, 1, 1, 0, 0], "fetched_urls": ["…-0", "…-1", "…-2"], "bodies_after_3_rounds": [1706, 1706, 1706], "materials_filled": 3, "queue_after": {"DONE": 3}, "fourth_round_requests": 0, "fifth_round_requests": 0}
+  },
+  "fix": {
+    "files": ["backend/app/registry/ingest_bridge.py", "backend/app/registry/fulltext_backfill.py", "backend/migrations/versions/0014_v062_fulltext.py"],
+    "design": [
+      "①**先去重再决定是否抓详情**：_ingest_one 先做 URL/guid/内容指纹去重；duplicate 分支**一次请求都不发**，只补 material_links 边并把缺正文的既有材料入队；新条目才允许花预算",
+      "②已有完整正文的旧材料不再消耗预算（`is_fillable(grade)==False` → 不入队、不请求）",
+      "③新增持久化补全队列 `article_content_queue`（表在 SQLite 里，含 state/attempts/consecutive_failures/next_attempt_at/lease_until）；领取排序 `attempts ASC, COALESCE(last_attempt_at,'') ASC, id ASC`，乐观并发更新 state 保证同一行不会被两个 worker 领两次",
+      "④可重试/可恢复：失败 → RETRY + 指数退避时间；`attempts/consecutive_failures` 到 `max_attempts` → DEAD（无无限重试）；INFLIGHT 靠租约 `lease_until`，过期由 `recover_stale()` 收回重排（崩溃可恢复）",
+      "⑤正文**版本化回填** `apply_fulltext()`：写 `article_content_versions`（旧正文/旧指纹/前后分级/字符数/method/source/published_at_snapshot/time_state_snapshot/provenance_snapshot/引用重定位统计），只改 clean_content/raw_content/content_hash/extraction_status/source_metadata，**绝不改** published_at/updated_at/time_state/source_identity/溯源",
+      "⑥引用与检索不被静默破坏：FTS 在写事务提交后 `fts_sync()`；`evidence_discoveries.char_start/char_end` 按新正文重新定位 raw_quote，定位不到 → quote_verified=0 + quote_match_kind='reanchor_failed'（留痕而非删除）",
+      "⑦ingest_items 把本批**没用完**的详情预算交给公平队列（backfill_round(article_ids=本批材料)），预算语义仍由 B 组统一，本模块只消费"
+    ]
+  },
+  "acceptance": [
+    {"criterion": "固定顺序、详情预算=1、3 条初始空正文 → 至多 3 轮内全部补全", "result": "PASS（第 1/2/3 轮各请求 1 条且对象互不相同：-0/-1/-2；第 3 轮末 3 条正文均 1706 字）"},
+    {"criterion": "第四轮 0 次详情请求", "result": "PASS（第 4 轮 0 次，第 5 轮 0 次；队列 state=DONE×3，due=0）"},
+    {"criterion": "已有完整正文的旧材料不消耗预算", "result": "PASS（重采同一批 fulltext 条目 → detail_calls=[]，backfill_requests=0）"},
+    {"criterion": "正文版本化回填且不动时间/溯源", "result": "PASS（version 1/2 递增；published_at、time_state、registry_source_id 三次比对全等）"},
+    {"criterion": "FTS 与引用偏移不被静默破坏", "result": "PASS（raw_quote 在新正文里重定位到 char_start/char_end 且切片逐字相等；fts_search 能命中新正文句子）"},
+    {"criterion": "队列公平轮转可证明", "result": "PASS（5 条材料 × 预算 2 × 2 轮 → 4 次请求命中 4 个不同 URL；尝试次数 max-min ≤ 1；无重复领取）"},
+    {"criterion": "可恢复（崩溃）", "result": "PASS（INFLIGHT 租约过期 → recover_stale 收回 → 同一 article 重新可领）"}
+  ],
+  "evidence": {
+    "before": "research/v0.6.2/records/col_repro/before.json#col02_duplicate_budget_drain",
+    "after": "research/v0.6.2/records/col_repro/after.json#col02_fair_backfill_rounds",
+    "d4_drill": "research/v0.6.2/records/d4_repair_apply.json",
+    "repro_script": ["research/v0.6.2/experiments/col_repro_before.py", "research/v0.6.2/experiments/col_repro_after.py"]
+  },
+  "tests": [
+    "backend/tests/test_v062_collection.py::test_col02_fair_backfill_fills_within_three_rounds_then_zero_requests",
+    "backend/tests/test_v062_collection.py::test_col02_duplicate_with_fulltext_does_not_spend_budget",
+    "backend/tests/test_v062_collection.py::test_col02_backfill_is_versioned_and_keeps_time_and_provenance",
+    "backend/tests/test_v062_collection.py::test_col02_backfill_reanchors_quotes_and_syncs_fts",
+    "backend/tests/test_v062_collection.py::test_col02_queue_rotates_fairly_under_small_budget",
+    "backend/tests/test_v062_collection.py::test_col02_lease_recovery_requeues_crashed_claims",
+    "backend/tests/test_v062_collection.py::test_enqueue_is_idempotent_and_idempotent_for_done_rows"
+  ],
+  "impact_surface": "ingest_bridge.py（_prepare_body/_ingest_one/_handle_duplicate/ingest_items 内部顺序与统计键）、新增 fulltext_backfill.py、新增迁移 0014（两张新表 + articles 两列）。fetch.py、identity*、api/**、scheduler/registry_runner.py、signals/** 未改动；`ingest_items` 的既有返回键全部保留（新增 grade_counts/fulltext_articles/detail_fetches/queued_for_backfill/backfill 等）。调度器接线（把 backfill_round 挂进 tick）留给 B 组。",
+  "remaining_risks": [
+    "队列的 host 级限速只在修复脚本里强制（RateLimitedFetcher ≥2s/主机）；调度器路径的限速仍依赖 B 组接线时的 client 配置",
+    "reanchor 对“同一引文在正文出现多次”的情况取首次命中并标记 reanchor_ambiguous，未做语义消歧",
+    "OLD content 版本表会随回填次数线性增长（当前只保留正文快照，无自动清理策略）",
+    "未在真实运行库上开启调度回路长跑，只做了离线修复演练（10/10）与单元/反例验收"
+  ]
+}

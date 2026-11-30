@@ -1,0 +1,29 @@
+{
+  "slug": "fed_press_all_rss",
+  "kind": "rss",
+  "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+  "org": "Federal Reserve Board",
+  "fetched": true,
+  "requests_used": 3,
+  "bytes": 14567,
+  "sha256": "b0b75fbd438ed27fdec21887552a2f62840b97c2b5cea90553c9be9590a3bf3d",
+  "frozen_at": "2026-11-30T03:18:57.392659+00:00",
+  "expect": {
+    "min_entries": 16,
+    "observed_entries": 20,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": false,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "Federal Reserve Board announces enforcement action against A",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm"
+    ]
+  }
+}

@@ -1,0 +1,1490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/isaac-sim/IsaacLab/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/isaac-sim/IsaacLab/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/isaac-sim/IsaacLab/releases.atom"/>
+  <title>Release notes from IsaacLab</title>
+  <updated>2026-10-19T21:09:52Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/v3.0.0</id>
+    <updated>2026-10-20T02:32:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0"/>
+    <title>v3.0.0</title>
+    <content type="html">&lt;h1&gt;Isaac Lab 3.0&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Isaac Lab 3.0 is now generally available.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;v3.0.0&lt;/code&gt; is the official Isaac Lab 3.0 release and the recommended baseline for new projects and migrations from Isaac Lab 2.x.&lt;/p&gt;
+&lt;p&gt;Isaac Lab 3.0 establishes the foundation for the next generation of robot learning in Isaac Lab: one task API across multiple physics, rendering, and visualization backends; kit-less execution with Newton and OV library backends; Warp-native data paths; and unified workflows from installation through training, evaluation, and deployment.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Newton&lt;/strong&gt; is a Warp-native physics backend with multiple solver paths, including MuJoCo-Warp, VBD, and MPM. It lets Isaac Lab support rigid bodies, deformables, and particles without tying tasks to one physics engine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OV Libraries&lt;/strong&gt; provide &lt;code&gt;OVPhysX&lt;/code&gt; for PhysX and &lt;code&gt;OVRTX&lt;/code&gt; for RTX rendering as standalone libraries.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Isaac Sim&lt;/strong&gt; remains the complete path when a workflow needs the full PhysX/RTX stack, ROS bridge, XR, livestreaming, or Kit tooling, but now fully optional.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+  &lt;tbody&gt;&lt;tr&gt;
+    &lt;td align=&quot;center&quot;&gt;
+      &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; href=&quot;https://private-user-images.githubusercontent.com/6352136/678399942-3ba7db60-723e-4c5b-b07e-b78a3d98336d.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM5OTk0Mi0zYmE3ZGI2MC03MjNlLTRjNWItYjA3ZS1iNzhhM2Q5ODMzNmQuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZTQxYTg1YjE5M2Y2MjYyYTg4MzQzZDEzMjhhZGZlYTI4MTljMmIzYmY4ZDc0OTliNzZmZTI3ZWYzYzcwZGIxOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.dAVVrY3ntTDxes4pGNUOpXLKRYDdfEQeiGZQBOV0SMA&quot;&gt;&lt;img width=&quot;320&quot; height=&quot;146&quot; alt=&quot;MicroDuck Rendering&quot; src=&quot;https://private-user-images.githubusercontent.com/6352136/678399942-3ba7db60-723e-4c5b-b07e-b78a3d98336d.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM5OTk0Mi0zYmE3ZGI2MC03MjNlLTRjNWItYjA3ZS1iNzhhM2Q5ODMzNmQuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZTQxYTg1YjE5M2Y2MjYyYTg4MzQzZDEzMjhhZGZlYTI4MTljMmIzYmY4ZDc0OTliNzZmZTI3ZWYzYzcwZGIxOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.dAVVrY3ntTDxes4pGNUOpXLKRYDdfEQeiGZQBOV0SMA&quot; content-type-secured-asset=&quot;image/gif&quot; style=&quot;max-width: 100%; height: auto; max-height: 146px;&quot;&gt;&lt;/a&gt;
+      &lt;br&gt;&lt;sub&gt;&lt;b&gt;MicroDuck rendering&lt;/b&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot;&gt;
+      &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; href=&quot;https://private-user-images.githubusercontent.com/6352136/678399951-983c8869-b9a2-4e05-be7f-0e91efdece9a.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM5OTk1MS05ODNjODg2OS1iOWEyLTRlMDUtYmU3Zi0wZTkxZWZkZWNlOWEuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MDg3NDI3ZmZjZThmMjVlODcxZGI5ZDNiOGY5NzdlMzc3OGE4MjczMmFhMGVjNjllYzY3YjFlYjNiNGRhYmNjOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0._-4GCMVz4fTsOVRtuYUBHfX20xE7VjGkIzuVmEfDhwY&quot;&gt;&lt;img width=&quot;320&quot; height=&quot;146&quot; alt=&quot;VBD Cable Insertion&quot; src=&quot;https://private-user-images.githubusercontent.com/6352136/678399951-983c8869-b9a2-4e05-be7f-0e91efdece9a.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM5OTk1MS05ODNjODg2OS1iOWEyLTRlMDUtYmU3Zi0wZTkxZWZkZWNlOWEuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MDg3NDI3ZmZjZThmMjVlODcxZGI5ZDNiOGY5NzdlMzc3OGE4MjczMmFhMGVjNjllYzY3YjFlYjNiNGRhYmNjOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0._-4GCMVz4fTsOVRtuYUBHfX20xE7VjGkIzuVmEfDhwY&quot; content-type-secured-asset=&quot;image/gif&quot; style=&quot;max-width: 100%; height: auto; max-height: 146px;&quot;&gt;&lt;/a&gt;
+      &lt;br&gt;&lt;sub&gt;&lt;b&gt;VBD cable insertion&lt;/b&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot;&gt;
+      &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; href=&quot;https://private-user-images.githubusercontent.com/6352136/678399956-3b502d80-bdb8-4a4b-a0ca-1ab39f4e5898.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM5OTk1Ni0zYjUwMmQ4MC1iZGI4LTRhNGItYTBjYS0xYWIzOWY0ZTU4OTguZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZDIzZDA0OTFjNTI0ZTA1NjlhODZmZGNmMDAwZTM3ZjFjMzZjYTU3MjliNGRkMmJhNzYwYWU5OWRkYjYyM2U3NyZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.9tsCVzgDLskwRYHzaeDNGZ0zsuPlA_VapsnhUeJtpis&quot;&gt;&lt;img width=&quot;320&quot; height=&quot;146&quot; alt=&quot;MPM Liquid Pouring&quot; src=&quot;https://private-user-images.githubusercontent.com/6352136/678399956-3b502d80-bdb8-4a4b-a0ca-1ab39f4e5898.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM5OTk1Ni0zYjUwMmQ4MC1iZGI4LTRhNGItYTBjYS0xYWIzOWY0ZTU4OTguZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZDIzZDA0OTFjNTI0ZTA1NjlhODZmZGNmMDAwZTM3ZjFjMzZjYTU3MjliNGRkMmJhNzYwYWU5OWRkYjYyM2U3NyZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.9tsCVzgDLskwRYHzaeDNGZ0zsuPlA_VapsnhUeJtpis&quot; content-type-secured-asset=&quot;image/gif&quot; style=&quot;max-width: 100%; height: auto; max-height: 146px;&quot;&gt;&lt;/a&gt;
+      &lt;br&gt;&lt;sub&gt;&lt;b&gt;MPM liquid pouring&lt;/b&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;One task API; install and run only the capabilities you need.&lt;/p&gt;
+&lt;p&gt;This release targets Isaac Sim 6.2, Python 3.12, PyTorch 2.11 with CUDA 13.0, NVIDIA Warp 1.17, Newton 1.6.1, and RSL-RL 5.5.1.&lt;/p&gt;
+&lt;h2&gt;Try Isaac Lab 3.0&lt;/h2&gt;
+&lt;p&gt;Install &lt;a href=&quot;https://docs.astral.sh/uv/&quot; rel=&quot;nofollow&quot;&gt;&lt;code&gt;uv&lt;/code&gt;&lt;/a&gt;, clone the official release, and launch a Newton workflow:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;git clone --branch v3.0.0 --depth 1 https://github.com/isaac-sim/IsaacLab.git
+cd IsaacLab
+
+uv run isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    --viz newton_gl \
+    physics=newton_mjwarp&quot;&gt;&lt;pre&gt;git clone --branch v3.0.0 --depth 1 https://github.com/isaac-sim/IsaacLab.git
+&lt;span class=&quot;pl-c1&quot;&gt;cd&lt;/span&gt; IsaacLab
+
+uv run isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    --viz newton_gl \
+    physics=newton_mjwarp&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;For standalone PhysX and RTX rendering, install the OV libraries:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run --extra ov isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole-Camera \
+    --viz newton_gl \
+    physics=ovphysx \
+    renderer=ovrtx \
+    presets=rgb&quot;&gt;&lt;pre&gt;uv run --extra ov isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole-Camera \
+    --viz newton_gl \
+    physics=ovphysx \
+    renderer=ovrtx \
+    presets=rgb&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;For the complete Isaac Sim experience, including Isaac Sim PhysX, Isaac Sim RTX, ROS bridge, XR, livestreaming, and Kit tooling:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run --extra isaacsim isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    --viz kit \
+    physics=isaacsim_physx&quot;&gt;&lt;pre&gt;uv run --extra isaacsim isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    --viz kit \
+    physics=isaacsim_physx&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;See the &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/isaaclab/installation.html&quot; rel=&quot;nofollow&quot;&gt;installation guide&lt;/a&gt; and &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/isaaclab/quickstart.html&quot; rel=&quot;nofollow&quot;&gt;quickstart&lt;/a&gt; for complete setup and platform-specific instructions.&lt;/p&gt;
+&lt;h2&gt;Interactive browser demos&lt;/h2&gt;
+&lt;p&gt;Explore Newton physics and pretrained policies directly in your browser—no installation required. Click a demo below to tune parameters, steer a robot, or inspect a policy in action.&lt;/p&gt;
+&lt;table&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td align=&quot;center&quot; width=&quot;25%&quot;&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=mpm&quot; rel=&quot;nofollow&quot;&gt;&lt;img src=&quot;https://private-user-images.githubusercontent.com/6352136/678359968-5ce5389a-c65c-4cbd-8543-6c084190ca65.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM1OTk2OC01Y2U1Mzg5YS1jNjVjLTRjYmQtODU0My02YzA4NDE5MGNhNjUuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MjYzZmFmOTg5Yjg1ZjA2MDlhZGUwMThhMDM5YjAxNWIwNDNjNDRlMDA4MjdjM2YyZjQ2ZmJhMmYxNWJjMDk1NiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.RuPqlOsTdTo2AJxS7y-8OYA6wfH-FjJPkKMtr1flytI&quot; width=&quot;220&quot; alt=&quot;MPM particles dropping onto a cylinder&quot; content-type-secured-asset=&quot;image/gif&quot; secured-asset-link=&quot;&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=mpm&quot; rel=&quot;nofollow&quot;&gt;&lt;strong&gt;MPM material response&lt;/strong&gt;&lt;/a&gt;
+&lt;/td&gt;
+&lt;td align=&quot;center&quot; width=&quot;25%&quot;&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=dominoes&quot; rel=&quot;nofollow&quot;&gt;&lt;img src=&quot;https://private-user-images.githubusercontent.com/6352136/678359926-3fa7a949-04a0-45dd-8165-1fcf60c2e164.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM1OTkyNi0zZmE3YTk0OS0wNGEwLTQ1ZGQtODE2NS0xZmNmNjBjMmUxNjQuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9YzEzMGFkMTc1YmU0YTM5NTkwMjJjNGJhMGQ0MmNkZDU1ZDE0ZjAzMDJmOTU5ZDVjNjdiYWY4MDFjMzA3YTY1NSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.hyaZg7P9OyqvbOnuLmMkBI7Cu2pigiMjuVBQOwoWaQ0&quot; width=&quot;220&quot; alt=&quot;Domino slabs falling in a cascade&quot; content-type-secured-asset=&quot;image/gif&quot; secured-asset-link=&quot;&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=dominoes&quot; rel=&quot;nofollow&quot;&gt;&lt;strong&gt;Domino cascade&lt;/strong&gt;&lt;/a&gt;
+&lt;/td&gt;
+&lt;td align=&quot;center&quot; width=&quot;25%&quot;&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=g1&quot; rel=&quot;nofollow&quot;&gt;&lt;img src=&quot;https://private-user-images.githubusercontent.com/6352136/678359960-59cbe049-157f-49d0-8342-a56e65ab0d32.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM1OTk2MC01OWNiZTA0OS0xNTdmLTQ5ZDAtODM0Mi1hNTZlNjVhYjBkMzIuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MTA3M2RkMjQ3MTA1Yjg1ZmEyMWZjNzJjOTUyMGU3M2Y3ZTRlMGYyODg3YjJmYzllNzE1MGMyMjU1YTIzOTg4NyZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.ewPEQO9L63DzzBLpYnX_WYiGkNqZFkog2mc_yE1a6fw&quot; width=&quot;220&quot; alt=&quot;G1 humanoid following velocity commands&quot; content-type-secured-asset=&quot;image/gif&quot; secured-asset-link=&quot;&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=g1&quot; rel=&quot;nofollow&quot;&gt;&lt;strong&gt;G1 velocity control&lt;/strong&gt;&lt;/a&gt;
+&lt;/td&gt;
+&lt;td align=&quot;center&quot; width=&quot;25%&quot;&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=franka_drawer&quot; rel=&quot;nofollow&quot;&gt;&lt;img src=&quot;https://private-user-images.githubusercontent.com/6352136/678359947-4c544dd4-3db9-4167-89b4-efa19947762e.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3ODM1OTk0Ny00YzU0NGRkNC0zZGI5LTQxNjctODliNC1lZmExOTk0Nzc2MmUuZ2lmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MTRiYjMyMDI4OWJkMmUzZjRhZGRhNTdkYzRkNzA5Yzg1YWI3NWRlZDA5N2M0YmFmY2ZiNGI0M2ZmYjIwN2RlNSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGZ2lmIn0.BIgumVDJX1YFWUjx87ebHd_k5tt32mXDl6cJ0e-llDI&quot; width=&quot;220&quot; alt=&quot;Franka robot opening a drawer&quot; content-type-secured-asset=&quot;image/gif&quot; secured-asset-link=&quot;&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/demos/interactive/?demo=franka_drawer&quot; rel=&quot;nofollow&quot;&gt;&lt;strong&gt;Franka drawer opening&lt;/strong&gt;&lt;/a&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/isaaclab/interactive_demos.html&quot; rel=&quot;nofollow&quot;&gt;Explore all 17 interactive demos →&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The gallery includes VBD, rigid-body, and MPM tuning; pretrained locomotion and manipulation policies; and scripted contact scenes. Each demo runs a Newton simulation locally on your CPU through WebAssembly, with camera controls, pause, and reset.&lt;/p&gt;
+&lt;h2&gt;Highlights&lt;/h2&gt;
+&lt;details open=&quot;&quot; class=&quot;details-reset border rounded-2&quot;&gt;
+  &lt;summary class=&quot;tmp-px-3 py-2&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; data-component=&quot;Octicon&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; data-view-component=&quot;true&quot; class=&quot;octicon octicon-device-camera-video&quot;&gt;
+    &lt;path d=&quot;M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z&quot;&gt;&lt;/path&gt;
+&lt;/svg&gt;
+    &lt;span class=&quot;m-1&quot;&gt;isaaclab3_backends_v10.mp4&lt;/span&gt;
+    &lt;span class=&quot;dropdown-caret&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+
+  &lt;video src=&quot;https://private-user-images.githubusercontent.com/6352136/676093370-b2c6481b-10da-46d3-b53e-5f9deeaae8e1.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3NjA5MzM3MC1iMmM2NDgxYi0xMGRhLTQ2ZDMtYjUzZS01ZjlkZWVhYWU4ZTEubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OTVjYzMwOTcwMWMxYTFjZDEyMjY3Y2E0MDdmM2ZmNDIzZDc3MjAyNTQzZDA0NjlmNTY3ZDQzZGVjNWE5M2NlYSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.EcsiAcdfBxQlXccLSV059cL1e5RjW_Qn2jZIONy5FhQ&quot; data-canonical-src=&quot;https://private-user-images.githubusercontent.com/6352136/676093370-b2c6481b-10da-46d3-b53e-5f9deeaae8e1.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3NjA5MzM3MC1iMmM2NDgxYi0xMGRhLTQ2ZDMtYjUzZS01ZjlkZWVhYWU4ZTEubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9OTVjYzMwOTcwMWMxYTFjZDEyMjY3Y2E0MDdmM2ZmNDIzZDc3MjAyNTQzZDA0NjlmNTY3ZDQzZGVjNWE5M2NlYSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.EcsiAcdfBxQlXccLSV059cL1e5RjW_Qn2jZIONy5FhQ&quot; controls=&quot;controls&quot; muted=&quot;muted&quot; class=&quot;d-block rounded-bottom-2 border-top width-fit&quot; style=&quot;max-height:640px; min-height: 200px&quot;&gt;
+
+  &lt;/video&gt;
+&lt;/details&gt;
+
+&lt;h3&gt;One environment, multiple backends&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 introduces a factory-based, multi-backend architecture. Backend-neutral assets, sensors, scenes, and environments dispatch to the selected implementation, allowing supported tasks to change physics, rendering, or visualization without rewriting task logic.&lt;/p&gt;
+&lt;p&gt;Common selectors include:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;physics=newton_mjwarp
+physics=ovphysx
+physics=isaacsim_physx
+
+renderer=newton_renderer
+renderer=ovrtx
+renderer=isaacsim_rtx
+
+--viz newton_gl
+--viz newton_rtx
+--viz viser
+--viz rerun
+--viz kit&quot;&gt;&lt;pre&gt;physics=newton_mjwarp
+physics=ovphysx
+physics=isaacsim_physx
+
+renderer=newton_renderer
+renderer=ovrtx
+renderer=isaacsim_rtx
+
+--viz newton_gl
+--viz newton_rtx
+--viz viser
+--viz rerun
+--viz kit&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Physics, rendering, and visualization are independent choices. A task can use Newton physics with the Newton Warp renderer while being inspected through Newton GL, Rerun, Viser, or Kit.&lt;/p&gt;
+&lt;p&gt;Supported combinations remain task-specific. Inspect them with:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run isaaclab list_envs --show_presets
+uv run isaaclab train --task &amp;lt;TASK_NAME&amp;gt; --help&quot;&gt;&lt;pre&gt;uv run isaaclab list_envs --show_presets
+uv run isaaclab train --task &lt;span class=&quot;pl-k&quot;&gt;&amp;lt;&lt;/span&gt;TASK_NAME&lt;span class=&quot;pl-k&quot;&gt;&amp;gt;&lt;/span&gt; --help&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/concepts/backends_and_presets.html&quot; rel=&quot;nofollow&quot;&gt;Backends and Presets&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;Kit-less robot learning&lt;/h3&gt;
+&lt;details open=&quot;&quot; class=&quot;details-reset border rounded-2&quot;&gt;
+  &lt;summary class=&quot;tmp-px-3 py-2&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; data-component=&quot;Octicon&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; data-view-component=&quot;true&quot; class=&quot;octicon octicon-device-camera-video&quot;&gt;
+    &lt;path d=&quot;M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z&quot;&gt;&lt;/path&gt;
+&lt;/svg&gt;
+    &lt;span class=&quot;m-1&quot;&gt;newton-single-env-corrected.1.mp4&lt;/span&gt;
+    &lt;span class=&quot;dropdown-caret&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+
+  &lt;video src=&quot;https://private-user-images.githubusercontent.com/6352136/676081861-990147ca-2277-4988-ad87-d0b5ce8cbfe3.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3NjA4MTg2MS05OTAxNDdjYS0yMjc3LTQ5ODgtYWQ4Ny1kMGI1Y2U4Y2JmZTMubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NDA5NDIyMDRkMjMxN2U5MDJkNTdmMGFmOWExMjRkYzhiZGM5ODNmY2U3MmYzNTZiZTc0ZmMxNWRmZDgzMzY3NiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.vvQXFkTnoNcs3BUbIkT1LJNxlHivp2U-Ws6dMmAB3yk&quot; data-canonical-src=&quot;https://private-user-images.githubusercontent.com/6352136/676081861-990147ca-2277-4988-ad87-d0b5ce8cbfe3.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3NjA4MTg2MS05OTAxNDdjYS0yMjc3LTQ5ODgtYWQ4Ny1kMGI1Y2U4Y2JmZTMubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NDA5NDIyMDRkMjMxN2U5MDJkNTdmMGFmOWExMjRkYzhiZGM5ODNmY2U3MmYzNTZiZTc0ZmMxNWRmZDgzMzY3NiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.vvQXFkTnoNcs3BUbIkT1LJNxlHivp2U-Ws6dMmAB3yk&quot; controls=&quot;controls&quot; muted=&quot;muted&quot; class=&quot;d-block rounded-bottom-2 border-top width-fit&quot; style=&quot;max-height:640px; min-height: 200px&quot;&gt;
+
+  &lt;/video&gt;
+&lt;/details&gt;
+
+&lt;p&gt;Most Isaac Lab workflows can run without installing or launching Isaac Sim:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Newton physics with MuJoCo-Warp, VBD, MPM, coupled solvers, and the experimental Kamino solver.&lt;/li&gt;
+&lt;li&gt;Newton Warp camera rendering.&lt;/li&gt;
+&lt;li&gt;Lightweight Newton GL visualization and experimental Newton RTX visualization.&lt;/li&gt;
+&lt;li&gt;Browser-based visualization through Viser and Rerun.&lt;/li&gt;
+&lt;li&gt;OV PhysX and OV RTX through optional runtime extras.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Install the full Isaac Sim stack only when a workflow requires capabilities such as Isaac Sim PhysX or RTX, ROS bridge integration, XR teleoperation, livestreaming, or Kit tooling.&lt;/p&gt;
+&lt;h3&gt;Warp-native simulation data&lt;/h3&gt;
+&lt;p&gt;Asset and sensor data use &lt;code&gt;ProxyArray&lt;/code&gt;, providing explicit, zero-copy access to both Warp and PyTorch:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;joint_pos_torch = robot.data.joint_pos.torch
+joint_pos_warp = robot.data.joint_pos.warp&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;joint_pos_torch&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;joint_pos_warp&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;warp&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Structured Warp data, fused GPU kernels, lazy buffers, cached views, and CUDA graph support reduce Python and tensor-conversion overhead while preserving PyTorch interoperability.&lt;/p&gt;
+&lt;h3&gt;Unified training and playback commands&lt;/h3&gt;
+&lt;p&gt;The &lt;code&gt;isaaclab&lt;/code&gt; command provides one workflow across supported RL libraries and backends:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole
+uv run isaaclab play --rl_library rsl_rl --task Isaac-Cartpole --checkpoint latest&quot;&gt;&lt;pre&gt;uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole
+uv run isaaclab play --rl_library rsl_rl --task Isaac-Cartpole --checkpoint latest&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Isaac Lab 3.0 integrates:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;RSL-RL&lt;/li&gt;
+&lt;li&gt;RL-Games&lt;/li&gt;
+&lt;li&gt;skrl with PyTorch or JAX&lt;/li&gt;
+&lt;li&gt;Stable-Baselines3&lt;/li&gt;
+&lt;li&gt;RLinf&lt;/li&gt;
+&lt;li&gt;TorchRL&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Checkpoint selection is standardized around &lt;code&gt;--checkpoint&lt;/code&gt;, including &lt;code&gt;latest&lt;/code&gt;, &lt;code&gt;best&lt;/code&gt;, &lt;code&gt;pretrained&lt;/code&gt;, and explicit paths.&lt;/p&gt;
+&lt;p&gt;See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/concepts/reinforcement_learning.html&quot; rel=&quot;nofollow&quot;&gt;Reinforcement Learning&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;Improved simulation functionalities&lt;/h3&gt;
+&lt;details open=&quot;&quot; class=&quot;details-reset border rounded-2&quot;&gt;
+  &lt;summary class=&quot;tmp-px-3 py-2&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; data-component=&quot;Octicon&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; data-view-component=&quot;true&quot; class=&quot;octicon octicon-device-camera-video&quot;&gt;
+    &lt;path d=&quot;M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z&quot;&gt;&lt;/path&gt;
+&lt;/svg&gt;
+    &lt;span class=&quot;m-1&quot;&gt;isaaclab3_soft_environments_v1.1.mp4&lt;/span&gt;
+    &lt;span class=&quot;dropdown-caret&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+
+  &lt;video src=&quot;https://private-user-images.githubusercontent.com/6352136/676076084-fea5137a-0243-40a5-97d2-5a6fcb3af055.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3NjA3NjA4NC1mZWE1MTM3YS0wMjQzLTQwYTUtOTdkMi01YTZmY2IzYWYwNTUubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZmNiMmRjNzFkYmQzZDc3NGRhNGE2NzkzMDAyMjEwM2Y1MGY1NGUwN2ViYjI1YTdmZGQ4NTQxZjI1OGU3NTFhOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.b4MoOf2odDBjfoExjEYwZ1M3hClTmcCQaHA6FyzK_v8&quot; data-canonical-src=&quot;https://private-user-images.githubusercontent.com/6352136/676076084-fea5137a-0243-40a5-97d2-5a6fcb3af055.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY3NjA3NjA4NC1mZWE1MTM3YS0wMjQzLTQwYTUtOTdkMi01YTZmY2IzYWYwNTUubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZmNiMmRjNzFkYmQzZDc3NGRhNGE2NzkzMDAyMjEwM2Y1MGY1NGUwN2ViYjI1YTdmZGQ4NTQxZjI1OGU3NTFhOCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.b4MoOf2odDBjfoExjEYwZ1M3hClTmcCQaHA6FyzK_v8&quot; controls=&quot;controls&quot; muted=&quot;muted&quot; class=&quot;d-block rounded-bottom-2 border-top width-fit&quot; style=&quot;max-height:640px; min-height: 200px&quot;&gt;
+
+  &lt;/video&gt;
+&lt;/details&gt;
+
+&lt;p&gt;Isaac Lab 3.0 adds and expands:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Backend-neutral sensors for frame-transformer, IMU/PVA, joint-wrench, and ray-caster workflows.&lt;/li&gt;
+&lt;li&gt;Explicit total, normal, friction, filtered, and aggregate contact-force contracts.&lt;/li&gt;
+&lt;li&gt;Warp-native ray casting.&lt;/li&gt;
+&lt;li&gt;Surface and volume deformables with composable schema fragments.&lt;/li&gt;
+&lt;li&gt;Newton VBD and rigid/deformable/MPM coupling.&lt;/li&gt;
+&lt;li&gt;Backend-neutral visual materials and material randomization.&lt;/li&gt;
+&lt;li&gt;Modular combinations between physics, renderer, and visualizers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;From simulation to deployment&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 strengthens the complete robot-learning workflow with:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Isaac Capture integration through &lt;code&gt;isaaclab_teleop&lt;/code&gt;, including pipeline-based retargeting, CloudXR, and MCAP record/replay.&lt;/li&gt;
+&lt;li&gt;LEAPP policy export and deployment, including camera and deformable inputs.&lt;/li&gt;
+&lt;li&gt;Bidirectional PhysX↔Newton policy-transfer guidance and validated examples.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/how-to/transfer_policies_between_physx_and_newton.html&quot; rel=&quot;nofollow&quot;&gt;Transfer Policies Between PhysX and Newton&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;A better developer experience&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 simplifies common development workflows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;uv run&lt;/code&gt; creates and synchronizes the project environment automatically.&lt;/li&gt;
+&lt;li&gt;Isaac Lab can be installed as a Python dependency in downstream projects.&lt;/li&gt;
+&lt;li&gt;The installed CLI discovers downstream task packages through entry points.&lt;/li&gt;
+&lt;li&gt;The environment browser exposes tasks, presets, supported RL libraries, and launch commands.&lt;/li&gt;
+&lt;li&gt;Packaged examples are available through &lt;code&gt;isaaclab demo&lt;/code&gt; and &lt;code&gt;isaaclab example&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Repository-owned agent skills guide installation, migration, environment creation, backend selection, training, debugging, asset preparation, and policy transfer.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Changes since Early Access&lt;/h2&gt;
+&lt;h3&gt;Updated dependencies&lt;/h3&gt;
+&lt;p&gt;The GA release updates the core dependency versions from EA:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Isaac Sim 6.1 → &lt;strong&gt;6.2&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;NVIDIA Warp 1.16 → &lt;strong&gt;1.17&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Newton 1.5.2 → &lt;strong&gt;1.6.1&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;RSL-RL 5.4.1 → &lt;strong&gt;5.5.1&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Kit-less OpenUSD 25.05 → &lt;strong&gt;26.08&lt;/strong&gt; through &lt;code&gt;usd-exchange&lt;/code&gt; 3.0.1&lt;/li&gt;
+&lt;li&gt;OVRTX → &lt;strong&gt;0.5.1&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;OVStage → &lt;strong&gt;0.2.1&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;OVPhysX → &lt;strong&gt;0.6.4&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Runtime and platform stabilization&lt;/h3&gt;
+&lt;p&gt;Since EA, Isaac Lab has received broad stabilization across:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Isaac Sim 6.2 installation, assets, importers, containers, and China-region storage.&lt;/li&gt;
+&lt;li&gt;Windows wheel installation and Newton CUDA graph initialization.&lt;/li&gt;
+&lt;li&gt;Linux aarch64 and DGX Spark launch behavior.&lt;/li&gt;
+&lt;li&gt;RTX multi-GPU training with PyTorch 2.11 and CUDA 13.&lt;/li&gt;
+&lt;li&gt;Ctrl+C and shutdown handling across Kit and standalone visualizers.&lt;/li&gt;
+&lt;li&gt;Monitor-free and virtual-display Newton visualization.&lt;/li&gt;
+&lt;li&gt;OVRTX buffer lifetime, stream ordering, cloning, and multi-camera rendering.&lt;/li&gt;
+&lt;li&gt;Newton camera poses, HDR backgrounds, distortion handling, and RTX markers.&lt;/li&gt;
+&lt;li&gt;PhysX, OVPhysX, and Newton contact-force behavior.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Learning and environment improvements&lt;/h3&gt;
+&lt;p&gt;GA adds and improves:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;TorchRL integration and PPO examples.&lt;/li&gt;
+&lt;li&gt;A dedicated &lt;code&gt;skrl-jax&lt;/code&gt; extra.&lt;/li&gt;
+&lt;li&gt;RSL-RL mixed-precision and &lt;code&gt;torch.compile&lt;/code&gt; options.&lt;/li&gt;
+&lt;li&gt;Automatic Weights &amp;amp; Biases checkpoint resolution.&lt;/li&gt;
+&lt;li&gt;Video capture for zero and random agents.&lt;/li&gt;
+&lt;li&gt;Time-ordered observation histories and configurable observation delay.&lt;/li&gt;
+&lt;li&gt;Improved task and RL-library compatibility reporting.&lt;/li&gt;
+&lt;li&gt;Camera inputs and frame history for LEAPP.&lt;/li&gt;
+&lt;li&gt;Additional deformable, particle, cable, and coupled-solver examples.&lt;/li&gt;
+&lt;li&gt;Interactive demo and example selection in Newton GL.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;details&gt;
+&lt;summary&gt;&lt;strong&gt;Upgrading from Isaac Lab 3.0 Early Access to 3.0 GA&lt;/strong&gt;&lt;/summary&gt;
+&lt;h3&gt;Application launching&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;AppLauncher&lt;/code&gt; now provides only limited compatibility. New and migrated scripts should use &lt;code&gt;launch_simulation&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;from isaaclab.app import launch_simulation
+
+env_cfg = MyEnvCfg()
+
+with launch_simulation(env_cfg, args_cli):
+    env = MyEnv(env_cfg)
+    env.reset()
+
+    while env.sim.is_running():
+        env.step(actions)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;app&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;launch_simulation&lt;/span&gt;
+
+&lt;span class=&quot;pl-s1&quot;&gt;env_cfg&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;MyEnvCfg&lt;/span&gt;()
+
+&lt;span class=&quot;pl-k&quot;&gt;with&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;launch_simulation&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;env_cfg&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;args_cli&lt;/span&gt;):
+    &lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;MyEnv&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;env_cfg&lt;/span&gt;)
+    &lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;reset&lt;/span&gt;()
+
+    &lt;span class=&quot;pl-k&quot;&gt;while&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;sim&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;is_running&lt;/span&gt;():
+        &lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;step&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;actions&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;The following removed or changed APIs require attention in custom scripts:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;AppLauncher.is_available&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;AppLauncher.has_gui&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;AppLauncher.has_window&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;AppLauncher.device&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SimulationContext.is_headless_or_exist_active_visualizer&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SettingsManager.instance()&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SettingsManager.set_bool&lt;/code&gt;, &lt;code&gt;set_int&lt;/code&gt;, &lt;code&gt;set_float&lt;/code&gt;, and &lt;code&gt;set_string&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;isaaclab.app.make_physics_cfg&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;isaaclab.sim.utils.update_stage&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;isaaclab.sim.utils.show_stage_in_viewport&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;The hidden &lt;code&gt;--cpu&lt;/code&gt; argument; use &lt;code&gt;--device cpu&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Use &lt;code&gt;SimulationContext.is_running()&lt;/code&gt;, &lt;code&gt;get_settings_manager()&lt;/code&gt;, &lt;code&gt;SettingsManager.set()&lt;/code&gt;, and configuration-driven backend selection instead.&lt;/p&gt;
+&lt;h3&gt;Programmatic task configuration&lt;/h3&gt;
+&lt;p&gt;The old Hydra decorator and override helpers were removed.&lt;/p&gt;
+&lt;p&gt;Replace &lt;code&gt;hydra_task_config&lt;/code&gt;, &lt;code&gt;parse_overrides&lt;/code&gt;, and &lt;code&gt;apply_overrides&lt;/code&gt; with:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;from isaaclab_tasks.utils import resolve_task_config
+
+env_cfg, agent_cfg = resolve_task_config(
+    task_name,
+    &amp;quot;rsl_rl_cfg_entry_point&amp;quot;,
+    play_mode=False,
+    overrides=[
+        &amp;quot;physics=newton_mjwarp&amp;quot;,
+        &amp;quot;env.scene.num_envs=128&amp;quot;,
+    ],
+)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab_tasks&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;utils&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;resolve_task_config&lt;/span&gt;
+
+&lt;span class=&quot;pl-s1&quot;&gt;env_cfg&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;agent_cfg&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;resolve_task_config&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;task_name&lt;/span&gt;,
+    &lt;span class=&quot;pl-s&quot;&gt;&quot;rsl_rl_cfg_entry_point&quot;&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;play_mode&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;False&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;overrides&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;[
+        &lt;span class=&quot;pl-s&quot;&gt;&quot;physics=newton_mjwarp&quot;&lt;/span&gt;,
+        &lt;span class=&quot;pl-s&quot;&gt;&quot;env.scene.num_envs=128&quot;&lt;/span&gt;,
+    ],
+)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Pass the resolved environment and agent configurations directly to the environment or training entrypoint.&lt;/p&gt;
+&lt;h3&gt;Direct environment configuration&lt;/h3&gt;
+&lt;p&gt;Maintained Direct tasks now declare assets and sensors under &lt;code&gt;cfg.scene&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Update paths such as:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;# EA
+cfg.robot_cfg
+cfg.tiled_camera&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-c&quot;&gt;# EA&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;robot_cfg&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;tiled_camera&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;to:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;# GA
+cfg.scene.robot
+cfg.scene.tiled_camera&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-c&quot;&gt;# GA&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;scene&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;robot&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;scene&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;tiled_camera&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Custom &lt;code&gt;_setup_scene()&lt;/code&gt; implementations copied from maintained tasks should be reviewed against the GA implementation. Reorientation environments using asymmetric observations must explicitly declare their joint-wrench sensor under &lt;code&gt;cfg.scene&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;Physics schema fragments&lt;/h3&gt;
+&lt;p&gt;Maintained task and asset configurations now use composable schema fragments rather than combined property configurations.&lt;/p&gt;
+&lt;p&gt;Legacy combined configurations remain available as deprecated aliases in 3.0, but code that mutates the structure of shipped configurations may break because spawner slots now commonly contain fragment lists.&lt;/p&gt;
+&lt;p&gt;Replace:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;import isaaclab.sim as sim_utils
+
+rigid_props = sim_utils.RigidBodyPropertiesCfg(
+    kinematic_enabled=False,
+    linear_damping=0.1,
+)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;sim&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;as&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;sim_utils&lt;/span&gt;
+
+&lt;span class=&quot;pl-s1&quot;&gt;rigid_props&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;sim_utils&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;RigidBodyPropertiesCfg&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;kinematic_enabled&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;False&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;linear_damping&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;0.1&lt;/span&gt;,
+)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;with:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;from isaaclab.sim.schemas import UsdPhysicsRigidBodyCfg
+from isaaclab_physx.sim.schemas import PhysxRigidBodyCfg
+
+rigid_props = [
+    UsdPhysicsRigidBodyCfg(kinematic_enabled=False),
+    PhysxRigidBodyCfg(linear_damping=0.1),
+]&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;sim&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;schemas&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-v&quot;&gt;UsdPhysicsRigidBodyCfg&lt;/span&gt;
+&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab_physx&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;sim&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;schemas&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-v&quot;&gt;PhysxRigidBodyCfg&lt;/span&gt;
+
+&lt;span class=&quot;pl-s1&quot;&gt;rigid_props&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; [
+    &lt;span class=&quot;pl-en&quot;&gt;UsdPhysicsRigidBodyCfg&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;kinematic_enabled&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;False&lt;/span&gt;),
+    &lt;span class=&quot;pl-en&quot;&gt;PhysxRigidBodyCfg&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;linear_damping&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;0.1&lt;/span&gt;),
+]&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Users modifying shipped assets must select the fragment that owns the field rather than assuming the slot is one object.&lt;/p&gt;
+&lt;p&gt;Three non-USD settings moved onto the spawner configuration:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;fix_root_link&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ensure_drives_exist&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mesh_collision_props&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The legacy &lt;code&gt;define_*&lt;/code&gt; and &lt;code&gt;modify_*&lt;/code&gt; schema writers are deprecated in favor of expression-targeted &lt;code&gt;apply_*&lt;/code&gt; writers.&lt;/p&gt;
+&lt;h3&gt;Manager term entity selections&lt;/h3&gt;
+&lt;p&gt;Resolved &lt;code&gt;SceneEntityCfg&lt;/code&gt; selections may now be device tensors or slices instead of host lists.&lt;/p&gt;
+&lt;p&gt;Custom observation, reward, event, curriculum, and termination terms should preserve the selected dimension:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;# Fragile with a device-resident selection
+value = data[:, cfg.body_ids[0]]
+
+# GA-compatible
+value = data[:, cfg.body_ids][:, 0]&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-c&quot;&gt;# Fragile with a device-resident selection&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;value&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt;[:, &lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;body_ids&lt;/span&gt;[&lt;span class=&quot;pl-c1&quot;&gt;0&lt;/span&gt;]]
+
+&lt;span class=&quot;pl-c&quot;&gt;# GA-compatible&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;value&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt;[:, &lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;body_ids&lt;/span&gt;][:, &lt;span class=&quot;pl-c1&quot;&gt;0&lt;/span&gt;]&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Replace patterns such as:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;torch.tensor(cfg.body_ids)
+isinstance(cfg.body_ids, list)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;torch&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;tensor&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;body_ids&lt;/span&gt;)
+&lt;span class=&quot;pl-en&quot;&gt;isinstance&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;body_ids&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;list&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;with direct use of the resolved tensor or an explicit slice check.&lt;/p&gt;
+&lt;p&gt;Class-based terms may still see host selections during &lt;code&gt;__init__&lt;/code&gt;, but term calls receive finalized selections.&lt;/p&gt;
+&lt;h3&gt;Environment reset selectors&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;ManagerBasedEnv.reset()&lt;/code&gt; accepts &lt;code&gt;env_ids&lt;/code&gt; as its first positional argument. &lt;code&gt;reset_to(state, env_ids=...)&lt;/code&gt; accepts the selector after state. Pass Gymnasium seed and options to &lt;code&gt;reset()&lt;/code&gt; by keyword:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;env.reset(env_ids)
+env.reset(seed=42)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;reset&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;)
+&lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;reset&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;42&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Custom reset callbacks must accept both slices and device indices:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;def reset(self, env_ids: slice | torch.Tensor):
+    selected_state = self.state[env_ids]
+    batch_size = selected_state.shape[0]&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;reset&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;self&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;: &lt;span class=&quot;pl-s1&quot;&gt;slice&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;torch&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;Tensor&lt;/span&gt;):
+    &lt;span class=&quot;pl-s1&quot;&gt;selected_state&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;self&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;state&lt;/span&gt;[&lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;]
+    &lt;span class=&quot;pl-s1&quot;&gt;batch_size&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;selected_state&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;shape&lt;/span&gt;[&lt;span class=&quot;pl-c1&quot;&gt;0&lt;/span&gt;]&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Avoid assuming the selector supports:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;len(env_ids)
+env_ids.tolist()&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-en&quot;&gt;len&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;)
+&lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;tolist&lt;/span&gt;()&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;When only the selected batch size is needed, derive it from selected data or from the slice bounds.&lt;/p&gt;
+&lt;h3&gt;Observation noise callbacks&lt;/h3&gt;
+&lt;p&gt;The observation manager no longer creates a defensive copy before calling configured noise functions. In-place noise can now modify a shared source tensor and corrupt other observations.&lt;/p&gt;
+&lt;p&gt;Replace:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;def add_bias(data, bias):
+    return data.add_(bias)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;add_bias&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;bias&lt;/span&gt;):
+    &lt;span class=&quot;pl-k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;add_&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;bias&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;with:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;def add_bias(data, bias):
+    return data + bias&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;add_bias&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;bias&lt;/span&gt;):
+    &lt;span class=&quot;pl-k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;bias&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;If in-place operations are required, clone first:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;return data.clone().add_(bias)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;clone&lt;/span&gt;().&lt;span class=&quot;pl-c1&quot;&gt;add_&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;bias&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Users with custom &lt;code&gt;NoiseCfg&lt;/code&gt; or &lt;code&gt;NoiseModelCfg&lt;/code&gt; implementations should audit every callback.&lt;/p&gt;
+&lt;h3&gt;Logging values&lt;/h3&gt;
+&lt;p&gt;Several manager and task metrics now report zero-dimensional device tensors instead of Python floats to avoid GPU synchronization.&lt;/p&gt;
+&lt;p&gt;Code that formats, serializes, or compares these values as Python numbers should convert explicitly:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;success_rate = float(extras[&amp;quot;log&amp;quot;][&amp;quot;Metrics/success_rate&amp;quot;])
+# or
+success_rate = extras[&amp;quot;log&amp;quot;][&amp;quot;Metrics/success_rate&amp;quot;].item()&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;success_rate&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;float&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;extras&lt;/span&gt;[&lt;span class=&quot;pl-s&quot;&gt;&quot;log&quot;&lt;/span&gt;][&lt;span class=&quot;pl-s&quot;&gt;&quot;Metrics/success_rate&quot;&lt;/span&gt;])
+&lt;span class=&quot;pl-c&quot;&gt;# or&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;success_rate&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;extras&lt;/span&gt;[&lt;span class=&quot;pl-s&quot;&gt;&quot;log&quot;&lt;/span&gt;][&lt;span class=&quot;pl-s&quot;&gt;&quot;Metrics/success_rate&quot;&lt;/span&gt;].&lt;span class=&quot;pl-c1&quot;&gt;item&lt;/span&gt;()&lt;/pre&gt;&lt;/div&gt;
+&lt;h3&gt;Camera observations&lt;/h3&gt;
+&lt;p&gt;The generic &lt;code&gt;isaaclab.envs.mdp.image&lt;/code&gt; term was removed. Use modality-specific terms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;image_rgb&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;image_depth&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;image_normals&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;image_segmentation&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Replace &lt;code&gt;permute=True&lt;/code&gt; with &lt;code&gt;channel_first=True&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Remove the old &lt;code&gt;clone&lt;/code&gt; option.&lt;/li&gt;
+&lt;li&gt;Configure &lt;code&gt;frame_stack&lt;/code&gt; on the image term.&lt;/li&gt;
+&lt;li&gt;Expect &lt;code&gt;image_rgb&lt;/code&gt; to drop the alpha channel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;policy_image = ObsTerm(
+    func=mdp.image_rgb,
+    params={
+        &amp;quot;sensor_cfg&amp;quot;: SceneEntityCfg(&amp;quot;camera&amp;quot;),
+        &amp;quot;channel_first&amp;quot;: True,
+        &amp;quot;frame_stack&amp;quot;: 4,
+    },
+)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;policy_image&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;ObsTerm&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;mdp&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;image_rgb&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;params&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;{
+        &lt;span class=&quot;pl-s&quot;&gt;&quot;sensor_cfg&quot;&lt;/span&gt;: &lt;span class=&quot;pl-en&quot;&gt;SceneEntityCfg&lt;/span&gt;(&lt;span class=&quot;pl-s&quot;&gt;&quot;camera&quot;&lt;/span&gt;),
+        &lt;span class=&quot;pl-s&quot;&gt;&quot;channel_first&quot;&lt;/span&gt;: &lt;span class=&quot;pl-c1&quot;&gt;True&lt;/span&gt;,
+        &lt;span class=&quot;pl-s&quot;&gt;&quot;frame_stack&quot;&lt;/span&gt;: &lt;span class=&quot;pl-c1&quot;&gt;4&lt;/span&gt;,
+    },
+)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Vision-policy users should validate observation shapes, channel order, normalization, and frame history before loading an EA checkpoint.&lt;/p&gt;
+&lt;h3&gt;Visualizer configuration&lt;/h3&gt;
+&lt;p&gt;Renderer selection now takes a configuration object rather than a nickname:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;# EA
+cfg.streaming_cam_renderer = &amp;quot;ovrtx&amp;quot;&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-c&quot;&gt;# EA&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;streaming_cam_renderer&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s&quot;&gt;&quot;ovrtx&quot;&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;# GA
+from isaaclab_ov.renderers import OVRTXRendererCfg
+
+cfg.streaming_cam_renderer_cfg = OVRTXRendererCfg()&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-c&quot;&gt;# GA&lt;/span&gt;
+&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab_ov&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;renderers&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-v&quot;&gt;OVRTXRendererCfg&lt;/span&gt;
+
+&lt;span class=&quot;pl-s1&quot;&gt;cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;streaming_cam_renderer_cfg&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;OVRTXRendererCfg&lt;/span&gt;()&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;The tiled-camera fields move to the unified streaming-camera API:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;EA field&lt;/th&gt;
+&lt;th&gt;GA field&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tiled_cam_view&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;streaming_view&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tiled_cam_num&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;streaming_envs&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tiled_cam_prim_path&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;streaming_sensor_prim_path&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tiled_cam_eye&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;streaming_cam_eye&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tiled_cam_renderer&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;streaming_cam_renderer_cfg&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;NewtonVisualizerCfg&lt;/code&gt; is replaced by &lt;code&gt;NewtonGLVisualizerCfg&lt;/code&gt; or &lt;code&gt;NewtonRTXVisualizerCfg&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The CLI alias &lt;code&gt;--viz newton&lt;/code&gt; remains deprecated; use:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;--viz newton_gl&quot;&gt;&lt;pre&gt;--viz newton_gl&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Code inspecting parsed visualizer arguments must now distinguish:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;args_cli.visualizer is None  # --viz was omitted
+args_cli.visualizer == []    # --viz none was passed&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;args_cli&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;visualizer&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;is&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;None&lt;/span&gt;  &lt;span class=&quot;pl-c&quot;&gt;# --viz was omitted&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;args_cli&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;visualizer&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;==&lt;/span&gt; []    &lt;span class=&quot;pl-c&quot;&gt;# --viz none was passed&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;h3&gt;Video recording&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;gym.wrappers.RecordVideo&lt;/code&gt; is no longer the supported recording path. Configure recorders through the environment:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;from isaaclab.envs.utils.video_recorder_cfg import VideoRecorderCfg
+
+env_cfg.video_recorders = [
+    VideoRecorderCfg(
+        source=&amp;quot;visualizer&amp;quot;,
+        output_dir=&amp;quot;videos/&amp;quot;,
+        video_length=200,
+    )
+]&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;envs&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;utils&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;video_recorder_cfg&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-v&quot;&gt;VideoRecorderCfg&lt;/span&gt;
+
+&lt;span class=&quot;pl-s1&quot;&gt;env_cfg&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;video_recorders&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; [
+    &lt;span class=&quot;pl-en&quot;&gt;VideoRecorderCfg&lt;/span&gt;(
+        &lt;span class=&quot;pl-s1&quot;&gt;source&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s&quot;&gt;&quot;visualizer&quot;&lt;/span&gt;,
+        &lt;span class=&quot;pl-s1&quot;&gt;output_dir&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s&quot;&gt;&quot;videos/&quot;&lt;/span&gt;,
+        &lt;span class=&quot;pl-s1&quot;&gt;video_length&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;200&lt;/span&gt;,
+    )
+]&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Viewport position should be configured through &lt;code&gt;SimulationCfg.default_visualizer_cfg&lt;/code&gt;, not through &lt;code&gt;VideoRecorderCfg&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;Stable-Baselines3 action bounds&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;Sb3VecEnvWrapper&lt;/code&gt; now exposes normalized &lt;code&gt;[-1, 1]&lt;/code&gt; bounds for otherwise unbounded continuous action spaces instead of the EA fallback of &lt;code&gt;[-100, 100]&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;To preserve the EA action space while loading an existing checkpoint:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;Sb3VecEnvWrapper(env, action_bounds=(-100, 100))&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-en&quot;&gt;Sb3VecEnvWrapper&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;env&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;action_bounds&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;(&lt;span class=&quot;pl-c1&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;100&lt;/span&gt;, &lt;span class=&quot;pl-c1&quot;&gt;100&lt;/span&gt;))&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;New training should generally use the GA default bounds.&lt;/p&gt;
+&lt;h3&gt;TorchScript loading&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;load_torchscript_model&lt;/code&gt; now raises &lt;code&gt;RuntimeError&lt;/code&gt; when loading fails instead of returning &lt;code&gt;None&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Replace:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;model = load_torchscript_model(path)
+if model is None:
+    ...&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;model&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;load_torchscript_model&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;path&lt;/span&gt;)
+&lt;span class=&quot;pl-k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;model&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;is&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;None&lt;/span&gt;:
+    ...&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;with:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;try:
+    model = load_torchscript_model(path)
+except RuntimeError:
+    ...&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;try&lt;/span&gt;:
+    &lt;span class=&quot;pl-s1&quot;&gt;model&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-en&quot;&gt;load_torchscript_model&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;path&lt;/span&gt;)
+&lt;span class=&quot;pl-k&quot;&gt;except&lt;/span&gt; &lt;span class=&quot;pl-v&quot;&gt;RuntimeError&lt;/span&gt;:
+    ...&lt;/pre&gt;&lt;/div&gt;
+&lt;/details&gt;
+&lt;details&gt;
+&lt;summary&gt;&lt;strong&gt;Migrating from Isaac Lab 2.x&lt;/strong&gt;&lt;/summary&gt;
+&lt;p&gt;Isaac Lab 3.0 is a major release. Downstream 2.x projects should review the complete &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/isaaclab/migrating.html&quot; rel=&quot;nofollow&quot;&gt;Isaac Lab 2.x → 3.0 migration guide&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The most important migration areas are summarized below.&lt;/p&gt;
+&lt;h3&gt;Installation&lt;/h3&gt;
+&lt;p&gt;Start from a fresh Python 3.12 environment instead of upgrading a 2.x environment in place.&lt;/p&gt;
+&lt;p&gt;Use:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run isaaclab ...&quot;&gt;&lt;pre&gt;uv run isaaclab ...&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Add optional runtimes before &lt;code&gt;isaaclab&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run --extra isaacsim isaaclab ...
+uv run --extra ov isaaclab ...&quot;&gt;&lt;pre&gt;uv run --extra isaacsim isaaclab ...
+uv run --extra ov isaaclab ...&lt;/pre&gt;&lt;/div&gt;
+&lt;h3&gt;Backend configuration&lt;/h3&gt;
+&lt;p&gt;Keep core asset imports backend-neutral and move backend-owned configuration into &lt;code&gt;isaaclab_physx&lt;/code&gt;, &lt;code&gt;isaaclab_newton&lt;/code&gt;, or &lt;code&gt;isaaclab_ov&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Use &lt;code&gt;PresetCfg&lt;/code&gt; and typed selectors:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;physics=newton_mjwarp
+physics=isaacsim_physx
+renderer=newton_renderer
+renderer=ovrtx
+presets=rgb&quot;&gt;&lt;pre&gt;physics=newton_mjwarp
+physics=isaacsim_physx
+renderer=newton_renderer
+renderer=ovrtx
+presets=rgb&lt;/pre&gt;&lt;/div&gt;
+&lt;h3&gt;Quaternion order&lt;/h3&gt;
+&lt;p&gt;All Isaac Lab quaternion APIs, configuration values, asset data, sensor data, and math utilities now use:&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;Isaac Lab 2.x: (w, x, y, z)
+Isaac Lab 3.0: (x, y, z, w)&quot;&gt;&lt;pre lang=&quot;text&quot; class=&quot;notranslate&quot;&gt;&lt;code&gt;Isaac Lab 2.x: (w, x, y, z)
+Isaac Lab 3.0: (x, y, z, w)
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;The identity quaternion changes from:&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;(1, 0, 0, 0)&quot;&gt;&lt;pre lang=&quot;text&quot; class=&quot;notranslate&quot;&gt;&lt;code&gt;(1, 0, 0, 0)
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;to:&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;(0, 0, 0, 1)&quot;&gt;&lt;pre lang=&quot;text&quot; class=&quot;notranslate&quot;&gt;&lt;code&gt;(0, 0, 0, 1)
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Review hard-coded rotations, reset states, goals, controller targets, observations, and custom math.&lt;/p&gt;
+&lt;h3&gt;ProxyArray data access&lt;/h3&gt;
+&lt;p&gt;Asset and sensor &lt;code&gt;.data.*&lt;/code&gt; properties return &lt;code&gt;ProxyArray&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Use &lt;code&gt;.torch&lt;/code&gt; or &lt;code&gt;.warp&lt;/code&gt; explicitly:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;root_pos = robot.data.root_pos_w.torch
+joint_pos = robot.data.joint_pos.torch
+joint_pos_warp = robot.data.joint_pos.warp&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;root_pos&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;root_pos_w&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;joint_pos&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;joint_pos_warp&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;warp&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Replace patterns such as:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;robot.data.root_pos_w.clone()
+torch.zeros_like(robot.data.joint_pos)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;root_pos_w&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;clone&lt;/span&gt;()
+&lt;span class=&quot;pl-s1&quot;&gt;torch&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;zeros_like&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;with:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;robot.data.root_pos_w.torch.clone()
+torch.zeros_like(robot.data.joint_pos.torch)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;root_pos_w&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;clone&lt;/span&gt;()
+&lt;span class=&quot;pl-s1&quot;&gt;torch&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;zeros_like&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;h3&gt;Indexed and masked writes&lt;/h3&gt;
+&lt;p&gt;Migrate ambiguous asset writes to explicit index or mask variants:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;robot.write_root_pose_to_sim_index(
+    root_pose=partial_pose,
+    env_ids=env_ids,
+)
+
+robot.write_root_pose_to_sim_mask(
+    root_pose=full_pose,
+    env_mask=env_mask,
+)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;write_root_pose_to_sim_index&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;root_pose&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;partial_pose&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;,
+)
+
+&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;write_root_pose_to_sim_mask&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;root_pose&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;full_pose&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;env_mask&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;env_mask&lt;/span&gt;,
+)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Index variants accept partial data for selected environments. Mask variants accept full data for all environments plus a Boolean mask.&lt;/p&gt;
+&lt;h3&gt;Actuator ownership&lt;/h3&gt;
+&lt;p&gt;Actuator commands and telemetry now live under &lt;code&gt;robot.actuators&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;robot.actuators.target_command.set_effort_index(
+    value=efforts,
+    joint_ids=joint_ids,
+)
+
+applied_effort = robot.actuators.applied_effort.torch&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;actuators&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;target_command&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;set_effort_index&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;value&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;efforts&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;joint_ids&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;joint_ids&lt;/span&gt;,
+)
+
+&lt;span class=&quot;pl-s1&quot;&gt;applied_effort&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;actuators&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;applied_effort&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Actuator setters are keyword-only.&lt;/p&gt;
+&lt;p&gt;Canonical limit names distinguish rated actuator limits from solver-enforced joint limits:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;effort_limit&lt;/code&gt; → &lt;code&gt;actuator_effort_limit&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;effort_limit_sim&lt;/code&gt; → &lt;code&gt;joint_effort_limit&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;velocity_limit_sim&lt;/code&gt; → &lt;code&gt;joint_velocity_limit&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Explicit actuator groups now preserve authored solver effort limits instead of automatically raising them. Review clipping behavior for policies that relied only on actuator-model limits.&lt;/p&gt;
+&lt;h3&gt;Sensor contracts&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The 2.x full-state &lt;code&gt;IMU&lt;/code&gt; is now &lt;code&gt;PVA&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The new &lt;code&gt;IMU&lt;/code&gt; reports angular velocity and linear acceleration.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;JointWrenchSensor&lt;/code&gt; instead of &lt;code&gt;ArticulationData.body_incoming_joint_wrench_b&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;FrameTransformer&lt;/code&gt; instead of contact-sensor pose properties.&lt;/li&gt;
+&lt;li&gt;Prefer explicit total, normal, friction, aggregate, and filtered contact-force properties.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Asset and view naming&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;XformPrimView&lt;/code&gt; → &lt;code&gt;FrameView&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;root_physx_view&lt;/code&gt; → backend-specific &lt;code&gt;root_view&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;RigidObjectCollection.object_*&lt;/code&gt; → &lt;code&gt;body_*&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;The former soft-body model is replaced by explicit surface and volume deformable APIs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Several old names remain as deprecated aliases, but new code should use the GA names.&lt;/p&gt;
+&lt;h3&gt;Training and checkpoints&lt;/h3&gt;
+&lt;p&gt;Backend-local and RL-library-local &lt;code&gt;train.py&lt;/code&gt; and &lt;code&gt;play.py&lt;/code&gt; entrypoints were removed.&lt;/p&gt;
+&lt;p&gt;Use:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole
+uv run isaaclab play --rl_library rsl_rl --task Isaac-Cartpole --checkpoint latest&quot;&gt;&lt;pre&gt;uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole
+uv run isaaclab play --rl_library rsl_rl --task Isaac-Cartpole --checkpoint latest&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Resume and playback workflows consistently use &lt;code&gt;--checkpoint&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;Visualization and recording&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Use &lt;code&gt;--viz&lt;/code&gt; to select visualizers.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--headless&lt;/code&gt; no longer disables configured visualizers.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;--viz none&lt;/code&gt; to disable all visualizers.&lt;/li&gt;
+&lt;li&gt;Move viewport configuration from &lt;code&gt;env_cfg.viewer&lt;/code&gt; to &lt;code&gt;SimulationCfg&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;VideoRecorderCfg&lt;/code&gt; instead of &lt;code&gt;gym.wrappers.RecordVideo&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Direct Isaac Sim imports&lt;/h3&gt;
+&lt;p&gt;Isaac Lab no longer preloads extensions only to make their Python modules importable.&lt;/p&gt;
+&lt;p&gt;If downstream code must import an Isaac Sim extension directly, enable it after Kit starts:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;from isaaclab.sim.utils import enable_extension
+
+enable_extension(&amp;quot;isaacsim.core.experimental.prims&amp;quot;)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;sim&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;utils&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;enable_extension&lt;/span&gt;
+
+&lt;span class=&quot;pl-en&quot;&gt;enable_extension&lt;/span&gt;(&lt;span class=&quot;pl-s&quot;&gt;&quot;isaacsim.core.experimental.prims&quot;&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Prefer an Isaac Lab API where one is available.&lt;/p&gt;
+&lt;p&gt;Do not import &lt;code&gt;enable_extension&lt;/code&gt; from &lt;code&gt;isaacsim.core.experimental.utils.app&lt;/code&gt;, because that module may not be importable until its extension is already enabled.&lt;/p&gt;
+&lt;h3&gt;URDF and MJCF importers&lt;/h3&gt;
+&lt;p&gt;The rewritten importers change output layout and remove or deprecate several options:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;URDF output filenames are determined automatically.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make_instanceable&lt;/code&gt; is no longer supported; output is instanceable by default.&lt;/li&gt;
+&lt;li&gt;MJCF fixedness, density, inertia, and site import are inferred from the model.&lt;/li&gt;
+&lt;li&gt;MJCF-imported USDs use nested rigid bodies.&lt;/li&gt;
+&lt;li&gt;Generated assets support multiple physics backends.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Review custom conversion scripts and code that traverses generated USD hierarchies.&lt;/p&gt;
+&lt;h3&gt;Teleoperation&lt;/h3&gt;
+&lt;p&gt;The native &lt;code&gt;isaaclab.devices.openxr&lt;/code&gt; stack is deprecated.&lt;/p&gt;
+&lt;p&gt;Use Isaac Capture through:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;isaaclab_teleop&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;IsaacTeleopDevice&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;IsaacTeleopCfg&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Pipeline-based retargeters&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;
+&lt;h2&gt;Get help&lt;/h2&gt;
+&lt;p&gt;The comprehensive &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/v3.0.0/source/isaaclab/migrating.html&quot; rel=&quot;nofollow&quot;&gt;Isaac Lab 2.x → 3.0 migration guide&lt;/a&gt; covers installation, package moves, API mappings, quaternions, &lt;code&gt;ProxyArray&lt;/code&gt;, actuators, sensors, visualizers, recording, RL commands, importers, benchmarks, teleoperation, and deformables.&lt;/p&gt;
+&lt;p&gt;Isaac Lab also ships repository-owned agent skills that route coding agents through current documentation, source APIs, examples, and focused validation commands.&lt;/p&gt;
+&lt;p&gt;For example, ask your coding agent to:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-migrating-2x-to-3x&lt;/code&gt; to migrate this project.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-selecting-backends&lt;/code&gt; to determine which backends this task supports.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-preparing-assets-for-newton&lt;/code&gt; to validate this robot for MJWarp.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-transferring-policies-sim-to-sim&lt;/code&gt; to evaluate this checkpoint in PhysX and Newton.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-setup-troubleshooting&lt;/code&gt; to diagnose this installation.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-migrating-from-isaac-gym&lt;/code&gt; to migrate a project from Isaac Gym.”&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Report reproducible bugs through &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/issues&quot;&gt;GitHub Issues&lt;/a&gt;, ask questions in &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/discussions&quot;&gt;GitHub Discussions&lt;/a&gt;, and join the &lt;a href=&quot;https://discord.gg/nvidiaomniverse&quot; rel=&quot;nofollow&quot;&gt;NVIDIA Omniverse Discord&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Thank you to every contributor and Early Access user who tested migrations, reported regressions, and helped bring Isaac Lab 3.0 to General Availability. We are excited to see what you build with the official release.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/compare/v3.0.0-EA...v3.0.0&quot;&gt;Full changes since Early Access&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kellyguo11</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/6352136?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/interactive-demos</id>
+    <updated>2026-10-27T11:57:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/interactive-demos"/>
+    <title>Interactive browser demos</title>
+    <content type="html">&lt;p&gt;Prebuilt Newton WebAssembly simulations, their browser viewer, and exporter source for Isaac Lab documentation.&lt;/p&gt;
+&lt;p&gt;The documentation stages one reviewed, commit-named archive and verifies its SHA-256. This release is the permanent bundle container; updates add assets here without creating a new numbered release. Existing assets remain available for reproducible builds.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/pull/8559&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/isaac-sim/IsaacLab/pull/8559/hovercard&quot;&gt;Documentation update PR #8559&lt;/a&gt; · &lt;a href=&quot;https://maxkra15.github.io/isaaclab-browser-demos/lab/?v=grains-v1&quot; rel=&quot;nofollow&quot;&gt;Review the gallery&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Preview a bundle&lt;/h2&gt;
+&lt;p&gt;Download the archive selected by &lt;code&gt;.github/actions/_lib/stage-browser-demos.sh&lt;/code&gt;, extract it, and enter its top-level directory. Then run:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;python -m http.server 8000 --directory site&quot;&gt;&lt;pre&gt;python -m http.server 8000 --directory site&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Open &lt;code&gt;http://localhost:8000/interactive/&lt;/code&gt;. The archive includes &lt;code&gt;exporters/&lt;/code&gt;, scene and rebuild instructions, licenses, and &lt;code&gt;tools/publish.py&lt;/code&gt;. Running the demos needs only a browser. Rebuilding physics requires the pinned internal Newton Web compiler and Emscripten.&lt;/p&gt;
+&lt;h2&gt;Publish an update&lt;/h2&gt;
+&lt;p&gt;Reuse the &lt;code&gt;interactive-releases&lt;/code&gt; publishing branch. Commit the reviewed site, create a commit-named archive and checksum, and upload both to this same release. Update the archive URL and SHA-256 together in the docs PR. Keep earlier assets and compatibility directories.&lt;/p&gt;
+&lt;p&gt;The current publishing branch is &lt;a href=&quot;https://github.com/maxkra15/IsaacLab/tree/interactive-releases&quot;&gt;available in the contributor fork&lt;/a&gt;. Creating it in the official repository requires an administrator under the repository&#39;s branch-creation rule. Runtime bundles are hosted in this official release and served by Isaac Lab documentation.&lt;/p&gt;</content>
+    <author>
+      <name>maxkra15</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/99733341?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/browser-demos-v6</id>
+    <updated>2026-10-14T17:19:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v6"/>
+    <title>browser-demos-v6: [Demo] Add standalone NIST assembly playback (#8421)</title>
+    <content type="html">&lt;h1&gt;Description&lt;/h1&gt;
+&lt;p&gt;Add &lt;code&gt;isaaclab demo nist&lt;/code&gt;, a standalone ten-part NIST assembly demo&lt;br&gt;
+driven by an exported TorchScript policy. It runs independent boards&lt;br&gt;
+with Newton, supports headless playback and Newton GL or RTX viewing,&lt;br&gt;
+and resets each board on success, invalid state, or timeout.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Select ten distinct parts once per run from the 19-asset catalog. On&lt;br&gt;
+reset, sample all loose parts in one 0.7 m square (&lt;code&gt;x=[0.15, 0.85] m&lt;/code&gt;,&lt;br&gt;
+&lt;code&gt;y=[-0.35, 0.35] m&lt;/code&gt;) with at least 0.1 m between centers. The robot&lt;br&gt;
+starts from the same home pose.&lt;/li&gt;
+&lt;li&gt;Preserve the exported policy&#39;s observation history, mean actions, 100&lt;br&gt;
+Hz physics, and 25 Hz control without importing the RL training&lt;br&gt;
+packages.&lt;/li&gt;
+&lt;li&gt;Add a floor and dome light for the standalone scene, a demo-browser&lt;br&gt;
+entry, and focused reset coverage.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Assets:&lt;/strong&gt; The corrected board and exported actor are available under&lt;br&gt;
+the default public Isaac Lab 6.2 asset root. The actor downloads&lt;br&gt;
+automatically. There are no unmerged code dependencies.&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run isaaclab demo nist --num_envs 16 --visualizer newton_gl
+uv run --extra ovrtx isaaclab demo nist --num_envs 16 --visualizer newton_rtx&quot;&gt;&lt;pre&gt;uv run isaaclab demo nist --num_envs 16 --visualizer newton_gl
+uv run --extra ovrtx isaaclab demo nist --num_envs 16 --visualizer newton_rtx&lt;/pre&gt;&lt;/div&gt;
+&lt;h2&gt;Validation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The public policy URL downloaded through &lt;code&gt;retrieve_file_path&lt;/code&gt;, matched&lt;br&gt;
+the exported actor SHA-256, and loaded with &lt;code&gt;torch.jit.load&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The public board matched the corrected development board SHA-256. A&lt;br&gt;
+16-environment RTX run completed 8/8 boards successfully before manual&lt;br&gt;
+stop; this machine used the Warp solver fallback to avoid a CUDA JIT&lt;br&gt;
+linker error.&lt;/li&gt;
+&lt;li&gt;After rebasing onto &lt;code&gt;develop&lt;/code&gt;, focused NIST and demo-browser tests:&lt;br&gt;
+&lt;strong&gt;4 passed, 3 skipped&lt;/strong&gt;. A one-step headless Newton run passed.&lt;/li&gt;
+&lt;li&gt;A 16-environment Newton GL run rendered all workcells and completed&lt;br&gt;
+boards with the exported actor. A 16-environment Newton RTX run rendered&lt;br&gt;
+all workcells after lighting was added.&lt;/li&gt;
+&lt;li&gt;The 1,024-environment headless run of the final 0.7 m layout was&lt;br&gt;
+stopped at about 100 simulated seconds: 831 of 871 completed first&lt;br&gt;
+episodes succeeded; 153 were still active. This is a partial result, not&lt;br&gt;
+a full-horizon success rate.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ISAACLAB_CHANGELOG_BASE_REF=upstream/develop uv run isaaclab -f&lt;/code&gt;:&lt;br&gt;
+passed after rebase. The warning-free docs build passed before the final&lt;br&gt;
+reset-layout change, which did not alter documentation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Type of change&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;New feature (non-breaking)&lt;/li&gt;
+&lt;li&gt;Documentation update&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Release backport&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Incomplete task&quot;&gt; Backport this pull request to the active release branch after it&lt;br&gt;
+merges into &lt;code&gt;develop&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Screenshots&lt;/h2&gt;
+&lt;p&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://raw.githubusercontent.com/ooctipus/IsaacLab/codex/factory-k10-demo/docs/source/_static/demos/nist.jpg&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/ooctipus/IsaacLab/codex/factory-k10-demo/docs/source/_static/demos/nist.jpg&quot; alt=&quot;NIST assembly demo&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Checklist&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; I have read and understood the contribution guidelines&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; I have run the pre-commit checks with &lt;code&gt;uv run isaaclab -f&lt;/code&gt;&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; I have made corresponding changes to the documentation&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Incomplete task&quot;&gt; My changes generate no new warnings (authored SDF asset warnings&lt;br&gt;
+remain)&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; I have validated the changed behavior with focused coverage and&lt;br&gt;
+applied the test-audit criteria&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; I have added a changelog fragment for each touched source package&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; My name already exists in &lt;code&gt;CONTRIBUTORS.md&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>ooctipus</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/213698335?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/browser-demos-v5</id>
+    <updated>2026-10-14T11:24:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v5"/>
+    <title>browser-demos-v5: Add MicroDuck to the interactive docs gallery (#8543)</title>
+    <content type="html">&lt;h2&gt;Description&lt;/h2&gt;
+&lt;p&gt;Add MicroDuck walking to the interactive gallery with native BAM servos&lt;br&gt;
+and the published Pollen Robotics policy from &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5678516707&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/isaac-sim/IsaacLab/issues/8270&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/isaac-sim/IsaacLab/pull/8270/hovercard&quot; href=&quot;https://github.com/isaac-sim/IsaacLab/pull/8270&quot;&gt;#8270&lt;/a&gt;. MicroDuck, G1, and&lt;br&gt;
+ANYmal share transparent viewport joysticks and compact pause/reset&lt;br&gt;
+controls. MicroDuck starts standing; drag its robot for a fixed 2 N push&lt;br&gt;
+and the background to orbit.&lt;/p&gt;
+&lt;p&gt;Pin the &lt;strong&gt;v3 release archive and checksum&lt;/strong&gt;. This UI update reuses&lt;br&gt;
+unchanged v1/v2 physics, policies, and geometry. The docs workflow&lt;br&gt;
+downloads the bundle; it does not compile WASM. The PR changes four&lt;br&gt;
+files and adds no simulator binaries to Git.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://maxkra15.github.io/isaaclab-browser-demos/v3/?demo=microduck&quot; rel=&quot;nofollow&quot;&gt;Play the&lt;br&gt;
+preview&lt;/a&gt;&lt;br&gt;
+· &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v3&quot;&gt;Release&lt;br&gt;
+bundle&lt;/a&gt;&lt;br&gt;
+· &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/pull/7974&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/isaac-sim/IsaacLab/pull/7974/hovercard&quot;&gt;Exporter source&lt;br&gt;
+#7974&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Release backport&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt;  Backport this pull request to the&lt;br&gt;
+active release branch after it merges into &lt;code&gt;develop&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Validation&lt;/h2&gt;
+&lt;p&gt;Clean documentation build with warnings as errors; full formatting;&lt;br&gt;
+released-archive checksum/staging; all 12 gallery links and thumbnails;&lt;br&gt;
+browser stepping, keyboard/mouse/touch controls, two simultaneous&lt;br&gt;
+joysticks, push/release/cancellation, pause/reset, mobile layout, and&lt;br&gt;
+simulation timing.&lt;/p&gt;
+&lt;p&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://raw.githubusercontent.com/maxkra15/IsaacLab/a9769277a0e5b419fd5335ef41c104c68d189b0e/docs/source/_static/browser_demos/previews/microduck.jpg&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/maxkra15/IsaacLab/a9769277a0e5b419fd5335ef41c104c68d189b0e/docs/source/_static/browser_demos/previews/microduck.jpg&quot; alt=&quot;MicroDuck walking&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>maxkra15</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/99733341?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/browser-demos-v4</id>
+    <updated>2026-10-13T18:44:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v4"/>
+    <title>browser-demos-v4: Fix TorchRL stepping across simulation and output devices (#8240)</title>
+    <content type="html">&lt;h1&gt;Description&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;IsaacLabTorchRLWrapper(env, device=&quot;cpu&quot;)&lt;/code&gt; could reset a CUDA&lt;br&gt;
+environment but crashed on the first step: observations had moved to the&lt;br&gt;
+wrapper device while the terminal-selection mask remained on CUDA.&lt;/p&gt;
+&lt;p&gt;Move the combined &lt;code&gt;done&lt;/code&gt; mask to the wrapper device before selecting&lt;br&gt;
+terminal observations. Extend the existing wrapper test matrix to&lt;br&gt;
+exercise CPU output with captured terminal observations and the NaN&lt;br&gt;
+fallback, while retaining the default same-device path. The current&lt;br&gt;
+training CLI defaults are unchanged.&lt;/p&gt;
+&lt;p&gt;Fixes &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5662851934&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/isaac-sim/IsaacLab/issues/8239&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/isaac-sim/IsaacLab/issues/8239/hovercard&quot; href=&quot;https://github.com/isaac-sim/IsaacLab/issues/8239&quot;&gt;#8239&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Type of change&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Bug fix (non-breaking change which fixes an issue)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Release backport&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt;  Backport this pull request to the&lt;br&gt;
+active release branch after it merges into &lt;code&gt;develop&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Validation&lt;/h2&gt;
+&lt;p&gt;Revalidated after merging &lt;code&gt;develop&lt;/code&gt; at&lt;br&gt;
+&lt;code&gt;5afb1f7949e8ab02d9b97253caf2e71b5aabfd45&lt;/code&gt; on 2026-10-09. The fixture&lt;br&gt;
+now uses the current &lt;code&gt;launch_simulation(cfg)&lt;/code&gt; interface.&lt;/p&gt;
+&lt;p&gt;Real Newton/MJWarp Cartpole simulation on an RTX 4090, Ubuntu 24.04.3,&lt;br&gt;
+driver 580.126.09, Python 3.12.13, PyTorch 2.11.0+cu130, Warp 1.17.0,&lt;br&gt;
+TorchRL 0.14.0 and TensorDict 0.14.2; seed 42. Dependencies used the&lt;br&gt;
+versions in &lt;code&gt;uv.lock&lt;/code&gt;, including Newton commit&lt;br&gt;
+&lt;code&gt;5ea82eef6f7911388025a8df6ccdb172e2fed286&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;CPU-output regression cases against the original wrapper: &lt;strong&gt;2&lt;br&gt;
+failed&lt;/strong&gt;. Both failures were the expected CUDA/CPU mismatch.&lt;/li&gt;
+&lt;li&gt;Complete &lt;code&gt;source/isaaclab_rl/test/test_wrappers.py&lt;/code&gt;, with the &lt;code&gt;test&lt;/code&gt;,&lt;br&gt;
+&lt;code&gt;torchrl&lt;/code&gt;, &lt;code&gt;rl-games&lt;/code&gt;, &lt;code&gt;sb3&lt;/code&gt; and &lt;code&gt;skrl&lt;/code&gt; extras: &lt;strong&gt;10 passed&lt;/strong&gt;, no skips.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Command: &lt;code&gt;uv run --frozen --no-sync python -m pytest source/isaaclab_rl/test/test_wrappers.py -q&lt;/code&gt; (&lt;code&gt;--no-sync&lt;/code&gt; uses the&lt;br&gt;
+already prepared locked environment). Official Cartpole assets were&lt;br&gt;
+cached without modification via &lt;code&gt;ISAACSIM_ASSET_ROOT&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;This verifies wrapper correctness, not training throughput. PhysX,&lt;br&gt;
+multi-GPU transfers, and rendering were not tested. The test run reports&lt;br&gt;
+existing dependency/backend warnings; it is not warning-free.&lt;/p&gt;
+&lt;h2&gt;Checklist&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Read the contribution guidelines and applied the test-audit&lt;br&gt;
+criteria.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Ran &lt;code&gt;pre-commit&lt;/code&gt; through &lt;code&gt;isaaclab --format&lt;/code&gt; (all applicable hooks&lt;br&gt;
+passed).&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Existing &lt;code&gt;device&lt;/code&gt; documentation describes the restored behavior;&lt;br&gt;
+no API change.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Validated the changed behavior and adjacent wrappers with real GPU&lt;br&gt;
+simulation.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Added an &lt;code&gt;isaaclab_rl&lt;/code&gt; changelog fragment.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Added the contributor name to &lt;code&gt;CONTRIBUTORS.md&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>cyanseek</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/289931646?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/browser-demos-v3</id>
+    <updated>2026-10-13T18:44:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v3"/>
+    <title>browser-demos-v3: Fix TorchRL stepping across simulation and output devices (#8240)</title>
+    <content type="html">&lt;h1&gt;Description&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;IsaacLabTorchRLWrapper(env, device=&quot;cpu&quot;)&lt;/code&gt; could reset a CUDA&lt;br&gt;
+environment but crashed on the first step: observations had moved to the&lt;br&gt;
+wrapper device while the terminal-selection mask remained on CUDA.&lt;/p&gt;
+&lt;p&gt;Move the combined &lt;code&gt;done&lt;/code&gt; mask to the wrapper device before selecting&lt;br&gt;
+terminal observations. Extend the existing wrapper test matrix to&lt;br&gt;
+exercise CPU output with captured terminal observations and the NaN&lt;br&gt;
+fallback, while retaining the default same-device path. The current&lt;br&gt;
+training CLI defaults are unchanged.&lt;/p&gt;
+&lt;p&gt;Fixes &lt;a class=&quot;issue-link js-issue-link&quot; data-error-text=&quot;Failed to load title&quot; data-id=&quot;5662851934&quot; data-permission-text=&quot;Title is private&quot; data-url=&quot;https://github.com/isaac-sim/IsaacLab/issues/8239&quot; data-hovercard-type=&quot;issue&quot; data-hovercard-url=&quot;/isaac-sim/IsaacLab/issues/8239/hovercard&quot; href=&quot;https://github.com/isaac-sim/IsaacLab/issues/8239&quot;&gt;#8239&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Type of change&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Bug fix (non-breaking change which fixes an issue)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Release backport&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt;  Backport this pull request to the&lt;br&gt;
+active release branch after it merges into &lt;code&gt;develop&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Validation&lt;/h2&gt;
+&lt;p&gt;Revalidated after merging &lt;code&gt;develop&lt;/code&gt; at&lt;br&gt;
+&lt;code&gt;5afb1f7949e8ab02d9b97253caf2e71b5aabfd45&lt;/code&gt; on 2026-10-09. The fixture&lt;br&gt;
+now uses the current &lt;code&gt;launch_simulation(cfg)&lt;/code&gt; interface.&lt;/p&gt;
+&lt;p&gt;Real Newton/MJWarp Cartpole simulation on an RTX 4090, Ubuntu 24.04.3,&lt;br&gt;
+driver 580.126.09, Python 3.12.13, PyTorch 2.11.0+cu130, Warp 1.17.0,&lt;br&gt;
+TorchRL 0.14.0 and TensorDict 0.14.2; seed 42. Dependencies used the&lt;br&gt;
+versions in &lt;code&gt;uv.lock&lt;/code&gt;, including Newton commit&lt;br&gt;
+&lt;code&gt;5ea82eef6f7911388025a8df6ccdb172e2fed286&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;CPU-output regression cases against the original wrapper: &lt;strong&gt;2&lt;br&gt;
+failed&lt;/strong&gt;. Both failures were the expected CUDA/CPU mismatch.&lt;/li&gt;
+&lt;li&gt;Complete &lt;code&gt;source/isaaclab_rl/test/test_wrappers.py&lt;/code&gt;, with the &lt;code&gt;test&lt;/code&gt;,&lt;br&gt;
+&lt;code&gt;torchrl&lt;/code&gt;, &lt;code&gt;rl-games&lt;/code&gt;, &lt;code&gt;sb3&lt;/code&gt; and &lt;code&gt;skrl&lt;/code&gt; extras: &lt;strong&gt;10 passed&lt;/strong&gt;, no skips.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Command: &lt;code&gt;uv run --frozen --no-sync python -m pytest source/isaaclab_rl/test/test_wrappers.py -q&lt;/code&gt; (&lt;code&gt;--no-sync&lt;/code&gt; uses the&lt;br&gt;
+already prepared locked environment). Official Cartpole assets were&lt;br&gt;
+cached without modification via &lt;code&gt;ISAACSIM_ASSET_ROOT&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;This verifies wrapper correctness, not training throughput. PhysX,&lt;br&gt;
+multi-GPU transfers, and rendering were not tested. The test run reports&lt;br&gt;
+existing dependency/backend warnings; it is not warning-free.&lt;/p&gt;
+&lt;h2&gt;Checklist&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Read the contribution guidelines and applied the test-audit&lt;br&gt;
+criteria.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Ran &lt;code&gt;pre-commit&lt;/code&gt; through &lt;code&gt;isaaclab --format&lt;/code&gt; (all applicable hooks&lt;br&gt;
+passed).&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Existing &lt;code&gt;device&lt;/code&gt; documentation describes the restored behavior;&lt;br&gt;
+no API change.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Validated the changed behavior and adjacent wrappers with real GPU&lt;br&gt;
+simulation.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Added an &lt;code&gt;isaaclab_rl&lt;/code&gt; changelog fragment.&lt;/li&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Completed task&quot; checked=&quot;&quot;&gt; Added the contributor name to &lt;code&gt;CONTRIBUTORS.md&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>cyanseek</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/289931646?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/browser-demos-v1</id>
+    <updated>2026-10-13T09:22:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/browser-demos-v1"/>
+    <title>browser-demos-v1: Add an interactive demo gallery linked to GitLab Pages (#8477)</title>
+    <content type="html">&lt;h1&gt;Description&lt;/h1&gt;
+&lt;p&gt;Add an &lt;strong&gt;Interactive Demos&lt;/strong&gt; documentation gallery for eleven Newton&lt;br&gt;
+examples: VBD stiffness and cloth, MJWarp friction, MPM materials, joint&lt;br&gt;
+PD, Cartpole, G1, ANYmal-D, and Franka reach, lift, and drawer opening.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/&quot; rel=&quot;nofollow&quot;&gt;Open the hosted&lt;br&gt;
+gallery&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Isaac Lab contains only the gallery, guide links, and small JPEG&lt;br&gt;
+thumbnails. The complete viewer, compiled bundles, policies, meshes, and&lt;br&gt;
+licenses are hosted separately on NVIDIA GitLab Pages, with versioned&lt;br&gt;
+URLs. Physics and policy inference run locally in the browser.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://gitlab-master.nvidia.com/omniverse/isaac/isaaclab-browser-demos/-/tree/pages&quot; rel=&quot;nofollow&quot;&gt;Demo&lt;br&gt;
+project&lt;/a&gt;&lt;br&gt;
+· &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/pull/7974&quot; data-hovercard-type=&quot;pull_request&quot; data-hovercard-url=&quot;/isaac-sim/IsaacLab/pull/7974/hovercard&quot;&gt;Source reference&lt;br&gt;
+#7974&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Validation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Clean, warning-free docs build: &lt;code&gt;uv run --extra dev isaaclab --docs&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Repository formatting: &lt;code&gt;uv run isaaclab --format&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;All eleven public demos checked in Chrome, including pause/reset and&lt;br&gt;
+four MPM presets; desktop/mobile galleries checked.&lt;/li&gt;
+&lt;li&gt;Pages deployment succeeded. Loading and reset recovery fixes were&lt;br&gt;
+reproduced before and verified after the fixes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Interactive previews&lt;/h2&gt;
+&lt;details&gt;
+&lt;summary&gt;Open all eleven demos and view their recordings&lt;/summary&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Demo&lt;/th&gt;
+&lt;th&gt;Preview&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;[VBD material stiffness ·&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Play](&lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=stiffness&quot; rel=&quot;nofollow&quot;&gt;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=stiffness&lt;/a&gt;)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;![VBD material&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;stiffness](&lt;a href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/stiffness.gif&quot; rel=&quot;nofollow&quot;&gt;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/stiffness.gif&lt;/a&gt;)&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=cloth_bending&quot; rel=&quot;nofollow&quot;&gt;VBD cloth bending ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/cloth_bending.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/cloth_bending.gif&quot; alt=&quot;VBD cloth bending&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=rigid_friction&quot; rel=&quot;nofollow&quot;&gt;MJWarp sliding friction ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/rigid_friction.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/rigid_friction.gif&quot; alt=&quot;MJWarp sliding friction&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=joint_pd&quot; rel=&quot;nofollow&quot;&gt;Joint PD tuning ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/joint_pd.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/joint_pd.gif&quot; alt=&quot;Joint PD tuning&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=mpm&quot; rel=&quot;nofollow&quot;&gt;MPM material response ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/mpm.png&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/mpm.png&quot; alt=&quot;MPM material response&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=cartpole&quot; rel=&quot;nofollow&quot;&gt;Cartpole balancing ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/cartpole.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/cartpole.gif&quot; alt=&quot;Cartpole balancing&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=g1&quot; rel=&quot;nofollow&quot;&gt;G1 velocity control ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/g1.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/g1.gif&quot; alt=&quot;G1 velocity control&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=anymal&quot; rel=&quot;nofollow&quot;&gt;ANYmal-D velocity control ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/anymal.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/anymal.gif&quot; alt=&quot;ANYmal-D velocity control&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=franka_reach&quot; rel=&quot;nofollow&quot;&gt;Franka reach ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/franka_reach.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/franka_reach.gif&quot; alt=&quot;Franka reach&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=franka_lift&quot; rel=&quot;nofollow&quot;&gt;Franka lift ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/franka_lift.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/franka_lift.gif&quot; alt=&quot;Franka lift&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;br&gt;
+| &lt;a href=&quot;https://isaaclab-browser-demos-8f6dfe.gitlab-master-pages.nvidia.com/v1/?demo=franka_drawer&quot; rel=&quot;nofollow&quot;&gt;Franka drawer opening ·&lt;br&gt;
+Play&lt;/a&gt;&lt;br&gt;
+| &lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow&quot; href=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/franka_drawer.gif&quot;&gt;&lt;img src=&quot;https://media.githubusercontent.com/media/maxkra15/IsaacLab/d96b2443dc195cbd2318fc4e455a69693efc3f64/docs/contrib/browser_demos/static/browser_demos/previews/franka_drawer.gif&quot; alt=&quot;Franka drawer opening&quot; style=&quot;max-width: 100%;&quot;&gt;&lt;/a&gt;&lt;br&gt;
+|&lt;/p&gt;
+&lt;/details&gt;
+&lt;h2&gt;Type of change&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Documentation update&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Release backport&lt;/h2&gt;
+&lt;ul class=&quot;contains-task-list&quot;&gt;
+&lt;li class=&quot;task-list-item&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;&quot; disabled=&quot;&quot; class=&quot;task-list-item-checkbox&quot; aria-label=&quot;Incomplete task&quot;&gt;  Backport this pull request to the&lt;br&gt;
+active release branch after it merges into &lt;code&gt;develop&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author>
+      <name>maxkra15</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/99733341?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/v3.0.0-EA</id>
+    <updated>2026-09-16T22:34:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0-EA"/>
+    <title>v3.0.0-EA</title>
+    <content type="html">&lt;h1&gt;Isaac Lab 3.0 Early Access&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Isaac Lab 3.0 Early Access is ready.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Isaac Lab 3.0 establishes the foundation for the next generation of robot learning in Isaac Lab: one task API across multiple physics, rendering, and visualization backends; kit-less execution; Warp-native data paths; and unified workflows from installation through training, evaluation, and deployment.&lt;/p&gt;
+&lt;p&gt;This release is built for &lt;strong&gt;Isaac Sim 6.1&lt;/strong&gt;, Python 3.12, PyTorch 2.11, NVIDIA Warp 1.16, and Newton 1.5.2.&lt;/p&gt;
+&lt;div class=&quot;markdown-alert markdown-alert-note&quot;&gt;&lt;p class=&quot;markdown-alert-title&quot;&gt;&lt;svg data-component=&quot;Octicon&quot; class=&quot;octicon octicon-info mr-2&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;Note&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Early Access status&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The architecture and feature set for Isaac Lab 3.0 are ready for users to build on. From Early Access to General Availability, the &lt;code&gt;release/3.0.0&lt;/code&gt; branch will focus only on bug fixes, stability, compatibility, and documentation improvements. General Availability is targeted toward the end of October 2026.&lt;/p&gt;
+&lt;p&gt;We encourage you to start migrating, training, and testing now—and to tell us what you find.&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2&gt;Try Isaac Lab 3.0 today&lt;/h2&gt;
+&lt;p&gt;Install &lt;a href=&quot;https://docs.astral.sh/uv/&quot; rel=&quot;nofollow&quot;&gt;&lt;code&gt;uv&lt;/code&gt;&lt;/a&gt;, clone the Early Access branch, and launch a kit-less Newton workflow:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;git clone --branch release/3.0.0 https://github.com/isaac-sim/IsaacLab.git
+cd IsaacLab
+
+uv run isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    physics=newton_mjwarp \
+    --viz newton_gl&quot;&gt;&lt;pre&gt;git clone --branch release/3.0.0 https://github.com/isaac-sim/IsaacLab.git
+&lt;span class=&quot;pl-c1&quot;&gt;cd&lt;/span&gt; IsaacLab
+
+uv run isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    physics=newton_mjwarp \
+    --viz newton_gl&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;For a fully kit-less PhysX and RTX rendering workflow, use OVPhysX and OVRTX backends. The &lt;code&gt;ov&lt;/code&gt; extra installs both optional runtimes; Isaac Sim is not installed or launched:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run --extra ov isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole-Camera-Direct \
+    physics=ovphysx \
+    renderer=ovrtx \
+    presets=rgb \
+    --viz newton_gl&quot;&gt;&lt;pre&gt;uv run --extra ov isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole-Camera-Direct \
+    physics=ovphysx \
+    renderer=ovrtx \
+    presets=rgb \
+    --viz newton_gl&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;For the full Isaac Sim experience with Isaac Sim PhysX, Isaac Sim RTX rendering, Isaac Sim ROS bridge, and other Kit integrations:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run --extra isaacsim isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    physics=isaacsim_physx \
+    --viz kit&quot;&gt;&lt;pre&gt;uv run --extra isaacsim isaaclab train \
+    --rl_library rsl_rl \
+    --task Isaac-Cartpole \
+    physics=isaacsim_physx \
+    --viz kit&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;See the &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/setup/installation/index.html&quot; rel=&quot;nofollow&quot;&gt;Isaac Lab 3.0 installation guide&lt;/a&gt; and &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/setup/quickstart.html&quot; rel=&quot;nofollow&quot;&gt;quickstart&lt;/a&gt; for the complete setup options.&lt;/p&gt;
+&lt;h2&gt;Highlights&lt;/h2&gt;
+&lt;h3&gt;One environment, multiple backends&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 introduces a factory-based, multi-backend architecture. Common asset, sensor, and scene APIs dispatch to the selected implementation, allowing supported tasks to change physics, rendering, or visualization without rewriting the environment.&lt;/p&gt;
+&lt;p&gt;Use tested configuration selectors at launch:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;physics=isaacsim_physx
+physics=ovphysx
+physics=newton_mjwarp
+
+renderer=isaacsim_rtx
+renderer=ovrtx
+renderer=newton_renderer
+
+--viz newton_gl
+--viz newton_rtx
+--viz viser
+--viz rerun
+--viz kit&quot;&gt;&lt;pre&gt;physics=isaacsim_physx
+physics=ovphysx
+physics=newton_mjwarp
+
+renderer=isaacsim_rtx
+renderer=ovrtx
+renderer=newton_renderer
+
+--viz newton_gl
+--viz newton_rtx
+--viz viser
+--viz rerun
+--viz kit&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Physics, rendering, and visualization are now separate choices. A task can use Newton physics with the Newton Warp renderer, for example, while being inspected through Newton GL, Rerun, or Viser. Supported combinations remain task-specific and are reported through each task’s &lt;code&gt;--help&lt;/code&gt; output. See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/concepts/backends_and_presets.html&quot; rel=&quot;nofollow&quot;&gt;Backends and Presets&lt;/a&gt;.&lt;/p&gt;
+&lt;details open=&quot;&quot; class=&quot;details-reset border rounded-2&quot;&gt;
+  &lt;summary class=&quot;tmp-px-3 py-2&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; data-component=&quot;Octicon&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; data-view-component=&quot;true&quot; class=&quot;octicon octicon-device-camera-video&quot;&gt;
+    &lt;path d=&quot;M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z&quot;&gt;&lt;/path&gt;
+&lt;/svg&gt;
+    &lt;span class=&quot;m-1&quot;&gt;franka_sim2sim_collage_seed123.mp4&lt;/span&gt;
+    &lt;span class=&quot;dropdown-caret&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+
+  &lt;video src=&quot;https://private-user-images.githubusercontent.com/6352136/650571867-5128a025-341c-4354-9388-7d2cd152aea7.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY1MDU3MTg2Ny01MTI4YTAyNS0zNDFjLTQzNTQtOTM4OC03ZDJjZDE1MmFlYTcubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MzBmYTgyMjljZWQwYjI0YmMxNjBlZjU1YTE4NmZmODU5M2I3ODg2ZTA2ZDUzZWYzYjU4OGM0Mzg5OGZiZDZlMSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.KewKNfp3ZuVw7boClVL__6McvW8qe-xhdElIy6VZsJk&quot; data-canonical-src=&quot;https://private-user-images.githubusercontent.com/6352136/650571867-5128a025-341c-4354-9388-7d2cd152aea7.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY1MDU3MTg2Ny01MTI4YTAyNS0zNDFjLTQzNTQtOTM4OC03ZDJjZDE1MmFlYTcubXA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MzBmYTgyMjljZWQwYjI0YmMxNjBlZjU1YTE4NmZmODU5M2I3ODg2ZTA2ZDUzZWYzYjU4OGM0Mzg5OGZiZDZlMSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.KewKNfp3ZuVw7boClVL__6McvW8qe-xhdElIy6VZsJk&quot; controls=&quot;controls&quot; muted=&quot;muted&quot; class=&quot;d-block rounded-bottom-2 border-top width-fit&quot; style=&quot;max-height:640px; min-height: 200px&quot;&gt;
+
+  &lt;/video&gt;
+&lt;/details&gt;
+
+&lt;details open=&quot;&quot; class=&quot;details-reset border rounded-2&quot;&gt;
+  &lt;summary class=&quot;tmp-px-3 py-2&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; data-component=&quot;Octicon&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; data-view-component=&quot;true&quot; class=&quot;octicon octicon-device-camera-video&quot;&gt;
+    &lt;path d=&quot;M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z&quot;&gt;&lt;/path&gt;
+&lt;/svg&gt;
+    &lt;span class=&quot;m-1&quot;&gt;eb1b82545824985e1b064899b34c2f43.MP4&lt;/span&gt;
+    &lt;span class=&quot;dropdown-caret&quot;&gt;&lt;/span&gt;
+  &lt;/summary&gt;
+
+  &lt;video src=&quot;https://private-user-images.githubusercontent.com/6352136/650571885-0ce259c9-cc4b-4a45-a9af-430048412af4.MP4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY1MDU3MTg4NS0wY2UyNTljOS1jYzRiLTRhNDUtYTlhZi00MzAwNDg0MTJhZjQuTVA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZjRmYWNmZTRmMmQ5ZDY0MjI4MDUxMzkwY2YzNGVmNTFiNGFmZjFmN2ZmZDY0ZmY2ZTBiNmIyNjc4NTBmMDc3YiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.k1aBSlrU3PDtrl_cXWuAs3VAybFrG5WAWG_PTVg3sg0&quot; data-canonical-src=&quot;https://private-user-images.githubusercontent.com/6352136/650571885-0ce259c9-cc4b-4a45-a9af-430048412af4.MP4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYwMDgzNDEsIm5iZiI6MTc5NjAwODA0MSwicGF0aCI6Ii82MzUyMTM2LzY1MDU3MTg4NS0wY2UyNTljOS1jYzRiLTRhNDUtYTlhZi00MzAwNDg0MTJhZjQuTVA0P1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MTEzMCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjExMzBUMDMwNzIxWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZjRmYWNmZTRmMmQ5ZDY0MjI4MDUxMzkwY2YzNGVmNTFiNGFmZjFmN2ZmZDY0ZmY2ZTBiNmIyNjc4NTBmMDc3YiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPXZpZGVvJTJGbXA0In0.k1aBSlrU3PDtrl_cXWuAs3VAybFrG5WAWG_PTVg3sg0&quot; controls=&quot;controls&quot; muted=&quot;muted&quot; class=&quot;d-block rounded-bottom-2 border-top width-fit&quot; style=&quot;max-height:640px; min-height: 200px&quot;&gt;
+
+  &lt;/video&gt;
+&lt;/details&gt;
+
+&lt;h3&gt;Kit-less robot learning&lt;/h3&gt;
+&lt;p&gt;Many Isaac Lab workflows can now run without installing or launching Isaac Sim:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Newton physics with multi-solver capabilities - MuJoCo-Warp, VBD, MPM and coupled-solver workflows, with expanded support for deformables, cables, and particle systems.&lt;/li&gt;
+&lt;li&gt;Experimental Kamino solver for complex articulations.&lt;/li&gt;
+&lt;li&gt;Newton Warp camera rendering.&lt;/li&gt;
+&lt;li&gt;Lightweight Newton GL visualization, as well as experimental Newton RTX visualization.&lt;/li&gt;
+&lt;li&gt;Browser-based visualization through Viser and Rerun.&lt;/li&gt;
+&lt;li&gt;OV PhysX and OV RTX through optional runtime extras.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Install the full Isaac Sim stack only when a workflow needs capabilities such as XR teleoperation, Isaac Sim PhysX, Isaac Sim RTX, Isaac Sim ROS bridge, livestreaming, or Kit tooling.&lt;/p&gt;
+&lt;h3&gt;Warp-native simulation data&lt;/h3&gt;
+&lt;p&gt;Asset and sensor data now use &lt;code&gt;ProxyArray&lt;/code&gt;, providing explicit, zero-copy access to both Warp and PyTorch:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;joint_pos_torch = robot.data.joint_pos.torch
+joint_pos_warp = robot.data.joint_pos.warp&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;joint_pos_torch&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;
+&lt;span class=&quot;pl-s1&quot;&gt;joint_pos_warp&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;joint_pos&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;warp&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Structured Warp data, fused GPU kernels, cached views, and CUDA graph support reduce Python and tensor-conversion overhead while keeping PyTorch interoperability straightforward.&lt;/p&gt;
+&lt;h3&gt;Unified training, playback, and benchmarking&lt;/h3&gt;
+&lt;p&gt;The new &lt;code&gt;isaaclab&lt;/code&gt; command replaces library-specific workflow scripts:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole
+uv run isaaclab play --rl_library rsl_rl --task Isaac-Cartpole --checkpoint latest
+uv run isaaclab benchmark runtime --task Isaac-Cartpole&quot;&gt;&lt;pre&gt;uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole
+uv run isaaclab play --rl_library rsl_rl --task Isaac-Cartpole --checkpoint latest
+uv run isaaclab benchmark runtime --task Isaac-Cartpole&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Isaac Lab provides unified integration for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;RSL-RL (installed by default)&lt;/li&gt;
+&lt;li&gt;skrl&lt;/li&gt;
+&lt;li&gt;RL-Games&lt;/li&gt;
+&lt;li&gt;Stable-Baselines3&lt;/li&gt;
+&lt;li&gt;RLinf for VLA post-training&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Checkpoint selection is standardized around &lt;code&gt;--checkpoint&lt;/code&gt;, including &lt;code&gt;latest&lt;/code&gt;, &lt;code&gt;best&lt;/code&gt;, &lt;code&gt;pretrained&lt;/code&gt;, and explicit paths. The benchmark system now covers startup, runtime, training, playback, and multi-GPU workflows through one typed API. See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/concepts/reinforcement_learning.html&quot; rel=&quot;nofollow&quot;&gt;Reinforcement Learning&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;Pluggable visualization and recording&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 includes five visualizers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Newton GL&lt;/strong&gt; for lightweight local inspection and physics debugging.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Newton RTX&lt;/strong&gt; for high-quality kit-less rendering.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kit&lt;/strong&gt; for the complete Isaac Sim and USD experience.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Viser&lt;/strong&gt; for browser-based visualization and sharing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rerun&lt;/strong&gt; for web viewing, recording, and timeline replay.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Visualizers can be selected with &lt;code&gt;--viz&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;uv run --extra rerun isaaclab play \
+    --task Isaac-Cartpole \
+    --checkpoint latest \
+    --viz newton_gl&quot;&gt;&lt;pre&gt;uv run --extra rerun isaaclab play \
+    --task Isaac-Cartpole \
+    --checkpoint latest \
+    --viz newton_gl&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Recording is now configuration-owned and can capture a visualizer, a tiled view, or a scene camera. Camera pipelines also gain HDR output and the renderer-neutral PPISP image-signal-processing pipeline. See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/concepts/visualization.html&quot; rel=&quot;nofollow&quot;&gt;Visualization&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;Stronger sensors, deformables, and simulation contracts&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 adds/expands:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Backend-neutral contact, frame-transformer, IMU/PVA, joint-wrench, and ray-caster workflows.&lt;/li&gt;
+&lt;li&gt;Explicit normal, friction, filtered, and aggregate contact-force contracts.&lt;/li&gt;
+&lt;li&gt;A Warp-native ray-casting pipeline.&lt;/li&gt;
+&lt;li&gt;Surface and volume deformables with backend-specific implementations.&lt;/li&gt;
+&lt;li&gt;Newton VBD and rigid/deformable/MPM coupling.&lt;/li&gt;
+&lt;li&gt;Backend-neutral visual materials and material randomization.&lt;/li&gt;
+&lt;li&gt;Deterministic physics requests translated by each supported backend.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;From simulation to deployment&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 strengthens the complete robot-learning workflow:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Isaac Teleop integration with pipeline-based retargeting, CloudXR, and MCAP record/replay.&lt;/li&gt;
+&lt;li&gt;Isaac Lab Mimic and SkillGen demonstration-generation workflows.&lt;/li&gt;
+&lt;li&gt;Visually augmented imitation learning.&lt;/li&gt;
+&lt;li&gt;Multi-GPU and multi-node RL training.&lt;/li&gt;
+&lt;li&gt;LEAPP policy export and deployment commands.&lt;/li&gt;
+&lt;li&gt;Bidirectional PhysX↔Newton policy-transfer guidance and validated examples for Franka Lift, G1 rough locomotion, and ANYmal-D rough locomotion.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;See &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/how-to/transfer_policies_between_physx_and_newton.html&quot; rel=&quot;nofollow&quot;&gt;Transfer Policies Between PhysX and Newton&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;A better developer experience&lt;/h3&gt;
+&lt;p&gt;Isaac Lab 3.0 makes the common path much simpler:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;uv run&lt;/code&gt; creates and synchronizes the project environment automatically.&lt;/li&gt;
+&lt;li&gt;Isaac Lab can be installed as a Python dependency in downstream projects.&lt;/li&gt;
+&lt;li&gt;The installed CLI discovers downstream task packages through entry points.&lt;/li&gt;
+&lt;li&gt;The environment browser exposes task presets and builds launch commands interactively.&lt;/li&gt;
+&lt;li&gt;The performance dashboard compares backends and tracks regressions.&lt;/li&gt;
+&lt;li&gt;The repository ships &lt;strong&gt;17 user-facing agent skills&lt;/strong&gt; for installation, migration, environment creation, backend selection, Newton asset preparation, training, debugging, sim-to-sim transfer, sensors, actuators, and more.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Core breaking changes&lt;/h2&gt;
+&lt;p&gt;Isaac Lab 3.0 is a major release. Compatibility shims remain for several renamed APIs, but downstream projects should migrate now rather than depending on those shims.&lt;/p&gt;
+&lt;h3&gt;Installation and runtime&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Start from a fresh Python 3.12 environment; do not upgrade a 2.x environment in place.&lt;/li&gt;
+&lt;li&gt;Full Isaac Sim workflows require Isaac Sim 6.1.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;uv run&lt;/code&gt; is now the recommended workflow; &lt;code&gt;isaaclab.sh&lt;/code&gt; is deprecated and will be removed in a future release.&lt;/li&gt;
+&lt;li&gt;Optional integrations are selected through extras such as &lt;code&gt;isaacsim&lt;/code&gt;, &lt;code&gt;ovphysx&lt;/code&gt;, &lt;code&gt;ovrtx&lt;/code&gt;, &lt;code&gt;teleop&lt;/code&gt;, &lt;code&gt;mimic&lt;/code&gt;, and individual RL libraries.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Quaternions changed from WXYZ to XYZW&lt;/h3&gt;
+&lt;p&gt;All Isaac Lab quaternion APIs, configuration values, asset and sensor data, and math utilities now use:&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;Isaac Lab 2.x: (w, x, y, z)
+Isaac Lab 3.0: (x, y, z, w)&quot;&gt;&lt;pre lang=&quot;text&quot; class=&quot;notranslate&quot;&gt;&lt;code&gt;Isaac Lab 2.x: (w, x, y, z)
+Isaac Lab 3.0: (x, y, z, w)
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;The identity quaternion therefore changes from &lt;code&gt;(1, 0, 0, 0)&lt;/code&gt; to &lt;code&gt;(0, 0, 0, 1)&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Review hard-coded asset rotations, reset states, goals, controller targets, observations, and custom math. The migration guide includes a source scanner and a runtime detector for quaternion-bearing &lt;code&gt;ProxyArray.torch&lt;/code&gt; accesses.&lt;/p&gt;
+&lt;h3&gt;Data properties now return &lt;code&gt;ProxyArray&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;Asset and sensor &lt;code&gt;.data.*&lt;/code&gt; properties no longer return a &lt;code&gt;torch.Tensor&lt;/code&gt; directly. Use &lt;code&gt;.torch&lt;/code&gt; or &lt;code&gt;.warp&lt;/code&gt; explicitly:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;root_pos = robot.data.root_pos_w.torch&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;root_pos&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;data&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;root_pos_w&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Temporary Torch interoperability remains available for some operations but emits deprecation warnings.&lt;/p&gt;
+&lt;h3&gt;Write methods distinguish indices from masks&lt;/h3&gt;
+&lt;p&gt;The ambiguous &lt;code&gt;write_*_to_sim(data, env_ids)&lt;/code&gt; methods were removed. Use:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;robot.write_root_pose_to_sim_index(root_pose=pose, env_ids=env_ids)
+robot.write_root_pose_to_sim_mask(root_pose=pose, env_mask=env_mask)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;write_root_pose_to_sim_index&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;root_pose&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;pose&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;env_ids&lt;/span&gt;)
+&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;write_root_pose_to_sim_mask&lt;/span&gt;(&lt;span class=&quot;pl-s1&quot;&gt;root_pose&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;pose&lt;/span&gt;, &lt;span class=&quot;pl-s1&quot;&gt;env_mask&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;env_mask&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;This convention applies across rigid objects, articulations, rigid-object collections, and joint-property writers.&lt;/p&gt;
+&lt;h3&gt;Backend configuration is explicit&lt;/h3&gt;
+&lt;p&gt;Solver-common schema configuration lives under &lt;code&gt;isaaclab.sim.schemas&lt;/code&gt;; PhysX- and Newton-specific configuration lives under &lt;code&gt;isaaclab_physx&lt;/code&gt; and &lt;code&gt;isaaclab_newton&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Core asset imports such as &lt;code&gt;Articulation&lt;/code&gt; remain backend-neutral, while backend-owned APIs such as &lt;code&gt;SurfaceGripper&lt;/code&gt; move to their backend package. Multi-backend tasks should use &lt;code&gt;PresetCfg&lt;/code&gt; and typed &lt;code&gt;physics=&lt;/code&gt; / &lt;code&gt;renderer=&lt;/code&gt; selectors.&lt;/p&gt;
+&lt;p&gt;Custom scripts that load registered task configuration should use the shared task-composition helpers rather than passing unresolved configuration classes directly to an environment.&lt;/p&gt;
+&lt;h3&gt;Actuator ownership moved to &lt;code&gt;ActuatorCollection&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;Actuator commands and telemetry now live under &lt;code&gt;robot.actuators&lt;/code&gt;:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;robot.actuators.target_command.set_effort_index(
+    value=efforts,
+    joint_ids=joint_ids,
+)
+applied = robot.actuators.applied_effort.torch&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;actuators&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;target_command&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;set_effort_index&lt;/span&gt;(
+    &lt;span class=&quot;pl-s1&quot;&gt;value&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;efforts&lt;/span&gt;,
+    &lt;span class=&quot;pl-s1&quot;&gt;joint_ids&lt;/span&gt;&lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;pl-s1&quot;&gt;joint_ids&lt;/span&gt;,
+)
+&lt;span class=&quot;pl-s1&quot;&gt;applied&lt;/span&gt; &lt;span class=&quot;pl-c1&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;robot&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;actuators&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;applied_effort&lt;/span&gt;.&lt;span class=&quot;pl-c1&quot;&gt;torch&lt;/span&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Actuator setters are keyword-only. Canonical limit names now distinguish the actuator’s rated limits from solver-enforced joint limits:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;effort_limit&lt;/code&gt; → &lt;code&gt;actuator_effort_limit&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;effort_limit_sim&lt;/code&gt; → &lt;code&gt;joint_effort_limit&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;velocity_limit_sim&lt;/code&gt; → &lt;code&gt;joint_velocity_limit&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Explicit actuator groups now preserve authored solver effort limits instead of automatically raising them, which can change clipping behavior.&lt;/p&gt;
+&lt;h3&gt;Sensor contracts changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The 2.x full-state &lt;code&gt;IMU&lt;/code&gt; is now &lt;code&gt;PVA&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The new &lt;code&gt;IMU&lt;/code&gt; reports only angular velocity and linear acceleration.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ArticulationData.body_incoming_joint_wrench_b&lt;/code&gt; was removed; configure a &lt;code&gt;JointWrenchSensor&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Contact-force properties now distinguish total, normal, friction, aggregate, and filtered forces.&lt;/li&gt;
+&lt;li&gt;Contact-sensor pose properties are deprecated; use &lt;code&gt;FrameTransformer&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Asset and view naming changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;XformPrimView&lt;/code&gt; → &lt;code&gt;FrameView&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;root_physx_view&lt;/code&gt; → backend-specific &lt;code&gt;root_view&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;RigidObjectCollection.object_*&lt;/code&gt; → &lt;code&gt;body_*&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;The former soft-body model is replaced by explicit surface and volume deformable APIs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Several old names remain as deprecated aliases through the 3.x line.&lt;/p&gt;
+&lt;h3&gt;Training and checkpoint commands changed&lt;/h3&gt;
+&lt;p&gt;Backend-local and RL-library-local &lt;code&gt;train.py&lt;/code&gt; and &lt;code&gt;play.py&lt;/code&gt; entrypoints were removed. Use &lt;code&gt;isaaclab train&lt;/code&gt; and &lt;code&gt;isaaclab play&lt;/code&gt; with &lt;code&gt;--rl_library&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Resume and playback workflows now consistently use &lt;code&gt;--checkpoint&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;Visualization and recording changed&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--viz&lt;/code&gt; selects visualizers.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--headless&lt;/code&gt; is removed and no longer disables configured visualizers.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;--viz none&lt;/code&gt; to explicitly disable all visualizers.&lt;/li&gt;
+&lt;li&gt;Viewport configuration moved from &lt;code&gt;env_cfg.viewer&lt;/code&gt; to &lt;code&gt;SimulationCfg&lt;/code&gt; visualizer configuration.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gym.wrappers.RecordVideo&lt;/code&gt; is no longer supported; use &lt;code&gt;VideoRecorderCfg&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Direct Isaac Sim imports require attention&lt;/h3&gt;
+&lt;p&gt;Isaac Lab no longer preloads extensions simply to make their Python modules importable. Downstream projects that import Isaac Sim extensions directly must enable them after the Kit application starts:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-python notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;from isaaclab.sim.utils import enable_extension
+
+enable_extension(&amp;quot;isaacsim.core.experimental.prims&amp;quot;)&quot;&gt;&lt;pre&gt;&lt;span class=&quot;pl-k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;isaaclab&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;sim&lt;/span&gt;.&lt;span class=&quot;pl-s1&quot;&gt;utils&lt;/span&gt; &lt;span class=&quot;pl-k&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;pl-s1&quot;&gt;enable_extension&lt;/span&gt;
+
+&lt;span class=&quot;pl-en&quot;&gt;enable_extension&lt;/span&gt;(&lt;span class=&quot;pl-s&quot;&gt;&quot;isaacsim.core.experimental.prims&quot;&lt;/span&gt;)&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;Legacy &lt;code&gt;isaacsim.core.*&lt;/code&gt; and &lt;code&gt;isaacsim.sensors.*&lt;/code&gt; imports should be replaced with Isaac Lab APIs where available or the corresponding Isaac Sim experimental APIs.&lt;/p&gt;
+&lt;h3&gt;URDF and MJCF importers were rewritten&lt;/h3&gt;
+&lt;p&gt;The new importer pipelines change output layout and remove/deprecate several options:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;URDF output filenames are determined automatically.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make_instanceable&lt;/code&gt; is no longer supported; output is instanceable by default.&lt;/li&gt;
+&lt;li&gt;MJCF fixedness, density, inertia, and site import are inferred from the model.&lt;/li&gt;
+&lt;li&gt;MJCF-imported USDs now use nested rigid bodies.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;URDF and MJCF importers now generate multi-backend physics enabled assets with nested rigid bodies.&lt;br&gt;
+Review custom conversion scripts and code that traverses generated USD hierarchies.&lt;/p&gt;
+&lt;h3&gt;Teleoperation moved to Isaac Teleop&lt;/h3&gt;
+&lt;p&gt;The native &lt;code&gt;isaaclab.devices.openxr&lt;/code&gt; stack is deprecated. Use &lt;code&gt;isaaclab_teleop&lt;/code&gt;, &lt;code&gt;IsaacTeleopDevice&lt;/code&gt;, &lt;code&gt;IsaacTeleopCfg&lt;/code&gt;, and Isaac Teleop’s pipeline-based retargeters.&lt;/p&gt;
+&lt;h3&gt;Benchmark entrypoints were consolidated&lt;/h3&gt;
+&lt;p&gt;Legacy benchmark scripts and wrapper shell scripts were replaced by:&lt;/p&gt;
+&lt;div class=&quot;highlight highlight-source-shell notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;isaaclab benchmark runtime
+isaaclab benchmark startup
+isaaclab benchmark training
+isaaclab benchmark play&quot;&gt;&lt;pre&gt;isaaclab benchmark runtime
+isaaclab benchmark startup
+isaaclab benchmark training
+isaaclab benchmark play&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;The public benchmark API moved from &lt;code&gt;isaaclab.test.benchmark&lt;/code&gt; to &lt;code&gt;isaaclab.benchmark&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;Migration help&lt;/h2&gt;
+&lt;p&gt;The comprehensive &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/migration/migrating_to_isaaclab_3-0.html&quot; rel=&quot;nofollow&quot;&gt;Isaac Lab 2.x → 3.0 migration guide&lt;/a&gt; covers installation, package moves, API mappings, quaternions, &lt;code&gt;ProxyArray&lt;/code&gt;, actuators, sensors, visualizers, recording, RL commands, importers, benchmarks, teleoperation, and deformables.&lt;/p&gt;
+&lt;p&gt;Isaac Lab also ships repository-owned &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/developer-tools/agent_skills.html&quot; rel=&quot;nofollow&quot;&gt;agent skills&lt;/a&gt;, discovered automatically by Codex and Claude. For example, ask your coding agent to:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-migrating-2x-to-3x&lt;/code&gt; to migrate this project.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-selecting-backends&lt;/code&gt; to determine which backends this task supports.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-preparing-assets-for-newton&lt;/code&gt; to validate this robot for MJWarp.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-transferring-policies-sim-to-sim&lt;/code&gt; to evaluate this checkpoint in PhysX and Newton.”&lt;/li&gt;
+&lt;li&gt;“Use &lt;code&gt;isaaclab-setup-troubleshooting&lt;/code&gt; to diagnose this installation.”&lt;/li&gt;
+&lt;li&gt;&quot;Use &lt;code&gt;isaaclab-migrating-from-isaac-gym&lt;/code&gt; to migrate a project from Isaac Gym.&quot;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;These skills route the agent through the current documentation, APIs, examples, and focused validation commands instead of relying on remembered 2.x patterns.&lt;/p&gt;
+&lt;h2&gt;Known limitations&lt;/h2&gt;
+&lt;p&gt;Backend and preset support remains task-specific. Important limitations include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Surface-gripper tasks require CPU simulation with &lt;code&gt;physics=isaacsim_physx&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Pink IK tasks are supported on Linux x86_64 and aarch64; their dependencies are not available through the Windows installation.&lt;/li&gt;
+&lt;li&gt;Closed-loop Digit articulations remain PhysX-only.&lt;/li&gt;
+&lt;li&gt;Isaac Sim backends cannot be combined with OVPhysX and OVRTX.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Review the current &lt;a href=&quot;https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/refs/issues.html&quot; rel=&quot;nofollow&quot;&gt;Known Issues&lt;/a&gt; for more details.&lt;/p&gt;
+&lt;h2&gt;Help us finish 3.0&lt;/h2&gt;
+&lt;p&gt;Early Access is the best time to exercise your real projects:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Migrate a 2.x task.&lt;/li&gt;
+&lt;li&gt;Try the same environment in PhysX and Newton.&lt;/li&gt;
+&lt;li&gt;Test your checkpoints with the unified &lt;code&gt;play&lt;/code&gt; workflow.&lt;/li&gt;
+&lt;li&gt;Exercise Windows, aarch64, Docker, and multi-GPU setups.&lt;/li&gt;
+&lt;li&gt;Try the migration and troubleshooting agent skills.&lt;/li&gt;
+&lt;li&gt;Share demonstrations and performance results.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Report reproducible bugs through &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/issues&quot;&gt;GitHub Issues&lt;/a&gt;, ask questions in &lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/discussions&quot;&gt;GitHub Discussions&lt;/a&gt;, and join the &lt;a href=&quot;https://discord.gg/nvidiaomniverse&quot; rel=&quot;nofollow&quot;&gt;NVIDIA Omniverse Discord&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Thank you to every contributor and early adopter who helped reshape Isaac Lab for 3.0. We are excited to see what you build.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/isaac-sim/IsaacLab/compare/v3.0.0-beta2.patch1...release/3.0.0&quot;&gt;Full changes since Beta 2 Patch 1&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>kellyguo11</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/6352136?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/perf-2026-07-08</id>
+    <updated>2026-07-09T00:26:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/perf-2026-07-08"/>
+    <title>perf-2026-07-08</title>
+    <content type="html">&lt;p&gt;Performance benchmark: develop as of 2026-06-27&lt;/p&gt;</content>
+    <author>
+      <name>fatimaanes</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/74020209?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/567038244/perf-2026-07-06</id>
+    <updated>2026-07-06T16:30:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/isaac-sim/IsaacLab/releases/tag/perf-2026-07-06"/>
+    <title>perf-2026-07-06</title>
+    <content type="html">&lt;p&gt;Performance benchmark: develop as of 2026-06-28&lt;/p&gt;</content>
+    <author>
+      <name>fatimaanes</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/74020209?s=60&amp;v=4"/>
+  </entry>
+</feed>

@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-11-30T03:25:00Z",
+  "purpose": "记录 v0.6.2 全量测试里与本代理（Phase C / 来源身份与独立性）无关的失败归属，避免把并发代理的在途改动算成本项回归",
+  "baseline": "e7a4ead（361 passed）",
+  "measured_runs": [
+    {
+      "command": "python -m pytest tests -q（全量）",
+      "result": "545 passed, 5 failed, 1 skipped",
+      "failures": [
+        "tests/test_v062_collection.py::test_col02_fair_backfill_fills_within_three_rounds_then_zero_requests",
+        "tests/test_v062_collection.py::test_col02_lease_recovery_requeues_crashed_claims",
+        "tests/test_v062_collection.py::test_col03_no_infinite_retry_on_persistent_failure",
+        "tests/test_v06_1_ingest.py::test_execute_source_reports_new_articles",
+        "tests/test_v06_1_ingest.py::test_execute_source_still_delegates_real_legacy_source"
+      ]
+    },
+    {
+      "command": "python -m pytest tests -q --ignore=tests/test_v062_identity.py（排除本代理新增测试）",
+      "result": "515 passed, 6 failed",
+      "note": "collection 的 3 项与本代理模块无关：排除本代理测试后仍失败；本代理新增模块净增 30 passed"
+    }
+  ],
+  "attribution": {
+    "tests/test_v062_collection.py::test_col02_* / test_col03_*": "采集代理（COL-02 backfill/lease、COL-03 retry）在途改动：backend/app/registry/adapters/feed.py 与采集相关模块被其修改（git diff --stat 显示 feed.py +103 行）；单独运行该模块为 17 passed，只在全量顺序下失败 → 共享 session 级临时库的状态耦合，属其测试自身的隔离问题",
+    "tests/test_v06_1_ingest.py::test_execute_source_*": "调度代理在途改动：backend/app/scheduler/registry_runner.py 被修改 427 行并移除了 HEAD 里存在的 default_client（git show HEAD:...|Select-String default_client 有 2 处，工作树 0 处），测试的 monkeypatch.setattr(registry_runner, 'default_client', ...) 因此 AttributeError",
+    "tests/test_v062_deployment.py::test_rollback_and_reapply_identity_rekey": "部署代理在途测试（其 migrate_v062 --rollback identity_rekey 路径），单独运行失败于其自身断言；与本代理 research/v0.6.2/scripts/identity_migration.py 是两套并行工具，建议由 lead 收敛为单一入口"
+  },
+  "my_modules_green": [
+    "tests/test_v062_identity.py（30 passed）",
+    "tests/test_v06_registry.py（含 141 条导入 + 独立性汇总，随全量通过）",
+    "tests/test_research_v040.py（compute_identity 语义回归）",
+    "tests/test_v042_evidence_gaps_dates.py（同源 DOI/通稿独立性回归）",
+    "research/v0.6/source_engineering/tests（64 passed）"
+  ]
+}

@@ -14,6 +14,9 @@ import {
 } from "../components/UIPrimitives";
 import { QUALITY_TABS, QualityTab } from "../components/labels";
 import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
+import { UNKNOWN_DOMAIN, UNKNOWN_DOMAIN_LABEL, isUnknownDomain, useControlledDomains } from "../lib/domains";
+import { splitMaterials } from "../lib/materialView";
+import { MaterialViewBar } from "../components/MaterialViewBar";
 import { ArticleCard, Facet, Page } from "../types";
 
 const SORTS = [
@@ -96,9 +99,14 @@ export default function Latest() {
     () => (localStorage.getItem(DENSITY_KEY) as Density) ?? "summary",
   );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  // v0.6.2：默认可读一手材料视图（默认隐藏 未来/无正文/纯索引），一键可恢复全部
+  const [showAllMaterials, setShowAllMaterials] = useState(false);
   const appliedSaved = useRef(false);
   const q = sp.get("q") ?? "";
   const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets, staleTime: 300_000 });
+  // 领域菜单：受控领域词表（不是机构站点域名）
+  const domainFacets = useControlledDomains();
+  const inUnknownDomain = filters.domain === UNKNOWN_DOMAIN;
 
   useEffect(() => {
     if (appliedSaved.current) return;
@@ -127,12 +135,13 @@ export default function Latest() {
   const params = useMemo(
     () => ({
       page,
-      size: 40,
+      // 「未分类」与领域筛选需要在前端做精确收敛，故取更大页
+      size: filters.domain ? 200 : 40,
       sort: filters.sort,
       q: q || undefined,
       quality: filters.quality && filters.quality !== "all" ? filters.quality : undefined,
       value_tier: filters.value_tier || undefined,
-      domain: filters.domain || undefined,
+      domain: filters.domain && filters.domain !== UNKNOWN_DOMAIN ? filters.domain : undefined,
       region: filters.region || undefined,
       country: filters.country || undefined,
       tier: filters.tier || undefined,
@@ -146,6 +155,25 @@ export default function Latest() {
   const list = useQuery<Page<ArticleCard>>({
     queryKey: ["articles", params],
     queryFn: () => api.articles(params),
+    enabled: !inUnknownDomain,
+  });
+
+  // 「未分类」：后端无该枚举（也无“主域为空”的过滤参数），前端在最近若干页内兜底识别
+  const UNKNOWN_SCAN_PAGES = 5;
+  const unknownList = useQuery<ArticleCard[]>({
+    queryKey: ["articles", "unknown-domain"],
+    enabled: inUnknownDomain,
+    staleTime: 120_000,
+    queryFn: async () => {
+      const out: ArticleCard[] = [];
+      for (let p = 1; p <= UNKNOWN_SCAN_PAGES; p += 1) {
+        const res = (await api.articles({ page: p, size: 200, sort: "time" })) as Page<ArticleCard>;
+        const pageItems = res.items ?? [];
+        out.push(...pageItems.filter((a) => isUnknownDomain(a.domain)));
+        if (pageItems.length < 200) break;
+      }
+      return out;
+    },
   });
 
   const starMut = useMutation({
@@ -170,7 +198,17 @@ export default function Latest() {
     commit(next, q, 1);
   };
 
-  const items = list.data?.items ?? [];
+  const rawItems = inUnknownDomain ? (unknownList.data ?? []) : (list.data?.items ?? []);
+  // 领域筛选以「主域精确匹配」为准（后端 domain 参数含模糊匹配，可能放宽范围，这里做最终收敛）
+  const baseItems = useMemo(() => {
+    if (!filters.domain || inUnknownDomain) return rawItems;
+    return rawItems.filter((a) => (a.domain ?? "") === filters.domain);
+  }, [rawItems, filters.domain, inUnknownDomain]);
+  // 默认可读一手材料视图：未来 / 无正文 / 纯索引条目默认隐藏（可一键恢复）
+  const materials = useMemo(() => splitMaterials(baseItems, showAllMaterials), [baseItems, showAllMaterials]);
+  const items = materials.visible;
+  const listLoading = inUnknownDomain ? unknownList.isLoading : list.isLoading;
+  const listError = inUnknownDomain ? unknownList.error : list.error;
 
   // 键盘导航：j / k 上下切换，s 收藏
   useEffect(() => {
@@ -261,7 +299,11 @@ export default function Latest() {
               items={QUALITY_TABS.map((t) => ({ key: t.v, label: t.label }))}
             />
             <span className={clsx("shrink-0 font-mono text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
-              {list.data?.total != null ? `${formatNumber(list.data.total)} 条` : "—"}
+              {inUnknownDomain
+                ? `${formatNumber(baseItems.length)} 条未分类`
+                : list.data?.total != null
+                  ? `${formatNumber(list.data.total)} 条`
+                  : "—"}
             </span>
           </div>
 
@@ -281,16 +323,23 @@ export default function Latest() {
 
           <div className="grid grid-cols-3 gap-1.5">
             <select
+              data-testid="domain-select"
               className="input !py-1 text-[11px]"
+              title="只列出受控研究领域；机构站点域名一律归入「未分类」"
               value={filters.domain}
               onChange={(e) => set("domain", e.target.value)}
             >
               <option value="">全部领域</option>
-              {(facets.data?.domains as Facet[] | undefined)?.map((f) => (
+              {domainFacets.items.map((f) => (
                 <option key={f.value} value={f.value}>
                   {f.value}（{f.count}）
                 </option>
               ))}
+              {(domainFacets.unknownCount > 0 || filters.domain === UNKNOWN_DOMAIN) && (
+                <option value={UNKNOWN_DOMAIN}>
+                  {UNKNOWN_DOMAIN_LABEL}（{domainFacets.unknownCount}）
+                </option>
+              )}
             </select>
             <select
               className="input !py-1 text-[11px]"
@@ -404,29 +453,63 @@ export default function Latest() {
               <kbd className="kbd">S</kbd> 收藏
             </span>
           </div>
+
+          {inUnknownDomain && (
+            <div className="rounded bg-slate-100/80 px-2 py-1 text-[10px] leading-relaxed text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+              未分类＝主域为空或历史遗留的机构站点域名（如 www.gov.uk、carbonbrief.org）。已在展示层兜底归类，未改动原始数据；为免全库扫描，此处取最近 5 页（≤1000 条）内命中。
+            </div>
+          )}
+
+          <MaterialViewBar
+            total={baseItems.length}
+            hiddenCount={materials.hiddenCount}
+            counts={materials.counts}
+            showAll={showAllMaterials}
+            onChange={setShowAllMaterials}
+          />
         </div>
       }
       renderMasterList={({ selectedKey }) => (
         <>
-          {list.isLoading && <LoadingSkeleton variant="list" rows={7} className="p-3" />}
-          {list.error && <ErrorBanner error={list.error} onRetry={() => list.refetch()} className="m-3" />}
-          {!list.isLoading && !list.error && items.length === 0 && (
+          {listLoading && <LoadingSkeleton variant="list" rows={7} className="p-3" />}
+          {listError && (
+            <ErrorBanner
+              error={listError}
+              onRetry={() => (inUnknownDomain ? unknownList.refetch() : list.refetch())}
+              className="m-3"
+            />
+          )}
+          {!listLoading && !listError && items.length === 0 && (
             <div className="p-4">
-              <EmptyState
-                compact
-                kind="filtered"
-                title={q ? "没有匹配该关键词的信息" : "当前筛选条件下暂无条目"}
-                description={
-                  q
-                    ? "中文支持 2 字以上子串与双字检索，可尝试更短的词根或重置过滤条件。"
-                    : "历史补采与尚待分析条目需在上方分段栏切换至对应视图查看。"
-                }
-                action={
-                  <button type="button" className="btn" onClick={resetAll}>
-                    重置全部筛选
-                  </button>
-                }
-              />
+              {!showAllMaterials && baseItems.length > 0 ? (
+                <EmptyState
+                  compact
+                  kind="filtered"
+                  title="当前筛选下没有被判为可读的一手材料"
+                  description={`已隐藏 ${materials.hiddenCount} 条预定未来 / 无正文 / 纯索引条目。材料仍在库中，可一键恢复查看。`}
+                  action={
+                    <button type="button" className="btn" onClick={() => setShowAllMaterials(true)}>
+                      显示全部材料
+                    </button>
+                  }
+                />
+              ) : (
+                <EmptyState
+                  compact
+                  kind="filtered"
+                  title={q ? "没有匹配该关键词的信息" : "当前筛选条件下暂无条目"}
+                  description={
+                    q
+                      ? "中文支持 2 字以上子串与双字检索，可尝试更短的词根或重置过滤条件。"
+                      : "历史补采与尚待分析条目需在上方分段栏切换至对应视图查看。"
+                  }
+                  action={
+                    <button type="button" className="btn" onClick={resetAll}>
+                      重置全部筛选
+                    </button>
+                  }
+                />
+              )}
             </div>
           )}
           {items.length > 0 && (
@@ -441,7 +524,7 @@ export default function Latest() {
         </>
       )}
       masterFooter={
-        list.data && list.data.pages > 1 ? (
+        !inUnknownDomain && list.data && list.data.pages > 1 ? (
           <div className="flex items-center justify-between text-xs text-slate-500">
             <button
               type="button"

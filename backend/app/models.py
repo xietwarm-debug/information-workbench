@@ -204,6 +204,11 @@ class Article(Base):
     source_tier: Mapped[str | None] = mapped_column(String(4), index=True)
     primary_domain: Mapped[str | None] = mapped_column(String(60), index=True)
     secondary_domains: Mapped[str | None] = mapped_column(String(300))
+    # v0.6.2（UI-01）：站点主机与研究领域**分列**。primary_domain 只放受控研究领域
+    # （`app.registry.domain_taxonomy.LEGAL_DOMAINS`），主机（registrable domain）放这里。
+    # 列由 alembic `0014_v062_fulltext` / `fulltext_backfill.ensure_schema()` 建；
+    # 这里补映射只是为了 ORM 能读写它（不再用裸 SQL 绕）。
+    source_host: Mapped[str | None] = mapped_column(String(160), index=True)
     source_metadata: Mapped[dict | None] = mapped_column(JSON)
     # ---- v0.4：发现溯源（主动搜索导入的文章必须能追溯来源与原因）
     discovery_method: Mapped[str | None] = mapped_column(String(24), default="SUBSCRIPTION")

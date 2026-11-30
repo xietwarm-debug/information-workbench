@@ -1,0 +1,30 @@
+{
+  "schema_version": "v0.6.2/round2",
+  "contract_source": "round2_09_IMPLEMENTATION_HANDOFF.md §2",
+  "canonical_values": [
+    "A_CITATION_CHAIN",
+    "B_SUPPLY_CHAIN",
+    "C_INSTITUTIONAL_NETWORK",
+    "D_EVENT_BACKTRACK",
+    "E_MULTILINGUAL",
+    "F_INTERFACE_DISCOVERY",
+    "G_REVERSE_VERIFICATION"
+  ],
+  "aliases": {
+    "B_VALUE_CHAIN": "B_SUPPLY_CHAIN",
+    "C_INSTITUTION_NETWORK": "C_INSTITUTIONAL_NETWORK",
+    "D_EVENT_BACKTRACE": "D_EVENT_BACKTRACK"
+  },
+  "rationale": {
+    "B_VALUE_CHAIN": "命名不一致：上游按'价值链(value chain)'自造 B 类名，契约同一条链路的正式名为 SUPPLY_CHAIN；语义等价，保留原值于 discovery_method_raw。",
+    "C_INSTITUTION_NETWORK": "形态不一致：上游写 NETWORK（网络），契约写 INSTITUTIONAL_NETWORK（机构网络），词序被截断；指向同一发现路径。",
+    "D_EVENT_BACKTRACE": "拼写不一致：上游 BACKTRACE（回溯）少一个 T，契约 BACKTRACK；不改变语义。"
+  },
+  "unknown_policy": "raise DiscoveryMethodError（不静默丢弃、不默认兜底）",
+  "observed_counts": {
+    "B_VALUE_CHAIN": 30,
+    "C_INSTITUTION_NETWORK": 20,
+    "D_EVENT_BACKTRACE": 2
+  },
+  "total_mapped": 52
+}

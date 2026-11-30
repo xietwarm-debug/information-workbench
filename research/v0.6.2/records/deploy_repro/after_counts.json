@@ -1,0 +1,59 @@
+{
+  "note": "DEP-01 计数证据（只读 SQL 复算）",
+  "dbs": [
+    {
+      "db": "data\\runtime\\v062_deploy_empty.db",
+      "tables": 79,
+      "registry_sources": 390,
+      "organizations": 301,
+      "source_groups": 343,
+      "source_group_members": 390,
+      "registry_channels": 390,
+      "publisher": 1170,
+      "channel": 2830,
+      "endpoint": 2983,
+      "articles": 0,
+      "subscriptions": 55,
+      "import_batches": 1,
+      "source_health": 390,
+      "alembic_version": "0015_v062_data_migration_log",
+      "quick_check": "ok"
+    },
+    {
+      "db": "data\\runtime\\v062_deploy.db",
+      "tables": 79,
+      "registry_sources": 390,
+      "organizations": 301,
+      "source_groups": 343,
+      "source_group_members": 390,
+      "registry_channels": 390,
+      "publisher": 1176,
+      "channel": 2840,
+      "endpoint": 2993,
+      "articles": 2758,
+      "subscriptions": 75,
+      "import_batches": 9,
+      "source_health": 390,
+      "alembic_version": "0015_v062_data_migration_log",
+      "quick_check": "ok"
+    },
+    {
+      "db": "data\\runtime\\workbench.db",
+      "tables": 75,
+      "registry_sources": 390,
+      "organizations": 301,
+      "source_groups": 343,
+      "source_group_members": 390,
+      "registry_channels": 390,
+      "publisher": 1176,
+      "channel": 2840,
+      "endpoint": 2993,
+      "articles": 2758,
+      "subscriptions": 75,
+      "import_batches": 8,
+      "source_health": 390,
+      "alembic_version": "0013_v06_drift_events",
+      "quick_check": "ok"
+    }
+  ]
+}

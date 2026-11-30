@@ -1,0 +1,68 @@
+{
+  "defect_id": "SIG-04",
+  "phase": "C",
+  "original_severity": "P2",
+  "title": "首450字符提到同一论文即合并两个独立评议材料",
+  "audit_locator": {
+    "file": "backend/app/events/source_identity.py",
+    "line": 163
+  },
+  "original_evidence": {
+    "trigger": "distinct_reports_citing_same_doi：两条不同 URL 的评议（一篇复现、一篇反驳）开头都引用 10.1234/example",
+    "reproduction_steps": [
+      "python research/v0.6.2/scripts/identity_repro.py（SIG-04 段）",
+      "用基线 e7a4ead 的 compute_identity 与当前实现分别跑同一对评议材料"
+    ],
+    "actual_result": "基线两条都返回 DOI:10.1234/example（1 个材料）；正文前 450 字符无所有权校验即当自身 DOI",
+    "expected_result": "独立评议各自保留材料身份，并与被引用论文建立关系边",
+    "raw_evidence": [
+      "research/v0.6.2/records/identity_repro/before.json",
+      "research/v0.6.2/records/identity_repro/after.json"
+    ],
+    "impact_scope": "首450字符提到同一论文即合并两个独立评议材料",
+    "uncertainties": "合成语料，不量化线上误合并率；'带标签的文头 DOI'仍算自身标识（这是为了保住'同论文多索引=1材料'的正例），残留误判风险见 remaining_risks"
+  },
+  "audit_claimed_root_cause": "正文前450字符无来源所有权验证即当自身DOI",
+  "audit_recommended_fix": "只接受结构化自身DOI或明确文头元数据；正文引用建立关系边",
+  "acceptance_criteria": "独立评议引用同DOI仍有2材料；同论文索引仍1材料",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "research/v0.6.2/records/identity_repro/before.json（SIG-04.two_independent_reviews_same_doi.material_count = 1，verdict FAIL）",
+    "research/v0.6.2/records/identity_repro/after.json（同项 material_count = 2 PASS；same_paper_two_indexes = 1 PASS；cites 关系边 1 条）"
+  ],
+  "root_cause": "compute_identity() 把'header_text（url+canonical+title）→ 结构化 meta → 正文前 450 字符 DOI'三级回退里的第三级当成自身标识：任何出现在文头区域（含摘要里'本文评论 10.x'）的 DOI 都会成为材料键，于是两篇引用同一论文的独立评议被合并；且引用信息完全没有落成关系，也就无法区分'这是同一份材料'和'这份材料引用了那份材料'。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "backend/app/identity_service/resolver.py（新增 classify_reference()：own（结构化元数据 / canonical URL / URL / 带标签文头元数据）vs cites（正文引用）；新增 resolve_material() 返回 material_key + own/cited identifiers + relations；原 compute_identity 的指纹/电头逻辑整体迁入，行为对既有语料保持不变）",
+    "backend/app/events/source_identity.py（compute_identity 委托 resolve_material；新增 resolve_article_material()/persist_material_relations()/cited_materials()/citing_articles()/classify_reference 别名；assign_identity 顺带写 cites 关系边；LINK_CITES='cites'）"
+  ],
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "**不需要 alembic revision**：关系边复用既有 material_links 表（link_kind 从 exact/reprint/near_dup 扩出 'cites'，列类型 VARCHAR(16) 无需变更，也没有 CHECK 约束拦它）。历史文章的 material_links 关系边可在需要时用 app.events.source_identity.assign_identity(article_id) 重算补齐（幂等：已有 source_identity 也会补边）；不改写既有 articles.source_identity 值。"
+  },
+  "regression_tests": [
+    "backend/tests/test_v062_identity.py::test_two_independent_reviews_citing_same_doi_are_two_materials",
+    "backend/tests/test_v062_identity.py::test_same_paper_indexed_twice_is_one_material",
+    "backend/tests/test_v062_identity.py::test_header_metadata_doi_still_counts_as_own_identifier",
+    "backend/tests/test_v062_identity.py::test_citation_becomes_relation_edge_not_identity",
+    "backend/tests/test_v062_identity.py::test_classify_reference_distinguishes_own_from_citation",
+    "backend/tests/test_research_v040.py::test_source_identity_groups_duplicates（既有回归：DOI/arXiv 合并语义保持不变）",
+    "backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts（既有回归：同 DOI 镜像仍合并且计数 (2,1,1)）"
+  ],
+  "test_results": {
+    "backend_test_v062_identity": "30 passed（其中 SIG-04 相关 5 项）",
+    "before_after": {
+      "two_independent_reviews_same_doi": "1 材料 → 2 材料",
+      "same_paper_two_indexes": "1 材料 → 1 材料（正例保持）",
+      "cites_relation_edges": "0 → 1（可查：cited_materials()/citing_articles()）"
+    },
+    "backend_full_suite": "545 passed / 5 failed / 1 skipped（同上）"
+  },
+  "commit_sha": null,
+  "rollback_method": "git revert 本次提交即可（纯代码）。cites 边是可选的补充数据：如需清理，DELETE FROM material_links WHERE link_kind='cites'（不影响材料身份与四维计数中的 material 组）。",
+  "remaining_risks": "① 判据是'带标签的文头元数据'（`DOI:` / `doi.org/…` / `arXiv:` 出现在前 450 字符），因此'本文评论 DOI: 10.x'这种把标签写进摘要的极端写法仍会被当作自身标识——语料里没有出现，但属已知残余；② 正文引用只建边不做语义判断（不区分支持/反驳），评议关系仍需人工或 AI 复核；③ 只对 URL/结构化元数据做 own 判定，纯附件 PDF（无 URL 无 meta）仍走 TITLE/REPRINT 指纹。",
+  "resolution_status": "FIXED",
+  "verified_by": null,
+  "verified_at": null
+}

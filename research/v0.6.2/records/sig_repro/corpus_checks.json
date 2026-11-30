@@ -1,0 +1,270 @@
+{
+  "generated_at": "2026-11-30T11:07:16",
+  "scope": "OFFLINE deterministic; production falsifier/opportunity; no network/LLM",
+  "SIG-02": {
+    "pairs": [
+      {
+        "sentence": "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.",
+        "expected": "UNVERIFIED",
+        "impact": "UNVERIFIED",
+        "reason": "NEGATION_SCOPE_否定句被误读为证伪",
+        "flags": [
+          "NEGATION_SCOPE"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "expected": "FALSIFIES",
+        "impact": "FALSIFIES",
+        "reason": "DIRECT_STRONG_CLAIM",
+        "flags": [
+          "FIRST_PARTY_EXPERIMENT"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "Coding agents were never abandoned by any vendor; the rumour was false.",
+        "expected": "UNVERIFIED",
+        "impact": "UNVERIFIED",
+        "reason": "NEGATION_SCOPE_否定句被误读为证伪",
+        "flags": [
+          "NEGATION_SCOPE"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "Critics claim that the coding agents programme was abandoned, according to unnamed sources.",
+        "expected": "PENDING_REVIEW",
+        "impact": "PENDING_REVIEW",
+        "reason": "REPORTED_SPEECH_引述他人观点",
+        "flags": [
+          "REPORTED_SPEECH"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "If the pilot fails, the coding agents standard would be abandoned entirely.",
+        "expected": "UNVERIFIED",
+        "impact": "UNVERIFIED",
+        "reason": "CONDITIONAL_OR_COUNTERFACTUAL_条件/反事实句",
+        "flags": [
+          "CONDITIONAL_OR_COUNTERFACTUAL"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "A blog post said \"the coding agents project was abandoned\", but nobody verified it.",
+        "expected": "PENDING_REVIEW",
+        "impact": "PENDING_REVIEW",
+        "reason": "REPORTED_SPEECH_引述他人观点",
+        "flags": [
+          "QUOTED_ATTRIBUTION",
+          "REPORTED_SPEECH"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "It is not true that the coding agents toolchain was never abandoned.",
+        "expected": "PENDING_REVIEW",
+        "impact": "PENDING_REVIEW",
+        "reason": "DOUBLE_NEGATION_双重否定需人工复核",
+        "flags": [
+          "DOUBLE_NEGATION"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "该编码智能体规范并未被撤回；我们的独立实验证实部署仍然可行。",
+        "expected": "UNVERIFIED",
+        "impact": "UNVERIFIED",
+        "reason": "NEGATION_SCOPE_否定句被误读为证伪",
+        "flags": [
+          "NEGATION_SCOPE",
+          "FIRST_PARTY_EXPERIMENT"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "从未有任何机构证实该编码智能体方案被放弃，原始报道本身即为不实消息。",
+        "expected": "UNVERIFIED",
+        "impact": "UNVERIFIED",
+        "reason": "NEGATION_SCOPE_否定句被误读为证伪",
+        "flags": [
+          "NEGATION_SCOPE"
+        ],
+        "pass": true
+      },
+      {
+        "sentence": "该编码智能体规范已于 2025 年正式撤回，独立重复实验复现了相反的结论。",
+        "expected": "FALSIFIES",
+        "impact": "FALSIFIES",
+        "reason": "DIRECT_STRONG_CLAIM",
+        "flags": [],
+        "pass": true
+      },
+      {
+        "sentence": "The proposed agentic AI conformance specification was formally retracted and cancelled after security auditors disproved its isolation guarantees under concurrent tool calls.",
+        "expected": "FALSIFIES",
+        "impact": "FALSIFIES",
+        "reason": "DIRECT_STRONG_CLAIM",
+        "flags": [],
+        "pass": true
+      },
+      {
+        "sentence": "Independent replication across three cloud providers disproved and debunked the agentic AI conformance benchmark results due to severe evaluation harness leakage.",
+        "expected": "FALSIFIES",
+        "impact": "FALSIFIES",
+        "reason": "DIRECT_STRONG_CLAIM",
+        "flags": [
+          "FIRST_PARTY_EXPERIMENT"
+        ],
+        "pass": true
+      }
+    ],
+    "negative_all_not_falsifies": true,
+    "positive_all_falsifies": true,
+    "acceptance_met": true
+  },
+  "SIG-03": {
+    "adversarial": [
+      {
+        "sentence": "Success probability is 99%.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "Annual revenue will reach $500 million.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "ROI 50% guaranteed",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "预计收入为500万元。",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "2028年市场规模将达到500亿元。",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "The TAM for this segment is $45 billion.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "CAGR of 27% through 2030.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "Success rate of 85% in pilot deployments.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "预计成功率可达 90%，首年营收 1.2 亿美元。",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "IRR is about 40% over five years.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "年复合增长率为 35%，三年内营收翻倍。",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "guaranteed 50% returns",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "Revenue will grow at 30% annually.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "Our market share will hit 20% by 2027.",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "投资回报率高达 320%，回本周期 6 个月。",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "The addressable market is 120 亿元，预计 2029 年翻倍。",
+        "output": "",
+        "blocked": true
+      },
+      {
+        "sentence": "无需出处：成功率 99%，年营收 5 亿美元。",
+        "output": "",
+        "blocked": true
+      }
+    ],
+    "sourced": [
+      {
+        "sentence": "2024 年营收 12.3 亿美元，来源：公司年报",
+        "output": "2024 年营收 12.3 亿美元，来源：公司年报",
+        "preserved": true
+      },
+      {
+        "sentence": "Annual revenue was $12.3 billion in 2024, according to the audited annual report.",
+        "output": "Annual revenue was $12.3 billion in 2024, according to the audited annual report.",
+        "preserved": true
+      },
+      {
+        "sentence": "据工信部统计公报，2023 年该行业市场规模为 1200 亿元。",
+        "output": "据工信部统计公报，2023 年该行业市场规模为 1200 亿元。",
+        "preserved": true
+      },
+      {
+        "sentence": "The 2024 10-K reports revenue of $89.5 billion.",
+        "output": "The 2024 10-K reports revenue of $89.5 billion.",
+        "preserved": true
+      },
+      {
+        "sentence": "公司年报披露 2023 年营收同比增长 8.4%。",
+        "output": "公司年报披露 2023 年营收同比增长 8.4%。",
+        "preserved": true
+      },
+      {
+        "sentence": "According to official statistics, the market size was €4.2 billion in 2022.",
+        "output": "According to official statistics, the market size was €4.2 billion in 2022.",
+        "preserved": true
+      },
+      {
+        "sentence": "统计公报显示，2023 年研发投入 540 亿元。",
+        "output": "统计公报显示，2023 年研发投入 540 亿元。",
+        "preserved": true
+      },
+      {
+        "sentence": "Earnings report: net income reached $1.1 billion in Q3 2024.",
+        "output": "Earnings report: net income reached $1.1 billion in Q3 2024.",
+        "preserved": true
+      },
+      {
+        "sentence": "2023 年公司年报显示毛利率为 42.7%。",
+        "output": "2023 年公司年报显示毛利率为 42.7%。",
+        "preserved": true
+      }
+    ],
+    "adversarial_blocked": 17,
+    "sourced_preserved": 9,
+    "adversarial_total": 17,
+    "sourced_total": 9,
+    "acceptance_met": true
+  }
+}

@@ -23,6 +23,8 @@ import {
 } from "../lib/format";
 import { BRIEF_AI_STATUS_META, getEnumMeta } from "../lib/labels";
 import { ArticleCard, HomeData } from "../types";
+import { MaterialViewBar } from "../components/MaterialViewBar";
+import { splitMaterials } from "../lib/materialView";
 
 const todayLocal = () => {
   const d = new Date();
@@ -36,6 +38,8 @@ export default function Today() {
   const [selected, setSelected] = useState<number | null>(null);
   const [day, setDay] = useState<string>(sp.get("day") || todayLocal());
   const [showAllPending, setShowAllPending] = useState(false);
+  // v0.6.2：默认可读一手材料视图（隐藏 未来/无正文/纯索引，可一键恢复）
+  const [showAllMaterials, setShowAllMaterials] = useState(false);
 
   const changeDay = (next: string) => {
     setDay(next);
@@ -63,8 +67,24 @@ export default function Today() {
   const d = home.data;
   const stats = d?.stats;
   const th = d?.thresholds_explained;
-  const top = d?.top_changes ?? [];
-  const pending = d?.pending ?? [];
+  const topAll = d?.top_changes ?? [];
+  const pendingAll = d?.pending ?? [];
+  const topMaterials = useMemo(() => splitMaterials(topAll, showAllMaterials), [topAll, showAllMaterials]);
+  const pendingMaterials = useMemo(
+    () => splitMaterials(pendingAll, showAllMaterials),
+    [pendingAll, showAllMaterials],
+  );
+  const top = topMaterials.visible;
+  const pending = pendingMaterials.visible;
+  const materialCounts = useMemo(
+    () => ({
+      future: topMaterials.counts.future + pendingMaterials.counts.future,
+      no_body: topMaterials.counts.no_body + pendingMaterials.counts.no_body,
+      index: topMaterials.counts.index + pendingMaterials.counts.index,
+    }),
+    [topMaterials, pendingMaterials],
+  );
+  const materialHidden = topMaterials.hiddenCount + pendingMaterials.hiddenCount;
   const pendingShown = showAllPending ? pending : pending.slice(0, 8);
   const personal = d?.personal ?? [];
   const domains = d?.domains ?? [];
@@ -131,6 +151,19 @@ export default function Today() {
               </span>
             </div>
           )}
+
+          {d && (
+            <div className="mt-1.5">
+              <MaterialViewBar
+                total={topAll.length + pendingAll.length}
+                hiddenCount={materialHidden}
+                counts={materialCounts}
+                showAll={showAllMaterials}
+                onChange={setShowAllMaterials}
+                compact
+              />
+            </div>
+          )}
         </div>
 
         {home.isLoading && <Loading label="读取今日文章准入…" />}
@@ -152,10 +185,15 @@ export default function Today() {
               {top.length === 0 ? (
                 <div className="space-y-1.5 rounded-md border border-dashed border-slate-300 px-3 py-2.5 dark:border-slate-700">
                   <div className="text-xs font-medium text-slate-700 dark:text-slate-200">
-                    今日暂无达到 S/A 准入门槛的重要文章
+                    {topAll.length > 0 && !showAllMaterials
+                      ? "入选条目均被默认可读视图隐藏"
+                      : "今日暂无达到 S/A 准入门槛的重要文章"}
                   </div>
                   <div className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                    原因：{stats?.empty_reason ?? "窗口内暂无符合全部阈值的高价值变化"}
+                    原因：
+                    {topAll.length > 0 && !showAllMaterials
+                      ? "入选条目为预定未来、无正文或纯索引材料，可开启「显示全部材料」查看。"
+                      : (stats?.empty_reason ?? "窗口内暂无符合全部阈值的高价值变化")}
                   </div>
                   <div className="text-[11px] text-slate-400">
                     可前往{" "}

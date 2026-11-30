@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/moveit/moveit2/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/moveit/moveit2/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/moveit/moveit2/releases.atom"/>
+  <title>Release notes from moveit2</title>
+  <updated>2026-11-18T19:46:49Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.15.3</id>
+    <updated>2026-11-18T19:46:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.15.3"/>
+    <title>2.15.3</title>
+    <content type="html">&lt;p&gt;2.15.3&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.15.2</id>
+    <updated>2026-09-16T16:54:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.15.2"/>
+    <title>2.15.2</title>
+    <content type="html">&lt;p&gt;2.15.2&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.5.10</id>
+    <updated>2026-09-01T17:40:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.5.10"/>
+    <title>2.5.10</title>
+    <content type="html">&lt;p&gt;2.5.10&lt;/p&gt;</content>
+    <author>
+      <name>rhaschke</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5376030?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.15.1</id>
+    <updated>2026-08-29T19:57:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.15.1"/>
+    <title>2.15.1</title>
+    <content type="html">&lt;p&gt;2.15.1&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.15.0</id>
+    <updated>2026-08-12T06:14:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.15.0"/>
+    <title>2.15.0</title>
+    <content type="html">&lt;p&gt;2.15.0&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/kilted-2.14.3</id>
+    <updated>2026-01-13T12:24:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/kilted-2.14.3"/>
+    <title>kilted-2.14.3</title>
+    <content type="html">&lt;p&gt;kilted-2.14.3&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.14.2</id>
+    <updated>2026-01-05T05:49:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.14.2"/>
+    <title>2.14.2</title>
+    <content type="html">&lt;p&gt;2.14.2&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.12.4</id>
+    <updated>2025-12-05T20:37:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.12.4"/>
+    <title>2.12.4</title>
+    <content type="html">&lt;p&gt;2.12.4&lt;/p&gt;</content>
+    <author>
+      <name>rhaschke</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5376030?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.14.1</id>
+    <updated>2025-09-09T12:20:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.14.1"/>
+    <title>2.14.1</title>
+    <content type="html">&lt;p&gt;2.14.1&lt;/p&gt;</content>
+    <author>
+      <name>v4hn</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/680358?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/170893393/2.14.0</id>
+    <updated>2025-06-14T06:18:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/moveit/moveit2/releases/tag/2.14.0"/>
+    <title>2.14.0</title>
+    <content type="html">&lt;p&gt;2.14.0&lt;/p&gt;</content>
+    <author>
+      <name>nbbrooks</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5314817?s=60&amp;v=4"/>
+  </entry>
+</feed>

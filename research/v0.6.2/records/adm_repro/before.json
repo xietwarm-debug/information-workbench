@@ -1,0 +1,125 @@
+{
+  "label": "before",
+  "at": "2026-11-30T03:18:52.032937Z",
+  "baseline": "e7a4ead",
+  "db": "E:\\Work\\search\\iw-v062\\data\\runtime\\v062_adm.db",
+  "backend": "E:\\Work\\search\\_adm_baseline_backend",
+  "admission": {
+    "steps": [
+      {
+        "request": {
+          "status": "probed"
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [
+          "status"
+        ],
+        "status": "probed",
+        "enabled": false
+      },
+      {
+        "request": {
+          "status": "verified"
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [
+          "status"
+        ],
+        "status": "verified",
+        "enabled": false
+      },
+      {
+        "request": {
+          "status": "active",
+          "enabled": true
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [
+          "enabled",
+          "status"
+        ],
+        "status": "active",
+        "enabled": true
+      },
+      {
+        "request": {
+          "enabled": true
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [],
+        "status": "active",
+        "enabled": true
+      },
+      {
+        "request": {
+          "status": "active"
+        },
+        "http_status": 200,
+        "kind": "dict",
+        "changed": [],
+        "status": "active",
+        "enabled": true
+      }
+    ],
+    "final_state": {
+      "status": "active",
+      "enabled": true,
+      "quality_score": 0.0
+    },
+    "probe_rows": 0,
+    "in_due_candidates": true,
+    "only_enabled_on_candidate": {
+      "http_status": 200,
+      "kind": "dict",
+      "changed": [
+        "enabled"
+      ],
+      "status": "candidate",
+      "enabled": true
+    },
+    "admitted_via_patch": true
+  },
+  "paused_execution": {
+    "claimed_in_queue": true,
+    "pause_result": {
+      "http_status": 200,
+      "kind": "dict",
+      "changed": [
+        "enabled"
+      ],
+      "status": "verified",
+      "enabled": false
+    },
+    "adapter_collect_calls": 1,
+    "external_http_requests": 1,
+    "adapter_reported_attempts": 1,
+    "outcome": {
+      "ok": true,
+      "error_type": null,
+      "reason_code": null,
+      "cancelled": null,
+      "claim_state": null,
+      "released": null,
+      "budget_used": null,
+      "budget_left": null,
+      "budget_denied": null,
+      "http_attempts": null,
+      "skipped": null
+    },
+    "db_after": {
+      "enabled": false,
+      "claimed_at": "2026-11-30 03:18:52.082114"
+    },
+    "client_stats": {
+      "requests": 1,
+      "bytes": 234,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0
+    }
+  }
+}

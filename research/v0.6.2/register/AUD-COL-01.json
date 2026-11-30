@@ -1,0 +1,47 @@
+{
+  "defect_id": "AUD-COL-01",
+  "phase": "D",
+  "severity": "P1",
+  "title": "RSS/Atom 正文被适配器主动丢弃（能力指标却报告“有正文”）",
+  "status": "FIXED",
+  "audit_baseline": "e7a4ead / v0.6.1 独立审计 03_COLLECTION_QUALITY_AUDIT.md + evidence/collection_probe.json#feed_content_loss；adapters/feed.py:228（CollectItem 硬编码空正文）",
+  "root_cause": "FeedItem 只存 summary_len / content_len 两个长度；FeedAdapter 构造 CollectedItem 时把 summary 与 content_html 写死成空串，而 AdapterResult.text_chars 仍用 HTML 长度报告“有正文”，于是“能力指标说 2441 字、落库材料 0 字”可以长期共存。",
+  "audit_case": {
+    "input": "同一 RSS 夹具：20 字摘要（<description>）+ >200 字正文（<content:encoded>，含尾部句子 'Independent replication is required…'）",
+    "before": {"output_summary": "", "output_summary_chars": 0, "output_content_html": "", "output_content_html_chars": 0, "reported_text_chars": 861, "raw.summary_len": 21, "raw.content_len": 861},
+    "after": {"forwarded_summary_chars": 26, "forwarded_content_html_chars": 861, "reported_text_chars": 803, "article_clean_content_chars": 803, "contains_tail_sentence": true, "grade": "FULLTEXT", "detail_requests": 0}
+  },
+  "fix": {
+    "files": ["backend/app/registry/adapters/feed.py"],
+    "design": [
+      "FeedItem 增加 summary_html / summary_text / content_html / content_text 四个**实际文本**字段；summary_len、content_len 降级为派生属性（len(text)），长度不再可能与正文脱钩",
+      "body_html / body_text 取 content:encoded 与 RSS 2.0 description 的较长者（description 常常就是全文），has_fulltext 用转发线 FORWARD_MIN_BODY_CHARS=200（与 processing/extract.py::MIN_BODY_CHARS 同源；MIN_USABLE_TEXT=300 保留为 architecture §4.1 的能力判定阈值）",
+      "FeedAdapter 透传 summary + content_html；已有完整原文时不再抓详情页（下游 _prepare_body 直接判 FULLTEXT 返回）",
+      "AdapterResult.text_chars 改为 max(len(body_text))，与最终材料的 clean_content 同源",
+      "content_field_coverage / item_quality 增加 with_body_text / with_fulltext_gt_200 / forwarded_summary / forwarded_content_html，raw 同时保留旧键名 summary_len/content_len 供审计脚本读取"
+    ]
+  },
+  "acceptance": [
+    {"criterion": "同一 feed 夹具从 collect 到 articles，clean_content 非空且包含正文尾部句子", "result": "PASS（803 字，contains_tail_sentence=true）"},
+    {"criterion": "已有完整原文时零详情请求", "result": "PASS（detail_calls=0，even with max_detail_fetches=5）"},
+    {"criterion": "能力指标与最终材料一致", "result": "PASS（reported_text_chars=803 == len(clean_content)=803；修复前 861 vs 0）"},
+    {"criterion": "短摘要不得冒充正文", "result": "PASS（18 字摘要 → content_html 为空，content_grade_hint=SUMMARY）"}
+  ],
+  "evidence": {
+    "before": "research/v0.6.2/records/col_repro/before.json#col01_feed_content_loss",
+    "after": "research/v0.6.2/records/col_repro/after.json#col01_feed_fulltext_passthrough",
+    "repro_script": ["research/v0.6.2/experiments/col_repro_before.py", "research/v0.6.2/experiments/col_repro_after.py"]
+  },
+  "tests": [
+    "backend/tests/test_v062_collection.py::test_col01_feed_adapter_forwards_actual_text",
+    "backend/tests/test_v062_collection.py::test_col01_description_only_feed_is_still_body",
+    "backend/tests/test_v062_collection.py::test_col01_short_summary_is_not_promoted_to_body",
+    "backend/tests/test_v062_collection.py::test_col01_feed_fulltext_costs_zero_detail_requests"
+  ],
+  "impact_surface": "仅 adapters/feed.py；fetch.py、identity*、api/**、scheduler/registry_runner.py、signals/** 未改动。FeedItem 的公开字段语义扩展为“更严的正文判定（≥200 字实际文本）”，因此同一 feed 现在可能比 v0.6.1 报出更少的 sample_parsed 正例，但落库正文同步变多——这是“指标与材料一致”的必然结果。",
+  "remaining_risks": [
+    "description 与 content:encoded 同时存在时会同时保留（renderer/面板需按 content_html 优先，storage 略有冗余）",
+    "对“正文放在非标准字段（如 media:description）的 feed”仍按无正文处理，未做站点特例",
+    "真实 feed 的正文完整率仍需长跑（D5 只覆盖 11 个 feed 的一次冻结快照）"
+  ]
+}

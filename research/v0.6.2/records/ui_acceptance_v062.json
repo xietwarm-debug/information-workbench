@@ -1,0 +1,801 @@
+{
+  "generated_at": "2026-11-30T03:10:03.175139+00:00",
+  "base": "http://127.0.0.1:8099",
+  "db": "data/runtime/v062_ui.db",
+  "build": "frontend/dist (vite build)",
+  "api_evidence": {
+    "domain_vocab_total": 17,
+    "domain_hostname_values": [
+      "carbonbrief.org",
+      "microsoft.com",
+      "ourworldindata.org",
+      "www.gov.uk"
+    ],
+    "controlled_domains": [
+      "信息技术与人工智能",
+      "生命科学与医疗健康",
+      "数学与基础科学",
+      "经济、金融与资本市场",
+      "政治、政策与法律",
+      "工程、制造与基础设施",
+      "商业、产业与企业动态",
+      "能源、资源与生态环境",
+      "国际关系与地缘政治",
+      "教育与社会发展",
+      "人文、历史与文化",
+      "人口与社会趋势"
+    ],
+    "unknown_bucket_count": 189,
+    "latest200_future": 30,
+    "latest200_not_ok_extraction": 146,
+    "workflow_target": {
+      "article_id": 235,
+      "clean_content_len": 870,
+      "value_tier": "A",
+      "domain": "能源、资源与生态环境"
+    },
+    "registry_sample": {
+      "article_id": 2572,
+      "registry_source_id": "src_smasq3bajhqrji35",
+      "url": "https://arxiv.org/abs/2611.34942v1"
+    }
+  },
+  "checks": [
+    {
+      "item": "UI-01",
+      "step": "api",
+      "assertion": "领域词表中存在历史主机名污染（需前端兜底）",
+      "expected": ">=1 hostname",
+      "actual": "4: ['carbonbrief.org', 'microsoft.com', 'ourworldindata.org', 'www.gov.uk']",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "api",
+      "assertion": "受控领域词表非空",
+      "expected": ">=5",
+      "actual": "12",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "api",
+      "assertion": "最新 200 条中存在需隐藏的条目（未来/无正文）",
+      "expected": ">0",
+      "actual": "future=30 nobody=146",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "api",
+      "assertion": "工作流目标：近期 S/A 且正文可读",
+      "expected": "clean_content>=600",
+      "actual": "#235 len=870 tier=A",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "api",
+      "assertion": "存在带 registry_source_id 的样本（用于出处跳转）",
+      "expected": "found",
+      "actual": {
+        "article_id": 2572,
+        "registry_source_id": "src_smasq3bajhqrji35",
+        "url": "https://arxiv.org/abs/2611.34942v1"
+      },
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "api",
+      "assertion": "存在非完整原文样本（仅摘要/正文缺失）",
+      "expected": "found",
+      "actual": {
+        "article_id": 2350,
+        "expected": "MISSING",
+        "extraction_status": "failed",
+        "clean_len": 0
+      },
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "light_1366_normal",
+      "assertion": "领域菜单不含主机名",
+      "expected": "0 hostname option",
+      "actual": "options=14 host=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "light_1366_normal",
+      "assertion": "领域菜单保留受控领域 + 未分类",
+      "expected": "未分类 + 受控领域均存在",
+      "actual": "unknown_opt=True",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1366_normal",
+      "assertion": "默认视图有可读条目",
+      "expected": ">0",
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1366_normal",
+      "assertion": "默认视图排除未来与正文缺失（仅摘要保留并标注）",
+      "expected": "ALL rows != MISSING & no FUTURE_DATE",
+      "actual": "states=['FULL', 'SUMMARY_ONLY']",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1366_normal",
+      "assertion": "存在隐藏计数与「显示全部材料」开关",
+      "expected": "toggle present",
+      "actual": "已隐藏 36 条（未来 30 · 无正文 12）",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "light_1366_normal",
+      "assertion": "列表条目显示正文三态标记",
+      "expected": "chip present",
+      "actual": "ok",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_normal",
+      "assertion": "无前端渲染泄漏 / 无未捕获异常",
+      "expected": "no leak, no pageerror",
+      "actual": "leaks=[] errs=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_normal",
+      "assertion": "无横向溢出（1366/1920 均不出现横向滚动）",
+      "expected": "scrollWidth<=innerWidth",
+      "actual": "sw=1366 iw=1366 over=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_loading",
+      "assertion": "加载态呈现骨架/加载提示",
+      "expected": "skeleton",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_empty",
+      "assertion": "空态给出明确说明与恢复动作",
+      "expected": "empty-state text",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_error",
+      "assertion": "失败态显示错误横幅（可重试，不白屏）",
+      "expected": "role=alert",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "light_1920_normal",
+      "assertion": "领域菜单不含主机名",
+      "expected": "0 hostname option",
+      "actual": "options=14 host=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "light_1920_normal",
+      "assertion": "领域菜单保留受控领域 + 未分类",
+      "expected": "未分类 + 受控领域均存在",
+      "actual": "unknown_opt=True",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1920_normal",
+      "assertion": "默认视图有可读条目",
+      "expected": ">0",
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1920_normal",
+      "assertion": "默认视图排除未来与正文缺失（仅摘要保留并标注）",
+      "expected": "ALL rows != MISSING & no FUTURE_DATE",
+      "actual": "states=['FULL', 'SUMMARY_ONLY']",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1920_normal",
+      "assertion": "存在隐藏计数与「显示全部材料」开关",
+      "expected": "toggle present",
+      "actual": "已隐藏 36 条（未来 30 · 无正文 12）",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "light_1920_normal",
+      "assertion": "列表条目显示正文三态标记",
+      "expected": "chip present",
+      "actual": "ok",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1920_normal",
+      "assertion": "无前端渲染泄漏 / 无未捕获异常",
+      "expected": "no leak, no pageerror",
+      "actual": "leaks=[] errs=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1920_normal",
+      "assertion": "无横向溢出（1366/1920 均不出现横向滚动）",
+      "expected": "scrollWidth<=innerWidth",
+      "actual": "sw=1920 iw=1920 over=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1920_loading",
+      "assertion": "加载态呈现骨架/加载提示",
+      "expected": "skeleton",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1920_empty",
+      "assertion": "空态给出明确说明与恢复动作",
+      "expected": "empty-state text",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1920_error",
+      "assertion": "失败态显示错误横幅（可重试，不白屏）",
+      "expected": "role=alert",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "dark_1366_normal",
+      "assertion": "领域菜单不含主机名",
+      "expected": "0 hostname option",
+      "actual": "options=14 host=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "dark_1366_normal",
+      "assertion": "领域菜单保留受控领域 + 未分类",
+      "expected": "未分类 + 受控领域均存在",
+      "actual": "unknown_opt=True",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "dark_1366_normal",
+      "assertion": "默认视图有可读条目",
+      "expected": ">0",
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "dark_1366_normal",
+      "assertion": "默认视图排除未来与正文缺失（仅摘要保留并标注）",
+      "expected": "ALL rows != MISSING & no FUTURE_DATE",
+      "actual": "states=['FULL', 'SUMMARY_ONLY']",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "dark_1366_normal",
+      "assertion": "存在隐藏计数与「显示全部材料」开关",
+      "expected": "toggle present",
+      "actual": "已隐藏 36 条（未来 30 · 无正文 12）",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "dark_1366_normal",
+      "assertion": "列表条目显示正文三态标记",
+      "expected": "chip present",
+      "actual": "ok",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1366_normal",
+      "assertion": "无前端渲染泄漏 / 无未捕获异常",
+      "expected": "no leak, no pageerror",
+      "actual": "leaks=[] errs=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1366_normal",
+      "assertion": "无横向溢出（1366/1920 均不出现横向滚动）",
+      "expected": "scrollWidth<=innerWidth",
+      "actual": "sw=1366 iw=1366 over=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1366_loading",
+      "assertion": "加载态呈现骨架/加载提示",
+      "expected": "skeleton",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1366_empty",
+      "assertion": "空态给出明确说明与恢复动作",
+      "expected": "empty-state text",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1366_error",
+      "assertion": "失败态显示错误横幅（可重试，不白屏）",
+      "expected": "role=alert",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "dark_1920_normal",
+      "assertion": "领域菜单不含主机名",
+      "expected": "0 hostname option",
+      "actual": "options=14 host=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "dark_1920_normal",
+      "assertion": "领域菜单保留受控领域 + 未分类",
+      "expected": "未分类 + 受控领域均存在",
+      "actual": "unknown_opt=True",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "dark_1920_normal",
+      "assertion": "默认视图有可读条目",
+      "expected": ">0",
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "dark_1920_normal",
+      "assertion": "默认视图排除未来与正文缺失（仅摘要保留并标注）",
+      "expected": "ALL rows != MISSING & no FUTURE_DATE",
+      "actual": "states=['FULL', 'SUMMARY_ONLY']",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "dark_1920_normal",
+      "assertion": "存在隐藏计数与「显示全部材料」开关",
+      "expected": "toggle present",
+      "actual": "已隐藏 36 条（未来 30 · 无正文 12）",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "dark_1920_normal",
+      "assertion": "列表条目显示正文三态标记",
+      "expected": "chip present",
+      "actual": "ok",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_normal",
+      "assertion": "无前端渲染泄漏 / 无未捕获异常",
+      "expected": "no leak, no pageerror",
+      "actual": "leaks=[] errs=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_normal",
+      "assertion": "无横向溢出（1366/1920 均不出现横向滚动）",
+      "expected": "scrollWidth<=innerWidth",
+      "actual": "sw=1920 iw=1920 over=[]",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_loading",
+      "assertion": "加载态呈现骨架/加载提示",
+      "expected": "skeleton",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_empty",
+      "assertion": "空态给出明确说明与恢复动作",
+      "expected": "empty-state text",
+      "actual": true,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_error",
+      "assertion": "失败态显示错误横幅（可重试，不白屏）",
+      "expected": "role=alert",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_task",
+      "assertion": "① 工作台找到近 7 天高价值材料",
+      "expected": ">=1",
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_task",
+      "assertion": "② 打开详情：正文三态标记为完整原文",
+      "expected": "FULL",
+      "actual": "FULL",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_task",
+      "assertion": "③ 核对出处：原始 URL 可见且可点",
+      "expected": "http(s) url",
+      "actual": "https://www.gov.uk/government/consultations/extending-rtfo-eligibility-to-new-de",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "light_1366_task",
+      "assertion": "③ 出处一步可达（登记来源链接或明确说明缺失）",
+      "expected": "registry-link | explicit-missing",
+      "actual": "missing-note",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_task",
+      "assertion": "④ 写研究笔记并保存",
+      "expected": "已保存",
+      "actual": "已保存至本地笔记库 · 渠道依据：英国政府部门在 gov.uk 发布的原始公告与统计",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_task",
+      "assertion": "⑤ 刷新页面后笔记仍在",
+      "expected": "UI验收笔记 light-1366 1796008232",
+      "actual": "UI验收笔记 light-1366 1796008232",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "light_1366_task",
+      "assertion": "⑤b 服务端笔记库核对一致",
+      "expected": "UI验收笔记 light-1366 1796008232",
+      "actual": "UI验收笔记 light-1366 1796008232",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_task",
+      "assertion": "① 工作台找到近 7 天高价值材料",
+      "expected": ">=1",
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_task",
+      "assertion": "② 打开详情：正文三态标记为完整原文",
+      "expected": "FULL",
+      "actual": "FULL",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_task",
+      "assertion": "③ 核对出处：原始 URL 可见且可点",
+      "expected": "http(s) url",
+      "actual": "https://www.gov.uk/government/consultations/extending-rtfo-eligibility-to-new-de",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "dark_1920_task",
+      "assertion": "③ 出处一步可达（登记来源链接或明确说明缺失）",
+      "expected": "registry-link | explicit-missing",
+      "actual": "missing-note",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_task",
+      "assertion": "④ 写研究笔记并保存",
+      "expected": "已保存",
+      "actual": "已保存至本地笔记库 · 渠道依据：英国政府部门在 gov.uk 发布的原始公告与统计",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_task",
+      "assertion": "⑤ 刷新页面后笔记仍在",
+      "expected": "UI验收笔记 dark-1920 1796008237",
+      "actual": "UI验收笔记 dark-1920 1796008237",
+      "passed": true
+    },
+    {
+      "item": "UI-04",
+      "step": "dark_1920_task",
+      "assertion": "⑤b 服务端笔记库核对一致",
+      "expected": "UI验收笔记 dark-1920 1796008237",
+      "actual": "UI验收笔记 dark-1920 1796008237",
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1366_toggle",
+      "assertion": "开启「显示全部材料」后条目数只增不减（数据不删除）",
+      "expected": ">=4",
+      "actual": 40,
+      "passed": true
+    },
+    {
+      "item": "UI-02",
+      "step": "light_1366_toggle",
+      "assertion": "全部材料里出现正文缺失条目（原本被隐藏）",
+      "expected": ">=1 MISSING",
+      "actual": "missing=12",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "light_1366_unknown",
+      "assertion": "选「未分类」可取到原先被主机名污染的文章",
+      "expected": ">=1 hostname row",
+      "actual": "rows=3 polluted=3 e.g. ['www.gov.uk', 'www.gov.uk', 'www.gov.uk']",
+      "passed": true
+    },
+    {
+      "item": "UI-01",
+      "step": "light_1366_controlled",
+      "assertion": "受控领域筛选只返回该领域文章",
+      "expected": "domain=信息技术与人工智能",
+      "actual": "rows=111 domains=['信息技术与人工智能']",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "light_1366_registry",
+      "assertion": "registry_source_id 可跳注册中心详情",
+      "expected": "/sources/registry/<id>",
+      "actual": "http://127.0.0.1:8099/sources/registry/src_smasq3bajhqrji35",
+      "passed": true
+    },
+    {
+      "item": "UI-03",
+      "step": "light_1366_summary_only",
+      "assertion": "仅摘要/缺失条目不出现「完整正文」标题",
+      "expected": "no 完整正文 heading",
+      "actual": "state=MISSING expect=MISSING notice=True",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "light_1366_normal.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "normal",
+      "note": "全球信息流 · 默认可读一手材料视图"
+    },
+    {
+      "file": "light_1366_loading.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "loading",
+      "note": "加载态"
+    },
+    {
+      "file": "light_1366_empty.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "empty",
+      "note": "空态（无匹配结果）"
+    },
+    {
+      "file": "light_1366_error.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "error",
+      "note": "失败态（列表接口中断）"
+    },
+    {
+      "file": "light_1920_normal.png",
+      "theme": "light",
+      "width": 1920,
+      "state": "normal",
+      "note": "全球信息流 · 默认可读一手材料视图"
+    },
+    {
+      "file": "light_1920_loading.png",
+      "theme": "light",
+      "width": 1920,
+      "state": "loading",
+      "note": "加载态"
+    },
+    {
+      "file": "light_1920_empty.png",
+      "theme": "light",
+      "width": 1920,
+      "state": "empty",
+      "note": "空态（无匹配结果）"
+    },
+    {
+      "file": "light_1920_error.png",
+      "theme": "light",
+      "width": 1920,
+      "state": "error",
+      "note": "失败态（列表接口中断）"
+    },
+    {
+      "file": "dark_1366_normal.png",
+      "theme": "dark",
+      "width": 1366,
+      "state": "normal",
+      "note": "全球信息流 · 默认可读一手材料视图"
+    },
+    {
+      "file": "dark_1366_loading.png",
+      "theme": "dark",
+      "width": 1366,
+      "state": "loading",
+      "note": "加载态"
+    },
+    {
+      "file": "dark_1366_empty.png",
+      "theme": "dark",
+      "width": 1366,
+      "state": "empty",
+      "note": "空态（无匹配结果）"
+    },
+    {
+      "file": "dark_1366_error.png",
+      "theme": "dark",
+      "width": 1366,
+      "state": "error",
+      "note": "失败态（列表接口中断）"
+    },
+    {
+      "file": "dark_1920_normal.png",
+      "theme": "dark",
+      "width": 1920,
+      "state": "normal",
+      "note": "全球信息流 · 默认可读一手材料视图"
+    },
+    {
+      "file": "dark_1920_loading.png",
+      "theme": "dark",
+      "width": 1920,
+      "state": "loading",
+      "note": "加载态"
+    },
+    {
+      "file": "dark_1920_empty.png",
+      "theme": "dark",
+      "width": 1920,
+      "state": "empty",
+      "note": "空态（无匹配结果）"
+    },
+    {
+      "file": "dark_1920_error.png",
+      "theme": "dark",
+      "width": 1920,
+      "state": "error",
+      "note": "失败态（列表接口中断）"
+    },
+    {
+      "file": "light_1366_note_saved.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "note_saved",
+      "note": "阅读并保存研究笔记（刷新前）"
+    },
+    {
+      "file": "light_1366_note_reloaded.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "note_reloaded",
+      "note": "刷新后笔记仍在（持久化）"
+    },
+    {
+      "file": "light_1366_detail.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "detail",
+      "note": "阅读器详情：正文三态 + 出处"
+    },
+    {
+      "file": "dark_1920_note_saved.png",
+      "theme": "dark",
+      "width": 1920,
+      "state": "note_saved",
+      "note": "阅读并保存研究笔记（刷新前）"
+    },
+    {
+      "file": "dark_1920_note_reloaded.png",
+      "theme": "dark",
+      "width": 1920,
+      "state": "note_reloaded",
+      "note": "刷新后笔记仍在（持久化）"
+    },
+    {
+      "file": "light_1366_show_all.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "show_all",
+      "note": "开启「显示全部材料」后全部材料回来"
+    },
+    {
+      "file": "light_1366_domain_unknown.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "domain_unknown",
+      "note": "「未分类」筛选：主机名兜底归类"
+    },
+    {
+      "file": "light_1366_domain_controlled.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "domain_controlled",
+      "note": "受控领域筛选命中"
+    },
+    {
+      "file": "light_1366_registry.png",
+      "theme": "light",
+      "width": 1366,
+      "state": "registry",
+      "note": "从出处跳转到注册中心详情"
+    }
+  ],
+  "finished_at": "2026-11-30T03:10:54.238296+00:00",
+  "duration_sec": 51.1,
+  "totals": {
+    "checks": 70,
+    "passed": 70,
+    "failed": 0
+  },
+  "screenshot_count": 25,
+  "all_passed": true,
+  "failures": []
+}

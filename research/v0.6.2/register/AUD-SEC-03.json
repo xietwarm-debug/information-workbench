@@ -1,0 +1,77 @@
+{
+  "defect_id": "AUD-SEC-03",
+  "title": "采集路径绕过 JS 全局禁用，且子请求无 SSRF 守卫",
+  "severity": "P1",
+  "owner": "fix-sec-a",
+  "reproduction_status": "REPRODUCED_THEN_FIXED",
+  "reproduction_evidence": {
+    "script": "research/v0.6.2/experiments/sec_repro.py",
+    "record": "research/v0.6.2/records/sec_repro/AUD-SEC-03.json",
+    "topology": "IW_REGISTRY_JS_RENDER=false；渲染器被 instrument（记录是否被调用），并直接调用 render() 验证零导航。无真实浏览器参与。",
+    "before": {
+      "renderer_has_page_route": false,
+      "collect_with_global_off": {
+        "render_called": ["http://127.0.0.1/private"],
+        "render_calls": 1,
+        "private_url_reached_renderer": true,
+        "reason_code": "ADAPTER_REQUIRED"
+      },
+      "route_decisions": {"implemented": false}
+    },
+    "after": {
+      "renderer_has_page_route": true,
+      "collect_with_global_off": {
+        "render_called": [],
+        "render_calls": 0,
+        "private_url_reached_renderer": false,
+        "reason_code": "JS_RENDER_DISABLED",
+        "navigations": 0
+      },
+      "render_direct_call": {"reason_code": "JS_RENDER_DISABLED", "navigations": 0, "launch_calls": 0},
+      "route_decisions": {
+        "file": {"action": "abort", "reason": "SCHEME_BLOCKED"},
+        "data": {"action": "abort", "reason": "SCHEME_BLOCKED"},
+        "private_ip": {"action": "abort", "reason": "CROSS_ORIGIN_BLOCKED"},
+        "cross_origin": {"action": "abort", "reason": "CROSS_ORIGIN_BLOCKED"},
+        "same_origin": {"action": "allow", "pinned_ip": "127.0.0.1"}
+      }
+    }
+  },
+  "root_cause": "全局门禁 `guards.js_render_enabled()` 只在 `probe_service.probe_source()` 里检查（baseline probe_service.py:452），适配器自身只检查 `adapter_config.enabled`（js_render.py:102），而 collect 路径不经过 probe_service；并且 `render()` 直接 `page.goto()`，没有任何 `page.route` 守卫，主文档与子资源（含 169.254.169.254/内网/file:/data:）都会被浏览器自行请求。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    {
+      "file": "backend/app/registry/adapters/js_render.py",
+      "status": "rewritten",
+      "key_lines": "263 适配器入口全局门禁（probe/collect 共用 _run，先查 js_render_enabled 再查局部 enabled，禁用时零导航返回 JS_RENDER_DISABLED）；127 render() 自身也先查全局开关；92 route_decision()（guards.route_guard + fetch.pin_url 记录钉扎 IP）；185 page.route('**/*', _handler) 接线；195-204 守卫未被调用则 fail-closed（JS_GUARD_UNVERIFIED）；170 主文档域名用 Chromium --host-resolver-rules 尽力钉扎"
+    }
+  ],
+  "regression_tests": [
+    "tests/test_v062_security.py::test_sec03_collect_honors_global_switch_zero_navigation",
+    "tests/test_v062_security.py::test_sec03_renderer_itself_refuses_when_disabled",
+    "tests/test_v062_security.py::test_sec03_private_main_document_blocked_before_navigation",
+    "tests/test_v062_security.py::test_sec03_route_decision_blocks_disguised_subresources",
+    "tests/test_v062_security.py::test_sec03_guard_blocks_subresources_and_records_pin",
+    "tests/test_v062_security.py::test_sec03_unverified_guard_result_is_discarded",
+    "tests/test_v062_security.py::test_sec03_legit_render_path_still_works"
+  ],
+  "test_results": {
+    "new_file": "tests/test_v062_security.py: 25 passed（其中 SEC-03 相关 7 条）",
+    "existing_neighbours": "tests/test_v06_probe_health.py::test_js_render_without_playwright_is_honest、tests/test_v06_1_security.py::test_probe_refuses_js_render_when_disabled / test_route_guard_blocks_dangerous_subrequests 全绿（缺依赖优先上报 ADAPTER_REQUIRED 的既有语义未变）",
+    "full_suite": "457 passed / 18 failed / 2 errors；对照运行失败集合相同",
+    "baseline": "361 passed（e7a4ead）"
+  },
+  "migration": {
+    "required": false,
+    "revision": null,
+    "notes": "无 schema 变更。配置面新增（可选、向后兼容）：adapter_config.allowed_hosts（跨源子请求白名单）、adapter_config.max_subrequests（默认沿用 IW_REGISTRY_JS_MAX_SUBREQUESTS=16）。全局默认仍 IW_REGISTRY_JS_RENDER=false。"
+  },
+  "rollback_method": "git checkout e7a4ead -- backend/app/registry/adapters/js_render.py（回滚即恢复“只查局部 enabled、无 page.route”的旧行为，审计反例随之复现）。",
+  "remaining_risks": [
+    "**未做真实浏览器端到端验收**：本 venv 没有 Playwright（`import playwright` → ModuleNotFoundError），因此“开启后私网/重定向/子资源均被拒”只在**判定层**（route_decision/page.route 装配逻辑 + 假 Playwright 模块回放 route 事件）被证明，不是 Chromium 实跑证据。按工单要求“做不完整就保持禁用”，全局开关默认 false，且未实现端到端验证前不建议运维开启。",
+    "浏览器 socket 由 Chromium 自建，本模块只能做到“导航前校验 + 逐请求再校验 + 主文档 host-resolver-rules 尽力钉扎”，无法像 fetch 那样把连接钉到已校验 IP：DNS rebinding 的 TOCTOU 窗口在渲染路径上被收窄但未物理消除。",
+    "重定向的每一跳是否会触发 route 事件依赖 Playwright 版本行为（本仓库无版本可测）：代码按“每跳都过守卫”编写，但未经真实版本验证；`redirect_hops` 只在 `request.redirected_from` 存在时计数。",
+    "`allowed_hosts` 白名单与 `IW_REGISTRY_JS_MAX_SUBREQUESTS` 是启用的前提；白名单外一律 abort，可能让需要第三方 CDN 的站点渲染不全（fail-closed 方向，已如实记录在 res.note/raw.js_guard）。"
+  ],
+  "resolution_status": "FIXED_WITH_LIMITATION（门禁已下沉并验证；守卫已接线但缺真实浏览器端到端证据，默认保持禁用）"
+}

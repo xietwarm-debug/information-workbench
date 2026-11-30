@@ -1,0 +1,29 @@
+{
+  "slug": "mhra_drug_safety_atom",
+  "kind": "atom",
+  "url": "https://www.gov.uk/drug-safety-update.atom",
+  "org": "MHRA",
+  "fetched": true,
+  "requests_used": 6,
+  "bytes": 39461,
+  "sha256": "abfdad50903afea8f8f03b26710dc214c13f04987b82d901d2daf8eef083137c",
+  "frozen_at": "2026-11-30T03:19:03.313891+00:00",
+  "expect": {
+    "min_entries": 40,
+    "observed_entries": 50,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": false,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "Following a review of these cases and associated evidence, t",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://www.gov.uk/drug-safety-update/duvyzat-r-v-givinostat-interim-advice-on-risk-mitigation-measures-following-reports-of-deaths-in-patients-while-taking-givinostat",
+      "https://www.gov.uk/drug-safety-update/number-medsafetyweek-2-to-8-november-2026-dont-ignore-suspected-side-effects-report-them-updates-to-the-yellow-card-website-and-app",
+      "https://www.gov.uk/drug-safety-update/ixchiq-chikungunya-vaccine-uk-marketing-authorisation-withdrawn-following-safety-review",
+      "https://www.gov.uk/drug-safety-update/antidepressants-new-safety-measures-for-all-patients-to-improve-communication-of-the-risk-of-suicidal-thoughts-and-behaviours-and-persistent-sexual-dysfunction",
+      "https://www.gov.uk/drug-safety-update/filters-should-be-used-during-the-administration-of-parenteral-nutrition-for-patients-in-all-care-settings"
+    ]
+  }
+}

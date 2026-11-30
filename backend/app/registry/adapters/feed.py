@@ -26,6 +26,12 @@ from .base import (Adapter, AdapterContext, AdapterResult, ErrorType, detect_enc
 
 MIN_USABLE_TEXT = 300
 
+#: "feed 已经给到可用正文"的**转发线**。与 `processing/extract.py::MIN_BODY_CHARS`（200）同源：
+#: 低于它的文本转发进 `content_html` 只会让下游把它当全文，所以宁可不转发、留给详情页兜底。
+#: 与 `MIN_USABLE_TEXT`(300) 分开：后者是 architecture_v06 §4.1 的**能力判定**阈值，
+#: 前者决定"这段文本要不要作为正文交出去"——用途不同，不能共用一个常量。
+FORWARD_MIN_BODY_CHARS = 200
+
 
 def _dt(struct_time) -> datetime | None:
     if not struct_time:
@@ -38,16 +44,63 @@ def _dt(struct_time) -> datetime | None:
 
 @dataclass
 class FeedItem:
+    """单条 feed 条目。**正文必须原样带出来**（v0.6.2 AUD-COL-01 修复）。
+
+    修复前后的事实：v0.6.1 这里只有 `summary_len` / `content_len` 两个**长度**，
+    `FeedAdapter` 构造 `CollectedItem` 时把 `summary` / `content_html` 写死成空串，
+    而 `AdapterResult.text_chars` 却用 `content_len` 报告"有正文"——
+    能力指标说 2441 字、落库材料 0 字（审计 AUD-COL-01，证据 collection_probe.json）。
+    现在条目按**实际文本**落 `summary_text` / `content_text`，同时保留原始 HTML
+    （`summary_html` / `content_html`），长度变成派生属性，指标与材料同源。
+    """
     title: str
     link: str
-    summary_len: int = 0
-    content_len: int = 0
+    #: `<description>` / Atom `<summary>` 的原文（HTML）与其纯文本
+    summary_html: str = ""
+    summary_text: str = ""
+    #: `<content:encoded>` / Atom `<content>` 的原文（HTML）与其纯文本
+    content_html: str = ""
+    content_text: str = ""
     published: str | None = None
     published_source: str | None = None
     updated: str | None = None
     author: str | None = None
     guid: str | None = None
     tags: list[str] = field(default_factory=list)
+
+    # ---- 派生量：长度一律由**实际文本**算出，不再是可以和正文脱钩的独立字段
+    @property
+    def summary_len(self) -> int:
+        return len(self.summary_text or "")
+
+    @property
+    def content_len(self) -> int:
+        return len(self.content_text or "")
+
+    @property
+    def body_html(self) -> str:
+        """条目自带的可作正文的 HTML：`content:encoded` 优先，RSS 2.0 的
+        `<description>`（经常就是全文）次之。空串 = feed 没给正文。"""
+        if len(self.content_text or "") >= len(self.summary_text or ""):
+            return self.content_html or ""
+        return self.summary_html or ""
+
+    @property
+    def body_text(self) -> str:
+        return self.content_text if self.content_len >= self.summary_len else self.summary_text
+
+    @property
+    def has_fulltext(self) -> bool:
+        """feed 是否已给到**可用正文**（实际文本 ≥ FORWARD_MIN_BODY_CHARS）。"""
+        return max(self.summary_len, self.content_len) >= FORWARD_MIN_BODY_CHARS
+
+    def content_grade_hint(self) -> str:
+        """条目侧的内容分级提示（与 ingest_bridge 的分级同名，供审计对齐）。"""
+        if self.has_fulltext:
+            return "FULLTEXT"
+        if self.summary_len or self.content_len:
+            return "SUMMARY"
+        return "METADATA"
 
 
 @dataclass
@@ -90,18 +143,22 @@ def parse_feed(data: bytes, max_items: int = 30) -> FeedSummary:
                 if l.get("rel") in (None, "alternate") and l.get("href"):
                     link = l["href"].strip()
                     break
-        content_val = ""
+        content_html = ""
         for part in (e.get("content") or []):
             if isinstance(part, dict) and part.get("value"):
-                content_val = part["value"]
+                content_html = part["value"]
                 break
+        summary_html = (e.get("summary") or e.get("description") or "")
         pub = _dt(e.get("published_parsed"))
         upd = _dt(e.get("updated_parsed"))
         items.append(FeedItem(
             title=(e.get("title") or "").strip()[:300],
             link=link,
-            summary_len=len(e.get("summary") or e.get("description") or ""),
-            content_len=len(content_val),
+            # ★ AUD-COL-01：正文的实际文本必须留下（HTML 也留下，供 L1 feed_fulltext 复用）
+            summary_html=summary_html,
+            summary_text=clean_html_text(summary_html),
+            content_html=content_html,
+            content_text=clean_html_text(content_html),
             published=pub.isoformat() if pub else None,
             published_source="published" if pub else ("updated" if upd else None),
             updated=upd.isoformat() if upd else None,
@@ -129,6 +186,9 @@ def parse_feed(data: bytes, max_items: int = 30) -> FeedSummary:
         content_field_coverage={
             "with_summary": round(sum(1 for i in items if i.summary_len > 0) / n, 3),
             "with_content": round(sum(1 for i in items if i.content_len > 0) / n, 3),
+            "with_body_text": round(sum(1 for i in items if i.body_text) / n, 3),
+            "with_fulltext_gt_%d" % FORWARD_MIN_BODY_CHARS:
+                round(sum(1 for i in items if i.has_fulltext) / n, 3),
             "with_link": round(sum(1 for i in items if i.link) / n, 3),
             "with_guid": round(sum(1 for i in items if i.guid) / n, 3),
             "with_author": round(sum(1 for i in items if i.author) / n, 3),
@@ -222,11 +282,14 @@ class FeedAdapter(Adapter):
         for it in summary.items:
             if not it.title or not it.link:
                 continue
+            # ★ AUD-COL-01：feed 给了正文就**原样透传**（`summary` 与 `content_html` 分别保留）；
+            #   只有拿到 ≥MIN_USABLE_TEXT 的实际文本才算"完整原文"，此时下游不再请求详情页。
+            fulltext = it.has_fulltext
             items.append(CollectedItem(
                 url=it.link,
                 title=clean_html_text(it.title)[:400] or it.title[:400],
-                summary="",
-                content_html="",
+                summary=it.summary_text,
+                content_html=(it.body_html if fulltext else ""),
                 published_at=_parse_iso(it.published) or _parse_iso(it.updated),
                 updated_at=_parse_iso(it.updated),
                 guid=(it.guid or "").strip() or None,
@@ -234,25 +297,37 @@ class FeedAdapter(Adapter):
                 author=clean_html_text(it.author or "") or None,
                 tags=list(it.tags),
                 raw={"feed_title": summary.feed_title, "entry_id": it.guid,
-                     "link": it.link, "summary_len": it.summary_len,
-                     "content_len": it.content_len},
+                     "link": it.link,
+                     "summary_chars": it.summary_len,
+                     "content_chars": it.content_len,
+                     "body_chars": len(it.body_text),
+                     "has_fulltext": fulltext,
+                     "content_grade_hint": it.content_grade_hint(),
+                     # 兼容 v0.6.1 的键名（审计脚本/面板按这两个键读"字段是否在"）
+                     "summary_len": it.summary_len, "content_len": it.content_len},
             ))
         res.items = items[: max(1, int(ctx.max_items))]
         res.sample_count = summary.entry_count
 
         with_link = sum(1 for i in summary.items if i.link)
         with_date = sum(1 for i in summary.items if i.published or i.updated)
-        # RSS 2.0 的正文常放在 <description>（→ summary_len），content:encoded 才是 content_len；
+        # RSS 2.0 的正文常放在 <description>（→ summary_text），content:encoded 才是 content_text；
         # 两者取大者才算"这篇有正文"，否则只有 description 的 feed 会被误判成"无正文"。
-        with_content = sum(1 for i in summary.items
-                           if max(i.content_len, i.summary_len) > MIN_USABLE_TEXT)
+        with_content = sum(1 for i in summary.items if i.has_fulltext)
         res.levels["sample_obtained"] = summary.entry_count >= 1
         res.levels["sample_parsed"] = with_link >= 1 and (with_date >= 1 or with_content >= 1)
         res.date_available = with_date >= 1
         res.date_source = "feed_published" if with_date else None
-        res.text_chars = max((i.content_len for i in summary.items), default=0)
+        # ★ AUD-COL-01：这里必须与真正交给 CollectedItem 的文本同源（修复前用的是 HTML 长度，
+        #   于是"报告有正文、材料正文为空"这种不自洽可以长期存在）。
+        res.text_chars = max((len(i.body_text) for i in summary.items), default=0)
         res.raw["item_quality"] = {"with_link": with_link, "with_date": with_date,
                                    "with_content_gt_%d" % MIN_USABLE_TEXT: with_content,
+                                   "with_body_text": sum(1 for i in summary.items
+                                                         if i.body_text),
+                                   "forwarded_summary": sum(1 for i in items if i.summary),
+                                   "forwarded_content_html": sum(1 for i in items
+                                                                 if i.content_html),
                                    "total_sampled": len(summary.items)}
         if items and not res.levels["sample_parsed"]:
             res.add_issue("PARSE_INCOMPLETE", severity="warning", field_="items",

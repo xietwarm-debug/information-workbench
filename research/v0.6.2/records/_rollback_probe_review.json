@@ -1,0 +1,954 @@
+{
+ "generated_at": "2026-11-30T03:18:56Z",
+ "rules_version": "v1",
+ "rules_sha256": "551790539fe8193b14ba1794833bee88c68c1c9ce2cb14b2874ee9009f81fdbe",
+ "thresholds": {
+  "same_publisher_name_cross_org": 8,
+  "group_needs_review": 0,
+  "identity_uncertain": 0,
+  "delivery_drift_rows": 70
+ },
+ "policy": "不确定的保留 needs_review 状态并逐条列出；不为'干净'而硬合并。任何合并都必须出现在 config/source_identity.rules.v1.json 的 name_aliases / organization_bindings 里，并附证据。",
+ "same_publisher_name_cross_org": [
+  {
+   "publisher_name": "Alibaba Cloud",
+   "organization_ids": [
+    "org_hccqpccxux4e665u",
+    "org_xbbzy4gxbprfkioe"
+   ],
+   "display_names": [
+    "Alibaba Cloud"
+   ],
+   "domains": [
+    "aliyun.com",
+    "github.com"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "Baidu",
+   "organization_ids": [
+    "org_pgqsgutdjunblcfw",
+    "org_vcivdoslllapeluw"
+   ],
+   "display_names": [
+    "Baidu"
+   ],
+   "domains": [
+    "baidu.com",
+    "github.com"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "DeepSeek",
+   "organization_ids": [
+    "org_n55mdar5vaos4uwr",
+    "org_wzyejpdj3pkbqzuc"
+   ],
+   "display_names": [
+    "DeepSeek"
+   ],
+   "domains": [
+    "deepseek.com",
+    "github.com"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "Library of Congress (LoC)",
+   "organization_ids": [
+    "org_733j3ba7yrstxl2v",
+    "org_nts4wuja5t7wabpo"
+   ],
+   "display_names": [
+    "Library of Congress (LoC)"
+   ],
+   "domains": [
+    "congress.gov",
+    "loc.gov"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "Publications Office of the European Union",
+   "organization_ids": [
+    "org_f2y3t3d6bbfuuwdr",
+    "org_tlwddxrpf2dufka3",
+    "org_z2ziklhyrjchdw3g"
+   ],
+   "display_names": [
+    "Publications Office of the European Union"
+   ],
+   "domains": [
+    "cordis.europa.eu",
+    "op.europa.eu",
+    "ted.europa.eu"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "Stack Overflow",
+   "organization_ids": [
+    "org_5m5duzdhf44zbbt2",
+    "org_cwchnp6rsu6ll6me"
+   ],
+   "display_names": [
+    "Stack Exchange",
+    "Stack Overflow"
+   ],
+   "domains": [
+    "stackexchange.com",
+    "stackoverflow.co"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "The National Archives (UK)",
+   "organization_ids": [
+    "org_lzrvy7qgd5xv4b3c",
+    "org_t4gywyib33ucdb5m"
+   ],
+   "display_names": [
+    "The National Archives (UK)"
+   ],
+   "domains": [
+    "api.gov.uk",
+    "legislation.gov.uk"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  },
+  {
+   "publisher_name": "Wikimedia Foundation",
+   "organization_ids": [
+    "org_4kghbzztny4hf46q",
+    "org_4tnu6ldpqcutxrgu"
+   ],
+   "display_names": [
+    "Wikimedia Foundation"
+   ],
+   "domains": [
+    "wikidata.org",
+    "wikimedia.org"
+   ],
+   "status": "needs_review",
+   "decision": "保留为不同机构（不因同名合并）；如确认同一机构，须在规则文件里加显式 alias"
+  }
+ ],
+ "group_needs_review": [],
+ "identity_uncertain": [],
+ "delivery_drift": [
+  {
+   "source_id": "src_i2rhp33zrb3dskwa",
+   "publisher_name": "Alibaba Cloud",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_xbbzy4gxbprfkioe",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_rfckpjnntsb3bxf3",
+   "publisher_name": "Alibaba Cloud",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_xbbzy4gxbprfkioe",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_7hke2poszshmrvfw",
+   "publisher_name": "Baidu",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_vcivdoslllapeluw",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_au635szxxztagvyi",
+   "publisher_name": "Center for Open Science",
+   "delivered_organization_id": "org_nmioiuitbrsvlujg",
+   "canonical_organization_id": "org_biq6rm6ewjfw2qgx",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_67art6nfaingojao",
+   "publisher_name": "CERN",
+   "delivered_organization_id": "org_bbs4ovt6thdcekcc",
+   "canonical_organization_id": "org_ndjjsltmo3ejaa2c",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_uba2uqig6jy52hp7",
+   "publisher_name": "CERN",
+   "delivered_organization_id": "org_bbs4ovt6thdcekcc",
+   "canonical_organization_id": "org_ndjjsltmo3ejaa2c",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_p5oqwrzsvfm2qqe4",
+   "publisher_name": "Zenodo",
+   "delivered_organization_id": "org_bbs4ovt6thdcekcc",
+   "canonical_organization_id": "org_34r5tcclcagivesl",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_leuci7nldttfclv6",
+   "publisher_name": "CERN / DESY / Fermilab / IHEP / SLAC",
+   "delivered_organization_id": "org_2xybvor2bxfsgtic",
+   "canonical_organization_id": "org_mgvb2n2q2txvqgc6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_j5er557njbxfst56",
+   "publisher_name": "CERN / OpenAIRE",
+   "delivered_organization_id": "org_lvfe2ghckomlxajf",
+   "canonical_organization_id": "org_cxchquwnbyqhooti",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_4wi2kqvcu7exnm65",
+   "publisher_name": "Cloud Native Computing Foundation (CNCF)",
+   "delivered_organization_id": "org_gjj5s3c6bdkd66vl",
+   "canonical_organization_id": "org_nix5l4mh3pps4zl6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_uk2wycpfvanuo2at",
+   "publisher_name": "Cloud Native Computing Foundation (CNCF)",
+   "delivered_organization_id": "org_nqhdxtf54lgp622n",
+   "canonical_organization_id": "org_nix5l4mh3pps4zl6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_jt7vdnqldpltblxo",
+   "publisher_name": "Companhia Nacional de Abastecimento (CONAB, Brazil)",
+   "delivered_organization_id": "org_lopx7cmonj2m66r4",
+   "canonical_organization_id": "org_aw4gqgavkv3a54o4",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_zk6mtbgkivwdxi24",
+   "publisher_name": "Competition and Markets Authority (CMA)",
+   "delivered_organization_id": "org_7ybbttwtu22bvp4u",
+   "canonical_organization_id": "org_gko35s463dn33zz3",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_smasq3bajhqrji35",
+   "publisher_name": "arXiv",
+   "delivered_organization_id": "org_f4jur2h5rcmwyx6t",
+   "canonical_organization_id": "org_smispfuif4f7wcy6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_6cdzwjzh6v3rt6w3",
+   "publisher_name": "arXiv",
+   "delivered_organization_id": "org_f4jur2h5rcmwyx6t",
+   "canonical_organization_id": "org_smispfuif4f7wcy6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_4prpulacup2rjvtz",
+   "publisher_name": "arXiv",
+   "delivered_organization_id": "org_f4jur2h5rcmwyx6t",
+   "canonical_organization_id": "org_smispfuif4f7wcy6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_xg7hhbijgtr3v4bi",
+   "publisher_name": "arXiv",
+   "delivered_organization_id": "org_f4jur2h5rcmwyx6t",
+   "canonical_organization_id": "org_smispfuif4f7wcy6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_jajmr2h6yipvbs4z",
+   "publisher_name": "arXiv",
+   "delivered_organization_id": "org_f4jur2h5rcmwyx6t",
+   "canonical_organization_id": "org_smispfuif4f7wcy6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_kkxvohrsqyedc5j5",
+   "publisher_name": "DeepSeek",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_n55mdar5vaos4uwr",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_c7e5la6gcrxylu7u",
+   "publisher_name": "Directorate-General for Competition (DG COMP)",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_mv5te4gpkesx7zff",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_47g5cwtj6kwwtkes",
+   "publisher_name": "Ecma International TC39",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_rwlefs4s3zjfbifx",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_hfsqekniwjg3madd",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_7pimwctak3suiy5i",
+   "publisher_name": "Eurostat",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_inhebyylneyiwd3p",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_iwfccxldlblnvtoe",
+   "publisher_name": "Eurostat",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_inhebyylneyiwd3p",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_dapuafchqmsokfhr",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_3s7mcra5yjvfgn5y",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_vqkg7tytjkvsz6on",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_3bcrlnzq3kv74rsk",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_hfzlu4dl5qm2nkpt",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_eym26ykv6ft27pbi",
+   "publisher_name": "European Commission",
+   "delivered_organization_id": "org_w24644atxsdii7db",
+   "canonical_organization_id": "org_s25nntnjkysivpzq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_xqwujsnqjegnctsw",
+   "publisher_name": "Figshare",
+   "delivered_organization_id": "org_t6sio6jglv7t34g6",
+   "canonical_organization_id": "org_vishnk2vn46azd4z",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_nrtansbr7rldfm7m",
+   "publisher_name": "Hugging Face",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_2ib2e57rtkhx26h6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_mkoel77i6qevfn6t",
+   "publisher_name": "GitHub",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_ycybbhmuhhpfp7r4",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_t4i7hfm4bvx6bd6p",
+   "publisher_name": "GitHub",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_ycybbhmuhhpfp7r4",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_k2mvaxgwcbmhwujr",
+   "publisher_name": "Google Open Source Security Team",
+   "delivered_organization_id": "org_f4ekmj7uraanttc7",
+   "canonical_organization_id": "org_436525uabz33vxik",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_pmgatj47zi6t6hen",
+   "publisher_name": "Hugging Face",
+   "delivered_organization_id": "org_vypuljntq7qy3mfb",
+   "canonical_organization_id": "org_2ib2e57rtkhx26h6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_7wrdlohrkqxxmeko",
+   "publisher_name": "Hugging Face",
+   "delivered_organization_id": "org_vypuljntq7qy3mfb",
+   "canonical_organization_id": "org_2ib2e57rtkhx26h6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_4phbydvrght4tgfr",
+   "publisher_name": "Hugging Face",
+   "delivered_organization_id": "org_vypuljntq7qy3mfb",
+   "canonical_organization_id": "org_2ib2e57rtkhx26h6",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_f4muxgnrwizyruqx",
+   "publisher_name": "LinkedIn",
+   "delivered_organization_id": "org_nda6kw36ovezcpzu",
+   "canonical_organization_id": "org_qqyix2sfibl2uue2",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_ynmnhfs2ss2qfyo3",
+   "publisher_name": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+   "delivered_organization_id": "org_7ybbttwtu22bvp4u",
+   "canonical_organization_id": "org_6cqwernpmc5y474f",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_igwqnqflckihxivu",
+   "publisher_name": "Model Context Protocol",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_j2orypw5omc6uwry",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_4mpxyz4ld7fvzu3v",
+   "publisher_name": "NASA",
+   "delivered_organization_id": "org_u2bafkpdabnnmh46",
+   "canonical_organization_id": "org_ojhzf6glhbaioflq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_tefhlrilsxkitkrp",
+   "publisher_name": "NASA",
+   "delivered_organization_id": "org_u2bafkpdabnnmh46",
+   "canonical_organization_id": "org_ojhzf6glhbaioflq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_4er27qfqze7lwthk",
+   "publisher_name": "NASA",
+   "delivered_organization_id": "org_u2bafkpdabnnmh46",
+   "canonical_organization_id": "org_ojhzf6glhbaioflq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_obbrmfyykyotvbcj",
+   "publisher_name": "OpenReview",
+   "delivered_organization_id": "org_oarxdkodzyxqqbeh",
+   "canonical_organization_id": "org_7lsdj4pa73wsviby",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_rbl5fdhq5wtiisat",
+   "publisher_name": "PyTorch Foundation / Meta",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_kc4lm2kvsxm42hit",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_kaxss6h2tq3hnons",
+   "publisher_name": "The Metropolitan Museum of Art",
+   "delivered_organization_id": "org_b3qvw2cvay5ajs5p",
+   "canonical_organization_id": "org_2yga74q7rx3nqmcq",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_bgdy7v7fac2euio5",
+   "publisher_name": "The MITRE Corporation",
+   "delivered_organization_id": "org_hlvqajdahaog6jmo",
+   "canonical_organization_id": "org_q7xfgbntnzkefsb3",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_qxkrrdukxslf473y",
+   "publisher_name": "The MITRE Corporation",
+   "delivered_organization_id": "org_pzrsxpqthdqpinbp",
+   "canonical_organization_id": "org_q7xfgbntnzkefsb3",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_2cwgghbtcyospp5h",
+   "publisher_name": "The Rust Project",
+   "delivered_organization_id": "org_b3qvw2cvay5ajs5p",
+   "canonical_organization_id": "org_674nwsvl35wnknuz",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_tv2bg6eqh6qq7heb",
+   "publisher_name": "The World Bank Group",
+   "delivered_organization_id": "org_axilk7cqrmo7ti65",
+   "canonical_organization_id": "org_zmu4ji52buprjtoj",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_ft7x7sqlmiy3k52x",
+   "publisher_name": "The World Bank Group",
+   "delivered_organization_id": "org_axilk7cqrmo7ti65",
+   "canonical_organization_id": "org_zmu4ji52buprjtoj",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_urmm7xa4ayf2522b",
+   "publisher_name": "GOV.UK",
+   "delivered_organization_id": "org_jjyqxhqtqkr3riwh",
+   "canonical_organization_id": "org_noauudhomprhrq3x",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_rphyzwnyop4j5lol",
+   "publisher_name": "GOV.UK",
+   "delivered_organization_id": "org_jjyqxhqtqkr3riwh",
+   "canonical_organization_id": "org_noauudhomprhrq3x",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_e2vtzxvtntkemwow",
+   "publisher_name": "GOV.UK",
+   "delivered_organization_id": "org_jjyqxhqtqkr3riwh",
+   "canonical_organization_id": "org_noauudhomprhrq3x",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_qnbsy3lxl4i4mbh5",
+   "publisher_name": "UK Government Digital Service (GDS)",
+   "delivered_organization_id": "org_7ybbttwtu22bvp4u",
+   "canonical_organization_id": "org_bzjl6xqsg47mra5v",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_lb2fpvs2xpoyk3ci",
+   "publisher_name": "UN News",
+   "delivered_organization_id": "org_cfp4bfuaermwvzm4",
+   "canonical_organization_id": "org_gmxwws2qko54wfal",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_qacgmmwuhfq22ygt",
+   "publisher_name": "UN DESA Population Division",
+   "delivered_organization_id": "org_cfp4bfuaermwvzm4",
+   "canonical_organization_id": "org_f2knvshsgvoitr3u",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_ocb3ncqscbbtvyt6",
+   "publisher_name": "United Nations Statistics Division (UNSD)",
+   "delivered_organization_id": "org_cfp4bfuaermwvzm4",
+   "canonical_organization_id": "org_eksq5ll3i2glbt73",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_j5bea2nlhsp7hgvs",
+   "publisher_name": "vLLM Project",
+   "delivered_organization_id": "org_b4wemskbwhmthwkk",
+   "canonical_organization_id": "org_hz22vzvngutydf4j",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_hvwpfjij4ih3z74w",
+   "publisher_name": "World Bank",
+   "delivered_organization_id": "org_axilk7cqrmo7ti65",
+   "canonical_organization_id": "org_xngphoxrhzinzpub",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_w3kxhzjipi44kxel",
+   "publisher_name": "WHO",
+   "delivered_organization_id": "org_2g5zov4ae6l63jvm",
+   "canonical_organization_id": "org_n3idg4kaxuzljlof",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_lnbylbfohuteljie",
+   "publisher_name": "WHO",
+   "delivered_organization_id": "org_2g5zov4ae6l63jvm",
+   "canonical_organization_id": "org_n3idg4kaxuzljlof",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_ldiyecxx63fzy7a6",
+   "publisher_name": "WHO",
+   "delivered_organization_id": "org_2g5zov4ae6l63jvm",
+   "canonical_organization_id": "org_n3idg4kaxuzljlof",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_6ib5cou5vtwpsbon",
+   "publisher_name": "WHO",
+   "delivered_organization_id": "org_2g5zov4ae6l63jvm",
+   "canonical_organization_id": "org_n3idg4kaxuzljlof",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_useys6aydmqt2t3v",
+   "publisher_name": "WHO",
+   "delivered_organization_id": "org_2g5zov4ae6l63jvm",
+   "canonical_organization_id": "org_n3idg4kaxuzljlof",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_zamqot5v6kjwdr3j",
+   "publisher_name": "中华人民共和国国务院办公厅",
+   "delivered_organization_id": "org_bs5sbpfcd4hlrk33",
+   "canonical_organization_id": "org_2cqwcrz4dw7emozr",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_ul4y7arbkhi7t7wi",
+   "publisher_name": "中华人民共和国国务院办公厅",
+   "delivered_organization_id": "org_bs5sbpfcd4hlrk33",
+   "canonical_organization_id": "org_2cqwcrz4dw7emozr",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_xrtbcetwum2viy3b",
+   "publisher_name": "中国政府网",
+   "delivered_organization_id": "org_jsltcbatf7t2t73k",
+   "canonical_organization_id": "org_4nng3yghr6b4mije",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  },
+  {
+   "source_id": "src_cgi2rwrhhuda6twm",
+   "publisher_name": "中国政府网",
+   "delivered_organization_id": "org_jsltcbatf7t2t73k",
+   "canonical_organization_id": "org_4nng3yghr6b4mije",
+   "status": "delivery_stale",
+   "fix": "重建交付文件（research/v0.6.2/scripts/rebuild_delivery.py）"
+  }
+ ],
+ "rules_review": {
+  "same_publisher_name_cross_org": [
+   {
+    "publisher_name": "Alibaba Cloud",
+    "organization_ids": [
+     "org_hccqpccxux4e665u",
+     "org_xbbzy4gxbprfkioe"
+    ],
+    "domains": [
+     "aliyun.com",
+     "github.com"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Baidu",
+    "organization_ids": [
+     "org_pgqsgutdjunblcfw",
+     "org_vcivdoslllapeluw"
+    ],
+    "domains": [
+     "baidu.com",
+     "github.com"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "DeepSeek",
+    "organization_ids": [
+     "org_n55mdar5vaos4uwr",
+     "org_wzyejpdj3pkbqzuc"
+    ],
+    "domains": [
+     "deepseek.com",
+     "github.com"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Library of Congress (LoC)",
+    "organization_ids": [
+     "org_733j3ba7yrstxl2v",
+     "org_nts4wuja5t7wabpo"
+    ],
+    "domains": [
+     "congress.gov",
+     "loc.gov"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Publications Office of the European Union",
+    "organization_ids": [
+     "org_f2y3t3d6bbfuuwdr",
+     "org_tlwddxrpf2dufka3",
+     "org_z2ziklhyrjchdw3g"
+    ],
+    "domains": [
+     "cordis.europa.eu",
+     "op.europa.eu",
+     "ted.europa.eu"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Stack Overflow",
+    "organization_ids": [
+     "org_5m5duzdhf44zbbt2",
+     "org_cwchnp6rsu6ll6me"
+    ],
+    "domains": [
+     "stackexchange.com",
+     "stackoverflow.co"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "The National Archives (UK)",
+    "organization_ids": [
+     "org_lzrvy7qgd5xv4b3c",
+     "org_t4gywyib33ucdb5m"
+    ],
+    "domains": [
+     "api.gov.uk",
+     "legislation.gov.uk"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   },
+   {
+    "publisher_name": "Wikimedia Foundation",
+    "organization_ids": [
+     "org_4kghbzztny4hf46q",
+     "org_4tnu6ldpqcutxrgu"
+    ],
+    "domains": [
+     "wikidata.org",
+     "wikimedia.org"
+    ],
+    "status": "needs_review",
+    "decision": "保留为不同机构（各自域名/门户独立）；不因同名合并",
+    "evidence": "v0.6.1 审计 02 §独立复算：同名不等于同法律机构，需人工 alias 证据"
+   }
+  ],
+  "non_merge_decisions": [
+   {
+    "organization_id": "org_smispfuif4f7wcy6",
+    "display_name": "arXiv",
+    "rejected_alias": "Cornell University",
+    "rejected_as_organization": "Cornell University",
+    "decision": "不合并（不同机构/运营关系）",
+    "reason": "arXiv 由康奈尔大学图书馆运营，但 arXiv ≠ Cornell University；运营方关系应记为 related_organization，不是同一机构",
+    "status": "needs_review"
+   },
+   {
+    "organization_id": "org_xngphoxrhzinzpub",
+    "display_name": "World Bank",
+    "rejected_alias": "World Bank Group",
+    "rejected_as_organization": "World Bank Group",
+    "decision": "不合并（不同机构/运营关系）",
+    "reason": "world bankslash group 是集团母体，World Bank 是成员机构；审计明确要求该边界由人工证据裁决，不得按名称相似合并",
+    "status": "needs_review"
+   }
+  ],
+  "world_bank_group": {
+   "status": "needs_review",
+   "policy": "World Bank 与 World Bank Group（含 'The World Bank Group'）在库内是**三个**不同 organization_id；本文件不合并，域名 worldbank.org 因多机构声明被排除出域名索引，解析只能靠审定名/publisher_name 或显式 alias",
+   "organization_ids": [
+    "org_axilk7cqrmo7ti65",
+    "org_xngphoxrhzinzpub",
+    "org_zmu4ji52buprjtoj"
+   ]
+  },
+  "ambiguity_policy": "歧义域名/名称一律不进索引：宁可不合并（漏并）也不误合并（错并）；真需要合并只能在 name_aliases / organization_bindings 里显式声明",
+  "ambiguous_domains": {
+   "www.gov.cn": [
+    "org_2cqwcrz4dw7emozr",
+    "org_4nng3yghr6b4mije"
+   ],
+   "greenhouse.io": [
+    "org_2mmhmlm2pmpmxmrw",
+    "org_xnby4eyj7vlinr4p"
+   ],
+   "github.io": [
+    "org_2yga74q7rx3nqmcq",
+    "org_436525uabz33vxik",
+    "org_674nwsvl35wnknuz"
+   ],
+   "zenodo.org": [
+    "org_34r5tcclcagivesl",
+    "org_cxchquwnbyqhooti",
+    "org_ndjjsltmo3ejaa2c"
+   ],
+   "www.gov.uk": [
+    "org_6cqwernpmc5y474f",
+    "org_bzjl6xqsg47mra5v",
+    "org_gko35s463dn33zz3",
+    "org_noauudhomprhrq3x"
+   ],
+   "hkexnews.hk": [
+    "org_cmxh2ziogwulase7",
+    "org_kgrnkgiz2rocwrst"
+   ],
+   "un.org": [
+    "org_eksq5ll3i2glbt73",
+    "org_f2knvshsgvoitr3u",
+    "org_gmxwws2qko54wfal"
+   ],
+   "copernicus.eu": [
+    "org_fvgwtorx7j7hkli5",
+    "org_vd4u7sr4npkelcb4"
+   ],
+   "github.com": [
+    "org_hz22vzvngutydf4j",
+    "org_j2orypw5omc6uwry",
+    "org_kc4lm2kvsxm42hit",
+    "org_mgvb2n2q2txvqgc6",
+    "org_n55mdar5vaos4uwr",
+    "org_nix5l4mh3pps4zl6",
+    "org_q7xfgbntnzkefsb3",
+    "org_qmlz4ajkkaidjov4",
+    "org_rwlefs4s3zjfbifx",
+    "org_vcivdoslllapeluw",
+    "org_xbbzy4gxbprfkioe",
+    "org_ycybbhmuhhpfp7r4"
+   ],
+   "ec.europa.eu": [
+    "org_inhebyylneyiwd3p",
+    "org_mv5te4gpkesx7zff",
+    "org_s25nntnjkysivpzq"
+   ],
+   "federalregister.gov": [
+    "org_jhg63vlj4l6f5mwy",
+    "org_nqrasuclepk3pngz"
+   ],
+   "worldbank.org": [
+    "org_xngphoxrhzinzpub",
+    "org_zmu4ji52buprjtoj"
+   ]
+  },
+  "ambiguous_names": {
+   "wikimedia foundation": [
+    "org_4kghbzztny4hf46q",
+    "org_4tnu6ldpqcutxrgu"
+   ],
+   "library of congress (loc": [
+    "org_733j3ba7yrstxl2v",
+    "org_nts4wuja5t7wabpo"
+   ],
+   "publications office of the european union": [
+    "org_f2y3t3d6bbfuuwdr",
+    "org_tlwddxrpf2dufka3",
+    "org_z2ziklhyrjchdw3g"
+   ],
+   "alibaba cloud": [
+    "org_hccqpccxux4e665u",
+    "org_xbbzy4gxbprfkioe"
+   ],
+   "the national archives (uk": [
+    "org_lzrvy7qgd5xv4b3c",
+    "org_t4gywyib33ucdb5m"
+   ],
+   "deepseek": [
+    "org_n55mdar5vaos4uwr",
+    "org_wzyejpdj3pkbqzuc"
+   ],
+   "baidu": [
+    "org_pgqsgutdjunblcfw",
+    "org_vcivdoslllapeluw"
+   ]
+  }
+ }
+}

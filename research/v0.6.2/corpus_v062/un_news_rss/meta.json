@@ -1,0 +1,29 @@
+{
+  "slug": "un_news_rss",
+  "kind": "rss",
+  "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+  "org": "UN News",
+  "fetched": true,
+  "requests_used": 9,
+  "bytes": 34183,
+  "sha256": "49e9597f3ce6636ac1902b522cefedf5e481665b06c5fcc5a3fe1043985ff487",
+  "frozen_at": "2026-11-30T03:19:06.691107+00:00",
+  "expect": {
+    "min_entries": 24,
+    "observed_entries": 30,
+    "expect_summary_ratio_min": 0.8,
+    "expect_content_field": false,
+    "observed_summary_ratio": 1.0,
+    "observed_content_ratio": 0.0,
+    "min_paragraphs_longest": 0,
+    "tail_anchor": "The Security Council on Tuesday is weighing these changes, w",
+    "anchor_source": "longest_item_raw_markup",
+    "links": [
+      "https://news.un.org/feed/view/en/story/2026/11/1168896",
+      "https://news.un.org/feed/view/en/story/2026/11/1168892",
+      "https://news.un.org/feed/view/en/story/2026/11/1168895",
+      "https://news.un.org/feed/view/en/story/2026/11/1168881",
+      "https://news.un.org/feed/view/en/story/2026/11/1168894"
+    ]
+  }
+}

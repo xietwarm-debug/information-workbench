@@ -1,0 +1,19 @@
+{
+  "slug": "html_article_a",
+  "kind": "html",
+  "page_url_from": "cma_cases_atom",
+  "pick": 0,
+  "url": "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+  "fetched": true,
+  "requests_used": 12,
+  "bytes": 87067,
+  "sha256": "008b7621987f4afce4e3e7770cda61c7aa0de51f16da51a503cf4c42af756b9a",
+  "frozen_at": "2026-11-30T03:19:11.775205+00:00",
+  "expect": {
+    "min_entries": 1,
+    "tail_anchor": "Full text decisions on undertakings and relevant merger situ",
+    "min_paragraphs_longest": 7,
+    "anchor_source": "raw_article_region_last_p",
+    "observed_paragraphs": 13
+  }
+}

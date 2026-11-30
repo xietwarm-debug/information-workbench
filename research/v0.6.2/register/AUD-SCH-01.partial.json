@@ -1,0 +1,98 @@
+{
+  "defect_id": "AUD-SCH-01",
+  "phase": "B",
+  "scope": "partial —— 本文件只覆盖**接线部分**（调度器一侧）；fetch 侧的按 attempt 扣减/读取器由安全组（Phase A）负责，最终由 lead 合并。",
+  "severity": "P1",
+  "title": "请求预算漏算重试/重定向/详情（接线部分）",
+  "status": "FIXED_PARTIAL_PENDING_MERGE",
+  "root_cause": "预算放在 get() 循环之外（一次 get 里的 3 次真实请求只扣 1 次）；详情抓取走 ingest_bridge 自己的 max_detail_fetches=6，与每源 RequestBudget 完全无关；robots 与分页也不共享该预算。",
+  "root_cause_agrees_with_audit": true,
+  "my_half": [
+    "执行器只创建**一个** RequestBudget(max_requests=source.request_budget_per_run)，并把它同时交给：AdapterContext.budget（分页/多跳适配器都在用 ctx.budget）、详情抓取器 _detail_fetcher(..., budget=...)、robots 复查（fetch_robots，同一预算）、以及 HttpClient(budget=...)（安全组原生按 attempt 扣减）。",
+    "_build_client() 是唯一造采集客户端的地方：budget + cancel_check 一起注入 HttpClient（原生），若 fetch 尚未提供这些能力则自动退回本模块的 _AttemptBudgetClient 按 attempt 扣减的兼容路径（同一份预算、同一套记账）。",
+    "详情抓取的配额不再独立：max_detail_fetches = min(6, budget.remaining)，且每次详情前先看 budget.remaining<=0 直接放弃（记 detail_denied），不再打库/发包。",
+    "robots 只在 registry_collect_robots_check=true 时启用以保持既有行为不变；启用时与入口/详情共用同一预算（预算=1 时 robots 花完就没有入口请求）。",
+    "outcome 透出可观测的预算事实（键名见下）：budget_max / budget_used / budget_left / budget_denied / http_attempts / adapter_attempts / detail_attempts / detail_denied / budget_consistent / http_stats{attempts,requests,budget_denied,cancelled,errors,retries}。"
+  ],
+  "outcome_key_mapping": {
+    "budget_max": "RequestBudget.max_requests",
+    "budget_used": "每源预算已扣次数 = 真实 HTTP 尝试数",
+    "budget_left": "RequestBudget.remaining",
+    "budget_denied": "HttpClient.stats['budget_denied']",
+    "http_attempts": "HttpClient.stats['attempts']（真实发出次数）",
+    "http_stats": "HttpClient.stats 的只读快照（attempts/requests/budget_denied/cancelled/errors/retries）",
+    "budget_consistent": "budget_used == http_attempts 的布尔断言（审计等式的机器可读形式）"
+  },
+  "budget_consistency_proof": {
+    "case_redirect_budget_1": {
+      "setup": "本地 fixture 服务器 /redirect?to=/feed.xml（首跳 302），request_budget_per_run=1",
+      "measured": {"server_requests": 1, "budget_used": 1, "http_attempts": 1, "budget_denied": 1, "budget_left": 0, "reason_code": "REQUEST_BUDGET"},
+      "conclusion": "预算 1 + 连续 302 只发 1 次真实请求，第二跳被预算拒绝且不发包"
+    },
+    "case_success_budget_3": {
+      "measured": {"server_requests": 1, "budget_used": 1, "http_attempts": 1, "budget_left": 2},
+      "conclusion": "budget_used == stats['attempts']，逐次一致"
+    },
+    "case_detail_shares_budget": {
+      "setup": "RequestBudget(max_requests=1)，先成功抓一次详情再抓第二次",
+      "measured": {"first": "ok, budget_used=1, attempts=1, server_requests=1", "second": "None（detail_denied=1，未发请求）"},
+      "conclusion": "详情与入口共用同一预算（v0.6.1 的独立 6 次配额已消除）"
+    },
+    "case_robots_shares_budget": {
+      "setup": "registry_collect_robots_check=true，request_budget_per_run=1",
+      "measured": {"server_requests": 1, "robots_requests": 1, "budget_used": 1, "http_attempts": 1, "reason_code": "REQUEST_BUDGET"},
+      "conclusion": "robots 计入同一份预算；预算=1 时总请求数恰为 1"
+    },
+    "case_load_50_100_200": {
+      "sum_budget_used_equals_sum_http_attempts": [78, 97, 156],
+      "conclusion": "三档负载下 sum(budget_used) == sum(http_attempts) 全部成立（差值 0）"
+    }
+  },
+  "compat_note": "兼容设计：adapters.base.fetch_once() 目前仍先 ctx.budget.take(1)（别人的文件，未改）。原生路径下 fetch 会按 attempt 再扣一次，因此 _AttemptBudgetClient 在每次逻辑取回开始时把这次『预扣』退回（只退一次），保证 budget.used 恒等于真实请求数；若安全组后续移除 fetch_once 的预扣，本模块用 inspect.getsource 探测并自动停止退款（_CALLER_PRE_TAKES）。",
+  "call_sites": [
+    "backend/app/scheduler/registry_runner.py:251 _build_client()（budget + cancel_check 唯一注入点）",
+    "backend/app/scheduler/registry_runner.py:315 _detail_fetcher(client, budget=...)（详情共享预算）",
+    "backend/app/scheduler/registry_runner.py:364 execute_source → _ingest(..., budget=budget) → max_detail_fetches=min(6, remaining)",
+    "backend/app/scheduler/registry_runner.py:399 execute_source（单一 RequestBudget，喂 ctx/详情/robots/HttpClient）"
+  ],
+  "modified_files": [
+    "backend/app/scheduler/registry_runner.py",
+    "backend/tests/test_v062_budget.py (NEW)",
+    "research/v0.6.2/experiments/load_local.py (NEW)"
+  ],
+  "regression_tests": [
+    "tests/test_v062_budget.py::test_budget_one_counts_redirect_as_request",
+    "tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success",
+    "tests/test_v062_budget.py::test_budget_exhaustion_blocks_any_request",
+    "tests/test_v062_budget.py::test_detail_fetcher_consumes_shared_budget",
+    "tests/test_v062_budget.py::test_ingest_phase_stays_inside_source_budget",
+    "tests/test_v062_budget.py::test_robots_consumes_shared_budget"
+  ],
+  "test_results": {
+    "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
+    "result": "24 passed（lead 独立复跑 24 passed）"
+  },
+  "load_test": {
+    "harness": "research/v0.6.2/experiments/load_local.py（本地 127.0.0.1 假 RSS 源；非 loopback 仍被 SSRF 守卫拒绝，零外网）",
+    "deviations": [
+      "关闭主机礼貌限速：所有假源同一 loopback 主机桶会把 200 源串行化，测的会变成限速器",
+      "每日预算用 persist=False 的内存实例：避免每次请求写 app_settings 放大 SQLite 写竞争",
+      "用全新空库（不是 108MB 语料副本）：语料库的 FTS 索引会让每次入库变成秒级写入"
+    ],
+    "results_50": {"claimed": 148, "ran": 26, "ok": 26, "failed": 0, "skipped_deadline": 122, "cancelled": 0, "server_requests": 26, "avg_requests_per_source": 0.52, "elapsed_ms": 225234, "ticks": 4},
+    "results_100": {"claimed": 200, "ran": 33, "ok": 33, "failed": 0, "skipped_deadline": 167, "cancelled": 0, "server_requests": 33, "avg_requests_per_source": 0.33, "elapsed_ms": 276952, "ticks": 5},
+    "results_200": {"claimed": 320, "ran": 54, "ok": 54, "failed": 0, "skipped_deadline": 266, "cancelled": 0, "server_requests": 54, "avg_requests_per_source": 0.27, "elapsed_ms": 441734, "ticks": 8},
+    "analysis": "三档全部成功、失败 0、预算一致性成立；但每个 tick 都撞 50s 硬截止（每个源约 8.5s，且每源 budget_used=3 / 实测服务端只命中 1 次），说明存在『每源 3 次尝试、其中 2 次不发包却按 attempt 扣账』的可疑路径（疑点指向 ingest 详情抓取侧），未能在时限内定位。因此本项负载实验**结论未完成**：吞吐/超时数字仅作过程证据，不得作为发布结论。",
+    "status": "MEASURED_BUT_INCONCLUSIVE (per-source attempt tracing not finished)"
+  },
+  "migration": {"required": false, "revision": null, "notes": "无 schema 变更"},
+  "rollback_method": "回退 registry_runner 的 _build_client/_detail_fetcher/execute_source 预算接线（自建 RequestBudget 与 detail 预算回到 v0.6.1 形态）。",
+  "remaining_risks": [
+    "fetch 侧的按 attempt 扣减与有界读取器由安全组提供；本项只验证了『接线后同一份预算贯穿 ctx/详情/robots/HttpClient』，daily 预算的按 attempt 记账属 fetch 侧。",
+    "registry_collect_robots_check 默认关闭（保持既有行为），因此采集路径默认不做 robots 复查；开启后会多一次请求（计入同一预算）。",
+    "负载实验的每源 3 次尝试/2 次不发包现象未定位（见 load_test.analysis），需要后续按 URL 打点定位（已写出 trace 脚本但未跑完）。",
+    "probe 路径（probe_service）的预算未改动（不属本项），它与采集路径的预算对象不共享。"
+  ],
+  "verified_by": null,
+  "verified_at": null
+}

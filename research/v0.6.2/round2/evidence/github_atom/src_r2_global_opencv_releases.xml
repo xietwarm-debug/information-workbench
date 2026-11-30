@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/opencv/opencv/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/opencv/opencv/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/opencv/opencv/releases.atom"/>
+  <title>Release notes from opencv</title>
+  <updated>2026-11-05T13:13:04Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/5.1.0</id>
+    <updated>2026-11-07T06:23:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/5.1.0"/>
+    <title>OpenCV 5.1.0</title>
+    <content type="html">&lt;p&gt;OpenCV 5.1.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version510&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.14.0</id>
+    <updated>2026-09-10T09:13:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.14.0"/>
+    <title>OpenCV 4.14.0</title>
+    <content type="html">&lt;p&gt;OpenCV 4.14.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version4140&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; Windows-on-Arm binaries have been validated on Qualcomm Snapdragon devices. Devices with private L2 caches, PPL auto-partitioning may fail in some cases. For those, we recommend building with OpenMP and using it instead.&lt;/p&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/5.0.0</id>
+    <updated>2026-09-10T09:15:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/5.0.0"/>
+    <title>OpenCV 5.0.0</title>
+    <content type="html">&lt;p&gt;OpenCV 5.0.0 released!&lt;/p&gt;
+&lt;p&gt;OpenCV 5.0.0 overview: &lt;a href=&quot;https://opencv.org/opencv-5&quot; rel=&quot;nofollow&quot;&gt;https://opencv.org/opencv-5&lt;/a&gt;&lt;br&gt;
+OpenCV 4.x -&amp;gt; 5.x migration guide: &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration&quot;&gt;https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; The original Android SDK  was built with old NDK and includes standard C++ library not properly aligned for devices with 16kb pages. Please use the package with &quot;16kb-page-fix&quot; suffix for Google Play releases.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; Windows-on-Arm binaries have been validated on Qualcomm Snapdragon devices. Devices with private L2 caches, PPL auto-partitioning may fail in some cases. For those, we recommend building with OpenMP and using it instead.&lt;/p&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.13.0</id>
+    <updated>2025-12-31T09:44:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.13.0"/>
+    <title>OpenCV 4.13.0</title>
+    <content type="html">&lt;p&gt;OpenCV 4.13.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version4130&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.12.0</id>
+    <updated>2025-07-03T13:31:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.12.0"/>
+    <title>OpenCV 4.12.0</title>
+    <content type="html">&lt;p&gt;OpenCV 4.12.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version4120&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.11.0</id>
+    <updated>2025-01-09T10:25:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.11.0"/>
+    <title>OpenCV 4.11.0</title>
+    <content type="html">&lt;p&gt;OpenCV 4.11.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version4110&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;fab645f6b42e4f02ed43e57191cab37b00b861d13191afa34d68fc9f3d8ff763  opencv-4.11.0-android-sdk.zip
+165f43c51ea2710f94307fea10c86b6376b63d5162182ba5f040d7a835fb4451  opencv-4.11.0-docs.zip
+1e83edcd3e482228f5c2348a7ceafd72efd614b6578e68f610cd0898c6df95d1  opencv-4.11.0-ios-framework.zip
+7c9d1c0b70db1b1952cc815252fced9a07f51267563cf3eaa1674d734c49b8e4  opencv-4.11.0-windows.exe&quot;&gt;&lt;pre class=&quot;notranslate&quot;&gt;&lt;code&gt;fab645f6b42e4f02ed43e57191cab37b00b861d13191afa34d68fc9f3d8ff763  opencv-4.11.0-android-sdk.zip
+165f43c51ea2710f94307fea10c86b6376b63d5162182ba5f040d7a835fb4451  opencv-4.11.0-docs.zip
+1e83edcd3e482228f5c2348a7ceafd72efd614b6578e68f610cd0898c6df95d1  opencv-4.11.0-ios-framework.zip
+7c9d1c0b70db1b1952cc815252fced9a07f51267563cf3eaa1674d734c49b8e4  opencv-4.11.0-windows.exe
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/5.0.0-alpha</id>
+    <updated>2024-12-05T15:54:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/5.0.0-alpha"/>
+    <title>OpenCV 5.0.0-alpha</title>
+    <content type="html">&lt;p&gt;OpenCV 5.0.0-alpha has been released.&lt;/p&gt;
+&lt;p&gt;The alpha release for the new OpenCV generation. The release is designed as technology preview and not ready for production usage yet.&lt;br&gt;
+🛠️ Chnagelog: &lt;a href=&quot;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version50-alpha&quot;&gt;https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs#version50-alpha&lt;/a&gt;&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;c450cd4340de2109a5c7036e6495e3d6  opencv-5.0.0-alpha-android-sdk.zip
+218351f5f5c4e424ab8b3e7116c66678  opencv-5.0.0-alpha-docs.zip
+fbf55f5cf2bd9c70c9439b9653bd3a10  opencv-5.0.0-alpha-ios-framework.zip
+ea3bc24a8c5e2ce0f771f5c209ef5098  opencv-5.0.0-alpha-windows.exe&quot;&gt;&lt;pre class=&quot;notranslate&quot;&gt;&lt;code&gt;c450cd4340de2109a5c7036e6495e3d6  opencv-5.0.0-alpha-android-sdk.zip
+218351f5f5c4e424ab8b3e7116c66678  opencv-5.0.0-alpha-docs.zip
+fbf55f5cf2bd9c70c9439b9653bd3a10  opencv-5.0.0-alpha-ios-framework.zip
+ea3bc24a8c5e2ce0f771f5c209ef5098  opencv-5.0.0-alpha-windows.exe
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.10.0-kleidicv</id>
+    <updated>2024-07-04T07:40:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.10.0-kleidicv"/>
+    <title>4.10.0-kleidicv</title>
+    <content type="html">&lt;p&gt;OpenCV 4.10.0 release for Android with KleidiCV HAL activated by defa…&lt;/p&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.10.0</id>
+    <updated>2024-06-03T08:08:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.10.0"/>
+    <title>OpenCV 4.10.0</title>
+    <content type="html">&lt;p&gt;OpenCV 4.10.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/ChangeLog#version4100&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;464d55abe64b53af3aeb73197cf4620535abd909916d06e6a8b7c32712013966  opencv-4.10.0-android-sdk.zip
+0ff1b7246fec72a0f5243cbac5ae663b04c6773fbb11f6b69e86ac20239d0ade  opencv-4.10.0-docs.zip
+cbd21c62a4cfdd4cfe7e69c8601d23976e2d2bd05a912d0759debb3052c257db  opencv-4.10.0-ios-framework.zip
+bff38466091c313dac21a0b73eea8278316a89c1d434c6f0b10697e087670168  opencv-4.10.0-windows.exe&quot;&gt;&lt;pre class=&quot;notranslate&quot;&gt;&lt;code&gt;464d55abe64b53af3aeb73197cf4620535abd909916d06e6a8b7c32712013966  opencv-4.10.0-android-sdk.zip
+0ff1b7246fec72a0f5243cbac5ae663b04c6773fbb11f6b69e86ac20239d0ade  opencv-4.10.0-docs.zip
+cbd21c62a4cfdd4cfe7e69c8601d23976e2d2bd05a912d0759debb3052c257db  opencv-4.10.0-ios-framework.zip
+bff38466091c313dac21a0b73eea8278316a89c1d434c6f0b10697e087670168  opencv-4.10.0-windows.exe
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/5108051/4.9.0</id>
+    <updated>2024-01-25T06:42:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/opencv/opencv/releases/tag/4.9.0"/>
+    <title>OpenCV 4.9.0</title>
+    <content type="html">&lt;p&gt;OpenCV 4.9.0 has been released.&lt;/p&gt;
+&lt;p&gt;🛠️ Change log is &lt;a href=&quot;https://github.com/opencv/opencv/wiki/ChangeLog#version490&quot;&gt;here&lt;/a&gt;.&lt;br&gt;
+Since 4.9.0 OpenCV package for Android is also available as AAR on Maven Central: &lt;a href=&quot;https://central.sonatype.com/artifact/org.opencv/opencv&quot; rel=&quot;nofollow&quot;&gt;https://central.sonatype.com/artifact/org.opencv/opencv&lt;/a&gt;&lt;/p&gt;
+&lt;div class=&quot;snippet-clipboard-content notranslate position-relative overflow-auto&quot; data-snippet-clipboard-copy-content=&quot;d181481fdabf6c02b1b45a3b382a583c531bb4d6b0582d0fbbb686487f071218  opencv-4.9.0-android-sdk.zip
+0fce577941eea0db27d2c37b7c46785db23de6520b725b8f0dca7c46b368b18c  opencv-4.9.0-ios-framework.zip
+fefddff0623fbd5a6fa0cecb9bccd4b822478354e6c587ebb6e40ab09dacba51  opencv-4.9.0-windows.exe
+1e71ceb6220c94bd917ee48b29284e43883e066a3c7129e27f5c2a4ffbab8275  opencv-4.9.0-docs.zip&quot;&gt;&lt;pre class=&quot;notranslate&quot;&gt;&lt;code&gt;d181481fdabf6c02b1b45a3b382a583c531bb4d6b0582d0fbbb686487f071218  opencv-4.9.0-android-sdk.zip
+0fce577941eea0db27d2c37b7c46785db23de6520b725b8f0dca7c46b368b18c  opencv-4.9.0-ios-framework.zip
+fefddff0623fbd5a6fa0cecb9bccd4b822478354e6c587ebb6e40ab09dacba51  opencv-4.9.0-windows.exe
+1e71ceb6220c94bd917ee48b29284e43883e066a3c7129e27f5c2a4ffbab8275  opencv-4.9.0-docs.zip
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content>
+    <author>
+      <name>asmorkalov</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2536374?s=60&amp;v=4"/>
+  </entry>
+</feed>

@@ -1,0 +1,13 @@
+[
+  {
+    "a": "_tmp_setup_e2e.db",
+    "b": "workbench.db",
+    "rows_a": 390,
+    "rows_b": 390,
+    "only_in_a": [],
+    "only_in_b": [],
+    "identity_diff_count": 0,
+    "identity_diffs": [],
+    "identical": true
+  }
+]

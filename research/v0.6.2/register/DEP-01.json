@@ -1,0 +1,78 @@
+{
+  "defect_id": "DEP-01",
+  "phase": "F",
+  "original_severity": "P1",
+  "title": "标准安装不重现 v0.6.1 注册中心与修复数据",
+  "audit_locator": {
+    "file": "scripts/setup.ps1",
+    "line": 24
+  },
+  "original_evidence": {
+    "trigger": "空库（干净目录）按标准 setup 初始化后，与运行快照对比注册中心与身份关系",
+    "reproduction_steps": [
+      "IW_DB_PATH=data/runtime/v062_deploy_empty.db；python -m app.internal.import_sources",
+      "python research/v0.6.2/scripts/deploy_repro_counts.py（只读 SQL 复算）",
+      "与 data/runtime/workbench.db（审计基线 e7a4ead 的运行副本）逐表计数对比"
+    ],
+    "actual_result": "复现一致：空库 registry_sources=0 / organizations=0 / source_groups=0，而运行库 390 / 301 / 343；空库无 alembic_version 表（73 表 vs 75 表）",
+    "expected_result": "标准安装能复现 390 条审定来源 + 机构/分组身份关系，且升级与新装同一套命令",
+    "raw_evidence": [
+      "research/v0.6.2/records/deploy_repro/dep01_before_counts.json",
+      "research/v0.6.2/records/deploy_repro/import_registry_init_dryrun.json",
+      "docs/audit/v0.6.1/evidence/deployment-independent.json（只读审计证据）"
+    ],
+    "impact_scope": "任何新装环境都没有注册中心；升级路径不存在；运行库状态依赖手工研究脚本",
+    "uncertainties": "不复制用户私有数据（2758 篇采集材料）；只复现来源注册中心与身份关系"
+  },
+  "audit_claimed_root_cause": "标准流程只跑 Phase-1 导入；融合数据与身份修复只存在于研究脚本/运行库",
+  "audit_recommended_fix": "建立标准化、版本化、幂等的初始化与升级流程，并提供回滚",
+  "acceptance_criteria": "空库安装与升级库按 source_id 逐行比较 org/group/publisher 一致；重复执行幂等（二次 0 改动）；enabled 全 false；有审计日志",
+  "reproduction_status": "REPRODUCED",
+  "reproduction_evidence": [
+    "research/v0.6.2/records/deploy_repro/dep01_before_counts.json（0/0/0 vs 390/301/343）",
+    "research/v0.6.2/records/deploy_repro/after_counts.json（390/301/343/390/390、alembic 0015）",
+    "research/v0.6.2/records/deploy_repro/dep01_row_compare.json（逐行 0 差异）"
+  ],
+  "root_cause": "① setup.ps1 只有 `python -m app.internal.import_sources` 一步，注册中心（390 条）根本没有导入入口；② 融合输出 merged_registry.json 只在研究侧使用；③ 身份修复（平台域机构键 → 机构名 slug，70 行）只是 research/v0.6.1/fixes 的一次性脚本，作用对象是那台机器的运行库，既没版本也没回滚。",
+  "root_cause_agrees_with_audit": true,
+  "modified_files": [
+    "scripts/import_registry.py（新增：--file/--mode init|upgrade/--dry-run|--apply/--rollback，默认 enabled=false，写 import_batches + data_migration_log 审计）",
+    "scripts/migrate_v062.py（新增：schema/identity_rekey/domain/fulltext 四步，金标对拍 + 台账 + 单步回滚 + 从备份恢复 + 备份校验）",
+    "scripts/setup.ps1（重写：init/upgrade 同一套命令、每步检查退出码、-DryRun、-SkipFrontend/-SkipProbe，末尾打印校验与回滚命令）",
+    "backend/migrations/versions/0015_v062_data_migration_log.py（新增：迁移台账表）",
+    "data/migrations/v0.6.2/identity_rekey.json（新增：70 行身份映射 + 40 机构定义 + 26 待软删）",
+    "docs/v0.6.2/07_DEPLOYMENT_AND_MIGRATION.md（新增：新装/升级/回滚/校验同一套命令）",
+    "backend/tests/test_v062_deployment.py（新增：11 个部署与迁移验收用例）",
+    "backend/tests/fixtures/v062_registry_identity_reference.json（新增：审计库 390 行身份基准）",
+    "research/v0.6.2/scripts/{make_identity_golden,make_registry_identity_reference,deploy_repro_counts,deploy_repro_compare}.py（新增：证据与基准生成）"
+  ],
+  "migration": {
+    "required": true,
+    "revision": "0015_v062_data_migration_log",
+    "notes": "schema 侧只需一张台账表（0015）；`articles.source_host` 列由 Phase D 的 0014_v062_fulltext 建立（本组不重复建列，只在 app/models.py 补 ORM 映射）。数据侧两件：① scripts/import_registry.py（注册中心导入，幂等锚 source_id）；② scripts/migrate_v062.py --steps identity_rekey（身份关系，金标+规则对拍）。身份迁移为什么用金标数据：规则判定'哪些机构是平台域机构'依赖 organizations.canonical_domain，而该列由**导入顺序**决定（审计机是两批导入），纯规则重放会随顺序漂移（实测一次性导入漏 9 行/4 机构）；因此执行审计钉死的结果，并用规则逐行对拍，不一致即 ABORT。"
+  },
+  "regression_tests": [
+    "backend/tests/test_v062_deployment.py::test_fresh_install_reproduces_audited_registry",
+    "backend/tests/test_v062_deployment.py::test_fresh_install_matches_identity_reference",
+    "backend/tests/test_v062_deployment.py::test_import_defaults_all_disabled",
+    "backend/tests/test_v062_deployment.py::test_upgrade_path_equals_fresh_install",
+    "backend/tests/test_v062_deployment.py::test_upgrade_path_matches_identity_reference",
+    "backend/tests/test_v062_deployment.py::test_second_run_is_noop",
+    "backend/tests/test_v062_deployment.py::test_dry_run_touches_nothing",
+    "backend/tests/test_v062_deployment.py::test_import_and_migration_are_audited",
+    "backend/tests/test_v062_deployment.py::test_rollback_and_reapply_identity_rekey"
+  ],
+  "test_results": {
+    "backend_test_v062_deployment": "11 passed",
+    "fresh_install": "registry_sources=390 / organizations=301 / source_groups=343 / source_group_members=390 / registry_channels=390 / source_health=390 / enabled=true 0 / alembic 0015_v062_data_migration_log",
+    "empty_vs_upgraded": "compared_sources=390, identity_diff_rows=0（org/group/publisher 逐行相等）",
+    "audited_parity": "与审计库 390 行身份关系逐行 0 差异（identity_parity_fresh_vs_audited.json）",
+    "idempotence": "第二次 import_registry --mode upgrade: create=0 update=0 skip=390；第二次 migrate_v062: 总改动行 0",
+    "rollback": "migrate_v062 --rollback identity_rekey --apply 退回 70 行（=金标行数），再 apply 后与基准逐行一致",
+    "quick_check": "ok"
+  },
+  "commit_sha": null,
+  "rollback_method": "① 单步：python scripts/migrate_v062.py --rollback identity_rekey --apply（按台账逐行换回旧机构键，冲突行不动并报出）；② 领域：python research/v0.6.2/scripts/domain_migration.py --rollback --apply；③ 整库：python scripts/migrate_v062.py --rollback-from-backup <备份.db>（先 --verify-backup 校验 sha256+quick_check+计数）；④ 校验：import_registry --dry-run 与 migrate_v062 --dry-run 均应 0 改动",
+  "remaining_risks": "① 身份口径在 v0.6.2 由 ID-01（app/identity_service 唯一解析服务 + identity_migration）继续收敛，其目标是 275 个机构；本组的 identity_rekey 复现的是**v0.6.1 审计库**的 301（261+40）。两者不冲突（本组只把当前 org 等于金标旧键的行改键，其它一律报 conflicts 不动），但最终机构数取决于 ID-01 的执行顺序；test_fresh_install_matches_identity_reference 在检测到 ID-01 脚本存在且口径不同时会 skip 并落盘差异（identity_parity_*.json）。② fulltext 步骤是 Phase D 的脚本（子进程调用），未就绪时台账记 skipped 并注明 owner。③ setup 第 7 步（适配器连通性）会出网，离线环境用 -SkipProbe。",
+  "resolution_status": "FIXED"
+}

@@ -1,63 +1,55 @@
 """
-events/source_identity.py —— 证据独立性与四维事件材料计数（v0.4.2 §7.4）
+events/source_identity.py —— 证据独立性与四维事件材料计数（v0.4.2 §7.4；v0.6.2 Phase C 重写）
 
-核心能力：
-  1. `compute_identity`：识别同一原始材料（DOI / arXiv / 跨站通稿与通讯社电头转载 `REPRINT:<sha1>` / URL / 标题指纹）；
-     即使站点不在 prnewswire/businesswire 名单中，只要剥离电头前缀（如 `BEIJING, Nov 28 (Reuters) -`、
-     `新华社北京...电`）后的前 350 个规范化非空白字符一致且具备真实正文复杂度，即归入同一 `REPRINT:<sha1>`；
-  2. `count_independent_sources_for_articles`：按「不同 `source_identity` × 不同 `pub_id`/根域名」二分图最大匹配
-     计算真实独立支持源数（同 DOI 双镜像=1，同通稿多站转载=1，同机构多页面=1）；
-  3. `compute_event_counts`：统一计算并持久化事件的 4 个维度计数：
-       · `article_count`           —— 关联文章总数
-       · `primary_material_count`  —— 不同 `source_identity`（原始材料）数
-       · `independent_source_count`—— 跨不同 `source_identity` 组的不同发布机构/根域名数
-       · `verified_evidence_count` —— 含 `EvidenceDiscovery.quote_verified==True` 或 S/A 一手核实主张的不同材料组数
+## 这个文件在 v0.6.2 变了什么（审计 ID-03 / SIG-04）
+
+v0.6.1 的问题：
+  * `publisher_key_of()` 只返回 `PUB:<pub_id>`：**同一机构的两个栏目/两个语种**算两个独立源，
+    索引站/聚合站/镜像站与原始发布者一视同仁（`events/source_identity.py:220`）；
+  * 本文件与 `signals/detector.py` 都不读 `organization_id` / `publisher_role` / `material_links`；
+  * `compute_identity()` 把**正文前 450 字符**里出现的任何 DOI 当成"本文自身 DOI"，
+    于是"一篇复现 + 一篇反驳"引用同一篇论文时被合并成一份材料（SIG-04）。
+
+现在的口径（都委托 `app/identity_service`，本文件不再自带第二套规则）：
+  1. **材料身份** → `resolver.resolve_material()`：自身标识只认结构化元数据 / URL /
+     带标签的文头元数据；正文里引用别人的 DOI/arXiv **只是关系边 `cites`**，不改变材料身份；
+  2. **独立性** → `resolver.resolve_independence()` + `resolver.count_independent()`：
+     按**原始机构**计数；索引/聚合/镜像/转载角色（`publisher_role`）不计独立来源；
+     同一材料多来源只算 1；机构/角色未知时**保留不确定**（不瞎猜成 primary）；
+  3. 机构/角色信息来自 `registry_sources`（经 `material_links.source_id` 或
+     `articles.source_metadata.registry_source_id`，最后退回 `legacy_pub_id`）；
+  4. **没有 v0.6 治理记录的 legacy 文章**（v0.5 数据）退回 `LEGACY:<pub_id>` 口径，
+     并在结果里标 `legacy=True`——这是保留旧链路的已知残余风险，不是"猜成 primary"。
+
+`count_independent_sources_for_articles()` / `compute_identity()` 的签名与返回保持不变，
+所以 `signals/detector.py`、`events/cluster.py`、`registry/ingest_bridge.py` 不需要改。
 """
 from __future__ import annotations
 
 import hashlib
 import re
-import unicodedata
+import unicodedata  # noqa: F401  （保留：历史调用方可能引用本模块的正则/常量）
+from typing import Iterable
 from urllib.parse import urlparse
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from ..db import raw_connect, session_scope
+from ..identity_service import resolver
+from ..identity_service.resolver import IndependenceResolution, MaterialResolution
 from ..models import Article
 
-_DOI_RE = re.compile(r"\b(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)", re.I)
-_ZENODO_REC_RE = re.compile(r"zenodo\.org/(?:records?|api/records)/(\d+)", re.I)
-_ARXIV_RE = re.compile(r"\b(?:arxiv[:/\s]*|arxiv\.org/(?:abs|pdf|html)/)(\d{4}\.\d{4,5})(?:v\d+)?\b", re.I)
-_ISSN_RE = re.compile(r"\b(\d{4}-\d{3}[\dXx])\b")
-_PRESS_HINTS = re.compile(
-    r"(press release|news release|for immediate release|media release|新闻稿|通稿|媒体通稿|"
-    r"prnewswire|business\s*wire|globenewswire|accesswire|embargoed until|all rights reserved)",
-    re.I,
-)
+#: 兼容旧引用：材料键正则/常量曾经在本模块定义，现在唯一实现在 identity_service.resolver
+_DOI_RE = resolver.DOI_RE
+_ARXIV_RE = resolver.ARXIV_RE
+_ZENODO_REC_RE = resolver.ZENODO_REC_RE
 
-# 剥离常见英文/中文通讯社与新闻稿电头前缀，使跨站转载正文首段对齐
-_EN_DATELINE_PREFIX_RE = re.compile(
-    r"^\s*(?:FOR\s+IMMEDIATE\s+RELEASE|PRESS\s+RELEASE|NEWS\s+RELEASE|MEDIA\s+RELEASE)\s*[:\-—–|]*\s*",
-    re.I,
-)
-_EN_WIRE_PREFIX_RE = re.compile(
-    r"^\s*[A-Z][A-Za-z0-9\s,./()\-]{1,65}?"
-    r"(?:"
-    r"--\s*\([^)]{2,30}\)\s*--"
-    r"|/\s*(?:PRNewswire|Business\s*Wire|GlobeNewswire|ACCESSWIRE)\s*/\s*[-—–]+"
-    r"|\(\s*(?:Reuters|AP|Associated\s+Press|AFP|Bloomberg|Xinhua|Dow\s+Jones|PRNewswire|Business\s*Wire)\s*\)\s*[-—–:]+"
-    r"|,\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z.]*\s+\d{1,2}(?:,\s*\d{4})?(?:\s*\([^)]{2,25}\))?\s*[-—–:]+"
-    r")\s*",
-    re.I,
-)
-_ZH_DATELINE_PREFIX_RE = re.compile(
-    r"^\s*(?:"
-    r"【[^】]{1,30}(?:讯|消息|报道|通稿|电)】"
-    r"|(?:新华社|中新社|中新网|人民日报|人民网|央视网|本报|证券时报|财联社)[^\n。！？；]{0,32}?(?:电|讯)"
-    r"(?:\s*[（(][^)）]{1,30}[)）])?"
-    r"|(?:来源|转载自|发布机构)\s*[:：][^\n|｜]{1,35}[|｜\n]"
-    r")\s*[-—–:：]*\s*"
-)
+#: `material_links.link_kind`（与 ingest_bridge 的取值保持一致）
+LINK_CITES = "cites"
+
+#: 引用分类（自身标识 vs 正文引用）——唯一实现在 identity_service.resolver
+classify_reference = resolver.classify_reference
+
 
 _TWO_PART_SUFFIXES = {
     "co.uk", "gov.uk", "org.uk", "ac.uk", "nhs.uk", "mod.uk",
@@ -80,6 +72,13 @@ _GENERIC_SUBDOMAINS = {
 
 
 def root_domain_of(url: str | None) -> str:
+    """根域名——**legacy 口径**（v0.5/v0.6.1 原样保留，不参与 v0.6.2 的机构解析）。
+
+    为什么保留这份实现而不是换成 `registrable_domain()`：它是 `LEGACY:<pub_id>` 回退键
+    的一部分，历史 signal/事件计数与回归测试都依赖它"每个主机门户一个键"的旧语义。
+    新的机构口径（`ORG:` 键）走 `identity_service`，两套口径在结果里分得很清楚
+    （`basis="legacy_pub_id"` vs `basis="organization+independent_role"`）。
+    """
     if not url:
         return ""
     try:
@@ -96,39 +95,15 @@ def root_domain_of(url: str | None) -> str:
     tail2 = ".".join(parts[-2:])
     if tail2 in _TWO_PART_SUFFIXES and len(parts) >= 3:
         return ".".join(parts[-3:])
-    if parts[-1] in ("org", "edu", "gov", "mil", "int") and len(parts) == 3 and parts[0] not in _GENERIC_SUBDOMAINS:
+    if parts[-1] in ("org", "edu", "gov", "mil", "int") and len(parts) == 3 \
+            and parts[0] not in _GENERIC_SUBDOMAINS:
         return ".".join(parts)
     return tail2
 
 
-def _norm_title(t: str | None) -> str:
-    s = unicodedata.normalize("NFKC", t or "").lower()
-    s = re.sub(r"[\s\u3000]+", " ", s)
-    s = re.sub(r"[^a-z0-9\u4e00-\u9fff ]+", "", s)
-    return s.strip()
-
-
-def _strip_datelines(body: str | None) -> str:
-    s = unicodedata.normalize("NFKC", body or "").strip()
-    for _ in range(3):
-        prev = s
-        s = _EN_DATELINE_PREFIX_RE.sub("", s)
-        s = _EN_WIRE_PREFIX_RE.sub("", s)
-        s = _ZH_DATELINE_PREFIX_RE.sub("", s)
-        if s == prev:
-            break
-    return s.strip()
-
-
-def _normalized_lead_chars(body: str | None, limit: int = 350) -> str:
-    stripped = _strip_datelines(body)
-    alnum_cjk = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", stripped.lower())
-    return alnum_cjk[:limit]
-
-
-def _fingerprint(title: str | None, lead: str | None) -> str:
-    base = _norm_title(title)[:120] + "|" + re.sub(r"\s+", " ", (lead or "")[:400]).lower()
-    return hashlib.sha1(base.encode("utf-8")).hexdigest()[:24]
+# ---------------------------------------------------------------------------
+# 1. 材料身份（唯一实现：identity_service.resolver.resolve_material）
+# ---------------------------------------------------------------------------
 
 
 def compute_identity(
@@ -140,67 +115,35 @@ def compute_identity(
     canonical_url: str | None = None,
     meta: dict | None = None,
 ) -> tuple[str, str]:
-    """返回 `(source_identity, source_identity_kind)`。"""
-    # 1) 优先从 URL / canonical_url / 标题 / 结构化 meta 提取自身编号（防止误抓正文参考文献里的他人 DOI！）
-    header_text = " ".join([(url or ""), (canonical_url or ""), (title or "")])
-    mz = _ZENODO_REC_RE.search(header_text)
-    if mz:
-        return f"DOI:10.5281/zenodo.{mz.group(1)}", "DOI"
-    m = _DOI_RE.search(header_text)
-    if m:
-        return "DOI:" + m.group(1).lower().rstrip(".,;)"), "DOI"
-    m = _ARXIV_RE.search(header_text)
-    if m:
-        return "ARXIV:" + m.group(1), "ARXIV"
-    if meta and isinstance(meta, dict):
-        doi = str(meta.get("doi") or "").strip().lower().rstrip(".")
-        if doi.startswith("10."):
-            return "DOI:" + doi, "DOI"
-        aid = str(meta.get("arxiv_id") or "").strip()
-        if aid:
-            return "ARXIV:" + aid, "ARXIV"
-    # 2) 仅在正文前 450 字符（文头元数据区，不含后文引用）查找自身 DOI / arXiv
-    lead_meta = (body or "")[:450]
-    m = _DOI_RE.search(lead_meta)
-    if m:
-        return "DOI:" + m.group(1).lower().rstrip(".,;)"), "DOI"
-    m = _ARXIV_RE.search(lead_meta)
-    if m:
-        return "ARXIV:" + m.group(1), "ARXIV"
+    """返回 `(source_identity, source_identity_kind)`。
 
-    host = ""
-    path = ""
-    for u in (canonical_url, url):
-        if not u:
-            continue
-        mm = re.match(r"https?://([^/]+)(/.*)?$", u)
-        if mm:
-            host = mm.group(1).lower().replace("www.", "")
-            path = (mm.group(2) or "/").rstrip("/")
-            break
+    SIG-04 修复点：正文里的 DOI/arXiv **不再**算本文自身标识（只有
+    `DOI: 10.x`、`doi.org/10.x`、`arXiv:2601.` 这类**带标签的文头元数据**才算），
+    其余一律成为 `cites` 关系边 → 两篇独立评议各自保留自己的材料键。
+    """
+    res = resolve_article_material(article_id=article_id, url=url, title=title, body=body,
+                                  canonical_url=canonical_url, meta=meta)
+    return res.material_key, res.kind
 
-    # 跨站通稿 / 通讯社转载识别：剥离电头后的前 350 个规范化非空白字符指纹
-    # 同时校验字符三元组多样性（排除测试中 "正文..."*60 / "body "*100 等低熵占位串误碰）
-    lead_norm = _normalized_lead_chars(body, limit=350)
-    tris = {lead_norm[i:i + 3] for i in range(len(lead_norm) - 2)} if len(lead_norm) >= 3 else set()
-    has_wire_or_press = bool(
-        _PRESS_HINTS.search((body or "")[:1500])
-        or _EN_WIRE_PREFIX_RE.search((body or "")[:200])
-        or _ZH_DATELINE_PREFIX_RE.search((body or "")[:200])
-        or host.startswith(("prnewswire", "businesswire", "globenewswire", "accesswire"))
-    )
-    if (has_wire_or_press and len(lead_norm) >= 40 and len(tris) >= 15) or (
-        len(lead_norm) >= 60 and len(tris) >= 28
-    ):
-        digest = hashlib.sha1(lead_norm.encode("utf-8")).hexdigest()[:24]
-        return "REPRINT:" + digest, ("PRESS_RELEASE" if has_wire_or_press else "REPRINT")
 
-    lead = (body or "")[:400]
-    if host and path and path not in ("/", ""):
-        return "URL:%s:%s" % (host, hashlib.sha1(path.encode("utf-8")).hexdigest()[:16]), "URL"
-    if title:
-        return "TITLE:" + _fingerprint(title, lead), "TITLE_FINGERPRINT"
-    return "UNKNOWN:%d" % article_id, "UNKNOWN"
+def resolve_article_material(
+    *,
+    article_id: int,
+    url: str | None,
+    title: str | None,
+    body: str | None,
+    canonical_url: str | None = None,
+    meta: dict | None = None,
+) -> MaterialResolution:
+    """完整材料解析（含 `own_identifiers` / `cited_identifiers` / `relations`）。"""
+    res = resolver.resolve_material(url=url, canonical_url=canonical_url, title=title,
+                                   body=body, meta=meta)
+    if res.material_key == "UNKNOWN:0":
+        return MaterialResolution(material_key="UNKNOWN:%d" % article_id, kind="UNKNOWN",
+                                  own_identifiers=res.own_identifiers,
+                                  cited_identifiers=res.cited_identifiers,
+                                  relations=res.relations, uncertain=True, basis=res.basis)
+    return res
 
 
 def material_key_of(article: Article) -> str:
@@ -217,52 +160,131 @@ def material_key_of(article: Article) -> str:
     return ident or (article.canonical_url or f"AID:{article.article_id}")
 
 
-def publisher_key_of(article: Article) -> str:
-    if article.pub_id:
-        return f"PUB:{article.pub_id}"
-    dom = root_domain_of(article.canonical_url or article.original_url)
-    if dom:
-        return f"DOM:{dom}"
-    meta = article.source_metadata if isinstance(article.source_metadata, dict) else {}
-    s_pub = str(meta.get("search_publisher") or "").strip().lower()
-    if s_pub:
-        return f"NAME:{s_pub}"
-    return f"AID:{article.article_id}"
+# ---------------------------------------------------------------------------
+# 2. registry 索引（机构 / 角色 / 分组）—— 一次查询，多处复用
+# ---------------------------------------------------------------------------
 
 
-def _max_bipartite_matching(pairs: list[tuple[str, str]]) -> int:
-    """计算 `(material_key, publisher_key)` 集合上的最大二分图匹配基数：
-      · 任一独立来源链最多占用 1 个 `source_identity` 组，且最多占用 1 个发布机构/根域名；
-      · 严格满足：同 DOI 双站=1、同通稿多站=1、同机构多文=1、双源双机构=2。
+class _RegistryLookup:
+    """`registry_sources` + `material_links` 的只读索引。
+
+    取不到治理表（例如只装了 Phase-1 表的老库、或审计用的最小 fixture）时返回 None，
+    调用方据此退回 legacy `pub_id` 口径——**绝不**把 absence-of-data 说成 primary。
     """
-    if not pairs:
-        return 0
-    adj: dict[str, set[str]] = {}
-    for m_key, p_key in pairs:
-        adj.setdefault(m_key, set()).add(p_key)
 
-    match_pub: dict[str, str] = {}
+    def __init__(self, sources: list[dict], links: list[dict]):
+        self.by_source = {s["source_id"]: s for s in sources}
+        self.by_legacy_pub: dict[str, list[dict]] = {}
+        for s in sources:
+            if s.get("legacy_pub_id"):
+                self.by_legacy_pub.setdefault(s["legacy_pub_id"], []).append(s)
+        # article_id → source_id（优先 is_primary_material 的那条边）
+        self.article_source: dict[int, str] = {}
+        for row in sorted(links, key=lambda r: (not r.get("is_primary_material"), r.get("id") or 0)):
+            self.article_source.setdefault(int(row["article_id"]), row.get("source_id") or "")
 
-    def _dfs(m_node: str, visited: set[str]) -> bool:
-        for p_node in adj.get(m_node, ()):
-            if p_node in visited:
-                continue
-            visited.add(p_node)
-            if p_node not in match_pub or _dfs(match_pub[p_node], visited):
-                match_pub[p_node] = m_node
-                return True
-        return False
+    def source_for_article(self, article) -> dict | None:
+        sid = self.article_source.get(int(getattr(article, "article_id", 0) or 0))
+        if sid and sid in self.by_source:
+            return self.by_source[sid]
+        meta = getattr(article, "source_metadata", None)
+        if isinstance(meta, dict):
+            rid = str(meta.get("registry_source_id") or "")
+            if rid and rid in self.by_source:
+                return self.by_source[rid]
+        pub = getattr(article, "pub_id", None)
+        if pub:
+            hits = self.by_legacy_pub.get(pub) or []
+            if len(hits) == 1:
+                return hits[0]
+        return None
 
-    matched = 0
-    for m_node in adj:
-        if _dfs(m_node, set()):
-            matched += 1
-    return matched
+
+def _load_registry(session=None) -> _RegistryLookup | None:
+    sql_sources = ("SELECT source_id, legacy_pub_id, organization_id, publisher_role, role, "
+                   "source_group_id FROM registry_sources")
+    sql_links = ("SELECT id, article_id, source_id, is_primary_material FROM material_links"
+                 " WHERE article_id IS NOT NULL")
+    try:
+        if session is not None and hasattr(session, "execute"):
+            sources = [dict(r._mapping) for r in session.execute(text(sql_sources)).fetchall()]
+            links = [dict(r._mapping) for r in session.execute(text(sql_links)).fetchall()]
+        else:
+            con = raw_connect()
+            try:
+                con.row_factory = None
+                cur = con.execute(sql_sources)
+                cols = [c[0] for c in cur.description]
+                sources = [dict(zip(cols, row)) for row in cur.fetchall()]
+                cur = con.execute(sql_links)
+                cols = [c[0] for c in cur.description]
+                links = [dict(zip(cols, row)) for row in cur.fetchall()]
+            finally:
+                con.close()
+    except Exception:  # noqa: BLE001 —— 治理表缺失/老库：退回 legacy 口径
+        return None
+    if not sources:
+        return None
+    return _RegistryLookup(sources, links)
+
+
+# ---------------------------------------------------------------------------
+# 3. 独立性（ID-03）
+# ---------------------------------------------------------------------------
+
+
+def independence_of_article(article: Article, *,
+                            lookup: _RegistryLookup | None = None) -> IndependenceResolution:
+    """一篇材料算不算独立来源（按**原始机构** + 来源角色）。"""
+    lookup = lookup or _load_registry()
+    row = lookup.source_for_article(article) if lookup else None
+    if row:
+        role = str(row.get("publisher_role") or row.get("role") or "").strip().lower()
+        return resolver.resolve_independence(
+            organization_id=row.get("organization_id"),
+            publisher_role=role or None,
+            source_group_id=row.get("source_group_id"),
+            fallback_key="SRC:" + str(row.get("source_id") or ""))
+    # ---- legacy（v0.5 数据，没有 registry_sources 行）：保留旧 pub_id 口径并标注
+    pub = getattr(article, "pub_id", None)
+    dom = root_domain_of(getattr(article, "canonical_url", None)
+                         or getattr(article, "original_url", None))
+    if pub:
+        key = "LEGACY:PUB:%s" % pub
+    elif dom:
+        key = "LEGACY:DOM:%s" % dom
+    else:
+        key = "LEGACY:AID:%s" % getattr(article, "article_id", 0)
+    return IndependenceResolution(
+        key=key, organization_id=None, publisher_role="legacy_unknown", independent=True,
+        basis="legacy_pub_id", uncertain=True,
+        note="该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险")
+
+
+def publisher_key_of(article: Article, *, lookup: _RegistryLookup | None = None) -> str:
+    """**独立性键**（不再是裸 `PUB:<pub_id>`）。
+
+    `ORG:<organization_id>` = 独立一手来源；`GROUP:<…>` = 索引/聚合/镜像/转载角色；
+    `UNCERTAIN:<…>` = 角色或机构未知；`LEGACY:…` = 无治理记录的旧数据。
+    """
+    return independence_of_article(article, lookup=lookup).key
 
 
 def count_independent_sources_for_articles(article_ids: list[int], *, session=None) -> int:
-    """给定一组 `support_article_ids`，计算其真实独立来源数（绝不用 `len(article_ids)`）。"""
-    clean_ids = []
+    """给定一组 `support_article_ids`，计算其**真实独立来源数**（绝不用 `len(article_ids)`）。
+
+    口径：`(material_key, independence_key)` 最大二分图匹配，但**只有独立角色/机构参与匹配**：
+      * 同一材料多来源（同 DOI / 同通稿 / 同 URL）= 1；
+      * 同一机构多栏目/多语种/多域名 = 1；
+      * 索引站、聚合站、镜像站、转载角色**不增数**；
+      * 两个确实互不隶属的机构 = 2（正例必须保留）。
+    """
+    return count_independent_detail(article_ids, session=session)["independent_source_count"]
+
+
+def count_independent_detail(article_ids: list[int], *, session=None) -> dict:
+    """同上的完整口径：计数 + 每个材料的独立性明细（不确定性显式列出，方便审计）。"""
+    clean_ids: list[int] = []
     for x in (article_ids or []):
         try:
             v = int(x)
@@ -271,16 +293,33 @@ def count_independent_sources_for_articles(article_ids: list[int], *, session=No
         except Exception:  # noqa: BLE001
             continue
     if not clean_ids:
-        return 0
+        return {"independent_source_count": 0, "articles": [], "independent_organizations": 0,
+                "uncertain": 0, "non_independent": 0, "legacy": 0}
 
-    def _calc(s) -> int:
+    def _calc(s) -> dict:
+        lookup = _load_registry(s)
         pairs: list[tuple[str, str]] = []
+        rows: list[dict] = []
+        resolutions: list[IndependenceResolution] = []
         for aid in clean_ids:
             a = s.get(Article, aid)
             if a is None:
                 continue
-            pairs.append((material_key_of(a), publisher_key_of(a)))
-        return _max_bipartite_matching(pairs)
+            m_key = material_key_of(a)
+            ind = independence_of_article(a, lookup=lookup)
+            resolutions.append(ind)
+            rows.append({"article_id": aid, "material_key": m_key, **ind.to_dict()})
+            if ind.independent:
+                pairs.append((m_key, ind.key))
+        return {
+            "independent_source_count": resolver.count_independent(pairs),
+            "independent_organizations": resolver.count_independent_organizations(resolutions),
+            "articles": rows,
+            "uncertain": sum(1 for r in resolutions if r.uncertain),
+            "non_independent": sum(1 for r in resolutions
+                                   if not r.independent and not r.uncertain),
+            "legacy": sum(1 for r in resolutions if r.basis == "legacy_pub_id"),
+        }
 
     if session is not None:
         return _calc(session)
@@ -288,11 +327,95 @@ def count_independent_sources_for_articles(article_ids: list[int], *, session=No
         return _calc(s)
 
 
+# ---------------------------------------------------------------------------
+# 4. 材料关系边（cites）：引用不是身份（SIG-04）
+# ---------------------------------------------------------------------------
+
+
+def persist_material_relations(article_id: int, resolution: MaterialResolution, *,
+                               session=None, created_by: str = "source_identity") -> int:
+    """把 `cites` 关系写进 `material_links`（幂等：已存在则跳过）。返回新写的边数。
+
+    为什么用 `material_links` 而不是新表：那张表建模的就是"材料 ⇄ 文章"边，
+    `link_kind` 已可承载 `exact/reprint/near_dup`，这里加 `cites` 不改变它的唯一键语义
+    （`(material_key, article_id)`），因此**不需要** alembic 迁移。
+    """
+    from app.registry.models import MaterialLink
+
+    rels = [r for r in (resolution.relations or []) if r.get("type") == "cites"]
+    if not rels:
+        return 0
+    written = 0
+
+    def _run(s) -> int:
+        nonlocal written
+        for rel in rels:
+            target = str(rel.get("target") or "")[:80]
+            if not target:
+                continue
+            exists = s.execute(
+                select(MaterialLink.id).where(MaterialLink.material_key == target,
+                                              MaterialLink.article_id == article_id).limit(1)
+            ).first()
+            if exists:
+                continue
+            s.add(MaterialLink(material_key=target, article_id=article_id, source_id=None,
+                               link_kind=LINK_CITES,
+                               confidence=float(rel.get("confidence") or 0.6),
+                               is_primary_material=False, created_by=created_by))
+            written += 1
+        return written
+
+    if session is not None:
+        return _run(session)
+    with session_scope() as s:
+        return _run(s)
+
+
+def cited_materials(article_id: int, *, session=None) -> list[str]:
+    """查一个材料**引用**了哪些材料（关系边可查，证明"引用 ≠ 同一材料"）。"""
+    from app.registry.models import MaterialLink
+
+    def _run(s) -> list[str]:
+        rows = s.execute(
+            select(MaterialLink.material_key).where(MaterialLink.article_id == article_id,
+                                                    MaterialLink.link_kind == LINK_CITES)
+        ).fetchall()
+        return sorted({r[0] for r in rows})
+
+    if session is not None:
+        return _run(session)
+    with session_scope() as s:
+        return _run(s)
+
+
+def citing_articles(material_key: str, *, session=None) -> list[int]:
+    """反过来查：哪些文章引用了某个材料键。"""
+    from app.registry.models import MaterialLink
+
+    def _run(s) -> list[int]:
+        rows = s.execute(
+            select(MaterialLink.article_id).where(MaterialLink.material_key == material_key,
+                                                  MaterialLink.link_kind == LINK_CITES)
+        ).fetchall()
+        return sorted({int(r[0]) for r in rows})
+
+    if session is not None:
+        return _run(session)
+    with session_scope() as s:
+        return _run(s)
+
+
+# ---------------------------------------------------------------------------
+# 5. 事件四维计数
+# ---------------------------------------------------------------------------
+
+
 def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -> dict:
     """计算并（可选）写回事件的四维证据统计：
       1. `article_count`
       2. `primary_material_count`
-      3. `independent_source_count`
+      3. `independent_source_count`   ← v0.6.2 起按**原始机构 + 角色**计数（ID-03）
       4. `verified_evidence_count`
     """
     from ..event_models import Event, EventArticle, EventClaim
@@ -338,6 +461,9 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
         materials: set[str] = set()
         pairs: list[tuple[str, str]] = []
         verified_materials: set[str] = set()
+        lookup = _load_registry(s)
+        ind_orgs: set[str] = set()
+        uncertain = 0
 
         for ea in ea_rows:
             a = s.get(Article, ea.article_id)
@@ -345,7 +471,13 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
                 continue
             total_articles += 1
             m_key = material_key_of(a)
-            p_key = publisher_key_of(a)
+            ind = independence_of_article(a, lookup=lookup)
+            if ind.independent:
+                pairs.append((m_key, ind.key))
+                if ind.organization_id:
+                    ind_orgs.add(ind.organization_id)
+            elif ind.uncertain:
+                uncertain += 1
             if not a.source_identity and persist:
                 ident, ikind = compute_identity(
                     article_id=a.article_id, url=a.original_url,
@@ -357,7 +489,6 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
                 a.source_identity_kind = ikind
                 m_key = ident
             materials.add(m_key)
-            pairs.append((m_key, p_key))
 
             has_ed_verified = a.article_id in verified_ed_aids
             has_tier_sa_claim = (
@@ -371,12 +502,15 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
             if has_ed_verified or has_tier_sa_claim:
                 verified_materials.add(m_key)
 
-        ind_sources = _max_bipartite_matching(pairs)
+        ind_sources = resolver.count_independent(pairs)
         res = {
             "article_count": total_articles,
             "primary_material_count": len(materials),
             "independent_source_count": ind_sources,
             "verified_evidence_count": len(verified_materials),
+            # 口径明细（不写库，供审计/接口展示）
+            "independent_organization_count": len(ind_orgs),
+            "uncertain_independence_count": uncertain,
         }
         if persist:
             e.article_count = res["article_count"]
@@ -392,25 +526,32 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
 
 
 def assign_identity(article_id: int) -> dict:
-    """计算并写回一篇文章的 source_identity（幂等，已有则跳过）"""
+    """计算并写回一篇文章的 `source_identity`（幂等，已有则跳过），并落 `cites` 关系边。"""
     with session_scope() as s:
         a = s.get(Article, article_id)
         if a is None:
             return {"ok": False, "error": "NOT_FOUND"}
         if a.source_identity:
+            res = resolve_article_material(
+                article_id=article_id, url=a.original_url, title=a.original_title,
+                body=a.clean_content, canonical_url=a.canonical_url,
+                meta=(a.source_metadata if isinstance(a.source_metadata, dict) else None))
+            edges = persist_material_relations(article_id, res, session=s)
             return {"ok": True, "skipped": True, "identity": a.source_identity,
-                    "kind": a.source_identity_kind}
-        ident, kind = compute_identity(
+                    "kind": a.source_identity_kind, "relation_edges": edges}
+        res = resolve_article_material(
             article_id=article_id, url=a.original_url, title=a.original_title,
             body=a.clean_content, canonical_url=a.canonical_url,
             meta=(a.source_metadata if isinstance(a.source_metadata, dict) else None))
-        a.source_identity = ident
-        a.source_identity_kind = kind
-        return {"ok": True, "identity": ident, "kind": kind}
+        a.source_identity = res.material_key
+        a.source_identity_kind = res.kind
+        edges = persist_material_relations(article_id, res, session=s)
+        return {"ok": True, "identity": res.material_key, "kind": res.kind,
+                "relation_edges": edges, "cited": list(res.cited_identifiers)}
 
 
 def backfill(limit: int = 0) -> dict:
-    """给历史文章补 source_identity"""
+    """给历史文章补 source_identity（顺带补 `cites` 关系边）。"""
     con = raw_connect()
     try:
         sql = "SELECT article_id FROM articles WHERE COALESCE(source_identity,'')=''"

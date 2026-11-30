@@ -1,0 +1,94 @@
+{
+  "schema": "iw.v062.sec_repro/1",
+  "before": {
+    "global_enabled_env": "false",
+    "js_render_enabled": false,
+    "renderer_has_page_route": false,
+    "collect_with_global_off": {
+      "render_called": [
+        "http://127.0.0.1/private"
+      ],
+      "render_calls": 1,
+      "collect_ok": false,
+      "reason_code": "ADAPTER_REQUIRED",
+      "error_type": "ADAPTER",
+      "private_url_reached_renderer": true
+    },
+    "render_with_global_off": {
+      "ok": false,
+      "error": "导入失败：No module named 'playwright'",
+      "reason_code": null,
+      "launch_calls": 0,
+      "navigations": 0,
+      "navigations_recorded": []
+    },
+    "route_decisions": {
+      "implemented": false,
+      "note": "渲染器内无 page.route/route_decision 接线"
+    },
+    "severity_claim": "IW_REGISTRY_JS_RENDER=false 只在 probe_service 检查；collect 路径仍把 http://127.0.0.1/private 交给渲染器，且无 page.route 守卫"
+  },
+  "git_head": "dcca5bb199285b6d7fec6d793336ccec75effb9a",
+  "labels_recorded": [
+    "after",
+    "before"
+  ],
+  "after": {
+    "global_enabled_env": "false",
+    "js_render_enabled": false,
+    "renderer_has_page_route": true,
+    "collect_with_global_off": {
+      "render_called": [],
+      "render_calls": 0,
+      "collect_ok": false,
+      "reason_code": "JS_RENDER_DISABLED",
+      "error_type": "ADAPTER",
+      "private_url_reached_renderer": false
+    },
+    "render_with_global_off": {
+      "ok": false,
+      "error": "Playwright 渲染总开关关闭（IW_REGISTRY_JS_RENDER=false）：零导航，未渲染任何页面",
+      "reason_code": "JS_RENDER_DISABLED",
+      "launch_calls": 0,
+      "navigations": 0,
+      "navigations_recorded": []
+    },
+    "route_decisions": {
+      "file": {
+        "action": "abort",
+        "reason": "SCHEME_BLOCKED",
+        "url": "file:///etc/passwd",
+        "detail": "scheme='file'"
+      },
+      "data": {
+        "action": "abort",
+        "reason": "SCHEME_BLOCKED",
+        "url": "data:text/html,<h1>x</h1>",
+        "detail": "scheme='data'"
+      },
+      "private_ip": {
+        "action": "abort",
+        "reason": "CROSS_ORIGIN_BLOCKED",
+        "url": "http://127.0.0.1:1/private.png",
+        "detail": "origin=http://127.0.0.1:1 allowed=http://origin.repro.example:4465"
+      },
+      "cross_origin": {
+        "action": "abort",
+        "reason": "CROSS_ORIGIN_BLOCKED",
+        "url": "http://other.repro.example:4466/x",
+        "detail": "origin=http://other.repro.example:4466 allowed=http://origin.repro.example:4465"
+      },
+      "same_origin": {
+        "action": "allow",
+        "reason": null,
+        "url": "http://origin.repro.example:4465/pixel.png",
+        "detail": null,
+        "pinned_ip": "127.0.0.1",
+        "resolved_ips": [
+          "127.0.0.1"
+        ]
+      }
+    },
+    "severity_claim": "IW_REGISTRY_JS_RENDER=false 只在 probe_service 检查；collect 路径仍把 http://127.0.0.1/private 交给渲染器，且无 page.route 守卫"
+  }
+}

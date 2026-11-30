@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/ArduPilot/ardupilot/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/ArduPilot/ardupilot/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/ArduPilot/ardupilot/releases.atom"/>
+  <title>Release notes from ardupilot</title>
+  <updated>2026-11-14T00:27:46Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/Tracker-4.7.3</id>
+    <updated>2026-11-19T22:26:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/Tracker-4.7.3"/>
+    <title>Tracker-4.7.3</title>
+    <content type="html">&lt;p&gt;Tracker-4.7.3 was released on 19-Nov-2026&lt;br&gt;
+Release announcement: &lt;a href=&quot;https://discuss.ardupilot.org/t/tracker-4-7-3-released/146258&quot; rel=&quot;nofollow&quot;&gt;https://discuss.ardupilot.org/t/tracker-4-7-3-released/146258&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/Sub-4.7.3</id>
+    <updated>2026-11-19T22:25:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/Sub-4.7.3"/>
+    <title>Sub-4.7.3</title>
+    <content type="html">&lt;p&gt;Sub-4.7.3 was released on 19-Nov-2026&lt;br&gt;
+Release announcement: &lt;a href=&quot;https://discuss.ardupilot.org/t/sub-4-7-3-released/146259&quot; rel=&quot;nofollow&quot;&gt;https://discuss.ardupilot.org/t/sub-4-7-3-released/146259&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/Rover-4.7.3</id>
+    <updated>2026-11-19T22:29:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/Rover-4.7.3"/>
+    <title>Rover-4.7.3</title>
+    <content type="html">&lt;p&gt;Rover-4.7.3 was released as the stable firmware for rovers and boats on 19-Nov-2026&lt;br&gt;
+Release announcement: &lt;a href=&quot;https://discuss.ardupilot.org/t/rover-4-7-3-released/146257&quot; rel=&quot;nofollow&quot;&gt;https://discuss.ardupilot.org/t/rover-4-7-3-released/146257&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/Plane-4.7.3</id>
+    <updated>2026-11-19T22:28:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/Plane-4.7.3"/>
+    <title>Plane-4.7.3</title>
+    <content type="html">&lt;p&gt;Plane-4.7.3 was released as the stable version for fixed wing and VTOLs on 19-Nov-2026&lt;br&gt;
+Release announcement: &lt;a href=&quot;https://discuss.ardupilot.org/t/plane-4-7-3-released/146260&quot; rel=&quot;nofollow&quot;&gt;https://discuss.ardupilot.org/t/plane-4-7-3-released/146260&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/Copter-4.7.3</id>
+    <updated>2026-11-19T22:28:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/Copter-4.7.3"/>
+    <title>Copter-4.7.3</title>
+    <content type="html">&lt;p&gt;Copter-4.7.3 was released as the stable version for multicopters and traditional helicopters on 19-Nov-2026&lt;br&gt;
+Release announcement: &lt;a href=&quot;https://discuss.ardupilot.org/t/copter-4-7-3-released/146256&quot; rel=&quot;nofollow&quot;&gt;https://discuss.ardupilot.org/t/copter-4-7-3-released/146256&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/ArduSub-stable</id>
+    <updated>2026-11-14T00:27:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/ArduSub-stable"/>
+    <title>ArduSub-stable: Plane: version to 4.7.3</title>
+    <content type="html">&lt;p&gt;Co-Authored-By: Claude Opus 5.5 &lt;a href=&quot;mailto:noreply@anthropic.com&quot;&gt;noreply@anthropic.com&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/ArduSub-beta</id>
+    <updated>2026-11-14T00:27:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/ArduSub-beta"/>
+    <title>ArduSub-beta: Plane: version to 4.7.3</title>
+    <content type="html">&lt;p&gt;Co-Authored-By: Claude Opus 5.5 &lt;a href=&quot;mailto:noreply@anthropic.com&quot;&gt;noreply@anthropic.com&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/ArduPlane-stable</id>
+    <updated>2026-11-14T00:27:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/ArduPlane-stable"/>
+    <title>ArduPlane-stable: Plane: version to 4.7.3</title>
+    <content type="html">&lt;p&gt;Co-Authored-By: Claude Opus 5.5 &lt;a href=&quot;mailto:noreply@anthropic.com&quot;&gt;noreply@anthropic.com&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/ArduPlane-beta</id>
+    <updated>2026-11-14T00:27:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/ArduPlane-beta"/>
+    <title>ArduPlane-beta: Plane: version to 4.7.3</title>
+    <content type="html">&lt;p&gt;Co-Authored-By: Claude Opus 5.5 &lt;a href=&quot;mailto:noreply@anthropic.com&quot;&gt;noreply@anthropic.com&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/7512484/ArduCopter-stable-heli</id>
+    <updated>2026-11-14T00:27:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ArduPilot/ardupilot/releases/tag/ArduCopter-stable-heli"/>
+    <title>ArduCopter-stable-heli: Plane: version to 4.7.3</title>
+    <content type="html">&lt;p&gt;Co-Authored-By: Claude Opus 5.5 &lt;a href=&quot;mailto:noreply@anthropic.com&quot;&gt;noreply@anthropic.com&lt;/a&gt;&lt;/p&gt;</content>
+    <author>
+      <name>rmackay9</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1498098?s=60&amp;v=4"/>
+  </entry>
+</feed>

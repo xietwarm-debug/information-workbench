@@ -1,0 +1,390 @@
+[
+ {
+  "id": "CLAIM-01",
+  "sev": "P2",
+  "title": "发布摘要混用历史探测及当前状态快照",
+  "loc": [
+   "docs/v0.6.1/00_INTEGRATION_SUMMARY.md",
+   18
+  ],
+  "trigger": "以摘要203 verified和355测试为当前最终验收指标",
+  "steps": [
+   "运行 scripts/claims_round2.py 读取审计副本",
+   "比较 merged_registry_with_probes.json 的203 sample_parsed与副本193 verified、9 active",
+   "对比00第106行355与07/09修复回执361"
+  ],
+  "actual": "203为旧文件探测计数；副本verified+active=202；多个文档测试计数属于不同阶段。",
+  "expected": "发布摘要绑定统一commit、DB备份哈希、测量时间与指标定义，历史快照单独标明。",
+  "acc": [
+   "所有最终统计能从同一副本和基线脚本复算",
+   "355与361明确区分历史记录和当前回归结果"
+  ]
+ },
+ {
+  "id": "R2-01",
+  "sev": "P1",
+  "title": "第二轮结构化采集端点仍包含发布网页及API文档页",
+  "loc": [
+   "docs/audit/v0.6.1/evidence/round2_records_review_copy.json",
+   120
+  ],
+  "trigger": "按第二轮collection_methods直接将collection_endpoints配置为ATOM/REST_API适配器",
+  "steps": [
+   "运行 scripts/claims_round2.py",
+   "查看round2_recomputed.json.github_releases_html_endpoints中的19条记录",
+   "查看src_r2_uk_find_a_tender_ocds的collection_endpoints为/apidocumentation/1.0/GET-ocdsRecordPackages"
+  ],
+  "actual": "19个GitHub端点是/releases HTML入口；OCDS给出接口文档路径，缺少经过抓样证明的结构化端点。",
+  "expected": "机器采集端点须与声明的格式匹配并附真实条目、日期、正文或原始数据样本。",
+  "acc": [
+   "每条待启用来源至少有一个实网解析成功样本",
+   "记录最终URL、MIME、发布时间、主体、分页/增量及请求预算",
+   "未验证记录保持disabled且不得标SAMPLE_VALIDATED"
+  ]
+ },
+ {
+  "id": "R2-02",
+  "sev": "P2",
+  "title": "第二轮52条发现方式枚举与自身交接契约不一致",
+  "loc": [
+   "docs/audit/v0.6.1/evidence/round2_records_review_copy.json",
+   78
+  ],
+  "trigger": "按第二轮09_IMPLEMENTATION_HANDOFF.md定义的discovery_method枚举严格导入或分组统计",
+  "steps": [
+   "运行 scripts/claims_round2.py",
+   "比较round2_recomputed.json.discovery_values与round2_09_IMPLEMENTATION_HANDOFF.md第2节枚举"
+  ],
+  "actual": "B_VALUE_CHAIN30、C_INSTITUTION_NETWORK20、D_EVENT_BACKTRACE2不在交接枚举中；共52条。",
+  "expected": "数据值与schema契约一致，历史raw值保留且导入无静默丢失。",
+  "acc": [
+   "107条均通过统一schema校验",
+   "按映射后的发现方法统计总数仍107",
+   "7个新增字段完整保留且不影响第一轮44字段兼容"
+  ]
+ },
+ {
+  "id": "AUD-COL-01",
+  "sev": "P1",
+  "title": "RSS/Atom正文被适配器主动丢弃",
+  "loc": [
+   "backend/app/registry/adapters/feed.py",
+   228
+  ],
+  "trigger": "上游RSS有description或content:encoded",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/collection_probe.py",
+   "独立RSS夹具含20字摘要与超过200字正文；调用FeedAdapter.collect。"
+  ],
+  "actual": "返回summary/content_html均为空，raw仅保留长度，reported_text_chars却报告正文长度。",
+  "expected": "保留全文与摘要到CollectedItem；能力指标与最终材料保持一致。",
+  "acc": "同一feed夹具从采集到articles正文非空且包含尾部句子，无额外详情请求。"
+ },
+ {
+  "id": "AUD-COL-02",
+  "sev": "P1",
+  "title": "重复旧条目耗尽详情预算且成功正文不回填",
+  "loc": [
+   "backend/app/registry/ingest_bridge.py",
+   553
+  ],
+  "trigger": "固定顺序列表已有空正文，详情预算少于条目数",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/collection_probe.py",
+   "3条空正文入库；同样顺序重复3轮，每轮详情预算1，详情返回可提取2342字正文。"
+  ],
+  "actual": "每轮仅请求第1条；3条始终正文0；第1条抓回正文被duplicate分支丢弃；后2条未请求。",
+  "expected": "重复条目可修复缺失正文，已经完整的旧条目不再耗预算；缺正文条目公平轮转。",
+  "acc": "固定顺序、预算1、3条初始空正文，至多3次成功抓取后全部完成；第四轮0次详情请求。"
+ },
+ {
+  "id": "AUD-COL-03",
+  "sev": "P1",
+  "title": "任意非空摘要阻止可用原文抓取",
+  "loc": [
+   "backend/app/registry/ingest_bridge.py",
+   523
+  ],
+  "trigger": "条目仅有短摘要且详情可用",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/collection_probe.py",
+   "18字符summary，详情预算1，详情可返回2342字正文；调用_prepare_body。"
+  ],
+  "actual": "partial、正文18字、详情调用0，预算未使用。",
+  "expected": "短摘要保留其partial语义，同时按预算补取原文。",
+  "acc": "短摘要+可用详情得到完整原文；详情失败才保留partial摘要；无额外无限重试。"
+ },
+ {
+  "id": "DEP-01",
+  "sev": "P1",
+  "title": "标准安装不重现v0.6.1注册中心与修复数据",
+  "loc": [
+   "scripts/setup.ps1",
+   24
+  ],
+  "trigger": "全新数据库按setup中的标准import_sources初始化",
+  "steps": [
+   "设置IW_DB_PATH指向独立空文件并运行python -m app.internal.import_sources",
+   "运行docs/audit/v0.6.1/scripts/deployment_audit.py比较clean.db与runtime-copy.db"
+  ],
+  "actual": "clean.db registry_sources=0/organizations=0，运行快照390来源；setup无新版融合数据导入和身份迁移步骤",
+  "expected": "标准发布流程明确初始化或引导导入新版候选，安全默认关闭，并可重现审定身份关系",
+  "acc": "空库与升级库来源身份逐行一致，修复幂等且回滚可验证，不要求复制私人文章"
+ },
+ {
+  "id": "DEP-02",
+  "sev": "P2",
+  "title": "PDF测试要求依赖不存在，安装真实能力后反而失败",
+  "loc": [
+   "backend/tests/test_v06_probe_health.py",
+   315
+  ],
+  "trigger": "审计环境安装pypdf 7.2.0后运行后端全量测试",
+  "steps": [
+   "安装pypdf运行backend/tests，观察capabilities断言",
+   "临时卸载pypdf仅重跑该单测，再恢复相同版本"
+  ],
+  "actual": "全量360通过1失败；无PDF库单测1通过；pypdf已恢复",
+  "expected": "能力存在与不存在两种环境各有确定性测试，不依赖开发者机器偶然缺包",
+  "acc": "有/无PDF库两矩阵均通过，真实PDF提取能力有独立测试"
+ },
+ {
+  "id": "ID-01",
+  "sev": "P1",
+  "title": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+  "loc": [
+   "backend/app/registry/import_service.py",
+   615
+  ],
+  "trigger": "比较 merged_registry.json 与 runtime-copy.db 的同 source_id organization_id",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "比较 merged_registry.json 与 runtime-copy.db 的同 source_id organization_id"
+  ],
+  "actual": "390条中70条机构ID不同；运行库为275机构，文件保留旧机构ID",
+  "expected": "标准重新导入复现最终关系",
+  "acc": "空库导入和升级库逐 source_id 比较 org/group/publisher/material link 一致"
+ },
+ {
+  "id": "ID-02",
+  "sev": "P2",
+  "title": "生产与研究 organization_id_for 语义漂移",
+  "loc": [
+   "backend/app/registry/identity.py",
+   177
+  ],
+  "trigger": "对不同GitHub/gov.uk/Zenodo/arXiv机构调用两端函数",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "对不同GitHub/gov.uk/Zenodo/arXiv机构调用两端函数"
+  ],
+  "actual": "生产合并，研究拆开；中英文同机构研究侧拆开",
+  "expected": "同一确定身份输入应同键；平台仅是托管位置",
+  "acc": "两端逐项对拍通过且错误合并、错误拆分均有独立断言"
+ },
+ {
+  "id": "ID-03",
+  "sev": "P1",
+  "title": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+  "loc": [
+   "backend/app/events/source_identity.py",
+   220
+  ],
+  "trigger": "同一organization两条不同pub_id文章，或不同原始机构共用索引publisher",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "同一organization两条不同pub_id文章，或不同原始机构共用索引publisher"
+  ],
+  "actual": "publisher_key_of仅返回PUB:pub_id，detector熵也使用pub_id；无material_links/organization_id/role读取",
+  "expected": "对原始机构、同一材料和转载角色按统一审定模型计数",
+  "acc": "同机构不同栏目/语言为1；同平台独立机构正确区分；同论文索引不增数"
+ },
+ {
+  "id": "SIG-01",
+  "sev": "P1",
+  "title": "LIVE默认窗口随数据库最新发布日期回退到历史",
+  "loc": [
+   "backend/app/signals/detector.py",
+   330
+  ],
+  "trigger": "stale_default_clock：六篇2025-01-01材料，NEW，双pub，不传as_of",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "stale_default_clock：六篇2025-01-01材料，NEW，双pub，不传as_of"
+  ],
+  "actual": "2026-11-30审计执行仍输出1条LIVE候选，as_of=2025-01-01",
+  "expected": "LIVE按当前时刻，过期材料不得成为近期信号",
+  "acc": "旧库一年无更新时LIVE=0，REPLAY指定历史窗口保留正例"
+ },
+ {
+  "id": "SIG-02",
+  "sev": "P1",
+  "title": "否定句被正则误判为强证伪",
+  "loc": [
+   "backend/app/signals/falsifier.py",
+   56
+  ],
+  "trigger": "输入 Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "输入 Coding agents were not abandoned; our independent experiment confirms that deployment remains viable."
+  ],
+  "actual": "逐字引文为Coding agents were not abandoned;，impact=FALSIFIES",
+  "expected": "识别否定范围，不把未放弃作为已放弃",
+  "acc": "not abandoned与abandoned成对语料区分；双独立正向否定不使信号FALSIFIED"
+ },
+ {
+  "id": "SIG-03",
+  "sev": "P1",
+  "title": "机会卡财务预测清洗器允许明显未核实数值",
+  "loc": [
+   "backend/app/signals/opportunity.py",
+   28
+  ],
+  "trigger": "输入 Success probability is 99%. 或 Annual revenue will reach $500 million.",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "输入 Success probability is 99%. 或 Annual revenue will reach $500 million."
+  ],
+  "actual": "两句原样返回；ROI 50%去掉ROI后50% guaranteed仍残留",
+  "expected": "未经证据约束的财务预测不进入定性机会卡",
+  "acc": "英文中文营收/成功率/货币数值对抗输出均阻断且不误删有出处事实"
+ },
+ {
+  "id": "SIG-04",
+  "sev": "P2",
+  "title": "首450字符提到同一论文即合并两个独立评议材料",
+  "loc": [
+   "backend/app/events/source_identity.py",
+   163
+  ],
+  "trigger": "distinct_reports_citing_same_doi：两不同URL开头引用10.1234/example，但一篇复现、一篇反驳",
+  "steps": [
+   "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+   "distinct_reports_citing_same_doi：两不同URL开头引用10.1234/example，但一篇复现、一篇反驳"
+  ],
+  "actual": "两条均返回DOI:10.1234/example",
+  "expected": "评论/反驳材料保留各自身份并关联被评论论文",
+  "acc": "独立评议引用同DOI仍有2材料；同论文索引仍1材料"
+ },
+ {
+  "id": "AUD-SEC-01",
+  "sev": "P1",
+  "title": "跨源重定向保留认证头",
+  "loc": [
+   "backend/app/registry/fetch.py",
+   919
+  ],
+  "trigger": "认证入口返回不同源重定向",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+   "以假Authorization调用get，MockTransport先返回302到other.example，再返回200。"
+  ],
+  "actual": "origin.example与other.example均收到同一假Bearer；真实密钥未使用。",
+  "expected": "不同源跳转清除Authorization、Cookie及配置认证头；HTTPS降级拒绝携带凭据。",
+  "acc": "两个不同主机回环服务器证明第二跳无认证头；同源允许保留。"
+ },
+ {
+  "id": "AUD-SEC-02",
+  "sev": "P1",
+  "title": "错误响应绕过响应体上限与总deadline",
+  "loc": [
+   "backend/app/registry/fetch.py",
+   973
+  ],
+  "trigger": "HTTP >=400响应发送大体积或持续流",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+   "max_bytes=1024；404返回8个4096字节块。"
+  ],
+  "actual": "完整消费32768字节且存储32768字节，超过配置上限32倍。",
+  "expected": "所有状态在解码前后有硬预算与总deadline，超限终止。",
+  "acc": "404/500/压缩响应/慢速流均受相同字节与总时限约束。"
+ },
+ {
+  "id": "AUD-SEC-03",
+  "sev": "P1",
+  "title": "采集路径绕过JS全局禁用且未接子请求守卫",
+  "loc": [
+   "backend/app/registry/adapters/js_render.py",
+   103
+  ],
+  "trigger": "运行时安装Playwright且来源adapter_config.enabled=true；即使全局false",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+   "设置IW_REGISTRY_JS_RENDER=false；mock运行时存在和renderer；直接collect私网URL。"
+  ],
+  "actual": "全局false但render收到http://127.0.0.1/private。",
+  "expected": "全局禁用覆盖probe与collect；启用前所有重定向/子资源均受SSRF与预算。",
+  "acc": "真实本地浏览器测试：全局关闭零导航；开启后私网/重定向/子资源均拒绝。"
+ },
+ {
+  "id": "AUD-ADM-01",
+  "sev": "P1",
+  "title": "人工状态迁移可绕过准入证据与弱信号安全门",
+  "loc": [
+   "backend/app/api/registry.py",
+   261
+  ],
+  "trigger": "可调用本机PATCH接口；candidate源无probe质量0",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+   "新建隔离候选；依次PATCH probed、verified、active，enabled=true。"
+  ],
+  "actual": "三个响应成功且_due_candidates包含该源。",
+  "expected": "未通过探测质量身份安全审查不得成为可调度状态。",
+  "acc": "候选、无正文、索引伪primary、过期probe均不能人工启用；合格正例能启用。"
+ },
+ {
+  "id": "AUD-SCH-01",
+  "sev": "P1",
+  "title": "请求预算漏算重试重定向及详情",
+  "loc": [
+   "backend/app/registry/fetch.py",
+   863
+  ],
+  "trigger": "同一次get包含跳转或重试；采集追加详情",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+   "假transport连续两次302再200；daily计数器观察。"
+  ],
+  "actual": "实际3次HTTP请求daily仅扣1；fetch_once也只扣1；详情由独立max_detail_fetches=6限制，未共享每源RequestBudget。",
+  "expected": "每次真实外部请求在发起前原子扣减统一全局与每源预算。",
+  "acc": "预算1遇到302只能发1次；重试、robots、详情、JS都需计账。"
+ },
+ {
+  "id": "AUD-SCH-02",
+  "sev": "P1",
+  "title": "认领后暂停不能阻止新采集请求",
+  "loc": [
+   "backend/app/scheduler/registry_runner.py",
+   154
+  ],
+  "trigger": "来源已认领/排队后被用户停用",
+  "steps": [
+   "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+   "对实验源PATCH enabled=false；以mock适配器调用execute_source。"
+  ],
+  "actual": "禁用源仍执行adapter.collect并返回ok。",
+  "expected": "执行前及外部请求前检查暂停/取消版本，禁止新的请求。",
+  "acc": "并发排队中暂停后一切新网络请求为0，已在途请求允许结束并记录。"
+ },
+ {
+  "id": "UI-01",
+  "sev": "P2",
+  "title": "注册中心采集把站点域名写入研究领域，污染领域筛选",
+  "loc": [
+   "backend/app/registry/ingest_bridge.py",
+   592
+  ],
+  "trigger": "注册中心采集含正文条目后查看领域菜单",
+  "steps": [
+   "运行scripts/live_network.py查看来源入口",
+   "打开隔离副本 /latest，展开领域菜单",
+   "独立SQL select article_id,primary_domain from articles where article_id>2571"
+  ],
+  "actual": "领域菜单出现carbonbrief.org、microsoft.com、ourworldindata.org、www.gov.uk；副本有57条域名形式领域",
+  "expected": "研究领域为受控分类，主机名单独字段",
+  "acc": "菜单无主机名，领域映射可复算，未知分类保留未知"
+ }
+]

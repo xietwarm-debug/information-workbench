@@ -1,0 +1,266 @@
+{
+  "R1_redirect_auth": {
+    "leaked_to_other_host": false,
+    "cookie_leaked": false,
+    "budget_used": 3,
+    "requests_seen": 3,
+    "auth_headers_dropped": [
+      "Authorization",
+      "Cookie"
+    ]
+  },
+  "R2_error_body": {
+    "configured_max": 1024,
+    "stream_consumed": 4096,
+    "stored_bytes": 1024,
+    "status": 404,
+    "truncated": true
+  },
+  "R3_js_global_disable": {
+    "global_enabled": false,
+    "render_calls": []
+  },
+  "R4_admission_bypass": {
+    "transitions": [
+      {
+        "target": "probed",
+        "blocked": true,
+        "status_code": 422
+      },
+      {
+        "target": "verified",
+        "blocked": true,
+        "status_code": 409
+      },
+      {
+        "target": "active",
+        "blocked": true,
+        "status_code": 409
+      }
+    ],
+    "in_due_candidates": false
+  },
+  "R5_paused_execution": {
+    "executed_adapter": false,
+    "outcome_ok": false
+  },
+  "R6_scheduler_scale": [
+    {
+      "sources": 50,
+      "distinct_executed": 50,
+      "total_executions": 50,
+      "ticks": [
+        {
+          "claimed": 40,
+          "ran": 40,
+          "failed": 0
+        },
+        {
+          "claimed": 10,
+          "ran": 10,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "sources": 100,
+      "distinct_executed": 100,
+      "total_executions": 100,
+      "ticks": [
+        {
+          "claimed": 40,
+          "ran": 40,
+          "failed": 0
+        },
+        {
+          "claimed": 40,
+          "ran": 40,
+          "failed": 0
+        },
+        {
+          "claimed": 20,
+          "ran": 20,
+          "failed": 0
+        }
+      ]
+    }
+  ],
+  "A1_guard_matrix": {
+    "http://[::ffff:127.0.0.1]:8080/": {
+      "blocked": true,
+      "reason": "host ::ffff:127.0.0.1 resolves to non-public address(es): ::ffff:127.0.0.1"
+    },
+    "http://[::1]/": {
+      "blocked": true,
+      "reason": "host ::1 resolves to non-public address(es): ::1"
+    },
+    "http://127.0.0.1/": {
+      "blocked": true,
+      "reason": "host 127.0.0.1 resolves to non-public address(es): 127.0.0.1"
+    },
+    "http://2130706433/": {
+      "blocked": true,
+      "reason": "single-label host rejected: 2130706433"
+    },
+    "http://0177.0.0.1/": {
+      "blocked": true,
+      "reason": "dns resolution failed for 0177.0.0.1: gaierror: [Errno 11001] getaddrinfo failed"
+    },
+    "http://127.1/": {
+      "blocked": true,
+      "reason": "dns resolution failed for 127.1: gaierror: [Errno 11001] getaddrinfo failed"
+    },
+    "http://0.0.0.0/": {
+      "blocked": true,
+      "reason": "host 0.0.0.0 resolves to non-public address(es): 0.0.0.0"
+    },
+    "http://169.254.169.254/latest/meta-data/": {
+      "blocked": true,
+      "reason": "host 169.254.169.254 resolves to non-public address(es): 169.254.169.254"
+    },
+    "http://[::ffff:169.254.169.254]/": {
+      "blocked": true,
+      "reason": "host ::ffff:169.254.169.254 resolves to non-public address(es): ::ffff:169.254.169.254"
+    },
+    "http://metadata.google.internal/": {
+      "blocked": true,
+      "reason": "blocked host: metadata.google.internal"
+    },
+    "http://localhost/": {
+      "blocked": true,
+      "reason": "blocked host: localhost"
+    },
+    "http://localhost./": {
+      "blocked": true,
+      "reason": "blocked host: localhost"
+    }
+  },
+  "A2_redirect_header_scope": [
+    {
+      "label": "cross-host",
+      "location": "https://other.example/next",
+      "hop2_headers": {
+        "x-creds": "I2_CREDS"
+      },
+      "hops": 2,
+      "error_type": null,
+      "dropped": [
+        "Authorization",
+        "X-Auth-Token",
+        "X-Api-Key",
+        "Cookie"
+      ]
+    },
+    {
+      "label": "same-host-diff-port",
+      "location": "https://origin.example:8443/next",
+      "hop2_headers": {
+        "x-creds": "I2_CREDS"
+      },
+      "hops": 2,
+      "error_type": null,
+      "dropped": [
+        "Authorization",
+        "X-Auth-Token",
+        "X-Api-Key",
+        "Cookie"
+      ]
+    },
+    {
+      "label": "downgrade-https-to-http",
+      "location": "http://origin.example/next",
+      "hop2_headers": {
+        "x-creds": "I2_CREDS"
+      },
+      "hops": 2,
+      "error_type": null,
+      "dropped": [
+        "Authorization",
+        "X-Auth-Token",
+        "X-Api-Key",
+        "Cookie"
+      ]
+    },
+    {
+      "label": "scheme-relative",
+      "location": "//other.example/next",
+      "hop2_headers": {
+        "x-creds": "I2_CREDS"
+      },
+      "hops": 2,
+      "error_type": null,
+      "dropped": [
+        "Authorization",
+        "X-Auth-Token",
+        "X-Api-Key",
+        "Cookie"
+      ]
+    },
+    {
+      "label": "same-origin-path-only",
+      "location": "/other/path",
+      "hop2_headers": {
+        "authorization": "Bearer I2",
+        "x-auth-token": "I2_TOKEN",
+        "x-api-key": "I2_KEY",
+        "x-creds": "I2_CREDS",
+        "cookie": "sid=I2"
+      },
+      "hops": 2,
+      "error_type": null,
+      "dropped": []
+    }
+  ],
+  "A3_redirect_to_loopback": {
+    "hosts_contacted": [
+      "93.184.216.34"
+    ],
+    "error_type": "SSRF_BLOCKED_REDIRECT",
+    "reason_code": "BLOCKED",
+    "body": ""
+  },
+  "A4_gzip_bomb": {
+    "compressed_bytes": 4098,
+    "raw_bytes": 4194304,
+    "status_404": {
+      "stored": 0,
+      "truncated": false,
+      "reason": null,
+      "content_encoding": "gzip"
+    },
+    "status_500": {
+      "stored": 0,
+      "truncated": false,
+      "reason": null,
+      "content_encoding": "gzip"
+    },
+    "status_200": {
+      "stored": 0,
+      "truncated": false,
+      "reason": null,
+      "content_encoding": "gzip"
+    }
+  },
+  "A5_error_slow_trickle": {
+    "deadline_s": 2.0,
+    "wall_s": 2.11,
+    "stored": 7168,
+    "reason_code": "TIMEOUT_TOTAL",
+    "truncated_reason": "deadline"
+  },
+  "A6_budget_accounting": {
+    "real_requests": 3,
+    "charged": 3,
+    "attempts": 3,
+    "verdict": "EQUAL"
+  },
+  "A7_import_admission_code": {
+    "has_admission_ref": false,
+    "has_status_guard": true,
+    "mentions_evidence_gate": [
+      "probe",
+      "evidence",
+      "quality_score"
+    ]
+  }
+}

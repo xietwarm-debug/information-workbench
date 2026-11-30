@@ -221,6 +221,30 @@ _METRIC_OR_REG_RE = re.compile(
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?。！？；;\n])\s+|\n{2,}")
 
 
+
+def _independence_key(rec: dict, aid: int) -> tuple[str, bool]:
+    """把一条文章的"发布者身份"折算成独立性键（供 publisher_entropy / 独立信源计数）。
+
+    规则与 `events/source_identity.py`、`registry/service.independence_summary` 一致，
+    全部由 `identity_service.resolver.resolve_independence()` 给出，**本函数不自定义规则**：
+      * 独立角色 → `ORG:<organization_id>`（同机构多栏目/多语言 = 1）
+      * 索引/聚合/镜像/转载 → `GROUP:<group>`（同组只算一次）
+      * 机构未知（v0.5 老文章）→ `LEGACY:<pub_id>`，并标 uncertain（不猜成 primary）
+    """
+    try:
+        from ..identity_service import resolver as _resolver
+    except Exception:  # noqa: BLE001 - 身份服务缺失时退化为旧行为，不炸整个扫描
+        return (rec.get("pub_id") or rec.get("pub_name") or f"PUB:{aid}"), True
+    pub_id = rec.get("pub_id")
+    org = rec.get("rs_org")
+    if org:
+        res = _resolver.resolve_independence(
+            organization_id=org, publisher_role=rec.get("rs_role"),
+            source_group_id=rec.get("rs_group"), fallback_key=rec.get("rs_sid"))
+        return res.key, bool(getattr(res, "uncertain", False))
+    return (f"LEGACY:{pub_id}" if pub_id else f"PUB:{aid}"), True
+
+
 def _parse_dt(val: str | datetime | None) -> datetime | None:
     if val is None:
         return None
@@ -455,18 +479,28 @@ def detect_candidates(
             "single_source_bursts_suppressed": 0,
         }
 
-        all_rows = con.execute("""
-            SELECT a.article_id, a.pub_id, p.name AS pub_name, p.type AS pub_type,
+        # v0.6.2（ID-03 收尾）：只有库里有 registry_sources 时才 JOIN 机构/角色，
+        # 否则（v0.5 最小夹具库）退回旧口径并把独立性标为不确定——不能因为缺表就崩。
+        _has_registry = con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='registry_sources'"
+        ).fetchone() is not None
+        _extra_cols = (""",
+                   rs.organization_id AS rs_org, rs.publisher_role AS rs_role,
+                   rs.source_group_id AS rs_group, rs.source_id AS rs_sid"""
+                       if _has_registry else "")
+        _extra_join = ("\n            LEFT JOIN registry_sources rs ON rs.legacy_pub_id = a.pub_id"
+                       if _has_registry else "")
+        all_rows = con.execute("""            SELECT a.article_id, a.pub_id, p.name AS pub_name, p.type AS pub_type,
                    a.source_tier, a.value_tier, a.primary_domain, a.secondary_domains,
                    a.content_kind, a.published_at, a.collected_at, a.time_state,
                    a.discovery_method, a.duplicate_of, a.source_identity,
                    a.original_title, a.title_zh, a.summary_zh,
                    substr(COALESCE(a.clean_content, ''), 1, 2400) AS clean_body,
                    a.topic_tags,
-                   aa.entities AS aa_entities, aa.topics AS aa_topics
+                   aa.entities AS aa_entities, aa.topics AS aa_topics""" + _extra_cols + """
             FROM articles a
             LEFT JOIN publisher p ON p.pub_id = a.pub_id
-            LEFT JOIN article_analysis aa ON aa.article_id = a.article_id
+            LEFT JOIN article_analysis aa ON aa.article_id = a.article_id""" + _extra_join + """
         """).fetchall()
 
         # 文章关联的已聚类事件与主张（仅引用窗口内可见文章关联的事件）
@@ -561,7 +595,8 @@ def detect_candidates(
             rec = dict(r)
             rec["pub_dt"] = pub_dt
             rec["mat_key"] = rec["source_identity"] or f"AID:{aid}"
-            rec["pub_key"] = rec["pub_id"] or rec["pub_name"] or f"PUB:{aid}"
+            # v0.6.2（ID-03 收尾）：独立性/熵口径统一走 identity_service，不再直接用 pub_id。
+            rec["pub_key"], rec["indep_uncertain"] = _independence_key(rec, aid)
 
             if recent_start < pub_dt <= window_end_dt:
                 # LIVE 模式下额外检查 time_state：BACKFILL 补采旧闻不得冒充今日/近期新趋势

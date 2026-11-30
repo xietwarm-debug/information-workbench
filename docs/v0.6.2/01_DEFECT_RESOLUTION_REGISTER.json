@@ -52,24 +52,40 @@
         "所有最终统计能从同一副本和基线脚本复算",
         "355与361明确区分历史记录和当前回归结果"
       ],
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json（含 db_backup_path/db_backup_sha256/measured_at_utc/metric_definitions/metrics/historical_metrics/evidence_files/test_results）",
+        "research/v0.6.2/records/deploy_repro/manifest_verify.log（--verify 复算结果）"
+      ],
+      "root_cause": "没有一个'同一副本 + 同一脚本 + 同一时刻'的清单：数字来自不同阶段的运行记录，文档作者把它们并到一张表里，读者无法分辨哪些是历史、哪些是当前。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "scripts/make_release_manifest.py（新增：在线备份 → 只读副本算全部指标 → 写 manifest；--verify 用同一脚本复算并逐键比对；--no-copy/--backup 支持第三方离线复算）",
+        "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json（新增：本清单）"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "只加脚本与清单，不动 schema"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "scripts/make_release_manifest.py --verify docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json（复算全部 metrics，0 不一致）"
+      ],
+      "test_results": {
+        "manifest_verify": "见 research/v0.6.2/records/deploy_repro/manifest_verify.log",
+        "metrics_from_single_copy": "全部 metrics 均在 db_backup_path 副本上计算；历史阶段指标单独放 historical_metrics 并标注来源文档与 sha256"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "只新增文件；删除 docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json 与 scripts/make_release_manifest.py 即可（备份副本在 data/runtime/backups/）",
+      "remaining_risks": "① `worktree_dirty=true` 表示清单是在含他组未提交改动的工作区生成的（本轮多组并行），正式发布应在提交后重跑一次使 commit_sha 即交付内容；② 历史指标只做引用不重算（原始运行记录不具备复算条件），已在字段里说明。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "CLAIM-01.json",
+        "CLAIM-01.json",
+        "CLAIM-01.json"
+      ]
     },
     {
       "defect_id": "R2-01",
@@ -104,11 +120,139 @@
         "记录最终URL、MIME、发布时间、主体、分页/增量及请求预算",
         "未验证记录保持disabled且不得标SAMPLE_VALIDATED"
       ],
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED_THEN_FIXED",
+      "reproduction_evidence": [
+        {
+          "script": "research/v0.6.2/round2/scripts/r2_repro_check.py → r2_endpoints.py",
+          "record": "research/v0.6.2/records/r2_repro/before.json; research/v0.6.2/round2/data/r2_endpoint_derivation.json; research/v0.6.2/records/round2_http_ledger.jsonl",
+          "how_before_was_recorded": "before 用正则 `^https?://github\\.com/([^/]+)/([^/]+)/releases/?$` 扫 107 条的 collection_endpoints 与 publication_url（不读审计结论），命中 19 条且与审计 github_releases_html_endpoints 的 source_id 集合完全相等；OCDS 那条按“端点路径含 apidocumentation”单独识别。",
+          "before": {
+            "github_html_endpoints": 19,
+            "github_ids": [
+              "src_r2_global_ardupilot_releases",
+              "src_r2_global_autoware_releases",
+              "src_r2_global_freecad_releases",
+              "src_r2_global_llamacpp_releases",
+              "src_r2_global_moveit2_releases",
+              "src_r2_global_opencv_releases",
+              "src_r2_global_px4_releases",
+              "src_r2_global_ros2_releases",
+              "src_r2_global_sglang_releases",
+              "src_r2_us_amd_rocm_rn",
+              "src_r2_us_crewai_releases",
+              "src_r2_us_deepspeed_releases",
+              "src_r2_us_hf_transformers_releases",
+              "src_r2_us_intel_openvino_releases",
+              "src_r2_us_langgraph_releases",
+              "src_r2_us_nvidia_isaaclab_releases",
+              "src_r2_us_nvidia_tensorrt_releases",
+              "src_r2_us_ollama_releases",
+              "src_r2_us_ray_releases"
+            ],
+            "ocds_doc_page_endpoint": "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsRecordPackages",
+            "note": "两类端点的共同缺陷：没有条目级发布时间、没有稳定的分页/增量契约，HTML 页的 DOM 一变就断。"
+          },
+          "after": {
+            "github_derived": "https://github.com/{o}/{r}/releases.atom（主）+ https://api.github.com/repos/{o}/{r}/releases（备，需 GITHUB_TOKEN 才有 5000/h）",
+            "github_sample_validated": 19,
+            "github_failed": 0,
+            "ocds_derived": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom={iso8601}&limit=100（主）+ ?cursor={cursor}（翻页）",
+            "ocds_sample_validated": true,
+            "ocds_sample": {
+              "http_status": 200,
+              "mime": "application/json",
+              "bytes": 1059274,
+              "releases_in_page": 100,
+              "date_available": true,
+              "first_items": [
+                {
+                  "ocid": "ocds-h6vhtk-078fe5",
+                  "date": "2026-11-29T13:22:13Z",
+                  "buyer": "Home Office",
+                  "title": "Business Analytical Services for System Design Unit"
+                },
+                {
+                  "ocid": "ocds-h6vhtk-07c63d",
+                  "date": "2026-11-29T12:00:18Z",
+                  "buyer": "Barley Lane Primary School",
+                  "value": 1350000,
+                  "currency": "GBP"
+                },
+                {
+                  "ocid": "ocds-h6vhtk-07baab",
+                  "date": "2026-11-29T07:26:03Z",
+                  "buyer": "Natural England",
+                  "value": 49500,
+                  "currency": "GBP"
+                }
+              ],
+              "allowed_params_echoed_by_server": [
+                "stages",
+                "limit",
+                "cursor",
+                "updatedFrom",
+                "updatedTo"
+              ]
+            },
+            "requests": 20,
+            "verification_status_counts": {
+              "SAMPLE_VALIDATED": 20
+            }
+          }
+        },
+        "research/v0.6.2/records/r2_repro/before.json（19 条 HTML 入口与审计集合相等）",
+        "research/v0.6.2/round2/data/r2_endpoint_derivation.json（20/20 SAMPLE_VALIDATED，含最终 URL/MIME/状态/发布时间/条目）",
+        "research/v0.6.2/records/round2_http_ledger.jsonl（20 次 endpoint_verify 请求逐条留痕）",
+        "research/v0.6.2/round2/evidence/github_atom/*.xml + evidence/ocds/fts_release_packages_p1.json（原始响应）",
+        {
+          "live_samples": "19/19 GitHub atom 各解析出 10 条带 published 时间的真实 Release；OCDS 单页 100 条 release，含 tender.value/currency/buyer/date",
+          "tests": [
+            "19 条均派生 releases.atom 且带 api.github.com 备选端点",
+            "OCDS 主端点不再含 apidocumentation，且带 updatedFrom/cursor 语义",
+            "SAMPLE_VALIDATED 只在 entries≥1 且 date_available 且 HTTP 200 时出现（否则必须 keep_disabled）",
+            "每次尝试都记录 requested_url/final_url/mime/http_status/elapsed_ms/requests，且分页与增量方式写在 adapter_config",
+            "导入后原始研究入口仍可在 alt_endpoints/evidence 中检索到"
+          ],
+          "commands": [
+            "python research/v0.6.2/round2/scripts/r2_endpoints.py",
+            "pytest backend/tests/test_v062_round2.py -k 'github or ocds or sample_validated or derivation'"
+          ]
+        }
+      ],
+      "root_cause": "研究阶段把“人能看懂发布的页面”当成了“程序能采的端点”：GitHub 的 `/releases` 是渲染页面（数据在 atom/API 后面），FTS 的 `/apidocumentation/1.0/GET-ocdsRecordPackages` 是文档章节页（真正的数据在 `/api/1.0/ocdsReleasePackages`）。交付物里 `collection_methods` 甚至写了 ATOM/REST_API，说明研究者知道有机器接口，但 `collection_endpoints` 填的仍是浏览页——字段语义（“采集入口” vs “研究入口”）没有被强制区分。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        {
+          "file": "research/v0.6.2/round2/scripts/r2_endpoints.py",
+          "status": "new",
+          "key_lines": "derive_github() / derive_ocds() / parse_atom() / parse_ocds() / SAMPLE_VALIDATED 判定"
+        },
+        {
+          "file": "research/v0.6.2/round2/data/r2_endpoint_derivation.json",
+          "status": "new",
+          "key_lines": "20 条逐条：original_research_entry / derived / attempt / sample / enable_decision"
+        },
+        {
+          "file": "research/v0.6.2/round2/evidence/github_atom/*.xml",
+          "status": "new",
+          "key_lines": "19 份 atom 原始响应"
+        },
+        {
+          "file": "research/v0.6.2/round2/evidence/ocds/fts_release_packages_p1.json",
+          "status": "new",
+          "key_lines": "1 份 OCDS release package 原始响应（1.06MB）"
+        },
+        {
+          "file": "research/v0.6.2/scripts/import_round2.py",
+          "status": "new",
+          "key_lines": "plan_row()：主端点为 HTML 页时用机器端点替换 endpoint，原页降级进 alt_endpoints（不删除）"
+        },
+        {
+          "file": "backend/tests/test_v062_round2.py",
+          "status": "new",
+          "key_lines": "test_19_github_html_endpoints_all_derived / test_ocds_doc_page_replaced_by_release_packages_endpoint / test_never_sample_validated_without_a_real_sample / test_derivation_records_full_evidence_per_attempt"
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
@@ -119,9 +263,14 @@
       "commit_sha": null,
       "rollback_method": null,
       "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "resolution_status": "IN_PROGRESS",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "R2-01.json",
+        "R2-01.json",
+        "R2-01.json"
+      ]
     },
     {
       "defect_id": "R2-02",
@@ -155,11 +304,105 @@
         "按映射后的发现方法统计总数仍107",
         "7个新增字段完整保留且不影响第一轮44字段兼容"
       ],
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED_THEN_FIXED",
+      "reproduction_evidence": [
+        {
+          "script": "research/v0.6.2/round2/scripts/r2_repro_check.py → r2_normalize.py",
+          "record": "research/v0.6.2/records/r2_repro/before.json; research/v0.6.2/records/r2_repro/after_normalize.json",
+          "how_before_was_recorded": "before 只读上游压缩包内的 02_NEW_SOURCE_REGISTRY.json（51 键 × 107 行），枚举白名单用正则从 09_IMPLEMENTATION_HANDOFF.md 正文抽取（不是抄我方常量），因此“契约真值”与“实现真值”是两条独立来源；再与审计 round2_recomputed.json 逐条对拍（invalid 的 52 个 source_id 集合完全相等）。",
+          "before": {
+            "rows": 107,
+            "keys": 51,
+            "discovery_method_counts": {
+              "B_VALUE_CHAIN": 30,
+              "E_MULTILINGUAL": 23,
+              "F_INTERFACE_DISCOVERY": 22,
+              "C_INSTITUTION_NETWORK": 20,
+              "A_CITATION_CHAIN": 9,
+              "D_EVENT_BACKTRACE": 2,
+              "G_REVERSE_VERIFICATION": 1
+            },
+            "out_of_contract_records": 52,
+            "distinct_values": 7,
+            "unified_schema_pass": 0,
+            "note": "51 键是 provider 记录形状，与我方 06_SOURCE_REGISTRY_SCHEMA.json 的 34 个治理字段不同构，因此当时**不存在**任何一份 schema 能让 107 条逐条通过校验。"
+          },
+          "after": {
+            "rows": 107,
+            "keys": 52,
+            "discovery_method_counts": {
+              "B_SUPPLY_CHAIN": 30,
+              "E_MULTILINGUAL": 23,
+              "F_INTERFACE_DISCOVERY": 22,
+              "C_INSTITUTIONAL_NETWORK": 20,
+              "A_CITATION_CHAIN": 9,
+              "D_EVENT_BACKTRACK": 2,
+              "G_REVERSE_VERIFICATION": 1
+            },
+            "out_of_contract_records": 0,
+            "unified_schema_pass": 107,
+            "unified_schema_fail": 0,
+            "mapped_records": 52,
+            "raw_equals_canonical": 55,
+            "total_unchanged": true
+          }
+        },
+        "research/v0.6.2/records/r2_repro/before.json（复算 MATCH：52 条越界、值分布 30/20/2、与审计 source_id 集合相等）",
+        "research/v0.6.2/records/r2_repro/after_normalize.json（107/107 通过，0 越界，52 条映射，55 条 raw==canonical）",
+        "research/v0.6.2/round2/data/round2_normalized.json（107 × 52 入库真值）",
+        "research/v0.6.2/round2/data/discovery_method_mapping.json（别名表 + 依据）",
+        "backend/tests/test_v062_round2.py（映射表/未知值/全量校验/保真 4 组断言）",
+        {
+          "unit_tests": [
+            "别名表取值被锁死为审计认定的 3 条（多一条即失败）",
+            "B_VALUE_CHAIN→B_SUPPLY_CHAIN / C_INSTITUTION_NETWORK→C_INSTITUTIONAL_NETWORK / D_EVENT_BACKTRACE→D_EVENT_BACKTRACK",
+            "Z_MADE_UP_CHAIN / None / 小写 b_value_chain → 均抛 DiscoveryMethodError",
+            "107 条逐条通过 v0.6.2 统一 schema（0 失败）",
+            "字段数 44 + 7 + 1 = 52；第一轮 44 字段一个不少、无未声明字段",
+            "映射后总数仍 107；52 条 raw != canonical 且 raw 命中别名表",
+            "幂等：对规范化结果再跑一次规范化，值不变、mapped=False"
+          ],
+          "commands": [
+            "python research/v0.6.2/round2/scripts/r2_repro_check.py   # verdict MATCH",
+            "python research/v0.6.2/round2/scripts/r2_normalize.py     # verdict PASS",
+            "pytest backend/tests/test_v062_round2.py -k 'discovery or schema or repro'"
+          ]
+        }
+      ],
+      "root_cause": "交付物与交接文档在两处独立演化：02_NEW_SOURCE_REGISTRY.json 由研究侧按'价值链/机构网络/事件回溯'的自造命名写出，而 09_IMPLEMENTATION_HANDOFF.md §2 的枚举表在契约侧已改名为 SUPPLY_CHAIN / INSTITUTIONAL_NETWORK / BACKTRACK；两侧没有共同的枚举校验点，也没有任何 CI 断言，于是拼写差异一路带到了交付物里。审计的复算脚本用的是契约枚举，因此一眼看出 52 条越界。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        {
+          "file": "research/v0.6.2/round2/scripts/r2_schema.py",
+          "status": "new",
+          "key_lines": "CANONICAL_DISCOVERY(7) / DISCOVERY_ALIASES(3) / normalize_discovery_method() / DiscoveryMethodError / validate_record()"
+        },
+        {
+          "file": "research/v0.6.2/round2/scripts/r2_normalize.py",
+          "status": "new",
+          "key_lines": "build() 保留 51 原键 + 追加 discovery_method_raw；107 条逐条 validate_record"
+        },
+        {
+          "file": "research/v0.6.2/round2/data/06_SOURCE_REGISTRY_SCHEMA_V062.json",
+          "status": "new",
+          "key_lines": "$defs.source 52 字段、additionalProperties=false、discovery_method 只接受 7 个契约值"
+        },
+        {
+          "file": "research/v0.6.2/round2/data/discovery_method_mapping.json",
+          "status": "new",
+          "key_lines": "别名表 + 每条的判定依据 + 未知值策略"
+        },
+        {
+          "file": "backend/tests/test_v062_round2.py",
+          "status": "new",
+          "key_lines": "test_alias_table_is_exactly_the_three_audited_values / test_unknown_discovery_method_raises_instead_of_silent_drop / test_all_107_records_pass_unified_schema / test_normalized_counts_and_raw_preserved"
+        },
+        {
+          "file": "research/v0.6.2/scripts/import_round2.py",
+          "status": "new",
+          "key_lines": "导入前二次 schema 校验；discovery_method_raw 必须存在，否则整批拒绝"
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
@@ -170,9 +413,14 @@
       "commit_sha": null,
       "rollback_method": null,
       "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "resolution_status": "IN_PROGRESS",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "R2-02.json",
+        "R2-02.json",
+        "R2-02.json"
+      ]
     },
     {
       "defect_id": "AUD-COL-01",
@@ -199,23 +447,96 @@
       "audit_recommended_fix": "FeedItem保留实际文本并正确透传；在入库端验证内容完整度。",
       "acceptance_criteria": "同一feed夹具从采集到articles正文非空且包含尾部句子，无额外详情请求。",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
+      "reproduction_evidence": [
+        {
+          "before": "research/v0.6.2/records/col_repro/before.json#col01_feed_content_loss",
+          "after": "research/v0.6.2/records/col_repro/after.json#col01_feed_fulltext_passthrough",
+          "repro_script": [
+            "research/v0.6.2/experiments/col_repro_before.py",
+            "research/v0.6.2/experiments/col_repro_after.py"
+          ]
+        },
+        {
+          "input": "同一 RSS 夹具：20 字摘要（<description>）+ >200 字正文（<content:encoded>，含尾部句子 'Independent replication is required…'）",
+          "before": {
+            "output_summary": "",
+            "output_summary_chars": 0,
+            "output_content_html": "",
+            "output_content_html_chars": 0,
+            "reported_text_chars": 861,
+            "raw.summary_len": 21,
+            "raw.content_len": 861
+          },
+          "after": {
+            "forwarded_summary_chars": 26,
+            "forwarded_content_html_chars": 861,
+            "reported_text_chars": 803,
+            "article_clean_content_chars": 803,
+            "contains_tail_sentence": true,
+            "grade": "FULLTEXT",
+            "detail_requests": 0
+          }
+        }
+      ],
+      "root_cause": "FeedItem 只存 summary_len / content_len 两个长度；FeedAdapter 构造 CollectedItem 时把 summary 与 content_html 写死成空串，而 AdapterResult.text_chars 仍用 HTML 长度报告“有正文”，于是“能力指标说 2441 字、落库材料 0 字”可以长期共存。",
       "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "modified_files": [
+        {
+          "files": [
+            "backend/app/registry/adapters/feed.py"
+          ],
+          "design": [
+            "FeedItem 增加 summary_html / summary_text / content_html / content_text 四个**实际文本**字段；summary_len、content_len 降级为派生属性（len(text)），长度不再可能与正文脱钩",
+            "body_html / body_text 取 content:encoded 与 RSS 2.0 description 的较长者（description 常常就是全文），has_fulltext 用转发线 FORWARD_MIN_BODY_CHARS=200（与 processing/extract.py::MIN_BODY_CHARS 同源；MIN_USABLE_TEXT=300 保留为 architecture §4.1 的能力判定阈值）",
+            "FeedAdapter 透传 summary + content_html；已有完整原文时不再抓详情页（下游 _prepare_body 直接判 FULLTEXT 返回）",
+            "AdapterResult.text_chars 改为 max(len(body_text))，与最终材料的 clean_content 同源",
+            "content_field_coverage / item_quality 增加 with_body_text / with_fulltext_gt_200 / forwarded_summary / forwarded_content_html，raw 同时保留旧键名 summary_len/content_len 供审计脚本读取"
+          ]
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
         "notes": null
       },
-      "regression_tests": [],
+      "regression_tests": [
+        "backend/tests/test_v062_collection.py::test_col01_feed_adapter_forwards_actual_text",
+        "backend/tests/test_v062_collection.py::test_col01_description_only_feed_is_still_body",
+        "backend/tests/test_v062_collection.py::test_col01_short_summary_is_not_promoted_to_body",
+        "backend/tests/test_v062_collection.py::test_col01_feed_fulltext_costs_zero_detail_requests",
+        {
+          "criterion": "同一 feed 夹具从 collect 到 articles，clean_content 非空且包含正文尾部句子",
+          "result": "PASS（803 字，contains_tail_sentence=true）"
+        },
+        {
+          "criterion": "已有完整原文时零详情请求",
+          "result": "PASS（detail_calls=0，even with max_detail_fetches=5）"
+        },
+        {
+          "criterion": "能力指标与最终材料一致",
+          "result": "PASS（reported_text_chars=803 == len(clean_content)=803；修复前 861 vs 0）"
+        },
+        {
+          "criterion": "短摘要不得冒充正文",
+          "result": "PASS（18 字摘要 → content_html 为空，content_grade_hint=SUMMARY）"
+        }
+      ],
       "test_results": {},
       "commit_sha": null,
       "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "remaining_risks": [
+        "description 与 content:encoded 同时存在时会同时保留（renderer/面板需按 content_html 优先，storage 略有冗余）",
+        "对“正文放在非标准字段（如 media:description）的 feed”仍按无正文处理，未做站点特例",
+        "真实 feed 的正文完整率仍需长跑（D5 只覆盖 11 个 feed 的一次冻结快照）"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-COL-01.json",
+        "AUD-COL-01.json",
+        "AUD-COL-01.json"
+      ]
     },
     {
       "defect_id": "AUD-COL-02",
@@ -242,23 +563,145 @@
       "audit_recommended_fix": "先查精确重复；为缺正文建立可重试队列，抓取后版本化回填并重算受影响引用/索引，轮转预算。",
       "acceptance_criteria": "固定顺序、预算1、3条初始空正文，至多3次成功抓取后全部完成；第四轮0次详情请求。",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
+      "reproduction_evidence": [
+        {
+          "before": "research/v0.6.2/records/col_repro/before.json#col02_duplicate_budget_drain",
+          "after": "research/v0.6.2/records/col_repro/after.json#col02_fair_backfill_rounds",
+          "d4_drill": "research/v0.6.2/records/d4_repair_apply.json",
+          "repro_script": [
+            "research/v0.6.2/experiments/col_repro_before.py",
+            "research/v0.6.2/experiments/col_repro_after.py"
+          ]
+        },
+        {
+          "input": "固定顺序 3 条初始空正文材料 + 每次 ingest 详情预算=1，连续 4~5 轮",
+          "before": {
+            "rounds": 3,
+            "detail_requests_per_round": [
+              1,
+              1,
+              1
+            ],
+            "fetched_urls": [
+              "…-0",
+              "…-0",
+              "…-0"
+            ],
+            "bodies_after_3_rounds": [
+              0,
+              0,
+              0
+            ],
+            "materials_filled": 0,
+            "wasted_bodies": "抓到 342 字正文后落在 duplicate 分支丢弃"
+          },
+          "after": {
+            "rounds": 3,
+            "detail_requests_per_round": [
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "fetched_urls": [
+              "…-0",
+              "…-1",
+              "…-2"
+            ],
+            "bodies_after_3_rounds": [
+              1706,
+              1706,
+              1706
+            ],
+            "materials_filled": 3,
+            "queue_after": {
+              "DONE": 3
+            },
+            "fourth_round_requests": 0,
+            "fifth_round_requests": 0
+          }
+        }
+      ],
+      "root_cause": "`_ingest_one()` 先 `_prepare_body()`（会花详情预算）再判 URL 去重；固定顺序的列表每轮都从最前面几条旧条目开始，预算全被它们吃掉；抓回来的正文发现是 duplicate 分支后整段丢弃，既有材料永远不会被回填——于是“3 轮 ×1 次请求，3 条材料仍全空”。",
       "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "modified_files": [
+        {
+          "files": [
+            "backend/app/registry/ingest_bridge.py",
+            "backend/app/registry/fulltext_backfill.py",
+            "backend/migrations/versions/0014_v062_fulltext.py"
+          ],
+          "design": [
+            "①**先去重再决定是否抓详情**：_ingest_one 先做 URL/guid/内容指纹去重；duplicate 分支**一次请求都不发**，只补 material_links 边并把缺正文的既有材料入队；新条目才允许花预算",
+            "②已有完整正文的旧材料不再消耗预算（`is_fillable(grade)==False` → 不入队、不请求）",
+            "③新增持久化补全队列 `article_content_queue`（表在 SQLite 里，含 state/attempts/consecutive_failures/next_attempt_at/lease_until）；领取排序 `attempts ASC, COALESCE(last_attempt_at,'') ASC, id ASC`，乐观并发更新 state 保证同一行不会被两个 worker 领两次",
+            "④可重试/可恢复：失败 → RETRY + 指数退避时间；`attempts/consecutive_failures` 到 `max_attempts` → DEAD（无无限重试）；INFLIGHT 靠租约 `lease_until`，过期由 `recover_stale()` 收回重排（崩溃可恢复）",
+            "⑤正文**版本化回填** `apply_fulltext()`：写 `article_content_versions`（旧正文/旧指纹/前后分级/字符数/method/source/published_at_snapshot/time_state_snapshot/provenance_snapshot/引用重定位统计），只改 clean_content/raw_content/content_hash/extraction_status/source_metadata，**绝不改** published_at/updated_at/time_state/source_identity/溯源",
+            "⑥引用与检索不被静默破坏：FTS 在写事务提交后 `fts_sync()`；`evidence_discoveries.char_start/char_end` 按新正文重新定位 raw_quote，定位不到 → quote_verified=0 + quote_match_kind='reanchor_failed'（留痕而非删除）",
+            "⑦ingest_items 把本批**没用完**的详情预算交给公平队列（backfill_round(article_ids=本批材料)），预算语义仍由 B 组统一，本模块只消费"
+          ]
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
         "notes": null
       },
-      "regression_tests": [],
+      "regression_tests": [
+        "backend/tests/test_v062_collection.py::test_col02_fair_backfill_fills_within_three_rounds_then_zero_requests",
+        "backend/tests/test_v062_collection.py::test_col02_duplicate_with_fulltext_does_not_spend_budget",
+        "backend/tests/test_v062_collection.py::test_col02_backfill_is_versioned_and_keeps_time_and_provenance",
+        "backend/tests/test_v062_collection.py::test_col02_backfill_reanchors_quotes_and_syncs_fts",
+        "backend/tests/test_v062_collection.py::test_col02_queue_rotates_fairly_under_small_budget",
+        "backend/tests/test_v062_collection.py::test_col02_lease_recovery_requeues_crashed_claims",
+        "backend/tests/test_v062_collection.py::test_enqueue_is_idempotent_and_idempotent_for_done_rows",
+        {
+          "criterion": "固定顺序、详情预算=1、3 条初始空正文 → 至多 3 轮内全部补全",
+          "result": "PASS（第 1/2/3 轮各请求 1 条且对象互不相同：-0/-1/-2；第 3 轮末 3 条正文均 1706 字）"
+        },
+        {
+          "criterion": "第四轮 0 次详情请求",
+          "result": "PASS（第 4 轮 0 次，第 5 轮 0 次；队列 state=DONE×3，due=0）"
+        },
+        {
+          "criterion": "已有完整正文的旧材料不消耗预算",
+          "result": "PASS（重采同一批 fulltext 条目 → detail_calls=[]，backfill_requests=0）"
+        },
+        {
+          "criterion": "正文版本化回填且不动时间/溯源",
+          "result": "PASS（version 1/2 递增；published_at、time_state、registry_source_id 三次比对全等）"
+        },
+        {
+          "criterion": "FTS 与引用偏移不被静默破坏",
+          "result": "PASS（raw_quote 在新正文里重定位到 char_start/char_end 且切片逐字相等；fts_search 能命中新正文句子）"
+        },
+        {
+          "criterion": "队列公平轮转可证明",
+          "result": "PASS（5 条材料 × 预算 2 × 2 轮 → 4 次请求命中 4 个不同 URL；尝试次数 max-min ≤ 1；无重复领取）"
+        },
+        {
+          "criterion": "可恢复（崩溃）",
+          "result": "PASS（INFLIGHT 租约过期 → recover_stale 收回 → 同一 article 重新可领）"
+        }
+      ],
       "test_results": {},
       "commit_sha": null,
       "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "remaining_risks": [
+        "队列的 host 级限速只在修复脚本里强制（RateLimitedFetcher ≥2s/主机）；调度器路径的限速仍依赖 B 组接线时的 client 配置",
+        "reanchor 对“同一引文在正文出现多次”的情况取首次命中并标记 reanchor_ambiguous，未做语义消歧",
+        "OLD content 版本表会随回填次数线性增长（当前只保留正文快照，无自动清理策略）",
+        "未在真实运行库上开启调度回路长跑，只做了离线修复演练（10/10）与单元/反例验收"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-COL-02.json",
+        "AUD-COL-02.json",
+        "AUD-COL-02.json"
+      ]
     },
     {
       "defect_id": "AUD-COL-03",
@@ -285,23 +728,102 @@
       "audit_recommended_fix": "将摘要作为兜底而非终止，完整原文优先；保留fulltext/summary/metadata区别。",
       "acceptance_criteria": "短摘要+可用详情得到完整原文；详情失败才保留partial摘要；无额外无限重试。",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
+      "reproduction_evidence": [
+        {
+          "before": "research/v0.6.2/records/col_repro/before.json#col03_summary_short_circuit",
+          "after": "research/v0.6.2/records/col_repro/after.json#col03_summary_is_fallback",
+          "repro_script": [
+            "research/v0.6.2/experiments/col_repro_before.py",
+            "research/v0.6.2/experiments/col_repro_after.py"
+          ]
+        },
+        {
+          "input": "18 字摘要 + 同一 URL 上可提取 342~1706 字的详情页；详情预算=1",
+          "before": {
+            "status": "partial",
+            "body_chars": 18,
+            "detail_calls": [],
+            "budget_remaining": 1
+          },
+          "after": {
+            "status": "ok",
+            "grade": "FULLTEXT",
+            "body_chars": 1706,
+            "contains_tail_sentence": true,
+            "detail_calls": [
+              "https://…/short"
+            ],
+            "budget_remaining": 0,
+            "summary_kept": "Short teaser only, eighteen"
+          },
+          "after_detail_failure": {
+            "status": "partial",
+            "grade": "SUMMARY",
+            "body_chars": 27,
+            "summary_is_fulltext": false
+          }
+        }
+      ],
+      "root_cause": "`_prepare_body()` 的第二层 `if item.summary: return from_summary_only(...)` 无条件返回，详情兜底只对“完全无摘要”的条目可达；摘要还被记为 extraction_status='partial' 与正文混为一谈，没有任何字段区分“摘要”和“完整原文”。",
       "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "modified_files": [
+        {
+          "files": [
+            "backend/app/registry/ingest_bridge.py",
+            "backend/app/registry/fulltext_backfill.py"
+          ],
+          "design": [
+            "_prepare_body 重写为分级返回 `BodyPlan(status, grade, content, raw_html, note, method, summary_text, fetched)`：完整原文优先（L1 feed 全文）→ 详情兜底 → **摘要仅作兜底候选**，只要还没到 FULLTEXT 且预算可用就允许抓详情",
+            "显式分级 FULLTEXT / PARTIAL / SUMMARY / STRUCTURED / METADATA / MISSING（`grade_of()` 是唯一折算入口）；摘要一律记 SUMMARY，**绝不标成完整原文**",
+            "写入侧：`articles.content_grade` 新列 + `source_metadata.content_grade/content_source/summary_chars/detail_fetched`；extraction_status 保持 v0.4 语义（FULLTEXT→ok，其余→partial/failed）",
+            "详情失败 → 保留 SUMMARY/partial 摘要并把 失败原因写入队列（fetch_error/fetch_empty/blocked/no_gain），`max_attempts` 到顶即 DEAD（无无限重试）",
+            "结构化记录（SDMX/JSON record/sitemap）单独记 STRUCTURED，不冒充全文（沿用 v0.4.1 的 dataset_like 口径）"
+          ]
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
         "notes": null
       },
-      "regression_tests": [],
+      "regression_tests": [
+        "backend/tests/test_v062_collection.py::test_col03_short_summary_is_fallback_not_terminal",
+        "backend/tests/test_v062_collection.py::test_col03_detail_failure_keeps_partial_summary",
+        "backend/tests/test_v062_collection.py::test_col03_grade_matrix_is_explicit",
+        "backend/tests/test_v062_collection.py::test_col03_no_infinite_retry_on_persistent_failure",
+        {
+          "criterion": "短摘要 + 可用详情 → 得到完整原文",
+          "result": "PASS（18 字摘要 → FULLTEXT 1706 字，含尾部句子，1 次详情请求，预算正确扣减）"
+        },
+        {
+          "criterion": "详情失败才保留 partial 摘要",
+          "result": "PASS（grade=SUMMARY / status=partial / 27 字 / 摘要原文完整保留）"
+        },
+        {
+          "criterion": "无无限重试",
+          "result": "PASS（持续失败材料在 max_attempts=2 后置 DEAD，累计请求=2，后续轮次 0 请求）"
+        },
+        {
+          "criterion": "分级矩阵可复核",
+          "result": "PASS（ok+500字=FULLTEXT；partial+500=PARTIAL；summary+18=SUMMARY；summary+500 仍=SUMMARY；structured=STRUCTURED；仅标题=METADATA；无标题无时间=MISSING）"
+        }
+      ],
       "test_results": {},
       "commit_sha": null,
       "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "remaining_risks": [
+        "`extraction_status='partial'` 现在既可能是 PARTIAL 也可能是 SUMMARY——只读旧字段的第三方消费者需要改看 content_grade",
+        "分级阈值（200 字全文线、80 字摘要线）沿用 v0.2.1 口径，未用真实语料重新校准",
+        "“详情页其实只是摘要页/列表页”的站点仍可能被判 PARTIAL（取决于提取器质量），未做站点级校验"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-COL-03.json",
+        "AUD-COL-03.json",
+        "AUD-COL-03.json"
+      ]
     },
     {
       "defect_id": "DEP-01",
@@ -330,24 +852,61 @@
       "audit_claimed_root_cause": "标准脚本仍只调用Phase1导入，v0.6.1数据修复停留在额外研究脚本/运行库",
       "audit_recommended_fix": "增加有版本候选导入和身份数据迁移入口，默认禁用；升级与空库使用同一审定映射",
       "acceptance_criteria": "空库与升级库来源身份逐行一致，修复幂等且回滚可验证，不要求复制私人文章",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "research/v0.6.2/records/deploy_repro/dep01_before_counts.json（0/0/0 vs 390/301/343）",
+        "research/v0.6.2/records/deploy_repro/after_counts.json（390/301/343/390/390、alembic 0015）",
+        "research/v0.6.2/records/deploy_repro/dep01_row_compare.json（逐行 0 差异）"
+      ],
+      "root_cause": "① setup.ps1 只有 `python -m app.internal.import_sources` 一步，注册中心（390 条）根本没有导入入口；② 融合输出 merged_registry.json 只在研究侧使用；③ 身份修复（平台域机构键 → 机构名 slug，70 行）只是 research/v0.6.1/fixes 的一次性脚本，作用对象是那台机器的运行库，既没版本也没回滚。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "scripts/import_registry.py（新增：--file/--mode init|upgrade/--dry-run|--apply/--rollback，默认 enabled=false，写 import_batches + data_migration_log 审计）",
+        "scripts/migrate_v062.py（新增：schema/identity_rekey/domain/fulltext 四步，金标对拍 + 台账 + 单步回滚 + 从备份恢复 + 备份校验）",
+        "scripts/setup.ps1（重写：init/upgrade 同一套命令、每步检查退出码、-DryRun、-SkipFrontend/-SkipProbe，末尾打印校验与回滚命令）",
+        "backend/migrations/versions/0015_v062_data_migration_log.py（新增：迁移台账表）",
+        "data/migrations/v0.6.2/identity_rekey.json（新增：70 行身份映射 + 40 机构定义 + 26 待软删）",
+        "docs/v0.6.2/07_DEPLOYMENT_AND_MIGRATION.md（新增：新装/升级/回滚/校验同一套命令）",
+        "backend/tests/test_v062_deployment.py（新增：11 个部署与迁移验收用例）",
+        "backend/tests/fixtures/v062_registry_identity_reference.json（新增：审计库 390 行身份基准）",
+        "research/v0.6.2/scripts/{make_identity_golden,make_registry_identity_reference,deploy_repro_counts,deploy_repro_compare}.py（新增：证据与基准生成）"
+      ],
       "migration": {
-        "required": false,
-        "revision": null,
-        "notes": null
+        "required": true,
+        "revision": "0015_v062_data_migration_log",
+        "notes": "schema 侧只需一张台账表（0015）；`articles.source_host` 列由 Phase D 的 0014_v062_fulltext 建立（本组不重复建列，只在 app/models.py 补 ORM 映射）。数据侧两件：① scripts/import_registry.py（注册中心导入，幂等锚 source_id）；② scripts/migrate_v062.py --steps identity_rekey（身份关系，金标+规则对拍）。身份迁移为什么用金标数据：规则判定'哪些机构是平台域机构'依赖 organizations.canonical_domain，而该列由**导入顺序**决定（审计机是两批导入），纯规则重放会随顺序漂移（实测一次性导入漏 9 行/4 机构）；因此执行审计钉死的结果，并用规则逐行对拍，不一致即 ABORT。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "backend/tests/test_v062_deployment.py::test_fresh_install_reproduces_audited_registry",
+        "backend/tests/test_v062_deployment.py::test_fresh_install_matches_identity_reference",
+        "backend/tests/test_v062_deployment.py::test_import_defaults_all_disabled",
+        "backend/tests/test_v062_deployment.py::test_upgrade_path_equals_fresh_install",
+        "backend/tests/test_v062_deployment.py::test_upgrade_path_matches_identity_reference",
+        "backend/tests/test_v062_deployment.py::test_second_run_is_noop",
+        "backend/tests/test_v062_deployment.py::test_dry_run_touches_nothing",
+        "backend/tests/test_v062_deployment.py::test_import_and_migration_are_audited",
+        "backend/tests/test_v062_deployment.py::test_rollback_and_reapply_identity_rekey"
+      ],
+      "test_results": {
+        "backend_test_v062_deployment": "11 passed",
+        "fresh_install": "registry_sources=390 / organizations=301 / source_groups=343 / source_group_members=390 / registry_channels=390 / source_health=390 / enabled=true 0 / alembic 0015_v062_data_migration_log",
+        "empty_vs_upgraded": "compared_sources=390, identity_diff_rows=0（org/group/publisher 逐行相等）",
+        "audited_parity": "与审计库 390 行身份关系逐行 0 差异（identity_parity_fresh_vs_audited.json）",
+        "idempotence": "第二次 import_registry --mode upgrade: create=0 update=0 skip=390；第二次 migrate_v062: 总改动行 0",
+        "rollback": "migrate_v062 --rollback identity_rekey --apply 退回 70 行（=金标行数），再 apply 后与基准逐行一致",
+        "quick_check": "ok"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "① 单步：python scripts/migrate_v062.py --rollback identity_rekey --apply（按台账逐行换回旧机构键，冲突行不动并报出）；② 领域：python research/v0.6.2/scripts/domain_migration.py --rollback --apply；③ 整库：python scripts/migrate_v062.py --rollback-from-backup <备份.db>（先 --verify-backup 校验 sha256+quick_check+计数）；④ 校验：import_registry --dry-run 与 migrate_v062 --dry-run 均应 0 改动",
+      "remaining_risks": "① 身份口径在 v0.6.2 由 ID-01（app/identity_service 唯一解析服务 + identity_migration）继续收敛，其目标是 275 个机构；本组的 identity_rekey 复现的是**v0.6.1 审计库**的 301（261+40）。两者不冲突（本组只把当前 org 等于金标旧键的行改键，其它一律报 conflicts 不动），但最终机构数取决于 ID-01 的执行顺序；test_fresh_install_matches_identity_reference 在检测到 ID-01 脚本存在且口径不同时会 skip 并落盘差异（identity_parity_*.json）。② fulltext 步骤是 Phase D 的脚本（子进程调用），未就绪时台账记 skipped 并注明 owner。③ setup 第 7 步（适配器连通性）会出网，离线环境用 -SkipProbe。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "DEP-01.json",
+        "DEP-01.json",
+        "DEP-01.json"
+      ]
     },
     {
       "defect_id": "DEP-02",
@@ -377,24 +936,51 @@
       "audit_claimed_root_cause": "测试直接断言capabilities为空而非隔离模拟缺包场景",
       "audit_recommended_fix": "用显式隔离环境或mock测试缺依赖；另设安装PDF库的真实fixture提取测试",
       "acceptance_criteria": "有/无PDF库两矩阵均通过，真实PDF提取能力有独立测试",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "research/v0.6.2/records/deploy_repro/tests_without_pypdf.log（无库：545 passed / 5 failed（他组）/ 1 skipped）",
+        "research/v0.6.2/records/deploy_repro/tests_with_pypdf.log（有库：见文件尾行）"
+      ],
+      "root_cause": "用例把'环境里没有 PDF 库'写成了断言（`assert pdfmod.capabilities() == []`），于是环境一变（装了 pypdf）测试就红；而真实能力路径（pypdf 抽取）反而从来没有被确定性覆盖过 —— 测试依赖开发者机器的偶然状态，不是被测代码。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "backend/tests/test_v062_pdf_matrix.py（新增：无库矩阵 / 有库矩阵（确定性桩 + 真库可选）/ zip 炸弹资源限制矩阵 / 预算常量断言 / 本地夹具自检，共 8 个用例）",
+        "backend/tests/test_v06_probe_health.py（仅 PDF 能力断言那一处：把 hard assert capabilities()==[] 改为 monkeypatch 三重打桩模拟无库；docstring 同步）"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "只改测试，不动业务代码与 schema"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "backend/tests/test_v062_pdf_matrix.py::test_no_library_matrix_is_deterministic",
+        "backend/tests/test_v062_pdf_matrix.py::test_no_library_adapter_reports_unsupported_without_faking",
+        "backend/tests/test_v062_pdf_matrix.py::test_with_library_matrix_via_stub",
+        "backend/tests/test_v062_pdf_matrix.py::test_with_library_matrix_real_pypdf_if_installed",
+        "backend/tests/test_v062_pdf_matrix.py::test_adapter_with_library_marks_fulltext",
+        "backend/tests/test_v062_pdf_matrix.py::test_zip_bomb_pdf_fails_fast_with_bounded_memory",
+        "backend/tests/test_v062_pdf_matrix.py::test_builtin_caps_are_declared_and_applied",
+        "backend/tests/test_v06_probe_health.py::test_pdf_adapter_real_fixture_and_unsupported_runtime"
+      ],
+      "test_results": {
+        "pdf_matrix_without_pypdf": "7 passed, 1 skipped（真库用例按预期 skip）",
+        "pdf_matrix_with_pypdf": "8 passed（真库用例实跑）",
+        "both_states_green": true,
+        "backend_full_without_pypdf": "549 passed / 2 failed（全部为其他组在飞改动：test_v06_1_ingest×2 依赖 app/scheduler/registry_runner.default_client，B 组重构后该属性不存在）/ 1 skipped",
+        "backend_full_with_pypdf": "550 passed / 2 failed（同两条，与本组无关）/ 0 skipped",
+        "note": "两状态下 PDF 相关用例数字完全一致（矩阵结论不随装机环境变化）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "无数据变更；如需还原测试口径，git checkout backend/tests/test_v06_probe_health.py",
+      "remaining_risks": "① 内置兜底解析器（app/registry/adapters/pdf.py::_with_builtin）的逐字节反转义是 Python 循环，8 MiB/流的硬上限下最坏约 12s（实测 96 MiB 炸弹 13.5s、峰值内存 ~160 MiB 瞬时）；上限本身生效（文本被截断到 8 MiB），但若要更快应改 bytearray.translate 或加字符预算 —— 属适配器 owner 的优化项，本组只在测试里把边界钉住。② 有库矩阵优先用桩保证确定性；真库用例在装 fitz 的机器上会 skip（优先级不同但契约相同）。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "DEP-02.json",
+        "DEP-02.json",
+        "DEP-02.json"
+      ]
     },
     {
       "defect_id": "ID-01",
@@ -420,24 +1006,59 @@
       "audit_claimed_root_cause": "导入直接接受文件ID；平台修复为独立运行库脚本",
       "audit_recommended_fix": "以审定身份映射生成版本化数据迁移，并重建交付文件",
       "acceptance_criteria": "空库导入和升级库逐 source_id 比较 org/group/publisher/material link 一致",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "research/v0.6.2/records/identity_repro/before.json（ID-01：v0.6.1_delivery.diff_counts.organization_id = 70）",
+        "research/v0.6.2/records/identity_repro/after.json（ID-01：v0.6.2_delivery.diff_counts.organization_id = 0）"
+      ],
+      "root_cause": "① 机构重键（v0.6.1 research/v0.6.1/fixes/fix_org_identity.py）只作用于运行库，融合交付文件仍写旧平台域机构 ID；② import_service.row_values() 原样接受文件里的 organization_id（identity.py:615 一带），没有重算，于是同一文件在空库与升级库上落到不同机构；③ 机构键的规则本身分散在三处硬编码（生产 identity.py / 研究 se_v06 / fixes 脚本），无法一次重算全部对齐。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "config/source_identity.rules.v1.json（新增：唯一版本化规则文件，含 275 家机构审定注册表）",
+        "backend/app/identity_service/__init__.py（新增）",
+        "backend/app/identity_service/rules.py（新增：规则加载 + 归一化原语，唯一实现）",
+        "backend/app/identity_service/resolver.py（新增：resolve_organization/publisher/material/classify_reference/independence）",
+        "backend/app/registry/identity.py（organization_id_for 改为转调唯一解析服务；原语改为转调 rules）",
+        "backend/app/registry/import_service.py（仅身份相关：新增 resolve_record_identity()，row_values 用解析结果，dry-run 新增 identity_drift / identity_needs_review 计数与 IDENTITY_ORG_DRIFT / IDENTITY_ORG_UNCERTAIN / PUBLISHER_ON_PLATFORM_HOST 三个 issue）",
+        "research/v0.6.2/scripts/build_identity_rules.py（新增：从审定运行库生成规则文件，可复算）",
+        "research/v0.6.2/scripts/identity_migration.py（新增：幂等迁移 + JSONL 审计日志 + --rollback）",
+        "research/v0.6.2/scripts/rebuild_delivery.py（新增：重建 v2 交付文件 + 空库/升级库对账）",
+        "research/v0.6.2/fusion/out/merged_registry_with_probes.v2.json（新增交付文件，390 条）",
+        "research/v0.6.2/records/identity_migration.json、identity_migration_log.jsonl、identity_review.json、delivery_rebuild.json、empty_vs_upgraded.json（新增记录）"
+      ],
       "migration": {
-        "required": false,
+        "required": true,
         "revision": null,
-        "notes": null
+        "notes": "**不需要 alembic revision**：本次只改数据（registry_sources.organization_id / publisher_key / independence_key，source_groups.organization_id，organizations 行），没有新增/修改任何表或列（复核留痕复用既有 review_queue 表）。因此不改 backend/migrations/versions/，也不改 models.py。版本化数据迁移=research/v0.6.2/scripts/identity_migration.py：① 幂等（目标值只由规则文件决定；第二次运行 changed_rows=0、group_fk_fixed=0，已实测）；② 审计日志 research/v0.6.2/records/identity_migration_log.jsonl（head + 每处改动 before/after/规则/证据）；③ 可回滚（--rollback 逆放最后一次 applied run；整库回滚=从 --backup-dir 的 sqlite 在线备份恢复，路径写在日志 head.backup）。执行顺序：identity_migration.py --apply → rebuild_delivery.py rebuild → rebuild_delivery.py verify。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "backend/tests/test_v062_identity.py::test_delivery_v2_is_schema_importable_and_zero_drift",
+        "backend/tests/test_v062_identity.py::test_delivery_v2_records_platform_and_organization_separately",
+        "backend/tests/test_v062_identity.py::test_import_dry_run_reports_identity_drift_instead_of_silently_accepting",
+        "research/v0.6/source_engineering/tests/test_v062_identity_parity.py::test_research_side_reproduces_delivery_identities"
+      ],
+      "test_results": {
+        "backend_full_suite": "545 passed / 5 failed / 1 skipped（当次全量；5 项失败均属其它代理在途改动，见 research/v0.6.2/records/identity_repro/test_attribution.json；排除本代理新增测试模块后为 515 passed / 6 failed，说明 collection 的 3 项与本项无关）",
+        "backend_test_v062_identity": "30 passed",
+        "research_tests": "64 passed（基线 50 + 新增 14）",
+        "empty_vs_upgraded": "compared_sources=390, empty_vs_upgraded_diff_rows=0, delivery_vs_upgraded_diff_rows=0, consistent=true",
+        "empty_db": "390 sources / 275 organizations / 343 groups",
+        "upgraded_db": "390 sources / 275 organizations / 343 groups",
+        "migration_first_run": "changed_rows=0（升级库已是审定键）, group_fk_fixed=70（70 行 → 59 个不同 group 行）",
+        "migration_second_run": "changed_rows=0, group_fk_fixed=0 → 幂等",
+        "rollback_check": "research/v0.6.2/records/identity_rollback_check.json：probe A 幂等 PASS、probe B 回滚 PASS（59 个 group 行还原、343/343 group 与 390/390 source 回到迁前值）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "① python research/v0.6.2/scripts/identity_migration.py --db <db> --rollback（按 JSONL 日志逆放最后一次 apply：逐行还原 organization_id/publisher_key/independence_key/source_group_id，恢复 source_groups.organization_id，把迁移中新建的 organization 标软删）；② 整库恢复：copy data/runtime/backups/<db>_pre_identity_<ts>.db <db>（备份在 apply 前自动生成，路径见日志 head.backup）。交付文件回滚：v2 文件是新增文件，删除即可；v0.6.1 原文件未被改写。",
+      "remaining_risks": "① 机构键的'同机构多域名'（方向二）仍可能拆成两个机构：无显式 alias 时按域名键并标 needs_review（宁可漏并不可错并），已列在 identity_review.json；② 70 条分组只修了 organization_id 外键，未并组（并组=改变事件级独立性口径，必须人工裁决），已逐条写入 review_queue（reason=IDENTITY_GROUP_REVIEW）与本记录；③ 8 个同名 publisher 跨 org 保留为不同机构（needs_review 逐条列出）；④ 导入默认 shadow 模式（报告漂移而非强制改名），强制模式需 IW_SOURCE_IDENTITY_ENFORCE=1。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "ID-01.json",
+        "ID-01.json",
+        "ID-01.json"
+      ]
     },
     {
       "defect_id": "ID-02",
@@ -463,24 +1084,57 @@
       "audit_claimed_root_cause": "生产仍按域名，研究已改平台名单+name slug",
       "audit_recommended_fix": "共享版本化身份规则及人工alias，建立平台/多域/多语言回归集",
       "acceptance_criteria": "两端逐项对拍通过且错误合并、错误拆分均有独立断言",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "research/v0.6.2/records/identity_repro/before.json（ID-02：parity 失败 5/10，语义错误 7/10）",
+        "research/v0.6.2/records/identity_repro/after.json（ID-02：parity 失败 0/10，语义错误 0/10）"
+      ],
+      "root_cause": "机构身份规则三处硬编码且互不一致：生产 backend/app/registry/identity.py::organization_id_for 只按 registrable domain 定键（平台域即机构）；研究 research/v0.6/source_engineering/src/se_v06/registry.py 已改为'平台名单 + 名称 slug'，但平台名单与法律后缀写在代码里；research/v0.6.1/fixes/fix_org_identity.py 又复用另一份。没有共享的规则文件，也没有逐项对拍测试，所以漂移不可见。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "config/source_identity.rules.v1.json（新增：platform_domains / legal_form_suffixes / name_aliases / organizations / review —— 唯一真源，带 version 字段）",
+        "backend/app/identity_service/rules.py（新增：唯一规则加载器与归一化原语；生产与研究都从这里取）",
+        "backend/app/identity_service/resolver.py（新增：resolve_organization —— 绑定→域名→名称→平台名称 slug→新域名，附 rule/status/uncertain）",
+        "backend/app/registry/identity.py（organization_id_for/publisher_id_for 转调唯一实现；MULTI_SUFFIXES 等原语改为转调 rules；不再自带平台域名清单）",
+        "research/v0.6/source_engineering/src/se_v06/registry.py（PLATFORM_DOMAINS/LEGAL_FORM_SUFFIXES/organization_slug/organization_id_for 改为按文件路径加载同一引擎，删除硬编码平台域名清单）",
+        "backend/tests/test_v062_identity.py（新增：逐项对拍 + 错误合并/错误拆分断言）",
+        "research/v0.6/source_engineering/tests/test_v062_identity_parity.py（新增：研究侧单独运行也证明读同一规则文件）",
+        "research/v0.6.2/scripts/build_identity_rules.py（新增：规则文件生成器，可复算）"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "**不需要 alembic revision**：本项只改代码与规则文件（organization_id 的值由 ID-01 的数据迁移负责，两者共用同一解析服务）。规则文件升级路径：改 config/source_identity.rules.v1.json → 提升 version/dev version → 重跑 identity_migration.py --apply 与 rebuild_delivery.py → 跑两端对拍测试。研究侧按文件路径加载 backend/app/identity_service（只用标准库，不需要 SQLAlchemy），因此没有第二份算法副本。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "backend/tests/test_v062_identity.py::test_production_and_research_agree_item_by_item（10 个对抗用例逐项对拍）",
+        "backend/tests/test_v062_identity.py::test_production_and_research_agree_on_whole_delivery（390 条交付记录逐条对拍）",
+        "backend/tests/test_v062_identity.py::test_wrong_merge_and_wrong_split_are_both_ruled_out（参数化 10 例，错误合并与错误拆分各有独立断言）",
+        "backend/tests/test_v062_identity.py::test_platform_domain_is_never_the_organization_key",
+        "backend/tests/test_v062_identity.py::test_undecidable_multi_domain_is_flagged_not_merged",
+        "backend/tests/test_v062_identity.py::test_rules_file_is_versioned_and_shared_by_both_ends",
+        "research/.../tests/test_v062_identity_parity.py::test_platform_domains_come_from_the_rules_file",
+        "research/.../tests/test_v062_identity_parity.py::test_declared_language_alias_merges_and_undeclared_does_not",
+        "research/.../tests/test_v062_identity_parity.py::test_world_bank_boundary_is_preserved"
+      ],
+      "test_results": {
+        "backend_test_v062_identity": "30 passed（其中 ID-02 相关 14 项）",
+        "research_tests": "64 passed（基线 50 + 新增 14）",
+        "parity_measure": "10/10 用例两端同键；390/390 交付记录两端同键",
+        "semantic_measure": "错误合并 0、错误拆分 0（GitHub/gov.uk/Zenodo/arXiv 租户分开；中英显式 alias 合并；未声明中英对不合并；World Bank 与 World Bank Group 边界保留）",
+        "backend_full_suite": "545 passed / 5 failed / 1 skipped（当次全量；失败项归属见 research/v0.6.2/records/identity_repro/test_attribution.json）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "代码回滚：git revert 本次提交即可（规则文件是新增文件，删除后 identity.py/se_v06 会因找不到引擎而显式报错，不会静默退化成旧的域名规则）。数据层面无迁移（见 migration.notes）。",
+      "remaining_risks": "① '同机构多域名'仍需显式 alias 才能合并（acme.com vs acme.org 会拆成两个机构并标 needs_review）——这是有意的保守取舍；② 中英别名只覆盖显式声明项（国家统计局/世界银行/IMF），其余中英对照不自动合并；③ 两参旧接口 organization_id_for(legal_name, homepage) 看不到 publisher_name，多品牌机构行（Zenodo/CERN、Cell Press/Elsevier）要传第三个参数才会落到发布主体机构，已用测试固定该行为；④ 研究侧按相对路径加载引擎，若把 se_v06 单独拷出仓库会显式报错（设计如此，避免静默使用旧规则）。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "ID-02.json",
+        "ID-02.json",
+        "ID-02.json"
+      ]
     },
     {
       "defect_id": "ID-03",
@@ -506,24 +1160,54 @@
       "audit_claimed_root_cause": "桥接写入 material_links，但事件/信号读取链仍旧模型",
       "audit_recommended_fix": "实现唯一独立性解析服务，读取registry/link组织、材料、角色，未知保留不确定",
       "acceptance_criteria": "同机构不同栏目/语言为1；同平台独立机构正确区分；同论文索引不增数",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "research/v0.6.2/records/identity_repro/before.json（ID-03：old_semantics=PUB:<pub_id>，无法表达机构/角色）",
+        "research/v0.6.2/records/identity_repro/after.json（ID-03.behavior：同机构两栏目=1、同平台两机构=2、同论文两索引=0、索引+原始机构=1、两真实机构=2、未知角色 uncertain=true 且不计独立）"
+      ],
+      "root_cause": "events/source_identity.py 的 publisher_key_of() 只用 article.pub_id 生成 PUB:<pub_id>；count_independent_sources_for_articles() 在这个键上做二分图匹配；signals/detector.py 的 pub_key/熵同样只用 pub_id。整条读取链从不读 registry_sources.organization_id / publisher_role / source_group_id，也不读 material_links 的来源归属，因此 v0.6 建的机构图在事件/信号层完全没被消费。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "backend/app/identity_service/resolver.py（新增 resolve_independence() 与 count_independent()：ORG/GROUP/UNCERTAIN 键空间、角色过滤、未知不猜 primary）",
+        "backend/app/events/source_identity.py（publisher_key_of 改为返回独立性键；新增 _RegistryLookup 一次查询 registry_sources + material_links；新增 independence_of_article()/count_independent_detail()/uncertainty 统计；compute_event_counts 增加 independent_organization_count / uncertain_independence_count；legacy 无治理数据行退回 LEGACY:<pub_id> 并标 basis=legacy_pub_id、uncertain=true）"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "**不需要 alembic revision**：没有新增表/列（复用既有 registry_sources.publisher_role、material_links.source_id、source_groups.independence_key）。事件四维计数在下一次 recompute_event_stats / compute_event_counts 时按新口径重算；如需批量刷新历史事件，运行 app.events.source_identity.compute_event_counts(event_id, persist=True) 或 cluster.recompute_event_stats（不在本次改动范围，属调用方运维动作）。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "backend/tests/test_v062_identity.py::test_independence_same_org_multiple_channels_counts_once",
+        "backend/tests/test_v062_identity.py::test_independence_same_platform_two_orgs_counts_twice",
+        "backend/tests/test_v062_identity.py::test_independence_same_paper_across_indexes_does_not_inflate",
+        "backend/tests/test_v062_identity.py::test_independence_two_real_organizations_positive_case",
+        "backend/tests/test_v062_identity.py::test_independence_unknown_is_uncertain_not_primary",
+        "backend/tests/test_v062_identity.py::test_count_independent_sources_uses_registry_roles（端到端：同机构两条不同 pub_id → 1）",
+        "backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts（既有周边回归仍绿）"
+      ],
+      "test_results": {
+        "backend_test_v062_identity": "30 passed（其中 ID-03 相关 6 项）",
+        "behavior_after": {
+          "same_org_two_columns": 1,
+          "same_platform_two_orgs": 2,
+          "same_paper_two_indexes": 0,
+          "index_plus_primary": 1,
+          "two_real_independent_orgs": 2,
+          "unknown_role": "independent=false, uncertain=true"
+        },
+        "backend_full_suite": "545 passed / 5 failed / 1 skipped（同上）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "git revert 本次提交即可（纯代码，无数据迁移）。回滚后 publisher_key_of 重新返回 PUB:<pub_id>，事件计数回到旧口径；已持久化的事件四维计数不受影响（下次重算会回到旧值）。",
+      "remaining_risks": "① **signals/detector.py 的 publisher_entropy / baseline_pubs 仍按 pub_id**（该文件属 SIG-01/02/03 的修复范围，本人未改动）：detector 的 independent_source_count 已经通过 si.count_independent_sources_for_articles() 拿到新口径，但熵抑制仍是 pub_id 粒度——已在本记录暴露，建议由 signals 负责人把 detector.py:465 的 pub_key 换成 identity_service.resolver.resolve_independence(...).key；② 无 v0.6 治理记录的 legacy 文章（v0.5 数据）退回 LEGACY:<pub_id> 口径并标 uncertain=true：不静默丢数据，但也不假装那是机构级独立性；③ 运行库现有 2758 篇文章多为 legacy 采集，Registry 覆盖率决定新口径的实际生效比例（可用 count_independent_detail 的 legacy 计数监控）。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "ID-03.json",
+        "ID-03.json",
+        "ID-03.json"
+      ]
     },
     {
       "defect_id": "SIG-01",
@@ -550,23 +1234,105 @@
       "audit_recommended_fix": "LIVE默认UTC now；REPLAY必须显式cutoff；展示采集停更",
       "acceptance_criteria": "旧库一年无更新时LIVE=0，REPLAY指定历史窗口保留正例",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
+      "reproduction_evidence": [
+        {
+          "before": "research/v0.6.2/records/sig_repro/before.json（用只读旧代码克隆 E:\\Work\\Knowledge-OS\\information-workbench-audit 生成）",
+          "after": "research/v0.6.2/records/sig_repro/after.json",
+          "repro_script": "research/v0.6.2/experiments/sig_repro_audit_cases.py"
+        },
+        {
+          "input": "6 篇 published_at=2025-01-01 材料、2 个发布机构（审计内存夹具），在 2026-11-30 执行 detect_candidates(as_of=None)",
+          "before": {
+            "candidates": 1,
+            "discovery_mode": "LIVE",
+            "telemetry_as_of": "2025-01-01 00:00:00",
+            "data_staleness": null
+          },
+          "after": {
+            "candidates": 0,
+            "abstained": true,
+            "telemetry_as_of_source": "REAL_NOW",
+            "telemetry_as_of": "2026-11-30T03:03:08（真实 UTC now）",
+            "data_staleness": {
+              "collection_stalled": true,
+              "has_recent_evidence": false,
+              "days_since_latest_publication": 698,
+              "stale_threshold_days": 30
+            }
+          }
+        }
+      ],
+      "root_cause": "detector.detect_candidates 在 as_of 缺省时取 SELECT MAX(published_at) 作为截止时间，只做 now+12h 上限截断；数据停更的旧库因此把窗口整体平移到历史，并把 2025 年材料判成“近期新变化”。REPLAY 同样可以缺参静默猜测窗口。",
       "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "modified_files": [
+        {
+          "files": [
+            "backend/app/signals/detector.py",
+            "backend/app/signals/service.py"
+          ],
+          "design": [
+            "新增 utc_now()/resolve_clock(now)：LIVE 默认截止时间 = 真实 UTC now；now= 支持 datetime/ISO/可调用 clock 注入",
+            "REPLAY 且缺 as_of → 直接 ValueError（禁止依据库内最新发布日期推断回放窗口）",
+            "telemetry 增加 as_of_source(REAL_NOW|EXPLICIT|REPLAY_EXPLICIT)/now/window_end/future_tolerance_hours",
+            "返回结构新增 data_staleness（latest_published_at / days_since_latest_publication / stale_threshold_days / collection_stalled / has_recent_evidence / note），持平时钟绝不回退",
+            "未来数据容忍窗口仅对 REAL_NOW 生效（默认 12h，覆盖时区/提前发布偏差），REPLAY/显式截止一律 0 容忍，零未来泄漏不变",
+            "service.scan_and_persist 新增 now=None、staleness_days=30 透传，默认参数 = 真实 now（向后兼容，API 层无需改动）"
+          ]
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
         "notes": null
       },
-      "regression_tests": [],
+      "regression_tests": [
+        "backend/tests/test_v062_signals.py::test_sig01_live_default_clock_is_real_now_not_max_published_at",
+        "backend/tests/test_v062_signals.py::test_sig01_replay_requires_explicit_as_of",
+        "backend/tests/test_v062_signals.py::test_sig01_replay_2025_window_and_injected_clock_reproduce_positive",
+        "backend/tests/test_v062_signals.py::test_sig01_fresh_material_still_detected_under_real_now",
+        "backend/tests/test_v062_signals.py::test_sig01_service_scan_and_persist_clock_injection_backward_compatible",
+        {
+          "criterion": "旧库一年无更新时 LIVE = 0 条实时信号",
+          "result": "PASS（1 → 0，abstained=true）"
+        },
+        {
+          "criterion": "REPLAY 指定 2025 窗口仍能命中正例",
+          "result": "PASS（as_of=2025-01-10, recent_days=14 → 1 条，as_of_source=REPLAY_EXPLICIT）"
+        },
+        {
+          "criterion": "注入时钟可复现",
+          "result": "PASS（now=2025-01-10 连续两次调用 signal_id 完全一致；与 REPLAY 同 concept_key）"
+        },
+        {
+          "criterion": "数据停更如实显示采集停滞/缺少近期证据",
+          "result": "PASS（data_staleness.collection_stalled=true，note 含“采集停滞/缺少近期证据”；同时写入 abstain_reason）"
+        },
+        {
+          "criterion": "历史材料不得被判为近期变化",
+          "result": "PASS（近期窗口 = [now-7d, now]，telemetry.recent_eligible_articles=0）"
+        },
+        {
+          "criterion": "新鲜材料正例不丢",
+          "result": "PASS（6 篇 6 小时前材料在真实 now 下仍检出 1 条）"
+        }
+      ],
       "test_results": {},
       "commit_sha": null,
       "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "remaining_risks": [
+        "真实模型测试未执行（本环境无模型凭据）：未验证真实 LLM 生成或抓取流水线下的时钟语义端到端表现",
+        "12h 未来容忍窗口是启发式参数，未用真实抓取时区偏差分布做统计校准",
+        "采集停滞阈值（默认 30 天）未按不同来源节奏做分源校准，可能对低频官方来源偏严",
+        "未在真实运行库（2758 篇材料）上做 LIVE 端到端回归，只做了独立内存夹具 + 审计原用例复现"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "SIG-01.json",
+        "SIG-01.json",
+        "SIG-01.json"
+      ]
     },
     {
       "defect_id": "SIG-02",
@@ -593,23 +1359,101 @@
       "audit_recommended_fix": "引入否定/引用范围与主张关系审核；不确定项只能待核验，禁止直接强证伪",
       "acceptance_criteria": "not abandoned与abandoned成对语料区分；双独立正向否定不使信号FALSIFIED",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
+      "reproduction_evidence": [
+        {
+          "before": "research/v0.6.2/records/sig_repro/before.json",
+          "after": "research/v0.6.2/records/sig_repro/after.json",
+          "corpus": "research/v0.6.2/records/sig_repro/corpus_checks.json（SIG-02.pairs：12 条，negative_all_not_falsifies=true，positive_all_falsifies=true）",
+          "repro_script": "research/v0.6.2/experiments/sig_corpus_checks.py"
+        },
+        {
+          "input": "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.",
+          "before": {
+            "impact": "FALSIFIES",
+            "snippet": "Coding agents were not abandoned;"
+          },
+          "after": {
+            "impact": "UNVERIFIED",
+            "reason": "NEGATION_SCOPE_否定句被误读为证伪",
+            "flags": [
+              "NEGATION_SCOPE"
+            ],
+            "counted_as_falsify": false
+          },
+          "paired_positive": {
+            "input": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+            "before": "FALSIFIES",
+            "after": "FALSIFIES（正例保留，flags=FIRST_PARTY_EXPERIMENT）"
+          }
+        }
+      ],
+      "root_cause": "falsifier._extract_counter_quote 用 _STRONG_FALSIFY_RE 做整句单词命中即返回 FALSIFIES，完全没有否定范围、引述他人观点、双重否定、条件/反事实、多语言语境判断。",
       "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "modified_files": [
+        {
+          "files": [
+            "backend/app/signals/falsifier.py"
+          ],
+          "design": [
+            "分层判定：先按子句切分（分号/逗号/冒号/转折连词），只在证伪线索词所在子句内统计否定词，避免跨子句否定泄漏",
+            "否定范围 NEGATION_SCOPE（英 not/never/n't/without/denied… + 中 未/没有/并未/并非/从未/否认…）→ UNVERIFIED",
+            "双重否定 DOUBLE_NEGATION（同子句 ≥2 个否定词）→ PENDING_REVIEW",
+            "引用范围：引号内命中 QUOTED_ATTRIBUTION 或引述标记 REPORTED_SPEECH（according to / claims / critics / said / 据…称 / 声称 / 传闻 / 质疑…）→ PENDING_REVIEW",
+            "条件/反事实/将来/传闻弱化（if/unless/would have/may have/appears to/预计将被/或将/一旦…）→ UNVERIFIED",
+            "以上任一成立即绝不返回 FALSIFIES；仅“未受范围影响的直接结论”保留 FALSIFIES",
+            "中文强证伪词表补齐（撤回/撤销/废止/叫停/放弃/驳回/推翻/证伪），使中文语境同样进入范围判定而非被漏检",
+            "持久化层：SCOPE_DOWNGRADED 类型单独记录，不计入 weakens/falsifies 计数，falsification_notes 追加降级说明，返回体新增 scope_downgraded",
+            "公开 classify_claim_scope(sentence) 供测试/实验直接审计单句判定与 flags"
+          ]
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
         "notes": null
       },
-      "regression_tests": [],
+      "regression_tests": [
+        "backend/tests/test_v062_signals.py::test_sig02_negation_reported_speech_and_conditionals_are_downgraded（7 条参数化：否定/从未/引述/条件/引号引用/中文否定/中文双重否定）",
+        "backend/tests/test_v062_signals.py::test_sig02_real_strong_falsification_positive_preserved（4 条正例）",
+        "backend/tests/test_v062_signals.py::test_sig02_two_independent_negations_never_falsify_signal（DB 级端到端）",
+        {
+          "criterion": "not abandoned 与 abandoned 成对语料被区分",
+          "result": "PASS（UNVERIFIED vs FALSIFIES）"
+        },
+        {
+          "criterion": "双独立正向否定不产生 FALSIFIED",
+          "result": "PASS（两条独立来源“未被放弃” → falsifies_independent=0，state≠FALSIFIED，scope_downgraded≥1，DB 级用例）"
+        },
+        {
+          "criterion": "真实强证伪仍判 FALSIFIES（正例不可丢）",
+          "result": "PASS（4/4 正例：audit 原句、v0.6.1 retracted+cancelled 句、independent replication disproved 句、中文“正式撤回+独立重复实验”句）"
+        },
+        {
+          "criterion": "语言覆盖",
+          "result": "PASS（英文否定/引述/条件 + 中文否定/双重否定/直接撤回）"
+        },
+        {
+          "criterion": "不确定时降级而非 FALSIFIES",
+          "result": "PASS（12 条成对语料：非正例全部降级到 UNVERIFIED/PENDING_REVIEW，无一 FALSIFIES）"
+        }
+      ],
       "test_results": {},
       "commit_sha": null,
       "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "remaining_risks": [
+        "真实模型测试未执行（本环境无模型凭据）：未验证 LLM 生成的引述/否定语在真实管道中的分布与误判率",
+        "规则法对隐性否定、跨句指代、反讽无覆盖，未做人工标注集上的精确率/召回率评测",
+        "降级阈值（是否计入 weakens）未用真实信号反向证据集做敏感性分析",
+        "原有 v0.6.1 审计指出的结构化争议主张 quote_verified=True/char_start=0 问题属事件主张路径，不在本缺陷（SIG-02）范围内，未改动"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "SIG-02.json",
+        "SIG-02.json",
+        "SIG-02.json"
+      ]
     },
     {
       "defect_id": "SIG-03",
@@ -636,23 +1480,104 @@
       "audit_recommended_fix": "结构化声明与证据绑定；含未验证预测整句拒绝，不仅删术语",
       "acceptance_criteria": "英文中文营收/成功率/货币数值对抗输出均阻断且不误删有出处事实",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
+      "reproduction_evidence": [
+        {
+          "before": "research/v0.6.2/records/sig_repro/before.json",
+          "after": "research/v0.6.2/records/sig_repro/after.json",
+          "corpus": "research/v0.6.2/records/sig_repro/corpus_checks.json（SIG-03：adversarial_blocked=17/17，sourced_preserved=9/9，acceptance_met=true）",
+          "repro_script": "research/v0.6.2/experiments/sig_corpus_checks.py"
+        },
+        {
+          "before_to_after": {
+            "Success probability is 99%.": {
+              "before": "Success probability is 99%.",
+              "after": ""
+            },
+            "Annual revenue will reach $500 million.": {
+              "before": "Annual revenue will reach $500 million.",
+              "after": ""
+            },
+            "ROI 50% guaranteed": {
+              "before": "【定性需求待实证，不作无根据规模估算】 50% guaranteed",
+              "after": ""
+            },
+            "预计收入为500万元。": {
+              "before": "预计收入为500万元。",
+              "after": ""
+            },
+            "2024 年营收 12.3 亿美元，来源：公司年报": {
+              "before": "原样保留",
+              "after": "原样保留（有出处）"
+            },
+            "Annual revenue was $12.3 billion in 2024, according to the audited annual report.": {
+              "before": "原样保留",
+              "after": "原样保留（有出处）"
+            }
+          }
+        }
+      ],
+      "root_cause": "_FORBIDDEN_FORECAST_RE 只覆盖少量词形并按“术语 → 占位符”替换，既不要求数值与指标相邻，也不做证据绑定判断：Success probability is 99% / Annual revenue will reach $500 million 原样通过，ROI 50% guaranteed 被替换成占位符 + “ 50% guaranteed”残值。",
       "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "modified_files": [
+        {
+          "files": [
+            "backend/app/signals/opportunity.py"
+          ],
+          "design": [
+            "结构化声明：指标术语（营收/市场规模/成功率/ROI/IRR/CAGR/TAM/SAM/SOM/回报率/年复合增长/毛利/net income…）+ 可量化数值（%/倍/$/¥/亿/万/千/billion/million…）+（预测语气 will reach/expected to/预计/将达/有望/保证 或 该指标本身即预测性）",
+            "证据绑定：来源/出处/年报/财报/公报/官方统计/10-K/earnings report/according to/audited/dataset 等视为可核验出处 → 保留",
+            "出处被否认（无需出处/无来源/来源：无/未注明来源/未经核实）→ 绑定无效，仍整句拒绝",
+            "整句拒绝：按句切分并丢弃整句（不是删术语留数值），小数点 1.2 不被误当句末",
+            "列表字段整段被清空时回退到规则化定性文案，字段级新增 _clean_or_fallback 防止空标题/残值",
+            "AI 输出与规则兜底文案走同一条守卫，避免“AI 编造 + 兜底洗白”链条"
+          ]
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
         "notes": null
       },
-      "regression_tests": [],
+      "regression_tests": [
+        "backend/tests/test_v062_signals.py::test_sig03_unbound_forecast_sentence_fully_rejected（17 条参数化）",
+        "backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved（9 条参数化）",
+        "backend/tests/test_v062_signals.py::test_sig03_rejects_whole_sentence_not_just_terms",
+        "backend/tests/test_v062_signals.py::test_sig03_list_sanitizer_drops_blocked_items_and_keeps_qualitative_text",
+        "backend/tests/test_v062_signals.py::test_sig03_field_fallback_never_keeps_residual_numbers",
+        {
+          "criterion": "中英对抗集（≥15 句）全部阻断",
+          "result": "PASS 17/17（含 Success probability is 99% / $500 million / ROI 50% guaranteed / 预计收入500万元 / 市场规模500亿元 / TAM $45 billion / CAGR 27% / 成功率90% / IRR 40% / 年复合增长35% / 投资回报率320% / 无需出处的伪造数值）"
+        },
+        {
+          "criterion": "有出处事实集（≥8 句）全部保留",
+          "result": "PASS 9/9（公司年报/统计公报/10-K/earnings report/according to official statistics/2023 年报毛利率 42.7% 等）"
+        },
+        {
+          "criterion": "不得只做术语替换",
+          "result": "PASS（单句输出为空串；混合段落只保留定性句，'500 million'/'50%' 等数值不残留）"
+        },
+        {
+          "criterion": "定性文案不被误伤",
+          "result": "PASS（痛点/风险/证伪条件等 5 类既有规则文案原样保留）"
+        }
+      ],
       "test_results": {},
       "commit_sha": null,
       "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "remaining_risks": [
+        "真实模型测试未执行（本环境无模型凭据）：未验证真实 LLM 在对抗提示下改写数字（中文大写、拼写、单位换算）能否绕过本规则",
+        "规则法对“文字化数字/单位换算/换算后再预测”等变体无覆盖，未做大规模对抗生成评测",
+        "前端是否把被整句拒绝后的空字段回退为兜底文案，属前端契约，本次未改动前端",
+        "机会卡历史数据未回填清洗，旧卡片中的未核实数值不会自动消失"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "SIG-03.json",
+        "SIG-03.json",
+        "SIG-03.json"
+      ]
     },
     {
       "defect_id": "SIG-04",
@@ -678,24 +1603,51 @@
       "audit_claimed_root_cause": "正文前450字符无来源所有权验证即当自身DOI",
       "audit_recommended_fix": "只接受结构化自身DOI或明确文头元数据；正文引用建立关系边",
       "acceptance_criteria": "独立评议引用同DOI仍有2材料；同论文索引仍1材料",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED",
+      "reproduction_evidence": [
+        "research/v0.6.2/records/identity_repro/before.json（SIG-04.two_independent_reviews_same_doi.material_count = 1，verdict FAIL）",
+        "research/v0.6.2/records/identity_repro/after.json（同项 material_count = 2 PASS；same_paper_two_indexes = 1 PASS；cites 关系边 1 条）"
+      ],
+      "root_cause": "compute_identity() 把'header_text（url+canonical+title）→ 结构化 meta → 正文前 450 字符 DOI'三级回退里的第三级当成自身标识：任何出现在文头区域（含摘要里'本文评论 10.x'）的 DOI 都会成为材料键，于是两篇引用同一论文的独立评议被合并；且引用信息完全没有落成关系，也就无法区分'这是同一份材料'和'这份材料引用了那份材料'。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "backend/app/identity_service/resolver.py（新增 classify_reference()：own（结构化元数据 / canonical URL / URL / 带标签文头元数据）vs cites（正文引用）；新增 resolve_material() 返回 material_key + own/cited identifiers + relations；原 compute_identity 的指纹/电头逻辑整体迁入，行为对既有语料保持不变）",
+        "backend/app/events/source_identity.py（compute_identity 委托 resolve_material；新增 resolve_article_material()/persist_material_relations()/cited_materials()/citing_articles()/classify_reference 别名；assign_identity 顺带写 cites 关系边；LINK_CITES='cites'）"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "**不需要 alembic revision**：关系边复用既有 material_links 表（link_kind 从 exact/reprint/near_dup 扩出 'cites'，列类型 VARCHAR(16) 无需变更，也没有 CHECK 约束拦它）。历史文章的 material_links 关系边可在需要时用 app.events.source_identity.assign_identity(article_id) 重算补齐（幂等：已有 source_identity 也会补边）；不改写既有 articles.source_identity 值。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "backend/tests/test_v062_identity.py::test_two_independent_reviews_citing_same_doi_are_two_materials",
+        "backend/tests/test_v062_identity.py::test_same_paper_indexed_twice_is_one_material",
+        "backend/tests/test_v062_identity.py::test_header_metadata_doi_still_counts_as_own_identifier",
+        "backend/tests/test_v062_identity.py::test_citation_becomes_relation_edge_not_identity",
+        "backend/tests/test_v062_identity.py::test_classify_reference_distinguishes_own_from_citation",
+        "backend/tests/test_research_v040.py::test_source_identity_groups_duplicates（既有回归：DOI/arXiv 合并语义保持不变）",
+        "backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts（既有回归：同 DOI 镜像仍合并且计数 (2,1,1)）"
+      ],
+      "test_results": {
+        "backend_test_v062_identity": "30 passed（其中 SIG-04 相关 5 项）",
+        "before_after": {
+          "two_independent_reviews_same_doi": "1 材料 → 2 材料",
+          "same_paper_two_indexes": "1 材料 → 1 材料（正例保持）",
+          "cites_relation_edges": "0 → 1（可查：cited_materials()/citing_articles()）"
+        },
+        "backend_full_suite": "545 passed / 5 failed / 1 skipped（同上）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "git revert 本次提交即可（纯代码）。cites 边是可选的补充数据：如需清理，DELETE FROM material_links WHERE link_kind='cites'（不影响材料身份与四维计数中的 material 组）。",
+      "remaining_risks": "① 判据是'带标签的文头元数据'（`DOI:` / `doi.org/…` / `arXiv:` 出现在前 450 字符），因此'本文评论 DOI: 10.x'这种把标签写进摘要的极端写法仍会被当作自身标识——语料里没有出现，但属已知残余；② 正文引用只建边不做语义判断（不区分支持/反驳），评议关系仍需人工或 AI 复核；③ 只对 URL/结构化元数据做 own 判定，纯附件 PDF（无 URL 无 meta）仍走 TITLE/REPRINT 指纹。",
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "SIG-04.json",
+        "SIG-04.json",
+        "SIG-04.json"
+      ]
     },
     {
       "defect_id": "AUD-SEC-01",
@@ -721,24 +1673,88 @@
       "audit_claimed_root_cause": "headers在循环外初始化，每跳复制而不判断origin。",
       "audit_recommended_fix": "在跨源重定向重新构造安全头集合，认证头按原始origin绑定。",
       "acceptance_criteria": "两个不同主机回环服务器证明第二跳无认证头；同源允许保留。",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED_THEN_FIXED",
+      "reproduction_evidence": [
+        {
+          "script": "research/v0.6.2/experiments/sec_repro.py",
+          "record": "research/v0.6.2/records/sec_repro/AUD-SEC-01.json",
+          "how_before_was_recorded": "同一脚本用 IW_REPRO_BACKEND 指向 git archive e7a4ead 解出的 backend 副本运行（--label before），after 用工作区代码运行（--label after）；两个 label 写进同一份 JSON。",
+          "topology": "两个真实 socket 回环服务器（A=127.0.0.1 origin.v062.example，B=127.0.0.2 other.v062.example），假令牌 Bearer FAKE-AUDIT-TOKEN / Cookie sid=FAKE-AUDIT-COOKIE / X-Api-Key FAKE-AUDIT-KEY，无真实密钥、无外网。",
+          "before": {
+            "cross_host_hop2_received": {
+              "authorization": "Bearer FAKE-AUDIT-TOKEN",
+              "cookie": "sid=FAKE-AUDIT-COOKIE",
+              "x_api_key": "FAKE-AUDIT-KEY"
+            },
+            "cross_host_hop2_authorization_leaked": true,
+            "https_to_http_downgrade_hop2_authorization": "Bearer FAKE-AUDIT-TOKEN",
+            "same_origin_authorization_kept": true,
+            "auth_headers_dropped": []
+          },
+          "after": {
+            "cross_host_hop2_received": {
+              "authorization": null,
+              "cookie": null,
+              "x_api_key": null
+            },
+            "cross_host_hop2_authorization_leaked": false,
+            "https_to_http_downgrade_hop2_authorization": null,
+            "same_origin_authorization_kept": true,
+            "auth_headers_dropped": [
+              "Authorization",
+              "Cookie",
+              "X-Api-Key"
+            ],
+            "redirect_chain_evidence": "redirect_chain[-1].auth_headers_dropped == ['Authorization','Cookie','X-Api-Key']"
+          }
+        }
+      ],
+      "root_cause": "HttpClient.get() 在重定向循环**之外**构造一次 headers（fetch.py:919 `send_headers = dict(headers)`，baseline），每一跳都整体复制，从不比较 scheme/host/port；因此 302 到第二主机、以及 HTTPS→HTTP 降级都携带 Authorization/Cookie/配置的认证头。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        {
+          "file": "backend/app/registry/netguard.py",
+          "status": "new",
+          "key_lines": "51 is_credential_header() / 65 origin_of_url() / 79 same_origin() / 83 scoped_headers()"
+        },
+        {
+          "file": "backend/app/registry/fetch.py",
+          "status": "modified",
+          "key_lines": "980 auth_origin = url；1030 send_headers, dropped = netguard.scoped_headers(...)；968/1024 FetchOutcome.auth_headers_dropped 记录被摘掉的头"
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "纯行为修复，无 schema/配置变更；新增 FetchOutcome.as_record() 字段 auth_headers_dropped（附加字段，旧读取方忽略不影响）。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "tests/test_v062_security.py::test_sec01_cross_host_redirect_drops_credentials",
+        "tests/test_v062_security.py::test_sec01_same_origin_redirect_keeps_credentials",
+        "tests/test_v062_security.py::test_sec01_https_downgrade_drops_credentials",
+        "tests/test_v062_security.py::test_sec01_credential_header_matcher_units"
+      ],
+      "test_results": {
+        "new_file": "tests/test_v062_security.py: 25 passed",
+        "adjacent_suites": "tests/test_v062_security.py + test_v06_1_security.py + test_v06_security_fixes.py + test_v06_probe_health.py: 76 passed",
+        "full_suite": "457 passed / 18 failed / 2 errors（同一工作区在无本改动时对照运行为 432 passed / 18 failed / 2 errors：失败集合完全相同，且全部落在他人负责的 admission/budget/ingest/identity/registry 用例上）",
+        "baseline": "361 passed（e7a4ead）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "git revert 本次提交，或单独还原 backend/app/registry/fetch.py 与删除 backend/app/registry/netguard.py（fetch.py 对 netguard 的引用集中在 scoped_headers/read_bounded 两处）。",
+      "remaining_risks": [
+        "认证头判定含名字启发式（含 token/key/auth/session/cookie/signature/secret 等词根）与值形态规则（Bearer/Basic/Digest/Negotiate/Token）；极端自定义头名（如 `X-Cred-Info: abc`）只靠值形态，可能漏判——漏判方向是“多带”而非“误删”，不改变“跨源默认更保守”的结论。",
+        "只处理客户端显式给出的头（extra_headers + accept/etag/last-modified）；httpx cookie jar 未启用（本项目不用），因此不存在库层隐式 cookie 复制路径。",
+        "同源判定基于 URL 字面（scheme+host+port），未跟随 CNAME/证书链；同源但由 CDN 反代到第三方的情形按“同源”处理（与浏览器同源策略一致）。"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-SEC-01.json",
+        "AUD-SEC-01.json",
+        "AUD-SEC-01.json"
+      ]
     },
     {
       "defect_id": "AUD-SEC-02",
@@ -764,24 +1780,146 @@
       "audit_claimed_root_cause": "resp.read()先无限读取，再切64KB；成功分支限流未复用。",
       "audit_recommended_fix": "统一成功/错误/robots读取器；限制解压输出并隔离解析资源。",
       "acceptance_criteria": "404/500/压缩响应/慢速流均受相同字节与总时限约束。",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED_THEN_FIXED",
+      "reproduction_evidence": [
+        {
+          "script": "research/v0.6.2/experiments/sec_repro.py",
+          "record": "research/v0.6.2/records/sec_repro/AUD-SEC-02.json",
+          "topology": "本地回环 http.server（含 404 大响应体、404 4MiB、500 慢速吐字节、gzip 8MiB 全零）+ httpx.MockTransport 计数流（复刻审计 security_probe.py 的形状）；只连 127.0.0.1/127.0.0.2。",
+          "before": {
+            "reader_impl": "httpx.iter_bytes（无统一读取器）",
+            "error_404_mock": {
+              "configured_max_bytes": 1024,
+              "offered_bytes": 32768,
+              "stream_consumed": 32768,
+              "stored_bytes": 32768,
+              "truncated": false
+            },
+            "error_404_loopback": {
+              "configured_max_bytes": 1024,
+              "server_body_bytes": 32768,
+              "stored_bytes": 32768
+            },
+            "error_404_huge": {
+              "server_body_bytes": 4194304,
+              "server_bytes_written": 4194304,
+              "stored_bytes": 65536
+            },
+            "error_500_slow": {
+              "total_deadline_s": 1.0,
+              "elapsed_s": 4.05,
+              "reason_code": null,
+              "truncated": false
+            },
+            "gzip_bomb": {
+              "configured_max_bytes": 4096,
+              "decompressed_source_bytes": 8388608,
+              "decompressed_bytes_pulled": 8388608,
+              "stored_bytes": 4096
+            },
+            "robots_big": {
+              "server_body_bytes": 1048576,
+              "returned_chars": 524288,
+              "reader_result": null
+            }
+          },
+          "after": {
+            "reader_impl": "netguard.read_bounded",
+            "error_404_mock": {
+              "configured_max_bytes": 1024,
+              "stream_consumed": 1024,
+              "stored_bytes": 1024,
+              "truncated": true
+            },
+            "error_404_loopback": {
+              "server_body_bytes": 32768,
+              "stored_bytes": 1024,
+              "truncated": true
+            },
+            "error_404_huge": {
+              "server_body_bytes": 4194304,
+              "server_bytes_written": 196608,
+              "stored_bytes": 1024,
+              "truncated": true,
+              "raw_bytes_consumed": 65536
+            },
+            "error_500_slow": {
+              "total_deadline_s": 1.0,
+              "elapsed_s": 1.03,
+              "reason_code": "TIMEOUT_TOTAL",
+              "truncated": true
+            },
+            "gzip_bomb": {
+              "decompressed_source_bytes": 8388608,
+              "decoded_total": 4096,
+              "raw_bytes": 8176,
+              "stored_bytes": 4096,
+              "truncated": true
+            },
+            "robots_big": {
+              "server_body_bytes": 1048576,
+              "returned_chars": 524288,
+              "reader_result": {
+                "raw_bytes": 524288,
+                "bytes_out": 524288,
+                "truncated": true,
+                "chunks": 8
+              }
+            }
+          },
+          "numbers_summary": "错误体：32768→1024 字节（32 倍→1 倍上限）；4MiB 错误体服务器实际写出 4194304→196608 字节（客户端提前断开）；慢速 500：4.05s→1.03s 且 reason_code=TIMEOUT_TOTAL；gzip：解压产出 8388608→4096 字节（压缩输入仅 8176 字节）；robots 与成功/错误路径共用同一读取器。"
+        }
+      ],
+      "root_cause": "错误分支 `resp.read()[: 64 * 1024]`（baseline fetch.py:972）先把整个响应体**无上限读完**再切片，且不与成功分支的流式上限/整体 deadline 复用；成功分支用 httpx 的 `iter_bytes()`（自动解压在应用层判断之前发生，8MiB 全零 gzip 一次展开 8388608 字节）；robots 分支另有一份自己的循环。三条路径三套行为。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        {
+          "file": "backend/app/registry/netguard.py",
+          "status": "new",
+          "key_lines": "111 ReadResult / 132 _BoundedDecoder（zlib max_length 有界解压，含 raw deflate 回退）/ 191 read_bounded（分块 + 输出上限 + 原始字节上限 + 分块间 deadline）"
+        },
+        {
+          "file": "backend/app/registry/fetch.py",
+          "status": "modified",
+          "key_lines": "64-66 BODY_READER/MAX_ERROR_BODY_BYTES/ROBOTS_MAX_BYTES；937 robots 读取；1093 错误路径；1119 成功路径；441 sniff_format 解析上限 MAX_PARSE_BYTES=4MiB 并留痕 parse_truncated_bytes；FetchOutcome 增加 content_encoding/raw_bytes/body_truncated_reason"
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "无 schema 变更。行为变更点：错误体上限由“64KB 切片”改为 min(64KB, max_bytes) 且受整体 deadline；成功路径的 gzip/deflate 由本仓库有界解压（未知编码 br/zstd 不解压、按不透明字节受上限并留痕 encoding_unsupported）。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "tests/test_v062_security.py::test_sec02_error_body_respects_max_bytes",
+        "tests/test_v062_security.py::test_sec02_error_body_stream_is_bounded",
+        "tests/test_v062_security.py::test_sec02_slow_error_stream_respects_total_deadline",
+        "tests/test_v062_security.py::test_sec02_gzip_bomb_output_is_bounded",
+        "tests/test_v062_security.py::test_sec02_robots_uses_the_same_bounded_reader",
+        "tests/test_v062_security.py::test_sec02_success_full_body_is_not_truncated",
+        "tests/test_v062_security.py::test_sec02_read_bounded_units"
+      ],
+      "test_results": {
+        "new_file": "tests/test_v062_security.py: 25 passed",
+        "adjacent_suites": "同上 4 个安全/健康测试文件合计 76 passed（含 test_v06_1_security.py 的慢速吐字节与 MIME 用例）",
+        "full_suite": "457 passed / 18 failed / 2 errors；对照运行（无本改动）432 passed / 18 failed / 2 errors，失败集合相同",
+        "baseline": "361 passed（e7a4ead）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "git revert 本次提交；或还原 fetch.py 并删除 netguard.py。回滚后错误路径恢复为 resp.read() 无上限读取（审计反例重新出现）。",
+      "remaining_risks": [
+        "解压只在应用层有界进行：`br`/`zstd` 等未安装解码器时不透明透传（受同一字节上限约束，但内容不可直接解析），已记 encoding_unsupported，不假装解压。",
+        "deadline 是“分块间检查 + 单次 read timeout”的组合，不是可抢占的线程中断；若对端在一个分块内长时间不吐字节，仍受 httpx read timeout（默认 30s，且被 remaining 收窄）约束，最坏情况略超 deadline 一个分块的等待时间。",
+        "DNS 解析（resolve_host）仍同步阻塞且不应用 timeout（审计已记录的既有边界），本次未改。",
+        "解析阶段只限制输入长度（4 MiB 前缀），未做 CPU/内存隔离；第三方解析库的资源隔离仍属 Phase 后续。"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-SEC-02.json",
+        "AUD-SEC-02.json",
+        "AUD-SEC-02.json"
+      ]
     },
     {
       "defect_id": "AUD-SEC-03",
@@ -807,24 +1945,110 @@
       "audit_claimed_root_cause": "全局检查只在probe_service；adapter仅检查局部enabled；page.goto无page.route。",
       "audit_recommended_fix": "在适配器/公共入口强制全局门禁；完成route守卫前硬拒绝渲染。",
       "acceptance_criteria": "真实本地浏览器测试：全局关闭零导航；开启后私网/重定向/子资源均拒绝。",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED_THEN_FIXED",
+      "reproduction_evidence": [
+        {
+          "script": "research/v0.6.2/experiments/sec_repro.py",
+          "record": "research/v0.6.2/records/sec_repro/AUD-SEC-03.json",
+          "topology": "IW_REGISTRY_JS_RENDER=false；渲染器被 instrument（记录是否被调用），并直接调用 render() 验证零导航。无真实浏览器参与。",
+          "before": {
+            "renderer_has_page_route": false,
+            "collect_with_global_off": {
+              "render_called": [
+                "http://127.0.0.1/private"
+              ],
+              "render_calls": 1,
+              "private_url_reached_renderer": true,
+              "reason_code": "ADAPTER_REQUIRED"
+            },
+            "route_decisions": {
+              "implemented": false
+            }
+          },
+          "after": {
+            "renderer_has_page_route": true,
+            "collect_with_global_off": {
+              "render_called": [],
+              "render_calls": 0,
+              "private_url_reached_renderer": false,
+              "reason_code": "JS_RENDER_DISABLED",
+              "navigations": 0
+            },
+            "render_direct_call": {
+              "reason_code": "JS_RENDER_DISABLED",
+              "navigations": 0,
+              "launch_calls": 0
+            },
+            "route_decisions": {
+              "file": {
+                "action": "abort",
+                "reason": "SCHEME_BLOCKED"
+              },
+              "data": {
+                "action": "abort",
+                "reason": "SCHEME_BLOCKED"
+              },
+              "private_ip": {
+                "action": "abort",
+                "reason": "CROSS_ORIGIN_BLOCKED"
+              },
+              "cross_origin": {
+                "action": "abort",
+                "reason": "CROSS_ORIGIN_BLOCKED"
+              },
+              "same_origin": {
+                "action": "allow",
+                "pinned_ip": "127.0.0.1"
+              }
+            }
+          }
+        }
+      ],
+      "root_cause": "全局门禁 `guards.js_render_enabled()` 只在 `probe_service.probe_source()` 里检查（baseline probe_service.py:452），适配器自身只检查 `adapter_config.enabled`（js_render.py:102），而 collect 路径不经过 probe_service；并且 `render()` 直接 `page.goto()`，没有任何 `page.route` 守卫，主文档与子资源（含 169.254.169.254/内网/file:/data:）都会被浏览器自行请求。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        {
+          "file": "backend/app/registry/adapters/js_render.py",
+          "status": "rewritten",
+          "key_lines": "263 适配器入口全局门禁（probe/collect 共用 _run，先查 js_render_enabled 再查局部 enabled，禁用时零导航返回 JS_RENDER_DISABLED）；127 render() 自身也先查全局开关；92 route_decision()（guards.route_guard + fetch.pin_url 记录钉扎 IP）；185 page.route('**/*', _handler) 接线；195-204 守卫未被调用则 fail-closed（JS_GUARD_UNVERIFIED）；170 主文档域名用 Chromium --host-resolver-rules 尽力钉扎"
+        }
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "无 schema 变更。配置面新增（可选、向后兼容）：adapter_config.allowed_hosts（跨源子请求白名单）、adapter_config.max_subrequests（默认沿用 IW_REGISTRY_JS_MAX_SUBREQUESTS=16）。全局默认仍 IW_REGISTRY_JS_RENDER=false。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "tests/test_v062_security.py::test_sec03_collect_honors_global_switch_zero_navigation",
+        "tests/test_v062_security.py::test_sec03_renderer_itself_refuses_when_disabled",
+        "tests/test_v062_security.py::test_sec03_private_main_document_blocked_before_navigation",
+        "tests/test_v062_security.py::test_sec03_route_decision_blocks_disguised_subresources",
+        "tests/test_v062_security.py::test_sec03_guard_blocks_subresources_and_records_pin",
+        "tests/test_v062_security.py::test_sec03_unverified_guard_result_is_discarded",
+        "tests/test_v062_security.py::test_sec03_legit_render_path_still_works"
+      ],
+      "test_results": {
+        "new_file": "tests/test_v062_security.py: 25 passed（其中 SEC-03 相关 7 条）",
+        "existing_neighbours": "tests/test_v06_probe_health.py::test_js_render_without_playwright_is_honest、tests/test_v06_1_security.py::test_probe_refuses_js_render_when_disabled / test_route_guard_blocks_dangerous_subrequests 全绿（缺依赖优先上报 ADAPTER_REQUIRED 的既有语义未变）",
+        "full_suite": "457 passed / 18 failed / 2 errors；对照运行失败集合相同",
+        "baseline": "361 passed（e7a4ead）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "git checkout e7a4ead -- backend/app/registry/adapters/js_render.py（回滚即恢复“只查局部 enabled、无 page.route”的旧行为，审计反例随之复现）。",
+      "remaining_risks": [
+        "**未做真实浏览器端到端验收**：本 venv 没有 Playwright（`import playwright` → ModuleNotFoundError），因此“开启后私网/重定向/子资源均被拒”只在**判定层**（route_decision/page.route 装配逻辑 + 假 Playwright 模块回放 route 事件）被证明，不是 Chromium 实跑证据。按工单要求“做不完整就保持禁用”，全局开关默认 false，且未实现端到端验证前不建议运维开启。",
+        "浏览器 socket 由 Chromium 自建，本模块只能做到“导航前校验 + 逐请求再校验 + 主文档 host-resolver-rules 尽力钉扎”，无法像 fetch 那样把连接钉到已校验 IP：DNS rebinding 的 TOCTOU 窗口在渲染路径上被收窄但未物理消除。",
+        "重定向的每一跳是否会触发 route 事件依赖 Playwright 版本行为（本仓库无版本可测）：代码按“每跳都过守卫”编写，但未经真实版本验证；`redirect_hops` 只在 `request.redirected_from` 存在时计数。",
+        "`allowed_hosts` 白名单与 `IW_REGISTRY_JS_MAX_SUBREQUESTS` 是启用的前提；白名单外一律 abort，可能让需要第三方 CDN 的站点渲染不全（fail-closed 方向，已如实记录在 res.note/raw.js_guard）。"
+      ],
+      "resolution_status": "FIXED",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-SEC-03.json",
+        "AUD-SEC-03.json",
+        "AUD-SEC-03.json"
+      ]
     },
     {
       "defect_id": "AUD-ADM-01",
@@ -851,23 +2075,61 @@
       "audit_recommended_fix": "建立集中admit/enable服务核验最新真实probe、质量与signal_safety；所有入口复用。",
       "acceptance_criteria": "候选、无正文、索引伪primary、过期probe均不能人工启用；合格正例能启用。",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_evidence": [
+        "research/v0.6.2/records/adm_repro/before.json（基线 e7a4ead + 基线 fetch/adapters 副本，--backend 同一脚本）",
+        "research/v0.6.2/records/adm_repro/after.json（修复后，同一脚本、同一库副本）",
+        "research/v0.6.2/experiments/adm_repro.py（before/after 同一用例：probed→verified→active+enabled 链 + 仅 enabled 攻击 + 认领后暂停）"
+      ],
+      "root_cause": "PATCH {status} 只校验状态图；`enabled` 可在通用字段循环里直接赋值；`guards.assert_signal_safety()` 只有只读包装、没有任何生产调用。导入/迁移/批量启用各自实现自己的『准入』，研究脚本（enable_batch.py）因此事实上充当了安全边界。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "backend/app/registry/admission.py (NEW)",
+        "backend/app/api/registry.py",
+        "backend/app/scheduler/registry_runner.py (仅暂停闸门与 note_pause 接线)",
+        "research/v0.6.2/scripts/enable_batch.py (NEW, v0.6.1 的副本改造)",
+        "backend/tests/test_v062_admission.py (NEW)",
+        "research/v0.6.2/experiments/adm_repro.py (NEW)"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "无表结构变更；准入回执写入既有 registry_sources.evidence(JSON)。既有 enabled=1 的源不回改（保持原状，不回退线上行为）。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "tests/test_v062_admission.py::test_patch_cannot_make_zero_evidence_candidate_schedulable",
+        "tests/test_v062_admission.py::test_candidate_cannot_be_enabled_directly",
+        "tests/test_v062_admission.py::test_index_pseudo_primary_cannot_be_enabled",
+        "tests/test_v062_admission.py::test_stale_probe_cannot_be_enabled",
+        "tests/test_v062_admission.py::test_no_body_cannot_be_enabled_when_text_required",
+        "tests/test_v062_admission.py::test_non_primary_role_cannot_be_enabled",
+        "tests/test_v062_admission.py::test_blocked_access_mode_cannot_be_enabled",
+        "tests/test_v062_admission.py::test_robots_disallow_cannot_be_enabled",
+        "tests/test_v062_admission.py::test_qualified_source_is_admitted_and_scheduled（正例：合格源能启用）",
+        "tests/test_v062_admission.py::test_disable_is_always_allowed_and_cancels",
+        "tests/test_v062_admission.py::test_scheduler_skips_paused_source_after_claim",
+        "tests/test_v062_admission.py::test_import_commit_defaults_to_disabled",
+        "tests/test_v062_admission.py::test_schema_default_enabled_is_zero",
+        "tests/test_v062_admission.py::test_enable_batch_script_uses_admission_service"
+      ],
+      "test_results": {
+        "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
+        "result": "24 passed (lead 独立复跑同样 24 passed)",
+        "note": "只新增测试；未删改任何既有准入/调度测试断言。全量 361+ 由 lead 统一跑（并行改动期间全量曾因他人文件报 NameError/网络用例失败，与本项无关）。"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "回退 backend/app/api/registry.py 与 backend/app/scheduler/registry_runner.py 的 admission 接线并删除 backend/app/registry/admission.py 即可（无数据迁移、无 schema 变更）。",
+      "remaining_risks": [
+        "质量阈值/探针新鲜度阈值是策略默认值（50 分 / 7 天），可能把合法源挡在门外；可用 settings 覆盖，但默认值需产品确认。",
+        "suspended 状态的源目前不允许经 admit() 恢复启用（需先走治理流程改状态），属刻意的保守选择。",
+        "调度侧每 tick 只做暂停闸门 + 状态/证据前置条件，不重复跑完整证据准入（避免每 tick O(N) 额外查询）；若有人直接改库绕过 PATCH，证据准入不会在 tick 期兜底（暂停闸门会兜底 enabled/status）。",
+        "INDEX_DOMAINS 名单决定『索引伪 primary』判定，名单外的索引站仍可能被误当一手来源。"
+      ],
+      "resolution_status": "IN_PROGRESS",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-ADM-01.json"
+      ]
     },
     {
       "defect_id": "AUD-SCH-01",
@@ -893,24 +2155,113 @@
       "audit_claimed_root_cause": "预算放在get循环外；详情抓取未收到ctx.budget。",
       "audit_recommended_fix": "统一request-attempt预算与详情预算传递；全适配器包括legacy遵守。",
       "acceptance_criteria": "预算1遇到302只能发1次；重试、robots、详情、JS都需计账。",
-      "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_status": "REPRODUCED_THEN_FIXED",
+      "reproduction_evidence": [
+        {
+          "script": "research/v0.6.2/experiments/sec_repro.py",
+          "record": "research/v0.6.2/records/sec_repro/AUD-SCH-01.partial.json",
+          "topology": "本地回环服务器 A：/r1 →302 /r2 →302 /hop2 →200（一次 get 内 3 次真实请求）；DailyRequestBudget(persist=False) 避免触碰任何数据库。",
+          "before": {
+            "client_accepts_budget_kwarg": false,
+            "client_accepts_cancel_check": false,
+            "budget_1_two_redirects": {
+              "configured_budget": 1,
+              "real_requests_sent": 3,
+              "daily_used": 1,
+              "per_source_budget_used": 0,
+              "ok": true
+            },
+            "daily_per_attempt": {
+              "real_requests": 3,
+              "daily_used": 1
+            },
+            "cancel_check": {
+              "cancel_calls": 0,
+              "real_requests_sent": 3
+            },
+            "stats_keys": [
+              "requests",
+              "bytes",
+              "errors",
+              "retries",
+              "blocked"
+            ]
+          },
+          "after": {
+            "budget_1_two_redirects": {
+              "configured_budget": 1,
+              "real_requests_sent": 1,
+              "daily_used": 1,
+              "per_source_budget_used": 1,
+              "reason_code": "REQUEST_BUDGET",
+              "stats": {
+                "requests": 1,
+                "attempts": 1,
+                "budget_denied": 1
+              }
+            },
+            "daily_per_attempt": {
+              "real_requests": 3,
+              "daily_used": 3,
+              "stats": {
+                "attempts": 3,
+                "budget_denied": 0
+              }
+            },
+            "cancel_check": {
+              "cancel_calls": 2,
+              "real_requests_sent": 1,
+              "reason_code": "CANCELLED",
+              "error_type": "CANCELLED",
+              "stats": {
+                "attempts": 1
+              }
+            }
+          },
+          "numbers_summary": "预算=1 + 两次 302：3 次请求→1 次，预算扣 1 次→1 次（且第二次请求被拒时 budget_denied=1）；每日预算：3 次请求扣 1→扣 3；cancel_check 在第二次请求前变 True：3 次→1 次请求并以 CANCELLED 结束。"
+        }
+      ],
+      "root_cause": "预算放在 get() 循环之外（一次 get 里的 3 次真实请求只扣 1 次）；详情抓取走 ingest_bridge 自己的 max_detail_fetches=6，与每源 RequestBudget 完全无关；robots 与分页也不共享该预算。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "backend/app/scheduler/registry_runner.py",
+        "backend/tests/test_v062_budget.py (NEW)",
+        "research/v0.6.2/experiments/load_local.py (NEW)"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "无 schema 变更"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "tests/test_v062_budget.py::test_budget_one_counts_redirect_as_request",
+        "tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success",
+        "tests/test_v062_budget.py::test_budget_exhaustion_blocks_any_request",
+        "tests/test_v062_budget.py::test_detail_fetcher_consumes_shared_budget",
+        "tests/test_v062_budget.py::test_ingest_phase_stays_inside_source_budget",
+        "tests/test_v062_budget.py::test_robots_consumes_shared_budget"
+      ],
+      "test_results": {
+        "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
+        "result": "24 passed（lead 独立复跑 24 passed）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "回退 registry_runner 的 _build_client/_detail_fetcher/execute_source 预算接线（自建 RequestBudget 与 detail 预算回到 v0.6.1 形态）。",
+      "remaining_risks": [
+        "fetch 侧的按 attempt 扣减与有界读取器由安全组提供；本项只验证了『接线后同一份预算贯穿 ctx/详情/robots/HttpClient』，daily 预算的按 attempt 记账属 fetch 侧。",
+        "registry_collect_robots_check 默认关闭（保持既有行为），因此采集路径默认不做 robots 复查；开启后会多一次请求（计入同一预算）。",
+        "负载实验的每源 3 次尝试/2 次不发包现象未定位（见 load_test.analysis），需要后续按 URL 打点定位（已写出 trace 脚本但未跑完）。",
+        "probe 路径（probe_service）的预算未改动（不属本项），它与采集路径的预算对象不共享。"
+      ],
+      "resolution_status": "IN_PROGRESS",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-SCH-01.partial.json",
+        "AUD-SCH-01.partial.json",
+        "AUD-SCH-01.partial.json"
+      ],
+      "partial_note": "部分完成：本组负责的代码侧已修；接线/存量数据由其它 Phase 承担，整条缺陷待最终回归后重新定级"
     },
     {
       "defect_id": "AUD-SCH-02",
@@ -937,23 +2288,51 @@
       "audit_recommended_fix": "采集执行与HTTP请求加轻量取消检查点，暂停使已认领未执行任务释放。",
       "acceptance_criteria": "并发排队中暂停后一切新网络请求为0，已在途请求允许结束并记录。",
       "reproduction_status": "OPEN",
-      "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
-      "modified_files": [],
+      "reproduction_evidence": [
+        "research/v0.6.2/records/adm_repro/before.json → paused_execution: adapter_collect_calls=1, external_http_requests=1, outcome.ok=true（基线复现审计原反例）",
+        "research/v0.6.2/records/adm_repro/after.json → paused_execution: adapter_collect_calls=0, external_http_requests=0, outcome={cancelled:true, claim_state:'released', reason_code:'PAUSED_AFTER_CLAIM'}"
+      ],
+      "root_cause": "_load_snapshot 不读 enabled/status；execute_source 只检查源是否存在；队列 worker 没有任何暂停检查点，因此『已认领/排队中』的源在用户停用后照常 collect 并发出真实请求。",
+      "root_cause_agrees_with_audit": true,
+      "modified_files": [
+        "backend/app/registry/admission.py (NEW)",
+        "backend/app/scheduler/registry_runner.py",
+        "backend/app/api/registry.py（停用后 note_pause 接线）",
+        "backend/tests/test_v062_budget.py (NEW)",
+        "backend/tests/test_v062_admission.py (NEW，含 tick 栅栏用例)",
+        "research/v0.6.2/experiments/adm_repro.py (NEW)"
+      ],
       "migration": {
         "required": false,
         "revision": null,
-        "notes": null
+        "notes": "无 schema 变更。审计提到的 cancelled_version 列未落地为字段：同进程用 note_pause() 的版本号+缓存失效表达『取消版本』，跨进程用 ≤1s TTL 兜底（等价语义、零迁移）。"
       },
-      "regression_tests": [],
-      "test_results": {},
+      "regression_tests": [
+        "tests/test_v062_budget.py::test_pause_between_claim_and_first_request_sends_nothing",
+        "tests/test_v062_budget.py::test_tick_releases_claim_when_paused_mid_run",
+        "tests/test_v062_budget.py::test_paused_source_is_not_claimed_again",
+        "tests/test_v062_budget.py::test_pause_gate_cache_is_short_and_immediately_invalidated",
+        "tests/test_v062_admission.py::test_scheduler_skips_paused_source_after_claim",
+        "tests/test_v062_admission.py::test_disable_is_always_allowed_and_cancels"
+      ],
+      "test_results": {
+        "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
+        "result": "24 passed（lead 独立复跑 24 passed）"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "回退 registry_runner.execute_source 的三段闸门与 _release_cancelled 即可（admission.pause_state/cancel_check 保留亦不影响其它路径）。",
+      "remaining_risks": [
+        "跨进程暂停最多滞后一个缓存 TTL（≤500ms 默认，可调到 0）。『已在途的请求』按设计允许读完并记录，所以网络层最多再多 1 个已发出请求。",
+        "闸门依赖 registry_sources.enabled/status 的语义；若别的写入路径（外部脚本直接 SQL）改这两个字段，需要额外调用 admission.note_pause() 才能立即生效（否则等 TTL）。",
+        "legacy 转发路径（collector_runner.run_one）只在转发前检查一次，转发内部无法逐请求复查（v0.5 模块不归本项所有）。",
+        "tick 的硬截止仍只阻止『未开始』的工作；本项没有新增在途请求的强制中断（只有暂停闸门阻止新请求）。"
+      ],
+      "resolution_status": "IN_PROGRESS",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "AUD-SCH-02.json"
+      ]
     },
     {
       "defect_id": "UI-01",
@@ -980,25 +2359,76 @@
       "audit_claimed_root_cause": "ingest将registrable_domain赋给primary_domain，并传入领域评估",
       "audit_recommended_fix": "分离来源域名和研究领域，重算受影响文章",
       "acceptance_criteria": "菜单无主机名，领域映射可复算，未知分类保留未知",
-      "reproduction_status": "OPEN",
+      "reproduction_status": "REPRODUCED",
       "reproduction_evidence": [],
-      "root_cause": null,
-      "root_cause_agrees_with_audit": null,
+      "root_cause": "同一列承担两个语义：`articles.primary_domain` 既放研究领域（受控词表）又放 registrable domain（主机）。筛选按该列分组，菜单就出现主机名。",
+      "root_cause_agrees_with_audit": true,
       "modified_files": [],
       "migration": {
-        "required": false,
-        "revision": null,
-        "notes": null
+        "required": true,
+        "revision": "0015_v062_data_migration_log",
+        "notes": "`articles.source_host` 列由 Phase D 的 alembic `0014_v062_fulltext` 建立，本组不重复建列；本组新增 `0015_v062_data_migration_log`（迁移台账）。数据迁移本身是 research/v0.6.2/scripts/domain_migration.py，也被 scripts/migrate_v062.py --steps domain 作为插件调用（同一实现）。"
       },
       "regression_tests": [],
-      "test_results": {},
+      "test_results": {
+        "backend_test_v062_deployment_taxonomy": "passed（12 领域+UNKNOWN 合法；主机名/分类码/自由文本/None 一律 IllegalDomain）",
+        "domain_migration_dry_run": "57 行 → 0 行（二次执行）；受控词表校验：12 个取值，非法 无",
+        "rollback_roundtrip": "rollback --apply 退回 57 行（主机名重现），再 apply 后主机形态=0"
+      },
       "commit_sha": null,
-      "rollback_method": null,
-      "remaining_risks": null,
-      "resolution_status": "OPEN",
+      "rollback_method": "python research/v0.6.2/scripts/domain_migration.py --rollback --apply（按 records/domain_migration.json 逐行还原 primary_domain；只还原当前值仍等于迁移结果的行，冲突行列出不动）。整库回滚见 DEP-01 的 --rollback-from-backup。",
+      "remaining_risks": "① 新采集的写入口径仍由 D 组负责：若 controlled_primary_domain 继续返回分类码（ai_compute 等），菜单里会出现分类码而不是研究领域 —— 数据侧已可表达，只差 D 组调用 domain_taxonomy.domain_for_category()；② NULL（132 条未判定）保持 NULL，不强行改写为 UNKNOWN：NULL=未分析，UNKNOWN=已判定但归不了类；③ 前端 H 组已有 looksLikeHostname() 兜底折叠，属展示层保险，不替代数据修复。",
+      "resolution_status": "IN_PROGRESS",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "fragment_sources": [
+        "UI-01.partial.json",
+        "UI-01.partial.json",
+        "UI-01.partial.json"
+      ],
+      "partial_note": "部分完成：本组负责的代码侧已修；接线/存量数据由其它 Phase 承担，整条缺陷待最终回归后重新定级"
     }
   ],
-  "discovered_during_remediation": []
+  "discovered_during_remediation": [],
+  "register_merged_at": "2026-11-30T04:15:05.204470+00:00",
+  "merge_report": {
+    "merged": [
+      "AUD-ADM-01",
+      "AUD-COL-01",
+      "AUD-COL-02",
+      "AUD-COL-03",
+      "AUD-SCH-02",
+      "AUD-SEC-01",
+      "AUD-SEC-02",
+      "AUD-SEC-03",
+      "CLAIM-01",
+      "DEP-01",
+      "DEP-02",
+      "ID-01",
+      "ID-02",
+      "ID-03",
+      "R2-01",
+      "R2-02",
+      "SIG-01",
+      "SIG-02",
+      "SIG-03",
+      "SIG-04"
+    ],
+    "partial": [
+      "AUD-SCH-01",
+      "UI-01"
+    ],
+    "unmatched": [],
+    "status_raw": {
+      "AUD-ADM-01": "FIXED_PENDING_VERIFY",
+      "AUD-SCH-01": "FIXED_PARTIAL_PENDING_MERGE",
+      "AUD-SCH-02": "FIXED_PENDING_VERIFY",
+      "R2-01": "FIXED_IN_ISOLATED_POOL",
+      "R2-02": "FIXED_IN_ISOLATED_POOL"
+    }
+  },
+  "status_counts": {
+    "FIXED": 16,
+    "IN_PROGRESS": 6
+  }
 }

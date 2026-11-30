@@ -1,0 +1,243 @@
+{
+  "COL_03_summary_short_circuit": {
+    "teaser_status": "ok",
+    "teaser_grade": "FULLTEXT",
+    "teaser_body_chars": 2342,
+    "teaser_detail_fetch_attempted": true,
+    "teaser_fetched": true,
+    "teaser_method": "article_tag",
+    "teaser_kept_summary": "Short teaser only.",
+    "teaser_budget_left": 0,
+    "positive_status": "ok",
+    "positive_grade": "FULLTEXT",
+    "positive_body_chars": 2342,
+    "defect_still_reproduces": false
+  },
+  "COL_02_seed": {
+    "items": 3,
+    "new_articles": 3,
+    "duplicates": 0,
+    "filtered": 0,
+    "linked": 3,
+    "skipped": 0,
+    "errors": 0,
+    "legacy_ep_id": "rgea5zodmpr4amsy",
+    "source_id": "i2_collection",
+    "run_id": "i2-empty",
+    "material_keys": 3,
+    "grade_counts": {
+      "METADATA": 3
+    },
+    "fulltext_articles": 0,
+    "summary_only": 0,
+    "metadata_only": 3,
+    "detail_fetches": 0,
+    "queued_for_backfill": 3,
+    "detail_budget_left": 0,
+    "backfill": null,
+    "backfill_requests": 0
+  },
+  "COL_02_repeat_cycles": [
+    {
+      "cycle": 0,
+      "detail_fetched": [
+        "https://example.com/i2-collection-0"
+      ],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 0,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgea5zodmpr4amsy",
+        "source_id": "i2_collection",
+        "run_id": "i2-cycle-0",
+        "material_keys": 3,
+        "grade_counts": {
+          "METADATA": 3
+        },
+        "fulltext_articles": 0,
+        "summary_only": 0,
+        "metadata_only": 3,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 1,
+          "fetched": 1,
+          "filled": 1,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [
+            "https://example.com/i2-collection-0"
+          ],
+          "reasons": {},
+          "fts_synced": 1
+        },
+        "backfill_requests": 1
+      },
+      "stored": [
+        {
+          "url": "https://example.com/i2-collection-0",
+          "body_chars": 2342,
+          "status": "ok"
+        },
+        {
+          "url": "https://example.com/i2-collection-1",
+          "body_chars": 0,
+          "status": "failed"
+        },
+        {
+          "url": "https://example.com/i2-collection-2",
+          "body_chars": 0,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "cycle": 1,
+      "detail_fetched": [
+        "https://example.com/i2-collection-1"
+      ],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 0,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgea5zodmpr4amsy",
+        "source_id": "i2_collection",
+        "run_id": "i2-cycle-1",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 1,
+          "METADATA": 2
+        },
+        "fulltext_articles": 1,
+        "summary_only": 0,
+        "metadata_only": 2,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 1,
+          "fetched": 1,
+          "filled": 1,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [
+            "https://example.com/i2-collection-1"
+          ],
+          "reasons": {},
+          "fts_synced": 1
+        },
+        "backfill_requests": 1
+      },
+      "stored": [
+        {
+          "url": "https://example.com/i2-collection-0",
+          "body_chars": 2342,
+          "status": "ok"
+        },
+        {
+          "url": "https://example.com/i2-collection-1",
+          "body_chars": 2342,
+          "status": "ok"
+        },
+        {
+          "url": "https://example.com/i2-collection-2",
+          "body_chars": 0,
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "detail_fetched": [
+        "https://example.com/i2-collection-2"
+      ],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 0,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgea5zodmpr4amsy",
+        "source_id": "i2_collection",
+        "run_id": "i2-cycle-2",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 2,
+          "METADATA": 1
+        },
+        "fulltext_articles": 2,
+        "summary_only": 0,
+        "metadata_only": 1,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 1,
+          "fetched": 1,
+          "filled": 1,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [
+            "https://example.com/i2-collection-2"
+          ],
+          "reasons": {},
+          "fts_synced": 1
+        },
+        "backfill_requests": 1
+      },
+      "stored": [
+        {
+          "url": "https://example.com/i2-collection-0",
+          "body_chars": 2342,
+          "status": "ok"
+        },
+        {
+          "url": "https://example.com/i2-collection-1",
+          "body_chars": 2342,
+          "status": "ok"
+        },
+        {
+          "url": "https://example.com/i2-collection-2",
+          "body_chars": 2342,
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "COL_02_defect_still_reproduces": false,
+  "COL_01_feed_content": {
+    "input_html_chars": 2467,
+    "output_summary_chars": 21,
+    "output_content_html_chars": 2441,
+    "summary_preview": "Actual source summary",
+    "reported_text_chars": 2365,
+    "levels": {
+      "sample_obtained": true,
+      "sample_parsed": true
+    },
+    "defect_still_reproduces": false
+  }
+}

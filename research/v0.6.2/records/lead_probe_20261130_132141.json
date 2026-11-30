@@ -1,0 +1,66 @@
+{
+  "R1_redirect_auth": {
+    "calls": [
+      {
+        "host": "origin.example",
+        "authorization": "Bearer LEAD_FAKE_TOKEN",
+        "cookie": "sid=LEAD_FAKE"
+      },
+      {
+        "host": "other.example",
+        "authorization": null,
+        "cookie": null
+      },
+      {
+        "host": "other.example",
+        "authorization": null,
+        "cookie": null
+      }
+    ],
+    "leaked_to_other_host": false,
+    "cookie_leaked": false,
+    "budget_used_for_3_requests": 3,
+    "ok": true
+  },
+  "R2_error_body": {
+    "configured_max": 1024,
+    "stream_consumed": 4096,
+    "stored_bytes": 1024,
+    "status": 404
+  },
+  "R3_js_global_disable": {
+    "global_enabled": false,
+    "render_calls": []
+  },
+  "R4_admission_bypass": {
+    "transitions": [
+      {
+        "changed": null,
+        "blocked": true,
+        "status_code": 422,
+        "body": "b'{\"error\":{\"code\":\"ADMISSION_DENIED\",\"message\":\"\\xe5\\x87\\x86\\xe5\\x85\\xa5\\xe6\\x9c\\xaa\\xe9\\x80\\x9a\\xe8\\xbf\\x87\\xef\\xbc\\x88STATUS_NOT_ADMITTABLE\\xef\\xbc\\x89\\xef\\xbc\\x9aSTATUS_NOT_ADMITTABLE: status=cand",
+        "target": "probed"
+      },
+      {
+        "changed": null,
+        "blocked": true,
+        "status_code": 409,
+        "body": "b'{\"error\":{\"code\":\"INVALID_STATUS_TRANSITION\",\"message\":\"\\xe7\\x8a\\xb6\\xe6\\x80\\x81\\xe6\\x9c\\xba\\xe4\\xb8\\x8d\\xe5\\x85\\x81\\xe8\\xae\\xb8 candidate \\xe2\\x86\\x92 verified\",\"detail\":{\"source_id\":\"lead_admissio",
+        "target": "verified"
+      },
+      {
+        "changed": null,
+        "blocked": true,
+        "status_code": 409,
+        "body": "b'{\"error\":{\"code\":\"INVALID_STATUS_TRANSITION\",\"message\":\"\\xe7\\x8a\\xb6\\xe6\\x80\\x81\\xe6\\x9c\\xba\\xe4\\xb8\\x8d\\xe5\\x85\\x81\\xe8\\xae\\xb8 candidate \\xe2\\x86\\x92 active\",\"detail\":{\"source_id\":\"lead_admission\"",
+        "target": "active"
+      }
+    ],
+    "in_due_candidates": false
+  },
+  "R5_paused_execution": {
+    "executed_adapter": false,
+    "outcome_ok": false,
+    "counts_as_new_request": false
+  }
+}

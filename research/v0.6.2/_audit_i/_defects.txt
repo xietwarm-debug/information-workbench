@@ -1,0 +1,517 @@
+====================================================================================================
+{
+ "id": "CLAIM-01",
+ "severity": "P2",
+ "title": "发布摘要混用历史探测及当前状态快照",
+ "file": "docs/v0.6.1/00_INTEGRATION_SUMMARY.md",
+ "line": 18,
+ "trigger": "以摘要203 verified和355测试为当前最终验收指标",
+ "reproduction_steps": [
+  "运行 scripts/claims_round2.py 读取审计副本",
+  "比较 merged_registry_with_probes.json 的203 sample_parsed与副本193 verified、9 active",
+  "对比00第106行355与07/09修复回执361"
+ ],
+ "actual_result": "203为旧文件探测计数；副本verified+active=202；多个文档测试计数属于不同阶段。",
+ "expected_result": "发布摘要绑定统一commit、DB备份哈希、测量时间与指标定义，历史快照单独标明。",
+ "raw_evidence": [
+  "evidence/claims_recomputed.json",
+  "research/v0.6.1/records/stage_g_final_numbers.json",
+  "docs/v0.6.1/09_CODEX_AUDIT_HANDOFF.md:409"
+ ],
+ "impact_scope": "发布判断容易将可解析、健康、启用混为同一能力；并非否认已完成真实采集。",
+ "root_cause": "阶段报告更新不完整，final_numbers无快照manifest。",
+ "recommended_fix": "生成带SHA、DB哈希、UTC时间和指标定义的单一manifest，并由发布文档引用。",
+ "acceptance_criteria": [
+  "所有最终统计能从同一副本和基线脚本复算",
+  "355与361明确区分历史记录和当前回归结果"
+ ],
+ "uncertainties": "本项不证明开发方伪造结果；本轮最终测试通过数量由主审独立测试日志确定。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/claims_defects.json"
+}
+====================================================================================================
+{
+ "id": "R2-01",
+ "severity": "P1",
+ "title": "第二轮结构化采集端点仍包含发布网页及API文档页",
+ "file": "docs/audit/v0.6.1/evidence/round2_records_review_copy.json",
+ "line": 120,
+ "trigger": "按第二轮collection_methods直接将collection_endpoints配置为ATOM/REST_API适配器",
+ "reproduction_steps": [
+  "运行 scripts/claims_round2.py",
+  "查看round2_recomputed.json.github_releases_html_endpoints中的19条记录",
+  "查看src_r2_uk_find_a_tender_ocds的collection_endpoints为/apidocumentation/1.0/GET-ocdsRecordPackages"
+ ],
+ "actual_result": "19个GitHub端点是/releases HTML入口；OCDS给出接口文档路径，缺少经过抓样证明的结构化端点。",
+ "expected_result": "机器采集端点须与声明的格式匹配并附真实条目、日期、正文或原始数据样本。",
+ "raw_evidence": [
+  "evidence/round2_recomputed.json",
+  "evidence/round2_records_review_copy.json",
+  "evidence/round2_original.zip"
+ ],
+ "impact_scope": "阻断该批次直接生产导入启用；不等于当前v0.6.1既有采集器整体失效。",
+ "root_cause": "研究核对官方网页与工程端点实测之间尚未完成转换。",
+ "recommended_fix": "保留原始研究入口，派生明确Atom/REST端点；OCDS按官方文档定位记录包资源并进行有限真实请求和schema验证。",
+ "acceptance_criteria": [
+  "每条待启用来源至少有一个实网解析成功样本",
+  "记录最终URL、MIME、发布时间、主体、分页/增量及请求预算",
+  "未验证记录保持disabled且不得标SAMPLE_VALIDATED"
+ ],
+ "uncertainties": "本轮未逐一请求第二轮端点；不声称它们已实测HTTP失败。现有专用适配器可能能自动转换部分GitHub入口，仍须证明完整映射路径。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/claims_defects.json"
+}
+====================================================================================================
+{
+ "id": "R2-02",
+ "severity": "P2",
+ "title": "第二轮52条发现方式枚举与自身交接契约不一致",
+ "file": "docs/audit/v0.6.1/evidence/round2_records_review_copy.json",
+ "line": 78,
+ "trigger": "按第二轮09_IMPLEMENTATION_HANDOFF.md定义的discovery_method枚举严格导入或分组统计",
+ "reproduction_steps": [
+  "运行 scripts/claims_round2.py",
+  "比较round2_recomputed.json.discovery_values与round2_09_IMPLEMENTATION_HANDOFF.md第2节枚举"
+ ],
+ "actual_result": "B_VALUE_CHAIN30、C_INSTITUTION_NETWORK20、D_EVENT_BACKTRACE2不在交接枚举中；共52条。",
+ "expected_result": "数据值与schema契约一致，历史raw值保留且导入无静默丢失。",
+ "raw_evidence": [
+  "evidence/round2_recomputed.json",
+  "evidence/round2_09_IMPLEMENTATION_HANDOFF.md",
+  "evidence/round2_records_review_copy.json"
+ ],
+ "impact_scope": "严格导入拒绝52条或统计遗漏；摘要B/C为0反映相同契约偏差。",
+ "root_cause": "产出数据与交接枚举命名未统一。",
+ "recommended_fix": "显式别名映射B_VALUE_CHAIN→B_SUPPLY_CHAIN、C_INSTITUTION_NETWORK→C_INSTITUTIONAL_NETWORK、D_EVENT_BACKTRACE→D_EVENT_BACKTRACK，并保留provider原值。",
+ "acceptance_criteria": [
+  "107条均通过统一schema校验",
+  "按映射后的发现方法统计总数仍107",
+  "7个新增字段完整保留且不影响第一轮44字段兼容"
+ ],
+ "uncertainties": "尚未实际将第二轮导入生产；这是已确认的数据契约缺陷，不声称线上已发生丢数。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/claims_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-COL-01",
+ "severity": "P1",
+ "title": "RSS/Atom正文被适配器主动丢弃",
+ "file": "backend/app/registry/adapters/feed.py",
+ "line": 228,
+ "trigger": "上游RSS有description或content:encoded",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/collection_probe.py",
+  "独立RSS夹具含20字摘要与超过200字正文；调用FeedAdapter.collect。"
+ ],
+ "actual_result": "返回summary/content_html均为空，raw仅保留长度，reported_text_chars却报告正文长度。",
+ "expected_result": "保留全文与摘要到CollectedItem；能力指标与最终材料保持一致。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/collection_probe.json#feed_content_loss",
+ "impact_scope": "上游RSS有description或content:encoded",
+ "root_cause": "FeedItem只存长度，CollectItem构造硬编码空正文。",
+ "recommended_fix": "FeedItem保留实际文本并正确透传；在入库端验证内容完整度。",
+ "acceptance_criteria": "同一feed夹具从采集到articles正文非空且包含尾部句子，无额外详情请求。",
+ "uncertainties": "注册中心RSS/Atom路径；旧collector路径未受此代码直接影响。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/collection_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-COL-02",
+ "severity": "P1",
+ "title": "重复旧条目耗尽详情预算且成功正文不回填",
+ "file": "backend/app/registry/ingest_bridge.py",
+ "line": 553,
+ "trigger": "固定顺序列表已有空正文，详情预算少于条目数",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/collection_probe.py",
+  "3条空正文入库；同样顺序重复3轮，每轮详情预算1，详情返回可提取2342字正文。"
+ ],
+ "actual_result": "每轮仅请求第1条；3条始终正文0；第1条抓回正文被duplicate分支丢弃；后2条未请求。",
+ "expected_result": "重复条目可修复缺失正文，已经完整的旧条目不再耗预算；缺正文条目公平轮转。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/collection_probe.json#repeat_cycles",
+ "impact_scope": "固定顺序列表已有空正文，详情预算少于条目数",
+ "root_cause": "在URL去重前_prepare_body，duplicate仅补边后返回；无修复队列与游标。",
+ "recommended_fix": "先查精确重复；为缺正文建立可重试队列，抓取后版本化回填并重算受影响引用/索引，轮转预算。",
+ "acceptance_criteria": "固定顺序、预算1、3条初始空正文，至多3次成功抓取后全部完成；第四轮0次详情请求。",
+ "uncertainties": "固定列表重复的持续饥饿可由代码推断；本次实测3轮，未运行无限时长。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/collection_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-COL-03",
+ "severity": "P1",
+ "title": "任意非空摘要阻止可用原文抓取",
+ "file": "backend/app/registry/ingest_bridge.py",
+ "line": 523,
+ "trigger": "条目仅有短摘要且详情可用",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/collection_probe.py",
+  "18字符summary，详情预算1，详情可返回2342字正文；调用_prepare_body。"
+ ],
+ "actual_result": "partial、正文18字、详情调用0，预算未使用。",
+ "expected_result": "短摘要保留其partial语义，同时按预算补取原文。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/collection_probe.json#summary_short_circuit",
+ "impact_scope": "条目仅有短摘要且详情可用",
+ "root_cause": "summary分支无条件return，详情仅对完全无摘要条目可达。",
+ "recommended_fix": "将摘要作为兜底而非终止，完整原文优先；保留fulltext/summary/metadata区别。",
+ "acceptance_criteria": "短摘要+可用详情得到完整原文；详情失败才保留partial摘要；无额外无限重试。",
+ "uncertainties": "摘要并未标记ok，不能写成已证实冒充完整正文；缺陷是采集内容不足。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/collection_defects.json"
+}
+====================================================================================================
+{
+ "id": "DEP-01",
+ "severity": "P1",
+ "title": "标准安装不重现v0.6.1注册中心与修复数据",
+ "file": "scripts/setup.ps1",
+ "line": 24,
+ "trigger": "全新数据库按setup中的标准import_sources初始化",
+ "reproduction_steps": [
+  "设置IW_DB_PATH指向独立空文件并运行python -m app.internal.import_sources",
+  "运行docs/audit/v0.6.1/scripts/deployment_audit.py比较clean.db与runtime-copy.db"
+ ],
+ "actual_result": "clean.db registry_sources=0/organizations=0，运行快照390来源；setup无新版融合数据导入和身份迁移步骤",
+ "expected_result": "标准发布流程明确初始化或引导导入新版候选，安全默认关闭，并可重现审定身份关系",
+ "raw_evidence": [
+  "docs/audit/v0.6.1/evidence/clean-import.log",
+  "docs/audit/v0.6.1/evidence/deployment-independent.json"
+ ],
+ "impact_scope": "空库部署、身份修复可重现性、发布验收",
+ "root_cause": "标准脚本仍只调用Phase1导入，v0.6.1数据修复停留在额外研究脚本/运行库",
+ "recommended_fix": "增加有版本候选导入和身份数据迁移入口，默认禁用；升级与空库使用同一审定映射",
+ "acceptance_criteria": "空库与升级库来源身份逐行一致，修复幂等且回滚可验证，不要求复制私人文章",
+ "uncertainties": "未完整执行含外网探测的setup脚本；本次逐步执行初始化/安装/构建，人工导入路径另见ID-01",
+ "evidence_register": "docs/audit/v0.6.1/evidence/deployment_defects.json"
+}
+====================================================================================================
+{
+ "id": "DEP-02",
+ "severity": "P2",
+ "title": "PDF测试要求依赖不存在，安装真实能力后反而失败",
+ "file": "backend/tests/test_v06_probe_health.py",
+ "line": 315,
+ "trigger": "审计环境安装pypdf 7.2.0后运行后端全量测试",
+ "reproduction_steps": [
+  "安装pypdf运行backend/tests，观察capabilities断言",
+  "临时卸载pypdf仅重跑该单测，再恢复相同版本"
+ ],
+ "actual_result": "全量360通过1失败；无PDF库单测1通过；pypdf已恢复",
+ "expected_result": "能力存在与不存在两种环境各有确定性测试，不依赖开发者机器偶然缺包",
+ "raw_evidence": [
+  "docs/audit/v0.6.1/evidence/backend-tests.log",
+  "docs/audit/v0.6.1/evidence/backend-pdf-without-library.log",
+  "docs/audit/v0.6.1/evidence/pdf-restore.log"
+ ],
+ "impact_scope": "CI可重现性、可选适配器能力验收",
+ "root_cause": "测试直接断言capabilities为空而非隔离模拟缺包场景",
+ "recommended_fix": "用显式隔离环境或mock测试缺依赖；另设安装PDF库的真实fixture提取测试",
+ "acceptance_criteria": "有/无PDF库两矩阵均通过，真实PDF提取能力有独立测试",
+ "uncertainties": "该失败不证明生产PDF解析错误；恢复后未重跑全量，不得声称361在同环境通过",
+ "evidence_register": "docs/audit/v0.6.1/evidence/deployment_defects.json"
+}
+====================================================================================================
+{
+ "id": "ID-01",
+ "severity": "P1",
+ "title": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+ "file": "backend/app/registry/import_service.py",
+ "line": 615,
+ "trigger": "比较 merged_registry.json 与 runtime-copy.db 的同 source_id organization_id",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "比较 merged_registry.json 与 runtime-copy.db 的同 source_id organization_id"
+ ],
+ "actual_result": "390条中70条机构ID不同；运行库为275机构，文件保留旧机构ID",
+ "expected_result": "标准重新导入复现最终关系",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+ "root_cause": "导入直接接受文件ID；平台修复为独立运行库脚本",
+ "recommended_fix": "以审定身份映射生成版本化数据迁移，并重建交付文件",
+ "acceptance_criteria": "空库导入和升级库逐 source_id 比较 org/group/publisher/material link 一致",
+ "uncertainties": "70个group未复核为记录中的待办，不等于70个已证实错误；未执行生产重导入",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "ID-02",
+ "severity": "P2",
+ "title": "生产与研究 organization_id_for 语义漂移",
+ "file": "backend/app/registry/identity.py",
+ "line": 177,
+ "trigger": "对不同GitHub/gov.uk/Zenodo/arXiv机构调用两端函数",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "对不同GitHub/gov.uk/Zenodo/arXiv机构调用两端函数"
+ ],
+ "actual_result": "生产合并，研究拆开；中英文同机构研究侧拆开",
+ "expected_result": "同一确定身份输入应同键；平台仅是托管位置",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "生产与研究 organization_id_for 语义漂移",
+ "root_cause": "生产仍按域名，研究已改平台名单+name slug",
+ "recommended_fix": "共享版本化身份规则及人工alias，建立平台/多域/多语言回归集",
+ "acceptance_criteria": "两端逐项对拍通过且错误合并、错误拆分均有独立断言",
+ "uncertainties": "未发现生产 organization_id_for 的实际业务调用点；因此本项仅P2，不能据此声称当前采集必然合并",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "ID-03",
+ "severity": "P1",
+ "title": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+ "file": "backend/app/events/source_identity.py",
+ "line": 220,
+ "trigger": "同一organization两条不同pub_id文章，或不同原始机构共用索引publisher",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "同一organization两条不同pub_id文章，或不同原始机构共用索引publisher"
+ ],
+ "actual_result": "publisher_key_of仅返回PUB:pub_id，detector熵也使用pub_id；无material_links/organization_id/role读取",
+ "expected_result": "对原始机构、同一材料和转载角色按统一审定模型计数",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+ "root_cause": "桥接写入 material_links，但事件/信号读取链仍旧模型",
+ "recommended_fix": "实现唯一独立性解析服务，读取registry/link组织、材料、角色，未知保留不确定",
+ "acceptance_criteria": "同机构不同栏目/语言为1；同平台独立机构正确区分；同论文索引不增数",
+ "uncertainties": "运行快照已连legacy的同org多pub数量为0，尚未证实该快照现有信号虚增；架构缺口与合成条件可复现",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "SIG-01",
+ "severity": "P1",
+ "title": "LIVE默认窗口随数据库最新发布日期回退到历史",
+ "file": "backend/app/signals/detector.py",
+ "line": 330,
+ "trigger": "stale_default_clock：六篇2025-01-01材料，NEW，双pub，不传as_of",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "stale_default_clock：六篇2025-01-01材料，NEW，双pub，不传as_of"
+ ],
+ "actual_result": "2026-11-30审计执行仍输出1条LIVE候选，as_of=2025-01-01",
+ "expected_result": "LIVE按当前时刻，过期材料不得成为近期信号",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "LIVE默认窗口随数据库最新发布日期回退到历史",
+ "root_cause": "默认as_of取MAX(published_at)，仅上限截断",
+ "recommended_fix": "LIVE默认UTC now；REPLAY必须显式cutoff；展示采集停更",
+ "acceptance_criteria": "旧库一年无更新时LIVE=0，REPLAY指定历史窗口保留正例",
+ "uncertainties": "材料必须仍带NEW状态；本实验为合成，非声称运行库已发生该案例",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "SIG-02",
+ "severity": "P1",
+ "title": "否定句被正则误判为强证伪",
+ "file": "backend/app/signals/falsifier.py",
+ "line": 56,
+ "trigger": "输入 Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "输入 Coding agents were not abandoned; our independent experiment confirms that deployment remains viable."
+ ],
+ "actual_result": "逐字引文为Coding agents were not abandoned;，impact=FALSIFIES",
+ "expected_result": "识别否定范围，不把未放弃作为已放弃",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "否定句被正则误判为强证伪",
+ "root_cause": "仅用abandoned等词是否出现判断强证伪，字符一致并不保证语义成立",
+ "recommended_fix": "引入否定/引用范围与主张关系审核；不确定项只能待核验，禁止直接强证伪",
+ "acceptance_criteria": "not abandoned与abandoned成对语料区分；双独立正向否定不使信号FALSIFIED",
+ "uncertainties": "本次测试提取函数，不含自动扫描落库全流程；下游计数降级路径源码可见",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "SIG-03",
+ "severity": "P1",
+ "title": "机会卡财务预测清洗器允许明显未核实数值",
+ "file": "backend/app/signals/opportunity.py",
+ "line": 28,
+ "trigger": "输入 Success probability is 99%. 或 Annual revenue will reach $500 million.",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "输入 Success probability is 99%. 或 Annual revenue will reach $500 million."
+ ],
+ "actual_result": "两句原样返回；ROI 50%去掉ROI后50% guaranteed仍残留",
+ "expected_result": "未经证据约束的财务预测不进入定性机会卡",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "机会卡财务预测清洗器允许明显未核实数值",
+ "root_cause": "正则枚举短语且局部替换，不识别完整预测句",
+ "recommended_fix": "结构化声明与证据绑定；含未验证预测整句拒绝，不仅删术语",
+ "acceptance_criteria": "英文中文营收/成功率/货币数值对抗输出均阻断且不误删有出处事实",
+ "uncertainties": "未调用真实AI，证明输出过滤可绕过，未证明模型实际被注入或已有卡片含这些值",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "SIG-04",
+ "severity": "P2",
+ "title": "首450字符提到同一论文即合并两个独立评议材料",
+ "file": "backend/app/events/source_identity.py",
+ "line": 163,
+ "trigger": "distinct_reports_citing_same_doi：两不同URL开头引用10.1234/example，但一篇复现、一篇反驳",
+ "reproduction_steps": [
+  "在仓库根目录运行 .audit-venv/Scripts/python.exe -X utf8 docs/audit/v0.6.1/scripts/identity_signal_audit.py",
+  "distinct_reports_citing_same_doi：两不同URL开头引用10.1234/example，但一篇复现、一篇反驳"
+ ],
+ "actual_result": "两条均返回DOI:10.1234/example",
+ "expected_result": "评论/反驳材料保留各自身份并关联被评论论文",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/identity_signal_results.json",
+ "impact_scope": "首450字符提到同一论文即合并两个独立评议材料",
+ "root_cause": "正文前450字符无来源所有权验证即当自身DOI",
+ "recommended_fix": "只接受结构化自身DOI或明确文头元数据；正文引用建立关系边",
+ "acceptance_criteria": "独立评议引用同DOI仍有2材料；同论文索引仍1材料",
+ "uncertainties": "合成语料，不量化线上误合并率",
+ "evidence_register": "docs/audit/v0.6.1/evidence/identity_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-SEC-01",
+ "severity": "P1",
+ "title": "跨源重定向保留认证头",
+ "file": "backend/app/registry/fetch.py",
+ "line": 919,
+ "trigger": "认证入口返回不同源重定向",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+  "以假Authorization调用get，MockTransport先返回302到other.example，再返回200。"
+ ],
+ "actual_result": "origin.example与other.example均收到同一假Bearer；真实密钥未使用。",
+ "expected_result": "不同源跳转清除Authorization、Cookie及配置认证头；HTTPS降级拒绝携带凭据。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/security_probe.json#redirect",
+ "impact_scope": "认证入口返回不同源重定向",
+ "root_cause": "headers在循环外初始化，每跳复制而不判断origin。",
+ "recommended_fix": "在跨源重定向重新构造安全头集合，认证头按原始origin绑定。",
+ "acceptance_criteria": "两个不同主机回环服务器证明第二跳无认证头；同源允许保留。",
+ "uncertainties": "适配器配置认证头的请求；实际第三方泄漏未测试。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/security_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-SEC-02",
+ "severity": "P1",
+ "title": "错误响应绕过响应体上限与总deadline",
+ "file": "backend/app/registry/fetch.py",
+ "line": 973,
+ "trigger": "HTTP >=400响应发送大体积或持续流",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+  "max_bytes=1024；404返回8个4096字节块。"
+ ],
+ "actual_result": "完整消费32768字节且存储32768字节，超过配置上限32倍。",
+ "expected_result": "所有状态在解码前后有硬预算与总deadline，超限终止。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/security_probe.json#error_body",
+ "impact_scope": "HTTP >=400响应发送大体积或持续流",
+ "root_cause": "resp.read()先无限读取，再切64KB；成功分支限流未复用。",
+ "recommended_fix": "统一成功/错误/robots读取器；限制解压输出并隔离解析资源。",
+ "acceptance_criteria": "404/500/压缩响应/慢速流均受相同字节与总时限约束。",
+ "uncertainties": "当前实验只32KB，不是内存耗尽攻击；压缩峰值未测。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/security_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-SEC-03",
+ "severity": "P1",
+ "title": "采集路径绕过JS全局禁用且未接子请求守卫",
+ "file": "backend/app/registry/adapters/js_render.py",
+ "line": 103,
+ "trigger": "运行时安装Playwright且来源adapter_config.enabled=true；即使全局false",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+  "设置IW_REGISTRY_JS_RENDER=false；mock运行时存在和renderer；直接collect私网URL。"
+ ],
+ "actual_result": "全局false但render收到http://127.0.0.1/private。",
+ "expected_result": "全局禁用覆盖probe与collect；启用前所有重定向/子资源均受SSRF与预算。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/security_probe.json#js_global_disable",
+ "impact_scope": "运行时安装Playwright且来源adapter_config.enabled=true；即使全局false",
+ "root_cause": "全局检查只在probe_service；adapter仅检查局部enabled；page.goto无page.route。",
+ "recommended_fix": "在适配器/公共入口强制全局门禁；完成route守卫前硬拒绝渲染。",
+ "acceptance_criteria": "真实本地浏览器测试：全局关闭零导航；开启后私网/重定向/子资源均拒绝。",
+ "uncertainties": "实验拦截renderer，未执行真实私网请求；未安装Playwright的环境不会触发。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/security_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-ADM-01",
+ "severity": "P1",
+ "title": "人工状态迁移可绕过准入证据与弱信号安全门",
+ "file": "backend/app/api/registry.py",
+ "line": 261,
+ "trigger": "可调用本机PATCH接口；candidate源无probe质量0",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+  "新建隔离候选；依次PATCH probed、verified、active，enabled=true。"
+ ],
+ "actual_result": "三个响应成功且_due_candidates包含该源。",
+ "expected_result": "未通过探测质量身份安全审查不得成为可调度状态。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/security_probe.json#admission",
+ "impact_scope": "可调用本机PATCH接口；candidate源无probe质量0",
+ "root_cause": "transition只验证状态图；enabled可直接赋值；assert_signal_safety仅只读包装，无生产准入调用。",
+ "recommended_fix": "建立集中admit/enable服务核验最新真实probe、质量与signal_safety；所有入口复用。",
+ "acceptance_criteria": "候选、无正文、索引伪primary、过期probe均不能人工启用；合格正例能启用。",
+ "uncertainties": "测试直接调用API函数，避开HTTP包装；业务与持久化路径真实。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/security_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-SCH-01",
+ "severity": "P1",
+ "title": "请求预算漏算重试重定向及详情",
+ "file": "backend/app/registry/fetch.py",
+ "line": 863,
+ "trigger": "同一次get包含跳转或重试；采集追加详情",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+  "假transport连续两次302再200；daily计数器观察。"
+ ],
+ "actual_result": "实际3次HTTP请求daily仅扣1；fetch_once也只扣1；详情由独立max_detail_fetches=6限制，未共享每源RequestBudget。",
+ "expected_result": "每次真实外部请求在发起前原子扣减统一全局与每源预算。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/security_probe.json#redirect",
+ "impact_scope": "同一次get包含跳转或重试；采集追加详情",
+ "root_cause": "预算放在get循环外；详情抓取未收到ctx.budget。",
+ "recommended_fix": "统一request-attempt预算与详情预算传递；全适配器包括legacy遵守。",
+ "acceptance_criteria": "预算1遇到302只能发1次；重试、robots、详情、JS都需计账。",
+ "uncertainties": "本地transport证明请求次数；真实收费API未使用。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/security_defects.json"
+}
+====================================================================================================
+{
+ "id": "AUD-SCH-02",
+ "severity": "P1",
+ "title": "认领后暂停不能阻止新采集请求",
+ "file": "backend/app/scheduler/registry_runner.py",
+ "line": 154,
+ "trigger": "来源已认领/排队后被用户停用",
+ "reproduction_steps": [
+  "运行 .audit-venv/Scripts/python.exe docs/audit/v0.6.1/scripts/security_probe.py",
+  "对实验源PATCH enabled=false；以mock适配器调用execute_source。"
+ ],
+ "actual_result": "禁用源仍执行adapter.collect并返回ok。",
+ "expected_result": "执行前及外部请求前检查暂停/取消版本，禁止新的请求。",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/security_probe.json#paused_execution",
+ "impact_scope": "来源已认领/排队后被用户停用",
+ "root_cause": "_load_snapshot不读取enabled/status；执行器只检查存在；队列worker无暂停检查。",
+ "recommended_fix": "采集执行与HTTP请求加轻量取消检查点，暂停使已认领未执行任务释放。",
+ "acceptance_criteria": "并发排队中暂停后一切新网络请求为0，已在途请求允许结束并记录。",
+ "uncertainties": "实验适配器无网络；已证明会到达collect，实际竞态频率未知。",
+ "evidence_register": "docs/audit/v0.6.1/evidence/security_defects.json"
+}
+====================================================================================================
+{
+ "id": "UI-01",
+ "severity": "P2",
+ "title": "注册中心采集把站点域名写入研究领域，污染领域筛选",
+ "file": "backend/app/registry/ingest_bridge.py",
+ "line": 592,
+ "trigger": "注册中心采集含正文条目后查看领域菜单",
+ "reproduction_steps": [
+  "运行scripts/live_network.py查看来源入口",
+  "打开隔离副本 /latest，展开领域菜单",
+  "独立SQL select article_id,primary_domain from articles where article_id>2571"
+ ],
+ "actual_result": "领域菜单出现carbonbrief.org、microsoft.com、ourworldindata.org、www.gov.uk；副本有57条域名形式领域",
+ "expected_result": "研究领域为受控分类，主机名单独字段",
+ "raw_evidence": "docs/audit/v0.6.1/evidence/ui-domain-recount.json；真实浏览器AX记录见08报告",
+ "impact_scope": "领域筛选、领域活跃度与个人关注排序",
+ "root_cause": "ingest将registrable_domain赋给primary_domain，并传入领域评估",
+ "recommended_fix": "分离来源域名和研究领域，重算受影响文章",
+ "acceptance_criteria": "菜单无主机名，领域映射可复算，未知分类保留未知",
+ "uncertainties": "未对所有领域归属作语义人工标注",
+ "evidence_register": "docs/audit/v0.6.1/evidence/ui_defects.json"
+}

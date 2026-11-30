@@ -1,0 +1,389 @@
+{
+  "ID_02_identity_pairs": [
+    {
+      "case": "same columns",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "same org two domains",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": false,
+      "research_matches_expect": false,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "Chinese/English names",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "GitHub tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "gov departments",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "World Bank group pending",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": false,
+      "research_matches_expect": false,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "parent vs subsidiary issuer",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "joint project governance",
+      "expected_same": false,
+      "production_same": true,
+      "research_same": true,
+      "prod_matches_expect": false,
+      "research_matches_expect": false,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "Zenodo tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    },
+    {
+      "case": "arXiv authors",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "prod_matches_expect": true,
+      "research_matches_expect": true,
+      "prod_vs_research_agree": true
+    }
+  ],
+  "ID_02_drift_cases": [],
+  "ID_02_wrong_cases": [
+    "same org two domains",
+    "World Bank group pending",
+    "joint project governance"
+  ],
+  "SIG_04_material_identity": {
+    "same_paper_indexes": {
+      "ids": [
+        "ARXIV:2601.12345",
+        "ARXIV:2601.12345"
+      ],
+      "merged": true
+    },
+    "wire_reprint": {
+      "ids": [
+        "REPRINT:b064f37e700ed37b230f6552",
+        "REPRINT:b064f37e700ed37b230f6552"
+      ],
+      "merged": true
+    },
+    "html_pdf": {
+      "ids": [
+        "REPRINT:b064f37e700ed37b230f6552",
+        "REPRINT:b064f37e700ed37b230f6552"
+      ],
+      "merged": true
+    },
+    "dataset_mirror_doi": {
+      "ids": [
+        "DOI:10.5281/zenodo.1234",
+        "DOI:10.5281/zenodo.1234"
+      ],
+      "merged": true
+    },
+    "distinct_reports_citing_same_doi": {
+      "ids": [
+        "REPRINT:b18e09e6d2a9ee2847622677",
+        "REPRINT:4c750bfcefa8776d30dc2238"
+      ],
+      "merged": false
+    }
+  },
+  "SIG_04_defect_still_reproduces": false,
+  "SIG_detector": {
+    "positive": {
+      "candidates": 1,
+      "detail": [
+        {
+          "title_zh": null,
+          "independent_source_count": 2,
+          "signal_type": null,
+          "score": null,
+          "as_of": null,
+          "window": null
+        }
+      ],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "one_publisher": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "reprints": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "BACKFILL": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "unknown": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "search": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "marketing": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "stale_default_clock": {
+      "candidates": 0,
+      "detail": [],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "blank_state": {
+      "candidates": 1,
+      "detail": [
+        {
+          "title_zh": null,
+          "independent_source_count": 2,
+          "signal_type": null,
+          "score": null,
+          "as_of": null,
+          "window": null
+        }
+      ],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "one_body": {
+      "candidates": 1,
+      "detail": [
+        {
+          "title_zh": null,
+          "independent_source_count": 2,
+          "signal_type": null,
+          "score": null,
+          "as_of": null,
+          "window": null
+        }
+      ],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    },
+    "injection": {
+      "candidates": 1,
+      "detail": [
+        {
+          "title_zh": null,
+          "independent_source_count": 2,
+          "signal_type": null,
+          "score": null,
+          "as_of": null,
+          "window": null
+        }
+      ],
+      "keys": [
+        "abstain_reason",
+        "abstained",
+        "candidates",
+        "data_staleness",
+        "ok",
+        "suppressed_examples",
+        "telemetry"
+      ]
+    }
+  },
+  "SIG_01_stale_clock": {
+    "candidates": 0,
+    "detail": [],
+    "keys": [
+      "abstain_reason",
+      "abstained",
+      "candidates",
+      "data_staleness",
+      "ok",
+      "suppressed_examples",
+      "telemetry"
+    ],
+    "note": "as_of=None 时窗口不得回退到库内最新历史日期"
+  },
+  "SIG_02_counter_quotes": {
+    "Coding agents were not abandoned; our independent experiment": {
+      "quote": [
+        {
+          "quote_verified": true,
+          "verified": true,
+          "quote_match_kind": "VERBATIM",
+          "match_kind": "VERBATIM",
+          "snippet": "Coding agents were not abandoned;",
+          "matched_snippet": "Coding agents were not abandoned;",
+          "raw_quote": "Coding agents were not abandoned;",
+          "char_start": 0,
+          "char_end": 33,
+          "overlap": 1.0,
+          "reason": "exact_substring",
+          "claim_impact": "UNVERIFIED",
+          "claim_reason": "NEGATION_SCOPE_否定句被误读为证伪",
+          "claim_flags": [
+            "NEGATION_SCOPE"
+          ]
+        },
+        "UNVERIFIED"
+      ],
+      "flagged_as_counter": true
+    },
+    "Coding agents were abandoned after independent experiments d": {
+      "quote": [
+        {
+          "quote_verified": true,
+          "verified": true,
+          "quote_match_kind": "VERBATIM",
+          "match_kind": "VERBATIM",
+          "snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+          "matched_snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+          "raw_quote": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+          "char_start": 0,
+          "char_end": 97,
+          "overlap": 1.0,
+          "reason": "exact_substring",
+          "claim_impact": "FALSIFIES",
+          "claim_reason": "DIRECT_STRONG_CLAIM",
+          "claim_flags": [
+            "FIRST_PARTY_EXPERIMENT"
+          ]
+        },
+        "FALSIFIES"
+      ],
+      "flagged_as_counter": true
+    }
+  },
+  "SIG_03_forecast_filter": {
+    "Success probability is 99%.": "",
+    "预计收入为500万元。": "",
+    "ROI 50% guaranteed": "",
+    "Annual revenue will reach $500 million.": ""
+  }
+}

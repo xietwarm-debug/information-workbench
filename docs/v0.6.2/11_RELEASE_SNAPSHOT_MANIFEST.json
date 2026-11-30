@@ -1,0 +1,289 @@
+{
+  "schema": "iw.release_snapshot_manifest/1",
+  "measured_at_utc": "2026-11-30T03:34:18Z",
+  "commit_sha": "dcca5bb199285b6d7fec6d793336ccec75effb9a",
+  "commit_sha_short": "dcca5bb",
+  "branch": "dev/v0.6.2",
+  "worktree_dirty": true,
+  "db_backup_path": "data/runtime/backups/release_snapshot_fab72898_20261130T033418Z.db",
+  "db_backup_sha256": "6bbe8f3e2a246244eea0ca3ff701953f374d6f370ff6f3b41813068037f0d7f0",
+  "db_backup_bytes": 111198208,
+  "db_source_path": "data/runtime/v062_deploy.db",
+  "config_version": {
+    "app_version": "0.6.1",
+    "config_files": {
+      "config/source_identity.rules.v1.json": "b35bd81ceac09dc0259bd588bf95bf43e461bdb6149b5d1a8b8a185180d4e565"
+    },
+    "config_bundle_sha256": "a57984c1a7156cd0f17a118a0f7be009e82f103b9c4c13241b7d56f8adcca71e"
+  },
+  "python_version": "3.12.13",
+  "python_executable": "E:\\Work\\search\\information-workbench\\.venv\\Scripts\\python.exe",
+  "dependencies": {
+    "requirements_files": {
+      "backend/requirements.txt": "5888f91e4a71aef5d8a8c7f3abae4838aedf92e65a39925ae0b470a81f89cd26"
+    },
+    "installed_freeze_sha256": "c8267f2815549e0c9a3f4e350a5fa7712bdf3233a5b14f3991d11b2fa7c55e7d",
+    "installed_package_count": 78,
+    "installed_freeze_note": "pip freeze 的包名+版本清单的 sha256（不含路径/密钥）"
+  },
+  "metric_definitions": {
+    "registry_sources": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM registry_sources"
+    },
+    "registry_sources_enabled": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM registry_sources WHERE enabled=1"
+    },
+    "registry_sources_pending_review": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM registry_sources WHERE enabled=0 AND status='candidate'"
+    },
+    "organizations": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM organizations"
+    },
+    "organizations_soft_deleted": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM organizations WHERE soft_deleted=1"
+    },
+    "source_groups": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM source_groups"
+    },
+    "source_group_members": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM source_group_members"
+    },
+    "registry_channels": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM registry_channels"
+    },
+    "source_health_rows": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM source_health"
+    },
+    "import_batches": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM import_batches"
+    },
+    "data_migration_log_rows": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM data_migration_log"
+    },
+    "phase1_publishers": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM publisher"
+    },
+    "phase1_channels": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM channel"
+    },
+    "phase1_endpoints": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM endpoint"
+    },
+    "articles": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM articles"
+    },
+    "articles_with_source_host": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM articles WHERE source_host IS NOT NULL AND source_host<>''"
+    },
+    "articles_host_form_primary_domain": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM articles WHERE primary_domain IS NOT NULL AND primary_domain LIKE '%.%'"
+    },
+    "distinct_primary_domain": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(DISTINCT primary_domain) FROM articles WHERE primary_domain IS NOT NULL"
+    },
+    "subscriptions": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM subscriptions"
+    },
+    "events": {
+      "kind": "sql",
+      "definition": "SELECT COUNT(*) FROM events"
+    },
+    "primary_only_organization_count": {
+      "kind": "code_or_sql",
+      "definition": "app.registry.service.independence_summary(session)['primary_only_organization_count']"
+    },
+    "inflation_ratio": {
+      "kind": "code_or_sql",
+      "definition": "app.registry.service.independence_summary(session)['inflation_ratio']"
+    },
+    "distinct_primary_domain_values": {
+      "kind": "code_or_sql",
+      "definition": "sqlite: SELECT DISTINCT primary_domain FROM articles（逐值列出，供人工核对菜单）"
+    },
+    "alembic_version": {
+      "kind": "code_or_sql",
+      "definition": "SELECT version_num FROM alembic_version（单行）"
+    },
+    "sqlite_quick_check": {
+      "kind": "code_or_sql",
+      "definition": "PRAGMA quick_check"
+    }
+  },
+  "metrics": {
+    "registry_sources": 390,
+    "registry_sources_enabled": 10,
+    "registry_sources_pending_review": 0,
+    "organizations": 301,
+    "organizations_soft_deleted": 26,
+    "source_groups": 343,
+    "source_group_members": 390,
+    "registry_channels": 390,
+    "source_health_rows": 390,
+    "import_batches": 9,
+    "data_migration_log_rows": 8,
+    "phase1_publishers": 1176,
+    "phase1_channels": 2840,
+    "phase1_endpoints": 2993,
+    "articles": 2758,
+    "articles_with_source_host": 2757,
+    "articles_host_form_primary_domain": 0,
+    "distinct_primary_domain": 12,
+    "subscriptions": 75,
+    "events": 1453,
+    "distinct_primary_domain_values": [
+      "人口与社会趋势",
+      "人文、历史与文化",
+      "信息技术与人工智能",
+      "商业、产业与企业动态",
+      "国际关系与地缘政治",
+      "工程、制造与基础设施",
+      "政治、政策与法律",
+      "教育与社会发展",
+      "数学与基础科学",
+      "生命科学与医疗健康",
+      "经济、金融与资本市场",
+      "能源、资源与生态环境"
+    ],
+    "alembic_version": "0015_v062_data_migration_log",
+    "sqlite_quick_check": "ok",
+    "primary_only_organization_count": 242,
+    "inflation_ratio": 1.61,
+    "publisher_count": 309,
+    "naive_source_count": 390
+  },
+  "historical_metrics": {
+    "label": "HISTORICAL — v0.6.1 阶段指标（不可用于本轮发布结论）",
+    "measured_for": "v0.6.1 Stage A–G（2026-11-29，分支 dev/v0.6.1）",
+    "source_document": "docs/v0.6.1/00_INTEGRATION_SUMMARY.md",
+    "source_document_sha256": "e0c4051c56b34195aa26dcc0c598d73f1ed274a195c6c8c702aab2ec300adcce",
+    "why_separate": "这些数字来自**当时的网络探测与阶段统计**（候选 392 / 去重 390 / 实测 251 / 样本解析 128=51.0% / 全库 verified 203 / 独立机构 242 / 首批启用 10 / 新采材料 187）。它们对应的是那份运行库与那次探测，本轮无法从当前副本复算，因此只作历史记录；本轮结论一律用上面 metrics 里的键。",
+    "metrics": {
+      "candidate_sources_total": 392,
+      "deduplicated_sources": 390,
+      "live_validated_sources": 251,
+      "sample_parse_success": {
+        "numerator": 128,
+        "denominator": 251,
+        "ratio": 0.51,
+        "note": "加自建 75 → 全库 verified 203"
+      },
+      "registry_verified_total": 203,
+      "primary_independent_organizations": 242,
+      "inflation_ratio_upper_bound": 1.61,
+      "first_batch_enabled": 10,
+      "new_materials_collected": 187
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "backend/tests/fixtures/v062_registry_identity_reference.json",
+      "bytes": 80903,
+      "sha256": "7bad9b0405a866f25de278b8b391fa049ac4a6c1557588afa24d0548756a8999"
+    },
+    {
+      "path": "data/migrations/v0.6.2/identity_rekey.json",
+      "bytes": 31564,
+      "sha256": "46b175b1b751ecf6d99547db60b8cf4a06790ca1bd4585fc591fcfafe68522ab"
+    },
+    {
+      "path": "docs/v0.6.2/07_DEPLOYMENT_AND_MIGRATION.md",
+      "bytes": 10508,
+      "sha256": "f1943c0f03f2e107780b5ef29ed6501db2f9520c5fd5095d95606678351bf158"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/after_counts.json",
+      "bytes": 1604,
+      "sha256": "fb7df29118de4bba019fcb5e7cd4d1821783513ad22dcd65af04e92cc27b5401"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/dep01_before_counts.json",
+      "bytes": 607,
+      "sha256": "3b7ba2931aab81ce9645b08f87d0053440e06fa58c7382c5a459cb063c577499"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/dep01_row_compare.json",
+      "bytes": 707,
+      "sha256": "19cea610c47c226b39deb9548c591db877929100a84c0eef358496515361a0c9"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/identity_parity_fresh_vs_audited.json",
+      "bytes": 150,
+      "sha256": "475e4f6ff7747c99ef785835afe985a3067f758e6b6cd7006b8fca9b50b28ea4"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/registry_identity_audited.json",
+      "bytes": 80903,
+      "sha256": "7bad9b0405a866f25de278b8b391fa049ac4a6c1557588afa24d0548756a8999"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/tests_with_pypdf.log",
+      "bytes": 13700,
+      "sha256": "48972415681e112dd3060f72c385116286811a72b4fe86d7dab76159b3721fd7"
+    },
+    {
+      "path": "research/v0.6.2/records/deploy_repro/tests_without_pypdf.log",
+      "bytes": 13722,
+      "sha256": "f4176af6252d4e59d169d23f7bd01dca045717c759eb0258b8b871022ed9ae96"
+    },
+    {
+      "path": "research/v0.6.2/records/domain_migration.json",
+      "bytes": 23799,
+      "sha256": "15d40726134470ae8fdaf5edb666b98bad97575fb9069dba5ae9d7d914bbf2e9"
+    }
+  ],
+  "test_results": {
+    "runs": [
+      {
+        "log": "research/v0.6.2/records/deploy_repro/tests_without_pypdf.log",
+        "log_sha256": "f4176af6252d4e59d169d23f7bd01dca045717c759eb0258b8b871022ed9ae96",
+        "passed": 549,
+        "failed": 2,
+        "skipped": 1,
+        "errors": 0,
+        "tail": [
+          "FAILED tests/test_v06_1_ingest.py::test_execute_source_reports_new_articles",
+          "FAILED tests/test_v06_1_ingest.py::test_execute_source_still_delegates_real_legacy_source",
+          "2 failed, 549 passed, 1 skipped, 141 warnings in 144.48s (0:02:24)"
+        ]
+      },
+      {
+        "log": "research/v0.6.2/records/deploy_repro/tests_with_pypdf.log",
+        "log_sha256": "48972415681e112dd3060f72c385116286811a72b4fe86d7dab76159b3721fd7",
+        "passed": 550,
+        "failed": 2,
+        "skipped": 0,
+        "errors": 0,
+        "tail": [
+          "FAILED tests/test_v06_1_ingest.py::test_execute_source_reports_new_articles",
+          "FAILED tests/test_v06_1_ingest.py::test_execute_source_still_delegates_real_legacy_source",
+          "2 failed, 550 passed, 141 warnings in 142.54s (0:02:22)"
+        ]
+      }
+    ],
+    "note": "每一条都是同一提交上完整 `pytest -q backend/tests` 的输出摘要；文件名带依赖状态（有/无 pypdf），用于证明 PDF 矩阵与装机环境无关"
+  },
+  "recompute": {
+    "principle": "所有当前指标都从 db_backup_path 这一份副本、由本脚本在同一时刻算出；历史阶段指标单独放在 historical_metrics，不与本轮混用",
+    "command": "python scripts/make_release_manifest.py --verify docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json",
+    "no_copy_command": "python scripts/make_release_manifest.py --no-copy --backup <db_backup_path> --out /tmp/recomputed.json"
+  }
+}

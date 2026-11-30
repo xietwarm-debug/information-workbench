@@ -1,0 +1,603 @@
+{
+  "alembic": {
+    "workbench": [
+      "0013_v06_drift_events"
+    ],
+    "v062_acceptance": [
+      "0015_v062_data_migration_log"
+    ],
+    "v062_ident_empty": "ERR:no such table: alembic_version",
+    "v062_ident_upgraded": [
+      "0013_v06_drift_events"
+    ],
+    "v062_deploy_empty": [
+      "0015_v062_data_migration_log"
+    ],
+    "v062_audit2": [
+      "0013_v06_drift_events"
+    ]
+  },
+  "ID_01": {
+    "v062_ident_empty_vs_v062_ident_upgraded": {
+      "rows_a": 390,
+      "rows_b": 390,
+      "only_a": 0,
+      "only_b": 0,
+      "identity_diff_count": 11,
+      "org_diff": 0,
+      "group_diff": 0,
+      "publisher_diff": 0,
+      "samples": [
+        {
+          "source_id": "src_3zqlvrmanm37ydoj",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_4rwpphaokciwriid",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_bz6jjorth5qgnumq",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_frwy2iqspql6gaow",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_j77ir2sxolpaht6i",
+          "diff": {
+            "status": [
+              "degraded",
+              "probed"
+            ]
+          }
+        },
+        {
+          "source_id": "src_oqo4lhpvdoant6g7",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_reg6lgdayyvcecgz",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_s5znskllgcdyisjr",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "v062_deploy_empty_vs_v062_deploy": {
+      "rows_a": 390,
+      "rows_b": 390,
+      "only_a": 0,
+      "only_b": 0,
+      "identity_diff_count": 255,
+      "org_diff": 0,
+      "group_diff": 0,
+      "publisher_diff": 0,
+      "samples": [
+        {
+          "source_id": "src_23hz6ky2as6nv2dl",
+          "diff": {
+            "status": [
+              "candidate",
+              "probed"
+            ]
+          }
+        },
+        {
+          "source_id": "src_2cwgghbtcyospp5h",
+          "diff": {
+            "status": [
+              "candidate",
+              "verified"
+            ]
+          }
+        },
+        {
+          "source_id": "src_2m52hwxmpg5ywten",
+          "diff": {
+            "status": [
+              "candidate",
+              "verified"
+            ]
+          }
+        },
+        {
+          "source_id": "src_2ra5whshloiswzja",
+          "diff": {
+            "status": [
+              "candidate",
+              "verified"
+            ]
+          }
+        },
+        {
+          "source_id": "src_324dujgzbldlfiic",
+          "diff": {
+            "status": [
+              "candidate",
+              "probed"
+            ]
+          }
+        },
+        {
+          "source_id": "src_33g6ud7esjok5eam",
+          "diff": {
+            "status": [
+              "candidate",
+              "probed"
+            ]
+          }
+        },
+        {
+          "source_id": "src_3akzzp2cq4gr7ccq",
+          "diff": {
+            "status": [
+              "candidate",
+              "verified"
+            ]
+          }
+        },
+        {
+          "source_id": "src_3bcrlnzq3kv74rsk",
+          "diff": {
+            "status": [
+              "candidate",
+              "degraded"
+            ]
+          }
+        }
+      ]
+    },
+    "v062_ident_empty_vs_v062_acceptance": {
+      "rows_a": 390,
+      "rows_b": 390,
+      "only_a": 0,
+      "only_b": 0,
+      "identity_diff_count": 11,
+      "org_diff": 0,
+      "group_diff": 0,
+      "publisher_diff": 0,
+      "samples": [
+        {
+          "source_id": "src_3zqlvrmanm37ydoj",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_4rwpphaokciwriid",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_bz6jjorth5qgnumq",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_frwy2iqspql6gaow",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_j77ir2sxolpaht6i",
+          "diff": {
+            "status": [
+              "degraded",
+              "probed"
+            ]
+          }
+        },
+        {
+          "source_id": "src_oqo4lhpvdoant6g7",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_reg6lgdayyvcecgz",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source_id": "src_s5znskllgcdyisjr",
+          "diff": {
+            "status": [
+              "verified",
+              "active"
+            ],
+            "enabled": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "UI_01_primary_domain": {
+    "v062_acceptance": {
+      "articles": 2758,
+      "distinct_domains": 12,
+      "host_like_domains": [],
+      "host_like_count": 0,
+      "top": [
+        {
+          "domain": "信息技术与人工智能",
+          "n": 727
+        },
+        {
+          "domain": "生命科学与医疗健康",
+          "n": 496
+        },
+        {
+          "domain": "数学与基础科学",
+          "n": 303
+        },
+        {
+          "domain": "经济、金融与资本市场",
+          "n": 281
+        },
+        {
+          "domain": "政治、政策与法律",
+          "n": 236
+        },
+        {
+          "domain": "工程、制造与基础设施",
+          "n": 153
+        },
+        {
+          "domain": "商业、产业与企业动态",
+          "n": 130
+        },
+        {
+          "domain": "能源、资源与生态环境",
+          "n": 111
+        }
+      ]
+    },
+    "v062_audit2": {
+      "articles": 2758,
+      "distinct_domains": 16,
+      "host_like_domains": [
+        {
+          "domain": "www.gov.uk",
+          "n": 43
+        },
+        {
+          "domain": "microsoft.com",
+          "n": 5
+        },
+        {
+          "domain": "ourworldindata.org",
+          "n": 5
+        },
+        {
+          "domain": "carbonbrief.org",
+          "n": 4
+        }
+      ],
+      "host_like_count": 4,
+      "top": [
+        {
+          "domain": "信息技术与人工智能",
+          "n": 722
+        },
+        {
+          "domain": "生命科学与医疗健康",
+          "n": 470
+        },
+        {
+          "domain": "数学与基础科学",
+          "n": 303
+        },
+        {
+          "domain": "经济、金融与资本市场",
+          "n": 281
+        },
+        {
+          "domain": "政治、政策与法律",
+          "n": 219
+        },
+        {
+          "domain": "工程、制造与基础设施",
+          "n": 153
+        },
+        {
+          "domain": "商业、产业与企业动态",
+          "n": 130
+        },
+        {
+          "domain": "能源、资源与生态环境",
+          "n": 107
+        }
+      ]
+    },
+    "workbench": {
+      "articles": 2758,
+      "distinct_domains": 16,
+      "host_like_domains": [
+        {
+          "domain": "www.gov.uk",
+          "n": 43
+        },
+        {
+          "domain": "microsoft.com",
+          "n": 5
+        },
+        {
+          "domain": "ourworldindata.org",
+          "n": 5
+        },
+        {
+          "domain": "carbonbrief.org",
+          "n": 4
+        }
+      ],
+      "host_like_count": 4,
+      "top": [
+        {
+          "domain": "信息技术与人工智能",
+          "n": 722
+        },
+        {
+          "domain": "生命科学与医疗健康",
+          "n": 470
+        },
+        {
+          "domain": "数学与基础科学",
+          "n": 303
+        },
+        {
+          "domain": "经济、金融与资本市场",
+          "n": 281
+        },
+        {
+          "domain": "政治、政策与法律",
+          "n": 219
+        },
+        {
+          "domain": "工程、制造与基础设施",
+          "n": 153
+        },
+        {
+          "domain": "商业、产业与企业动态",
+          "n": 130
+        },
+        {
+          "domain": "能源、资源与生态环境",
+          "n": 107
+        }
+      ]
+    }
+  },
+  "content_grade": {
+    "v062_acceptance": {
+      "total": 2758,
+      "column": "content_grade",
+      "distribution": {
+        "FULLTEXT": 1493,
+        "SUMMARY": 789,
+        "METADATA": 443,
+        "null": 26,
+        "PARTIAL": 7
+      },
+      "fulltext_with_thin_body": 0,
+      "fulltext_share_pct": 54.13
+    },
+    "v062_audit2": {
+      "error": "no grade column",
+      "cols": [
+        "article_id",
+        "pub_id",
+        "ch_id",
+        "ep_id",
+        "original_url",
+        "canonical_url",
+        "original_title",
+        "title_zh",
+        "original_language",
+        "published_at",
+        "updated_at",
+        "discovered_at",
+        "collected_at",
+        "raw_content",
+        "clean_content",
+        "summary_zh",
+        "content_hash",
+        "content_type",
+        "source_tier",
+        "primary_domain",
+        "secondary_domains",
+        "source_metadata",
+        "extraction_status",
+        "processing_status",
+        "duplicate_of",
+        "relation_group",
+        "content_kind",
+        "value_tier",
+        "global_importance",
+        "domain_importance",
+        "completeness",
+        "rule_confidence",
+        "assess_method",
+        "assessed_at",
+        "time_state",
+        "time_state_reason",
+        "scheduled_publish_at",
+        "lang_method",
+        "lang_confidence",
+        "publisher_domain",
+        "channel_domain",
+        "domain_method",
+        "domain_confidence",
+        "topic_tags",
+        "ai_level",
+        "ai_verified",
+        "ai_verified_at",
+        "ai_fields_locked",
+        "discovery_method",
+        "search_task_id",
+        "search_query_id",
+        "search_provider",
+        "original_source_id",
+        "acquisition_reason",
+        "target_event_id",
+        "evidence_gap_id",
+        "search_discovered_at",
+        "source_identity",
+        "source_identity_kind",
+        "search_result_id",
+        "published_at_source",
+        "published_at_note",
+        "acquisition_pipeline_state",
+        "pipeline_state_note",
+        "published_precision"
+      ]
+    }
+  },
+  "ID_01_merged_delivery_drift": {
+    "merged_rows": 390,
+    "matched": 390,
+    "drift_count": 70,
+    "samples": [
+      {
+        "source_id": "src_i2rhp33zrb3dskwa",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_xbbzy4gxbprfkioe"
+      },
+      {
+        "source_id": "src_rfckpjnntsb3bxf3",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_xbbzy4gxbprfkioe"
+      },
+      {
+        "source_id": "src_7hke2poszshmrvfw",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_vcivdoslllapeluw"
+      },
+      {
+        "source_id": "src_au635szxxztagvyi",
+        "file_org": "org_nmioiuitbrsvlujg",
+        "db_org": "org_biq6rm6ewjfw2qgx"
+      },
+      {
+        "source_id": "src_67art6nfaingojao",
+        "file_org": "org_bbs4ovt6thdcekcc",
+        "db_org": "org_ndjjsltmo3ejaa2c"
+      }
+    ]
+  }
+}

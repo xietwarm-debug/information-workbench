@@ -15,6 +15,8 @@ health_service.py —— 健康层：到期认领 / 退避 / 熔断 / 漂移检�
 """
 from __future__ import annotations
 
+import logging
+
 import sqlite3
 import threading
 from datetime import datetime, timedelta, timezone
@@ -29,6 +31,8 @@ from ..models import utcnow
 from . import identity, service
 from .models import ProbeRun, RegistrySource, ReviewQueueItem, SourceHealth
 
+
+log = logging.getLogger("iw.registry.health")
 # ============================================================ 常量 / 阈值
 BREAKER_STATES = ("closed", "open", "half_open")
 SCHEDULABLE_STATUSES = ("verified", "active", "degraded")
@@ -642,6 +646,7 @@ def _claim_connection() -> sqlite3.Connection:
     con = sqlite3.connect(str(settings.db_path), timeout=30, isolation_level=None)
     con.execute("PRAGMA busy_timeout=30000")
     return con
+
 
 
 def _due_candidates(now: datetime) -> list[RegistrySource]:

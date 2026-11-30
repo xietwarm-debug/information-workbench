@@ -45,6 +45,24 @@
 
 ---
 
+## B2. `enabled` 在**升级库**上的物理默认值仍是 1（已记录，未修）
+
+- **事实**：`models.py` 已改 `server_default="0"`，新建库/新建表默认关闭（有单测
+  `test_v062_enabled_default.py::test_fresh_db_column_default_is_zero`）。但 SQLite **不支持**
+  `ALTER COLUMN DEFAULT`，既有库的 `registry_sources` 表 DDL 里仍是 `enabled BOOLEAN NOT NULL DEFAULT 1`
+  （实测验收库确认）。
+- **为什么没有强行修**：重建该表要处理 6 张外键子表（probe_runs / source_health / source_status_history /
+  material_links / …），风险高于收益；而且试过"认领前按准入留痕过滤"的运行时兜底，
+  会让 14 个 v0.5/v0.6 既有调度测试失败（它们**合法地**直接构造 `enabled=True` 的源）——
+  这属于引入回归，审计规则不允许。
+- **现在靠什么防**：所有支持的写入路径（导入 commit / 批量启用 / API PATCH / 迁移初始化）都显式写
+  `enabled=False` 并经 `admit()`；`test_v062_enabled_default.py::test_no_supported_entrypoint_creates_enabled_source`
+  做源码级校验。
+- **残余风险（明确）**：如果有人绕过所有代码路径、直接对升级库执行
+  `INSERT INTO registry_sources (..., status) VALUES (..., 'active')` 而不写 `enabled`，
+  会得到 `enabled=1` 并被调度。这类操作等同于手工改库，与"绕过准入"是同一类风险。
+  下一轮建议用"重建表"迁移彻底消除（需在外键关闭 + 全量校验的窗口内做）。
+
 ## C. 运维与安全边界（架构前提，不是配置项）
 
 1. **本服务无完整账号权限体系**（v0.5 起如此）。已加 CSRF 的 Origin 白名单与非 GET 校验，

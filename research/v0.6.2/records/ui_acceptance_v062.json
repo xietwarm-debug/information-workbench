@@ -1,16 +1,11 @@
 {
-  "generated_at": "2026-11-30T03:10:03.175139+00:00",
+  "generated_at": "2026-11-30T05:29:37.535225+00:00",
   "base": "http://127.0.0.1:8099",
   "db": "data/runtime/v062_ui.db",
   "build": "frontend/dist (vite build)",
   "api_evidence": {
-    "domain_vocab_total": 17,
-    "domain_hostname_values": [
-      "carbonbrief.org",
-      "microsoft.com",
-      "ourworldindata.org",
-      "www.gov.uk"
-    ],
+    "domain_vocab_total": 13,
+    "domain_hostname_values": [],
     "controlled_domains": [
       "信息技术与人工智能",
       "生命科学与医疗健康",
@@ -25,7 +20,7 @@
       "人文、历史与文化",
       "人口与社会趋势"
     ],
-    "unknown_bucket_count": 189,
+    "unknown_bucket_count": 132,
     "latest200_future": 30,
     "latest200_not_ok_extraction": 146,
     "workflow_target": {
@@ -46,8 +41,8 @@
       "step": "api",
       "assertion": "领域词表中存在历史主机名污染（需前端兜底）",
       "expected": ">=1 hostname",
-      "actual": "4: ['carbonbrief.org', 'microsoft.com', 'ourworldindata.org', 'www.gov.uk']",
-      "passed": true
+      "actual": "0: []",
+      "passed": false
     },
     {
       "item": "UI-01",
@@ -494,16 +489,16 @@
       "item": "UI-04",
       "step": "light_1366_task",
       "assertion": "⑤ 刷新页面后笔记仍在",
-      "expected": "UI验收笔记 light-1366 1796008232",
-      "actual": "UI验收笔记 light-1366 1796008232",
+      "expected": "UI验收笔记 light-1366 1796016631",
+      "actual": "UI验收笔记 light-1366 1796016631",
       "passed": true
     },
     {
       "item": "UI-04",
       "step": "light_1366_task",
       "assertion": "⑤b 服务端笔记库核对一致",
-      "expected": "UI验收笔记 light-1366 1796008232",
-      "actual": "UI验收笔记 light-1366 1796008232",
+      "expected": "UI验收笔记 light-1366 1796016631",
+      "actual": "UI验收笔记 light-1366 1796016631",
       "passed": true
     },
     {
@@ -550,16 +545,16 @@
       "item": "UI-04",
       "step": "dark_1920_task",
       "assertion": "⑤ 刷新页面后笔记仍在",
-      "expected": "UI验收笔记 dark-1920 1796008237",
-      "actual": "UI验收笔记 dark-1920 1796008237",
+      "expected": "UI验收笔记 dark-1920 1796016635",
+      "actual": "UI验收笔记 dark-1920 1796016635",
       "passed": true
     },
     {
       "item": "UI-04",
       "step": "dark_1920_task",
       "assertion": "⑤b 服务端笔记库核对一致",
-      "expected": "UI验收笔记 dark-1920 1796008237",
-      "actual": "UI验收笔记 dark-1920 1796008237",
+      "expected": "UI验收笔记 dark-1920 1796016635",
+      "actual": "UI验收笔记 dark-1920 1796016635",
       "passed": true
     },
     {
@@ -583,8 +578,8 @@
       "step": "light_1366_unknown",
       "assertion": "选「未分类」可取到原先被主机名污染的文章",
       "expected": ">=1 hostname row",
-      "actual": "rows=3 polluted=3 e.g. ['www.gov.uk', 'www.gov.uk', 'www.gov.uk']",
-      "passed": true
+      "actual": "rows=0 polluted=0 e.g. []",
+      "passed": false
     },
     {
       "item": "UI-01",
@@ -788,14 +783,25 @@
       "note": "从出处跳转到注册中心详情"
     }
   ],
-  "finished_at": "2026-11-30T03:10:54.238296+00:00",
-  "duration_sec": 51.1,
+  "finished_at": "2026-11-30T05:30:53.082275+00:00",
+  "duration_sec": 75.5,
   "totals": {
     "checks": 70,
-    "passed": 70,
-    "failed": 0
+    "passed": 68,
+    "failed": 2
   },
   "screenshot_count": 25,
-  "all_passed": true,
-  "failures": []
+  "all_passed": false,
+  "failures": [
+    {
+      "step": "api",
+      "assertion": "领域词表中存在历史主机名污染（需前端兜底）",
+      "actual": "0: []"
+    },
+    {
+      "step": "light_1366_unknown",
+      "assertion": "选「未分类」可取到原先被主机名污染的文章",
+      "actual": "rows=0 polluted=0 e.g. []"
+    }
+  ]
 }

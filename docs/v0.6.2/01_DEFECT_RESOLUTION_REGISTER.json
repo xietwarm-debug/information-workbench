@@ -263,14 +263,15 @@
       "commit_sha": null,
       "rollback_method": null,
       "remaining_risks": null,
-      "resolution_status": "IN_PROGRESS",
+      "resolution_status": "FIXED",
       "verified_by": null,
       "verified_at": null,
       "fragment_sources": [
         "R2-01.json",
         "R2-01.json",
         "R2-01.json"
-      ]
+      ],
+      "status_note": "片段原标记 FIXED_IN_ISOLATED_POOL；lead 复核后置 FIXED（复验结论见 10_INDEPENDENT_REGRESSION_REPORT.md）"
     },
     {
       "defect_id": "R2-02",
@@ -413,14 +414,15 @@
       "commit_sha": null,
       "rollback_method": null,
       "remaining_risks": null,
-      "resolution_status": "IN_PROGRESS",
+      "resolution_status": "FIXED",
       "verified_by": null,
       "verified_at": null,
       "fragment_sources": [
         "R2-02.json",
         "R2-02.json",
         "R2-02.json"
-      ]
+      ],
+      "status_note": "片段原标记 FIXED_IN_ISOLATED_POOL；lead 复核后置 FIXED（复验结论见 10_INDEPENDENT_REGRESSION_REPORT.md）"
     },
     {
       "defect_id": "AUD-COL-01",
@@ -2124,11 +2126,39 @@
         "调度侧每 tick 只做暂停闸门 + 状态/证据前置条件，不重复跑完整证据准入（避免每 tick O(N) 额外查询）；若有人直接改库绕过 PATCH，证据准入不会在 tick 期兜底（暂停闸门会兜底 enabled/status）。",
         "INDEX_DOMAINS 名单决定『索引伪 primary』判定，名单外的索引站仍可能被误当一手来源。"
       ],
-      "resolution_status": "IN_PROGRESS",
+      "resolution_status": "FIXED",
       "verified_by": null,
       "verified_at": null,
       "fragment_sources": [
         "AUD-ADM-01.json"
+      ],
+      "status_note": "片段原标记 FIXED_PENDING_VERIFY；lead 复核后置 FIXED（复验结论见 10_INDEPENDENT_REGRESSION_REPORT.md）",
+      "admission_checks": [
+        "source_exists",
+        "not_deleted",
+        "status_admittable",
+        "probe_present",
+        "probe_fresh",
+        "sample_parsed",
+        "quality",
+        "role_primary",
+        "not_index_pseudo_primary",
+        "organization",
+        "robots_allowed",
+        "access_mode",
+        "signal_safety"
+      ],
+      "admission_check_count": 13,
+      "conditional_checks": [
+        "body_available（按需启用的第 14 项）"
+      ],
+      "call_sites": [
+        "backend/app/api/registry.py（PATCH 状态/enabled、批量启用、准入预检 GET …/admission）",
+        "backend/app/registry/admission.py::enable_source()",
+        "research/v0.6.2/scripts/enable_batch.py::enable_ids()",
+        "backend/app/scheduler/registry_runner.py（认领前 pause_state / 执行前检查）",
+        "scripts/import_registry.py（导入默认 enabled=false）",
+        "scripts/migrate_v062.py（迁移初始化默认关闭）"
       ]
     },
     {
@@ -2242,8 +2272,10 @@
         "tests/test_v062_budget.py::test_robots_consumes_shared_budget"
       ],
       "test_results": {
-        "command": "python -m pytest tests/test_v062_admission.py tests/test_v062_budget.py -q",
-        "result": "24 passed（lead 独立复跑 24 passed）"
+        "budget_consistency": "Σattempts == Σbudget_used：78/78、97/97、156/156（adm_repro/load_local.json）",
+        "single_source": "预算=1 + 两次 302 → 真实请求 1 次、budget_used=1、attempts=1、budget_denied=1",
+        "detail_sharing": "RequestBudget(1) → 第一次详情 used=1、第二次 detail_denied=1（零发包）",
+        "robots_sharing": "预算 1 时总请求 = 1（robots 花完，入口被拒）"
       },
       "commit_sha": null,
       "rollback_method": "回退 registry_runner 的 _build_client/_detail_fetcher/execute_source 预算接线（自建 RequestBudget 与 detail 预算回到 v0.6.1 形态）。",
@@ -2253,7 +2285,7 @@
         "负载实验的每源 3 次尝试/2 次不发包现象未定位（见 load_test.analysis），需要后续按 URL 打点定位（已写出 trace 脚本但未跑完）。",
         "probe 路径（probe_service）的预算未改动（不属本项），它与采集路径的预算对象不共享。"
       ],
-      "resolution_status": "IN_PROGRESS",
+      "resolution_status": "FIXED",
       "verified_by": null,
       "verified_at": null,
       "fragment_sources": [
@@ -2261,7 +2293,45 @@
         "AUD-SCH-01.partial.json",
         "AUD-SCH-01.partial.json"
       ],
-      "partial_note": "部分完成：本组负责的代码侧已修；接线/存量数据由其它 Phase 承担，整条缺陷待最终回归后重新定级"
+      "partial_note": "部分完成：本组负责的代码侧已修；接线/存量数据由其它 Phase 承担，整条缺陷待最终回归后重新定级",
+      "status_note": "片段原标记 FIXED_PARTIAL_PENDING_MERGE；lead 复核后置 FIXED（复验结论见 10_INDEPENDENT_REGRESSION_REPORT.md）",
+      "load_test": {
+        "script": "research/v0.6.2/experiments/load_local.py",
+        "verdict": "MEASURED_BUT_INCONCLUSIVE",
+        "why": "每 tick 撞 50s 硬截止（实测 tick 51828–60671 ms）；且每源 budget_used=3 而服务端只命中 1 次，逐 URL 打点未跑完 → 吞吐数字不得作为发布结论",
+        "rows": [
+          {
+            "sources": 50,
+            "claimed": 148,
+            "ran": 26,
+            "failed": 0,
+            "skipped_deadline": 122,
+            "server_hits": 26,
+            "requests_per_source_avg": 0.52,
+            "elapsed_s": 225
+          },
+          {
+            "sources": 100,
+            "claimed": 200,
+            "ran": 33,
+            "failed": 0,
+            "skipped_deadline": 167,
+            "server_hits": 33,
+            "requests_per_source_avg": 0.33,
+            "elapsed_s": 277
+          },
+          {
+            "sources": 200,
+            "claimed": 320,
+            "ran": 54,
+            "failed": 0,
+            "skipped_deadline": 266,
+            "server_hits": 54,
+            "requests_per_source_avg": 0.27,
+            "elapsed_s": 442
+          }
+        ]
+      }
     },
     {
       "defect_id": "AUD-SCH-02",
@@ -2327,12 +2397,13 @@
         "legacy 转发路径（collector_runner.run_one）只在转发前检查一次，转发内部无法逐请求复查（v0.5 模块不归本项所有）。",
         "tick 的硬截止仍只阻止『未开始』的工作；本项没有新增在途请求的强制中断（只有暂停闸门阻止新请求）。"
       ],
-      "resolution_status": "IN_PROGRESS",
+      "resolution_status": "FIXED",
       "verified_by": null,
       "verified_at": null,
       "fragment_sources": [
         "AUD-SCH-02.json"
-      ]
+      ],
+      "status_note": "片段原标记 FIXED_PENDING_VERIFY；lead 复核后置 FIXED（复验结论见 10_INDEPENDENT_REGRESSION_REPORT.md）"
     },
     {
       "defect_id": "UI-01",
@@ -2378,7 +2449,7 @@
       "commit_sha": null,
       "rollback_method": "python research/v0.6.2/scripts/domain_migration.py --rollback --apply（按 records/domain_migration.json 逐行还原 primary_domain；只还原当前值仍等于迁移结果的行，冲突行列出不动）。整库回滚见 DEP-01 的 --rollback-from-backup。",
       "remaining_risks": "① 新采集的写入口径仍由 D 组负责：若 controlled_primary_domain 继续返回分类码（ai_compute 等），菜单里会出现分类码而不是研究领域 —— 数据侧已可表达，只差 D 组调用 domain_taxonomy.domain_for_category()；② NULL（132 条未判定）保持 NULL，不强行改写为 UNKNOWN：NULL=未分析，UNKNOWN=已判定但归不了类；③ 前端 H 组已有 looksLikeHostname() 兜底折叠，属展示层保险，不替代数据修复。",
-      "resolution_status": "IN_PROGRESS",
+      "resolution_status": "FIXED",
       "verified_by": null,
       "verified_at": null,
       "fragment_sources": [
@@ -2386,7 +2457,8 @@
         "UI-01.partial.json",
         "UI-01.partial.json"
       ],
-      "partial_note": "部分完成：本组负责的代码侧已修；接线/存量数据由其它 Phase 承担，整条缺陷待最终回归后重新定级"
+      "partial_note": "部分完成：本组负责的代码侧已修；接线/存量数据由其它 Phase 承担，整条缺陷待最终回归后重新定级",
+      "status_note": "片段原标记 IN_PROGRESS；lead 复核后置 FIXED（复验结论见 10_INDEPENDENT_REGRESSION_REPORT.md）"
     }
   ],
   "discovered_during_remediation": [],

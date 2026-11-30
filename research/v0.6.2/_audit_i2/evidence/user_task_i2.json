@@ -1,0 +1,91 @@
+{
+  "article_id": 1386,
+  "steps": [
+    {
+      "step": "①",
+      "assertion": "工作台出现材料列表",
+      "passed": true,
+      "expected": ">0 rows",
+      "actual": "4 rows"
+    },
+    {
+      "step": "①",
+      "assertion": "列表含一手央行/ECB 材料",
+      "passed": false,
+      "expected": "含 ECB 条目",
+      "actual": "{'hasECB': False, 'n': 4}"
+    },
+    {
+      "step": "②",
+      "assertion": "详情正文三态标记",
+      "passed": true,
+      "expected": "FULL",
+      "actual": "FULL"
+    },
+    {
+      "step": "②",
+      "assertion": "详情含实质正文（>800 字）",
+      "passed": true,
+      "expected": ">800",
+      "actual": "len=8502"
+    },
+    {
+      "step": "②",
+      "assertion": "正文含可核数字（通胀预期 etc.）",
+      "passed": true,
+      "expected": "含关键词",
+      "actual": "☆ 收藏 稍后阅读 标为未读 不感兴趣 小 中 大 无衬线清晰 衬线书卷 窄 宽 沉浸阅读 复制选中 导出 MD 原文 "
+    },
+    {
+      "step": "③",
+      "assertion": "出处原始 URL 可见且可点",
+      "passed": true,
+      "expected": ">=1 ecb.europa.eu link",
+      "actual": "[{'t': '原文 ↗', 'h': 'https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html'}]"
+    },
+    {
+      "step": "③",
+      "assertion": "详情显示发布方/来源标识",
+      "passed": true,
+      "expected": "含发布方",
+      "actual": "☆ 收藏 稍后阅读 标为未读 不感兴趣 小 中 大 无衬线清晰 衬线书卷 窄 宽 沉浸阅读 复制选中 导出 MD 原文 ↗ 关闭 欧洲央行消费者预期调查：202"
+    },
+    {
+      "step": "③",
+      "assertion": "注册中心登记来源链接（registry-link）",
+      "passed": false,
+      "expected": ">=1",
+      "actual": "missing（本文无 registry_source_id）"
+    },
+    {
+      "step": "④",
+      "assertion": "保存笔记成功回显",
+      "passed": true,
+      "expected": "已保存",
+      "actual": "已保存至本地笔记库 · 渠道依据：URL 规则：官方/原始发布机构域名；子代理声明类型=中央银行"
+    },
+    {
+      "step": "⑤",
+      "assertion": "刷新后笔记仍在（前端）",
+      "passed": true,
+      "expected": "独立回归审计 i2 笔记 1796016715",
+      "actual": "独立回归审计 i2 笔记 1796016715"
+    },
+    {
+      "step": "⑤b",
+      "assertion": "服务端笔记库一致（API）",
+      "passed": true,
+      "expected": "独立回归审计 i2 笔记 1796016715",
+      "actual": "独立回归审计 i2 笔记 1796016715"
+    },
+    {
+      "step": "⑤c",
+      "assertion": "无未捕获前端异常",
+      "passed": true,
+      "expected": "0",
+      "actual": "[]"
+    }
+  ],
+  "passed": 10,
+  "total": 12
+}

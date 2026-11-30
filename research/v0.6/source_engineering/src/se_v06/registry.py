@@ -1,5 +1,4 @@
-"""
-registry.py — 来源身份模型与数据治理原语（Stage E）。
+"""registry.py — 来源身份模型与数据治理原语（Stage E）。
 
 六层身份（任务书 §8 要求的最小集合）：
     organization_id : 机构（母体，独立性计算的第一层）
@@ -13,81 +12,80 @@ registry.py — 来源身份模型与数据治理原语（Stage E）。
   * 独立性计数用 source_group_id（事件级）与 organization_id（信号级）双口径；
   * source_id 只管"从哪里取"，绝不参与独立性判断；
   * 同一端点不得挂在两个 publisher 下（校验函数会报 conflict）。
+
+**v0.6.2 Phase C（审计 ID-02）**：机构解析不再是"研究侧自有的一套规则"。
+`organization_id_for()` / `organization_slug()` / `is_platform_domain()` 现在都转调
+`backend/app/identity_service/`（**全项目唯一实现**），后者读同一份版本化规则文件
+`config/source_identity.rules.v1.json`。平台域名列表、通用法律后缀、语言 / 名称别名、
+机构 alias 全部来自文件，本文件**不再硬编码任何平台域名**。
+
+为什么要用 `importlib` 按文件路径加载：`se_v06` 是研究侧独立包（不依赖 backend 应用
+包，也不安装 SQLAlchemy），但"规则引擎"必须只有一份实现。`identity_service/rules.py`
+与 `identity_service/resolver.py` 只依赖标准库，于是这里按路径加载它们（不改
+`sys.path`、不 import `app`），既保证单一实现，又保持研究侧可独立运行。
 """
 from __future__ import annotations
 
 import base64
 import hashlib
+import importlib.util
 import re
+import sys
+import types
 import unicodedata
 from dataclasses import dataclass, field, asdict
+from pathlib import Path
 from typing import Iterable
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 # ---------------------------------------------------------------------------
-# 1. 域名与 URL 规范化
+# 0. 加载唯一规则引擎（backend/app/identity_service/{rules,resolver}.py）
 # ---------------------------------------------------------------------------
 
-# 常见多段公共后缀（不引入 PSL 依赖，覆盖本实验样本集所需）
-MULTI_SUFFIXES = {
-    "gov.cn", "edu.cn", "ac.cn", "org.cn", "net.cn", "com.cn", "mil.cn",
-    "co.uk", "org.uk", "ac.uk", "gov.uk", "nhs.uk", "me.uk", "net.uk",
-    "com.au", "net.au", "org.au", "edu.au", "gov.au",
-    "co.jp", "or.jp", "ac.jp", "go.jp", "ne.jp", "lg.jp",
-    "co.kr", "or.kr", "ac.kr", "go.kr",
-    "com.hk", "org.hk", "gov.hk", "edu.hk",
-    "com.tw", "org.tw", "gov.tw", "edu.tw",
-    "com.sg", "gov.sg", "edu.sg",
-    "co.in", "gov.in", "ac.in",
-    "com.br", "gov.br", "org.br",
-    "com.mx", "gob.mx",
-    "co.za", "gov.za",
-    "gv.at", "ac.at", "or.at",
-    "admin.ch", "gouv.fr", "asso.fr",
-    "com.tr", "gov.tr",
-    "com.ru", "gov.ru",
-    "go.th", "or.th",
-    "gov.sa", "com.sa",
-    "gov.ae",
-    "gc.ca", "on.ca", "qc.ca",
-    "govt.nz", "co.nz", "org.nz",
-    "gov.ie",
-    "europa.eu", "ec.europa.eu",
-}
+_PKG_NAME = "iw_identity_service"
 
-TRACKING_PARAMS = {
-    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
-    "fbclid", "gclid", "yclid", "msclkid", "mc_cid", "mc_eid", "_ga", "_gl",
-    "spm", "ref", "ref_src", "referrer", "from", "share_token", "wt.mc_id",
-}
 
-DEFAULT_PORTS = {"http": "80", "https": "443"}
-INDEX_FILES = {"index.html", "index.htm", "index.php", "default.aspx", "default.html",
-               "default.asp", "index.jsp"}
+def _engine() -> tuple[types.ModuleType, types.ModuleType]:
+    """按文件路径加载 `identity_service.rules` / `.resolver`（同一实现，无副本）。"""
+    mod = sys.modules.get(_PKG_NAME + ".resolver")
+    if mod is not None:
+        return sys.modules[_PKG_NAME + ".rules"], mod
+    pkg_dir = Path(__file__).resolve().parents[5] / "backend" / "app" / "identity_service"
+    if not (pkg_dir / "resolver.py").exists():
+        raise RuntimeError(
+            "找不到来源身份解析服务的唯一实现：%s（se_v06.registry 不再自带一份）" % pkg_dir)
+    pkg = types.ModuleType(_PKG_NAME)
+    pkg.__path__ = [str(pkg_dir)]          # 让 resolver.py 里的 `from . import rules` 生效
+    sys.modules[_PKG_NAME] = pkg
+    for name in ("rules", "resolver"):
+        full = "%s.%s" % (_PKG_NAME, name)
+        spec = importlib.util.spec_from_file_location(full, str(pkg_dir / ("%s.py" % name)))
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[full] = module
+        setattr(pkg, name, module)
+        spec.loader.exec_module(module)
+    return sys.modules[_PKG_NAME + ".rules"], sys.modules[_PKG_NAME + ".resolver"]
+
+
+RULES, RESOLVER = _engine()
+
+# ---------------------------------------------------------------------------
+# 1. 域名与 URL 规范化（唯一实现：identity_service.rules）
+# ---------------------------------------------------------------------------
+
+MULTI_SUFFIXES = RULES.MULTI_SUFFIXES
+TRACKING_PARAMS = RULES.TRACKING_PARAMS
+DEFAULT_PORTS = RULES.DEFAULT_PORTS
+INDEX_FILES = RULES.INDEX_FILES
 
 
 def registrable_domain(host: str) -> str:
     """尽力而为的 eTLD+1。用于镜像发现与层级比较。"""
-    host = (host or "").strip().strip(".").lower()
-    if not host:
-        return ""
-    if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host):
-        return host
-    parts = host.split(".")
-    if len(parts) <= 2:
-        return host
-    two = ".".join(parts[-2:])
-    three = ".".join(parts[-3:])
-    if two in MULTI_SUFFIXES:
-        return three
-    return two
+    return RULES.registrable_domain(host)
 
 
 def host_of(url: str) -> str:
-    try:
-        return (urlsplit(url).hostname or "").lower()
-    except ValueError:
-        return ""
+    return RULES.host_of(url)
 
 
 def normalize_url(url: str, keep_query: bool = True) -> str:
@@ -99,119 +97,41 @@ def normalize_url(url: str, keep_query: bool = True) -> str:
       * 去 index.html / default.aspx 之类默认文档
       * 路径百分号编码规范化，合并重复斜杠，统一尾斜杠（无扩展名时去掉）
     """
-    if not url or not url.strip():
-        return ""
-    url = url.strip()
-    if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://", url):
-        url = "https://" + url
-    parts = urlsplit(url)
-    scheme = parts.scheme.lower()
-    host = (parts.hostname or "").lower().rstrip(".")
-    if not host:
-        return ""
-    try:
-        host = host.encode("idna").decode("ascii") if any(ord(c) > 127 for c in host) else host
-    except UnicodeError:
-        pass
-    port = parts.port
-    netloc = host if not port or str(port) == DEFAULT_PORTS.get(scheme) else "%s:%d" % (host, port)
-
-    path = parts.path or "/"
-    path = re.sub(r"/{2,}", "/", path)
-    segments = [s for s in path.split("/") if s]
-    if segments and segments[-1].lower() in INDEX_FILES:
-        segments = segments[:-1]
-        path = "/" + "/".join(segments) + "/" if segments else "/"
-    else:
-        path = "/" + "/".join(segments)
-        if not segments:
-            path = "/"
-        elif "." not in segments[-1] and not path.endswith("/"):
-            path = path + "/"
-
-    query = ""
-    if keep_query and parts.query:
-        pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
-                 if k.lower() not in TRACKING_PARAMS]
-        pairs.sort()
-        query = urlencode(pairs, doseq=True)
-
-    return urlunsplit((scheme, netloc, path, query, ""))
+    return RULES.normalize_url(url, keep_query=keep_query)
 
 
 def url_key(url: str) -> str:
     """用于去重比较的最终键（含 scheme 归一：http/https 视为同一资源）。"""
-    n = normalize_url(url)
-    if not n:
-        return ""
-    parts = urlsplit(n)
-    return urlunsplit(("", parts.netloc, parts.path, parts.query, ""))
+    return RULES.url_key(url)
 
 
 # ---------------------------------------------------------------------------
 # 2. 稳定 ID 生成
 # ---------------------------------------------------------------------------
 
-ID_PREFIX = {
-    "organization": "org",
-    "publisher": "pub",
-    "source": "src",
-    "channel": "chn",
-    "group": "grp",
-    "material": "mat",
-}
+ID_PREFIX = RULES.ID_PREFIX
 
 
 def _digest(text: str, n_bytes: int = 10) -> str:
-    return base64.b32encode(hashlib.sha256(text.encode("utf-8")).digest()[:n_bytes]).decode("ascii").lower()
+    return RULES.digest(text, n_bytes)
 
 
 def make_id(kind: str, *parts: str) -> str:
     """
     规则：<prefix>_<base32(sha256(规范化连接串))[:16]>
       * kind 决定前缀；
-      * parts 必须是稳定且可复算的自然键（例：source 用 normalize_url(endpoint)，
-        organization 用 registrable_domain + 官方名小写，channel 用 source_id + 栏目 slug）。
-    调用方负责传入规范化后的键。
+      * parts 必须是稳定且可复算的自然键。
     """
-    if kind not in ID_PREFIX:
-        raise ValueError("unknown id kind: %s" % kind)
-    key = "|".join(p.strip().lower() for p in parts if p is not None)
-    if not key:
-        raise ValueError("empty id key for %s" % kind)
-    return "%s_%s" % (ID_PREFIX[kind], _digest(key, 10)[:16])
+    return RULES.make_id(kind, *parts)
 
 
 # ---------------------------------------------------------------------------
-# 2b. 平台域名与机构键（v0.6.1 审计 P0-1 修复）
+# 2b. 平台域名与机构键（v0.6.1 P0-1 → v0.6.2 ID-02：改由规则文件提供）
 # ---------------------------------------------------------------------------
-#: 平台型域名：域名是**多租户主机**，同一域名下住着互不相干的机构，
-#: 因此「同 registrable domain」绝不等于「同机构」。唯一真源是本常量——
-#: `research/v0.6.1/fusion/fuse.py` 直接引用它，不再各自维护一份。
-#:
-#: 判定口径（见 is_platform_domain）：只认 **registrable domain 精确命中**
-#: （先去掉 `www.` / `m.` 前缀，因为本文件的 MULTI_SUFFIXES 会把 `www.gov.uk`
-#: 算成三段）。绝不做「后缀包含」匹配——`customs.gov.cn`、`ons.gov.uk`
-#: 这类子域是**单一机构的门户**，把它们当平台会把一家机构拆成多家（方向二失真）。
-PLATFORM_DOMAINS = frozenset({
-    # 代码/内容托管
-    "github.com", "github.io", "githubusercontent.com", "gitlab.com", "bitbucket.org",
-    "readthedocs.io", "pages.dev", "netlify.app", "vercel.app", "sourceforge.net",
-    # 内容发布平台
-    "medium.com", "substack.com", "wordpress.com", "blogspot.com", "notion.site",
-    "tumblr.com", "wixsite.com", "webflow.io",
-    # 学术仓储/预印本（多主体共用同一主机）。注意：`openalex.org` 这类"机构自建的
-    # 索引站"**不进来**——它只承载自家机构（OpenAlex=OurResearch），当平台会把一家
-    # 机构拆成两家（方向二失真），这是本项目明确要避免的另一半错误。
-    "zenodo.org", "figshare.com", "osf.io", "arxiv.org", "huggingface.co",
-    "openreview.net",
-    # 社交/视频
-    "youtube.com", "x.com", "twitter.com", "linkedin.com",
-    # 多机构共用的政府/国际组织门户（同一主机承载若干互不隶属的机构）
-    "ec.europa.eu", "europa.eu", "gov.uk", "gov.cn", "gov.br", "go.jp", "gov.au",
-    "gc.ca", "gov.in", "gov.sg", "gov.hk", "nasa.gov", "who.int", "worldbank.org",
-    "un.org", "wikipedia.org",
-})
+#: 平台型（多租户）主机列表本身在 `config/source_identity.rules.v1.json` 的
+#: `platform_domains` 里——**唯一真源**。这里只暴露只读视图，供既有调用方
+#: （`research/v0.6.1/fusion/fuse.py` 等）继续使用，且**不得**在本文件另写一份。
+PLATFORM_DOMAINS = RULES.platform_domains()
 
 
 def _host_key(host: str) -> str:
@@ -224,79 +144,43 @@ def _host_key(host: str) -> str:
 
 
 def is_platform_domain(domain_or_host: str) -> bool:
-    """该域名是否属于平台型（多租户）主机。传入 host 或 registrable domain 都可。
-
-    只做精确命中：`github.com`、`raw.githubusercontent.com`（registrable=github.com）
-    命中；`customs.gov.cn` 不命中。
-    """
-    key = _host_key(domain_or_host)
-    if not key:
-        return False
-    return key in PLATFORM_DOMAINS or registrable_domain(key) in PLATFORM_DOMAINS
+    """该域名是否属于平台型（多租户）主机（口径来自规则文件，只做精确命中）。"""
+    return RULES.load().is_platform_domain(domain_or_host)
 
 
-#: 机构名里的通用法律形式后缀（不承载区分度，进机构键前一律丢掉）。
-LEGAL_FORM_SUFFIXES = frozenset({
-    "inc", "incorporated", "ltd", "limited", "gmbh", "co", "corp", "corporation",
-    "llc", "plc", "ag", "sa", "sas", "bv", "nv", "pty", "oy", "ab", "as", "srl",
-    "spa", "kk", "kg", "se", "sl", "sro",
-})
+#: 机构名里的通用法律形式后缀（不承载区分度，进机构键前一律丢掉）——同样来自规则文件。
+LEGAL_FORM_SUFFIXES = RULES.load().legal_form_suffixes
 
 
 def organization_slug(legal_name: str) -> str:
-    """机构名 → 机构键 slug（v0.6.1 审计 P0-1）。
+    """机构名 → 机构键 slug（v0.6.1 审计 P0-1；v0.6.2 起规则来自规则文件）。
 
-    归一化规则（写死在这里，数据修正脚本 `research/v0.6.1/fixes/fix_org_identity.py`
-    复用同一函数，不许另写一份）：
-      1. NFKC + 小写；非 [0-9a-z一-龥] 一律折成 `-`（即"去标点、折叠空白"）；
-      2. 按 `-` 切词，丢掉结尾的通用法律形式（inc/ltd/gmbh/co/corp/llc/plc/ag/sa/…）；
-      3. 拼接（不留分隔符）作为键。
-    复用本文件的 `slugify()`（同一套 NFKC/小写/去标点规则），只是把它的连字符去掉：
-    slugify 是**通道** slug（连字符可读、60 字符截断），机构键要的是紧凑串。
-    返回值**不含 `.`**，所以不会和"域名键"撞号（见 organization_id_for 注释）。
+    归一化：NFKC + 小写；非 [0-9a-z一-龥] 折成 `-`；丢结尾通用法律形式；拼接。
+    返回值**不含 `.`**，所以不会和"域名键"撞号。
     """
-    raw = (legal_name or "").strip()
-    if not raw:
-        return ""
-    tokens = [t for t in slugify(raw).split("-") if t]
-    while tokens and tokens[-1] in LEGAL_FORM_SUFFIXES:
-        tokens.pop()
-    return "".join(tokens)
+    return RULES.organization_slug(legal_name, RULES.load().legal_form_suffixes)
 
 
 def organization_id_for(legal_name: str, homepage: str = "") -> str:
-    """机构 ID = 机构身份键的摘要。**平台域名不得作为机构键。**
+    """机构 ID = 机构身份键的摘要（**唯一实现**在 `identity_service.resolver`）。
 
-    v0.6 原实现是 `make_id("organization", dom or name)`：只要给了 homepage，
-    机构键就是 registrable domain。实测后果（审计 §3.3）：
-      * 方向一（把不同机构并成一家）：21 个 org 以平台域为键，
-        `github.com` 一个 org 装了 9 个 publisher（Alibaba/Baidu/DeepSeek/GitHub/
-        MCP/PyTorch-Meta/MITRE/Ecma/Hugging Face）；`www.gov.uk` 把 CMA/MHRA/GDS
-        并成一家；`ec.europa.eu` 把 EC/Eurostat/DG COMP 并成一家；
-      * 方向二（把同一机构拆开）：有 homepage/无 homepage 的二选一回退，
-        同一 publisher 落到多个 org（Publications Office 3 个、CNCF 2 个…）。
-
-    v0.6.1 规则（两方向都收口到"同一个自然键"）：
-      1. registrable domain 存在 **且** 不是平台域 → 用域名作键（机构自有的主机，
-         `customs.gov.cn`、`ons.gov.uk` 这类单机构门户照旧按域名归并，不会被拆开）；
-      2. 否则（没有 homepage，或域名是平台域）→ 用 `organization_slug(legal_name)`
-         作键。**这是唯一键**：同一 publisher 无论有没有 homepage、homepage 是不是
-         平台域，只要名字归一化后相同，就落到同一个 org（方向二因此收敛）。
-    键字符串永远不会既有 `.`（域名键）又是纯 slug（slug 里没有 `.`），两类键不会撞号。
+    v0.6.2 起研究侧与生产侧调用的是同一个函数体，因此同一输入必得同键（审计 ID-02）：
+      * 域名命中注册表里**唯一**机构声明的域名 → 该机构（含 extra_domains）；
+      * 否则名称/别名命中注册表 → 该机构；
+      * 平台域或无域名 → `organization_slug(名称)` 键（平台域名**不得**作为机构键）；
+      * 其余新域名 → 域名键，并标 `needs_review`。
+    完整理由与状态见 `resolver.resolve_organization()` 的 docstring。
     """
-    dom = registrable_domain(host_of(homepage)) if homepage else ""
-    if dom and not is_platform_domain(dom):
-        return make_id("organization", dom)
-    slug = organization_slug(legal_name)
-    if slug:
-        return make_id("organization", slug)
-    # 兜底：既无可用域名又无名（脏数据）——保持与 v0.6 完全一致的行为，绝不静默造 NULL
-    return make_id("organization", dom or re.sub(r"\s+", "", legal_name or ""))
+    return RESOLVER.resolve_organization(legal_name, homepage).organization_id
+
+
+def organization_resolution(legal_name: str, homepage: str = "", **kwargs):
+    """带规则名 / 状态 / 证据的完整解析结果（研究侧复核脚本用）。"""
+    return RESOLVER.resolve_organization(legal_name, homepage, **kwargs)
 
 
 def publisher_id_for(name: str, homepage: str = "") -> str:
-    dom = registrable_domain(host_of(homepage)) if homepage else ""
-    return make_id("publisher", dom or name, name)
+    return RESOLVER.resolve_publisher(name, homepage).publisher_key
 
 
 def source_id_for(endpoint: str) -> str:

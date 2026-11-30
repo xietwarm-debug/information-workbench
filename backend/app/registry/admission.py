@@ -10,7 +10,7 @@ admission.py —— v0.6.2 唯一**生产准入服务**（修复 AUD-ADM-01 / AU
 本模块提供两组能力，**所有启用路径都必须经过它们**：
 
 1) 证据准入 `admit()` / `enable_source()`
-   六项检查（缺一项即拒绝，返回结构化 `checks`）：
+   十三项检查（缺一项即拒绝，返回结构化 `checks`；`body_available` 为按需启用的第 14 项）：
      ① 最近真实 probe：存在 + 新鲜度（默认 7 天）+ `sample_parsed`
      ② 质量分/档（默认 ≥ 50 且 tier ≠ E）
      ③ 身份：`publisher_role=primary`，且不是"索引库伪装成一手来源"
@@ -96,7 +96,7 @@ class Check:
 
 @dataclass
 class AdmissionDecision:
-    """准入结论：`ok=False` 时 `code` 是**第一个**失败原因，`checks` 给出全部六项。"""
+    """准入结论：`ok=False` 时 `code` 是**第一个**失败原因，`checks` 给出全部十三项。"""
     source_id: str
     ok: bool
     code: str
@@ -193,7 +193,7 @@ def admit(session, source_id: str, *, actor: str, reason: str,
     对单个来源做完整证据准入，**只判定不改库**（改库见 `apply_admission` / `enable_source`）。
 
     `target_enabled=True` 表示调用方想把它变成"可被调度器认领"的源：
-    此时要求 status ∈ {verified, active, degraded}，且六项证据齐备。
+    此时要求 status ∈ {verified, active, degraded}，且十三项证据齐备。
     `target_enabled=False` 只做诊断（用于 `/admission` 预检、导入/迁移的自检）。
     """
     now_n = _naive(now) or _naive(utcnow())

@@ -194,7 +194,7 @@ Lead 复现同向：`lead_105828.R3_js_global_disable.render_calls=["http://127.
 | R2 错误体存储字节 | `stored_bytes=32768`（`configured_max=1024`） | `stored_bytes=1024`（`stream_consumed=4096`） | 上限生效 |
 | R3 渲染调用次数 | `render_calls=["http://127.0.0.1/private"]`（1 次） | `render_calls=[]`（0 次） | 全局 false 在 collect 路径生效 |
 | R4 状态迁移放行次数 | 3 次 transition 的 `blocked` 全为 `false`（即 **3 次全放行**） | 3 次全 `blocked=true`，`status_code` = 422 / 409 / 409（放行 **0 次**） | 见下方说明 |
-| R4 `in_due_candidates` | `true` | `false`（仍是 false 的说明见下） | 源停在 `verified` 且 `enabled=false`，`admit()` 每次都拒，所以永远不会被放进到期候选 |
+| R4 `in_due_candidates` | `true`（零证据源当轮就进了到期候选） | `false`（重复复核仍为 false） | 源停在 `verified` 且 `enabled=false`，`admit()` 每次都拒，因此它永远不会再进入到期候选 |
 | R5 暂停后是否执行适配器 | `executed_adapter=true`、`counts_as_new_request=true` | `false` / `false` | 与 03 文档的暂停闸门对应 |
 
 R4 的口径必须说清：`lead_121510.R4_admission_bypass.transitions[*].changed` 三次都是 `null`、`blocked` 都是 `true`，即"零次改动被接受"；before 的 `changed` 分别是 `["enabled","status"]`、`["status"]`、`["status"]`。因此"3 次→0 次"指的是**被接受的迁移次数**；`research/v0.6.2/records/v062_final_metrics.json` 里 `R4_blocked_before=3` 与 `R4_blocked_after=3` 两个字段语义相反却数值相同，引用时应回到两份 `lead_probe` 原文件，不要引用该汇总字段。
@@ -205,7 +205,7 @@ R4 的口径必须说清：`lead_121510.R4_admission_bypass.transitions[*].chang
 
 ## 6. 本文与台账不一致之处（如实记录）
 
-1. **状态口径**：台账 22 条里 `AUD-ADM-01`、`AUD-SCH-01`、`AUD-SCH-02` 的 `resolution_status` 都是 `IN_PROGRESS`，`reproduction_status` 为 `OPEN`；而修复方片段（`research/v0.6.2/register/*.json`）分别写 `FIXED_PENDING_VERIFY` / `FIXED_PARTIAL_PENDING_MERGE` / `FIXED_PENDING_VERIFY`。`v062_final_metrics.json` 的 `merge_report.status_raw` 保留了这三个原始值，说明台账是"合并后降级"的结果。本文只按台账口径称"待验证"。
+1. **状态口径**：台账 22 条里 `AUD-ADM-01`、`AUD-SCH-01`、`AUD-SCH-02` 的 `resolution_status` 都是 `IN_PROGRESS`，`reproduction_status` 中 `AUD-ADM-01` 与 `AUD-SCH-02` 为 `OPEN`、`AUD-SCH-01` 为 `REPRODUCED_THEN_FIXED`；而修复方片段（`research/v0.6.2/register/*.json`）分别写 `FIXED_PENDING_VERIFY` / `FIXED_PARTIAL_PENDING_MERGE` / `FIXED_PENDING_VERIFY`。`v062_final_metrics.json` 的 `merge_report.status_raw` 保留了这三个原始值，说明台账是"合并后降级"的结果。本文按台账口径一律称"待验证"。
 2. **检查项个数**：`admission.py:13` 的模块注释说"六项检查"，`research/v0.6.2/register/AUD-ADM-01.json` 的 `fix_summary` 说"八项结构化检查"，而 `checks` 数组与 `adm_after` 实测都是 **13 条**（外加 `require_text=True` 时才出现的第 14 条 `body_available`）。本文按代码与实测写 13 项。
 3. **建库默认值**：台账称"迁移/建库默认值 `server_default=0`"，`backend/app/registry/models.py:158` 确实是 `server_default="0"`，但我在迁移后的验收库 `data/runtime/v062_acceptance.db`（`alembic_version = 0015_v062_data_migration_log`）里读到的 `registry_sources` DDL 仍是 `enabled BOOLEAN DEFAULT '1' NOT NULL`（该库 `enabled` 分布：0→380 行、1→10 行）。原因是列默认值走 ORM `create_all` 才生效、既有库迁移不改列默认；`tests/test_v062_admission.py:317` 的 `test_schema_default_enabled_is_zero` 用的是 `conftest.create_all()`，所以**不能**用该断言推断验收库里裸 INSERT 也默认 0。
 4. **SEC-03 的"FIXED"边界**：台账 `resolution_status=FIXED`，但同一条 `remaining_risks` 第 1 条就写明未做真实浏览器端到端验收。本文只承认"判定层已验证 + 默认关闭"。

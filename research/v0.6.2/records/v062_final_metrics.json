@@ -69,11 +69,12 @@
     "R2_stored_after": 1024,
     "R3_render_before": 1,
     "R3_render_after": 0,
-    "R4_blocked_before": 3,
-    "R4_blocked_after": 3,
     "R4_due_before": true,
     "R4_due_after": false,
     "R5_exec_before": true,
-    "R5_exec_after": false
+    "R5_exec_after": false,
+    "R4_transitions_accepted_before": 3,
+    "R4_transitions_blocked_after": 3,
+    "R4_note": "before 三次 PATCH 全部 200 且 in_due=true；after 全部 409/422、in_due=false"
   }
 }

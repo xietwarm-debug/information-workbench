@@ -1,0 +1,186 @@
+{
+  "col01_feed_content_loss": {
+    "input_body_chars": 887,
+    "output_summary_chars": 0,
+    "output_content_html_chars": 0,
+    "reported_text_chars": 861,
+    "raw": {
+      "feed_title": "Repro",
+      "entry_id": null,
+      "link": "https://example.com/full-feed",
+      "summary_len": 21,
+      "content_len": 861
+    }
+  },
+  "col02_duplicate_budget_drain": {
+    "seed": {
+      "items": 3,
+      "new_articles": 3,
+      "duplicates": 0,
+      "filtered": 0,
+      "linked": 3,
+      "skipped": 0,
+      "errors": 0,
+      "legacy_ep_id": "rgegxkcpjujinute",
+      "source_id": "repro_collection",
+      "run_id": "repro-seed",
+      "material_keys": 3
+    },
+    "cycles": [
+      {
+        "cycle": 0,
+        "fetched": [
+          "https://example.com/repro-0"
+        ],
+        "stats": {
+          "items": 3,
+          "new_articles": 0,
+          "duplicates": 3,
+          "filtered": 0,
+          "linked": 1,
+          "skipped": 0,
+          "errors": 0,
+          "legacy_ep_id": "rgegxkcpjujinute",
+          "source_id": "repro_collection",
+          "run_id": "repro-cycle-0",
+          "material_keys": 3
+        },
+        "stored": [
+          {
+            "url": "https://example.com/repro-0",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-1",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-2",
+            "body_chars": 0,
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "cycle": 1,
+        "fetched": [
+          "https://example.com/repro-0"
+        ],
+        "stats": {
+          "items": 3,
+          "new_articles": 0,
+          "duplicates": 3,
+          "filtered": 0,
+          "linked": 0,
+          "skipped": 0,
+          "errors": 0,
+          "legacy_ep_id": "rgegxkcpjujinute",
+          "source_id": "repro_collection",
+          "run_id": "repro-cycle-1",
+          "material_keys": 3
+        },
+        "stored": [
+          {
+            "url": "https://example.com/repro-0",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-1",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-2",
+            "body_chars": 0,
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "cycle": 2,
+        "fetched": [
+          "https://example.com/repro-0"
+        ],
+        "stats": {
+          "items": 3,
+          "new_articles": 0,
+          "duplicates": 3,
+          "filtered": 0,
+          "linked": 0,
+          "skipped": 0,
+          "errors": 0,
+          "legacy_ep_id": "rgegxkcpjujinute",
+          "source_id": "repro_collection",
+          "run_id": "repro-cycle-2",
+          "material_keys": 3
+        },
+        "stored": [
+          {
+            "url": "https://example.com/repro-0",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-1",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-2",
+            "body_chars": 0,
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "cycle": 3,
+        "fetched": [
+          "https://example.com/repro-0"
+        ],
+        "stats": {
+          "items": 3,
+          "new_articles": 0,
+          "duplicates": 3,
+          "filtered": 0,
+          "linked": 0,
+          "skipped": 0,
+          "errors": 0,
+          "legacy_ep_id": "rgegxkcpjujinute",
+          "source_id": "repro_collection",
+          "run_id": "repro-cycle-3",
+          "material_keys": 3
+        },
+        "stored": [
+          {
+            "url": "https://example.com/repro-0",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-1",
+            "body_chars": 0,
+            "status": "failed"
+          },
+          {
+            "url": "https://example.com/repro-2",
+            "body_chars": 0,
+            "status": "failed"
+          }
+        ]
+      }
+    ],
+    "filled_after_4_rounds": 0,
+    "fifth_round_detail_calls": null
+  },
+  "col03_summary_short_circuit": {
+    "status": "partial",
+    "body_chars": 18,
+    "detail_calls": [],
+    "budget_remaining": 1,
+    "note": "仅有摘要/描述，正文缺失",
+    "tail_sentence_present": false
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T05:31:48Z",
+  "generated_at": "2026-11-30T05:35:05Z",
   "step": "import_registry",
   "step_version": "1",
   "mode": "init",
@@ -461,8 +461,8 @@
   "ignored_differences": {},
   "reconciled": {},
   "enabled_after": 0,
-  "batch_id": "imp_2irdvm775c5dnq6s",
+  "batch_id": "imp_o6rohyql5xexdsog",
   "batch_row_id": 1,
   "ledger_id": null,
-  "elapsed_s": 1.78
+  "elapsed_s": 1.61
 }

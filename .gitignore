@@ -23,3 +23,6 @@ dist/
 /events/
 backend/events/
 *.zip
+
+# v0.6.2：迁移脚本生成的审计产物（金标重键明细），随 release 快照一起归档但不入主库
+data/migrations/

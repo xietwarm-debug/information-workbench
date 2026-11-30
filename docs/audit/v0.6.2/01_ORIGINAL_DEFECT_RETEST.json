@@ -1,0 +1,270 @@
+{
+  "baseline_sha": "e7a4ead205daf439e319abe4fb0b69216fd6cd18",
+  "audit_sha": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "date": "2026-11-30",
+  "counts": {
+    "PARTIAL": 9,
+    "VERIFIED": 13
+  },
+  "defects": [
+    {
+      "id": "CLAIM-01",
+      "severity": "P2",
+      "title": "发布摘要混用历史探测及当前状态快照",
+      "status": "PARTIAL",
+      "original_trigger": "以摘要203 verified和355测试为当前最终验收指标",
+      "independent_result": "27项数值与备份哈希一致；两提交仅manifest变化，不能以SHA差异否定。新环境完整测试549通过、3失败、6错误，不能接受原557通过作为本轮结果。",
+      "evidence": [
+        "evidence/manifest_independent.json",
+        "evidence/release-snapshot.json",
+        "evidence/backend-tests.log"
+      ]
+    },
+    {
+      "id": "R2-01",
+      "severity": "P1",
+      "title": "第二轮结构化采集端点仍包含发布网页及API文档页",
+      "status": "PARTIAL",
+      "original_trigger": "按第二轮collection_methods直接将collection_endpoints配置为ATOM/REST_API适配器",
+      "independent_result": "19个GitHub记录均已登记Atom；独立实取TensorRT Atom10条、实例化OCDS模板后2条及next游标。未逐一实取19个端点，也未验证SDMX及连续分页，不宣称候选池全部可用。",
+      "evidence": [
+        "evidence/round2-independent.json"
+      ]
+    },
+    {
+      "id": "R2-02",
+      "severity": "P2",
+      "title": "第二轮52条发现方式枚举与自身交接契约不一致",
+      "status": "VERIFIED",
+      "original_trigger": "按第二轮09_IMPLEMENTATION_HANDOFF.md定义的discovery_method枚举严格导入或分组统计",
+      "independent_result": "全套后端中round2测试通过；107行均严格52字段，发现方式映射保留原始值；原非法枚举不再作为规范值导入。",
+      "evidence": [
+        "evidence/backend-tests.log",
+        "evidence/round2-independent.json"
+      ]
+    },
+    {
+      "id": "AUD-COL-01",
+      "severity": "P1",
+      "title": "RSS/Atom正文被适配器主动丢弃",
+      "status": "VERIFIED",
+      "original_trigger": "上游RSS有description或content:encoded",
+      "independent_result": "自造RSS content:encoded正文被保留；真实生产_prepare_body得到FULLTEXT且详情0次，短摘要正反例同时覆盖。",
+      "evidence": [
+        "evidence/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "AUD-COL-02",
+      "severity": "P1",
+      "title": "重复旧条目耗尽详情预算且成功正文不回填",
+      "status": "VERIFIED",
+      "original_trigger": "固定顺序列表已有空正文，详情预算少于条目数",
+      "independent_result": "原3条空正文、每轮预算1反例重跑，请求序列1,1,1,0,0；完整材料不重复抓取。正文更新的证据同步另列RA-05，不能因本项通过推断全链证据正确。",
+      "evidence": [
+        "evidence/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "AUD-COL-03",
+      "severity": "P1",
+      "title": "任意非空摘要阻止可用原文抓取",
+      "status": "VERIFIED",
+      "original_trigger": "条目仅有短摘要且详情可用",
+      "independent_result": "18字符摘要仍发1次详情请求并获得1753字符正文；RSS自带正文保持0详情请求。UI误分级另列RA-10。",
+      "evidence": [
+        "evidence/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "DEP-01",
+      "severity": "P1",
+      "title": "标准安装不重现v0.6.1注册中心与修复数据",
+      "status": "PARTIAL",
+      "original_trigger": "全新数据库按setup中的标准import_sources初始化",
+      "independent_result": "空库可导入390来源且0启用，但标准后续迁移缺少Git未包含的identity_rekey.json；旧库同样失败。重复及回滚测试失败，标准部署不可复现。",
+      "evidence": [
+        "evidence/deploy_commands.json",
+        "evidence/deploy_empty_2.log",
+        "evidence/deploy_upgrade_2.log",
+        "evidence/backend-tests.log"
+      ]
+    },
+    {
+      "id": "DEP-02",
+      "severity": "P2",
+      "title": "PDF测试要求依赖不存在，安装真实能力后反而失败",
+      "status": "VERIFIED",
+      "original_trigger": "审计环境安装pypdf 7.2.0后运行后端全量测试",
+      "independent_result": "本环境安装真实pypdf；完整测试中的无库/有库桩/真实库PDF矩阵通过。新失败是readability环境假设，另列RA-11。",
+      "evidence": [
+        "evidence/backend-tests.log",
+        "evidence/pip-freeze.txt"
+      ]
+    },
+    {
+      "id": "ID-01",
+      "severity": "P1",
+      "title": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+      "status": "PARTIAL",
+      "original_trigger": "比较 merged_registry.json 与 runtime-copy.db 的同 source_id organization_id",
+      "independent_result": "运行快照的身份关系已变更，但干净导入到最终身份快照仍依赖缺失迁移数据。旧融合文件与当前库70处差异本身不再机械定罪，阻断点是重建路径失败。",
+      "evidence": [
+        "evidence/identity_signal_results.json",
+        "evidence/deploy_empty_2.log",
+        "evidence/release-snapshot.json"
+      ]
+    },
+    {
+      "id": "ID-02",
+      "severity": "P2",
+      "title": "生产与研究 organization_id_for 语义漂移",
+      "status": "VERIFIED",
+      "original_trigger": "对不同GitHub/gov.uk/Zenodo/arXiv机构调用两端函数",
+      "independent_result": "生产/研究成对身份解析一致：同机构栏目/语言合并，平台租户/部门分开；两端相同的待复核语义问题不再误报为两端漂移。",
+      "evidence": [
+        "evidence/identity_signal_results.json",
+        "evidence/research-tests.log"
+      ]
+    },
+    {
+      "id": "ID-03",
+      "severity": "P1",
+      "title": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+      "status": "PARTIAL",
+      "original_trigger": "同一organization两条不同pub_id文章，或不同原始机构共用索引publisher",
+      "independent_result": "已真实调用统一resolver和pub_key，旧文档称仍直接按pub_id不准确。但detector通过legacy_pub_id一对多JOIN错归来源，事件独立计数2而熵0；6个身份未知legacy源仍被计6个独立来源。",
+      "evidence": [
+        "evidence/identity_collection_advanced.json",
+        "evidence/identity_signal_results.json"
+      ]
+    },
+    {
+      "id": "SIG-01",
+      "severity": "P1",
+      "title": "LIVE默认窗口随数据库最新发布日期回退到历史",
+      "status": "VERIFIED",
+      "original_trigger": "stale_default_clock：六篇2025-01-01材料，NEW，双pub，不传as_of",
+      "independent_result": "原历史2025材料在默认真实时钟下不产候选；近期正例产1，BACKFILL/未知日期/搜索/营销负例不产。显式as_of是受控测试时钟，不冒充生产实时时间。",
+      "evidence": [
+        "evidence/identity_signal_results.json",
+        "evidence/backend-tests.log"
+      ]
+    },
+    {
+      "id": "SIG-02",
+      "severity": "P1",
+      "title": "否定句被正则误判为强证伪",
+      "status": "VERIFIED",
+      "original_trigger": "输入 Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.",
+      "independent_result": "not abandoned降级UNVERIFIED，直接独立实验abandoned正例仍为FALSIFIES；保留逐字引文定位。",
+      "evidence": [
+        "evidence/identity_signal_results.json"
+      ]
+    },
+    {
+      "id": "SIG-03",
+      "severity": "P1",
+      "title": "机会卡财务预测清洗器允许明显未核实数值",
+      "status": "PARTIAL",
+      "original_trigger": "输入 Success probability is 99%. 或 Annual revenue will reach $500 million.",
+      "independent_result": "99%、500万元、50% guaranteed原反例整句拒绝；添加According to our invented report或Source: hallucination即保留无依据预测。确定性清洗不足以证明真实模型安全。",
+      "evidence": [
+        "evidence/identity_collection_advanced.json",
+        "evidence/identity_signal_results.json"
+      ]
+    },
+    {
+      "id": "SIG-04",
+      "severity": "P2",
+      "title": "首450字符提到同一论文即合并两个独立评议材料",
+      "status": "VERIFIED",
+      "original_trigger": "distinct_reports_citing_same_doi：两不同URL开头引用10.1234/example，但一篇复现、一篇反驳",
+      "independent_result": "独立评议引用同一DOI得到不同材料键；同论文多索引、HTML/PDF、数据集镜像正例仍合并。",
+      "evidence": [
+        "evidence/identity_signal_results.json"
+      ]
+    },
+    {
+      "id": "AUD-SEC-01",
+      "severity": "P1",
+      "title": "跨源重定向保留认证头",
+      "status": "VERIFIED",
+      "original_trigger": "认证入口返回不同源重定向",
+      "independent_result": "跨源与HTTPS降HTTP清除Authorization和自定义凭据，同源保持认证；真实HttpClient+MockTransport，未向外网发送凭据。",
+      "evidence": [
+        "evidence/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SEC-02",
+      "severity": "P1",
+      "title": "错误响应绕过响应体上限与总deadline",
+      "status": "VERIFIED",
+      "original_trigger": "HTTP >=400响应发送大体积或持续流",
+      "independent_result": "200/404/gzip错误响应在1024字节限制下均截断存储；完整后端安全测试覆盖deadline。未将有界传输解读为恶意PDF资源隔离完成。",
+      "evidence": [
+        "evidence/security_raw.json",
+        "evidence/backend-tests.log"
+      ]
+    },
+    {
+      "id": "AUD-SEC-03",
+      "severity": "P1",
+      "title": "采集路径绕过JS全局禁用且未接子请求守卫",
+      "status": "VERIFIED",
+      "original_trigger": "运行时安装Playwright且来源adapter_config.enabled=true；即使全局false",
+      "independent_result": "全局禁用同时覆盖适配器及直接render，0导航。此VERIFIED只针对禁用绕过已关闭；启用后真实浏览器安全NOT_TESTED，必须继续禁用。",
+      "evidence": [
+        "evidence/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-ADM-01",
+      "severity": "P1",
+      "title": "人工状态迁移可绕过准入证据与弱信号安全门",
+      "status": "PARTIAL",
+      "original_trigger": "可调用本机PATCH接口；candidate源无probe质量0",
+      "independent_result": "无probe普通启用被拒、合格正例被允许；同请求启用并修改role/legal后仍enabled，随后被claim_due认领和execute_source执行。不是直接改库攻击。",
+      "evidence": [
+        "evidence/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SCH-01",
+      "severity": "P1",
+      "title": "请求预算漏算重试重定向及详情",
+      "status": "PARTIAL",
+      "original_trigger": "同一次get包含跳转或重试；采集追加详情",
+      "independent_result": "原生采集redirect每次扣费正反例通过；probe预算2实际4请求；legacy转发daily=0仍发请求。不能以原生客户端通过替代所有执行路径。",
+      "evidence": [
+        "evidence/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SCH-02",
+      "severity": "P1",
+      "title": "认领后暂停不能阻止新采集请求",
+      "status": "PARTIAL",
+      "original_trigger": "来源已认领/排队后被用户停用",
+      "independent_result": "暂停前执行及原生重定向中途暂停被挡，legacy转发首请求后暂停仍继续第二跳。",
+      "evidence": [
+        "evidence/security_raw.json"
+      ]
+    },
+    {
+      "id": "UI-01",
+      "severity": "P2",
+      "title": "注册中心采集把站点域名写入研究领域，污染领域筛选",
+      "status": "VERIFIED",
+      "original_trigger": "注册中心采集含正文条目后查看领域菜单",
+      "independent_result": "当前库主域主机名污染0，菜单受控领域正常；新发现未分类1000条截断、总数语义及正文标签问题另列RA-09/10。",
+      "evidence": [
+        "evidence/release-snapshot.json",
+        "evidence/ui-api-audit.json",
+        "evidence/ui-unknown.txt"
+      ]
+    }
+  ],
+  "interpretation": "VERIFIED仅在所列边界内；PARTIAL不是验收通过。原反例重构与生产服务执行记录均保留，受控网络与真实外网明确区分。"
+}

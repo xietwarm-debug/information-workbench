@@ -1,0 +1,66 @@
+[
+  {
+    "database": "empty",
+    "command": [
+      "-m",
+      "app.internal.import_sources"
+    ],
+    "exit": 0
+  },
+  {
+    "database": "empty",
+    "command": [
+      "scripts/import_registry.py",
+      "--mode",
+      "init",
+      "--apply",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\empty.db"
+    ],
+    "exit": 0
+  },
+  {
+    "database": "empty",
+    "command": [
+      "scripts/migrate_v062.py",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext",
+      "--apply",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\empty.db"
+    ],
+    "exit": 1
+  },
+  {
+    "database": "upgrade",
+    "command": [
+      "-m",
+      "app.internal.import_sources"
+    ],
+    "exit": 0
+  },
+  {
+    "database": "upgrade",
+    "command": [
+      "scripts/import_registry.py",
+      "--mode",
+      "upgrade",
+      "--apply",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\upgrade.db"
+    ],
+    "exit": 0
+  },
+  {
+    "database": "upgrade",
+    "command": [
+      "scripts/migrate_v062.py",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext",
+      "--apply",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\upgrade.db"
+    ],
+    "exit": 1
+  }
+]

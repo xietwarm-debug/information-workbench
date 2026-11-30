@@ -1,0 +1,195 @@
+- region "Cookies on GOV.UK":
+  - heading "Cookies on GOV.UK" [level=2]
+  - paragraph: We use some essential cookies to make this website work.
+  - paragraph: We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.
+  - paragraph: We also use cookies set by other sites to help us deliver content from their services.
+  - button "Accept additional cookies"
+  - button "Reject additional cookies"
+  - link "View cookies":
+    - /url: /help/cookies
+- link "Skip to main content":
+  - /url: "#content"
+- banner:
+  - navigation "Navigation menu":
+    - link "Go to the GOV.UK homepage":
+      - /url: /
+      - img "GOV.UK"
+    - heading "Navigation menu" [level=2]
+    - button "Show navigation menu":
+      - generic: Menu
+    - button "Show search menu":
+      - generic: Search GOV.UK
+- navigation "Breadcrumb":
+  - list:
+    - link "Home":
+      - /url: /
+    - link "Transport":
+      - /url: /transport
+    - link "Driving and road transport":
+      - /url: /transport/driving-and-road-transport
+    - link "Road transport and the environment":
+      - /url: /transport/road-transport-and-the-environment
+    - link "Low carbon fuels":
+      - /url: /transport/low-carbon-fuels
+- main:
+  - generic: Open consultation
+  - heading "Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy" [level=1]
+  - term: "From:"
+  - definition:
+    - link "Department for Transport":
+      - /url: /government/organisations/department-for-transport
+  - term: "Published:"
+  - definition: 27 November 2026
+  - button "Get emails about this page"
+  - region "Summary":
+    - heading "Summary" [level=2]
+    - paragraph: Seeks views on proposals to extend eligibility of the RTFO scheme to new fuel types and end uses as well as wider low carbon fuels policy.
+    - paragraph:
+      - text: This consultation closes at
+      - strong:
+        - time: 11:59pm on 7 February 2027
+  - heading "Consultation description" [level=2]
+  - paragraph: "We are seeking views on proposals to amend the Renewable Transport Fuel Obligation (RTFO) to:"
+  - list:
+    - text: "include:"
+    - list:
+      - listitem: fuels derived from nuclear energy
+      - listitem: methane when it is a renewable fuel of non-biological origin
+      - listitem: renewable hydrogen used in fuel cell mobile generators
+    - listitem: simplify approval of development fuels blended with petrol and diesel
+  - paragraph: "We are also asking for views and evidence to inform policy development on:"
+  - list:
+    - listitem: hydroprocessed and co-processed fuels within the RTFO
+    - listitem: administrative aspects of both the RTFO and the Sustainable Aviation Fuel Mandate
+  - heading "Documents" [level=2]
+  - link:
+    - /url: https://assets.publishing.service.gov.uk/media/6b087a79091d49d03c56c15a/extending-rtfo-eligibility-to-new-development-fuels-and-seeking-evidence-on-low-carbon-fuels_policy.pdf
+  - heading "Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy" [level=3]:
+    - link "Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy":
+      - /url: https://assets.publishing.service.gov.uk/media/6b087a79091d49d03c56c15a/extending-rtfo-eligibility-to-new-development-fuels-and-seeking-evidence-on-low-carbon-fuels_policy.pdf
+  - paragraph:
+    - generic: PDF
+    - text: ", 440 KB, 34 pages"
+  - paragraph: This file may not be suitable for users of assistive technology.
+  - group "Request an accessible format":
+    - generic "Request an accessible format"
+  - heading "Ways to respond" [level=2]
+  - heading "Email to:" [level=3]
+  - paragraph:
+    - link "LowCarbonFuel.Consultation@dft.gov.uk":
+      - /url: mailto:LowCarbonFuel.Consultation@dft.gov.uk
+  - heading "Write to:" [level=3]
+  - paragraph:
+    - text: Low Carbon Fuels Consultation
+    - text: Low Carbon Fuels Division
+    - text: 1/31, Great Minster House
+    - text: 33 Horseferry Road,
+  - generic "Share this page":
+    - heading "Share this page" [level=2]
+    - paragraph: The following links open in a new tab
+    - list:
+      - link "Share on Facebook (opens in new tab)":
+        - /url: https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.gov.uk%2Fgovernment%2Fconsultations%2Fextending-rtfo-eligibility-to-new-development-fuels-and-seeking-evidence-on-low-carbon-fuels-policy
+        - text: Share on Facebook
+        - generic: (opens in new tab)
+      - link "Share on X (opens in new tab)":
+        - /url: https://x.com/share?url=https%3A%2F%2Fwww.gov.uk%2Fgovernment%2Fconsultations%2Fextending-rtfo-eligibility-to-new-development-fuels-and-seeking-evidence-on-low-carbon-fuels-policy&text=Extending%20RTFO%20eligibility%20to%20new%20development%20fuels%20and%20seeking%20evidence%20on%20low%20carbon%20fuels%20policy
+        - text: Share on X
+        - generic: (opens in new tab)
+  - heading "Sign up for emails or print this page" [level=2]
+  - button "Get emails about this page"
+  - button "Print this page"
+  - navigation "Explore the topic":
+    - heading "Explore the topic" [level=2]
+    - list:
+      - link "Low carbon fuels":
+        - /url: /transport/low-carbon-fuels
+      - link "Road transport emissions":
+        - /url: /transport/road-transport-emissions
+- heading "Is this page useful?" [level=2]
+- list:
+  - button "Yes this page is useful":
+    - text: "Yes"
+    - generic: this page is useful
+  - button "No this page is not useful":
+    - text: "No"
+    - generic: this page is not useful
+- button "Report a problem with this page"
+- contentinfo:
+  - heading "Services and information" [level=2]
+  - list:
+    - link "Benefits":
+      - /url: /browse/benefits
+    - link "Births, death, marriages and care":
+      - /url: /browse/births-deaths-marriages
+    - link "Business and self-employed":
+      - /url: /browse/business
+    - link "Childcare and parenting":
+      - /url: /browse/childcare-parenting
+    - link "Citizenship and living in the UK":
+      - /url: /browse/citizenship
+    - link "Crime, justice and the law":
+      - /url: /browse/justice
+    - link "Disabled people":
+      - /url: /browse/disabilities
+    - link "Driving and transport":
+      - /url: /browse/driving
+    - link "Education and learning":
+      - /url: /browse/education
+    - link "Employing people":
+      - /url: /browse/employing-people
+    - link "Environment and countryside":
+      - /url: /browse/environment-countryside
+    - link "Housing and local services":
+      - /url: /browse/housing-local-services
+    - link "Money and tax":
+      - /url: /browse/tax
+    - link "Passports, travel and living abroad":
+      - /url: /browse/abroad
+    - link "Visas and immigration":
+      - /url: /browse/visas-immigration
+    - link "Working, jobs and pensions":
+      - /url: /browse/working
+  - heading "Government activity" [level=2]
+  - list:
+    - link "Departments":
+      - /url: /government/organisations
+    - link "News":
+      - /url: /search/news-and-communications
+    - link "Guidance and regulation":
+      - /url: /search/guidance-and-regulation
+    - link "Research and statistics":
+      - /url: /search/research-and-statistics
+    - link "Policy papers and consultations":
+      - /url: /search/policy-papers-and-consultations
+    - link "Transparency":
+      - /url: /search/transparency-and-freedom-of-information-releases
+    - link "How government works":
+      - /url: /government/how-government-works
+    - link "Get involved":
+      - /url: /government/get-involved
+  - separator
+  - heading "Support links" [level=2]
+  - list:
+    - link "Help":
+      - /url: /help
+    - link "Privacy":
+      - /url: /help/privacy-notice
+    - link "Cookies":
+      - /url: /help/cookies
+    - link "Accessibility statement":
+      - /url: /help/accessibility-statement
+    - link "Contact":
+      - /url: /contact
+    - link "Terms and conditions":
+      - /url: /help/terms-conditions
+    - link "Rhestr o Wasanaethau Cymraeg":
+      - /url: /cymraeg
+    - link "Government Digital Service":
+      - /url: /government/organisations/government-digital-service
+  - text: All content is available under the
+  - link "Open Government Licence v3.0":
+    - /url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  - text: ", except where otherwise stated"
+  - link "© Crown copyright":
+    - /url: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/

@@ -1,0 +1,16 @@
+[report] E:\Work\Knowledge-OS\information-workbench-reaudit\research\v0.6.2\records\deploy_repro\import_registry_upgrade_apply.json
+
+== import_registry upgrade（APPLY）==
+输入      : E:\Work\Knowledge-OS\information-workbench-reaudit\research\v0.6.1\fusion\out\merged_registry.json  sha256=33c2206b290028f5
+记录      : 390（可用 390，校验 error 0）
+动作      : create=0 update=0 skip=390
+未覆盖差异: {'notes': 390, 'adapter': 190, 'endpoint_kind': 115, 'endpoint': 19, 'endpoint_url_key': 19, 'access_mode': 9, 'adapter_config': 1}（运行时/迁移产出，静态文件无权回写）
+  registry_sources          390 →    390
+  organizations             301 →    301
+  source_groups             343 →    343
+  source_group_members      390 →    390
+  registry_channels         390 →    390
+启用数    : 10（导入不启用：enabled 默认 false）
+审计批次  : imp_hdaipi66pmslg6dw
+
+STDERR

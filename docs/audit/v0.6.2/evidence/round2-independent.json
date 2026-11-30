@@ -1,0 +1,271 @@
+{
+  "rows": 107,
+  "field_counts": [
+    52
+  ],
+  "github_atom_records": 19,
+  "samples": [
+    {
+      "source_id": "src_r2_us_nvidia_tensorrt_releases",
+      "endpoint": "https://github.com/NVIDIA/TensorRT/releases.atom",
+      "ok": true,
+      "http_status": 200,
+      "reason": null,
+      "requests": {
+        "requests": 1,
+        "bytes": 17100,
+        "errors": 0,
+        "retries": 0,
+        "blocked": 0,
+        "attempts": 1,
+        "budget_denied": 0
+      },
+      "bytes": 17100,
+      "sha256": "3754877438ffac4462273b996791f6fc55b5d58339d6663c738617f9c11de51f",
+      "elapsed_s": 0.547,
+      "count": 10,
+      "sample": [
+        {
+          "title": "TensorRT 11.5 Release",
+          "updated": "2026-11-18T22:35:20Z",
+          "id": "tag:github.com,2008:Repository/184657328/v11.5"
+        },
+        {
+          "title": "TensorRT 11.4 Release",
+          "updated": "2026-10-09T17:55:05Z",
+          "id": "tag:github.com,2008:Repository/184657328/v11.4"
+        }
+      ]
+    },
+    {
+      "source_id": "src_r2_uk_find_a_tender_ocds",
+      "endpoint": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom={iso8601}&limit=100",
+      "ok": false,
+      "http_status": 400,
+      "reason": "HTTP_400",
+      "requests": {
+        "requests": 2,
+        "bytes": 16389,
+        "errors": 1,
+        "retries": 0,
+        "blocked": 0,
+        "attempts": 2,
+        "budget_denied": 0
+      },
+      "bytes": 233,
+      "sha256": "9020a1ded5b04c03b36daf52735f91a3ec83882e632f02f9cc44adc5dd37c7a5",
+      "elapsed_s": 1.046
+    },
+    {
+      "source_id": "src_r2_uk_find_a_tender_ocds",
+      "endpoint": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom=2026-11-27T00%3A00%3A00Z&limit=2",
+      "template_instantiated": true,
+      "http_status": 200,
+      "ok": true,
+      "requests_cumulative": {
+        "requests": 2,
+        "bytes": 16389,
+        "errors": 1,
+        "retries": 0,
+        "blocked": 0,
+        "attempts": 2,
+        "budget_denied": 0
+      },
+      "bytes": 16389,
+      "keys": [
+        "uri",
+        "version",
+        "extensions",
+        "publishedDate",
+        "publisher",
+        "license",
+        "publicationPolicy",
+        "releases",
+        "links"
+      ],
+      "count": 2,
+      "sample": [
+        {
+          "ocid": "ocds-h6vhtk-07c640",
+          "buyerID": [],
+          "id": "112838-2026",
+          "tag": [
+            "award",
+            "contract"
+          ],
+          "date": "2026-11-30T08:37:38Z",
+          "initiationType": "tender",
+          "parties": [
+            {
+              "name": "Homes England (the name adopted by the Homes and Communities Agency)",
+              "id": "GB-PPON-PMTT-3573-RLZV",
+              "identifier": {
+                "scheme": "GB-PPON",
+                "id": "PMTT-3573-RLZV"
+              },
+              "address": {
+                "streetAddress": "The Lumen",
+                "locality": "Newcastle upon Tyne",
+                "postalCode": "NE4 5BZ",
+                "country": "GB",
+                "countryName": "United Kingdom",
+                "region": "UKC22"
+              },
+              "contactPoint": {
+                "email": "etendering@homesengland.gov.uk"
+              },
+              "roles": [
+                "buyer"
+              ],
+              "details": {
+                "classifications": [
+                  {
+                    "scheme": "UK_CA_TYPE",
+                    "id": "publicAuthoritySubCentralGovernment",
+                    "description": "Public authority - sub-central government"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Currie & Brown UK Limited",
+              "id": "GB-PPON-PDTJ-7837-WYBP",
+              "identifier": {
+                "scheme": "GB-PPON",
+                "id": "PDTJ-7837-WYBP"
+              },
+              "address": {
+                "streetAddress": "150 Holborn",
+                "locality": "London",
+                "postalCode": "EC1N2NS",
+                "country": "GB",
+                "countryName": "United Kingdom",
+                "region": "UKI31"
+              },
+              "contactPoint": {
+                "email": "uk-tenders@curriebrown.com"
+              },
+              "roles": [
+                "supplier"
+              ],
+              "details": {
+                "scale": "large",
+                "vcse": false
+              }
+            }
+          ],
+          "buyer": {
+            "id": "GB-PPON-PMTT-3573-RLZV",
+            "name": "Homes England (the name adopted by the Homes and Communities Agency)"
+          },
+          "tender": {
+            "id": "DN833099",
+            "legalBasis": {
+              "id": "2023/54",
+              "scheme": "UKPGA",
+              "uri": "https://www.legislation.gov.uk/ukpga/2023/54/contents"
+            },
+            "title": "National Housing Bank Ltd – Monitoring Surveyor – GRC Builders Ltd, Liverpool",
+            "description": "To provide specialist Suppliers to assist in the delivery of monitoring surveyor services; compliance inspector services; and project and cost management services. For all Homes England investment projects, it is a condition of ongoing funding and support that a Monitoring Surveyor (MS) performs a site visit each month in order to give comfort to Homes England over use of funds, progress on site, risks arising and development plans. The Building Lease, used on most of our housing development projects, requires appointment of a Compliance Inspector to ensure compliance with all aspects of the Lease. Both services will also provide us with assurance that Health and Safety requirements are satisfied on site and that the borrower and/or developer are discharging their obligations as CDM Client (Construction, Design and Management).",
+            "status": "complete",
+            "procurementMethod": "selective",
+            "procurementMethodDetails": "Below threshold - award under framework",
+            "competitive": true,
+            "lots": [
+              {
+                "id": "3",
+                "status": "complete",
+                "description": null
+              }
+            ]
+          },
+          "awards": [
+            {
+              "id": "1",
+              "status": "active",
+              "mainProcurementCategory": "services",
+              "suppliers": [
+                {
+                  "id": "GB-PPON-PDTJ-7837-WYBP",
+                  "name": "Currie & Brown UK Limited"
+                }
+              ],
+              "items": [
+                {
+                  "id": "3",
+                  "additionalClassifications": [
+                    {
+                      "scheme": "CPV",
+                      "id": "71000000",
+                      "description": "Architectural, construction, engineering and inspection services"
+                    }
+                  ],
+                  "deliveryAddresses": [
+                    {
+                      "region": "UK",
+                      "country": "GB",
+                      "countryName": "United Kingdom"
+                    }
+                  ],
+                  "relatedLot": "3"
+                }
+              ],
+              "relatedLots": [
+                "3"
+              ]
+            }
+          ],
+          "contracts": [
+            {
+              "id": "1",
+              "awardID": "1",
+              "title": "NHB Monitoring Surveyor – GRC Builders  Ltd - Liverpool",
+              "status": "active",
+              "period": {
+                "startDate": "2026-11-18T00:00:00+00:00",
+                "endDate": "2029-08-18T23:59:59+01:00"
+              },
+              "value": {
+                "amountGross": 30060.0,
+                "amount": 25050.0,
+                "currency": "GBP"
+              },
+              "aboveThreshold": false,
+              "dateSigned": "2026-11-17T00:00:00+00:00",
+              "statusDetails": null,
+              "documents": [
+                {
+                  "id": "112838-2026",
+                  "documentType": "contractNotice",
+                  "noticeType": "UK7",
+                  "description": "Contract details notice on Find a Tender",
+                  "url": "https://www.find-tender.service.gov.uk/Notice/112838-2026",
+                  "datePublished": "2026-11-30T08:37:38Z",
+                  "format": "text/html"
+                }
+              ]
+            }
+          ],
+          "relatedProcesses": [
+            {
+              "id": "framework",
+              "relationship": [
+                "framework"
+              ],
+              "scheme": "ocid",
+              "identifier": "ocds-h6vhtk-050cf6",
+              "relatedLots": [
+                "3"
+              ],
+              "uri": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/ocds-h6vhtk-050cf6"
+            }
+          ],
+          "language": "en"
+        }
+      ],
+      "links": {
+        "next": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom=2026-11-27T00:00:00Z&limit=2&updatedTo=2026-11-30T08:41:33&cursor=dXBkYXRlZEZyb209MjAyNi0xMS0yN1QwMDowMDowMFp8dXBkYXRlZFRvPTIwMjYtMTEtMzBUMDg6NDE6MzN8bmV4dEN1cnNvcj03NjQ3ODQ="
+      }
+    }
+  ]
+}

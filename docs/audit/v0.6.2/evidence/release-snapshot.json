@@ -1,0 +1,267 @@
+{
+  "schema": "codex.independent_snapshot/1",
+  "measured_utc": "2026-11-30T08:43:29.585734+00:00",
+  "audit_code_sha": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "remote_head": "f3d34c646bf8a27228acab6445b8a117c672a6ea\trefs/heads/dev/v0.6.2",
+  "db_backup_path": "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\manifest_snapshot.db",
+  "db_sha256": "33403bc099876ef288f1a83daf932ccac971b6280b99f21d866a1737b7d3f368",
+  "original_manifest_db_sha256": "33403bc099876ef288f1a83daf932ccac971b6280b99f21d866a1737b7d3f368",
+  "metrics": {
+    "registry_sources": 390,
+    "registry_sources_enabled": 10,
+    "registry_sources_pending_review": 0,
+    "organizations": 301,
+    "organizations_soft_deleted": 26,
+    "source_groups": 343,
+    "source_group_members": 390,
+    "registry_channels": 390,
+    "source_health_rows": 390,
+    "import_batches": 8,
+    "data_migration_log_rows": 4,
+    "phase1_publishers": 1176,
+    "phase1_channels": 2840,
+    "phase1_endpoints": 2993,
+    "articles": 2758,
+    "articles_with_source_host": 2757,
+    "articles_host_form_primary_domain": 0,
+    "distinct_primary_domain": 12,
+    "subscriptions": 75,
+    "events": 1453,
+    "distinct_primary_domain_values": [
+      "人口与社会趋势",
+      "人文、历史与文化",
+      "信息技术与人工智能",
+      "商业、产业与企业动态",
+      "国际关系与地缘政治",
+      "工程、制造与基础设施",
+      "政治、政策与法律",
+      "教育与社会发展",
+      "数学与基础科学",
+      "生命科学与医疗健康",
+      "经济、金融与资本市场",
+      "能源、资源与生态环境"
+    ],
+    "alembic_version": "0015_v062_data_migration_log",
+    "sqlite_quick_check": "ok",
+    "primary_only_organization_count": 242,
+    "inflation_ratio": 1.61,
+    "publisher_count": 309,
+    "naive_source_count": 390
+  },
+  "differences": {},
+  "python_version": "3.12.14",
+  "python_executable": "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+  "node": "v25.2.1",
+  "npm": "11.6.2",
+  "dependency_freeze_sha256": "5c56bbf2c5348beb5c1789d7477d98f52045be32c81a29e6bf09b3654d79c773",
+  "backend_tests": {
+    "passed": 549,
+    "failed": 3,
+    "errors": 6,
+    "log": "backend-tests.log"
+  },
+  "research_tests": {
+    "passed": 64,
+    "log": "research-tests.log"
+  },
+  "frontend_build": {
+    "exit": 0,
+    "log": "frontend-build.log"
+  },
+  "same_business_code_diff": [
+    "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json"
+  ],
+  "db_hash_matches": true,
+  "cross_org_source_state": [
+    {
+      "source_id": "src_tg6h5rxxtafksw4g",
+      "publisher_name": "Stack Overflow",
+      "organization_id": "org_5m5duzdhf44zbbt2",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_wtfjur5r5jkljci5",
+      "publisher_name": "Alibaba Cloud",
+      "organization_id": "org_hccqpccxux4e665u",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_i2rhp33zrb3dskwa",
+      "publisher_name": "Alibaba Cloud",
+      "organization_id": "org_xbbzy4gxbprfkioe",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_rfckpjnntsb3bxf3",
+      "publisher_name": "Alibaba Cloud",
+      "organization_id": "org_xbbzy4gxbprfkioe",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_kscrjl5pfufblev2",
+      "publisher_name": "Baidu",
+      "organization_id": "org_pgqsgutdjunblcfw",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_7hke2poszshmrvfw",
+      "publisher_name": "Baidu",
+      "organization_id": "org_vcivdoslllapeluw",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_cpe7hwmrywj72ufp",
+      "publisher_name": "DeepSeek",
+      "organization_id": "org_wzyejpdj3pkbqzuc",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_rtsfosmvidhzrxys",
+      "publisher_name": "DeepSeek",
+      "organization_id": "org_wzyejpdj3pkbqzuc",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_kkxvohrsqyedc5j5",
+      "publisher_name": "DeepSeek",
+      "organization_id": "org_n55mdar5vaos4uwr",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_ljritpigohiquru4",
+      "publisher_name": "Library of Congress (LoC)",
+      "organization_id": "org_733j3ba7yrstxl2v",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_brt6yqo4ljkyw5le",
+      "publisher_name": "Library of Congress (LoC)",
+      "organization_id": "org_nts4wuja5t7wabpo",
+      "enabled": 0,
+      "status": "degraded",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_tcx65zuwir64czfv",
+      "publisher_name": "Publications Office of the European Union",
+      "organization_id": "org_z2ziklhyrjchdw3g",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_pn2ekersf67a6hfz",
+      "publisher_name": "Publications Office of the European Union",
+      "organization_id": "org_f2y3t3d6bbfuuwdr",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_w3jhmxvldtvg7n23",
+      "publisher_name": "Publications Office of the European Union",
+      "organization_id": "org_tlwddxrpf2dufka3",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_4k4whaztp4ycdgwh",
+      "publisher_name": "Stack Overflow",
+      "organization_id": "org_cwchnp6rsu6ll6me",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_4pnwod7ugh52geg7",
+      "publisher_name": "The National Archives (UK)",
+      "organization_id": "org_lzrvy7qgd5xv4b3c",
+      "enabled": 0,
+      "status": "verified",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_3qdnoi3vsx7rvvxm",
+      "publisher_name": "The National Archives (UK)",
+      "organization_id": "org_t4gywyib33ucdb5m",
+      "enabled": 0,
+      "status": "degraded",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_mbvx7jwpef522lrj",
+      "publisher_name": "Wikimedia Foundation",
+      "organization_id": "org_4kghbzztny4hf46q",
+      "enabled": 0,
+      "status": "probed",
+      "legacy_pub_id": null
+    },
+    {
+      "source_id": "src_lbsm6t4dfcezyefm",
+      "publisher_name": "Wikimedia Foundation",
+      "organization_id": "org_4tnu6ldpqcutxrgu",
+      "enabled": 0,
+      "status": "probed",
+      "legacy_pub_id": null
+    }
+  ],
+  "physical_enabled_default": [
+    {
+      "cid": 46,
+      "name": "enabled",
+      "type": "BOOLEAN",
+      "notnull": 1,
+      "dflt_value": "'1'",
+      "pk": 0
+    }
+  ],
+  "grades": [
+    [
+      "FULLTEXT",
+      1493
+    ],
+    [
+      "METADATA",
+      473
+    ],
+    [
+      "PARTIAL",
+      3
+    ],
+    [
+      "SUMMARY",
+      789
+    ]
+  ],
+  "registry_reinitialization": {
+    "empty.db": {
+      "sources": 390,
+      "enabled": 0
+    },
+    "upgrade.db": {
+      "sources": 390,
+      "enabled": 10
+    }
+  }
+}

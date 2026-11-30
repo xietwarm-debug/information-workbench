@@ -1,0 +1,153 @@
+- complementary:
+  - generic: 信息工作台
+  - generic "版本号由后端 /health 上报，未上报时不做推测": 工作台 v0.6.2
+  - button "切换至浅色暖白阅读模式":
+  - navigation:
+    - generic: 态势与线索
+    - link "今日态势":
+      - /url: /
+      - generic: 今日态势
+    - link "事件情报中心":
+      - /url: /events
+      - generic: 事件情报中心
+    - link "弱信号实验室 v0.5":
+      - /url: /signals
+      - generic: 弱信号实验室
+      - generic: v0.5
+    - generic: 研究与求证
+    - link "主动研究工作台":
+      - /url: /research
+      - generic: 主动研究工作台
+    - link "全球信息流":
+      - /url: /latest
+      - generic: 全球信息流
+    - generic: 追踪与沉淀
+    - link "关注与专题":
+      - /url: /watch
+      - generic: 关注与专题
+    - link "收藏与研究笔记":
+      - /url: /notes
+      - generic: 收藏与研究笔记
+    - generic: 信源与运维
+    - link "权威信源库":
+      - /url: /sources
+      - generic: 权威信源库
+    - link "采集与分析调度":
+      - /url: /collect
+      - generic: 采集与分析调度
+    - link "系统与预算设置":
+      - /url: /settings
+      - generic: 系统与预算设置
+  - generic: 今日准入 / 候选
+  - generic: 0/375
+  - generic: 在库文章 / 事件
+  - generic: 2,758 · 1453
+  - generic: 调度器
+  - generic: 未启动
+  - generic: 模型状态
+  - generic: 未配置
+- banner:
+  - generic: 全球信息流与阅读器
+  - button "全局跳转 · 检索 · 提问 Ctrl K":
+    - generic: 全局跳转 · 检索 · 提问
+    - generic: Ctrl
+    - generic: K
+  - textbox "全文检索（中英文）…"
+  - button "检索"
+  - button "浅色"
+- main:
+  - tablist:
+    - tab "全部" [active] [selected]:
+      - generic: 全部
+    - tab "高价值":
+      - generic: 高价值
+    - tab "一手":
+      - generic: 一手
+    - tab "专业研究":
+      - generic: 专业研究
+    - tab "历史补采":
+      - generic: 历史补采
+    - tab "尚待分析":
+      - generic: 尚待分析
+  - generic: 0 条未分类
+  - combobox "只列出受控研究领域；机构站点域名一律归入「未分类」":
+    - option "全部领域"
+    - option "信息技术与人工智能（727）"
+    - option "生命科学与医疗健康（496）"
+    - option "数学与基础科学（303）"
+    - option "经济、金融与资本市场（281）"
+    - option "政治、政策与法律（236）"
+    - option "工程、制造与基础设施（153）"
+    - option "商业、产业与企业动态（130）"
+    - option "能源、资源与生态环境（111）"
+    - option "国际关系与地缘政治（64）"
+    - option "教育与社会发展（55）"
+    - option "人文、历史与文化（43）"
+    - option "人口与社会趋势（27）"
+    - option "未分类（132）" [selected]
+  - combobox:
+    - option "全部地区" [selected]
+    - option "北美（229）"
+    - option "全球（219）"
+    - option "欧洲（175）"
+    - option "中国（168）"
+    - option "日本（66）"
+    - option "英国（59）"
+    - option "印度（53）"
+    - option "中东（39）"
+    - option "拉美（39）"
+    - option "非洲（37）"
+    - option "韩国（35）"
+    - option "俄罗斯与中亚（22）"
+    - option "东南亚（21）"
+    - option "大洋洲（8）"
+  - combobox:
+    - option "全部层级" [selected]
+    - option "S + A 高价值"
+    - option "仅 S 级"
+    - option "仅 A 级"
+    - option "仅 B 级"
+    - option "仅 C 级"
+    - option "仅 U（待判定）"
+  - combobox:
+    - option "全部来源" [selected]
+    - option "L1 级信源"
+    - option "L2 级信源"
+    - option "L3 级信源"
+    - option "L4 级信源"
+  - combobox:
+    - option "不限时间" [selected]
+    - option "近 24 小时"
+    - option "近 3 天"
+    - option "近 7 天"
+  - combobox:
+    - option "发布时间优先" [selected]
+    - option "全局重要度"
+    - option "评分优先"
+    - option "入库时间"
+  - checkbox "只看未读"
+  - generic: 只看未读
+  - button "紧凑"
+  - button "摘要"
+  - button "保存视图"
+  - generic: ·
+  - button "重置"
+  - generic: 筛选已同步 URL · 首次自动定位首条
+  - generic: J
+  - generic: K
+  - text: 切换
+  - generic: S
+  - text: 收藏
+  - generic: 未分类＝主域为空或历史遗留的机构站点域名（如 www.gov.uk、carbonbrief.org）。已在展示层兜底归类，未改动原始数据；为免全库扫描，此处取最近 5 页（≤1000 条）内命中。
+  - generic: 材料视图：可读一手材料
+  - generic: 0 / 0
+  - generic: 当前列表无可隐藏条目
+  - generic "默认隐藏预定未来、无正文与纯索引条目；开关后恢复后端返回的全部材料（不删除任何数据）":
+    - checkbox "显示全部材料"
+    - generic: 显示全部材料
+  - heading "当前筛选条件下暂无条目" [level=3]
+  - generic: 历史补采与尚待分析条目需在上方分段栏切换至对应视图查看。
+  - button "重置全部筛选"
+  - generic: 全球信息流与精读器
+  - heading "暂未选中阅读条目" [level=2]
+  - generic: 左侧列表加载后会自动定位首条文章，支持字号、CJK 衬线/无衬线切换、全文高亮检索与 Markdown 导出。

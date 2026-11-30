@@ -1,0 +1,737 @@
+- complementary:
+  - generic: 信息工作台
+  - generic "版本号由后端 /health 上报，未上报时不做推测": 工作台 v0.6.2
+  - button "切换至浅色暖白阅读模式":
+  - navigation:
+    - generic: 态势与线索
+    - link "今日态势":
+      - /url: /
+      - generic: 今日态势
+    - link "事件情报中心":
+      - /url: /events
+      - generic: 事件情报中心
+    - link "弱信号实验室 v0.5":
+      - /url: /signals
+      - generic: 弱信号实验室
+      - generic: v0.5
+    - generic: 研究与求证
+    - link "主动研究工作台":
+      - /url: /research
+      - generic: 主动研究工作台
+    - link "全球信息流":
+      - /url: /latest
+      - generic: 全球信息流
+    - generic: 追踪与沉淀
+    - link "关注与专题":
+      - /url: /watch
+      - generic: 关注与专题
+    - link "收藏与研究笔记":
+      - /url: /notes
+      - generic: 收藏与研究笔记
+    - generic: 信源与运维
+    - link "权威信源库":
+      - /url: /sources
+      - generic: 权威信源库
+    - link "采集与分析调度":
+      - /url: /collect
+      - generic: 采集与分析调度
+    - link "系统与预算设置":
+      - /url: /settings
+      - generic: 系统与预算设置
+  - generic: 今日准入 / 候选
+  - generic: 0/375
+  - generic: 在库文章 / 事件
+  - generic: 2,758 · 1453
+  - generic: 调度器
+  - generic: 未启动
+  - generic: 模型状态
+  - generic: 未配置
+- banner:
+  - generic: 全球信息流与阅读器
+  - button "全局跳转 · 检索 · 提问 Ctrl K":
+    - generic: 全局跳转 · 检索 · 提问
+    - generic: Ctrl
+    - generic: K
+  - textbox "全文检索（中英文）…"
+  - button "检索"
+  - button "浅色"
+- main:
+  - tablist:
+    - tab "全部":
+      - generic: 全部
+    - tab "高价值" [selected]:
+      - generic: 高价值
+    - tab "一手":
+      - generic: 一手
+    - tab "专业研究":
+      - generic: 专业研究
+    - tab "历史补采":
+      - generic: 历史补采
+    - tab "尚待分析":
+      - generic: 尚待分析
+  - generic: 35 条
+  - combobox "只列出受控研究领域；机构站点域名一律归入「未分类」":
+    - option "全部领域" [selected]
+    - option "信息技术与人工智能（727）"
+    - option "生命科学与医疗健康（496）"
+    - option "数学与基础科学（303）"
+    - option "经济、金融与资本市场（281）"
+    - option "政治、政策与法律（236）"
+    - option "工程、制造与基础设施（153）"
+    - option "商业、产业与企业动态（130）"
+    - option "能源、资源与生态环境（111）"
+    - option "国际关系与地缘政治（64）"
+    - option "教育与社会发展（55）"
+    - option "人文、历史与文化（43）"
+    - option "人口与社会趋势（27）"
+    - option "未分类（132）"
+  - combobox:
+    - option "全部地区" [selected]
+    - option "北美（229）"
+    - option "全球（219）"
+    - option "欧洲（175）"
+    - option "中国（168）"
+    - option "日本（66）"
+    - option "英国（59）"
+    - option "印度（53）"
+    - option "中东（39）"
+    - option "拉美（39）"
+    - option "非洲（37）"
+    - option "韩国（35）"
+    - option "俄罗斯与中亚（22）"
+    - option "东南亚（21）"
+    - option "大洋洲（8）"
+  - combobox:
+    - option "全部层级" [selected]
+    - option "S + A 高价值"
+    - option "仅 S 级"
+    - option "仅 A 级"
+    - option "仅 B 级"
+    - option "仅 C 级"
+    - option "仅 U（待判定）"
+  - combobox:
+    - option "全部来源" [selected]
+    - option "L1 级信源"
+    - option "L2 级信源"
+    - option "L3 级信源"
+    - option "L4 级信源"
+  - combobox:
+    - option "不限时间" [selected]
+    - option "近 24 小时"
+    - option "近 3 天"
+    - option "近 7 天"
+  - combobox:
+    - option "发布时间优先" [selected]
+    - option "全局重要度"
+    - option "评分优先"
+    - option "入库时间"
+  - checkbox "只看未读"
+  - generic: 只看未读
+  - button "紧凑"
+  - button "摘要"
+  - button "保存视图"
+  - generic: ·
+  - button "重置"
+  - generic: 筛选已同步 URL · 首次自动定位首条
+  - generic: J
+  - generic: K
+  - text: 切换
+  - generic: S
+  - text: 收藏
+  - generic: 材料视图：可读一手材料
+  - generic: 35 / 35
+  - generic: 当前列表无可隐藏条目
+  - generic "默认隐藏预定未来、无正文与纯索引条目；开关后恢复后端返回的全部材料（不删除任何数据）":
+    - checkbox "显示全部材料"
+    - generic: 显示全部材料
+  - list:
+    - button "英国就RTFO扩展至新型开发燃料及低碳燃料政策征求意见 Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy 英国政府就修订RTFO以纳入核能燃料、非生物源可再生甲烷和可再生氢等征求意见。 A L1 政策与监管法规 完整原文 UK Government (GOV.UK) · 11-27 20:00 窗口内新发 能源、资源与生态环境":
+      - generic: 英国就RTFO扩展至新型开发燃料及低碳燃料政策征求意见
+      - generic: Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy
+      - generic: 英国政府就修订RTFO以纳入核能燃料、非生物源可再生甲烷和可再生氢等征求意见。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: UK Government (GOV.UK)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 20:00": 11-27 20:00
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 能源、资源与生态环境
+    - button "欧洲央行消费者预期调查：2026年10月通胀预期上升 ECB Consumer Expectations Survey results – October 2026 欧洲央行2026年10月调查显示，消费者未来一年通胀预期升至3.5%，经济增速预期改善。 A L1 宏观与统计数据 完整原文 European Central Bank · 11-27 17:00 窗口内新发 经济、金融与资本市场":
+      - generic: 欧洲央行消费者预期调查：2026年10月通胀预期上升
+      - generic: ECB Consumer Expectations Survey results – October 2026
+      - generic: 欧洲央行2026年10月调查显示，消费者未来一年通胀预期升至3.5%，经济增速预期改善。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 宏观与统计数据
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: European Central Bank
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 17:00": 11-27 17:00
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 经济、金融与资本市场
+    - button "智利通过普遍乳儿保育法，扩大保育服务可及性 チリ、普遍的乳児保育法が可決、保育サービスへのアクセス拡大へ(チリ) 智利议会通过普遍乳儿保育法，设立基金逐步扩大保育覆盖并促进女性就业。 A L1 政策与监管法规 完整原文 JETRO · 11-27 15:35 窗口内新发 政治、政策与法律":
+      - generic: 智利通过普遍乳儿保育法，扩大保育服务可及性
+      - generic: チリ、普遍的乳児保育法が可決、保育サービスへのアクセス拡大へ(チリ)
+      - generic: 智利议会通过普遍乳儿保育法，设立基金逐步扩大保育覆盖并促进女性就业。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: JETRO
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 15:35": 11-27 15:35
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 政治、政策与法律
+    - button "保留还是回滚？自改进VLA与端到端具身策略的闭环外评审 Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies 提出SealedLoop闭环外评审框架，用独立评审判断具身策略自改进是否真实有效。 A L1 学术研究论文 完整原文 ArXiv AI · 11-27 13:00 窗口内新发 信息技术与人工智能":
+      - generic: 保留还是回滚？自改进VLA与端到端具身策略的闭环外评审
+      - generic: Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies
+      - generic: 提出SealedLoop闭环外评审框架，用独立评审判断具身策略自改进是否真实有效。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 学术研究论文
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: ArXiv AI
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 13:00": 11-27 13:00
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 信息技术与人工智能
+    - button "L++语言实现基因组尺度虚拟大肠杆菌v1.0 A Genome-Scale Virtual Escherichia coli in the L++ Language 研究发布用L++语言编写的基因组尺度虚拟大肠杆菌v1.0模型。 A L1 学术研究论文 仅摘要 medRxiv (CSHL / BMJ / Yale) · 11-27 08:00 窗口内新发 生命科学与医疗健康":
+      - generic: L++语言实现基因组尺度虚拟大肠杆菌v1.0
+      - generic: A Genome-Scale Virtual Escherichia coli in the L++ Language
+      - generic: 研究发布用L++语言编写的基因组尺度虚拟大肠杆菌v1.0模型。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 学术研究论文
+      - generic "只有摘要/节选，未获取到可通读正文，不得当作完整正文阅读": 仅摘要
+      - generic: medRxiv (CSHL / BMJ / Yale)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 08:00": 11-27 08:00
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 生命科学与医疗健康
+    - button "Retron-Eco9 通过 ADP-核糖基化释放因子破坏翻译 Retron-Eco9 ADP-ribosylates release factors to disrupt translation during phage infection Retron-Eco9 的 NDT 实为组氨酸 ADP-核糖基转移酶，修饰 RF1/RF2 破坏翻译并阻断噬菌体复制。 A L1 学术研究论文 完整原文 medRxiv (CSHL / BMJ / Yale) · 11-27 08:00 窗口内新发 生命科学与医疗健康":
+      - generic: Retron-Eco9 通过 ADP-核糖基化释放因子破坏翻译
+      - generic: Retron-Eco9 ADP-ribosylates release factors to disrupt translation during phage infection
+      - generic: Retron-Eco9 的 NDT 实为组氨酸 ADP-核糖基转移酶，修饰 RF1/RF2 破坏翻译并阻断噬菌体复制。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 学术研究论文
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: medRxiv (CSHL / BMJ / Yale)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 08:00": 11-27 08:00
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 生命科学与医疗健康
+    - button "全基因组cfDNA片段化在转录起始位点检测癌症，无需癌种特异区域选择 Genome-wide Cell-free DNA Fragmentation Profiling at Transcription Start Sites Detects Cancer Without Cancer-Type-Specific Region Selection 研究提出数据驱动框架，用cfDNA转录起始位点片段化模式检测癌症，乳腺癌和结直肠癌AUROC达0.966。 A L1 学术研究论文 仅摘要 medRxiv (CSHL / BMJ / Yale) · 11-27 08:00 窗口内新发 生命科学与医疗健康":
+      - generic: 全基因组cfDNA片段化在转录起始位点检测癌症，无需癌种特异区域选择
+      - generic: Genome-wide Cell-free DNA Fragmentation Profiling at Transcription Start Sites Detects Cancer Without Cancer-Type-Specific Region Selection
+      - generic: 研究提出数据驱动框架，用cfDNA转录起始位点片段化模式检测癌症，乳腺癌和结直肠癌AUROC达0.966。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 学术研究论文
+      - generic "只有摘要/节选，未获取到可通读正文，不得当作完整正文阅读": 仅摘要
+      - generic: medRxiv (CSHL / BMJ / Yale)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-27 08:00": 11-27 08:00
+      - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+      - generic: 生命科学与医疗健康
+    - 'button "英格兰发布2026-2031年道路投资战略RIS3 Policy paper: Road Investment Strategy 3 (RIS3): 2026 to 2031 英国政府发布RIS3，计划2026-2031年向英格兰战略道路网络投资270亿英镑。 A L1 政策与监管法规 完整原文 UK Government (GOV.UK) · 11-26 15:00 窗口内新发 工程、制造与基础设施"':
+      - generic: 英格兰发布2026-2031年道路投资战略RIS3
+      - generic: "Policy paper: Road Investment Strategy 3 (RIS3): 2026 to 2031"
+      - generic: 英国政府发布RIS3，计划2026-2031年向英格兰战略道路网络投资270亿英镑。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: UK Government (GOV.UK)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-26 15:00": 11-26 15:00
+      - generic "窗口内实际发布（published=2026-11-26）": 窗口内新发
+      - generic: 工程、制造与基础设施
+    - button "英国监管机构实施促增长的证券化改革 Regulators implement growth-friendly securitisation reforms 英国PRA与FCA发布修订规则，简化证券化监管并降低行业成本，同时维持金融稳定。 A L1 政策与监管法规 完整原文 Bank of England · 11-25 18:00 窗口内新发 经济、金融与资本市场":
+      - generic: 英国监管机构实施促增长的证券化改革
+      - generic: Regulators implement growth-friendly securitisation reforms
+      - generic: 英国PRA与FCA发布修订规则，简化证券化监管并降低行业成本，同时维持金融稳定。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Bank of England
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-25 18:00": 11-25 18:00
+      - generic "窗口内实际发布（published=2026-11-25）": 窗口内新发
+      - generic: 经济、金融与资本市场
+    - 'button "英国政府回应CMA土木工程市场研究建议 Policy paper: Government response to the CMA’s Civil Engineering Market Study 英国政府接受CMA土木工程市场研究19项建议中的15项，另3项原则上接受。 A L1 政策与监管法规 完整原文 UK Government (GOV.UK) · 11-24 18:00 历史补采 工程、制造与基础设施"':
+      - generic: 英国政府回应CMA土木工程市场研究建议
+      - generic: "Policy paper: Government response to the CMA’s Civil Engineering Market Study"
+      - generic: 英国政府接受CMA土木工程市场研究19项建议中的15项，另3项原则上接受。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: UK Government (GOV.UK)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-24 18:00": 11-24 18:00
+      - generic "入库时发布时间已过去 76 小时": 历史补采
+      - generic: 工程、制造与基础设施
+    - button "美战争部启用ACME自动化涉密分类管理系统 DOW Launches Automated SI Solution for Classification Management 美国战争部把空军开发的ACME超级智能分类管理系统推广为全部门企业级方案。 A L1 技术与产品发布 完整原文 U.S. Department of Defense · 11-24 04:29 历史补采 信息技术与人工智能":
+      - generic: 美战争部启用ACME自动化涉密分类管理系统
+      - generic: DOW Launches Automated SI Solution for Classification Management
+      - generic: 美国战争部把空军开发的ACME超级智能分类管理系统推广为全部门企业级方案。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 技术与产品发布
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: U.S. Department of Defense
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-24 04:29": 11-24 04:29
+      - generic "入库时发布时间已过去 90 小时": 历史补采
+      - generic: 信息技术与人工智能
+    - button "EEA：2024年欧盟22.2万例过早死亡归因于PM2.5污染 Updated data shows over 220,000 premature deaths attributable to fine particle air pollution EEA最新评估显示，2024年欧盟约22.2万例过早死亡归因于长期暴露于高于WHO指导值的PM2.5。 A L1 其他综合内容 完整原文 European Environment Agency (EEA) · 11-23 18:59 历史补采 能源、资源与生态环境":
+      - generic: EEA：2024年欧盟22.2万例过早死亡归因于PM2.5污染
+      - generic: Updated data shows over 220,000 premature deaths attributable to fine particle air pollution
+      - generic: EEA最新评估显示，2024年欧盟约22.2万例过早死亡归因于长期暴露于高于WHO指导值的PM2.5。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 其他综合内容
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: European Environment Agency (EEA)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-23 18:59": 11-23 18:59
+      - generic "入库时发布时间已过去 100 小时": 历史补采
+      - generic: 能源、资源与生态环境
+    - button "WTO报告：G20贸易便利化措施抵消新增限制 Trade-facilitating measures help offset rise in new G20 trade restrictions WTO报告称，2026上半年G20新增贸易限制创新高，贸易便利化措施同步加速。 A L1 宏观与统计数据 完整原文 World Trade Organization · 11-23 08:00 历史补采 经济、金融与资本市场":
+      - generic: WTO报告：G20贸易便利化措施抵消新增限制
+      - generic: Trade-facilitating measures help offset rise in new G20 trade restrictions
+      - generic: WTO报告称，2026上半年G20新增贸易限制创新高，贸易便利化措施同步加速。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 宏观与统计数据
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: World Trade Organization
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-23 08:00": 11-23 08:00
+      - generic "入库时发布时间已过去 111 小时": 历史补采
+      - generic: 经济、金融与资本市场
+    - button "美国商会就SEC拟废除14a-8规则提交意见函 Letter on Rescission of Rule 14a-8’s Federal Regulation 美国商会就SEC拟废除《交易法》14a-8规则并修订14a规则提交意见。 A L1 政策与监管法规 完整原文 U.S. Chamber of Commerce · 11-21 04:29 历史补采 政治、政策与法律":
+      - generic: 美国商会就SEC拟废除14a-8规则提交意见函
+      - generic: Letter on Rescission of Rule 14a-8’s Federal Regulation
+      - generic: 美国商会就SEC拟废除《交易法》14a-8规则并修订14a规则提交意见。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: U.S. Chamber of Commerce
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-21 04:29": 11-21 04:29
+      - generic "入库时发布时间已过去 163 小时": 历史补采
+      - generic: 政治、政策与法律
+    - button "WTO海关估价委员会审议通报并启动装运前检验新工作 Members review customs valuation notifications, launch new work on preshipment inspection WTO海关估价委员会审议32个成员通报，并启动装运前检验协议第七次三年度审议及后续工作。 A L1 政策与监管法规 完整原文 World Trade Organization · 11-20 08:00 历史补采 政治、政策与法律":
+      - generic: WTO海关估价委员会审议通报并启动装运前检验新工作
+      - generic: Members review customs valuation notifications, launch new work on preshipment inspection
+      - generic: WTO海关估价委员会审议32个成员通报，并启动装运前检验协议第七次三年度审议及后续工作。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: World Trade Organization
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-20 08:00": 11-20 08:00
+      - generic "入库时发布时间已过去 183 小时": 历史补采
+      - generic: 政治、政策与法律
+    - button "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp A A 政策与监管法规 完整原文 Federal Reserve · 11-20 00:00 历史补采 经济、金融与资本市场":
+      - generic: Federal Reserve Board issues enforcement action with former employee of First Security Bancorp
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic: A
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Federal Reserve
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-20 00:00": 11-20 00:00
+      - generic "入库时发布时间已过去 236 小时": 历史补采
+      - generic: 经济、金融与资本市场
+    - button "美国商会就USCIS取消先前资格认定遵从政策提交意见 Comment on NPRM Removing Deference to Prior USCIS Determinations of Eligibility 美国商会就DHS拟取消USCIS对I-129延期申请先前资格认定遵从政策提交评论。 A L1 政策与监管法规 完整原文 U.S. Chamber of Commerce · 11-14 05:39 历史补采 政治、政策与法律":
+      - generic: 美国商会就USCIS取消先前资格认定遵从政策提交意见
+      - generic: Comment on NPRM Removing Deference to Prior USCIS Determinations of Eligibility
+      - generic: 美国商会就DHS拟取消USCIS对I-129延期申请先前资格认定遵从政策提交评论。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: U.S. Chamber of Commerce
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-14 05:39": 11-14 05:39
+      - generic "入库时发布时间已过去 342 小时": 历史补采
+      - generic: 政治、政策与法律
+    - 'button "Project Zero 发布新漏洞披露政策，将逐步缩短至30天 Policy and Disclosure: 2026 Edition Project Zero 推出“Full X”政策，漏洞披露期从90天逐步缩短至30天。 A L1 政策与监管法规 完整原文 Google Project Zero · 11-13 16:00 历史补采 信息技术与人工智能"':
+      - generic: Project Zero 发布新漏洞披露政策，将逐步缩短至30天
+      - generic: "Policy and Disclosure: 2026 Edition"
+      - generic: Project Zero 推出“Full X”政策，漏洞披露期从90天逐步缩短至30天。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Google Project Zero
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-13 16:00": 11-13 16:00
+      - generic "入库时发布时间已过去 343 小时": 历史补采
+      - generic: 信息技术与人工智能
+    - 'button "Helion 推出编译期启发式：无需自动调优即可接近最优性能 Fast by Default: Compile-Time Heuristics for Helion Kernels Helion 新增编译期启发式，读取内核 IR 与数据流直接生成配置，免自动调优即可接近调优后性能。 A L1 技术与产品发布 完整原文 PyTorch Foundation · 11-13 00:45 历史补采 信息技术与人工智能"':
+      - generic: Helion 推出编译期启发式：无需自动调优即可接近最优性能
+      - generic: "Fast by Default: Compile-Time Heuristics for Helion Kernels"
+      - generic: Helion 新增编译期启发式，读取内核 IR 与数据流直接生成配置，免自动调优即可接近调优后性能。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 技术与产品发布
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: PyTorch Foundation
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-13 00:45": 11-13 00:45
+      - generic "入库时发布时间已过去 358 小时": 历史补采
+      - generic: 信息技术与人工智能
+    - 'button "赫格塞思：因政策分歧弹劾将向对手发出错误信号 Hegseth: Impeachment Over Policy Disagreement Sends Wrong Signal to Adversaries 美国战争部长赫格塞思回应弹劾威胁，称弹劾源于政策分歧，并列举其任内军事行动成果。 A L1 重大事件与转折 完整原文 Pentagon · 11-11 00:52 历史补采 政治、政策与法律"':
+      - generic: 赫格塞思：因政策分歧弹劾将向对手发出错误信号
+      - generic: "Hegseth: Impeachment Over Policy Disagreement Sends Wrong Signal to Adversaries"
+      - generic: 美国战争部长赫格塞思回应弹劾威胁，称弹劾源于政策分歧，并列举其任内军事行动成果。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 重大事件与转折
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Pentagon
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-11 00:52": 11-11 00:52
+      - generic "入库时发布时间已过去 406 小时": 历史补采
+      - generic: 政治、政策与法律
+    - button "纽约国民警卫队启用350万美元住房设施 New York National Guard Unveils $3.5 Million Housing Facility 纽约国民警卫队10月29日在Camp Smith训练基地启用耗资350万美元的住房设施。 A L1 重大事件与转折 完整原文 Pentagon · 11-06 01:21 历史补采 工程、制造与基础设施":
+      - generic: 纽约国民警卫队启用350万美元住房设施
+      - generic: New York National Guard Unveils $3.5 Million Housing Facility
+      - generic: 纽约国民警卫队10月29日在Camp Smith训练基地启用耗资350万美元的住房设施。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 重大事件与转折
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Pentagon
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-06 01:21": 11-06 01:21
+      - generic "入库时发布时间已过去 525 小时": 历史补采
+      - generic: 工程、制造与基础设施
+    - button "美哥启动“南方先锋2027”联合军演 U.S., Colombia Launch Joint Exercise to Strengthen Readiness, Regional Security 美国与哥伦比亚在哥伦比亚托莱马伊达启动第41次“南方先锋”年度联合演习，约800名军人参加。 A L1 例行公报通知 完整原文 Pentagon · 11-05 02:34 历史补采 国际关系与地缘政治":
+      - generic: 美哥启动“南方先锋2027”联合军演
+      - generic: U.S., Colombia Launch Joint Exercise to Strengthen Readiness, Regional Security
+      - generic: 美国与哥伦比亚在哥伦比亚托莱马伊达启动第41次“南方先锋”年度联合演习，约800名军人参加。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 例行公报通知
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Pentagon
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-05 02:34": 11-05 02:34
+      - generic "入库时发布时间已过去 548 小时": 历史补采
+      - generic: 国际关系与地缘政治
+    - 'button "Cloudflare推出个人代理流量分析与访问控制 See the agents, set the terms: New visibility and control for personal agents Cloudflare发布个人代理分析及细粒度访问策略，帮助网站识别并管控代理流量。 A L1 技术与产品发布 完整原文 Cloudflare · 11-04 22:00 历史补采 信息技术与人工智能"':
+      - generic: Cloudflare推出个人代理流量分析与访问控制
+      - generic: "See the agents, set the terms: New visibility and control for personal agents"
+      - generic: Cloudflare发布个人代理分析及细粒度访问策略，帮助网站识别并管控代理流量。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 技术与产品发布
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Cloudflare
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-11-04 22:00": 11-04 22:00
+      - generic "入库时发布时间已过去 552 小时": 历史补采
+      - generic: 信息技术与人工智能
+    - button "新加坡MPA推出电动港务船早期采用补助计划 MPA Introduces Early Adoption Grant to Accelerate Electric Harbour Craft Adoption 新加坡MPA将于2027年推出EASE补助，资助电动港务船电池系统成本，加速脱碳转型。 A L1 政策与监管法规 完整原文 Maritime and Port Authority of Singapore (MPA) · 10-14 09:30 历史补采 政治、政策与法律":
+      - generic: 新加坡MPA推出电动港务船早期采用补助计划
+      - generic: MPA Introduces Early Adoption Grant to Accelerate Electric Harbour Craft Adoption
+      - generic: 新加坡MPA将于2027年推出EASE补助，资助电动港务船电池系统成本，加速脱碳转型。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Maritime and Port Authority of Singapore (MPA)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-10-14 09:30": 10-14 09:30
+      - generic "入库时发布时间已过去 1069 小时": 历史补采
+      - generic: 政治、政策与法律
+    - button "英国PRA拟将128项监管门槛与名义GDP自动挂钩 Regulatory thresholds set to shift to automatic increases 英国PRA提议128项银行、保险和信用合作社监管门槛随名义GDP自动上调，首调2031年。 A L1 政策与监管法规 完整原文 Bank of England · 10-07 17:00 历史补采 政治、政策与法律":
+      - generic: 英国PRA拟将128项监管门槛与名义GDP自动挂钩
+      - generic: Regulatory thresholds set to shift to automatic increases
+      - generic: 英国PRA提议128项银行、保险和信用合作社监管门槛随名义GDP自动上调，首调2031年。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Bank of England
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-10-07 17:00": 10-07 17:00
+      - generic "入库时发布时间已过去 1229 小时": 历史补采
+      - generic: 政治、政策与法律
+    - button "NIST通报国家建筑安全小组会议及调查进展 NIST Provides Updates on National Construction Safety Team Activities NIST召开NCST咨询委员会会议，通报尚普兰塔南楼倒塌和飓风玛丽亚调查进展。 A L1 例行公报通知 完整原文 National Institute of Standards and Technology (NIST) · 09-28 20:00 历史补采 工程、制造与基础设施":
+      - generic: NIST通报国家建筑安全小组会议及调查进展
+      - generic: NIST Provides Updates on National Construction Safety Team Activities
+      - generic: NIST召开NCST咨询委员会会议，通报尚普兰塔南楼倒塌和飓风玛丽亚调查进展。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 例行公报通知
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: National Institute of Standards and Technology (NIST)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-09-28 20:00": 09-28 20:00
+      - generic "入库时发布时间已过去 1442 小时": 历史补采
+      - generic: 工程、制造与基础设施
+    - button "加拿大央行发布竖版20加元纸币，印查尔斯三世肖像 Bank of Canada unveils new vertical $20 bank note 加拿大央行公布首张印有查尔斯三世肖像的竖版20加元纸币，将于2027年2月下旬逐步流通。 A L1 重大事件与转折 完整原文 Bank of Canada · 09-03 21:20 历史补采 经济、金融与资本市场":
+      - generic: 加拿大央行发布竖版20加元纸币，印查尔斯三世肖像
+      - generic: Bank of Canada unveils new vertical $20 bank note
+      - generic: 加拿大央行公布首张印有查尔斯三世肖像的竖版20加元纸币，将于2027年2月下旬逐步流通。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 重大事件与转折
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Bank of Canada
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-09-03 21:20": 09-03 21:20
+      - generic "入库时发布时间已过去 2041 小时": 历史补采
+      - generic: 经济、金融与资本市场
+    - button "英国央行推迟2026年11月RTGS标准发布 Delay to the November 2026 RTGS standards release 英国央行宣布全面推迟原定2026年11月的RTGS标准发布，以与Swift保持一致。 A L1 重大事件与转折 完整原文 Bank of England · 08-27 21:16 历史补采 经济、金融与资本市场":
+      - generic: 英国央行推迟2026年11月RTGS标准发布
+      - generic: Delay to the November 2026 RTGS standards release
+      - generic: 英国央行宣布全面推迟原定2026年11月的RTGS标准发布，以与Swift保持一致。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 重大事件与转折
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: Bank of England
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-08-27 21:16": 08-27 21:16
+      - generic "入库时发布时间已过去 2209 小时": 历史补采
+      - generic: 经济、金融与资本市场
+    - button "英国政府发布音乐产业长期计划 Government launches bold plan to ‘turn up’ the music industry 英国政府公布音乐产业长期计划，投入4500万英镑并改革演出许可。 A L1 政策与监管法规 完整原文 UK Government (GOV.UK) · 07-14 00:00 历史补采 政治、政策与法律":
+      - generic: 英国政府发布音乐产业长期计划
+      - generic: Government launches bold plan to ‘turn up’ the music industry
+      - generic: 英国政府公布音乐产业长期计划，投入4500万英镑并改革演出许可。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 政策与监管法规
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: UK Government (GOV.UK)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-07-14 00:00": 07-14 00:00
+      - generic "入库时发布时间已过去 3286 小时": 历史补采
+      - generic: 政治、政策与法律
+    - button "NIST公布Champlain Towers South部分倒塌原因 NIST Releases Technical Findings on What Caused the 2021 Partial Collapse of Champlain Towers South NIST认定2021年Champlain Towers South部分倒塌始于车库柱与泳池平台连接失效。 A L1 重大事件与转折 完整原文 National Institute of Standards and Technology (NIST) · 06-22 20:00 历史补采 工程、制造与基础设施":
+      - generic: NIST公布Champlain Towers South部分倒塌原因
+      - generic: NIST Releases Technical Findings on What Caused the 2021 Partial Collapse of Champlain Towers South
+      - generic: NIST认定2021年Champlain Towers South部分倒塌始于车库柱与泳池平台连接失效。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 重大事件与转折
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: National Institute of Standards and Technology (NIST)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-06-22 20:00": 06-22 20:00
+      - generic "入库时发布时间已过去 3794 小时": 历史补采
+      - generic: 工程、制造与基础设施
+    - button "NIST用激光搅拌熔融金属实现高熵合金3D打印 NIST Researchers Discover a New Way to Whisk Alloys Together With Lasers NIST团队用激光在金属3D打印中搅拌熔融金属，并用X射线实时验证高熵合金混合。 A L1 科学发现与突破 完整原文 National Institute of Standards and Technology (NIST) · 06-04 20:00 历史补采 工程、制造与基础设施":
+      - generic: NIST用激光搅拌熔融金属实现高熵合金3D打印
+      - generic: NIST Researchers Discover a New Way to Whisk Alloys Together With Lasers
+      - generic: NIST团队用激光在金属3D打印中搅拌熔融金属，并用X射线实时验证高熵合金混合。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 科学发现与突破
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: National Institute of Standards and Technology (NIST)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-06-04 20:00": 06-04 20:00
+      - generic "入库时发布时间已过去 4226 小时": 历史补采
+      - generic: 工程、制造与基础设施
+    - button "NIST发布万枚指纹标注数据集与开源质量评估软件 NIST Helps Fingerprint Examiners With New Data and Software Release NIST发布1万枚全标注指纹数据集及开源质量评估软件OpenLQM，助力取证指纹检验与AI训练。 A L1 开源数据集与基准 完整原文 National Institute of Standards and Technology (NIST) · 03-23 20:00 历史补采 信息技术与人工智能":
+      - generic: NIST发布万枚指纹标注数据集与开源质量评估软件
+      - generic: NIST Helps Fingerprint Examiners With New Data and Software Release
+      - generic: NIST发布1万枚全标注指纹数据集及开源质量评估软件OpenLQM，助力取证指纹检验与AI训练。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 开源数据集与基准
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: National Institute of Standards and Technology (NIST)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-03-23 20:00": 03-23 20:00
+      - generic "入库时发布时间已过去 5978 小时": 历史补采
+      - generic: 信息技术与人工智能
+    - button "NIST发布法医DNA参考物质RM 8043 NIST Releases New Forensic Genetic Reference Material to Help Crime Laboratories Analyze Challenging Cases NIST发布法医DNA参考物质RM 8043，首次纳入降解DNA及多人混合样本，助实验室验证分析。 A L1 技术与产品发布 完整原文 National Institute of Standards and Technology (NIST) · 02-17 20:00 历史补采 生命科学与医疗健康":
+      - generic: NIST发布法医DNA参考物质RM 8043
+      - generic: NIST Releases New Forensic Genetic Reference Material to Help Crime Laboratories Analyze Challenging Cases
+      - generic: NIST发布法医DNA参考物质RM 8043，首次纳入降解DNA及多人混合样本，助实验室验证分析。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 技术与产品发布
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: National Institute of Standards and Technology (NIST)
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2026-02-17 20:00": 02-17 20:00
+      - generic "入库时发布时间已过去 6794 小时": 历史补采
+      - generic: 生命科学与医疗健康
+    - button "IETF发布2025年净零与碳足迹更新 Net zero update for 2025 IETF公布2025年碳足迹较2024年略降，并介绍可持续会议与减废举措。 A L1 例行公报通知 完整原文 IETF · 2025-12-18 历史补采 能源、资源与生态环境":
+      - generic: IETF发布2025年净零与碳足迹更新
+      - generic: Net zero update for 2025
+      - generic: IETF公布2025年碳足迹较2024年略降，并介绍可持续会议与减废举措。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 例行公报通知
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: IETF
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2025-12-18 03:53": 2025-12-18
+      - generic "入库时发布时间已过去 8274 小时": 历史补采
+      - generic: 能源、资源与生态环境
+    - 'button "IETF 123 IAB公开会议：WSIS+20、IGF与奥运转播服务 IAB Open session at IETF 123: WSIS+20 and IGF Updates, Olympic Broadcast Services IETF 123马德里IAB公开会议更新WSIS+20与IGF进展，并介绍奥运转播服务如何依赖IETF技术。 A L1 例行公报通知 完整原文 IETF · 2025-08-05 历史补采 信息技术与人工智能"':
+      - generic: IETF 123 IAB公开会议：WSIS+20、IGF与奥运转播服务
+      - generic: "IAB Open session at IETF 123: WSIS+20 and IGF Updates, Olympic Broadcast Services"
+      - generic: IETF 123马德里IAB公开会议更新WSIS+20与IGF进展，并介绍奥运转播服务如何依赖IETF技术。
+      - generic "价值层级 A：具备明确新增事实、一手证据或跨领域研究价值，值得优先精读":
+        - generic: A
+      - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+      - generic: 例行公报通知
+      - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+      - generic: IETF
+      - generic: ·
+      - generic "原文发布（北京时间 UTC+8）：2025-08-05 19:57": 2025-08-05
+      - generic "入库时发布时间已过去 11498 小时": 历史补采
+      - generic: 信息技术与人工智能
+  - button "☆ 收藏"
+  - button "稍后阅读"
+  - button "标为未读"
+  - button "不感兴趣"
+  - button "小"
+  - button "中"
+  - button "大"
+  - button "无衬线清晰"
+  - button "衬线书卷"
+  - button "窄"
+  - button "宽"
+  - button "沉浸阅读"
+  - textbox "正文关键词/引语高亮…"
+  - button "复制选中"
+  - button "导出 MD"
+  - link "原文 ↗":
+    - /url: https://arxiv.org/abs/2611.33794
+  - button "关闭"
+  - article:
+    - heading "保留还是回滚？自改进VLA与端到端具身策略的闭环外评审" [level=1]
+    - generic: Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies
+    - text: 机构：ArXiv AI
+    - generic: （学术期刊）
+    - generic: "文章 #1331"
+    - generic "价值层级 A：重要信息：值得主动阅读，有明确新信息、影响或研究价值":
+      - generic: A
+    - generic: 专业研究论文
+    - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+    - generic "政府监管机构、央行、国际组织、当事企业官网公告或原始论文库（距事实最近）": L1
+    - generic: ArXiv AI
+    - generic: 待核实
+    - generic "提出闭环外密封评审；操纵中65/196失败被误收，实车6盲对均优于起点，证据强但属预印本。":
+      - generic: "80"
+      - generic: 置信 84%
+    - generic "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）": 完整原文
+    - text: 原文：
+    - link "https://arxiv.org/abs/2611.33794":
+      - /url: https://arxiv.org/abs/2611.33794
+    - generic: 站点：arxiv.org
+    - generic: 登记来源：此条非注册中心采集链路入库
+    - generic: 五维时间语义（统一北京时间 UTC+8）
+    - generic "窗口内实际发布（published=2026-11-27）": 窗口内新发
+    - generic "现实发生：发生日未载明":
+      - generic: 现实发生
+      - generic: 发生日未载明
+    - generic "原文发布（北京时间 UTC+8）：2026-11-27 13:00:00 · 精确时刻":
+      - generic: 原文发布
+      - generic: 精确时刻
+      - generic: 2026-11-27 13:00
+      - generic: 11-27 13:00
+    - generic "实质更新（北京时间 UTC+8）：2026-11-27 13:00:00 · 精确时刻":
+      - generic: 实质更新
+      - generic: 精确时刻
+      - generic: 2026-11-27 13:00
+      - generic: 11-27 13:00
+    - generic "首次发现（北京时间 UTC+8）：2026-11-27 23:19:48 · 精确时刻":
+      - generic: 首次发现
+      - generic: 精确时刻
+      - generic: 2026-11-27 23:19
+      - generic: 11-27 23:19
+    - generic "系统入库（北京时间 UTC+8）：2026-11-27 23:19:48 · 精确时刻":
+      - generic: 系统入库
+      - generic: 精确时刻
+      - generic: 2026-11-27 23:19
+      - generic: 11-27 23:19
+    - button "判定与来源溯源（时间 · 领域 · 语种） 展开":
+      - generic: 判定与来源溯源（时间 · 领域 · 语种）
+      - generic: 展开
+    - heading "核心概述" [level=2]
+    - generic: AI 提炼概述
+    - paragraph: 提出SealedLoop闭环外评审框架，用独立评审判断具身策略自改进是否真实有效。
+    - generic "由大语言模型基于现有材料提炼的结构化摘要或推断，不等同于原文事实":
+      - generic: AI 归纳分析
+    - generic: AI 结构化归纳与 L2/L3 分析（模型提炼，核实时请对照下方一手引语与正文）
+    - generic: cn:deepseek-v4-flash · 2026-11-28.3
+    - generic: 核心事实要点
+    - list:
+      - listitem: 操作任务中，成功分类器在一代内接受了196次失败中的65次。
+      - listitem: 驾驶中，在环内帧提升的策略到未见城市失效，精确在环评审仍会保留8/15。
+      - listitem: 密封测试接受12个真实增益中的11个，未接受59个损失中的任何一个。
+    - generic: 为什么重要
+    - paragraph: 它把自改进具身策略的评审独立性问题变成可检验的方法论：闭环内评审即使准确，也可能因分布偏移而误判；密封评审可降低保留更差策略的风险。
+    - generic: 潜在影响推断（非已发生事实）
+    - paragraph: 推断：若被复现并标准化，可能成为VLA/具身策略自改进的评估基线，影响论文评测、模型发布与实车部署的安全门槛；也可能推动独立第三方评审和顺序检验在机器人学习中的采用。
+    - generic: 不确定性与局限：预印本未经同行评审；密封评审的独立性、可复现性、真实车辆实验规模与统计细节、跨任务泛化性、计算与标注成本，以及能否推广到开放世界仍需验证。
+    - generic "直接源自官方/原始材料，且已完成原文逐字或段落级引语核对":
+      - generic: 已核实一手证据
+    - generic: 原文证据摘录（原句对照）
+    - list:
+      - listitem: "“We introduce SealedLoop, an evaluation framework that adds a sealed judge: an evaluator outside the loop that the improver cannot see or optimize against.”"
+      - listitem: “In manipulation, a success classifier accepted 65 of 196 failures in one generation.”
+      - listitem: “These results show that evidence from inside the loop, however accurate, is not enough to decide whether a policy has improved.”
+    - generic "查看评分维度与模型开销明细"
+    - generic "价值层级 A 规则判定依据"
+    - heading "完整原文" [level=2]
+    - generic: 原文正文 · 全文已提取
+    - generic: "arXiv:2611.33794v1 Announce Type: new Abstract: Self-improvement is now a practical recipe for embodied policies: a policy collects experience, is retrained, and is kept when a judge rates it higher. However, the judge is usually trained or chosen inside the same loop, so its evidence is not independent of the policy. We introduce SealedLoop, an evaluation framework that adds a sealed judge: an evaluator outside the loop that the improver cannot see or optimize against. A new policy is kept only when a sequential test on the sealed judge confirms the gain, with a bounded probability of keeping a worse one. Running the same loop under each judge, we separate two sources of a false gain, which we call judge error (the loop's judge is wrong on its own data) and transfer gap (a real gain there does not carry over to unseen conditions). We evaluate on LIBERO manipulation, NAVSIM driving, and a full-scale real vehicle. In manipulation, a success classifier accepted 65 of 196 failures in one generation. In driving, policies that gain on the loop's own frames lose in an unseen city, so even an exact in-loop judge would keep 8/15 of them. When the sealed test decides, a driving loop built to improve ends with a better policy than under its own critic (0.674 against 0.649 PDMS, from 0.638), and on driving pairs with known sealed gain the test accepted 11 of 12 real gains and none of 59 losses. In a real-world field experiment on a published improvement step, the reinforced version drove further into a curve than the version it started from in all 6 blind pairs, though neither completed it. These results show that evidence from inside the loop, however accurate, is not enough to decide whether a policy has improved. SealedLoop offers a foundation for trustworthy self-improvement of embodied policies, in which progress is judged by evidence the improving system cannot influence."
+    - heading "我的研究笔记" [level=2]
+    - generic: 人工研判区 · 导出时独立保留
+    - textbox "记录你的判断、疑问、后续核实线索…": v062独立复审：原始arXiv页面核对为2026-11-25提交的SealedLoop预印本。价值是引入闭环外评审，避免自改进策略迎合评判器。当前工作台只有摘要却标完整原文，且日期为11-27，需区分提交与公告时间。研究结果尚需全文和独立复现，不当作已证实部署收益。
+    - generic: 已保存至本地笔记库 · 渠道依据：URL 规则：官方/原始发布机构域名
+    - button "保存笔记" [active]

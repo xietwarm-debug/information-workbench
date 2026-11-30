@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-11-30T08:40:14Z",
+  "db": "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\offline-diagnostic.db",
+  "apply": true,
+  "actor": "deploy",
+  "steps_requested": [
+    "schema",
+    "domain",
+    "fulltext"
+  ],
+  "steps": [
+    {
+      "step": "schema",
+      "before_revision": "0015_v062_data_migration_log",
+      "table_count": 78,
+      "create_all": "skipped (表已存在)",
+      "tables_after": 78,
+      "upgrade_head": {
+        "exit": 0,
+        "tail": [
+          "INFO  [alembic.runtime.migration] Context impl SQLiteImpl.",
+          "INFO  [alembic.runtime.migration] Will assume non-transactional DDL."
+        ]
+      },
+      "after_revision": "0015_v062_data_migration_log",
+      "ledger_id": 8,
+      "rows_changed": 0
+    },
+    {
+      "step": "domain",
+      "status": "applied",
+      "rows_changed": 0,
+      "detail": {
+        "generated_at": "2026-11-30T08:40:15Z",
+        "step": "domain",
+        "step_version": "1",
+        "mode": "apply",
+        "actor": "deploy",
+        "db": "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\offline-diagnostic.db",
+        "schema_fallback": [],
+        "policy": {
+          "host_field": "articles.source_host",
+          "domain_field": "articles.primary_domain",
+          "vocabulary": [
+            "UNKNOWN",
+            "人口与社会趋势",
+            "人文、历史与文化",
+            "信息技术与人工智能",
+            "商业、产业与企业动态",
+            "国际关系与地缘政治",
+            "工程、制造与基础设施",
+            "政治、政策与法律",
+            "教育与社会发展",
+            "数学与基础科学",
+            "生命科学与医疗健康",
+            "经济、金融与资本市场",
+            "能源、资源与生态环境"
+          ],
+          "precedence": "来源受控分类 → 内容推断(conf>=0.5) → UNKNOWN"
+        },
+        "distribution_before": {
+          "信息技术与人工智能": 727,
+          "生命科学与医疗健康": 496,
+          "数学与基础科学": 303,
+          "经济、金融与资本市场": 281,
+          "政治、政策与法律": 236,
+          "工程、制造与基础设施": 153,
+          "(NULL)": 132,
+          "商业、产业与企业动态": 130,
+          "能源、资源与生态环境": 111,
+          "国际关系与地缘政治": 64,
+          "教育与社会发展": 55,
+          "人文、历史与文化": 43,
+          "人口与社会趋势": 27
+        },
+        "articles_total": 2758,
+        "source_host_backfilled": 0,
+        "source_host_unavailable": 1,
+        "rows_changed": 0,
+        "host_form_rows": 0,
+        "basis": {},
+        "moved": [],
+        "host_values": [],
+        "distribution_after": {
+          "信息技术与人工智能": 727,
+          "生命科学与医疗健康": 496,
+          "数学与基础科学": 303,
+          "经济、金融与资本市场": 281,
+          "政治、政策与法律": 236,
+          "工程、制造与基础设施": 153,
+          "(NULL)": 132,
+          "商业、产业与企业动态": 130,
+          "能源、资源与生态环境": 111,
+          "国际关系与地缘政治": 64,
+          "教育与社会发展": 55,
+          "人文、历史与文化": 43,
+          "人口与社会趋势": 27
+        },
+        "validation": {
+          "distinct_values": 13,
+          "legal": 13,
+          "null_pending": 1,
+          "illegal": []
+        },
+        "elapsed_s": 0.17,
+        "rollback": "python research/v0.6.2/scripts/domain_migration.py --rollback --apply",
+        "record_path": "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\research\\v0.6.2\\records\\domain_migration_noop.json"
+      },
+      "ledger_id": 9
+    },
+    {
+      "step": "fulltext",
+      "status": "applied",
+      "plugin": ".\\research\\v0.6.2\\scripts\\fulltext_repair.py",
+      "exit": 0,
+      "cmd": "-X utf8 E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\research\\v0.6.2\\scripts\\fulltext_repair.py --db E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\offline-diagnostic.db --grade-only --apply",
+      "tail": [
+        "  },",
+        "  \"applied\": true",
+        "}"
+      ],
+      "rows_changed": 0,
+      "ledger_id": 10
+    }
+  ],
+  "rows_changed_total": 0,
+  "elapsed_s": 1.61
+}

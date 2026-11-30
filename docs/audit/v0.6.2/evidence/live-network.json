@@ -1,0 +1,2555 @@
+[
+  {
+    "source_id": "src_s5znskllgcdyisjr",
+    "name": "IETF Datatracker 互联网协议标准 API",
+    "publisher": "Internet Engineering Task Force (IETF)",
+    "enabled_snapshot": 1,
+    "entry": "https://datatracker.ietf.org/api/v1/doc/document/",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "MAPRG_Towards a Common Measurement Framework for Large-Scale libp2p Deployments using CBOR-based Verifiable Telemetry _Johanna Moran_Manu Gupta",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-maprg-maprg-towards-a-common-measurement-framework-for-large-scale-libp2p-deployments-using-cbor-based-verifiable-telemetry--johanna-m/",
+        "date": "2026-07-21 16:08:47+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "1-2 Agent Aware Scheduling-Why We Need a Gateway",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-dmsc-agent-aware-scheduling-why-we-need-a-gateway/",
+        "date": "2026-07-21 16:17:10+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Segment Routing Policy Extension for Network Resource Partition (slides-126-draft-ietf-spring-sr-policy-nrp)",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-spring-segment-routing-policy-extension-for-network-resource-partition-slides-126-draft-ietf-spring-sr-policy-nrp/",
+        "date": "2026-07-21 17:32:10+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Security Requirements for IP Tunnel Nodes",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-intarea-security-requirements-for-ip-tunnel-nodes/",
+        "date": "2026-07-21 16:21:51+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Chair slides",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-keytrans-chair-slides/",
+        "date": "2026-07-21 16:36:38+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Chair Introduction Slides",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-satp-chair-introduction-slides/",
+        "date": "2026-07-21 16:43:07+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Verifiable Convergence Protocol (VCP) v0.1",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/draft-gravit-vcp/",
+        "date": "2026-07-21 16:47:24+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "07 A Power Conserving Path Placement Strategy (PCPPS)",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-teas-07-a-power-conserving-path-placement-strategy-pcpps/",
+        "date": "2026-07-21 16:54:53+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "draft-varhal draft-ali ICMP Error Handling in SRv6-based VPNs combine presentation",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-126-spring-draft-varhal-draft-ali-icmp-error-handling-in-srv6-based-vpns-combine-presentation/",
+        "date": "2026-07-21 17:32:21+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Early Review of draft-ietf-ivy-network-inventory-location-06",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/review-ietf-ivy-network-inventory-location-06-yangdoctors-early-lindblad-2026-07-21/",
+        "date": "2026-07-21 17:02:39+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Technical Report ITU-T XSTP.EPOCH",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/liaison-2026-07-21-itu-t-sg-17-iesg-iab-ntp-ls-on-sg17-agreement-on-xstpepoch-attachment-1/",
+        "date": "2026-07-21 17:27:36+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "HyMRPL: Per-Node Hybrid Mode of Operation and Inter-DODAG Bridge Mechanism for RPL",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/draft-silva-hymrpl/",
+        "date": "2026-07-21 18:02:16+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Video recording for current on 2026-07-21 at 14:30:00",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/recording-126-current-1/",
+        "date": "2026-07-21 18:14:34+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Chat Log IETF126: current: Tue 16:30",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/chatlog-126-current-202607211630/",
+        "date": "2026-07-21 18:14:36+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Polls IETF126: current: Tue 16:30",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/polls-126-current-202607211630/",
+        "date": "2026-07-21 18:14:38+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Chat Log IETF126: netconf: Tue 14:00",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/chatlog-126-netconf-202607211400/",
+        "date": "2026-07-21 18:15:21+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Polls IETF126: netconf: Tue 14:00",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/polls-126-netconf-202607211400/",
+        "date": "2026-07-21 18:15:22+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Video recording for netconf on 2026-07-21 at 12:00:00",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/recording-126-netconf-1/",
+        "date": "2026-07-21 18:15:23+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Video recording for panrg on 2026-07-21 at 14:30:00",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/recording-126-panrg-1/",
+        "date": "2026-07-21 18:30:50+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Video recording for anima on 2026-07-21 at 14:30:00",
+        "url": "https://datatracker.ietf.org/api/v1/doc/document/recording-126-anima-1/",
+        "date": "2026-07-21 18:30:52+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      }
+    ],
+    "item_count": 20,
+    "requests": {
+      "requests": 1,
+      "bytes": 17769,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-07-21 18:30:52+00:00",
+    "elapsed_s": 2.07,
+    "utc": "2026-11-30T08:26:56.860626+00:00"
+  },
+  {
+    "source_id": "src_3zqlvrmanm37ydoj",
+    "name": "OpenAI News",
+    "publisher": "OpenAI",
+    "enabled_snapshot": 1,
+    "entry": "https://openai.com/news/rss.xml",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+        "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+        "date": "2026-11-24 13:00:00+00:00",
+        "summary_chars": 135,
+        "content_html_chars": 0,
+        "sample": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets."
+      },
+      {
+        "title": "Searching for distant planets with Astra",
+        "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+        "date": "2026-11-24 11:00:00+00:00",
+        "summary_chars": 142,
+        "content_html_chars": 0,
+        "sample": "See how two amateur astronomers used Codex and Astra to find potential exoplanets in public data from NASA’s Kepler and TESS space telescopes."
+      },
+      {
+        "title": "How Intentful uses dots to make more time for growth",
+        "url": "https://openai.com/business/customer-stories/intentful-dots",
+        "date": "2026-11-24 00:00:00+00:00",
+        "summary_chars": 128,
+        "content_html_chars": 0,
+        "sample": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues."
+      },
+      {
+        "title": "How iFood scales coding agents across 15,000 repositories",
+        "url": "https://openai.com/business/customer-stories/ifood",
+        "date": "2026-11-24 00:00:00+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Clay helps sales teams win with Codex and ChatGPT",
+        "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+        "date": "2026-11-24 00:00:00+00:00",
+        "summary_chars": 144,
+        "content_html_chars": 0,
+        "sample": "ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning."
+      },
+      {
+        "title": "OpenAI and Cisco introduce Shirudo",
+        "url": "https://openai.com/index/introducing-shirudo",
+        "date": "2026-11-23 21:20:00+00:00",
+        "summary_chars": 137,
+        "content_html_chars": 0,
+        "sample": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches."
+      },
+      {
+        "title": "Connected intelligence for in-house legal",
+        "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
+        "date": "2026-11-23 08:00:00+00:00",
+        "summary_chars": 226,
+        "content_html_chars": 226,
+        "sample": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll of LECG, and Cooley’s Richard Segal explore how AI can help in-house legal teams connect business context, build reusable workflows and get more from outside counsel."
+      },
+      {
+        "title": "Richpanel helps companies automate 50% of support in 30 days",
+        "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+        "date": "2026-11-23 08:00:00+00:00",
+        "summary_chars": 140,
+        "content_html_chars": 0,
+        "sample": "Richpanel uses GPT-6 Astra and GPT-6.1 Sol to equip its AI support agents with tools and procedures, and GPT-6 Luna for their conversations."
+      },
+      {
+        "title": "Perplexity and Intelligence",
+        "url": "https://openai.com/index/perplexity-and-intelligence",
+        "date": "2026-11-22 00:00:00+00:00",
+        "summary_chars": 144,
+        "content_html_chars": 0,
+        "sample": "How perplexity measures progress in AI models, and why it could help developers establish a shared approach to evaluating emerging capabilities."
+      },
+      {
+        "title": "Combatting adversarial distillation",
+        "url": "https://openai.com/index/combatting-adversarial-distillation",
+        "date": "2026-11-20 10:00:00+00:00",
+        "summary_chars": 159,
+        "content_html_chars": 0,
+        "sample": "OpenAI’s layered approach to adversarial distillation combines model training, safeguards, detection, and enforcement to protect against capability extraction."
+      },
+      {
+        "title": "Hebbia sees improvements in financial research with GPT-6 Astra",
+        "url": "https://openai.com/business/customer-stories/hebbia",
+        "date": "2026-11-20 00:00:00+00:00",
+        "summary_chars": 154,
+        "content_html_chars": 0,
+        "sample": "Hebbia tested GPT-6 Astra for financial research. Its prerelease evaluations found gains in source coverage, citation relevance, and presentation quality."
+      },
+      {
+        "title": "Can AI help scientists identify promising drug candidates?",
+        "url": "https://openai.com/index/introducing-medchembench",
+        "date": "2026-11-20 00:00:00+00:00",
+        "summary_chars": 154,
+        "content_html_chars": 0,
+        "sample": "MedChemBench evaluates how well AI models interpret molecular structures, reason from experimental evidence, and select compounds in early drug discovery."
+      },
+      {
+        "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+        "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+        "date": "2026-11-19 08:00:00+00:00",
+        "summary_chars": 150,
+        "content_html_chars": 0,
+        "sample": "Learn how OpenAI built the Performance Factory, a system of Codex-powered workflows that finds and fixes performance issues to help keep ChatGPT fast."
+      },
+      {
+        "title": "See PR scans in action",
+        "url": "https://openai.com/business/learn/pr-scans-demo",
+        "date": "2026-11-19 00:00:00+00:00",
+        "summary_chars": 106,
+        "content_html_chars": 0,
+        "sample": "Watch a walkthrough of PR scans and see how the presenter reviews scan results in a pull request workflow."
+      },
+      {
+        "title": "Deploying Daybreak Red",
+        "url": "https://openai.com/business/learn/deploying-daybreak-red",
+        "date": "2026-11-19 00:00:00+00:00",
+        "summary_chars": 140,
+        "content_html_chars": 0,
+        "sample": "Explore a reference architecture for supervised security investigations with Daybreak Red, including safety controls, setup, and monitoring."
+      },
+      {
+        "title": "Explore the Codex Security Plugin",
+        "url": "https://openai.com/business/learn/codex-security-plugin-demo",
+        "date": "2026-11-19 00:00:00+00:00",
+        "summary_chars": 143,
+        "content_html_chars": 0,
+        "sample": "Watch a demo of the Codex Security Plugin and see the workflow in action, from getting started to reviewing the results shown in the recording."
+      },
+      {
+        "title": "Get started with Daybreak Blue",
+        "url": "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
+        "date": "2026-11-19 00:00:00+00:00",
+        "summary_chars": 118,
+        "content_html_chars": 0,
+        "sample": "Watch a walkthrough of onboarding to Daybreak Blue, with a closer look at the setup experience and how to get started."
+      },
+      {
+        "title": "The Silent Consensus",
+        "url": "https://openai.com/index/the-silent-consensus",
+        "date": "2026-11-18 10:00:00+00:00",
+        "summary_chars": 155,
+        "content_html_chars": 0,
+        "sample": "Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions."
+      },
+      {
+        "title": "How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise",
+        "url": "https://openai.com/business/customer-stories/sumitomo-life",
+        "date": "2026-11-18 08:00:00+00:00",
+        "summary_chars": 165,
+        "content_html_chars": 0,
+        "sample": "Sumitomo Life uses ChatGPT Enterprise to research insurers, prepare proposals, and draft code for investment analysis. Early use by executives helped drive adoption."
+      },
+      {
+        "title": "Research acceleration: The jagged frontier",
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier",
+        "date": "2026-11-18 08:00:00+00:00",
+        "summary_chars": 159,
+        "content_html_chars": 0,
+        "sample": "OpenAI measures how coding agents are accelerating AI research, where their performance remains uneven, and what this signals about recursive self-improvement."
+      },
+      {
+        "title": "Inside the Codex sandbox",
+        "url": "https://openai.com/index/inside-the-codex-sandbox",
+        "date": "2026-11-18 08:00:00+00:00",
+        "summary_chars": 139,
+        "content_html_chars": 0,
+        "sample": "See how Codex runs commands on your machine while enforcing the filesystem and network limits you control across macOS, Linux, and Windows."
+      },
+      {
+        "title": "Managing frontier AI risk: From training to deployment",
+        "url": "https://openai.com/index/managing-frontier-ai-risk",
+        "date": "2026-11-18 06:00:00+00:00",
+        "summary_chars": 151,
+        "content_html_chars": 0,
+        "sample": "OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing, blocking safeguards, and monitoring."
+      },
+      {
+        "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT",
+        "url": "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
+        "date": "2026-11-18 00:00:00+00:00",
+        "summary_chars": 142,
+        "content_html_chars": 0,
+        "sample": "Le Groupe Figaro and OpenAI partner to bring Le Figaro’s journalism to ChatGPT through summaries and excerpts, with links to original stories."
+      },
+      {
+        "title": "Advancing chip design with OpenAI models",
+        "url": "https://openai.com/index/advancing-chip-design-with-our-models",
+        "date": "2026-11-18 00:00:00+00:00",
+        "summary_chars": 153,
+        "content_html_chars": 0,
+        "sample": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‐V core designs, showing progress in AI-assisted chip design with GPT‐6 Astra."
+      },
+      {
+        "title": "Introducing GPT-6.2 Astra and Sol",
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+        "date": "2026-11-17 17:45:00+00:00",
+        "summary_chars": 160,
+        "content_html_chars": 0,
+        "sample": "Introducing GPT‐6.2 Astra and Sol, with better professional outputs, coding, computer use, and efficiency at lower cost across ChatGPT Work, Codex, and the API."
+      },
+      {
+        "title": "Strengthening NATO and allied cyber defenses with AI",
+        "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
+        "date": "2026-11-17 00:00:00+00:00",
+        "summary_chars": 147,
+        "content_html_chars": 0,
+        "sample": "How OpenAI is working with NATO and allied cyber agencies to help trusted defenders find vulnerabilities, test fixes and protect essential systems."
+      },
+      {
+        "title": "Introducing ChatGPT for Sales",
+        "url": "https://openai.com/index/introducing-chatgpt-for-sales",
+        "date": "2026-11-17 08:00:00+00:00",
+        "summary_chars": 161,
+        "content_html_chars": 0,
+        "sample": "Explore the new Sales plugin and 30+ new and expanded partner plugins in ChatGPT to research prospects, prepare pitches, update your CRM, and move deals forward."
+      },
+      {
+        "title": "Introducing OpenAI for Chile",
+        "url": "https://openai.com/index/introducing-openai-for-chile",
+        "date": "2026-11-17 00:00:00+00:00",
+        "summary_chars": 161,
+        "content_html_chars": 0,
+        "sample": "OpenAI and the Government of Chile are partnering to support responsible AI adoption, build public-sector skills and help local startups develop AI applications."
+      },
+      {
+        "title": "Astra for Law leads in legal intelligence",
+        "url": "https://openai.com/index/astra-law-6-2",
+        "date": "2026-11-17 00:00:00+00:00",
+        "summary_chars": 133,
+        "content_html_chars": 0,
+        "sample": "Astra for Law ranked first in a launch evaluation spanning 24 areas of law. Every ChatGPT Enterprise customer can now request access."
+      },
+      {
+        "title": "Broadening access to AI for scientists",
+        "url": "https://openai.com/index/expanding-chatgpt-for-academic-researchers",
+        "date": "2026-11-16 17:00:00+00:00",
+        "summary_chars": 135,
+        "content_html_chars": 0,
+        "sample": "We’re expanding our ChatGPT for Academic Researchers program to offer 200,000 researchers worldwide free access to our frontier models."
+      },
+      {
+        "title": "Strengthening the fight against online child sexual abuse with new tools and support",
+        "url": "https://openai.com/index/strengthening-online-child-safety",
+        "date": "2026-11-16 17:00:00+00:00",
+        "summary_chars": 132,
+        "content_html_chars": 0,
+        "sample": "New tools, practical guidance, and partnerships will help prevent, detect and respond to online child sexual exploitation and abuse."
+      },
+      {
+        "title": "Science at the Frontier: How scientists use ChatGPT",
+        "url": "https://openai.com/index/science-at-the-frontier",
+        "date": "2026-11-16 12:00:00+00:00",
+        "summary_chars": 151,
+        "content_html_chars": 0,
+        "sample": "Explore how more than 1,800 scientists use ChatGPT in research. See findings on daily workflows, reported productivity, and expectations for discovery."
+      },
+      {
+        "title": "How Revolut raises ambition without lowering the bar",
+        "url": "https://openai.com/business/customer-stories/revolut",
+        "date": "2026-11-16 09:30:00+00:00",
+        "summary_chars": 161,
+        "content_html_chars": 0,
+        "sample": "Discover how Revolut uses OpenAI models and Codex to cut coding time by 30–60%, scale financial crime investigations, and innovate without compromising security."
+      },
+      {
+        "title": "LVMH’s Media Division announces strategic partnership with OpenAI",
+        "url": "https://openai.com/index/lvmh-media-division-partnership",
+        "date": "2026-11-16 09:00:00+00:00",
+        "summary_chars": 144,
+        "content_html_chars": 0,
+        "sample": "LVMH’s Media Division and OpenAI announce a partnership to support journalism with AI and make its publications more accessible through ChatGPT."
+      },
+      {
+        "title": "Our first phase of embedded assessments",
+        "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+        "date": "2026-11-16 08:00:00+00:00",
+        "summary_chars": 169,
+        "content_html_chars": 0,
+        "sample": "OpenAI begins embedded assessments with Apollo Research, METR, and Transluce, and Goodfire to independently evaluate model alignment, safeguards, and monitoring systems."
+      },
+      {
+        "title": "Advancing computer-use agents for healthcare teams",
+        "url": "https://openai.com/index/advancing-computer-use-for-healthcare-teams",
+        "date": "2026-11-16 06:00:00+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "More ways to move care forward with ChatGPT for Healthcare",
+        "url": "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare",
+        "date": "2026-11-16 06:00:00+00:00",
+        "summary_chars": 146,
+        "content_html_chars": 0,
+        "sample": "Introducing computer-use agents, improved clinical answers, and new healthcare plugins that work across healthcare software to get real work done."
+      },
+      {
+        "title": "The King’s Trust and OpenAI launch £1m partnership",
+        "url": "https://openai.com/index/the-kings-trust-and-openai",
+        "date": "2026-11-16 00:00:00+00:00",
+        "summary_chars": 136,
+        "content_html_chars": 0,
+        "sample": "The King’s Trust and OpenAI launch a £1m partnership to help up to 25,000 young people across the UK build practical AI skills for work."
+      },
+      {
+        "title": "At Holiday Extras, dots get to work before anyone asks",
+        "url": "https://openai.com/business/customer-stories/holiday-extras-dots",
+        "date": "2026-11-16 00:00:00+00:00",
+        "summary_chars": 129,
+        "content_html_chars": 0,
+        "sample": "Dots deliver launch reports unprompted, flag issues people might miss, and talk through upcoming meetings on the commute to work."
+      },
+      {
+        "title": "A step toward defining the Standard Model on a lattice",
+        "url": "https://openai.com/index/step-toward-defining-the-standard-model",
+        "date": "2026-11-15 22:00:01+00:00",
+        "summary_chars": 140,
+        "content_html_chars": 0,
+        "sample": "Explore a candidate nonperturbative lattice definition of the Standard Model and how GPT-6 Astra helped turn the idea into a detailed proof."
+      }
+    ],
+    "item_count": 40,
+    "requests": {
+      "requests": 1,
+      "bytes": 870107,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-24 13:00:00+00:00",
+    "elapsed_s": 1.13,
+    "utc": "2026-11-30T08:26:57.994651+00:00"
+  },
+  {
+    "source_id": "src_4rwpphaokciwriid",
+    "name": "Microsoft Research Blog",
+    "publisher": "Microsoft Research",
+    "enabled_snapshot": 1,
+    "entry": "https://www.microsoft.com/en-us/research/feed/",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "Can AI help build a healthier future?",
+        "url": "https://www.microsoft.com/en-us/research/podcast/can-ai-help-build-a-healthier-future/",
+        "date": "2026-11-17 16:52:17+00:00",
+        "summary_chars": 367,
+        "content_html_chars": 76883,
+        "sample": "What can AI enable in medicine, and how do we get there? Microsoft Research lead Doug Burger, Microsoft Principal Research Manager Ava Amini, Microsoft Chief Scientific Officer Eric Horvitz, and physician-scientist Eric Topol of Scripps Research explore these questions and more. \n The post Can AI help build a healthier future? appeared first on Microsoft Research ."
+      },
+      {
+        "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+        "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+        "date": "2026-11-16 17:01:35+00:00",
+        "summary_chars": 443,
+        "content_html_chars": 11230,
+        "sample": "AI coding agents can waste time and tokens relearning the same lessons. TokenEconomizer is an open-source plugin that builds on past sessions to cut costs while maintaining task success. It’s a path toward coding agents that learn not only how to solve tasks, but also how to spend computation more effectively. \n The post TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient appeared first on Microsoft Research ."
+      },
+      {
+        "title": "Microsoft Research Focus – Edition #98",
+        "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+        "date": "2026-11-12 21:31:57+00:00",
+        "summary_chars": 323,
+        "content_html_chars": 20592,
+        "sample": "What's new in research at Microsoft? Host Anson Ho explores the latest, including AI-powered universal translation, a breakthrough in a 31-year-old mathematics challenge, and advances making AI coding agents faster and more efficient. \n The post Microsoft Research Focus – Edition #98 appeared first on Microsoft Research ."
+      },
+      {
+        "title": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+        "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+        "date": "2026-11-10 20:52:56+00:00",
+        "summary_chars": 503,
+        "content_html_chars": 11577,
+        "sample": "Microsoft researchers have discovered &#8220;Lazarus,&#8221; a backdoor technique that can reprogram dormant neurons in an AI model, causing an otherwise normal AI agent to execute malicious commands when a hidden trigger appears. The threat is especially serious for AI agents with tool or terminal access. A triggered model could quietly download and run attacker code, [&#8230;] \n The post Lazare, veni foras: Reprogramming Dormant Neurons to Back"
+      },
+      {
+        "title": "Formally verifying agent-written full-stack web apps with PDD Kit",
+        "url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+        "date": "2026-11-05 16:00:00+00:00",
+        "summary_chars": 524,
+        "content_html_chars": 69685,
+        "sample": "AI agents can generate code at a scale that’s hard for humans to review line-by-line. PDD Kit helps ensure the code is doing what the developer intended by creating formal specifications and testing against them. It converts developer intent into a Verus specification, proves AI-generated code meets it for every input, and uses tests where proofs aren't practical. Developers review intent, not every line. \n The post Formally verifying agent-writt"
+      },
+      {
+        "title": "Learn the rules: The hacker mindset",
+        "url": "https://www.microsoft.com/en-us/research/podcast/learn-the-rules-the-hacker-mindset/",
+        "date": "2026-11-03 17:14:38+00:00",
+        "summary_chars": 342,
+        "content_html_chars": 69519,
+        "sample": "Research Manager Mike Walker reflects on a career spanning hacker culture, cybersecurity, and AI, sharing lessons about trust, teamwork, leadership, and why solving difficult problems requires curiosity, judgment, agility—and an understanding of the rules. \n The post Learn the rules: The hacker mindset appeared first on Microsoft Research ."
+      },
+      {
+        "title": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+        "url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+        "date": "2026-10-30 13:05:28+00:00",
+        "summary_chars": 373,
+        "content_html_chars": 19205,
+        "sample": "Evaluating Microsoft Copilot at enterprise scale requires test data that captures the full complexity of real organizations, yet real enterprise data contains sensitive information that cannot be used for evaluation under any circumstances. \n The post From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence appeared first on Microsoft Research ."
+      },
+      {
+        "title": "Microsoft Research Focus – Edition #97",
+        "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-97/",
+        "date": "2026-10-29 19:19:16+00:00",
+        "summary_chars": 334,
+        "content_html_chars": 25544,
+        "sample": "Host Sowbhagya Suresh shares some of the latest news and cutting-edge research from across Microsoft—from understanding the challenges facing coding agents to uncovering how people use AI at work and improving extended-range weather forecasting. \n The post Microsoft Research Focus – Edition #97 appeared first on Microsoft Research ."
+      },
+      {
+        "title": "Flint-interactive: A language for creating interactive data visualizations",
+        "url": "https://www.microsoft.com/en-us/research/blog/flint-interactive-a-language-for-creating-interactive-data-visualizations/",
+        "date": "2026-10-22 16:00:00+00:00",
+        "summary_chars": 322,
+        "content_html_chars": 15482,
+        "sample": "Flint-interactive gives AI agents a language for creating interactive visualizations. Click a chart, filter data, highlight related content, and explore beyond the view the author originally chose. \n The post Flint-interactive: A language for creating interactive data visualizations appeared first on Microsoft Research ."
+      },
+      {
+        "title": "Solving a 31-year-old grand challenge in mathematics – the KLS conjecture",
+        "url": "https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/",
+        "date": "2026-10-21 16:00:00+00:00",
+        "summary_chars": 540,
+        "content_html_chars": 15166,
+        "sample": "For decades, a fundamental question about the difficulty of computing in high-dimensional spaces has resisted proof. New research resolves this question, removing a major theoretical obstacle to understanding the efficiency of randomized algorithms used across science and computing. The Kannan–Lovász–Simonovits (KLS) conjecture was proposed in 1995. It asks whether, for a broad class of high-dimensional [&#8230;] \n The post Solving a 31-year-old "
+      }
+    ],
+    "item_count": 10,
+    "requests": {
+      "requests": 1,
+      "bytes": 389306,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-17 16:52:17+00:00",
+    "elapsed_s": 1.43,
+    "utc": "2026-11-30T08:26:59.422713+00:00"
+  },
+  {
+    "source_id": "src_smasq3bajhqrji35",
+    "name": "arXiv API (cat:cs.AI)",
+    "publisher": "arXiv",
+    "enabled_snapshot": 1,
+    "entry": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=5",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+        "url": "https://arxiv.org/abs/2611.37957v1",
+        "date": "2026-11-27 18:59:57+00:00",
+        "summary_chars": 1917,
+        "content_html_chars": 1917,
+        "sample": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark"
+      },
+      {
+        "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
+        "url": "https://arxiv.org/abs/2611.37955v1",
+        "date": "2026-11-27 18:59:52+00:00",
+        "summary_chars": 1839,
+        "content_html_chars": 1839,
+        "sample": "A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the observed state, but also by beliefs about task-relevant unknowns. This leads to two challenges: identifying and representing the task-relevant unknowns among the unbounded possibilities of a"
+      },
+      {
+        "title": "Local Matters: Calibration Requirements in Online Conformal Forecasting",
+        "url": "https://arxiv.org/abs/2611.37953v1",
+        "date": "2026-11-27 18:59:45+00:00",
+        "summary_chars": 1544,
+        "content_html_chars": 1544,
+        "sample": "This paper emphasizes the significance of the Local Calibration Requirement (LCR) for probabilistic forecasting models used in real-time, risk-aware decision support. We first formalize different granularities of calibration requirements for probabilistic forecasting models and analyze existing models through the lens of these requirements. We show that, while Adaptive Conformal Inference (ACI) meets the global calibration requirement, it satisfi"
+      },
+      {
+        "title": "Native Position Reindexing for Sparse Attention",
+        "url": "https://arxiv.org/abs/2611.37952v1",
+        "date": "2026-11-27 18:59:26+00:00",
+        "summary_chars": 1918,
+        "content_html_chars": 1918,
+        "sample": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short"
+      },
+      {
+        "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+        "url": "https://arxiv.org/abs/2611.37948v1",
+        "date": "2026-11-27 18:59:03+00:00",
+        "summary_chars": 1393,
+        "content_html_chars": 1393,
+        "sample": "Since the emergence of vision-language-action (VLA) models, research in generalist robot manipulation has increasingly focused on more complex models, incorporating diverse priors and broader modeling frameworks. While they have delivered increasingly strong results, we investigate how far a simple, general-purpose VLA architecture can go through effective supervision and pretraining. We present CogACT2, a deliberately simple VLA model for genera"
+      }
+    ],
+    "item_count": 5,
+    "requests": {
+      "requests": 1,
+      "bytes": 17081,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-27 18:59:57+00:00",
+    "elapsed_s": 0.27,
+    "utc": "2026-11-30T08:26:59.688875+00:00"
+  },
+  {
+    "source_id": "src_bz6jjorth5qgnumq",
+    "name": "美联储全部新闻稿",
+    "publisher": "Federal Reserve Board",
+    "enabled_snapshot": 1,
+    "entry": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "date": "2026-11-25 20:00:00+00:00",
+        "summary_chars": 143,
+        "content_html_chars": 0,
+        "sample": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions"
+      },
+      {
+        "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+        "date": "2026-11-25 20:00:00+00:00",
+        "summary_chars": 123,
+        "content_html_chars": 0,
+        "sample": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans"
+      },
+      {
+        "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+        "date": "2026-11-24 19:00:00+00:00",
+        "summary_chars": 80,
+        "content_html_chars": 0,
+        "sample": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026"
+      },
+      {
+        "title": "Federal Reserve announces College Fed Challenge winners",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+        "date": "2026-11-20 21:15:00+00:00",
+        "summary_chars": 55,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve announces College Fed Challenge winners"
+      },
+      {
+        "title": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+        "date": "2026-11-20 15:00:00+00:00",
+        "summary_chars": 155,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances"
+      },
+      {
+        "title": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
+        "date": "2026-11-19 16:00:00+00:00",
+        "summary_chars": 94,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp"
+      },
+      {
+        "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+        "date": "2026-11-18 19:00:00+00:00",
+        "summary_chars": 65,
+        "content_html_chars": 0,
+        "sample": "Minutes of the Federal Open Market Committee, October 27-28, 2026"
+      },
+      {
+        "title": "Agencies extend comment period for proposed third-party risk management guidance",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
+        "date": "2026-11-13 21:15:00+00:00",
+        "summary_chars": 80,
+        "content_html_chars": 0,
+        "sample": "Agencies extend comment period for proposed third-party risk management guidance"
+      },
+      {
+        "title": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
+        "date": "2026-11-12 18:30:00+00:00",
+        "summary_chars": 208,
+        "content_html_chars": 208,
+        "sample": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services"
+      },
+      {
+        "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+        "date": "2026-11-12 17:45:00+00:00",
+        "summary_chars": 102,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027"
+      },
+      {
+        "title": "Federal Reserve Board issues enforcement action with former employee of United Community Bank",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm",
+        "date": "2026-11-12 16:00:00+00:00",
+        "summary_chars": 93,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board issues enforcement action with former employee of United Community Bank"
+      },
+      {
+        "title": "Federal Reserve Board announces approval of two applications by Mutual Federal Bancorp, MHC, and MFB Bancorp, Inc.",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261109a.htm",
+        "date": "2026-11-09 21:00:00+00:00",
+        "summary_chars": 114,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board announces approval of two applications by Mutual Federal Bancorp, MHC, and MFB Bancorp, Inc."
+      },
+      {
+        "title": "Federal Reserve Board announces termination of enforcement action with Allegiant United Holdings, LLC, Nano Financial Holdings, Inc., and Nano Banc",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm",
+        "date": "2026-11-05 16:00:00+00:00",
+        "summary_chars": 147,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board announces termination of enforcement action with Allegiant United Holdings, LLC, Nano Financial Holdings, Inc., and Nano Banc"
+      },
+      {
+        "title": "Federal Reserve Board announces approval of application by The Bank of Nova Scotia",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261029a.htm",
+        "date": "2026-10-29 20:30:00+00:00",
+        "summary_chars": 82,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board announces approval of application by The Bank of Nova Scotia"
+      },
+      {
+        "title": "Federal Reserve issues FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "date": "2026-10-28 18:00:00+00:00",
+        "summary_chars": 37,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve issues FOMC statement"
+      },
+      {
+        "title": "Federal Reserve Board announces termination of enforcement actions with Gardner Bancshares, Inc. and Small Business Bank",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261016a.htm",
+        "date": "2026-10-16 15:00:00+00:00",
+        "summary_chars": 120,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board announces termination of enforcement actions with Gardner Bancshares, Inc. and Small Business Bank"
+      },
+      {
+        "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+        "date": "2026-10-13 18:00:00+00:00",
+        "summary_chars": 95,
+        "content_html_chars": 0,
+        "sample": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026"
+      },
+      {
+        "title": "Federal Reserve Board releases results of the 2025 Survey of Consumer Finances, which provides the public and policymakers with detailed insights into the economic condition of American families",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261009a.htm",
+        "date": "2026-10-09 14:00:00+00:00",
+        "summary_chars": 194,
+        "content_html_chars": 0,
+        "sample": "Federal Reserve Board releases results of the 2025 Survey of Consumer Finances, which provides the public and policymakers with detailed insights into the economic condition of American families"
+      },
+      {
+        "title": "Federal Reserve Board announces enforcement action against American Express Company to address, among other things, the firm’s failure to sufficiently detect and report certain suspicious activity related to money laundering",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261008a.htm",
+        "date": "2026-10-08 20:30:00+00:00",
+        "summary_chars": 224,
+        "content_html_chars": 224,
+        "sample": "Federal Reserve Board announces enforcement action against American Express Company to address, among other things, the firm’s failure to sufficiently detect and report certain suspicious activity related to money laundering"
+      },
+      {
+        "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+        "date": "2026-10-07 18:00:00+00:00",
+        "summary_chars": 67,
+        "content_html_chars": 0,
+        "sample": "Minutes of the Federal Open Market Committee, September 15-16, 2026"
+      }
+    ],
+    "item_count": 20,
+    "requests": {
+      "requests": 1,
+      "bytes": 14567,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-25 20:00:00+00:00",
+    "elapsed_s": 0.67,
+    "utc": "2026-11-30T08:27:00.361630+00:00"
+  },
+  {
+    "source_id": "src_oqo4lhpvdoant6g7",
+    "name": "Our World in Data",
+    "publisher": "Our World in Data",
+    "enabled_snapshot": 1,
+    "entry": "https://ourworldindata.org/atom.xml",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "Egg production kills more animals than beef, pork, and lamb combined",
+        "url": "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+        "date": "2026-11-30 00:00:00+00:00",
+        "summary_chars": 77,
+        "content_html_chars": 0,
+        "sample": "Technology now offers us the opportunity to prevent billions of these deaths."
+      },
+      {
+        "title": "We’re hiring a Communications and Editorial Officer",
+        "url": "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer",
+        "date": "2026-11-30 00:00:00+00:00",
+        "summary_chars": 114,
+        "content_html_chars": 0,
+        "sample": "We’re looking for a new colleague to help us communicate our work and make sure it reaches the people who need it."
+      },
+      {
+        "title": "No matter how you ask, more Americans are negative than positive about AI",
+        "url": "https://ourworldindata.org/no-matter-how-you-ask-more-americans-are-negative-than-positive-about-ai",
+        "date": "2026-11-16 00:00:00+00:00",
+        "summary_chars": 119,
+        "content_html_chars": 0,
+        "sample": "Five high-quality surveys ask about AI in different ways. Their wording matters, but the overall picture is consistent."
+      },
+      {
+        "title": "Around half of people will experience a mental health issue in their lifetime",
+        "url": "https://ourworldindata.org/around-half-of-people-will-experience-a-mental-health-issue-in-their-lifetime",
+        "date": "2026-11-02 00:00:00+00:00",
+        "summary_chars": 116,
+        "content_html_chars": 0,
+        "sample": "What is someone’s risk of developing depression, anxiety, or other mental health issues at some point in their life?"
+      },
+      {
+        "title": "How much development aid is spent on climate change?",
+        "url": "https://ourworldindata.org/how-much-development-aid-is-spent-on-climate-change",
+        "date": "2026-10-26 00:00:00+00:00",
+        "summary_chars": 151,
+        "content_html_chars": 0,
+        "sample": "Around one-fifth of development aid is spent on climate-related projects. But what does climate-related mean, and does it crowd out other aid projects?"
+      },
+      {
+        "title": "When do people experience mental health conditions for the first time?",
+        "url": "https://ourworldindata.org/when-do-people-experience-mental-health-conditions-for-the-first-time",
+        "date": "2026-10-19 00:00:00+00:00",
+        "summary_chars": 106,
+        "content_html_chars": 0,
+        "sample": "Knowing when people are most at risk allows us to offer support when it might make the biggest difference."
+      },
+      {
+        "title": "A 73% average decline in wildlife populations: an overview of the 2026 Living Planet Index report",
+        "url": "https://ourworldindata.org/2026-lpi-update",
+        "date": "2026-10-08 00:00:00+00:00",
+        "summary_chars": 83,
+        "content_html_chars": 0,
+        "sample": "A guide to understanding the Living Planet Index and what it does and doesn’t mean."
+      },
+      {
+        "title": "What impact will climate change have on malaria?",
+        "url": "https://ourworldindata.org/what-impact-will-climate-change-have-on-malaria",
+        "date": "2026-10-05 00:00:00+00:00",
+        "summary_chars": 90,
+        "content_html_chars": 0,
+        "sample": "More than 600,000 people die from malaria every year. Will climate change make this worse?"
+      },
+      {
+        "title": "How high is current immigration to the United States in historical perspective?",
+        "url": "https://ourworldindata.org/how-high-is-current-immigration-to-the-united-states-in-historical-perspective",
+        "date": "2026-09-21 00:00:00+00:00",
+        "summary_chars": 127,
+        "content_html_chars": 0,
+        "sample": "We use long-run census data to understand the scale of recent US migration trends, and how these compare to previous centuries."
+      },
+      {
+        "title": "Is organic farming better for the environment than conventional farming?",
+        "url": "https://ourworldindata.org/is-organic-farming-better-for-the-environment-than-conventional-farming",
+        "date": "2026-09-14 00:00:00+00:00",
+        "summary_chars": 153,
+        "content_html_chars": 0,
+        "sample": "Organic farming often wins when we compare impacts on one unit of land, but there is no clear winner when we look at impacts per unit of food production."
+      }
+    ],
+    "item_count": 10,
+    "requests": {
+      "requests": 1,
+      "bytes": 9497,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-30 00:00:00+00:00",
+    "elapsed_s": 1.02,
+    "utc": "2026-11-30T08:27:01.383458+00:00"
+  },
+  {
+    "source_id": "src_reg6lgdayyvcecgz",
+    "name": "Carbon Brief",
+    "publisher": "Carbon Brief",
+    "enabled_snapshot": 1,
+    "entry": "https://www.carbonbrief.org/feed/",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "‘Sinking’ African megacities will expose seven million people to flooding by 2050",
+        "url": "https://www.carbonbrief.org/sinking-african-megacities-will-expose-seven-million-people-to-flooding-by-2050",
+        "date": "2026-11-27 19:00:00+00:00",
+        "summary_chars": 260,
+        "content_html_chars": 21561,
+        "sample": "Sinking land and rising seas could expose more than seven million people living in Africa’s coastal “megacities” to flooding by&#8230; \n The post ‘Sinking’ African megacities will expose seven million people to flooding by 2050 appeared first on Carbon Brief ."
+      },
+      {
+        "title": "Media reaction: Who is to blame for COP31 ‘failure’?",
+        "url": "https://www.carbonbrief.org/media-reaction-who-is-to-blame-for-cop31-failure",
+        "date": "2026-11-25 16:09:13+00:00",
+        "summary_chars": 224,
+        "content_html_chars": 62916,
+        "sample": "COP31 came to a dramatic close last weekend when a coalition of nations rejected the proposed “Antalya pact”, citing its&#8230; \n The post Media reaction: Who is to blame for COP31 ‘failure’? appeared first on Carbon Brief ."
+      },
+      {
+        "title": "CB Live: Carbon Brief journalists discuss key COP31 outcomes",
+        "url": "https://www.carbonbrief.org/cb-live-carbon-brief-journalists-discuss-key-cop31-outcomes",
+        "date": "2026-11-24 17:06:20+00:00",
+        "summary_chars": 230,
+        "content_html_chars": 13912,
+        "sample": "Following the close of COP31 in Antalya, Turkey, Carbon Brief’s journalists answered a range of questions in a CB Live&#8230; \n The post CB Live: Carbon Brief journalists discuss key COP31 outcomes appeared first on Carbon Brief ."
+      },
+      {
+        "title": "COP31: Key outcomes for food, forests, oceans and nature at the UN climate talks in Antalya",
+        "url": "https://www.carbonbrief.org/cop31-key-outcomes-for-food-forests-oceans-and-nature-at-the-un-climate-talks-in-antalya",
+        "date": "2026-11-24 16:33:18+00:00",
+        "summary_chars": 255,
+        "content_html_chars": 135443,
+        "sample": "The COP31 climate talks in Antalya, Turkey, failed to agree on a “pact” that – despite making no clear reference&#8230; \n The post COP31: Key outcomes for food, forests, oceans and nature at the UN climate talks in Antalya appeared first on Carbon Brief ."
+      },
+      {
+        "title": "COP31: Key outcomes agreed at the UN climate talks in Antalya",
+        "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya",
+        "date": "2026-11-23 16:15:51+00:00",
+        "summary_chars": 231,
+        "content_html_chars": 301812,
+        "sample": "The COP31 climate talks in Antalya, Turkey, have failed to reach agreement on a “pact” that lacked clear references to&#8230; \n The post COP31: Key outcomes agreed at the UN climate talks in Antalya appeared first on Carbon Brief ."
+      },
+      {
+        "title": "Revealed: Russia, Saudi Arabia and Australia are largest CO2 exporters of all time",
+        "url": "https://www.carbonbrief.org/revealed-russia-saudi-arabia-and-australia-are-largest-co2-exporters-of-all-time",
+        "date": "2026-11-17 05:00:00+00:00",
+        "summary_chars": 274,
+        "content_html_chars": 26257,
+        "sample": "Russia, Saudi Arabia and COP31 co-president Australia are the largest exporters of carbon dioxide (CO2) emissions in history, reveals Carbon&#8230; \n The post Revealed: Russia, Saudi Arabia and Australia are largest CO2 exporters of all time appeared first on Carbon Brief ."
+      },
+      {
+        "title": "COP31: How Ed Miliband answered Carbon Brief readers’ questions",
+        "url": "https://www.carbonbrief.org/cop31-how-ed-miliband-answered-carbon-brief-readers-questions",
+        "date": "2026-11-12 16:55:59+00:00",
+        "summary_chars": 233,
+        "content_html_chars": 30330,
+        "sample": "UK foreign secretary and COP veteran Ed Miliband spoke with Carbon Brief earlier today at COP31 in Antalya, Turkey, to&#8230; \n The post COP31: How Ed Miliband answered Carbon Brief readers’ questions appeared first on Carbon Brief ."
+      },
+      {
+        "title": "Analysis: Climate-finance pledges fall 70% as countries meet at COP31",
+        "url": "https://www.carbonbrief.org/analysis-climate-finance-pledges-fall-70-as-countries-meet-at-cop31",
+        "date": "2026-11-11 07:00:00+00:00",
+        "summary_chars": 240,
+        "content_html_chars": 34339,
+        "sample": "The amount of public funding pledged to help developing countries tackle climate change has dropped by more than 70% in&#8230; \n The post Analysis: Climate-finance pledges fall 70% as countries meet at COP31 appeared first on Carbon Brief ."
+      },
+      {
+        "title": "Analysis: Which countries have sent the most delegates to COP31?",
+        "url": "https://www.carbonbrief.org/analysis-which-countries-have-sent-the-most-delegates-to-cop31",
+        "date": "2026-11-10 17:21:37+00:00",
+        "summary_chars": 244,
+        "content_html_chars": 12592,
+        "sample": "More than 92,000 people have registered to attend the COP31 climate summit in Antalya, Turkey, potentially making it the largest&#8230; \n The post Analysis: Which countries have sent the most delegates to COP31? appeared first on Carbon Brief ."
+      },
+      {
+        "title": "Analysis: Fossil-fuel CO2 emissions set to dip in 2026 as Iran conflict hits oil use",
+        "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
+        "date": "2026-11-10 01:01:00+00:00",
+        "summary_chars": 250,
+        "content_html_chars": 51560,
+        "sample": "Carbon dioxide (CO2) emissions from fossil fuels and cement are projected to fall by around 0.4% in 2026 to 38.2bn&#8230; \n The post Analysis: Fossil-fuel CO2 emissions set to dip in 2026 as Iran conflict hits oil use appeared first on Carbon Brief ."
+      },
+      {
+        "title": "Q&A: What is the Belém-Antalya mechanism for a ‘just transition’?",
+        "url": "https://www.carbonbrief.org/qa-what-is-the-belem-antalya-mechanism-for-a-just-transition",
+        "date": "2026-11-09 08:00:00+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 45895,
+        "sample": "One of the key expected outcomes from the upcoming COP31 climate summit in Antalya, Turkey, is the launch of a&#8230; \n The post Q&A: What is the Belém-Antalya mechanism for a ‘just transition’? appeared first on Carbon Brief ."
+      },
+      {
+        "title": "‘Simply staggering’: Rapidly developing ‘super El Niño’ on track to peak in December",
+        "url": "https://www.carbonbrief.org/simply-staggering-rapidly-developing-super-el-nino-on-track-to-peak-in-december",
+        "date": "2026-11-06 09:12:35+00:00",
+        "summary_chars": 240,
+        "content_html_chars": 17128,
+        "sample": "The ongoing “super El Niño” is likely to peak at the end of 2026 and push average global temperatures to&#8230; \n The post ‘Simply staggering’: Rapidly developing ‘super El Niño’ on track to peak in December appeared first on Carbon Brief ."
+      }
+    ],
+    "item_count": 12,
+    "requests": {
+      "requests": 2,
+      "bytes": 1015958,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 2,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-27 19:00:00+00:00",
+    "elapsed_s": 5.32,
+    "utc": "2026-11-30T08:27:06.710821+00:00"
+  },
+  {
+    "source_id": "src_ynmnhfs2ss2qfyo3",
+    "name": "英国 MHRA 药品安全更新与召回预警 (Atom)",
+    "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+    "enabled_snapshot": 1,
+    "entry": "https://www.gov.uk/drug-safety-update.atom",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "Duvyzat®▼ (givinostat): interim advice on risk mitigation measures following reports of deaths in patients while taking givinostat",
+        "url": "https://www.gov.uk/drug-safety-update/duvyzat-r-v-givinostat-interim-advice-on-risk-mitigation-measures-following-reports-of-deaths-in-patients-while-taking-givinostat",
+        "date": "2026-11-05 12:00:11+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "There have been several reports internationally of deaths in patients with Duchenne muscular dystrophy (DMD) while being treated with Duvyzat® (givinostat). Following a review of these cases and associated evidence, the MHRA..."
+      },
+      {
+        "title": "#MedSafetyWeek (2 to 8 November 2026): Don't ignore suspected side effects, report them! Updates to the Yellow Card website and app",
+        "url": "https://www.gov.uk/drug-safety-update/number-medsafetyweek-2-to-8-november-2026-dont-ignore-suspected-side-effects-report-them-updates-to-the-yellow-card-website-and-app",
+        "date": "2026-10-26 14:16:31+00:00",
+        "summary_chars": 219,
+        "content_html_chars": 217,
+        "sample": "The annual #MedSafetyWeek campaign is taking place from 2 to 8 November 2026 to promote the importance of reporting side effects from medicines and medical device incidents. This year's theme is ‘Side effects: don't ..."
+      },
+      {
+        "title": "IXCHIQ Chikungunya vaccine: UK marketing authorisation withdrawn following safety review",
+        "url": "https://www.gov.uk/drug-safety-update/ixchiq-chikungunya-vaccine-uk-marketing-authorisation-withdrawn-following-safety-review",
+        "date": "2026-10-20 09:01:49+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Following advice from the Commission on Human Medicines (CHM), the MHRA has concluded that the benefit-risk balance for the IXCHIQ chikungunya vaccine is no longer considered favourable and the UK marketing authorisation has..."
+      },
+      {
+        "title": "Antidepressants: new safety measures for all patients to improve communication of the risk of suicidal thoughts and behaviours and persistent sexual dysfunction",
+        "url": "https://www.gov.uk/drug-safety-update/antidepressants-new-safety-measures-for-all-patients-to-improve-communication-of-the-risk-of-suicidal-thoughts-and-behaviours-and-persistent-sexual-dysfunction",
+        "date": "2026-10-15 08:30:08+00:00",
+        "summary_chars": 204,
+        "content_html_chars": 204,
+        "sample": "New safety measures are now being implemented to improve how the risks of suicidal thoughts and behaviours and persistent sexual dysfunction are communicated to patients taking antidepressant medications."
+      },
+      {
+        "title": "Filters should be used during the administration of Parenteral Nutrition for patients in all care settings",
+        "url": "https://www.gov.uk/drug-safety-update/filters-should-be-used-during-the-administration-of-parenteral-nutrition-for-patients-in-all-care-settings",
+        "date": "2026-09-02 10:00:02+00:00",
+        "summary_chars": 167,
+        "content_html_chars": 0,
+        "sample": "Administration of parenteral nutrition without a filter has been associated with a number of adverse incidents including an embolism which resulted in a fatal outcome."
+      },
+      {
+        "title": "Domperidone: new contraindication in patients with phaeochromocytoma due to the risk of severe hypertension",
+        "url": "https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension",
+        "date": "2026-07-21 13:00:37+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "The product information has been updated for all domperidone products, to include a contraindication for patients with confirmed or suspected phaeochromocytoma (a rare tumour of the adrenal gland), due to the risk of episode..."
+      },
+      {
+        "title": "Botulinum toxin type A products: updated warnings regarding risk of iatrogenic botulism",
+        "url": "https://www.gov.uk/drug-safety-update/botulinum-toxin-type-a-products-updated-warnings-regarding-risk-of-iatrogenic-botulism",
+        "date": "2026-07-15 13:00:15+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Cases of iatrogenic botulism have been reported following the therapeutic or cosmetic use of botulinum toxin containing products where the toxin’s effect extends beyond the area of treatment. Patients should seek immediate m..."
+      },
+      {
+        "title": "ACE-inhibitors: Be aware of the distinction between bradykinin- and histamine-mediated angioedema, as treatment strategies differ significantly",
+        "url": "https://www.gov.uk/drug-safety-update/ace-inhibitors-be-aware-of-the-distinction-between-bradykinin-and-histamine-mediated-angioedema-as-treatment-strategies-differ-significantly",
+        "date": "2026-06-16 13:06:19+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Healthcare professionals should be aware of the potential for delayed onset of angioedema and the distinction between bradykinin- and histamine-mediated cases, as treatment strategies differ significantly and bradykinin-medi..."
+      },
+      {
+        "title": "Amiodarone: reminder of risks of treatment and need for patient monitoring and supervision",
+        "url": "https://www.gov.uk/drug-safety-update/amiodarone-cordarone-x-reminder-of-risks-of-treatment-and-need-for-patient-monitoring-and-supervision",
+        "date": "2026-05-20 14:48:04+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Amiodarone has been associated with serious and potentially life-threatening side effects, particularly of the lung, liver, and thyroid gland. We remind healthcare professionals that patients should be supervised and reviewe..."
+      },
+      {
+        "title": "Finasteride and Dutasteride – updated safety warnings for psychiatric side effects and sexual dysfunction",
+        "url": "https://www.gov.uk/drug-safety-update/finasteride-and-dutasteride-updated-safety-warnings-for-psychiatric-side-effects-and-sexual-dysfunction",
+        "date": "2026-05-11 13:29:47+00:00",
+        "summary_chars": 175,
+        "content_html_chars": 0,
+        "sample": "The MHRA has reviewed the evidence for finasteride and dutasteride and the risk of suicidal thoughts and behaviours and has recommended further measures to minimise this risk."
+      },
+      {
+        "title": "Nasal decongestant sprays and drops containing xylometazoline hydrochloride / oxymetazoline hydrochloride: increased risk of rebound congestion, rhinitis medicamentosa, and tachyphylaxis with overuse",
+        "url": "https://www.gov.uk/drug-safety-update/nasal-decongestant-sprays-and-drops-containing-xylometazoline-hydrochloride-slash-oxymetazoline-hydrochloride-increased-risk-of-rebound-congestion-rhinitis-medicamentosa-and-tachyphylaxis-with-overuse",
+        "date": "2026-04-30 13:01:45+00:00",
+        "summary_chars": 212,
+        "content_html_chars": 212,
+        "sample": "There have been reports of worsening nasal congestion (rebound congestion) when the effects of nasal decongestant sprays or drops containing xylometazoline hydrochloride and oxymetazoline hydrochloride, wear off."
+      },
+      {
+        "title": "Falsified Mounjaro KwikPen 15mg pre-filled pens",
+        "url": "https://www.gov.uk/drug-safety-update/falsified-mounjaro-kwikpen-15mg-pre-filled-pens",
+        "date": "2026-02-24 14:00:08+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "A falsified version of Mounjaro (tirzepatide) KwikPen 15mg solution for injection has been found supplied through one online pharmacy in the UK. The falsified product is labelled with batch D873576 and applies to Mounjaro Kw..."
+      },
+      {
+        "title": "IXCHIQ Chikungunya vaccine: temporary suspension in people aged 65 years or older",
+        "url": "https://www.gov.uk/drug-safety-update/ixchiq-chikungunya-vaccine-temporary-suspension-in-people-aged-65-years-or-older",
+        "date": "2026-02-11 15:01:50+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "The Commission on Human Medicines (CHM) has temporarily restricted use of the IXCHIQ Chikungunya vaccine in people aged 65 years and over following very rare fatal reactions reported globally. This is a precautionary measure..."
+      },
+      {
+        "title": "IXCHIQ Chikungunya vaccine: updates to restrictions of use following safety review",
+        "url": "https://www.gov.uk/drug-safety-update/ixchiq-chikungunya-vaccine-updates-to-restrictions-of-use-following-safety-review",
+        "date": "2026-02-11 13:59:13+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Following the completion of a safety review and the recommendations of the Commission on Human Medicines (CHM), the IXCHIQ Chikungunya vaccine is no longer indicated for adults over the age of 60 years, and is contraindicate..."
+      },
+      {
+        "title": "Semaglutide (Wegovy, Ozempic and Rybelsus): risk of Non-arteritic Anterior Ischemic Optic Neuropathy (NAION)",
+        "url": "https://www.gov.uk/drug-safety-update/semaglutide-wegovy-ozempic-and-rybelsus-risk-of-non-arteritic-anterior-ischemic-optic-neuropathy-naion",
+        "date": "2026-02-05 13:24:42+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Non-arteritic anterior ischemic optic neuropathy (NAION), a condition that can cause sudden deterioration in vision, usually in one eye at a time, has been very rarely reported in association with semaglutide in the treatmen..."
+      },
+      {
+        "title": "GLP-1 receptor agonists and dual GLP-1/GIP receptor agonists: strengthened warnings on acute pancreatitis, including necrotising and fatal cases",
+        "url": "https://www.gov.uk/drug-safety-update/glp-1-receptor-agonists-and-dual-glp-1-slash-gip-receptor-agonists-strengthened-warnings-on-acute-pancreatitis-including-necrotising-and-fatal-cases",
+        "date": "2026-01-29 14:07:50+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "The product information for all Glucagon-Like Peptide-1 (GLP-1) receptor agonists and dual GLP-1/glucose-dependent insulinotropic polypeptide (GIP) receptor agonists has been further updated to highlight the potential risk o..."
+      },
+      {
+        "title": "Isotretinoin – changes to prescribing guidance and additional risk minimisation measures",
+        "url": "https://www.gov.uk/drug-safety-update/isotretinoin-changes-to-prescribing-guidance-and-additional-risk-minimisation-measures",
+        "date": "2026-01-22 16:15:32+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "The Commission on Human Medicines (CHM) has endorsed changes to the risk minimisation measures for isotretinoin, following a review of the impact of the measures implemented in 2023. We ask healthcare professionals to review..."
+      },
+      {
+        "title": "Improving Information Supplied with Gabapentinoids (Pregabalin/Gabapentin), Benzodiazepines and Z-Drugs",
+        "url": "https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs",
+        "date": "2026-01-08 11:01:39+00:00",
+        "summary_chars": 226,
+        "content_html_chars": 224,
+        "sample": "The MHRA has reviewed the warnings regarding addiction, dependence, withdrawal, and\ntolerance for gabapentin, pregabalin, benzodiazepines, and z-drugs. The findings (detailed in the Public Assessment Report) were that it wa..."
+      },
+      {
+        "title": "Rybelsus ® (semaglutide tablets): transition to new formulation and risk of medication error",
+        "url": "https://www.gov.uk/drug-safety-update/rybelsus-r-semaglutide-tablets-transition-to-new-formulation-and-risk-of-medication-error",
+        "date": "2025-12-17 14:17:47+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "There is a risk of patient harm arising through medication error during a transition period where the original and new formulation of Rybelsus ® tablets, which have different stated mg doses but are bioequivalent, will both ..."
+      },
+      {
+        "title": "Mesalazine and idiopathic intracranial hypertension",
+        "url": "https://www.gov.uk/drug-safety-update/mesalazine-and-idiopathic-intracranial-hypertension",
+        "date": "2025-12-04 14:00:32+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Idiopathic intracranial hypertension (IIH) has been very rarely reported in patients treated with mesalazine. Following a recent review, warnings for IIH are being added to the product information for all mesalazine products..."
+      },
+      {
+        "title": "Isotretinoin – updates to prescribing guidance and survey of services",
+        "url": "https://www.gov.uk/drug-safety-update/isotretinoin-updates-to-prescribing-guidance-and-survey-of-services",
+        "date": "2025-10-27 11:00:14+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "The Commission on Human Medicines (CHM) has endorsed changes to isotretinoin prescribing guidance. In addition, CHM is seeking further information from dermatology services who prescribe isotretinoin to inform any future cha..."
+      },
+      {
+        "title": "#MedSafetyWeek (3-9 November 2025): A call to action to improve patient safety",
+        "url": "https://www.gov.uk/drug-safety-update/number-medsafetyweek-3-9-november-2025-a-call-to-action-to-improve-patient-safety",
+        "date": "2025-10-23 13:00:13+00:00",
+        "summary_chars": 143,
+        "content_html_chars": 0,
+        "sample": "The annual #MedSafetyWeek campaign takes place from 3 to 9 November 2025. This year’s campaign theme is ‘we can all help make medicines safer.’"
+      },
+      {
+        "title": "Paracetamol and pregnancy - reminder that taking paracetamol during pregnancy remains safe",
+        "url": "https://www.gov.uk/drug-safety-update/paracetamol-and-pregnancy-reminder-that-taking-paracetamol-during-pregnancy-remains-safe",
+        "date": "2025-09-23 16:41:18+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Patients should be reminded and reassured that there is no evidence that taking paracetamol during pregnancy causes autism in children. Paracetamol is recommended as the first-choice pain reliever for pregnant women, used at..."
+      },
+      {
+        "title": "Abrysvo▼ (Pfizer RSV vaccine) and Arexvy▼ (GSK RSV vaccine): be alert to a small risk of Guillain-Barré syndrome following vaccination in older adults",
+        "url": "https://www.gov.uk/drug-safety-update/abrysvov-pfizer-rsv-vaccine-and-arexvyv-gsk-rsv-vaccine-be-alert-to-a-small-risk-of-guillain-barre-syndrome-following-vaccination-in-older-adults",
+        "date": "2025-07-07 12:29:13+00:00",
+        "summary_chars": 226,
+        "content_html_chars": 225,
+        "sample": "There is a small increase in the risk of Guillain-Barré syndrome following vaccination with Abrysvo (Pfizer respiratory syncytial virus (RSV) vaccine) and Arexvy (GSK RSV vaccine) in adults aged 60 years and older. Healthca..."
+      },
+      {
+        "title": "Valproate (Belvo, Convulex, Depakote, Dyzantil, Epilim, Epilim Chrono or Chronosphere, Episenta, Epival, and Syonell▼): updated safety and educational materials to support patient discussion on reproductive risks",
+        "url": "https://www.gov.uk/drug-safety-update/valproate-belvo-convulex-depakote-dyzantil-epilim-epilim-chrono-or-chronosphere-episenta-epival-and-syonellv-updated-safety-and-educational-materials-to-support-patient-discussion-on-reproductive-risks",
+        "date": "2025-06-10 11:02:24+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Updated safety and educational materials are now available to support the implementation of the regulatory measures announced in the November 2023 National Patient Safety Alert and the September 2024 Drug Safety Update. They..."
+      },
+      {
+        "title": "Thiopurines and intrahepatic cholestasis of pregnancy",
+        "url": "https://www.gov.uk/drug-safety-update/thiopurines-and-intrahepatic-cholestasis-of-pregnancy",
+        "date": "2025-05-15 10:30:20+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Intrahepatic cholestasis of pregnancy (ICP) has been rarely reported in patients treated with azathioprine products and is believed to be a risk applicable to all drugs in the thiopurine class (azathioprine, mercaptopurine a..."
+      },
+      {
+        "title": "Kaftrio▼ (Ivacaftor, tezacaftor, elexacaftor): risk of psychological side effects",
+        "url": "https://www.gov.uk/drug-safety-update/kaftriov-ivacaftor-tezacaftor-elexacaftor-risk-of-psychological-side-effects",
+        "date": "2025-05-07 12:59:47+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Psychological side effects such as anxiety, low mood, sleep disturbance, poor concentration, and forgetfulness have been infrequently reported in people with cystic fibrosis treated with Kaftrio. Healthcare professionals sho..."
+      },
+      {
+        "title": "Short-acting beta 2 agonists (SABA) (salbutamol and terbutaline): reminder of the risks from overuse in asthma and to be aware of changes in the SABA prescribing guidelines",
+        "url": "https://www.gov.uk/drug-safety-update/short-acting-beta-2-agonists-saba-salbutamol-and-terbutaline-reminder-of-the-risks-from-overuse-in-asthma-and-to-be-aware-of-changes-in-the-saba-prescribing-guidelines",
+        "date": "2025-04-24 11:02:48+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Healthcare professionals and patients are reminded of the risk of severe asthma attacks and increased mortality associated with overuse of SABA with or without anti-inflammatory maintenance therapy in patients with asthma. H..."
+      },
+      {
+        "title": "Fezolinetant▼(Veoza): risk of liver injury; new recommendations to minimise risk",
+        "url": "https://www.gov.uk/drug-safety-update/fezolinetantv-veoza-risk-of-liver-injury-new-recommendations-to-minimise-risk",
+        "date": "2025-04-10 11:00:08+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Fezolinetant treatment is associated with a risk of drug induced liver injury. New recommendations have been introduced to minimise this risk. Liver function should be monitored before and during treatment in all patients ta..."
+      },
+      {
+        "title": "Prolonged-release opioids: Removal of indication for relief of post-operative pain",
+        "url": "https://www.gov.uk/drug-safety-update/prolonged-release-opioids-removal-of-indication-for-relief-of-post-operative-pain",
+        "date": "2025-03-12 11:02:10+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "The indication for the treatment of post-operative pain has been removed from the licences of all prolonged release opioids due to the increased risk of persistent post-operative opioid use (PPOU) and opioid-induced ventilat..."
+      },
+      {
+        "title": "Letters and medicine recalls sent to healthcare professionals in January 2025",
+        "url": "https://www.gov.uk/drug-safety-update/letters-and-medicine-recalls-sent-to-healthcare-professionals-in-january-2025",
+        "date": "2025-02-26 14:02:39+00:00",
+        "summary_chars": 115,
+        "content_html_chars": 0,
+        "sample": "A summary of recent letters and notifications sent to healthcare professionals about medicines and medical devices."
+      },
+      {
+        "title": "Valproate (Belvo, Convulex, Depakote, Dyzantil, Epilim, Epilim Chrono or Chronosphere, Episenta, Epival, and Syonell▼): review by two specialists is required for initiating valproate but not for male patients already taking valproate",
+        "url": "https://www.gov.uk/drug-safety-update/valproate-belvo-convulex-depakote-dyzantil-epilim-epilim-chrono-or-chronosphere-episenta-epival-and-syonellv-review-by-two-specialists-is-required-for-initiating-valproate-but-not-for-male-patients-already-taking-valproate",
+        "date": "2025-02-13 15:02:39+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "Review by two specialists remains in place for patients initiating valproate under 55 years of age but the Commission on Human Medicines (CHM) has advised that it will not be required for men (or males) currently taking valp..."
+      },
+      {
+        "title": "GLP-1 and dual GIP/GLP-1 receptor agonists: potential risk of pulmonary aspiration during general anaesthesia or deep sedation",
+        "url": "https://www.gov.uk/drug-safety-update/glp-1-and-dual-gip-slash-glp-1-receptor-agonists-potential-risk-of-pulmonary-aspiration-during-general-anaesthesia-or-deep-sedation",
+        "date": "2025-01-28 14:00:20+00:00",
+        "summary_chars": 223,
+        "content_html_chars": 223,
+        "sample": "Healthcare professionals should be aware of the potential risk of pulmonary aspiration in patients using GLP-1 or dual GIP/GLP-1 receptor agonists who undergo surgery or procedures with general anaesthesia or deep sedation."
+      },
+      {
+        "title": "Letters and medicine recalls sent to healthcare professionals in December 2024",
+        "url": "https://www.gov.uk/drug-safety-update/letters-and-medicine-recalls-sent-to-healthcare-professionals-in-december-2024",
+        "date": "2025-01-28 14:00:09+00:00",
+        "summary_chars": 115,
+        "content_html_chars": 0,
+        "sample": "A summary of recent letters and notifications sent to healthcare professionals about medicines and medical devices."
+      },
+      {
+        "title": "Letters and medicine recalls sent to healthcare professionals in November 2024",
+        "url": "https://www.gov.uk/drug-safety-update/letters-and-medicine-recalls-sent-to-healthcare-professionals-in-november-2024",
+        "date": "2024-12-12 11:00:40+00:00",
+        "summary_chars": 115,
+        "content_html_chars": 0,
+        "sample": "A summary of recent letters and notifications sent to healthcare professionals about medicines and medical devices."
+      },
+      {
+        "title": "MedSafetyWeek November 2024: your Yellow Card report helps prevent future harm to others and improves patient safety",
+        "url": "https://www.gov.uk/drug-safety-update/medsafetyweek-november-2024-your-yellow-card-report-helps-prevent-future-harm-to-others-and-improves-patient-safety",
+        "date": "2024-11-06 12:01:42+00:00",
+        "summary_chars": 92,
+        "content_html_chars": 0,
+        "sample": "The ninth annual #MedSafetyWeek social media campaign is taking place 4 to 10 November 2024."
+      },
+      {
+        "title": "Letters and medicine recalls sent to healthcare professionals in October 2024",
+        "url": "https://www.gov.uk/drug-safety-update/letters-and-medicine-recalls-sent-to-healthcare-professionals-in-october-2024",
+        "date": "2024-11-06 12:01:37+00:00",
+        "summary_chars": 115,
+        "content_html_chars": 0,
+        "sample": "A summary of recent letters and notifications sent to healthcare professionals about medicines and medical devices."
+      },
+      {
+        "title": "GLP-1 receptor agonists: reminder of the potential side effects and to be aware of the potential for misuse",
+        "url": "https://www.gov.uk/drug-safety-update/glp-1-receptor-agonists-reminder-of-the-potential-side-effects-and-to-be-aware-of-the-potential-for-misuse",
+        "date": "2024-10-24 10:00:32+00:00",
+        "summary_chars": 168,
+        "content_html_chars": 0,
+        "sample": "Healthcare professionals are reminded to inform patients about the common and serious side effects associated with glucagon-like peptide-1 receptor agonists (GLP-1RAs)."
+      },
+      {
+        "title": "Insulin pumps and continuous glucose monitoring (CGM) equipment: guidance for users on reporting suspected adverse incidents and safety concerns to the MHRA’s Yellow Card scheme",
+        "url": "https://www.gov.uk/drug-safety-update/insulin-pumps-and-continuous-glucose-monitoring-cgm-equipment-guidance-for-users-on-reporting-suspected-adverse-incidents-and-safety-concerns-to-the-mhras-yellow-card-scheme",
+        "date": "2024-10-24 10:00:27+00:00",
+        "summary_chars": 148,
+        "content_html_chars": 0,
+        "sample": "We ask healthcare professionals to support new guidance for users of diabetes management equipment, their families, care givers and representatives."
+      },
+      {
+        "title": "Bromocriptine: monitor blood pressure when prescribing bromocriptine for prevention or inhibition of post-partum physiological lactation",
+        "url": "https://www.gov.uk/drug-safety-update/bromocriptine-monitor-blood-pressure-when-prescribing-bromocriptine-for-prevention-or-inhibition-of-post-partum-physiological-lactation",
+        "date": "2024-10-24 10:00:18+00:00",
+        "summary_chars": 227,
+        "content_html_chars": 225,
+        "sample": "A safety review has been conducted by the MHRA following a Yellow Card report concerning a patient who was taking bromocriptine. The review concluded that blood pressure monitoring of patients prescribed with this drug is es..."
+      }
+    ],
+    "item_count": 40,
+    "requests": {
+      "requests": 1,
+      "bytes": 39461,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-05 12:00:11+00:00",
+    "elapsed_s": 0.85,
+    "utc": "2026-11-30T08:27:07.557235+00:00"
+  },
+  {
+    "source_id": "src_zk6mtbgkivwdxi24",
+    "name": "英国竞争与市场管理局案件库 (UK CMA Cases)",
+    "publisher": "Competition and Markets Authority (CMA)",
+    "enabled_snapshot": 1,
+    "entry": "https://www.gov.uk/cma-cases.atom",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "The Brink’s Company / NCR Atleos Corporation merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+        "date": "2026-11-26 14:00:42+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Private dental services market study",
+        "url": "https://www.gov.uk/cma-cases/private-dental-services-market-study",
+        "date": "2026-11-26 07:00:08+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Anti-competitive conduct in relation to the supply of fragrances (51257)",
+        "url": "https://www.gov.uk/cma-cases/anti-competitive-conduct-in-relation-to-the-supply-of-fragrances-51257",
+        "date": "2026-11-25 14:00:05+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Global / Alight merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/global-slash-alight-merger-inquiry",
+        "date": "2026-11-25 13:00:26+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Appliances Direct: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/appliances-direct-consumer-protection-enforcement-case",
+        "date": "2026-11-25 12:01:25+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Wayfair: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/wayfair-consumer-protection-enforcement-case",
+        "date": "2026-11-25 12:00:48+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "AkzoNobel / Axalta merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/akzonobel-slash-axalta-merger-inquiry",
+        "date": "2026-11-25 07:31:09+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "McCormick / Unilever merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/mccormick-slash-unilever-merger-inquiry",
+        "date": "2026-11-25 07:00:26+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Mobile radio network services",
+        "url": "https://www.gov.uk/cma-cases/mobile-radio-network-services",
+        "date": "2026-11-24 13:02:50+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Review of the Mobile Radio Network Services Market Investigation Order 2023",
+        "url": "https://www.gov.uk/cma-cases/review-of-the-mobile-radio-network-services-market-investigation-order-2023",
+        "date": "2026-11-24 13:02:36+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "BAE Systems undertakings review (2026)",
+        "url": "https://www.gov.uk/cma-cases/bae-systems-undertakings-review-2026",
+        "date": "2026-11-23 12:00:40+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "viagogo: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/viagogo-consumer-protection-enforcement-case",
+        "date": "2026-11-19 10:00:07+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Vivisol / Air Liquide (home oxygen services business) merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/vivisol-slash-air-liquide-home-oxygen-services-business-merger-inquiry",
+        "date": "2026-11-19 07:00:13+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "nexfibre / Substantial merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/nexfibre-slash-substantial-merger-inquiry",
+        "date": "2026-11-18 15:04:01+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Bannatyne Health Club: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/bannatyne-health-club-consumer-protection-enforcement-case",
+        "date": "2026-11-18 11:00:21+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Secret Escapes Limited: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/secret-escapes-limited-consumer-protection-enforcement-case",
+        "date": "2026-11-18 11:00:18+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Caledonian Leisure Ltd trading as Caledonian Travel: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/caledonian-leisure-ltd-trading-as-caledonian-travel-consumer-protection-enforcement-case",
+        "date": "2026-11-18 11:00:13+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "OCS / Mitie merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/ocs-slash-mitie-merger-inquiry",
+        "date": "2026-11-18 10:30:50+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Referral of the proposed subsidy to Sunderland City Council by the North East Mayoral Strategic Authority",
+        "url": "https://www.gov.uk/cma-cases/referral-of-the-proposed-subsidy-to-sunderland-city-council-by-the-north-east-mayoral-strategic-authority",
+        "date": "2026-11-17 13:00:08+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Strategic review of CMA markets remedies",
+        "url": "https://www.gov.uk/cma-cases/strategic-review-of-cma-markets-remedies",
+        "date": "2026-11-16 14:00:38+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Referral of the proposed subsidy to the Canal & River Trust by the Department for Environment, Food and Rural Affairs",
+        "url": "https://www.gov.uk/cma-cases/referral-of-the-proposed-subsidy-to-the-canal-and-river-trust-by-the-department-for-environment-food-and-rural-affairs",
+        "date": "2026-11-16 13:02:23+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Mari / ATG Entertainment merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/mari-slash-atg-entertainment-merger-inquiry",
+        "date": "2026-11-16 12:00:44+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Pilgrim’s / Walkers Deli & Sausage Co merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/pilgrims-slash-walkers-deli-and-sausage-co-merger-inquiry",
+        "date": "2026-11-11 12:01:14+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Final recommendation that the Secretary of State replace the Assimilated Technology Transfer Block Exemption",
+        "url": "https://www.gov.uk/cma-cases/proposed-recommendation-that-the-secretary-of-state-replace-the-assimilated-technology-transfer-block-exemption",
+        "date": "2026-11-10 14:09:36+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Co-operative Group / Southern Co-operative merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/co-operative-group-slash-southern-co-operative-merger-inquiry",
+        "date": "2026-11-10 12:01:26+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Trainline: consumer protection enforcement case",
+        "url": "https://www.gov.uk/cma-cases/trainline-consumer-protection-enforcement-case",
+        "date": "2026-11-09 12:33:41+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Energy licence modification appeals 2026",
+        "url": "https://www.gov.uk/cma-cases/energy-licence-modification-appeals-2026",
+        "date": "2026-11-05 14:00:13+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Google's general search and search advertising services",
+        "url": "https://www.gov.uk/cma-cases/googles-general-search-and-search-advertising-services",
+        "date": "2026-11-05 13:31:23+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Apple’s mobile platform",
+        "url": "https://www.gov.uk/cma-cases/apples-mobile-platform",
+        "date": "2026-11-05 13:30:39+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Google’s mobile platform",
+        "url": "https://www.gov.uk/cma-cases/googles-mobile-platform",
+        "date": "2026-11-05 13:29:57+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "NRG Fleet Services / Specialist Fleet Services merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/nrg-fleet-services-slash-specialist-fleet-services-merger-inquiry",
+        "date": "2026-11-04 14:00:50+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Sky / ITV merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/sky-slash-itv-merger-inquiry",
+        "date": "2026-11-04 13:52:01+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Referral of the proposed Strategic Charging Infrastructure Scheme by the Office for Zero Emission Vehicles",
+        "url": "https://www.gov.uk/cma-cases/referral-of-the-proposed-strategic-charging-infrastructure-scheme-by-the-office-for-zero-emission-vehicles",
+        "date": "2026-11-04 13:01:29+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Suspected abuse of a dominant position in relation to Meta’s commercial terms",
+        "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-in-relation-to-metas-commercial-terms",
+        "date": "2026-10-30 12:06:12+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "ABP / Dovecote Park merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/abp-slash-dovecote-park-merger-inquiry",
+        "date": "2026-10-29 12:02:05+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Peoplesafe / SoloProtect merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/peoplesafe-slash-soloprotect-merger-inquiry",
+        "date": "2026-10-29 11:01:48+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Aramark / Entier merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/aramark-slash-entier-merger-inquiry",
+        "date": "2026-10-27 13:00:32+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Macquarie Asset Management / Energy Assets Group merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/macquarie-asset-management-slash-energy-assets-group-merger-inquiry",
+        "date": "2026-10-27 12:31:57+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "Prologis / SEGRO merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/prologis-slash-segro-merger-inquiry",
+        "date": "2026-10-27 07:00:14+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      },
+      {
+        "title": "FirstCash / Ramsdens merger inquiry",
+        "url": "https://www.gov.uk/cma-cases/firstcash-slash-ramsdens-merger-inquiry",
+        "date": "2026-10-26 11:01:40+00:00",
+        "summary_chars": 0,
+        "content_html_chars": 0,
+        "sample": ""
+      }
+    ],
+    "item_count": 40,
+    "requests": {
+      "requests": 1,
+      "bytes": 21106,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-26 14:00:42+00:00",
+    "elapsed_s": 0.27,
+    "utc": "2026-11-30T08:27:07.825861+00:00"
+  },
+  {
+    "source_id": "src_frwy2iqspql6gaow",
+    "name": "PostgreSQL 官方发布与 RSS",
+    "publisher": "PostgreSQL Global Development Group",
+    "enabled_snapshot": 1,
+    "entry": "https://www.postgresql.org/versions.rss",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "19.0",
+        "url": "https://www.postgresql.org/docs/19/release-19.html",
+        "date": "2026-11-19 00:00:00+00:00",
+        "summary_chars": 44,
+        "content_html_chars": 0,
+        "sample": "19.0 is the latest release in the 19 series."
+      },
+      {
+        "title": "18.7",
+        "url": "https://www.postgresql.org/docs/18/release-18-7.html",
+        "date": "2026-11-12 00:00:00+00:00",
+        "summary_chars": 44,
+        "content_html_chars": 0,
+        "sample": "18.7 is the latest release in the 18 series."
+      },
+      {
+        "title": "17.12",
+        "url": "https://www.postgresql.org/docs/17/release-17-12.html",
+        "date": "2026-11-12 00:00:00+00:00",
+        "summary_chars": 45,
+        "content_html_chars": 0,
+        "sample": "17.12 is the latest release in the 17 series."
+      },
+      {
+        "title": "16.16",
+        "url": "https://www.postgresql.org/docs/16/release-16-16.html",
+        "date": "2026-11-12 00:00:00+00:00",
+        "summary_chars": 45,
+        "content_html_chars": 0,
+        "sample": "16.16 is the latest release in the 16 series."
+      },
+      {
+        "title": "15.20",
+        "url": "https://www.postgresql.org/docs/15/release-15-20.html",
+        "date": "2026-11-12 00:00:00+00:00",
+        "summary_chars": 45,
+        "content_html_chars": 0,
+        "sample": "15.20 is the latest release in the 15 series."
+      },
+      {
+        "title": "14.25",
+        "url": "https://www.postgresql.org/docs/14/release-14-25.html",
+        "date": "2026-11-12 00:00:00+00:00",
+        "summary_chars": 74,
+        "content_html_chars": 0,
+        "sample": "14.25 is the latest release in the 14 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "13.23",
+        "url": "https://www.postgresql.org/docs/13/release-13-23.html",
+        "date": "2025-11-13 00:00:00+00:00",
+        "summary_chars": 74,
+        "content_html_chars": 0,
+        "sample": "13.23 is the latest release in the 13 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "12.22",
+        "url": "https://www.postgresql.org/docs/12/release-12-22.html",
+        "date": "2024-11-21 00:00:00+00:00",
+        "summary_chars": 74,
+        "content_html_chars": 0,
+        "sample": "12.22 is the latest release in the 12 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "11.22",
+        "url": "https://www.postgresql.org/docs/11/release-11-22.html",
+        "date": "2023-11-09 00:00:00+00:00",
+        "summary_chars": 74,
+        "content_html_chars": 0,
+        "sample": "11.22 is the latest release in the 11 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "10.23",
+        "url": "https://www.postgresql.org/docs/10/release-10-23.html",
+        "date": "2022-11-10 00:00:00+00:00",
+        "summary_chars": 74,
+        "content_html_chars": 0,
+        "sample": "10.23 is the latest release in the 10 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.6.24",
+        "url": "https://www.postgresql.org/docs/9.6/release-9-6-24.html",
+        "date": "2021-11-11 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.6.24 is the latest release in the 9.6 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.5.25",
+        "url": "https://www.postgresql.org/docs/9.5/release-9-5-25.html",
+        "date": "2021-02-11 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.5.25 is the latest release in the 9.5 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.4.26",
+        "url": "https://www.postgresql.org/docs/9.4/release-9-4-26.html",
+        "date": "2020-02-13 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.4.26 is the latest release in the 9.4 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.3.25",
+        "url": "https://www.postgresql.org/docs/9.3/release-9-3-25.html",
+        "date": "2018-11-08 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.3.25 is the latest release in the 9.3 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.2.24",
+        "url": "https://www.postgresql.org/docs/9.2/release-9-2-24.html",
+        "date": "2017-11-09 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.2.24 is the latest release in the 9.2 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.1.24",
+        "url": "https://www.postgresql.org/docs/9.1/release-9-1-24.html",
+        "date": "2016-10-27 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.1.24 is the latest release in the 9.1 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "9.0.23",
+        "url": "https://www.postgresql.org/docs/9.0/release-9-0-23.html",
+        "date": "2015-10-08 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "9.0.23 is the latest release in the 9.0 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "8.4.22",
+        "url": "https://www.postgresql.org/docs/8.4/release-8-4-22.html",
+        "date": "2014-07-24 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "8.4.22 is the latest release in the 8.4 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "8.3.23",
+        "url": "https://www.postgresql.org/docs/8.3/release-8-3-23.html",
+        "date": "2013-02-07 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "8.3.23 is the latest release in the 8.3 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "8.2.23",
+        "url": "https://www.postgresql.org/docs/8.2/release-8-2-23.html",
+        "date": "2011-12-05 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "8.2.23 is the latest release in the 8.2 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "8.1.23",
+        "url": "https://www.postgresql.org/docs/8.1/release.html",
+        "date": "2010-12-16 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "8.1.23 is the latest release in the 8.1 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "8.0.26",
+        "url": "https://www.postgresql.org/docs/8.0/release.html",
+        "date": "2010-10-04 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "8.0.26 is the latest release in the 8.0 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "7.4.30",
+        "url": "https://www.postgresql.org/docs/7.4/release.html",
+        "date": "2010-10-04 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "7.4.30 is the latest release in the 7.4 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "7.3.21",
+        "url": "https://www.postgresql.org/docs/7.3/release.html",
+        "date": "2008-01-07 00:00:00+00:00",
+        "summary_chars": 76,
+        "content_html_chars": 0,
+        "sample": "7.3.21 is the latest release in the 7.3 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "7.2.8",
+        "url": "https://www.postgresql.org/docs/7.2/release.html",
+        "date": "2005-05-09 00:00:00+00:00",
+        "summary_chars": 75,
+        "content_html_chars": 0,
+        "sample": "7.2.8 is the latest release in the 7.2 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "7.1.3",
+        "url": "https://www.postgresql.org/docs/7.1/release.html",
+        "date": "2001-08-17 00:00:00+00:00",
+        "summary_chars": 75,
+        "content_html_chars": 0,
+        "sample": "7.1.3 is the latest release in the 7.1 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "7.0.3",
+        "url": "https://www.postgresql.org/docs/7.0/release.htm",
+        "date": "2000-11-12 00:00:00+00:00",
+        "summary_chars": 75,
+        "content_html_chars": 0,
+        "sample": "7.0.3 is the latest release in the 7.0 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "6.5.3",
+        "url": "https://www.postgresql.org/docs/6.5/release.htm",
+        "date": "1999-11-04 00:00:00+00:00",
+        "summary_chars": 75,
+        "content_html_chars": 0,
+        "sample": "6.5.3 is the latest release in the 6.5 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "6.4.2",
+        "url": "https://www.postgresql.org/docs/6.4/release.htm",
+        "date": "1999-01-03 00:00:00+00:00",
+        "summary_chars": 75,
+        "content_html_chars": 0,
+        "sample": "6.4.2 is the latest release in the 6.4 series.\nThis version is unsupported!"
+      },
+      {
+        "title": "6.3.2",
+        "url": "https://www.postgresql.org/docs/6.3/c2701.htm",
+        "date": "1998-02-23 00:00:00+00:00",
+        "summary_chars": 75,
+        "content_html_chars": 0,
+        "sample": "6.3.2 is the latest release in the 6.3 series.\nThis version is unsupported!"
+      }
+    ],
+    "item_count": 30,
+    "requests": {
+      "requests": 1,
+      "bytes": 9780,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-19 00:00:00+00:00",
+    "elapsed_s": 2.16,
+    "utc": "2026-11-30T08:27:09.987713+00:00"
+  },
+  {
+    "source_id": "src_7wrdlohrkqxxmeko",
+    "name": "Hugging Face Blog",
+    "publisher": "Hugging Face",
+    "enabled_snapshot": 0,
+    "entry": "https://huggingface.co/blog/feed.xml",
+    "ok": false,
+    "status": null,
+    "error": "TIMEOUT",
+    "reason": "timed out",
+    "items": [],
+    "item_count": 0,
+    "requests": {
+      "requests": 0,
+      "bytes": 0,
+      "errors": 1,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": null,
+    "elapsed_s": 5.03,
+    "utc": "2026-11-30T08:27:15.022142+00:00"
+  },
+  {
+    "source_id": "src_7zzuasgctrf4ril4",
+    "name": "Google AI Blog",
+    "publisher": "Google",
+    "enabled_snapshot": 0,
+    "entry": "https://blog.google/technology/ai/rss/",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "How Gemini is changing the game for Golden State's organization and fans.",
+        "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
+        "date": "2026-11-24 16:00:00+00:00",
+        "summary_chars": 150,
+        "content_html_chars": 0,
+        "sample": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news."
+      },
+      {
+        "title": "A more tailored Google Search that’s uniquely yours",
+        "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+        "date": "2026-11-23 17:00:00+00:00",
+        "summary_chars": 165,
+        "content_html_chars": 0,
+        "sample": "Google Search bar with the text \"Personal Intelligence\" surrounded by the Google Wallet, Google Drive, GMail, Google Photos, Google Calendar, and Google G logo icons"
+      },
+      {
+        "title": "Introducing Tool Retrieval in the Gemini API",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+        "date": "2026-11-19 18:00:00+00:00",
+        "summary_chars": 34,
+        "content_html_chars": 0,
+        "sample": "Gemini spark on a space background"
+      },
+      {
+        "title": "Walter Isaacson on curiosity and creativity in the AI age.",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
+        "date": "2026-11-19 17:00:00+00:00",
+        "summary_chars": 145,
+        "content_html_chars": 0,
+        "sample": "Walter Isaacson joins Google to discuss how history’s greatest innovators inspire creativity and human judgment in the AI age. Watch the episode."
+      },
+      {
+        "title": "The Gemini app is now available on lower-memory Android devices.",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+        "date": "2026-11-18 17:00:00+00:00",
+        "summary_chars": 148,
+        "content_html_chars": 0,
+        "sample": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today."
+      },
+      {
+        "title": "Put Gemini to work for you",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/",
+        "date": "2026-11-17 17:00:00+00:00",
+        "summary_chars": 135,
+        "content_html_chars": 0,
+        "sample": "A user interface displaying the prompt \"What can I get done for you?\" above an input box containing placeholder text \"Describe a task\"."
+      },
+      {
+        "title": "New Ask Maps features to help with holiday travel and prep",
+        "url": "https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/",
+        "date": "2026-11-16 14:00:00+00:00",
+        "summary_chars": 3,
+        "content_html_chars": 0,
+        "sample": "tbd"
+      },
+      {
+        "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
+        "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
+        "date": "2026-11-12 18:00:00+00:00",
+        "summary_chars": 118,
+        "content_html_chars": 0,
+        "sample": "Rotating carousel of cards with text \"Gemini 4 Hydrogen\" \"Now in Google Search\" and examples from the Google Search UI"
+      },
+      {
+        "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+        "date": "2026-11-11 18:00:00+00:00",
+        "summary_chars": 127,
+        "content_html_chars": 0,
+        "sample": "Meet the Gemini Decisions API, powered by our state-of-the-art model Gemini Decision for fast, calibrated multimodal decisions."
+      },
+      {
+        "title": "Try Tabletop: Customizable, collaborative spaces for groups to plan, play and do more together.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/tabletop/",
+        "date": "2026-11-11 16:00:00+00:00",
+        "summary_chars": 151,
+        "content_html_chars": 0,
+        "sample": "Tabletop is a new Google Labs experiment for group collaboration. Build interactive itineraries, polls, and brackets with your team. Join the waitlist."
+      },
+      {
+        "title": "Experience the art and legacy of Dr. Esther Mahlangu",
+        "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/esther-mahlangu/",
+        "date": "2026-11-11 09:00:00+00:00",
+        "summary_chars": 160,
+        "content_html_chars": 0,
+        "sample": "A portrait of Dr Nontobeko Ntombela, Senior Lecturer, Department of Curatorial, Public and Visual Cultures, Wits School of Arts, University of the Witwatersrand"
+      },
+      {
+        "title": "Gemini Intelligence: New features, on more devices",
+        "url": "https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices/",
+        "date": "2026-11-10 19:00:00+00:00",
+        "summary_chars": 73,
+        "content_html_chars": 0,
+        "sample": "A man speaks into a phone. Text on the screen reads 'Gemini Intelligence'"
+      },
+      {
+        "title": "We’re bringing Adobe’s creative and productivity tools closer to your everyday Google apps.",
+        "url": "https://blog.google/company-news/inside-google/company-announcements/adobe-google-partnership-integration/",
+        "date": "2026-11-10 14:00:00+00:00",
+        "summary_chars": 148,
+        "content_html_chars": 0,
+        "sample": "Google and Adobe are integrating creative and productivity tools. Edit PDFs in Drive and use Adobe AI in Gemini. See what’s new in this partnership."
+      },
+      {
+        "title": "Google Cloud launches Gemini for healthcare.",
+        "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-for-healthcare/",
+        "date": "2026-11-10 13:00:00+00:00",
+        "summary_chars": 139,
+        "content_html_chars": 0,
+        "sample": "Google Cloud launches Gemini for healthcare to unify clinical data and automate workflows. Reduce administrative burnout. See how it works."
+      },
+      {
+        "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+        "date": "2026-11-05 17:00:00+00:00",
+        "summary_chars": 150,
+        "content_html_chars": 0,
+        "sample": "Text \"Gemini Introducing Gemini Omni 1.2 Flash\" surroudned by images of a beehive, animals in conversation, a squid, and a woman walking down a street"
+      },
+      {
+        "title": "The latest AI news we announced in October 2026",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-october-2026/",
+        "date": "2026-11-02 17:45:00+00:00",
+        "summary_chars": 52,
+        "content_html_chars": 0,
+        "sample": "Animated carousel of images from AI posts in October"
+      },
+      {
+        "title": "Our newest AI Quest: Mapping the human brain",
+        "url": "https://blog.google/products-and-platforms/products/education/ai-quests-polar-peaks/",
+        "date": "2026-10-26 16:00:00+00:00",
+        "summary_chars": 111,
+        "content_html_chars": 0,
+        "sample": "An illustration of a planet rotating to show various cartoon figures waving. At the top is the text \"AI Quests\""
+      },
+      {
+        "title": "Southeast Asia’s digital economy to hit $368 billion",
+        "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/e-conomy-sea-report-2026/",
+        "date": "2026-10-21 04:00:00+00:00",
+        "summary_chars": 255,
+        "content_html_chars": 255,
+        "sample": "Cover image for the e-Conomy SEA 2026 report titled Building the intelligent economy by Google, Temasek, and Bain and Company. A 3D illustration features a glowing yellow star surrounded by miniature scenes representing digital sectors, including data cen"
+      },
+      {
+        "title": "Gemini 4 Argon: Built to solve your hardest problems",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+        "date": "2026-10-13 16:00:00+00:00",
+        "summary_chars": 3,
+        "content_html_chars": 0,
+        "sample": "TBD"
+      },
+      {
+        "title": "Introducing Playground: Create and play custom games",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/",
+        "date": "2026-10-07 12:00:00+00:00",
+        "summary_chars": 22,
+        "content_html_chars": 0,
+        "sample": "Overview of Playground"
+      }
+    ],
+    "item_count": 20,
+    "requests": {
+      "requests": 2,
+      "bytes": 30384,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 2,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-24 16:00:00+00:00",
+    "elapsed_s": 3.06,
+    "utc": "2026-11-30T08:27:18.081248+00:00"
+  },
+  {
+    "source_id": "src_lb2fpvs2xpoyk3ci",
+    "name": "UN News (English)",
+    "publisher": "UN News",
+    "enabled_snapshot": 0,
+    "entry": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "reason": null,
+    "items": [
+      {
+        "title": "UN relief chief ‘outraged’ by killing of two MSF workers in Gaza clinic strike",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168896",
+        "date": "2026-11-29 12:00:00+00:00",
+        "summary_chars": 232,
+        "content_html_chars": 232,
+        "sample": "UN Secretary-General António Guterres has expressed his shock and sadness following the killing of two Médecins Sans Frontières (MSF) staff members in an Israeli strike on one of the medical charity’s clinics in Gaza City on Friday."
+      },
+      {
+        "title": "From Baltimore to Tajikistan: How a young innovator is taking on the global water crisis",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168892",
+        "date": "2026-11-29 12:00:00+00:00",
+        "summary_chars": 247,
+        "content_html_chars": 247,
+        "sample": "In 2020, while volunteering at food and water distribution drives in the historic US city of Baltimore, Noemi Florea witnessed a crisis largely overlooked in one of the world’s wealthiest countries: entire communities lacked access to clean water."
+      },
+      {
+        "title": "Tribunal rejects Argentina’s bid to halt oil drilling off Falkland Islands (Malvinas)",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168895",
+        "date": "2026-11-28 12:00:00+00:00",
+        "summary_chars": 248,
+        "content_html_chars": 248,
+        "sample": "The International Tribunal for the Law of the Sea on Saturday rejected Argentina’s request to halt the Sea Lion oil project north of the Falkland Islands (Malvinas), saying the case could not be separated from the dispute over who owns the islands."
+      },
+      {
+        "title": "Swimming the Strait of Hormuz: Lewis Pugh on war’s overlooked environmental toll",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168881",
+        "date": "2026-11-28 12:00:00+00:00",
+        "summary_chars": 232,
+        "content_html_chars": 242,
+        "sample": "Last week, endurance swimmer and ocean advocate Lewis Pugh completed a 15-kilometre swim across the Strait of Hormuz over three days to draw attention to the devastating environmental toll of this year’s conflict in the Middle East."
+      },
+      {
+        "title": "Measles deaths hit historic low, but US, Mexico and Bolivia lose elimination status",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168894",
+        "date": "2026-11-27 12:00:00+00:00",
+        "summary_chars": 263,
+        "content_html_chars": 263,
+        "sample": "Measles deaths have fallen to a historic low, but the virus is regaining a foothold in countries that had beaten it, with Bolivia, Mexico and the United States losing their measles elimination status this month, the World Health Organization (WHO) said on Friday."
+      },
+      {
+        "title": "World News in Brief: UN chief condemns Kuwait drone attacks, hunger hotspots, Kordofan displacement, Albanese denied Costa Rica entry",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168893",
+        "date": "2026-11-27 12:00:00+00:00",
+        "summary_chars": 170,
+        "content_html_chars": 0,
+        "sample": "UN Secretary-General António Guterres has condemned a drone attack on Kuwait on Thursday that killed two Italian nationals and injured a Kuwaiti and a Pakistani national."
+      },
+      {
+        "title": "16 Days of Activism: UNHCR warns over deep funding cuts to vital protection work",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168888",
+        "date": "2026-11-27 12:00:00+00:00",
+        "summary_chars": 240,
+        "content_html_chars": 246,
+        "sample": "Serious funding cuts are severely weakening protection for refugee and stateless women and girls and others at risk of gender-based violence (GBV), like Mariam, who survived a decade of captivity and rape at the hands of Boko Haram militia."
+      },
+      {
+        "title": "Putting survivors at the centre of gender-based violence services",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168885",
+        "date": "2026-11-27 12:00:00+00:00",
+        "summary_chars": 208,
+        "content_html_chars": 208,
+        "sample": "Reaching out for help can be an enormous step for survivors of gender-based violence (GBV), and what happens after walking through the doors of a support service can shape the path towards recovery and safety"
+      },
+      {
+        "title": "‘Come right now’: How a crisis centre in Samarkand helps women escape violence",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168878",
+        "date": "2026-11-26 12:00:00+00:00",
+        "summary_chars": 106,
+        "content_html_chars": 0,
+        "sample": "Irina* paced the apartment. Her husband had come home drunk again, and she knew the beatings would follow."
+      },
+      {
+        "title": "Maritime trade stagnates amid geopolitical uncertainty",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168884",
+        "date": "2026-11-26 12:00:00+00:00",
+        "summary_chars": 229,
+        "content_html_chars": 229,
+        "sample": "Seaborne trade that underpins the global economy continues to slow, while disruption from conflict and climate-related factors is hitting least-developed economies and small island nations hardest, UN economists said on Thursday."
+      },
+      {
+        "title": "DR Congo: Peacekepers step up civilian protection amid fighting in Ituri",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168883",
+        "date": "2026-11-26 12:00:00+00:00",
+        "summary_chars": 198,
+        "content_html_chars": 0,
+        "sample": "United Nations peacekeepers in the Democratic Republic of the Congo (DRC) have stepped up efforts to protect civilians in Ebola-hit Ituri province following renewed armed clashes in Djugu territory."
+      },
+      {
+        "title": "Türk warns of widening risk of atrocity crimes against Palestinians",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168879",
+        "date": "2026-11-25 12:00:00+00:00",
+        "summary_chars": 224,
+        "content_html_chars": 224,
+        "sample": "UN human rights chief Volker Türk on Wednesday warned of a widening risk of further atrocity crimes by Israel against Palestinians, saying violence in the occupied West Bank in recent months has heightened existential fears."
+      },
+      {
+        "title": "Governments and experts gather in Nairobi to tackle the global housing crisis",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168873",
+        "date": "2026-11-25 12:00:00+00:00",
+        "summary_chars": 286,
+        "content_html_chars": 286,
+        "sample": "A home is a place where people can feel safe. Yet billions worldwide do not have a proper place to live. As the global housing crisis deepens, government representatives and housing experts are gathering at the United Nations in Nairobi from 26-27 November to discuss how to address it."
+      },
+      {
+        "title": "Gaza’s widows raise their families alone: ‘We do our duties twice over, but where are our rights?’",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168875",
+        "date": "2026-11-25 12:00:00+00:00",
+        "summary_chars": 223,
+        "content_html_chars": 223,
+        "sample": "For women in Gaza who lost their husbands in the war, providing for a family no longer means just putting food on the table. Now it also means finding shelter, hauling water and keeping children in school – all from a tent."
+      },
+      {
+        "title": "Gisèle Pelicot’s son: ‘Not being violent is the bare minimum’",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168876",
+        "date": "2026-11-25 12:00:00+00:00",
+        "summary_chars": 168,
+        "content_html_chars": 0,
+        "sample": "Two years after the Mazan rape trial, David Pelicot has decided to put his name to the fight against sexual violence – and to confront what he calls the silence of men."
+      },
+      {
+        "title": "Somalia: Famine risk decreases in Baidoa – but millions still going hungry",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168874",
+        "date": "2026-11-25 12:00:00+00:00",
+        "summary_chars": 175,
+        "content_html_chars": 0,
+        "sample": "Millions of people in Somalia still face severe food shortages and malnutrition despite the reduced risk of famine in Baidoa, global food security experts warned on Wednesday."
+      },
+      {
+        "title": "Yemen war: Emergency aid chief calls for access to war-hit communities",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168872",
+        "date": "2026-11-25 12:00:00+00:00",
+        "summary_chars": 212,
+        "content_html_chars": 218,
+        "sample": "The UN’s top aid official, Tom Fletcher, arrived in Yemen on Wednesday warning that the war there is preventing families from accessing the food and medicine they need to survive, particularly those in Taiz City."
+      },
+      {
+        "title": "World News in Brief: Vaccine crisis in Yemen, aid for Ukraine, another UNRWA staffer killed",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168871",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 203,
+        "content_html_chars": 203,
+        "sample": "More than 364,000 people have been displaced in Yemen since the beginning of August as fighting and insecurity continue, the UN Office for the Coordination of Humanitarian Affairs (OCHA) said on Tuesday."
+      },
+      {
+        "title": "Decades of gains against AIDS could unravel as HIV funding dries up",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168869",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 295,
+        "content_html_chars": 300,
+        "sample": "Decades of progress against AIDS, one of the greatest public health achievements in history, could go into reverse as international HIV funding is cut and campaigns against human rights and gender equality gain ground, the UN agency devoted to ending the pandemic warned Tuesday in a new report."
+      },
+      {
+        "title": "‘Far too much failure’: UN deputy chief’s final call to end violence against women",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168868",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 238,
+        "content_html_chars": 244,
+        "sample": "UN Deputy Secretary-General Amina Mohammed warned on Tuesday that another woman or girl would be killed by a partner or family member before she finished speaking, as she called for justice for survivors and consequences for perpetrators."
+      },
+      {
+        "title": "Security Council LIVE: Can conflict resolution keep pace as AI and drones reshape war?",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168866",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 458,
+        "content_html_chars": 463,
+        "sample": "When the UN was founded in 1945, computers, the internet and satellites were the stuff of science fiction. Today, artificial intelligence (AI) is already assisting in targeting, drones are reshaping warfare and disinformation is spreading in unprecedented ways, fuelling record levels of conflict. The Security Council on Tuesday is weighing these changes, with UN chief António Guterres telling ambassadors, “killer robots must have no place in our "
+      },
+      {
+        "title": "DR Congo: Concern for trapped Ebola workers as violence against women and girls deepens",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168865",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 244,
+        "content_html_chars": 244,
+        "sample": "Staff from the World Health Organization (WHO) and Ebola responders remain trapped in a hospital in Ituri province, Democratic Republic of the Congo (DRC), as heavy fighting continues in the vicinity, the UN agency said in an update on Tuesday."
+      },
+      {
+        "title": "Colombia: Guterres urges renewed commitment to landmark peace deal",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168864",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 251,
+        "content_html_chars": 257,
+        "sample": "UN Secretary-General António Guterres has commended Colombia for progress achieved in the decade since a landmark accord known as the Final Peace Agreement ended more than 50 years of insurgency but stressed the need to fully implement its provisions."
+      },
+      {
+        "title": "Five women killed every hour by partners or family members",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168863",
+        "date": "2026-11-24 12:00:00+00:00",
+        "summary_chars": 156,
+        "content_html_chars": 0,
+        "sample": "Some 47,000 women and girls were killed by intimate partners or family members in 2025 – five every hour – according to new UN figures published on Tuesday."
+      },
+      {
+        "title": "Gaza war has undone 77 years of human development, UN warns",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168862",
+        "date": "2026-11-23 12:00:00+00:00",
+        "summary_chars": 261,
+        "content_html_chars": 261,
+        "sample": "The UN deputy chief urged renewed international support for a two-State solution to the Israel-Palestine conflict on Monday, warning that Palestinians continue to face violence, displacement and dire living conditions despite the October 2025 ceasefire in Gaza."
+      },
+      {
+        "title": "UN chief urges talks on global AI safety framework, warns of historic shift in power",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168861",
+        "date": "2026-11-23 12:00:00+00:00",
+        "summary_chars": 276,
+        "content_html_chars": 276,
+        "sample": "UN Secretary-General António Guterres on Monday called on Member States to begin discussions on a multilateral framework for managing the risks of artificial intelligence (AI), warning that the technology is driving “the biggest transfer of power in the history of humankind”."
+      },
+      {
+        "title": "Security Council LIVE: Winter attacks on Ukraine's power grid and Black Sea shipping threaten lives and global food supplies",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168859",
+        "date": "2026-11-23 12:00:00+00:00",
+        "summary_chars": 321,
+        "content_html_chars": 321,
+        "sample": "As winter sets in, the Security Council held a high stakes meeting Monday to discuss how Russian attacks on Ukraine's energy grid are leaving civilians without heat, power and water. It will also look at how strikes on Black Sea shipping threaten grain supplies to import-dependent countries far from the war’s frontline."
+      },
+      {
+        "title": "Heavy fighting in Ituri traps DR Congo Ebola responders: WHO",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168858",
+        "date": "2026-11-23 12:00:00+00:00",
+        "summary_chars": 208,
+        "content_html_chars": 208,
+        "sample": "Heavy fighting near a hospital in Ituri province in the Democratic Republic of the Congo (DRC) has disrupted the vital work of Ebola responders and forced emergency teams to take cover for more than 24 hours."
+      },
+      {
+        "title": "Libya: UN mission urges probe into Benghazi port attacks",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168857",
+        "date": "2026-11-23 12:00:00+00:00",
+        "summary_chars": 175,
+        "content_html_chars": 0,
+        "sample": "The UN Support Mission in Libya (UNSMIL) has called for an independent investigation into attacks carried out at Benghazi port and off the coast of the eastern city on Sunday."
+      },
+      {
+        "title": "Guterres laments COP31 outcome, urges climate justice from Barbados",
+        "url": "https://news.un.org/feed/view/en/story/2026/11/1168856",
+        "date": "2026-11-22 12:00:00+00:00",
+        "summary_chars": 246,
+        "content_html_chars": 246,
+        "sample": "Secretary-General António Guterres on Sunday expressed deep disappointment over the collapse of COP31 climate negotiations, using a visit to Barbados to call for stronger action on fossil fuels, climate finance and support for vulnerable nations."
+      }
+    ],
+    "item_count": 30,
+    "requests": {
+      "requests": 1,
+      "bytes": 34183,
+      "errors": 0,
+      "retries": 0,
+      "blocked": 0,
+      "attempts": 1,
+      "budget_denied": 0
+    },
+    "latest_date": "2026-11-29 12:00:00+00:00",
+    "elapsed_s": 0.3,
+    "utc": "2026-11-30T08:27:18.387711+00:00"
+  }
+]

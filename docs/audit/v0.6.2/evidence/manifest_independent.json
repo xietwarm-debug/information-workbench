@@ -1,0 +1,102 @@
+{
+  "manifest_commit": "1f4ee458c51dfc0c18702abcc8784f4c560a3021",
+  "audit_commit": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "commit_diff": [
+    "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json"
+  ],
+  "db_hash_match": true,
+  "count": 27,
+  "differences": {},
+  "actual": {
+    "registry_sources": 390,
+    "registry_sources_enabled": 10,
+    "registry_sources_pending_review": 0,
+    "organizations": 301,
+    "organizations_soft_deleted": 26,
+    "source_groups": 343,
+    "source_group_members": 390,
+    "registry_channels": 390,
+    "source_health_rows": 390,
+    "import_batches": 8,
+    "data_migration_log_rows": 4,
+    "phase1_publishers": 1176,
+    "phase1_channels": 2840,
+    "phase1_endpoints": 2993,
+    "articles": 2758,
+    "articles_with_source_host": 2757,
+    "articles_host_form_primary_domain": 0,
+    "distinct_primary_domain": 12,
+    "subscriptions": 75,
+    "events": 1453,
+    "primary_only_organization_count": 242,
+    "inflation_ratio": 1.61,
+    "publisher_count": 309,
+    "naive_source_count": 390,
+    "distinct_primary_domain_values": [
+      "人口与社会趋势",
+      "人文、历史与文化",
+      "信息技术与人工智能",
+      "商业、产业与企业动态",
+      "国际关系与地缘政治",
+      "工程、制造与基础设施",
+      "政治、政策与法律",
+      "教育与社会发展",
+      "数学与基础科学",
+      "生命科学与医疗健康",
+      "经济、金融与资本市场",
+      "能源、资源与生态环境"
+    ],
+    "alembic_version": "0015_v062_data_migration_log",
+    "sqlite_quick_check": "ok"
+  },
+  "definitions_missing": [
+    "naive_source_count",
+    "publisher_count"
+  ],
+  "workbench.db": {
+    "alembic": "0015_v062_data_migration_log",
+    "content_grades": [
+      [
+        "FULLTEXT",
+        1493
+      ],
+      [
+        "METADATA",
+        473
+      ],
+      [
+        "PARTIAL",
+        3
+      ],
+      [
+        "SUMMARY",
+        789
+      ]
+    ],
+    "missing_registry_source_id": 2571,
+    "double_slash_path": 15
+  },
+  "v062_release.db": {
+    "alembic": "0015_v062_data_migration_log",
+    "content_grades": [
+      [
+        "FULLTEXT",
+        1493
+      ],
+      [
+        "METADATA",
+        473
+      ],
+      [
+        "PARTIAL",
+        3
+      ],
+      [
+        "SUMMARY",
+        789
+      ]
+    ],
+    "missing_registry_source_id": 2571,
+    "double_slash_path": 15
+  }
+}

@@ -1,0 +1,244 @@
+E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+{
+  "source_id": "src_4rwpphaokciwriid",
+  "admission": {
+    "source_id": "src_4rwpphaokciwriid",
+    "ok": true,
+    "code": "ADMITTED",
+    "actor": "audit",
+    "reason": "bounded live tick",
+    "at": "2026-11-30T08:38:20.795762Z",
+    "probe_id": "prb_am5knjkiqmscxzyz",
+    "checks": [
+      {
+        "name": "source_exists",
+        "ok": true,
+        "code": "OK",
+        "message": "来源存在于注册表",
+        "detail": {}
+      },
+      {
+        "name": "not_deleted",
+        "ok": true,
+        "code": "OK",
+        "message": "未软删除",
+        "detail": {}
+      },
+      {
+        "name": "status_admittable",
+        "ok": true,
+        "code": "OK",
+        "message": "status=active 可启用",
+        "detail": {
+          "status": "active",
+          "allowed": [
+            "verified",
+            "active",
+            "degraded"
+          ]
+        }
+      },
+      {
+        "name": "probe_present",
+        "ok": true,
+        "code": "OK",
+        "message": "存在 probe 记录",
+        "detail": {
+          "probe_id": "prb_am5knjkiqmscxzyz"
+        }
+      },
+      {
+        "name": "probe_fresh",
+        "ok": true,
+        "code": "OK",
+        "message": "probe 15.3 小时前（≤168h）",
+        "detail": {
+          "age_hours": 15.301,
+          "max_age_hours": 168.0,
+          "tested_at": "2026-11-29T17:20:18.327361Z"
+        }
+      },
+      {
+        "name": "sample_parsed",
+        "ok": true,
+        "code": "OK",
+        "message": "样本可取回且可解析",
+        "detail": {
+          "sample_obtained": true,
+          "sample_parsed": true,
+          "observed_format": "rss",
+          "failure_reason": null
+        }
+      },
+      {
+        "name": "quality",
+        "ok": true,
+        "code": "OK",
+        "message": "质量 88.5/A 达标",
+        "detail": {
+          "score": 88.5,
+          "tier": "A",
+          "min_score": 50.0
+        }
+      },
+      {
+        "name": "role_primary",
+        "ok": true,
+        "code": "OK",
+        "message": "publisher_role=primary",
+        "detail": {
+          "publisher_role": "primary"
+        }
+      },
+      {
+        "name": "not_index_pseudo_primary",
+        "ok": true,
+        "code": "OK",
+        "message": "入口不是已知索引库",
+        "detail": {
+          "matched_index_domain": null,
+          "endpoint": "https://www.microsoft.com/en-us/research/feed/"
+        }
+      },
+      {
+        "name": "organization",
+        "ok": true,
+        "code": "OK",
+        "message": "已归属机构",
+        "detail": {
+          "organization_id": "org_equz6omrlmp2k3v2"
+        }
+      },
+      {
+        "name": "robots_allowed",
+        "ok": true,
+        "code": "OK",
+        "message": "robots=allowed",
+        "detail": {
+          "robots_status": "allowed"
+        }
+      },
+      {
+        "name": "access_mode",
+        "ok": true,
+        "code": "OK",
+        "message": "access_mode=open 可自动采集",
+        "detail": {
+          "access_mode": "open",
+          "allowed": [
+            "open",
+            "free_key",
+            "public",
+            "rss",
+            "api_public"
+          ],
+          "auth_ref": false
+        }
+      },
+      {
+        "name": "signal_safety",
+        "ok": true,
+        "code": "OK",
+        "message": "弱信号独立性风险=low",
+        "detail": {
+          "risk_level": "low",
+          "blocking": false,
+          "projected_independent_gain": 1,
+          "index_as_publisher": [],
+          "reasons": []
+        }
+      }
+    ],
+    "failed_codes": [],
+    "applied": null
+  },
+  "before_count": 2758,
+  "fixture": "Audit DB only: priority=-100, next_run_at=NULL, max_items=3, request_budget_per_run=3. Other sources unchanged; tick limit 1.",
+  "tick": {
+    "tick_at": "2026-11-30T08:38:20.799275Z",
+    "claimed": 1,
+    "ran": 1,
+    "ok": 1,
+    "failed": 0,
+    "skipped_deadline": 0,
+    "deadline_hit": false,
+    "budget_limited": false,
+    "reclaimed_stale": 0,
+    "cancelled": 0,
+    "released": 0,
+    "worker": "reg-36192-6b75a7",
+    "results": [
+      {
+        "source_id": "src_4rwpphaokciwriid",
+        "ok": true,
+        "items": 3,
+        "error_type": null,
+        "http_status": 200,
+        "reason_code": null,
+        "budget_used": 1,
+        "budget_left": 2,
+        "budget_denied": 0,
+        "http_attempts": 1,
+        "cancelled": false
+      }
+    ],
+    "claimed_ids": [
+      "src_4rwpphaokciwriid"
+    ],
+    "elapsed_ms": 1421
+  },
+  "elapsed_seconds": 1.422,
+  "daily": {
+    "used": 0,
+    "limit": 3
+  },
+  "after_count": 2758,
+  "latest": [
+    {
+      "id": 2758,
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/rfc8352/",
+      "title": "Energy-Efficient Features of Internet of Things Protocols",
+      "published_at": "2026-05-20 15:41:15",
+      "collected_at": "2026-11-29 12:55:40.202319",
+      "grade": "METADATA",
+      "body_chars": 0
+    },
+    {
+      "id": 2757,
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/slides-68-dhc-4/",
+      "title": "DHCPv6 Vendor-Specific Message",
+      "published_at": "2007-03-19 12:32:56",
+      "collected_at": "2026-11-29 12:55:40.178710",
+      "grade": "METADATA",
+      "body_chars": 0
+    },
+    {
+      "id": 2756,
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/minutes-66-nfsv4/",
+      "title": "Minutes for NFSV4 at IETF-66",
+      "published_at": "2006-08-04 19:26:24",
+      "collected_at": "2026-11-29 12:55:40.156173",
+      "grade": "METADATA",
+      "body_chars": 0
+    },
+    {
+      "id": 2755,
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/agenda-66-nfsv4/",
+      "title": "Agenda for NFSV4 at IETF-66",
+      "published_at": "2006-07-03 06:20:15",
+      "collected_at": "2026-11-29 12:55:40.133157",
+      "grade": "METADATA",
+      "body_chars": 0
+    },
+    {
+      "id": 2754,
+      "url": "https://datatracker.ietf.org/api/v1/doc/document/minutes-117-ppm-202307250030/",
+      "title": "Minutes IETF117: ppm: Tue 00:30",
+      "published_at": "2023-08-02 18:34:04",
+      "collected_at": "2026-11-29 12:55:40.111073",
+      "grade": "METADATA",
+      "body_chars": 0
+    }
+  ]
+}

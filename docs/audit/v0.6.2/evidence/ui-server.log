@@ -1,0 +1,75 @@
+E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+INFO:     Started server process [32500]
+INFO:     Waiting for application startup.
+2026-11-30 16:26:09,210 INFO iw scheduler: False
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8099 (Press CTRL+C to quit)
+INFO:     127.0.0.1:7710 - "GET /latest?quality=high_value HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7710 - "GET /assets/index-C3eLHSky.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14602 - "GET /assets/index-BTS0SvLZ.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7710 - "GET /assets/Latest-D73Yzcr-.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14602 - "GET /assets/ArticleList-B6ARWIjy.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3325 - "GET /assets/ui-BT2O8v5o.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4650 - "GET /assets/ArticleDetail-Bt8sCxsl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3538 - "GET /assets/MaterialViewBar-DiPOm-f8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3538 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3325 - "GET /api/v1/events/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3538 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14602 - "GET /api/v1/sources/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12648 - "GET /api/v1/articles?page=1&size=40&sort=time&quality=high_value HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14602 - "GET /api/v1/notes/235 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12648 - "GET /api/v1/articles/235 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4650 - "GET /api/v1/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7710 - "GET /api/v1/quality/distribution?days=3650 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7577 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:10896 - "GET /api/v1/signals?limit=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2135 - "GET /api/v1/events/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5757 - "GET /api/v1/events/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5757 - "GET /assets/EventCenter-CRV0fOBD.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5757 - "GET /api/v1/events/meta HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2135 - "GET /api/v1/events?sort=recent_change&limit=40 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2135 - "GET /assets/WeakSignals-CInQW6S3.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2135 - "GET /api/v1/signals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2135 - "GET /api/v1/signals/WSb9e45542a8c08e95 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4597 - "GET /assets/Research-87sA2Dy1.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9221 - "GET /api/v1/events?sort=recent_change&limit=60 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4597 - "GET /api/v1/research/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9221 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4597 - "GET /api/v1/articles?page=1&size=40&sort=time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9221 - "GET /api/v1/notes/2540 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4597 - "GET /api/v1/articles/2540 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4597 - "PATCH /api/v1/articles/2540/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4597 - "GET /api/v1/articles/2540 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:9221 - "GET /api/v1/articles?page=1&size=40&sort=time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12164 - "GET /api/v1/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11859 - "GET /assets/Watch-DfxsJ9AG.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8920 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8920 - "GET /api/v1/events/unread?hours=168 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:11859 - "GET /api/v1/events/review-queue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6021 - "GET /api/v1/events?following_only=true&limit=50&sort=recent_change HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/events?limit=30&sort=recent_change HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /assets/Notes-D9L1YhFj.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6021 - "GET /api/v1/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/collections?kind=starred&size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6021 - "GET /api/v1/notes/1609 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/articles/1609 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /assets/Sources-COZz-SEJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/publishers?sort=score&page=1&size=40 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/publishers/P1b3cc23a31 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/articles?pub_id=P1b3cc23a31&quality=high_value&size=5&sort=global&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:6021 - "GET /api/v1/events/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/events/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "POST /api/v1/events/brief/build HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5420 - "GET /api/v1/events/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:5889 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:14613 - "GET /api/v1/signals/WSb9e45542a8c08e95 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13716 - "GET /api/v1/signals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13271 - "GET /api/v1/signals?domain=%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD HTTP/1.1" 200 OK
+INFO:     127.0.0.1:13271 - "GET /api/v1/signals/WSc0854133fc2be797 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8376 - "GET /api/v1/publishers?sort=score&page=1&size=40 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8376 - "GET /api/v1/articles?pub_id=P1b3cc23a31&quality=high_value&size=5&sort=global&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8870 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12817 - "GET /api/v1/publishers/P1b3cc23a31 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:3687 - "GET /api/v1/health HTTP/1.1" 200 OK

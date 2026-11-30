@@ -1,0 +1,12 @@
+{
+  "mode": "grade_only",
+  "articles": 2758,
+  "changed": 0,
+  "distribution": {
+    "FULLTEXT": 1493,
+    "SUMMARY": 789,
+    "METADATA": 473,
+    "PARTIAL": 3
+  },
+  "applied": true
+}

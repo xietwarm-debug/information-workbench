@@ -1,0 +1,148 @@
+{
+  "audit_sha": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "note": "包含新路径反例及原缺陷残留；related字段标明重叠，不与原22项直接相加统计独立缺陷。",
+  "findings": [
+    {
+      "id": "RA-01",
+      "severity": "P1",
+      "title": "支持的PATCH可使不合格来源通过调度",
+      "file": "backend/app/api/registry.py",
+      "evidence": "security_raw.json",
+      "reproduction": "先对旧row做admit，再把同请求publisher_role=index、legal.robots_status=disallowed写入；audit_mutate仍被认领和执行。",
+      "minimum_fix": "在同一事务对拟写入最终状态验证并绑定端点/身份/证据版本；调度认领和执行核验有效准入。不可为旧测试保留真实绕过。",
+      "related": "AUD-ADM-01"
+    },
+    {
+      "id": "RA-02",
+      "severity": "P1",
+      "title": "legacy转发绕过预算与中途暂停",
+      "file": "backend/app/scheduler/registry_runner.py",
+      "evidence": "security_raw.json",
+      "reproduction": "真实execute_source→collector_runner→RSS Fetcher：daily limit=0、per-source=1仍请求2次，首请求暂停后仍发第二跳。",
+      "minimum_fix": "给legacy路径传递同一预算/取消检查并在每次请求、重定向、重试和详情前执行；不要仅在转发前检查一次。",
+      "related": "AUD-SCH-01/AUD-SCH-02"
+    },
+    {
+      "id": "RA-03",
+      "severity": "P2",
+      "title": "probe预算漏算内部重定向",
+      "file": "backend/app/registry/probe_service.py",
+      "evidence": "security_raw.json",
+      "reproduction": "requests_budget=2，robots+两次重定向+final共4次，记录used=2。",
+      "minimum_fix": "探测也使用每尝试扣减的共享预算，分别记录robots、redirect、retry和detail；不把已知限制视为关闭。",
+      "related": "AUD-SCH-01"
+    },
+    {
+      "id": "RA-04",
+      "severity": "P1",
+      "title": "干净部署缺少身份迁移数据文件",
+      "file": "scripts/migrate_v062.py",
+      "evidence": "deploy_empty_2.log",
+      "reproduction": "GOLDEN_IDENTITY指向data/migrations/v0.6.2/identity_rekey.json，固定HEAD未交付；空库和旧库标准步骤均ABORT。",
+      "minimum_fix": "把不可变迁移输入纳入版本控制或从已提交数据确定生成并验证哈希；不得从开发机暗中复制后宣称干净部署通过。",
+      "related": "DEP-01/ID-01"
+    },
+    {
+      "id": "RA-05",
+      "severity": "P1",
+      "title": "正文变化后仍保留失效已核实证据",
+      "file": "backend/app/registry/fulltext_backfill.py",
+      "evidence": "identity_collection_advanced.json",
+      "reproduction": "短于8字符引文完全跳过；多处重复取首处仍verified；SignalEvidenceLink不重定位/不失效；missing正文例其已核实标记仍真。",
+      "minimum_fix": "将正文版本与所有证据消费者绑定；唯一匹配更新offset，缺失/歧义/短引文无法定位均降级；同步signal/event/反证引用及派生结论。保留旧正文供审计。",
+      "related": "正文专项"
+    },
+    {
+      "id": "RA-06",
+      "severity": "P1",
+      "title": "未知身份仍作为独立证据进入信号",
+      "file": "backend/app/events/source_identity.py",
+      "evidence": "identity_collection_advanced.json",
+      "reproduction": "6条无registry身份的legacy文章：uncertain=6、independent_source_count=6；与已有2个明确机构合并后detect_candidates产生独立源8的候选。",
+      "minimum_fix": "未知身份应保留材料但不增加已核实独立源数；统一事件、熵、弱信号、反证口径，给出已知/未知数量，不全局拒绝正常信号。",
+      "related": "ID-03"
+    },
+    {
+      "id": "RA-07",
+      "severity": "P2",
+      "title": "统一身份熵的接线仍可错误归属",
+      "file": "backend/app/signals/detector.py",
+      "evidence": "identity_collection_advanced.json",
+      "reproduction": "代码确有pub_key/resolver；但按legacy_pub_id JOIN再按article_id丢重，忽略逐文source_metadata/material_links。两机构计数2、熵0并误抑制。",
+      "minimum_fix": "以文章明确来源关系解析身份，复用同一解析结果计算计数与熵；同一legacy publisher下多个实际机构必须正确区分。",
+      "related": "ID-03"
+    },
+    {
+      "id": "RA-08",
+      "severity": "P1",
+      "title": "伪造出处短语可放行未核实预测",
+      "file": "backend/app/signals/opportunity.py",
+      "evidence": "identity_collection_advanced.json",
+      "reproduction": "According to our invented report, annual revenue will reach $500 million及Source: hallucination, ROI will be 99%保留。",
+      "minimum_fix": "校验结构化引用ID与可核实证据，文本前缀不能充当证据绑定；保留确有来源的历史数值正例。",
+      "related": "SIG-03"
+    },
+    {
+      "id": "RA-09",
+      "severity": "P2",
+      "title": "前端筛选与服务端分页口径不一致",
+      "file": "frontend/src/pages/Latest.tsx",
+      "evidence": "ui-api-audit.json",
+      "reproduction": "API全量132条未分类，前1000条0；浏览器显示未分类132菜单却0结果。AI领域API total921第一页200条，仅111条主域匹配。列表缺角色字段，索引过滤不能得到可靠输入。",
+      "minimum_fix": "服务端统一主域/未分类/材料角色过滤后分页和计数；前端不扫描5页或再丢弃服务端返回项。",
+      "related": "前端专项"
+    },
+    {
+      "id": "RA-10",
+      "severity": "P2",
+      "title": "正文标签仍以长度冒充全文质量",
+      "file": "frontend/src/lib/materialView.ts",
+      "evidence": "task1-saved.txt",
+      "reproduction": "arXiv摘要被详情标完整原文；content_grade未接入卡片/详情契约，>=600且非failed即FULL。",
+      "minimum_fix": "API透传真实content_grade/content_source，前端直接映射SUMMARY/PARTIAL/FULLTEXT；摘要允许阅读但不得标完整原文。",
+      "related": "正文/前端专项"
+    },
+    {
+      "id": "RA-11",
+      "severity": "P2",
+      "title": "HTML回退测试仍假定readability未安装",
+      "file": "backend/tests/test_v06_probe_health.py",
+      "evidence": "backend-tests.log",
+      "reproduction": "实际安装readability后回退在readability成功，测试硬要求继续bs4而失败；这不是线上提取失败证据。",
+      "minimum_fix": "测试显式打桩回退失败，再另测真实readability成功；保持完整后端测试矩阵可复现。",
+      "related": "DEP-02扩展"
+    }
+  ],
+  "internal_new_retest": [
+    {
+      "id": "NEW-01",
+      "status": "VERIFIED",
+      "scope": "默认fulltext迁移离线诊断，socket陷阱0连接；标准setup仍有显式依赖安装/可选probe，离线模式需缓存依赖并SkipProbe。完整安装仍被RA-04阻断。",
+      "evidence": "offline-diagnostic.json"
+    },
+    {
+      "id": "NEW-02",
+      "status": "VERIFIED",
+      "scope": "独立副本2758条grade置NULL后离线运行，恢复1493 FULLTEXT/789 SUMMARY/473 METADATA/3 PARTIAL，重复不变。",
+      "evidence": "offline-diagnostic.json"
+    },
+    {
+      "id": "NEW-03",
+      "status": "VERIFIED",
+      "scope": "只读复制运行库/发布库均为0015；本审计不修改生产库。",
+      "evidence": "manifest_independent.json"
+    },
+    {
+      "id": "NEW-04",
+      "status": "VERIFIED",
+      "scope": "107行严格52字段，相关后端测试通过。",
+      "evidence": "round2-independent.json"
+    },
+    {
+      "id": "NEW-05",
+      "status": "VERIFIED",
+      "scope": "真实服务health.version=0.6.2。",
+      "evidence": "ui-api-audit.json"
+    }
+  ]
+}

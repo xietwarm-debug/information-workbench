@@ -1,0 +1,46 @@
+{
+  "scope": "Independent offline diagnostic bypasses blocked identity_rekey only; does not make standard deployment pass. Audit copy grades nulled to verify writes.",
+  "0": {
+    "exit": 0,
+    "grades": [
+      [
+        "FULLTEXT",
+        1493
+      ],
+      [
+        "METADATA",
+        473
+      ],
+      [
+        "PARTIAL",
+        3
+      ],
+      [
+        "SUMMARY",
+        789
+      ]
+    ]
+  },
+  "1": {
+    "exit": 0,
+    "grades": [
+      [
+        "FULLTEXT",
+        1493
+      ],
+      [
+        "METADATA",
+        473
+      ],
+      [
+        "PARTIAL",
+        3
+      ],
+      [
+        "SUMMARY",
+        789
+      ]
+    ]
+  },
+  "network_attempts": ""
+}

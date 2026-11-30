@@ -1,0 +1,13 @@
+{
+ "publisher": 0,
+ "channel": 0,
+ "endpoint": 0,
+ "adapter": 0,
+ "evidence": 0,
+ "subscriptions_seeded": 75
+}
+cross-check: {'publisher': (1170, 1170, 1170), 'channel': (2830, 2830, 2830), 'endpoint': (2983, 2983, 2983), 'adapter': (2623, 2623, 2623)}
+problems: 无
+report: E:\Work\Knowledge-OS\information-workbench-reaudit\data\runtime\import_report.json
+
+STDERR

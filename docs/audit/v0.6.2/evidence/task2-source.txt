@@ -1,0 +1,272 @@
+- generic: "Skip to:"
+- link "Skip to navigation":
+  - /url: "#navwrapper"
+  - generic: Skip to
+  - text: navigation
+- link "Skip to content":
+  - /url: "#main-content"
+  - generic: Skip to
+  - text: content
+- link "Skip to footer":
+  - /url: "#ecb-doc-footer"
+  - generic: Skip to
+  - text: footer
+- banner:
+  - text: 
+  - link "European Central Bank - eurosystem":
+    - /url: /home/html/index.en.html
+    - img "European Central Bank - eurosystem"
+  - button "| EN |":
+    - text: "|"
+    - generic: 
+    - text: EN |
+  - link "our logo, a yellow Euro sign surrounded by yellow stars centered in a dark blue circle resting on a dark blue base":
+    - /url: /home/html/index.en.html
+    - img "our logo, a yellow Euro sign surrounded by yellow stars centered in a dark blue circle resting on a dark blue base"
+  - navigation "Main navigation":
+    - list:
+      - link "| Monetary policy & markets":
+        - /url: /mopo/html/index.en.html
+      - text:                                 
+      - link "| Payments & financial stability":
+        - /url: /paym/html/index.en.html
+      - text:                                 
+      - link "| Statistics":
+        - /url: /stats/html/index.en.html
+      - text:             
+      - link "| The euro":
+        - /url: /euro/html/index.en.html
+      - text:                       
+      - link "| Research":
+        - /url: /pub/html/index.en.html
+      - text:             
+      - link "| News & publications":
+        - /url: /press/html/index.en.html
+      - text:                               
+      - link "| ECB banking supervision |":
+        - /url: https://www.bankingsupervision.europa.eu/home/html/index.en.html
+        - text: "| ECB banking supervision"
+        - generic: 
+        - text: "|"
+    - list:
+      - link "| About us":
+        - /url: /ecb/html/index.en.html
+      - text:                                    
+      - link "| ECB & You":
+        - /url: /ecb-and-you/html/index.en.html
+      - text:          
+      - link "| Careers |":
+        - /url: /careers/html/index.en.html
+      - text:              
+  - search:
+    - textbox "Search"
+    - link "Search":
+      - /url: "#"
+  - text: 
+  - link "Home":
+    - /url: /
+  - generic: 
+  - link "News & publications":
+    - /url: /press/html/index.en.html
+  - generic: 
+  - link "Press releases":
+    - /url: /press/pr/html/index.en.html
+- text: ":  Filter: Filter: Filter: :  Filter:"
+- complementary "Social media sharing and related content (if available)":
+  - list:
+    - link "":
+      - /url: javascript:window.print()
+  - list:
+    - link "Share on X":
+      - /url: javascript:window.open('https://twitter.com/intent/tweet?url='+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''),'_blank','width=600,height=400,menubar=no')
+    - link "Share on Facebook":
+      - /url: javascript:window.open('https://www.facebook.com/sharer/sharer.php?u='+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''),'_blank','width=600,height=400,menubar=no')
+    - link "Share on LinkedIn":
+      - /url: javascript:window.open('https://www.linkedin.com/shareArticle?url='+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''),'_blank','width=600,height=400,menubar=no')
+    - link "":
+      - /url: "javascript:window.open('mailto:?subject=I would like to share this link with you&body=Link to the website of the European Central Bank: '+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''))"
+- main:
+  - list:
+    - listitem: PRESS RELEASE
+  - heading "ECB Consumer Expectations Survey results – October 2026" [level=1]
+  - paragraph: 27 November 2026
+  - paragraph: "Compared with September 2026:"
+  - list:
+    - text: 
+    - text: median consumer perceptions of inflation over the past 12 months and expectations for inflation over the next 12 months increased significantly, while median expectations for inflation three years ahead increased slightly and those for five years ahead were unchanged;
+    - listitem:  expectations for nominal income growth over the next 12 months declined, while expectations for spending growth over the next 12 months were unchanged;
+    - text: 
+    - text: expectations for economic growth over the next 12 months increased, while the expected unemployment rate in 12 months’ time decreased;
+    - text: 
+    - text: expectations for growth in the price of homes over the next 12 months decreased, while expectations for mortgage interest rates in 12 months’ time remained unchanged.
+  - heading "Inflation" [level=2]
+  - paragraph:
+    - text: In October the
+    - link "median rate of perceived inflation over the previous 12 months":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C1020.NUM_VAR.WM
+    - text: increased to 4.1% from 3.6% in September and stood at its highest level since July 2024.
+    - link "Median expectations for inflation over the next 12 months":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C1120.NUM_VAR.WM
+    - text: also rose to 3.5% from 3.1%, but remained below the level reached at the start of the conflict in March 2026 (4.0%).
+    - link "Median expectations for inflation three years ahead":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C1220.NUM_VAR.WM
+    - text: increased to 3.0% from 2.9%, returning to the March 2026 level.
+    - link "Median expectations for inflation five years ahead":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.E2020.NUM_VAR.WM
+    - text: were unchanged at 2.5% for the third consecutive month, the highest level since the start of the series in August 2022. Uncertainty about expectations for inflation over the next 12 months increased for the second consecutive month, remaining higher than the level prior to the start of the conflict in the Middle East. Respondents in the bottom income quintile continued to report higher inflation perceptions and expectations, on average, than those in the top quintile. Younger respondents (aged 18-34) continued to report lower inflation perceptions and expectations than older respondents (aged 35-54 and 55-70).
+  - link " Inflation results":
+    - /url: /stats/ecb_surveys/consumer_exp_survey/results/html/inflation_results.en.html
+  - heading "Income and consumption" [level=2]
+  - paragraph:
+    - text: Consumers’
+    - link "expectations for nominal income growth over the next 12 months":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C3220.NUM_VAR.WA
+    - text: fell to 0.6% from 1.1% in September. While expectations declined across all income quintiles, the decline was most pronounced in the bottom income quintile (by 0.7 percentage points to 0.8%) and in the top quintile (by 0.8 percentage points to 0.4%). Perceived nominal spending growth over the previous 12 months increased to 5.4% from 5.3% in September, while
+    - link "expected nominal spending growth over the next 12 months":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C6120.NUM_VAR.WA
+    - text: was unchanged at 3.7%.
+  - link " Income and consumption results":
+    - /url: /stats/ecb_surveys/consumer_exp_survey/results/html/income_and_consumption_results.en.html
+  - heading "Economic growth and labour market" [level=2]
+  - paragraph:
+    - link "Expectations for economic growth over the next 12 months":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C4020.NUM_VAR.WA
+    - text: increased in October to -1.3% from -1.5% in September.
+    - link "Expectations for the unemployment rate 12 months ahead":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C4031.NUM_VAR.WA
+    - text: decreased to 11.0% from 11.3% in September. As observed in previous months, households in the bottom income quintile expected the highest unemployment rate 12 months ahead (13.3%), while households in the top income quintile expected the lowest rate (9.5%). Consumers continued to expect the future unemployment rate to be only slightly higher than the perceived current unemployment rate (10.4%), suggesting a broadly stable labour market outlook. Quarterly data revealed a somewhat mixed labour market sentiment. Unemployed respondents reported a lower expected probability of finding a job over the next three months, at 29.6% in October compared with 30.8% in July. Employed respondents reported a lower expected probability of job loss over the next three months, at 9.4% in October compared with 9.8% in July.
+  - link " Economic growth and labour market results":
+    - /url: /stats/ecb_surveys/consumer_exp_survey/results/html/labour_market_and_growth_results.en.html
+  - heading "Housing and credit access" [level=2]
+  - paragraph:
+    - text: Consumers expected the price of their home to increase by 3.3% over the next 12 months, lower than in September (3.5%). As in previous months
+    - link "expectations for home price growth over the next 12 months":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C2120.NUM_VAR.WA
+    - text: remained, on average, higher in the lowest income quintile (3.8%) than in the highest income quintile (3.0%).
+    - link "Expectations for mortgage interest rates in 12 months’ time":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES/CES.M.Z18.ALL.T.C5111.NUM_VAR.WA
+    - text: remained unchanged from July, at 4.9%. As in previous months, households in the top income quintile expected the lowest mortgage interest rates 12 months ahead (4.6%), while those in the bottom quintile expected the highest rates (5.4%). The net percentage of households reporting a tightening (relative to those reporting an easing) of access to credit over the previous 12 months increased compared with September. The net percentage of households expecting tighter credit conditions over the next 12 months (relative to those expecting an easing) also increased compared with September, reaching its highest value since October 2023. Quarterly data showed that the share of consumers who reported having applied for credit during the past three months increased slightly to 14.4% in October, from 14.3% in July.
+  - link " Housing and credit access results":
+    - /url: /stats/ecb_surveys/consumer_exp_survey/results/html/housing_and_credit_access_results.en.html
+  - paragraph: The release of the Consumer Expectations Survey (CES) results for November is scheduled for 7 January 2027.
+  - paragraph:
+    - strong: "For media queries, please contact:"
+    - link "Benoit Deeg":
+      - /url: mailto:benoit.deeg@ecb.europa.eu
+    - strong: ", tel.: +49 172 1683704."
+  - heading "Notes" [level=4]
+  - list:
+    - listitem:  The fieldwork for the latest CES wave was carried out between 1 October and 2 November 2026.
+    - text:  The main aggregate results for individual countries and the euro area are published on the
+    - link "ECB Data Portal":
+      - /url: https://data.ecb.europa.eu/data/datasets/CES?dataset%5B0%5D=Consumer%20Expectation%20Survey%20%28CES%29&advFilterDataset%5B0%5D=Consumer%20Expectation%20Survey%20%28CES%29
+    - text: and on the
+    - link "ECB’s website":
+      - /url: /stats/ecb_surveys/consumer_exp_survey/html/index.en.html
+    - text: every month.
+    - text:  Unless otherwise indicated, the statistics presented in this press release refer to the 2% winsorised mean. For further details, see
+    - link "ECB Consumer Expectations Survey – Guide to the computation of aggregate statistics":
+      - /url: /stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+    - text: .
+    - listitem: " The CES is a monthly online survey of, currently, around 19,000 adult consumers (i.e. aged 18 or over) from 11 euro area countries: Belgium, Germany, Ireland, Greece, Spain, France, Italy, the Netherlands, Austria, Portugal and Finland. The results are used for policy analysis and complement other data sources used by the ECB."
+    - text:  Further information about the survey and the data collected is available on the
+    - link "CES web page":
+      - /url: /stats/ecb_surveys/consumer_exp_survey/html/index.en.html
+    - text: ". Detailed information can also be found in the following two publications: Bańkowska, K. et al., “"
+    - 'link "ECB Consumer Expectations Survey: an overview and first evaluation"':
+      - /url: /pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
+    - text: ”,
+    - emphasis: Occasional Paper Series
+    - text: ", No 287, ECB, Frankfurt am Main, December 2021; and Georgarakos, D. and Kenny, G., “"
+    - 'link "Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey"':
+      - /url: https://www.sciencedirect.com/science/article/pii/S0304393222000241
+    - text: ”,
+    - emphasis: Journal of Monetary Economics
+    - text: ", Vol. 129, Supplement, July 2022, pp. S1-S14."
+    - listitem:  The survey results do not represent the views of the ECB’s decision-making bodies or staff.
+  - heading "Related topics" [level=4]
+  - list:
+    - link "Statistics and data":
+      - /url: /press/pubbydate/html/index.en.html?topic=Statistics%20and%20data
+  - paragraph:
+    - strong: Disclaimer
+    - text: Please note that related topic tags are currently available for selected content only.
+  - generic: CONTACT
+  - heading "European Central Bank" [level=2]
+  - heading "Directorate General Communications" [level=3]
+  - list:
+    - listitem:  Sonnemannstrasse 20
+    - listitem:  60314 Frankfurt am Main, Germany
+    - text: 
+    - link "+49 69 1344 7455":
+      - /url: tel:+49 69 1344 7455
+    - text: 
+    - link "media@ecb.europa.eu":
+      - /url: mailto:media@ecb.europa.eu
+  - paragraph: Reproduction is permitted provided that the source is acknowledged.
+  - link " Media contacts":
+    - /url: /press/contacts/html/index.en.html
+- text: 
+- contentinfo:
+  - generic: Useful links
+  - list:
+    - link "About us":
+      - /url: /ecb/all-about-us/html/index.en.html
+    - link "Work with us":
+      - /url: /careers/vacancies/html/index.en.html
+    - link "Explainers":
+      - /url: /ecb-and-you/explainers/html/index.en.html
+    - link "Press photos":
+      - /url: /press/contacts/html/press_photos.en.html
+    - link "Contacts":
+      - /url: /ecb/contacts/html/index.en.html
+    - link "Where to find us":
+      - /url: /ecb/contacts/address/html/index.en.html
+  - generic: Using our site
+  - list:
+    - link "Disclaimer & Copyright":
+      - /url: /services/disclaimer/html/index.en.html
+    - link "Technical updates":
+      - /url: /services/using-our-site/technical-updates/html/index.en.html
+    - link "Responsible disclosure":
+      - /url: /services/using-our-site/responsible-disclosure/html/index.en.html
+  - generic: Corporate Policies
+  - list:
+    - link "Data Protection":
+      - /url: /services/data-protection/html/index.en.html
+    - link "Privacy statement for the website":
+      - /url: /services/data-protection/privacy-statements/html/ecb.privacy_statement_website.en.html
+    - link "Cookies policy":
+      - /url: /services/data-protection/privacy-statements/html/ecb.privacy_statement_cookiepolicy.en.html
+    - link "Accessibility statement":
+      - /url: /services/html/accessibility-statement.en.html
+    - link "Language policy":
+      - /url: /services/using-our-site/language-policy/html/index.en.html
+  - text: 
+  - link "Site directory":
+    - /url: /home/sitedir/html/index.en.html
+  - paragraph: Copyright 2026, European Central Bank
+  - text: Follow us
+  - link "X":
+    - /url: https://x.com/ecb
+  - link "LinkedIn":
+    - /url: https://www.linkedin.com/company/european-central-bank
+  - link "Instagram":
+    - /url: https://www.instagram.com/europeancentralbank/
+  - link "YouTube":
+    - /url: https://www.youtube.com/user/ecbeuro
+  - link "Soundcloud":
+    - /url: https://soundcloud.com/europeancentralbank
+  - link "RSS news feeds":
+    - /url: /rss
+- region "Cookies on the European Central Bank website":
+  - heading "Our website uses cookies" [level=2]
+  - paragraph: "We use functional cookies to store user preferences; analytics cookies to improve website performance; third-party cookies set by third-party services integrated into the website. You have the choice to accept or reject them. For more information or to review your preference on the cookies and server logs we use, we invite you to:"
+  - paragraph:
+    - link " Read our privacy statement":
+      - /url: /services/data-protection/privacy-statements/html/ecb.privacy_statement_website.en.html
+    - link " Learn more about how we use cookies":
+      - /url: /services/data-protection/privacy-statements/html/ecb.privacy_statement_cookiepolicy.en.html
+  - button "I understand and I accept the use of cookies"
+  - button "I do not accept the use of cookies"
+  - text:  

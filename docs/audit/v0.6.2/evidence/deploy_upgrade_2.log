@@ -1,0 +1,5 @@
+[apply] schema rows_changed=0
+
+STDERR
+[ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-reaudit\data\migrations\v0.6.2\identity_rekey.json
+  生成命令：python research/v0.6.2/scripts/make_identity_golden.py

@@ -1,0 +1,220 @@
+- link "Skip to main content":
+  - /url: "#content"
+- banner:
+  - link:
+    - /url: https://arxiv.org/IgnoreMe
+  - link "archive home":
+    - /url: https://arxiv.org/
+    - img "archive"
+  - link "Search":
+    - /url: https://arxiv.org/search
+    - generic: Search
+  - navigation "Main navigation":
+    - link "Submit":
+      - /url: https://arxiv.org/submit
+    - link "Donate":
+      - /url: https://info.arxiv.org/about/donate.html
+    - link "Log in":
+      - /url: https://arxiv.org/login
+- main:
+  - heading "Computer Science > Artificial Intelligence" [level=1]
+  - generic: "[Submitted on 25 Nov 2026]"
+  - heading "Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies" [level=1]
+  - link "Zilin Huang":
+    - /url: https://arxiv.org/search/cs?searchtype=author&query=Huang,+Z
+  - text: ","
+  - link "Zhengyang Wan":
+    - /url: https://arxiv.org/search/cs?searchtype=author&query=Wan,+Z
+  - text: ","
+  - link "Kangan Qian":
+    - /url: https://arxiv.org/search/cs?searchtype=author&query=Qian,+K
+  - text: ","
+  - link "Zihao Sheng":
+    - /url: https://arxiv.org/search/cs?searchtype=author&query=Sheng,+Z
+  - text: ","
+  - link "Sikai Chen":
+    - /url: https://arxiv.org/search/cs?searchtype=author&query=Chen,+S
+  - blockquote: "Self-improvement is now a practical recipe for embodied policies: a policy collects experience, is retrained, and is kept when a judge rates it higher. However, the judge is usually trained or chosen inside the same loop, so its evidence is not independent of the policy. We introduce SealedLoop, an evaluation framework that adds a sealed judge: an evaluator outside the loop that the improver cannot see or optimize against. A new policy is kept only when a sequential test on the sealed judge confirms the gain, with a bounded probability of keeping a worse one. Running the same loop under each judge, we separate two sources of a false gain, which we call judge error (the loop's judge is wrong on its own data) and transfer gap (a real gain there does not carry over to unseen conditions). We evaluate on LIBERO manipulation, NAVSIM driving, and a full-scale real vehicle. In manipulation, a success classifier accepted 65 of 196 failures in one generation. In driving, policies that gain on the loop's own frames lose in an unseen city, so even an exact in-loop judge would keep 8/15 of them. When the sealed test decides, a driving loop built to improve ends with a better policy than under its own critic (0.674 against 0.649 PDMS, from 0.638), and on driving pairs with known sealed gain the test accepted 11 of 12 real gains and none of 59 losses. In a real-world field experiment on a published improvement step, the reinforced version drove further into a curve than the version it started from in all 6 blind pairs, though neither completed it. These results show that evidence from inside the loop, however accurate, is not enough to decide whether a policy has improved. SealedLoop offers a foundation for trustworthy self-improvement of embodied policies, in which progress is judged by evidence the improving system cannot influence."
+  - table "Additional metadata":
+    - rowgroup:
+      - 'row "Comments: Project page: this https URL"':
+        - cell "Comments:"
+        - 'cell "Project page: this https URL"':
+          - text: "Project page:"
+          - link "this https URL":
+            - /url: https://zilin-huang.github.io/SealedLoop/
+      - 'row "Subjects: Artificial Intelligence (cs.AI); Computer Vision and Pattern Recognition (cs.CV); Robotics (cs.RO)"':
+        - cell "Subjects:"
+        - cell "Artificial Intelligence (cs.AI); Computer Vision and Pattern Recognition (cs.CV); Robotics (cs.RO)"
+      - 'row "Cite as: arXiv:2611.33794 [cs.AI]"':
+        - cell "Cite as:"
+        - cell "arXiv:2611.33794 [cs.AI]":
+          - link "arXiv:2611.33794":
+            - /url: https://arxiv.org/abs/2611.33794
+          - text: "[cs.AI]"
+      - row "(or arXiv:2611.33794v1 [cs.AI] for this version)":
+        - cell
+        - cell "(or arXiv:2611.33794v1 [cs.AI] for this version)":
+          - text: (or
+          - link "arXiv:2611.33794v1":
+            - /url: https://arxiv.org/abs/2611.33794v1
+          - text: "[cs.AI]"
+          - text: for this version)
+      - row "https://doi.org/10.48550/arXiv.2611.33794 Focus to learn more":
+        - cell
+        - cell "https://doi.org/10.48550/arXiv.2611.33794 Focus to learn more":
+          - link "https://doi.org/10.48550/arXiv.2611.33794":
+            - /url: https://doi.org/10.48550/arXiv.2611.33794
+          - button "Focus to learn more":
+            - generic: Focus to learn more
+  - heading "Submission history" [level=2]
+  - text: "From: Zilin Huang ["
+  - link "view email":
+    - /url: /show-email/60386b17/2611.33794
+  - text: "]"
+  - strong: "[v1]"
+  - text: Wed, 25 Nov 2026 05:20:34 UTC (6,969 KB)
+  - heading "Access Paper:" [level=2]
+  - list:
+    - link "View PDF":
+      - /url: /pdf/2611.33794
+    - link "HTML (experimental)":
+      - /url: https://arxiv.org/html/2611.33794v1
+    - link "TeX Source":
+      - /url: /src/2611.33794
+    - link "雙語版本 (沉浸式翻譯)":
+      - /url: https://arxiv.org/html/2611.33794?_immersive_translate_auto_translate=1
+  - link "view license":
+    - /url: http://arxiv.org/licenses/nonexclusive-distrib/1.0/
+  - heading "Additional Features" [level=3]
+  - list:
+    - link "Audio Summary":
+      - /url: /audio/2611.33794
+  - heading "Current browse context:" [level=3]
+  - generic: cs.AI
+  - link "< prev":
+    - /url: /prevnext?id=2611.33794&function=prev&context=cs.AI
+  - text: "|"
+  - link "next >":
+    - /url: /prevnext?id=2611.33794&function=next&context=cs.AI
+  - link "new":
+    - /url: /list/cs.AI/new
+  - text: "|"
+  - link "recent":
+    - /url: /list/cs.AI/recent
+  - text: "|"
+  - link "2026-11":
+    - /url: /list/cs.AI/2026-11
+  - text: "Change to browse by:"
+  - link "cs":
+    - /url: /abs/2611.33794?context=cs
+  - link "cs.CV":
+    - /url: /abs/2611.33794?context=cs.CV
+  - link "cs.RO":
+    - /url: /abs/2611.33794?context=cs.RO
+  - heading "References & Citations" [level=3]
+  - list:
+    - link "SciX":
+      - /url: https://scixplorer.org/abs/arXiv:2611.33794
+    - link "Google Scholar":
+      - /url: https://scholar.google.com/scholar_lookup?arxiv_id=2611.33794
+    - link "Semantic Scholar":
+      - /url: https://api.semanticscholar.org/arXiv:2611.33794
+  - button "export BibTeX citation"
+  - heading "Bookmark" [level=3]
+  - link "BibSonomy":
+    - /url: http://www.bibsonomy.org/BibtexHandler?requTask=upload&url=https://arxiv.org/abs/2611.33794&description=Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies
+    - img "BibSonomy"
+  - link "Reddit":
+    - /url: https://reddit.com/submit?url=https://arxiv.org/abs/2611.33794&title=Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies
+    - img "Reddit"
+  - tablist "arXivLabs tools":
+    - radio "Bibliographic Tools" [checked]
+    - tab "Bibliographic Tools" [selected]
+    - tabpanel "Bibliographic Tools":
+      - heading "Bibliographic and Citation Tools" [level=1]
+      - checkbox "Bibliographic Explorer Toggle"
+      - generic: Bibliographic Explorer Toggle
+      - text: Bibliographic Explorer
+      - emphasis:
+        - text: (
+        - link "What is the Explorer?":
+          - /url: https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer
+        - text: )
+      - checkbox "Connected Papers"
+      - generic: Connected Papers Toggle
+      - text: Connected Papers
+      - emphasis:
+        - text: (
+        - link "What is Connected Papers?":
+          - /url: https://www.connectedpapers.com/about
+        - text: )
+      - checkbox "Litmaps"
+      - generic: Litmaps Toggle
+      - text: Litmaps
+      - emphasis:
+        - text: (
+        - link "What is Litmaps?":
+          - /url: https://www.litmaps.co/
+        - text: )
+      - checkbox "scite Smart Citations"
+      - generic: scite.ai Toggle
+      - text: scite Smart Citations
+      - emphasis:
+        - text: (
+        - link "What are Smart Citations?":
+          - /url: https://www.scite.ai/
+        - text: )
+    - radio "Code, Data, Media"
+    - tab "Code, Data, Media"
+    - radio "Demos"
+    - tab "Demos"
+    - radio "Related Papers"
+    - tab "Related Papers"
+    - radio "About arXivLabs"
+    - tab "About arXivLabs"
+  - link "Which authors of this paper are endorsers?":
+    - /url: /auth/show-endorsers/2611.33794
+  - text: "|"
+  - link "Disable MathJax":
+    - /url: javascript:setMathjaxCookie()
+  - text: (
+  - link "What is MathJax?":
+    - /url: https://info.arxiv.org/help/mathjax.html
+  - text: )
+- contentinfo:
+  - text: We gratefully acknowledge support from our
+  - link "major funders":
+    - /url: https://info.arxiv.org/about/major_funders.html
+    - strong: major funders
+  - text: ","
+  - link "member institutions":
+    - /url: https://info.arxiv.org/about/ourmembers.html
+    - strong: member institutions
+  - text: ", and all contributors."
+  - navigation "Site navigation":
+    - link "About":
+      - /url: https://info.arxiv.org/about
+    - generic: ·
+    - link "Help":
+      - /url: https://info.arxiv.org/help
+    - generic: ·
+    - link "Contact":
+      - /url: https://info.arxiv.org/help/contact.html
+    - generic: ·
+    - link "Subscribe":
+      - /url: https://info.arxiv.org/help/subscribe.html
+    - generic: ·
+    - link "Copyright":
+      - /url: https://info.arxiv.org/help/license/index.html
+    - generic: ·
+    - link "Privacy":
+      - /url: https://info.arxiv.org/help/policies/privacy_policy.html
+    - generic: ·
+    - link "Accessibility":
+      - /url: https://info.arxiv.org/help/web_accessibility.html
+    - generic: ·
+    - link "Operational Status (opens in new tab)":
+      - /url: https://status.arxiv.org/
+      - text: Operational Status
+      - generic: (opens in new tab)

@@ -1,0 +1,715 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "0.6.2",
+    "time": "2026-11-30T08:37:03.111665+00:00",
+    "db": {
+      "path": "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\ui.db",
+      "size_bytes": 108486656,
+      "integrity": "ok",
+      "fts_rows": 2690
+    },
+    "counts": {
+      "publishers": 1176,
+      "channels": 2840,
+      "endpoints": 2993,
+      "subscriptions": 75,
+      "articles": 2758
+    },
+    "ai": {
+      "configured": false,
+      "enabled": false
+    },
+    "scheduler": {
+      "running": false,
+      "paused": false,
+      "last_run": null,
+      "last_result": null,
+      "owner": null,
+      "jobs": [],
+      "reason": "IW_SCHEDULER=false"
+    }
+  },
+  "pages": [
+    {
+      "page": 1,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 2,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 3,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 4,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 5,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 6,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 7,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 8,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 9,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 10,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 11,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 12,
+      "count": 200,
+      "unknown": 17
+    },
+    {
+      "page": 13,
+      "count": 200,
+      "unknown": 115
+    },
+    {
+      "page": 14,
+      "count": 83,
+      "unknown": 0
+    }
+  ],
+  "total": 2683,
+  "unknown_all": 132,
+  "unknown_first1000": 0,
+  "card_keys": [
+    "article_id",
+    "title",
+    "title_zh",
+    "summary",
+    "publisher",
+    "pub_id",
+    "ch_id",
+    "domain",
+    "secondary_domains",
+    "tier",
+    "content_type",
+    "language",
+    "score",
+    "score_reason",
+    "confidence",
+    "needs_verification",
+    "published_at",
+    "collected_at",
+    "extraction_status",
+    "processing_status",
+    "url",
+    "duplicate_of",
+    "relation_group",
+    "value_tier",
+    "content_kind",
+    "time_state",
+    "time_state_reason",
+    "global_importance",
+    "domain_importance",
+    "completeness",
+    "rule_confidence",
+    "publisher_domain",
+    "channel_domain",
+    "domain_method",
+    "domain_confidence",
+    "topic_tags",
+    "lang_method",
+    "lang_confidence",
+    "read",
+    "starred",
+    "read_later",
+    "not_interested",
+    "tags"
+  ],
+  "domains": [
+    {
+      "domain": "人口与社会趋势",
+      "api_total": 56,
+      "returned": 56,
+      "primary_matches": 27
+    },
+    {
+      "domain": "人文、历史与文化",
+      "api_total": 84,
+      "returned": 84,
+      "primary_matches": 43
+    },
+    {
+      "domain": "信息技术与人工智能",
+      "api_total": 921,
+      "returned": 200,
+      "primary_matches": 111
+    },
+    {
+      "domain": "商业、产业与企业动态",
+      "api_total": 193,
+      "returned": 193,
+      "primary_matches": 130
+    },
+    {
+      "domain": "国际关系与地缘政治",
+      "api_total": 133,
+      "returned": 133,
+      "primary_matches": 61
+    },
+    {
+      "domain": "工程、制造与基础设施",
+      "api_total": 275,
+      "returned": 200,
+      "primary_matches": 88
+    },
+    {
+      "domain": "政治、政策与法律",
+      "api_total": 367,
+      "returned": 200,
+      "primary_matches": 127
+    },
+    {
+      "domain": "教育与社会发展",
+      "api_total": 120,
+      "returned": 120,
+      "primary_matches": 55
+    },
+    {
+      "domain": "数学与基础科学",
+      "api_total": 399,
+      "returned": 200,
+      "primary_matches": 103
+    },
+    {
+      "domain": "生命科学与医疗健康",
+      "api_total": 561,
+      "returned": 200,
+      "primary_matches": 169
+    },
+    {
+      "domain": "经济、金融与资本市场",
+      "api_total": 319,
+      "returned": 200,
+      "primary_matches": 167
+    },
+    {
+      "domain": "能源、资源与生态环境",
+      "api_total": 165,
+      "returned": 165,
+      "primary_matches": 110
+    }
+  ],
+  "article1331": {
+    "article_id": 1331,
+    "title": "Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies",
+    "title_zh": "保留还是回滚？自改进VLA与端到端具身策略的闭环外评审",
+    "summary": "提出SealedLoop闭环外评审框架，用独立评审判断具身策略自改进是否真实有效。",
+    "publisher": {
+      "pub_id": "P43dde3ac2a",
+      "name": "ArXiv AI",
+      "type": "学术期刊",
+      "country": "全球/未标注",
+      "region": "全球",
+      "homepage": "https://export.arxiv.org",
+      "domain": "信息技术与人工智能",
+      "score": 81.7,
+      "tier_top": "L1",
+      "interest_note": null,
+      "background": "Phase 0 抽取的机构型信源（订阅地址(RSS/Atom)）"
+    },
+    "pub_id": "P43dde3ac2a",
+    "ch_id": "Ceefb0e85d9",
+    "domain": "信息技术与人工智能",
+    "secondary_domains": [],
+    "tier": "L1",
+    "content_type": "rss",
+    "language": {
+      "original": "en",
+      "method": "stopwords",
+      "confidence": 1.0,
+      "title_zh_present": true
+    },
+    "score": 80.1,
+    "score_reason": "提出闭环外密封评审；操纵中65/196失败被误收，实车6盲对均优于起点，证据强但属预印本。",
+    "confidence": 0.84,
+    "needs_verification": true,
+    "published_at": "2026-11-27T05:00:00",
+    "collected_at": "2026-11-27T15:19:48.285194",
+    "extraction_status": "ok",
+    "processing_status": "ANALYZED",
+    "url": "https://arxiv.org/abs/2611.33794",
+    "duplicate_of": null,
+    "relation_group": null,
+    "value_tier": "A",
+    "content_kind": "PAPER",
+    "time_state": "NEW",
+    "time_state_reason": "窗口内实际发布（published=2026-11-27）",
+    "global_importance": 78.2,
+    "domain_importance": 81.5,
+    "completeness": 78.7,
+    "rule_confidence": 1.0,
+    "publisher_domain": "信息技术与人工智能",
+    "channel_domain": "信息技术与人工智能",
+    "domain_method": "ai",
+    "domain_confidence": 0.95,
+    "topic_tags": [
+      "具身策略",
+      "VLA",
+      "闭环外评审",
+      "自改进",
+      "迁移差距",
+      "自动驾驶"
+    ],
+    "lang_method": "stopwords",
+    "lang_confidence": 1.0,
+    "read": true,
+    "starred": false,
+    "read_later": false,
+    "not_interested": false,
+    "tags": [],
+    "value": {
+      "value_tier": "A",
+      "value_tier_zh": "重要信息：值得主动阅读，有明确新信息、影响或研究价值",
+      "content_kind": "PAPER",
+      "content_kind_zh": "专业研究论文",
+      "global_importance": 78.2,
+      "domain_importance": 81.5,
+      "completeness": 78.7,
+      "rule_confidence": 1.0,
+      "assess_method": "rule+ai",
+      "assessed_at": "2026-11-27T16:12:21.173091",
+      "detail": {
+        "content_kind": "PAPER",
+        "value_tier": "B",
+        "impact_scope": 38.0,
+        "novelty": 28.0,
+        "evidence_value": 85.0,
+        "long_term_impact": 30.0,
+        "uniqueness": 70.0,
+        "completeness": 78.7,
+        "global_importance": 44.9,
+        "domain_importance": 58.2,
+        "confidence": 1.0,
+        "reasons": [
+          "URL 指向预印本/论文",
+          "一手来源（L1）",
+          "含 13 处可核数字",
+          "全球重要性 45 / 专业重要性 58 / 置信度 1.00"
+        ],
+        "method": "rule",
+        "content_domain": "信息技术与人工智能",
+        "content_domains": [],
+        "domain_method": "content",
+        "domain_confidence": 0.88,
+        "topic_tags": [
+          "policy",
+          "art"
+        ]
+      }
+    },
+    "time": {
+      "published_at": "2026-11-27T05:00:00",
+      "updated_at": "2026-11-27T05:00:00",
+      "first_seen_at": "2026-11-27T15:19:48.285194",
+      "collected_at": "2026-11-27T15:19:48.285194",
+      "ingested_at": "2026-11-27T15:19:48.285194",
+      "scheduled_publish_at": null,
+      "analyzed_at": "2026-11-28T04:49:22.634338",
+      "time_state": "NEW",
+      "time_state_zh": "当前时间窗口内实际发布",
+      "time_state_reason": "窗口内实际发布（published=2026-11-27）"
+    },
+    "domain_fields": {
+      "content_domain": "信息技术与人工智能",
+      "content_domains": [],
+      "publisher_domain": "信息技术与人工智能",
+      "channel_domain": "信息技术与人工智能",
+      "domain_method": "ai",
+      "domain_confidence": 0.95,
+      "topic_tags": [
+        "具身策略",
+        "VLA",
+        "闭环外评审",
+        "自改进",
+        "迁移差距",
+        "自动驾驶"
+      ]
+    },
+    "clean_content": "arXiv:2611.33794v1 Announce Type: new \nAbstract: Self-improvement is now a practical recipe for embodied policies: a policy collects experience, is retrained, and is kept when a judge rates it higher. However, the judge is usually trained or chosen inside the same loop, so its evidence is not independent of the policy. We introduce SealedLoop, an evaluation framework that adds a sealed judge: an evaluator outside the loop that the improver cannot see or optimize against. A new policy is kept only when a sequential test on the sealed judge confirms the gain, with a bounded probability of keeping a worse one. Running the same loop under each judge, we separate two sources of a false gain, which we call judge error (the loop's judge is wrong on its own data) and transfer gap (a real gain there does not carry over to unseen conditions). We evaluate on LIBERO manipulation, NAVSIM driving, and a full-scale real vehicle. In manipulation, a success classifier accepted 65 of 196 failures in one generation. In driving, policies that gain on the loop's own frames lose in an unseen city, so even an exact in-loop judge would keep 8/15 of them. When the sealed test decides, a driving loop built to improve ends with a better policy than under its own critic (0.674 against 0.649 PDMS, from 0.638), and on driving pairs with known sealed gain the test accepted 11 of 12 real gains and none of 59 losses. In a real-world field experiment on a published improvement step, the reinforced version drove further into a curve than the version it started from in all 6 blind pairs, though neither completed it. These results show that evidence from inside the loop, however accurate, is not enough to decide whether a policy has improved. SealedLoop offers a foundation for trustworthy self-improvement of embodied policies, in which progress is judged by evidence the improving system cannot influence.",
+    "raw_content": "arXiv:2611.33794v1 Announce Type: new \nAbstract: Self-improvement is now a practical recipe for embodied policies: a policy collects experience, is retrained, and is kept when a judge rates it higher. However, the judge is usually trained or chosen inside the same loop, so its evidence is not independent of the policy. We introduce SealedLoop, an evaluation framework that adds a sealed judge: an evaluator outside the loop that the improver cannot see or optimize against. A new policy is kept only when a sequential test on the sealed judge confirms the gain, with a bounded probability of keeping a worse one. Running the same loop under each judge, we separate two sources of a false gain, which we call judge error (the loop's judge is wrong on its own data) and transfer gap (a real gain there does not carry over to unseen conditions). We evaluate on LIBERO manipulation, NAVSIM driving, and a full-scale real vehicle. In manipulation, a success classifier accepted 65 of 196 failures in one generation. In driving, policies that gain on the loop's own frames lose in an unseen city, so even an exact in-loop judge would keep 8/15 of them. When the sealed test decides, a driving loop built to improve ends with a better policy than under its own critic (0.674 against 0.649 PDMS, from 0.638), and on driving pairs with known sealed gain the test accepted 11 of 12 real gains and none of 59 losses. In a real-world field experiment on a published improvement step, the reinforced version drove further into a curve than the version it started from in all 6 blind pairs, though neither completed it. These results show that evidence from inside the loop, however accurate, is not enough to decide whether a policy has improved. SealedLoop offers a foundation for trustworthy self-improvement of embodied policies, in which progress is judged by evidence the improving system cannot influence.",
+    "canonical_url": "https://arxiv.org/abs/2611.33794",
+    "source_metadata": {
+      "feed_title": "cs.AI updates on arXiv.org",
+      "entry_id": "oai:arXiv.org:2611.33794v1",
+      "link": "https://arxiv.org/abs/2611.33794",
+      "extract_note": "来自 feed 全文",
+      "thin_content": false,
+      "value_detail": {
+        "content_kind": "PAPER",
+        "value_tier": "B",
+        "impact_scope": 38.0,
+        "novelty": 28.0,
+        "evidence_value": 85.0,
+        "long_term_impact": 30.0,
+        "uniqueness": 70.0,
+        "completeness": 78.7,
+        "global_importance": 44.9,
+        "domain_importance": 58.2,
+        "confidence": 1.0,
+        "reasons": [
+          "URL 指向预印本/论文",
+          "一手来源（L1）",
+          "含 13 处可核数字",
+          "全球重要性 45 / 专业重要性 58 / 置信度 1.00"
+        ],
+        "method": "rule",
+        "content_domain": "信息技术与人工智能",
+        "content_domains": [],
+        "domain_method": "content",
+        "domain_confidence": 0.88,
+        "topic_tags": [
+          "policy",
+          "art"
+        ]
+      }
+    },
+    "channel": {
+      "ch_id": "Ceefb0e85d9",
+      "name": "ArXiv AI",
+      "content_type": "新闻发布",
+      "tier": "L1",
+      "tier_reason": "URL 规则：官方/原始发布机构域名",
+      "update_freq": "irregular",
+      "access": "open"
+    },
+    "analysis": {
+      "summary_one_line": "提出SealedLoop闭环外评审框架，用独立评审判断具身策略自改进是否真实有效。",
+      "key_facts": [
+        "操作任务中，成功分类器在一代内接受了196次失败中的65次。",
+        "驾驶中，在环内帧提升的策略到未见城市失效，精确在环评审仍会保留8/15。",
+        "密封测试接受12个真实增益中的11个，未接受59个损失中的任何一个。"
+      ],
+      "key_numbers": [],
+      "entities": [],
+      "why_matters": "它把自改进具身策略的评审独立性问题变成可检验的方法论：闭环内评审即使准确，也可能因分布偏移而误判；密封评审可降低保留更差策略的风险。",
+      "potential_impact": "推断：若被复现并标准化，可能成为VLA/具身策略自改进的评估基线，影响论文评测、模型发布与实车部署的安全门槛；也可能推动独立第三方评审和顺序检验在机器人学习中的采用。",
+      "uncertainties": "预印本未经同行评审；密封评审的独立性、可复现性、真实车辆实验规模与统计细节、跨任务泛化性、计算与标注成本，以及能否推广到开放世界仍需验证。",
+      "evidence_quotes": [
+        "We introduce SealedLoop, an evaluation framework that adds a sealed judge: an evaluator outside the loop that the improver cannot see or optimize against.",
+        "In manipulation, a success classifier accepted 65 of 196 failures in one generation.",
+        "These results show that evidence from inside the loop, however accurate, is not enough to decide whether a policy has improved."
+      ],
+      "importance_score": 80.1,
+      "score_reason": "提出闭环外密封评审；操纵中65/196失败被误收，实车6盲对均优于起点，证据强但属预印本。",
+      "dimensions": {
+        "impact_scope": 72.0,
+        "novelty": 80.0,
+        "evidence_value": 86.0,
+        "long_term_impact": 80.0,
+        "uniqueness": 78.0,
+        "timeliness": 88.0,
+        "user_relevance": 82.0
+      },
+      "confidence": 0.84,
+      "needs_verification": true,
+      "category": "信息技术与人工智能",
+      "topics": [
+        "具身策略",
+        "VLA",
+        "闭环外评审",
+        "自改进",
+        "迁移差距",
+        "自动驾驶"
+      ],
+      "classification_reason": null,
+      "model": "cn:deepseek-v4-flash",
+      "prompt_version": "2026-11-28.3",
+      "analyzed_at": "2026-11-28T04:49:22.634338",
+      "tokens_in": 960,
+      "tokens_out": 803,
+      "cost_usd": 0.000626
+    },
+    "related": []
+  },
+  "sources": [
+    {
+      "source_id": "src_s5znskllgcdyisjr",
+      "display_name": "IETF Datatracker 互联网协议标准 API",
+      "endpoint": "https://datatracker.ietf.org/api/v1/doc/document/",
+      "endpoint_kind": "json_api",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgeffcjepllicxad",
+      "request_budget_per_run": 6
+    },
+    {
+      "source_id": "src_3zqlvrmanm37ydoj",
+      "display_name": "OpenAI News",
+      "endpoint": "https://openai.com/news/rss.xml",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "E843a0c533a",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_4rwpphaokciwriid",
+      "display_name": "Microsoft Research Blog",
+      "endpoint": "https://www.microsoft.com/en-us/research/feed/",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rge6rd5vxjbncrbg",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_smasq3bajhqrji35",
+      "display_name": "arXiv API (cat:cs.AI)",
+      "endpoint": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=5",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rge2dcmahvdnyyhr",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_bz6jjorth5qgnumq",
+      "display_name": "美联储全部新闻稿",
+      "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "Ee744283f7d",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_oqo4lhpvdoant6g7",
+      "display_name": "Our World in Data",
+      "endpoint": "https://ourworldindata.org/atom.xml",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rge2wteirivr2s6h",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_reg6lgdayyvcecgz",
+      "display_name": "Carbon Brief",
+      "endpoint": "https://www.carbonbrief.org/feed/",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgevecuy6haqxkq6",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_ynmnhfs2ss2qfyo3",
+      "display_name": "英国 MHRA 药品安全更新与召回预警 (Atom)",
+      "endpoint": "https://www.gov.uk/drug-safety-update.atom",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgekev6cgsdr25zl",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_zk6mtbgkivwdxi24",
+      "display_name": "英国竞争与市场管理局案件库 (UK CMA Cases)",
+      "endpoint": "https://www.gov.uk/cma-cases.atom",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "degraded",
+      "legacy_ep_id": "rgevgisn7uwnfbi5",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_frwy2iqspql6gaow",
+      "display_name": "PostgreSQL 官方发布与 RSS",
+      "endpoint": "https://www.postgresql.org/versions.rss",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgegcur47xrlqle4",
+      "request_budget_per_run": 4
+    }
+  ],
+  "grade_mismatch_rows": [
+    {
+      "article_id": 136,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 874
+    },
+    {
+      "article_id": 138,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 139,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 141,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1199
+    },
+    {
+      "article_id": 143,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 145,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 146,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 734
+    },
+    {
+      "article_id": 147,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 785
+    },
+    {
+      "article_id": 149,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 164,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 894
+    },
+    {
+      "article_id": 167,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 629
+    },
+    {
+      "article_id": 169,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 170,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 172,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 173,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 175,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 722
+    },
+    {
+      "article_id": 419,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 420,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 630
+    },
+    {
+      "article_id": 421,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 422,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    }
+  ],
+  "notes": [
+    {
+      "id": 3,
+      "article_id": 1331,
+      "title": null,
+      "content": "v062独立复审：原始arXiv页面核对为2026-11-25提交的SealedLoop预印本。价值是引入闭环外评审，避免自改进策略迎合评判器。当前工作台只有摘要却标完整原文，且日期为11-27，需区分提交与公告时间。研究结果尚需全文和独立复现，不当作已证实部署收益。",
+      "archived_to": null,
+      "exported_at": null,
+      "created_at": "2026-11-30 08:32:13.158241",
+      "updated_at": "2026-11-30 08:32:13.160313"
+    },
+    {
+      "id": 4,
+      "article_id": 1386,
+      "title": null,
+      "content": "v062复审经济任务：已核对ECB 2026-11-27原文。10月CES为消费者预期调查，不能将预期增长或通胀误写成已经实现的数据；调查覆盖与统计口径应随引用保留。可用于观察预期变化，不足以单独形成投资结论。",
+      "archived_to": null,
+      "exported_at": null,
+      "created_at": "2026-11-30 08:32:33.096255",
+      "updated_at": "2026-11-30 08:32:33.099891"
+    },
+    {
+      "id": 5,
+      "article_id": 235,
+      "title": null,
+      "content": "v062复审证据追溯：已核对DfT官网2026-11-27发布的RTFO开放咨询。三类新燃料属于征求意见提案，并非生效规则。原页附34页PDF，本次仅核对咨询页，未声称读完PDF。机会判断仍需最终规则、资格和成本证据。",
+      "archived_to": null,
+      "exported_at": null,
+      "created_at": "2026-11-30 08:32:56.378917",
+      "updated_at": "2026-11-30 08:32:56.381486"
+    }
+  ]
+}

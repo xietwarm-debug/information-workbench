@@ -1,0 +1,451 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "0.6.2",
+    "time": "2026-11-30T08:37:03.111665+00:00",
+    "db": {
+      "path": "E:\\Work\\Knowledge-OS\\information-workbench-reaudit\\.audit-runtime\\ui.db",
+      "size_bytes": 108486656,
+      "integrity": "ok",
+      "fts_rows": 2690
+    },
+    "counts": {
+      "publishers": 1176,
+      "channels": 2840,
+      "endpoints": 2993,
+      "subscriptions": 75,
+      "articles": 2758
+    },
+    "ai": {
+      "configured": false,
+      "enabled": false
+    },
+    "scheduler": {
+      "running": false,
+      "paused": false,
+      "last_run": null,
+      "last_result": null,
+      "owner": null,
+      "jobs": [],
+      "reason": "IW_SCHEDULER=false"
+    }
+  },
+  "pages": [
+    {
+      "page": 1,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 2,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 3,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 4,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 5,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 6,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 7,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 8,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 9,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 10,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 11,
+      "count": 200,
+      "unknown": 0
+    },
+    {
+      "page": 12,
+      "count": 200,
+      "unknown": 17
+    },
+    {
+      "page": 13,
+      "count": 200,
+      "unknown": 115
+    },
+    {
+      "page": 14,
+      "count": 83,
+      "unknown": 0
+    }
+  ],
+  "total": 2683,
+  "unknown_all": 132,
+  "unknown_first1000": 0,
+  "card_keys": [
+    "article_id",
+    "title",
+    "title_zh",
+    "summary",
+    "publisher",
+    "pub_id",
+    "ch_id",
+    "domain",
+    "secondary_domains",
+    "tier",
+    "content_type",
+    "language",
+    "score",
+    "score_reason",
+    "confidence",
+    "needs_verification",
+    "published_at",
+    "collected_at",
+    "extraction_status",
+    "processing_status",
+    "url",
+    "duplicate_of",
+    "relation_group",
+    "value_tier",
+    "content_kind",
+    "time_state",
+    "time_state_reason",
+    "global_importance",
+    "domain_importance",
+    "completeness",
+    "rule_confidence",
+    "publisher_domain",
+    "channel_domain",
+    "domain_method",
+    "domain_confidence",
+    "topic_tags",
+    "lang_method",
+    "lang_confidence",
+    "read",
+    "starred",
+    "read_later",
+    "not_interested",
+    "tags"
+  ],
+  "domains": [
+    {
+      "domain": "�˿����������",
+      "api_total": 56,
+      "returned": 56,
+      "primary_matches": 27
+    },
+    {
+      "domain": "���ġ���ʷ���Ļ�",
+      "api_total": 84,
+      "returned": 84,
+      "primary_matches": 43
+    },
+    {
+      "domain": "��Ϣ�������˹�����",
+      "api_total": 921,
+      "returned": 200,
+      "primary_matches": 111
+    },
+    {
+      "domain": "��ҵ����ҵ����ҵ��̬",
+      "api_total": 193,
+      "returned": 193,
+      "primary_matches": 130
+    },
+    {
+      "domain": "���ʹ�ϵ���Ե����",
+      "api_total": 133,
+      "returned": 133,
+      "primary_matches": 61
+    },
+    {
+      "domain": "���̡������������ʩ",
+      "api_total": 275,
+      "returned": 200,
+      "primary_matches": 88
+    },
+    {
+      "domain": "���Ρ������뷨��",
+      "api_total": 367,
+      "returned": 200,
+      "primary_matches": 127
+    },
+    {
+      "domain": "��������ᷢչ",
+      "api_total": 120,
+      "returned": 120,
+      "primary_matches": 55
+    },
+    {
+      "domain": "��ѧ�������ѧ",
+      "api_total": 399,
+      "returned": 200,
+      "primary_matches": 103
+    },
+    {
+      "domain": "������ѧ��ҽ�ƽ���",
+      "api_total": 561,
+      "returned": 200,
+      "primary_matches": 169
+    },
+    {
+      "domain": "���á��������ʱ��г�",
+      "api_total": 319,
+      "returned": 200,
+      "primary_matches": 167
+    },
+    {
+      "domain": "��Դ����Դ����̬����",
+      "api_total": 165,
+      "returned": 165,
+      "primary_matches": 110
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src_s5znskllgcdyisjr",
+      "display_name": "IETF Datatracker ������Э���׼ API",
+      "endpoint": "https://datatracker.ietf.org/api/v1/doc/document/",
+      "endpoint_kind": "json_api",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgeffcjepllicxad",
+      "request_budget_per_run": 6
+    },
+    {
+      "source_id": "src_3zqlvrmanm37ydoj",
+      "display_name": "OpenAI News",
+      "endpoint": "https://openai.com/news/rss.xml",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "E843a0c533a",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_4rwpphaokciwriid",
+      "display_name": "Microsoft Research Blog",
+      "endpoint": "https://www.microsoft.com/en-us/research/feed/",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rge6rd5vxjbncrbg",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_smasq3bajhqrji35",
+      "display_name": "arXiv API (cat:cs.AI)",
+      "endpoint": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=5",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rge2dcmahvdnyyhr",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_bz6jjorth5qgnumq",
+      "display_name": "������ȫ�����Ÿ�",
+      "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "Ee744283f7d",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_oqo4lhpvdoant6g7",
+      "display_name": "Our World in Data",
+      "endpoint": "https://ourworldindata.org/atom.xml",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rge2wteirivr2s6h",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_reg6lgdayyvcecgz",
+      "display_name": "Carbon Brief",
+      "endpoint": "https://www.carbonbrief.org/feed/",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgevecuy6haqxkq6",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_ynmnhfs2ss2qfyo3",
+      "display_name": "Ӣ�� MHRA ҩƷ��ȫ�������ٻ�Ԥ�� (Atom)",
+      "endpoint": "https://www.gov.uk/drug-safety-update.atom",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgekev6cgsdr25zl",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_zk6mtbgkivwdxi24",
+      "display_name": "Ӣ���������г������ְ����� (UK CMA Cases)",
+      "endpoint": "https://www.gov.uk/cma-cases.atom",
+      "endpoint_kind": "atom",
+      "enabled": 1,
+      "status": "degraded",
+      "legacy_ep_id": "rgevgisn7uwnfbi5",
+      "request_budget_per_run": 4
+    },
+    {
+      "source_id": "src_frwy2iqspql6gaow",
+      "display_name": "PostgreSQL �ٷ������� RSS",
+      "endpoint": "https://www.postgresql.org/versions.rss",
+      "endpoint_kind": "rss",
+      "enabled": 1,
+      "status": "active",
+      "legacy_ep_id": "rgegcur47xrlqle4",
+      "request_budget_per_run": 4
+    }
+  ],
+  "grade_mismatch_rows": [
+    {
+      "article_id": 136,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 874
+    },
+    {
+      "article_id": 138,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 139,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 141,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1199
+    },
+    {
+      "article_id": 143,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 145,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 146,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 734
+    },
+    {
+      "article_id": 147,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 785
+    },
+    {
+      "article_id": 149,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 164,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 894
+    },
+    {
+      "article_id": 167,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 629
+    },
+    {
+      "article_id": 169,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 170,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 172,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 173,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 175,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 722
+    },
+    {
+      "article_id": 419,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 420,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 630
+    },
+    {
+      "article_id": 421,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    },
+    {
+      "article_id": 422,
+      "content_grade": "SUMMARY",
+      "extraction_status": "partial",
+      "body_chars": 1200
+    }
+  ]
+}

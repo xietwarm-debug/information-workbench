@@ -519,8 +519,15 @@ def step_fulltext(*, session, apply: bool, actor: str, db: str) -> dict:
                 "reason": "正文回填修复脚本尚未就绪（Phase D 负责）；"
                           "本步骤留作可插拔钩子，就绪后无需改本脚本",
                 "owner": "Phase D", "searched": [str(p) for p in cands]}
-    cmd = [sys.executable, "-X", "utf8", str(path), "--db", db,
-           "--apply" if apply else "--dry-run"]
+    # v0.6.2 修复（独立审计新问题 1/2）：默认**只做离线分级**，不发任何真实请求；
+    # 联网补全必须由环境变量 IW_FULLTEXT_FETCH=1 显式开启，绝不出现在标准安装/升级流程。
+    fetch = os.environ.get("IW_FULLTEXT_FETCH", "").strip().lower() in ("1", "true", "yes")
+    if fetch:
+        cmd = [sys.executable, "-X", "utf8", str(path), "--db", db,
+               "--apply" if apply else "--dry-run"]
+    else:
+        cmd = [sys.executable, "-X", "utf8", str(path), "--db", db, "--grade-only",
+               "--apply" if apply else "--dry-run"]
     proc = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True,
                           encoding="utf-8", errors="replace",
                           env={**os.environ, "PYTHONPATH": "backend", "IW_DB_PATH": db})

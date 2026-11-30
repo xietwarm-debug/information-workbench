@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T05:35:17Z",
+  "generated_at": "2026-11-30T05:56:25Z",
   "step": "domain",
   "step_version": "1",
   "mode": "apply",
   "actor": "deploy",
-  "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-222\\test_domain_migration_is_idemp0\\domain.db",
+  "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-229\\test_domain_migration_is_idemp0\\domain.db",
   "schema_fallback": [],
   "policy": {
     "host_field": "articles.source_host",

@@ -1,16 +1,16 @@
 {
   "schema": "iw.release_snapshot_manifest/1",
-  "measured_at_utc": "2026-11-30T05:36:14Z",
-  "commit_sha": "41ec3543e865caabbc9f94a238ee7beaaa89433f",
-  "commit_sha_short": "41ec354",
+  "measured_at_utc": "2026-11-30T05:54:47Z",
+  "commit_sha": "079207e4286704a71c8d517f345960dd3209c14f",
+  "commit_sha_short": "079207e",
   "branch": "dev/v0.6.2",
   "worktree_dirty": true,
-  "db_backup_path": "data/runtime/backups/release_snapshot_03754395_20261130T053613Z.db",
-  "db_backup_sha256": "72bb0fd8a5625ada2d5d4e99db5dd613f2cb2dd05992039463fc1491f7f29aa8",
-  "db_backup_bytes": 108683264,
-  "db_source_path": "data/runtime/v062_acceptance.db",
+  "db_backup_path": "data/runtime/backups/release_snapshot_33403bc0_20261130T055447Z.db",
+  "db_backup_sha256": "33403bc099876ef288f1a83daf932ccac971b6280b99f21d866a1737b7d3f368",
+  "db_backup_bytes": 108486656,
+  "db_source_path": "data/runtime/v062_release.db",
   "config_version": {
-    "app_version": "0.6.1",
+    "app_version": "0.6.2",
     "config_files": {
       "config/source_identity.rules.v1.json": "b35bd81ceac09dc0259bd588bf95bf43e461bdb6149b5d1a8b8a185180d4e565"
     },
@@ -206,8 +206,8 @@
     },
     {
       "path": "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json",
-      "bytes": 11442,
-      "sha256": "9648aecd9dfcbf41d5a3844339469e2894c8d97e6624ab4d98e198dc38e35342"
+      "bytes": 10169,
+      "sha256": "efa6ceb5f66325a5ac86c130963ea35edf8228869abc647eae88ffb52fd65828"
     },
     {
       "path": "research/v0.6.2/records/deploy_repro/dep01_before_counts.json",
@@ -217,7 +217,7 @@
     {
       "path": "research/v0.6.2/records/deploy_repro/import_registry_init_apply.json",
       "bytes": 13229,
-      "sha256": "17da8d4a735ec991d92395c232a64558b15033f9eed9ece01617c70d362b88ad"
+      "sha256": "9ab69a87390fda7052b660ed0508aab56e0e29a2e7eb641357c3a3babc04413a"
     },
     {
       "path": "research/v0.6.2/records/deploy_repro/migrate_v062_apply_20261130T031022Z.json",
@@ -231,8 +231,8 @@
     },
     {
       "path": "research/v0.6.2/records/domain_migration.json",
-      "bytes": 23802,
-      "sha256": "5f7f3105c4424a41d07ac05b4805d6c0925f6a111874e69d537b407e144b2944"
+      "bytes": 23814,
+      "sha256": "d1dc4c8d92df4e422aaa519fd336001c3c70bab145c9cb4d462bc220f9436166"
     }
   ],
   "test_results": {

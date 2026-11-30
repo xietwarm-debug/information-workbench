@@ -13,6 +13,11 @@
 2 项（`R2-01`/`R2-02`）已修但**限定在隔离候选池**（107 条全部 `enabled=false`，未过准入）。
 安全/准入/身份/采集/信号五条主干缺陷的**原始反例全部转绿**，正例保持。
 
+**独立回归审计（未参与修复的子代理）裁决：`PASS WITH FIXES`** —— 22 项里 VERIFIED 19、PARTIAL 2、
+DISPUTED 1（详见 `10_INDEPENDENT_REGRESSION_REPORT.md`）。审计指出的 3 个 P1 与 2 个 P2（安装步骤联网、
+离线安装后正文分级全空、运行库未升级、GitHub 登记端点仍是 HTML、版本号未升）已在审计后**全部补修**，
+并把 PARTIAL/DISPUTED 三项按审计意见改到位。
+
 **但本轮不自我宣布"可发布"**：按 §15 要求，最终裁决仍须 Codex 外部复审；未完成的长期运行验证、
 真实模型提示注入测试、200 源规模线上实测均已在 `12_KNOWN_LIMITATIONS.md` 如实披露。
 
@@ -80,7 +85,7 @@ LIVE `1 条 as_of=2025-01-01 → 0 条 + stalled`、否定句 `FALSIFIES → UNV
 
 ---
 
-## 4. 迁移后的库状态（`data/runtime/v062_acceptance.db`，旧库升级路径实测）
+## 4. 迁移后的库状态（运行库 `data/runtime/workbench.db` 已升级，副本 `v062_acceptance.db` 同值）
 
 | 指标 | 值 |
 |---|---|
@@ -88,10 +93,10 @@ LIVE `1 条 as_of=2025-01-01 → 0 条 + stalled`、否定句 `FALSIFIES → UNV
 | 文章总数 | 2758 |
 | 注册来源 / 已启用 / active | 390 / 10 / 9 |
 | 机构 / 分组 / independence_key | 275 / 343 / 287 |
-| `content_grade` 分布 | FULLTEXT 1493 · SUMMARY 789 · METADATA 443 · NULL 26 · PARTIAL 7 |
+| `content_grade` 分布 | FULLTEXT 1493 · SUMMARY 789 · METADATA 473 · PARTIAL 3（离线分级回填，零网络） |
 | 研究领域取值 | **12 个受控领域 + 132 NULL，主机形态 0**（迁移前 4 个主机名 57 条） |
 | `source_host` 回填 | 2757 / 2758（1 条无 URL） |
-| 正文补全队列 | 40 行（待补全） |
+| 正文补全队列 | 0 行（离线安装不抓正文；需联网补全时显式 `IW_FULLTEXT_FETCH=1`） |
 | `material_links` / 弱信号 | 227 / 21 |
 
 ---
@@ -100,10 +105,10 @@ LIVE `1 条 as_of=2025-01-01 → 0 条 + stalled`、否定句 `FALSIFIES → UNV
 
 | 套件 | 结果 | 基线 |
 |---|---|---|
-| 后端 `pytest tests -q` | **551 passed, 1 skipped, 0 failed** | v0.6.1: 361 passed |
+| 后端 `pytest tests -q` | **557 passed, 1 skipped, 0 failed** | v0.6.1: 361 passed |
 | 研究工具 `pytest tests -q` | **64 passed** | v0.6.1: 50 passed |
 | 前端 `tsc -b` + `vite build` | 通过（bundle 359.42 kB / gzip 114.78 kB） | 359.37 kB |
-| 新增测试文件 | `test_v062_{security,admission,budget,identity,collection,signals,deployment,pdf_matrix,round2}.py` 等 | — |
+| 新增测试文件 | `test_v062_{security,admission,budget,identity,collection,signals,deployment,pdf_matrix,round2,ingest_identity,enabled_default,grade_mapping}.py` | — |
 
 **没有删除或弱化任何既有断言**；那 2 个一度被并行改动打断的 v0.6.1 测试
 （`test_v06_1_ingest`）是通过**恢复 `default_client` 兼容别名 + 统计读取容错**修好的，
@@ -147,7 +152,7 @@ $env:IW_DB_PATH = "E:\Work\search\iw-v062\data\runtime\v062_verify.db"   # 先 s
 
 | 门禁 | 自评 | 依据 |
 |---|---|---|
-| 当前版本适用的 P1 全部修复并通过独立复验 | **待外部确认** | 16 项 P1 均已修复；独立复验见 `10` |
+| 当前版本适用的 P1 全部修复并通过独立复验 | **满足（内部）** | 16 项 P1 全部 VERIFIED（`10` §1）；外部复审待 Codex |
 | 不存在未解释的回归失败 | **满足** | 551 passed / 0 failed；曾出现的 2 个失败已定位并修复（兼容别名 + 统计容错） |
 | 新来源无法绕过生产准入 | **满足** | `admit()` 唯一门禁；107 条隔离池 + 零证据候选被拒（422/409） |
 | 独立信源身份在全部下游链路一致 | **满足** | 事件/弱信号改走 `identity_service`；parity + 独立性四情形测试 |

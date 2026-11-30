@@ -114,11 +114,12 @@
     "publication_url": "https://github.com/NVIDIA/TensorRT/releases",
     "description": "NVIDIA 高性能深度学习推理 SDK TensorRT 开源组件官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/NVIDIA/TensorRT/releases"
+      "https://github.com/NVIDIA/TensorRT/releases.atom",
+      "https://github.com/NVIDIA/TensorRT/releases",
+      "https://api.github.com/repos/NVIDIA/TensorRT/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -161,7 +162,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/NVIDIA/TensorRT/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/NVIDIA/TensorRT/releases",
@@ -202,12 +203,13 @@
     "publication_url": "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
     "description": "AMD 开源 GPU 计算平台 ROCm（含 Instinct/Ryzen 硬件支持、虚拟化与 AI 算子库）官方发布日志与 GitHub Releases。",
     "collection_methods": [
-      "HTML_MONITOR",
       "ATOM"
     ],
     "collection_endpoints": [
+      "https://github.com/ROCm/ROCm/releases.atom",
       "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
-      "https://github.com/ROCm/ROCm/releases"
+      "https://github.com/ROCm/ROCm/releases",
+      "https://api.github.com/repos/ROCm/ROCm/releases"
     ],
     "api_documentation_url": "https://rocm.docs.amd.com/",
     "authentication": "NONE",
@@ -251,7 +253,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ROCm/ROCm/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
@@ -292,11 +294,12 @@
     "publication_url": "https://github.com/openvinotoolkit/openvino/releases",
     "description": "Intel 面向 AI PC、边缘 NPU 与 CPU 的开源推理优化工具包 OpenVINO 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/openvinotoolkit/openvino/releases"
+      "https://github.com/openvinotoolkit/openvino/releases.atom",
+      "https://github.com/openvinotoolkit/openvino/releases",
+      "https://api.github.com/repos/openvinotoolkit/openvino/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -338,7 +341,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/openvinotoolkit/openvino/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/openvinotoolkit/openvino/releases",
@@ -995,11 +998,12 @@
     "publication_url": "https://github.com/ggml-org/llama.cpp/releases",
     "description": "端侧与消费级硬件 C/C++ 大模型推理与 GGUF 量化事实标准 llama.cpp 官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/ggml-org/llama.cpp/releases"
+      "https://github.com/ggml-org/llama.cpp/releases.atom",
+      "https://github.com/ggml-org/llama.cpp/releases",
+      "https://api.github.com/repos/ggml-org/llama.cpp/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1042,7 +1046,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ggml-org/llama.cpp/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/ggml-org/llama.cpp/releases",
@@ -1083,11 +1087,12 @@
     "publication_url": "https://github.com/ollama/ollama/releases",
     "description": "开发者本地运行开源大语言与多模态模型主流框架 Ollama 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/ollama/ollama/releases"
+      "https://github.com/ollama/ollama/releases.atom",
+      "https://github.com/ollama/ollama/releases",
+      "https://api.github.com/repos/ollama/ollama/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1129,7 +1134,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ollama/ollama/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/ollama/ollama/releases",
@@ -1170,11 +1175,12 @@
     "publication_url": "https://github.com/sgl-project/sglang/releases",
     "description": "高性能结构化生成与多模态模型服务框架 SGLang 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/sgl-project/sglang/releases"
+      "https://github.com/sgl-project/sglang/releases.atom",
+      "https://github.com/sgl-project/sglang/releases",
+      "https://api.github.com/repos/sgl-project/sglang/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1216,7 +1222,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/sgl-project/sglang/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/sgl-project/sglang/releases",
@@ -1257,11 +1263,12 @@
     "publication_url": "https://github.com/ray-project/ray/releases",
     "description": "大规模分布式 AI 训练、RLHF 强化学习与推理编排底座 Ray 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/ray-project/ray/releases"
+      "https://github.com/ray-project/ray/releases.atom",
+      "https://github.com/ray-project/ray/releases",
+      "https://api.github.com/repos/ray-project/ray/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1304,7 +1311,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ray-project/ray/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/ray-project/ray/releases",
@@ -1345,11 +1352,12 @@
     "publication_url": "https://github.com/deepspeedai/DeepSpeed/releases",
     "description": "ZeRO 显存优化与超大规模分布式训练库 DeepSpeed 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/deepspeedai/DeepSpeed/releases"
+      "https://github.com/deepspeedai/DeepSpeed/releases.atom",
+      "https://github.com/deepspeedai/DeepSpeed/releases",
+      "https://api.github.com/repos/deepspeedai/DeepSpeed/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1391,7 +1399,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/deepspeedai/DeepSpeed/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/deepspeedai/DeepSpeed/releases",
@@ -1433,11 +1441,12 @@
     "publication_url": "https://github.com/huggingface/transformers/releases",
     "description": "全球 AI 模型架构标准实现库 Transformers 官方 GitHub Releases，记录每一次被业界主流采纳的新模型结构。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/huggingface/transformers/releases"
+      "https://github.com/huggingface/transformers/releases.atom",
+      "https://github.com/huggingface/transformers/releases",
+      "https://api.github.com/repos/huggingface/transformers/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1480,7 +1489,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/huggingface/transformers/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/huggingface/transformers/releases",
@@ -1521,11 +1530,12 @@
     "publication_url": "https://github.com/langchain-ai/langgraph/releases",
     "description": "主流有状态多 Agent 编排框架 LangGraph 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/langchain-ai/langgraph/releases"
+      "https://github.com/langchain-ai/langgraph/releases.atom",
+      "https://github.com/langchain-ai/langgraph/releases",
+      "https://api.github.com/repos/langchain-ai/langgraph/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1568,7 +1578,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/langchain-ai/langgraph/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/langchain-ai/langgraph/releases",
@@ -1609,11 +1619,12 @@
     "publication_url": "https://github.com/crewAIInc/crewAI/releases",
     "description": "角色协作型多智能体开源框架 CrewAI 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/crewAIInc/crewAI/releases"
+      "https://github.com/crewAIInc/crewAI/releases.atom",
+      "https://github.com/crewAIInc/crewAI/releases",
+      "https://api.github.com/repos/crewAIInc/crewAI/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -1655,7 +1666,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/crewAIInc/crewAI/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/crewAIInc/crewAI/releases",
@@ -2144,13 +2155,13 @@
     "publication_url": "https://github.com/ros2/ros2/releases",
     "description": "全球机器人与具身智能核心中间件 ROS 2 官方发行版路线图与 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API",
-      "HTML_MONITOR"
+      "ATOM"
     ],
     "collection_endpoints": [
+      "https://github.com/ros2/ros2/releases.atom",
       "https://github.com/ros2/ros2/releases",
-      "https://docs.ros.org/en/rolling/Releases.html"
+      "https://docs.ros.org/en/rolling/Releases.html",
+      "https://api.github.com/repos/ros2/ros2/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2194,7 +2205,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ros2/ros2/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/ros2/ros2/releases",
@@ -2234,11 +2245,12 @@
     "publication_url": "https://github.com/isaac-sim/IsaacLab/releases",
     "description": "NVIDIA 多物理引擎（含 Newton 物理）人形与具身机器人强化学习仿真框架 Isaac Lab 官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/isaac-sim/IsaacLab/releases"
+      "https://github.com/isaac-sim/IsaacLab/releases.atom",
+      "https://github.com/isaac-sim/IsaacLab/releases",
+      "https://api.github.com/repos/isaac-sim/IsaacLab/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2280,7 +2292,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/isaac-sim/IsaacLab/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/isaac-sim/IsaacLab/releases",
@@ -2320,11 +2332,12 @@
     "publication_url": "https://github.com/ros-planning/moveit2/releases",
     "description": "全球工业与协作机械臂运动规划、碰撞检测与灵巧手操作标准开源框架 MoveIt 2 官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/ros-planning/moveit2/releases"
+      "https://github.com/ros-planning/moveit2/releases.atom",
+      "https://github.com/ros-planning/moveit2/releases",
+      "https://api.github.com/repos/ros-planning/moveit2/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2367,7 +2380,7 @@
     ],
     "recommended_usage": "A级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ros-planning/moveit2/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/moveit/moveit2",
@@ -2408,11 +2421,12 @@
     "publication_url": "https://github.com/PX4/PX4-Autopilot/releases",
     "description": "全球商用与工业级无人机、eVTOL 开源飞控标准 PX4 Autopilot 官方 GitHub Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/PX4/PX4-Autopilot/releases"
+      "https://github.com/PX4/PX4-Autopilot/releases.atom",
+      "https://github.com/PX4/PX4-Autopilot/releases",
+      "https://api.github.com/repos/PX4/PX4-Autopilot/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2455,7 +2469,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/PX4/PX4-Autopilot/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/PX4/PX4-Autopilot/releases",
@@ -2496,11 +2510,12 @@
     "publication_url": "https://github.com/ArduPilot/ardupilot/releases",
     "description": "支持无人机、无人车（Rover）与无人潜航器（Sub）的开源自动驾驶仪 ArduPilot 官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/ArduPilot/ardupilot/releases"
+      "https://github.com/ArduPilot/ardupilot/releases.atom",
+      "https://github.com/ArduPilot/ardupilot/releases",
+      "https://api.github.com/repos/ArduPilot/ardupilot/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2542,7 +2557,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/ArduPilot/ardupilot/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/ArduPilot/ardupilot/releases",
@@ -2582,11 +2597,12 @@
     "publication_url": "https://github.com/autowarefoundation/autoware/releases",
     "description": "全球最大基于 ROS 2 的开源自动驾驶软件栈 Autoware（Core/Universe）官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/autowarefoundation/autoware/releases"
+      "https://github.com/autowarefoundation/autoware/releases.atom",
+      "https://github.com/autowarefoundation/autoware/releases",
+      "https://api.github.com/repos/autowarefoundation/autoware/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2628,7 +2644,7 @@
     ],
     "recommended_usage": "A级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/autowarefoundation/autoware/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/autowarefoundation/autoware/releases",
@@ -2669,11 +2685,12 @@
     "publication_url": "https://github.com/opencv/opencv/releases",
     "description": "工业质检、机器人视觉定位与嵌入式视觉核心开源库 OpenCV 官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/opencv/opencv/releases"
+      "https://github.com/opencv/opencv/releases.atom",
+      "https://github.com/opencv/opencv/releases",
+      "https://api.github.com/repos/opencv/opencv/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2715,7 +2732,7 @@
     ],
     "recommended_usage": "A级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/opencv/opencv/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/opencv/opencv/releases",
@@ -2756,11 +2773,12 @@
     "publication_url": "https://github.com/FreeCAD/FreeCAD/releases",
     "description": "全球最核心开源参数化 3D CAD、CNC 加工路径（CAM）与有限元分析（FEM）软件 FreeCAD 官方 Releases。",
     "collection_methods": [
-      "ATOM",
-      "REST_API"
+      "ATOM"
     ],
     "collection_endpoints": [
-      "https://github.com/FreeCAD/FreeCAD/releases"
+      "https://github.com/FreeCAD/FreeCAD/releases.atom",
+      "https://github.com/FreeCAD/FreeCAD/releases",
+      "https://api.github.com/repos/FreeCAD/FreeCAD/releases"
     ],
     "api_documentation_url": null,
     "authentication": "NONE",
@@ -2802,7 +2820,7 @@
     ],
     "recommended_usage": "A级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://github.com/FreeCAD/FreeCAD/releases.atom，application/atom+xml）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=github_releases;adapter=github_releases",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "B_SUPPLY_CHAIN",
     "original_reference_url": "https://github.com/FreeCAD/FreeCAD/releases",
@@ -6312,7 +6330,9 @@
       "REST_API"
     ],
     "collection_endpoints": [
-      "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsRecordPackages"
+      "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom={iso8601}&limit=100",
+      "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsRecordPackages",
+      "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?cursor={cursor}&updatedFrom={iso8601}&limit=100"
     ],
     "api_documentation_url": "https://www.find-tender.service.gov.uk/Developer/Documentation",
     "authentication": "NONE",
@@ -6356,7 +6376,7 @@
     ],
     "recommended_usage": "S级免认证结构化渠道：适合由开发代理优先实测后纳入定时自动采集管线",
     "default_enabled": false,
-    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。",
+    "notes": "第二轮经公开网页与官方文档核验；受限于无外网沙箱，接口实测(ENDPOINT_REACHABLE/SAMPLE_VALIDATED)待工程代理执行。；登记端点已按实测改为派生机器端点（https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom={iso8601}&limit=100，application/json）；原始研究入口保留在 alt_endpoints（端到端样本已实测）；endpoint_kind=json_api;adapter=json_generic",
     "discovery_batch": "round2_2026_11",
     "discovery_method": "F_INTERFACE_DISCOVERY",
     "original_reference_url": "https://www.find-tender.service.gov.uk/Developer/Documentation",

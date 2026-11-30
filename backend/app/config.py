@@ -51,7 +51,7 @@ _os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.6.1"
+    version: str = "0.6.2"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))

@@ -54,7 +54,15 @@ def _as_iso(value) -> str | None:
         return str(value)[:19]
 
 
-def _guard_db(path: Path) -> None:
+def _guard_db(path: Path, *, grade_only: bool = False) -> None:
+    """保护最终验收主副本。
+
+    * `--grade-only`（纯离线、幂等、只写 content_grade 一列）：**允许**作用于主副本——
+      这正是"旧库升级"必做的一步，没有它安装完分级仍是 NULL（独立审计新问题 2）。
+    * 联网抓取（`--apply` 的常规模式）：仍严格禁止碰主副本，避免演练污染验收数据。
+    """
+    if grade_only:
+        return
     p = str(path.resolve()).lower()
     if p.endswith("workbench.db"):
         raise SystemExit("拒绝在 workbench.db 上做修复演练（那是最终验收主副本）")
@@ -81,6 +89,8 @@ def main(argv: list[str] | None = None) -> dict:
     ap = argparse.ArgumentParser(description="D4 正文补全修复（副本专用，幂等）")
     ap.add_argument("--db", default=str(ROOT / "data" / "runtime" / "v062_col_repair.db"))
     ap.add_argument("--dry-run", action="store_true", help="只统计计划，不发任何真实请求")
+    ap.add_argument("--grade-only", action="store_true",
+                    help="纯离线：只用现有正文重算 content_grade（不发任何网络请求）")
     ap.add_argument("--apply", action="store_true", help="真正抓取并版本化回填")
     ap.add_argument("--limit", type=int, default=40, help="本次最多处理多少条材料")
     ap.add_argument("--max-requests", type=int, default=120, help="本次真实请求上限（≤120）")
@@ -92,14 +102,58 @@ def main(argv: list[str] | None = None) -> dict:
     if not args.dry_run and not args.apply:
         raise SystemExit("必须显式指定 --dry-run 或 --apply")
 
+    # ---- 先绑定目标库，再做任何 app.* 导入（否则 ORM 会绑到默认库，见审计新问题 2）----
     db = Path(args.db)
-    _guard_db(db)
+    _guard_db(db, grade_only=bool(args.grade_only))
     if not db.exists():
         raise SystemExit("副本不存在：%s" % db)
     os.environ["IW_DB_PATH"] = str(db)
     os.environ["IW_DATA_DIR"] = str(db.parent)
     os.environ["IW_SCHEDULER"] = "false"
     os.environ["IW_AI_ENABLED"] = "false"
+
+    if args.grade_only:
+        # ---- 纯离线分级回填：不发任何真实请求（迁移/安装流程用这个）----
+        from sqlalchemy import inspect as _inspect
+        from sqlalchemy import select as _sel
+
+        from app.db import engine, session_scope
+        from app.models import Article as _Art
+        from app.registry import fulltext_backfill as fb
+
+        _cols = {c["name"] for c in _inspect(engine).get_columns("articles")}
+        if "content_grade" not in _cols:
+            raise SystemExit(
+                "目标库没有 articles.content_grade 列（alembic 未到 0014/0015）。"
+                "请先跑 `scripts/migrate_v062.py --apply --steps schema`，"
+                "否则这里会静默不落库。库=%s" % db)
+
+        with session_scope() as session:
+            rows = session.execute(_sel(_Art)).scalars().all()
+            dist: dict[str, int] = {}
+            changed = 0
+            for art in rows:
+                chars = len(art.clean_content or "")
+                grade = fb.grade_of(
+                    extraction_status=art.extraction_status, chars=chars,
+                    from_summary=bool(chars) and (art.extraction_status or "").lower() != "ok",
+                    structured=False, has_title=bool(art.original_title))
+                dist[grade] = dist.get(grade, 0) + 1
+                if getattr(art, "content_grade", None) != grade:
+                    changed += 1
+                    if args.apply:
+                        # 必须走 ORM 映射列；若模型没映射，这里会立刻 AttributeError，
+                        # 而不是像之前那样"改了 2758 条但一行没落库"。
+                        if not hasattr(type(art), "content_grade"):
+                            raise SystemExit(
+                                "models.Article 缺少 content_grade 映射，拒绝静默不落库")
+                        art.content_grade = grade
+        report = {"mode": "grade_only", "articles": len(rows), "changed": changed,
+                  "distribution": dist, "applied": bool(args.apply)}
+        out = Path(args.report) if args.report else (RECORDS / "fulltext_grade_only.json")
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return report
 
     from sqlalchemy import text
     from app.db import session_scope

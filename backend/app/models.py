@@ -209,6 +209,10 @@ class Article(Base):
     # 列由 alembic `0014_v062_fulltext` / `fulltext_backfill.ensure_schema()` 建；
     # 这里补映射只是为了 ORM 能读写它（不再用裸 SQL 绕）。
     source_host: Mapped[str | None] = mapped_column(String(160), index=True)
+    # v0.6.2（Phase D）：正文完整性六态（FULLTEXT/PARTIAL/SUMMARY/STRUCTURED/
+    # METADATA/MISSING）。列由 alembic 0014 建；这里必须有 ORM 映射，
+    # 否则 `art.content_grade = X` 会被 SQLAlchemy 静默丢弃（审计新问题 2 的根因）。
+    content_grade: Mapped[str | None] = mapped_column(String(16), index=True)
     source_metadata: Mapped[dict | None] = mapped_column(JSON)
     # ---- v0.4：发现溯源（主动搜索导入的文章必须能追溯来源与原因）
     discovery_method: Mapped[str | None] = mapped_column(String(24), default="SUBSCRIPTION")

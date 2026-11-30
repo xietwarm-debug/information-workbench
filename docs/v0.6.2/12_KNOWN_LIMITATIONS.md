@@ -18,6 +18,18 @@
 
 ---
 
+
+## A2. 独立回归审计提出、已在审计后补修的问题（保留记录，便于复审对照）
+
+| 问题 | 审计发现 | 现在的状态 |
+|---|---|---|
+| 标准安装的 `fulltext` 步骤发真实外网请求（≥25 分钟） | 安装不可离线/不可复现 | **已修**：`fulltext_repair.py --grade-only`（零网络）成为默认；联网补全需 `IW_FULLTEXT_FETCH=1` |
+| 离线安装后 `content_grade` 2758/2758 全 NULL | 分级能力被联网步骤独占 | **已修**：默认离线分级；实测回填 FULLTEXT 1493 / SUMMARY 789 / METADATA 473 / PARTIAL 3 |
+| 运行库停在 alembic 0013，代码要 0015 的 `source_host` | 直接 OperationalError | **已修**：运行库已 `--apply --steps schema,identity_rekey,domain,fulltext` 升级到 0015（备份 `backups/v062_pre_migrate_20261130T054155Z.db`） |
+| `content_grade` 无 ORM 映射 → 写入被静默丢弃 | lead 自查（由审计现象定位根因） | **已修**：`models.Article` 补映射 + `hasattr` 断言 + 裸 SQL 回读测试 |
+| 19 条 GitHub 登记端点仍是 `/releases` HTML | 声明与实测不符 | **已修**：改写为派生的 `releases.atom`，原入口进候选列表，字段集仍严格 52 |
+| `config.version` 仍 0.6.1 | 版本号未升 | **已修**：0.6.2 |
+
 ## B. 仍然存在的技术债（本轮未修完）
 
 1. **`signals/detector.py` 的 `publisher_entropy` 仍按 `pub_id` 计算**。

@@ -341,6 +341,7 @@ def _independence_snapshot(session) -> dict:
 
 
 GOLDEN_IDENTITY = REPO / "data" / "migrations" / "v0.6.2" / "identity_rekey.json"
+GOLDEN_IDENTITY_SHA256 = "46b175b1b751ecf6d99547db60b8cf4a06790ca1bd4585fc591fcfafe68522ab"
 
 
 def _load_golden(path: Path = GOLDEN_IDENTITY) -> dict:
@@ -348,6 +349,8 @@ def _load_golden(path: Path = GOLDEN_IDENTITY) -> dict:
         raise SystemExit(
             "[ABORT] 缺少身份修复金标数据：%s\n"
             "  生成命令：python research/v0.6.2/scripts/make_identity_golden.py" % path)
+    if _sha256_file(path) != GOLDEN_IDENTITY_SHA256:
+        raise SystemExit("[ABORT] 身份迁移输入哈希不匹配：%s" % path)
     return json.loads(path.read_text(encoding="utf-8"))
 
 

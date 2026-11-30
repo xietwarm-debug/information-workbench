@@ -270,13 +270,14 @@ def test_html_extraction_fallback_order_is_actually_exercised(monkeypatch):
             return htmlmod.ExtractionResult(name, False, error="patched failure")
         return _inner
 
-    # ① trafilatura 被 patch 成失败 → 继续 readability（未安装→失败）→ bs4_heuristic
+    # ① 显式模拟两层失败，不能依赖机器是否安装 readability。
     monkeypatch.setitem(htmlmod.EXTRACTORS, "trafilatura", _fail("trafilatura"))
+    monkeypatch.setitem(htmlmod.EXTRACTORS, "readability", _fail("readability"))
     res = htmlmod.extract_content(body, "http://127.0.0.1/html/article.html")
     stages = [a["stage"] for a in res["attempts"]]
     assert stages[:3] == ["trafilatura", "readability", "bs4_heuristic"], stages
     assert res["attempts"][0]["ok"] is False
-    assert res["attempts"][1]["ok"] is False          # readability-lxml 未安装，如实失败
+    assert res["attempts"][1]["ok"] is False
     assert res["ok"] is True and res["adapter"] == "bs4_heuristic"
 
     # ② 给 readability 装一个可用实现 → 第二层真的被采用（证明它排在 bs4 之前）

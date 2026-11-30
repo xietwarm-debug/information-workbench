@@ -1,11 +1,11 @@
 {
   "schema": "iw.release_snapshot_manifest/1",
-  "measured_at_utc": "2026-11-30T05:54:47Z",
-  "commit_sha": "079207e4286704a71c8d517f345960dd3209c14f",
-  "commit_sha_short": "079207e",
+  "measured_at_utc": "2026-11-30T05:57:35Z",
+  "commit_sha": "1f4ee458c51dfc0c18702abcc8784f4c560a3021",
+  "commit_sha_short": "1f4ee45",
   "branch": "dev/v0.6.2",
-  "worktree_dirty": true,
-  "db_backup_path": "data/runtime/backups/release_snapshot_33403bc0_20261130T055447Z.db",
+  "worktree_dirty": false,
+  "db_backup_path": "data/runtime/backups/release_snapshot_33403bc0_20261130T055734Z.db",
   "db_backup_sha256": "33403bc099876ef288f1a83daf932ccac971b6280b99f21d866a1737b7d3f368",
   "db_backup_bytes": 108486656,
   "db_source_path": "data/runtime/v062_release.db",
@@ -206,8 +206,8 @@
     },
     {
       "path": "docs/v0.6.2/11_RELEASE_SNAPSHOT_MANIFEST.json",
-      "bytes": 10169,
-      "sha256": "efa6ceb5f66325a5ac86c130963ea35edf8228869abc647eae88ffb52fd65828"
+      "bytes": 10166,
+      "sha256": "f6d4528e288832bd98e135799f203cd915f32dd8e8e3a96d2b1c5a3f5a4cf067"
     },
     {
       "path": "research/v0.6.2/records/deploy_repro/dep01_before_counts.json",
@@ -217,7 +217,7 @@
     {
       "path": "research/v0.6.2/records/deploy_repro/import_registry_init_apply.json",
       "bytes": 13229,
-      "sha256": "9ab69a87390fda7052b660ed0508aab56e0e29a2e7eb641357c3a3babc04413a"
+      "sha256": "90ad151d65be7c2080c40eaad5107f79416c01f51b1806e428bb3f9279f2d139"
     },
     {
       "path": "research/v0.6.2/records/deploy_repro/migrate_v062_apply_20261130T031022Z.json",
@@ -238,16 +238,16 @@
   "test_results": {
     "runs": [
       {
-        "log": "research/v0.6.2/records/pytest_final_with_pdf.log",
-        "log_sha256": "763c6e2a8564022bab6fad391e3502728d907ba3d8b215f585b6ab1ed85ed248",
-        "passed": 554,
+        "log": "research/v0.6.2/records/pytest_final_v062.log",
+        "log_sha256": "b857e3df5961ba5cab3ba6bb6eb3c29dbea55c33489633832536c6578a38940d",
+        "passed": 557,
         "failed": 0,
         "skipped": 1,
         "errors": 0,
         "tail": [
           "",
           "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
-          "554 passed, 1 skipped, 141 warnings in 140.68s (0:02:20)"
+          "557 passed, 1 skipped, 141 warnings in 142.04s (0:02:22)"
         ]
       }
     ],

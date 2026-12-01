@@ -3,7 +3,7 @@
   "as_of": "2026-12-01",
   "development_baseline": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
   "audit_baseline": "3014ce60b87dc811fb78af8cc86610f3709637f1",
-  "release_status": "PENDING_FINAL_VERIFICATION",
+  "release_status": "ENGINEERING_VERIFIED_PENDING_INDEPENDENT_VERDICT",
   "findings": [
     {
       "id": "RA-01",
@@ -22,11 +22,12 @@
         "test_v062_admission.py"
       ],
       "evidence": [
-        "evidence/deployment-registry-regression.log"
+        "evidence/deployment-registry-regression.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "0016记录准入契约；旧物理默认值保留，执行门禁拒绝无有效回执来源",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -47,11 +48,12 @@
         "test_v062_budget.py"
       ],
       "evidence": [
-        "evidence/request-final-utc.log"
+        "evidence/request-final-utc.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "无需结构迁移",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -69,11 +71,12 @@
         "test_v063_request_control.py"
       ],
       "evidence": [
-        "evidence/probe-checkpoint-regression.log"
+        "evidence/probe-checkpoint-regression.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "探测证据新增配置指纹；旧探测需要重做",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -93,11 +96,12 @@
         "scripts/deployment_acceptance.py"
       ],
       "evidence": [
-        "evidence/deployment-clean/result.json"
+        "evidence/deployment-clean/result.json",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "公开不可变输入校验SHA；70条身份迁移可回滚",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -119,11 +123,12 @@
         "test_v062_collection.py"
       ],
       "evidence": [
-        "evidence/collection-evidence-5.log"
+        "evidence/collection-evidence-5.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "0017添加正文摘要与核验字段；历史无绑定核验撤销",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -144,11 +149,12 @@
         "test_v062_identity.py"
       ],
       "evidence": [
-        "evidence/signals-repair-4.log"
+        "evidence/signals-repair-4.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "不删除未知材料；独立计数改为保守口径",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -168,11 +174,12 @@
         "test_v05_weak_signals.py"
       ],
       "evidence": [
-        "evidence/signals-repair-4.log"
+        "evidence/signals-repair-4.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "使用文章metadata及主材料关系；冲突返回不确定",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -193,11 +200,12 @@
         "test_v063_evidence_versions.py"
       ],
       "evidence": [
-        "evidence/signals-repair-4.log"
+        "evidence/signals-repair-4.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "默认禁用机会生成；历史事实引用需要当前正文匹配证据",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -216,11 +224,14 @@
         "test_v063_article_contract.py"
       ],
       "evidence": [
-        "evidence/pagination-contract.log"
+        "evidence/pagination-contract.log",
+        "evidence/browser-closeout/results.json",
+        "14_FINAL_ACCEPTANCE.md",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "无数据迁移；全部筛选先于分页",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -239,11 +250,14 @@
         "test_v063_article_contract.py"
       ],
       "evidence": [
-        "evidence/pagination-contract.log"
+        "evidence/pagination-contract.log",
+        "evidence/browser-closeout/results.json",
+        "14_FINAL_ACCEPTANCE.md",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "透传真实grade/source；未知不推断全文",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     },
     {
@@ -262,11 +276,12 @@
         "test_v06_probe_health.py"
       ],
       "evidence": [
-        "evidence/deployment-input-tests.log"
+        "evidence/deployment-input-tests.log",
+        "evidence/closeout-backend-complete.log"
       ],
       "migration_impact": "无数据迁移",
-      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
-      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "status": "VERIFIED",
+      "result": "固定代码完整后端593 passed；原反例/正例及本轮相关浏览器链路通过。RA-08按默认关闭机会生成的约束验收，真实模型安全仍NOT_TESTED。",
       "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
     }
   ],
@@ -403,5 +418,10 @@
       "current_status": "PENDING_FINAL_RETEST",
       "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
     }
-  ]
+  ],
+  "closeout_addendum": {
+    "domain_mapping": "统一词表；所有11分类+未知+迁移幂等回滚，实际2759修复",
+    "limits": "AI与机会生成禁用；真实模型安全、JS采集启用与长期容量未测试"
+  },
+  "fixed_code_sha": "40b3b9fd23ca9160f368f693abe75bd3f05a8ef1"
 }

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\docs\v0.6.3\scripts\browser_closeout.py", line 38, in <module>
+    page.get_by_test_id('note-textarea').fill(saved);page.get_by_test_id('note-save').click();expect(page.get_by_test_id('note-status')).to_contain_text('已保存')
+                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14994, in to_contain_text
+    self._sync(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 306, in to_contain_text
+    await self._expect_impl(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to contain text '已保存'
+Actual value: 失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier 
+Call log:
+  - Expect "to_contain_text" get_by_test_id("note-status") with timeout 5000ms
+  - waiting for get_by_test_id("note-status")
+    14 × locator resolved to <span data-testid="note-status">失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（r…</span>
+       - unexpected value "失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier"
+
+Aria snapshot:
+- text: "失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier"

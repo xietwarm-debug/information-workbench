@@ -1,0 +1,172 @@
+{
+  "checks": [
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "FAILED",
+      "error": "TimeoutError('Locator.click: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=\"显示全部材料\", exact=True)\\n')"
+    }
+  ],
+  "research": [],
+  "errors": [
+    "TimeoutError('Locator.click: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for get_by_role(\"button\", name=\"显示全部材料\", exact=True)\\n')"
+  ]
+}

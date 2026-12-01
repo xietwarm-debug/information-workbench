@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "unknown_filter",
+      "count": 132
+    },
+    {
+      "name": "pagination",
+      "page": 2
+    },
+    {
+      "name": "domain_filter",
+      "url": "http://127.0.0.1:8000/latest?domain=%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD"
+    },
+    {
+      "name": "FAILED",
+      "error": "AssertionError('Locator expected to contain text \\'已保存\\'\\nActual value: 失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier \\nCall log:\\n  - Expect \"to_contain_text\" get_by_test_id(\"note-status\") with timeout 5000ms\\n  - waiting for get_by_test_id(\"note-status\")\\n    14 × locator resolved to <span data-testid=\"note-status\">失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（r…</span>\\n       - unexpected value \"失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier\"\\n\\nAria snapshot:\\n- text: \"失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier\"')"
+    }
+  ],
+  "research": [],
+  "errors": [
+    "AssertionError('Locator expected to contain text \\'已保存\\'\\nActual value: 失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier \\nCall log:\\n  - Expect \"to_contain_text\" get_by_test_id(\"note-status\") with timeout 5000ms\\n  - waiting for get_by_test_id(\"note-status\")\\n    14 × locator resolved to <span data-testid=\"note-status\">失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（r…</span>\\n       - unexpected value \"失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier\"\\n\\nAria snapshot:\\n- text: \"失焦自动保存 · 渠道依据：AUTO: 由 v0.6.1/ingest_bridge 自动创建（registry_source_id=src_4rwpphaokciwriid），tier 继承 registry_sources.quality_tier\"')"
+  ]
+}

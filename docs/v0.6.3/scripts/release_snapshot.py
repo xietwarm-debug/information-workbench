@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 R=Path(__file__).resolve().parents[3];E=R/'docs/v0.6.3/evidence'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-source=R/'.audit-runtime/personal-trial-3.db';backup=R/'.audit-runtime/v063-release-snapshot.db'
+source=R/'.audit-runtime/closeout.db';backup=R/'.audit-runtime/v063-closeout-snapshot.db'
 a=sqlite3.connect('file:'+source.as_posix()+'?mode=ro',uri=True);b=sqlite3.connect(backup);a.backup(b);a.close();b.close()
 spec=importlib.util.spec_from_file_location('manifest',R/'scripts/make_release_manifest.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)

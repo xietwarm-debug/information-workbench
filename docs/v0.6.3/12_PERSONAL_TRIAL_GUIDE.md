@@ -1,9 +1,9 @@
-# 隔离个人试用指南（等待浏览器验收）
+# 受控本机试用交接
 
-当前仅建议独立复审及隔离副本验收，不覆盖生产库。先按02部署报告安装迁移并保留一致性备份。后端仅监听127.0.0.1。试用副本服务地址http://127.0.0.1:8099。
+最终工程验收见14_FINAL_ACCEPTANCE.md，最终发布裁决交由独立代理。当前服务http://127.0.0.1:8077，数据库为隔离副本.audit-runtime/closeout.db，禁止覆盖生产库。
 
-本轮逐条准入范围：Microsoft Research Blog、Federal Reserve press_all、PostgreSQL versions.rss、UK CMA Cases。具体source_id与端点见09快照。其他来源与第二轮107候选不批量启用。
+保持IW_SCHEDULER=false、IW_AI_ENABLED=false、IW_OPPORTUNITY_ENABLED=false、IW_REGISTRY_JS_RENDER=false。只允许已取得当前配置绑定准入的少量来源，本轮副本启用OWID、Carbon Brief及MHRA；107候选不启用。
 
-保持IW_SCHEDULER=false、IW_AI_ENABLED=false、IW_OPPORTUNITY_ENABLED=false、IW_REGISTRY_JS_RENDER=false。仅显式有界调度；每天观察实际请求数/预算拒绝、暂停后请求、来源失败/429、正文分级、待核验证据及新增材料时间。没有新材料如实记录。
+浏览器重验：在仓库根安装playwright，运行python docs/v0.6.3/scripts/browser_closeout.py及browser_states.py；脚本使用已有Chromium。设置TEMP/TMP为隔离browser-temp由脚本处理。运行前启动隔离后端8077。测试会写入2759、2760、2762的验收笔记，不在生产库执行。
 
-浏览器连接恢复后，在同一新增批次完成阅读→核对原文→笔记保存→刷新，并记录两种主题和1366×768/1920×1080。尚缺经济/政策新增研究任务，不把旧材料当作完成凭据。最终独立复审通过前不扩大无人值守运行。
+日常观察实际请求/预算拒绝、暂停后请求、429/失败、正文分级、证据失效状态及新增材料发布时间。来源无新内容不高频重试。扩大来源或启用长期无人值守需要另行验收。

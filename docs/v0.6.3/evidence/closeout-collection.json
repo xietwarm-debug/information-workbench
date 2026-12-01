@@ -1,0 +1,1255 @@
+{
+  "database": "isolated consistent backup",
+  "sources": [
+    {
+      "source_id": "src_oqo4lhpvdoant6g7",
+      "probe": {
+        "probe_run_id": 396,
+        "cached": false,
+        "result": {
+          "schema": "se_v06.probe/1",
+          "probe_id": "prb_eapad6soqqiwmj75",
+          "source_id": "src_oqo4lhpvdoant6g7",
+          "display_name": "Our World in Data",
+          "endpoint": "https://ourworldindata.org/atom.xml",
+          "endpoint_kind": "atom",
+          "tested_at": "2026-12-01T09:50:12.630934Z",
+          "levels": {
+            "official_entry_reachable": true,
+            "endpoint_reachable": true,
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "lts_stable": null
+          },
+          "issues": [],
+          "configuration_fingerprint": "585e541968b01940ef4ea5757e762b0db46134f93022b7dbbe39a6da9f9a117e",
+          "request_stats": {
+            "requests": 2,
+            "bytes": 9544,
+            "errors": 0,
+            "retries": 0,
+            "blocked": 0,
+            "attempts": 2,
+            "budget_denied": 0
+          },
+          "dns": {
+            "host": "ourworldindata.org",
+            "ok": true,
+            "addresses": [
+              "104.20.21.76",
+              "172.66.164.52"
+            ],
+            "error": null,
+            "elapsed_ms": 235,
+            "registrable_domain": "ourworldindata.org"
+          },
+          "robots": {
+            "url": "https://ourworldindata.org/atom.xml",
+            "robots_url": "https://ourworldindata.org/robots.txt",
+            "status": "allowed",
+            "robots_status_code": 200,
+            "crawl_delay": null,
+            "note": null,
+            "sitemaps": [
+              "https://ourworldindata.org/sitemap.xml"
+            ]
+          },
+          "robots_status": "allowed",
+          "adapter": "feed_default",
+          "adapter_kind": "feed",
+          "degradation_path": "feed_to_html_list",
+          "http_status": 200,
+          "final_url": "https://ourworldindata.org/atom.xml",
+          "content_type": "application/xml",
+          "observed_format": "atom",
+          "encoding": "utf_8",
+          "truncated": false,
+          "sample_count": 10,
+          "text_chars": 153,
+          "date_available": true,
+          "date_source": "feed_published",
+          "detect": {
+            "format": "atom",
+            "mime": "application/xml",
+            "encoding": "utf_8",
+            "evidence": [
+              "decoded_with_charset_normalizer",
+              "cjk_chars=0/9487",
+              "xml_root=atom:feed"
+            ],
+            "warning": null
+          },
+          "requests_used": 2,
+          "bytes_received": 9497,
+          "elapsed_ms": 890,
+          "etag": "W/\"a5e50bcacc68b7b810423368e2a19b07\"",
+          "last_modified": null,
+          "parse": {
+            "detect": {
+              "format": "atom",
+              "mime": "application/xml",
+              "encoding": "utf_8",
+              "evidence": [
+                "decoded_with_charset_normalizer",
+                "cjk_chars=0/9487",
+                "xml_root=atom:feed"
+              ],
+              "warning": null
+            },
+            "feed": {
+              "version": "atom10",
+              "feed_title": "Our World in Data",
+              "entry_count": 10,
+              "date_field_coverage": {
+                "with_published": 1.0,
+                "with_any_date": 1.0,
+                "with_updated": 1.0
+              },
+              "content_field_coverage": {
+                "with_summary": 1.0,
+                "with_content": 0.0,
+                "with_body_text": 1.0,
+                "with_fulltext_gt_200": 0.0,
+                "with_link": 1.0,
+                "with_guid": 1.0,
+                "with_author": 1.0
+              },
+              "bozo": false,
+              "bozo_exception": null
+            },
+            "item_quality": {
+              "with_link": 10,
+              "with_date": 10,
+              "with_content_gt_300": 0,
+              "with_body_text": 10,
+              "forwarded_summary": 10,
+              "forwarded_content_html": 0,
+              "total_sampled": 10
+            }
+          },
+          "mime": {
+            "declared": "application/xml",
+            "family": "xml",
+            "allowed": true,
+            "magic_ok": null,
+            "sniffed_format": "atom",
+            "issue": null,
+            "evidence": [
+              "decoded_with_charset_normalizer",
+              "cjk_chars=0/9487",
+              "xml_root=atom:feed"
+            ]
+          },
+          "mime_mismatch": false,
+          "recommended_strategy": "直接使用 feed 轮询；保留 ETag/Last-Modified 做增量",
+          "attempts": 2,
+          "capability_score": 100,
+          "capability_class": "direct",
+          "kind_format_mismatch": false,
+          "reproducible": "POST /api/v1/registry/sources/src_oqo4lhpvdoant6g7/probe",
+          "status_after": "verified"
+        }
+      },
+      "admission": {
+        "source_id": "src_oqo4lhpvdoant6g7",
+        "ok": true,
+        "code": "ADMITTED",
+        "decision_code": "ADMITTED",
+        "actor": "v063-trial",
+        "reason": "bounded personal trial",
+        "at": "2026-12-01T09:50:14.472022Z",
+        "probe_id": "prb_eapad6soqqiwmj75",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": true,
+            "code": "OK",
+            "message": "存在 probe 记录",
+            "detail": {
+              "probe_id": "prb_eapad6soqqiwmj75"
+            }
+          },
+          {
+            "name": "probe_configuration",
+            "ok": true,
+            "code": "OK",
+            "message": "探测必须绑定当前来源配置",
+            "detail": {}
+          },
+          {
+            "name": "probe_fresh",
+            "ok": true,
+            "code": "OK",
+            "message": "probe 0.0 小时前（≤168h）",
+            "detail": {
+              "age_hours": 0.001,
+              "max_age_hours": 168.0,
+              "tested_at": "2026-12-01T09:50:12.630934Z"
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": true,
+            "code": "OK",
+            "message": "样本可取回且可解析",
+            "detail": {
+              "sample_obtained": true,
+              "sample_parsed": true,
+              "observed_format": "atom",
+              "failure_reason": null
+            }
+          },
+          {
+            "name": "quality",
+            "ok": true,
+            "code": "OK",
+            "message": "质量 89.5/A 达标",
+            "detail": {
+              "score": 89.5,
+              "tier": "A",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://ourworldindata.org/atom.xml"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_po7lki74ccm46mm2"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=allowed",
+            "detail": {
+              "robots_status": "allowed"
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ],
+        "failed_codes": [],
+        "applied": {
+          "enabled": true,
+          "status": {
+            "from": "verified",
+            "to": "active",
+            "changed": true
+          },
+          "next_run_at": "2026-12-01T09:50:14.472022Z"
+        }
+      },
+      "elapsed_seconds": 1.8440000000009604
+    },
+    {
+      "source_id": "src_reg6lgdayyvcecgz",
+      "probe": {
+        "probe_run_id": 397,
+        "cached": false,
+        "result": {
+          "schema": "se_v06.probe/1",
+          "probe_id": "prb_srohky5qwotftgxt",
+          "source_id": "src_reg6lgdayyvcecgz",
+          "display_name": "Carbon Brief",
+          "endpoint": "https://www.carbonbrief.org/feed/",
+          "endpoint_kind": "rss",
+          "tested_at": "2026-12-01T09:50:14.474022Z",
+          "levels": {
+            "official_entry_reachable": true,
+            "endpoint_reachable": true,
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "lts_stable": null
+          },
+          "issues": [],
+          "configuration_fingerprint": "7acbaca04c25c9d0bc4d29a8d4116ca2c80e16b9d0431721ac677ca7e446bb3a",
+          "request_stats": {
+            "requests": 3,
+            "bytes": 1066806,
+            "errors": 0,
+            "retries": 0,
+            "blocked": 0,
+            "attempts": 3,
+            "budget_denied": 0
+          },
+          "dns": {
+            "host": "www.carbonbrief.org",
+            "ok": true,
+            "addresses": [
+              "172.66.171.199",
+              "104.20.22.69"
+            ],
+            "error": null,
+            "elapsed_ms": 312,
+            "registrable_domain": "carbonbrief.org"
+          },
+          "robots": {
+            "url": "https://www.carbonbrief.org/feed/",
+            "robots_url": "https://www.carbonbrief.org/robots.txt",
+            "status": "allowed",
+            "robots_status_code": 200,
+            "crawl_delay": null,
+            "note": null,
+            "sitemaps": [
+              "https://www.carbonbrief.org/sitemap_index.xml"
+            ]
+          },
+          "robots_status": "allowed",
+          "adapter": "feed_default",
+          "adapter_kind": "feed",
+          "degradation_path": "feed_to_html_list",
+          "http_status": 200,
+          "final_url": "https://www.carbonbrief.org/feed",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "observed_format": "rss",
+          "encoding": "utf-8",
+          "truncated": false,
+          "sample_count": 12,
+          "text_chars": 147077,
+          "date_available": true,
+          "date_source": "feed_published",
+          "detect": {
+            "format": "rss",
+            "mime": "application/rss+xml",
+            "encoding": "utf-8",
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/20000",
+              "xml_root=rss/rdf"
+            ],
+            "warning": null
+          },
+          "requests_used": 3,
+          "bytes_received": 1066613,
+          "elapsed_ms": 1766,
+          "etag": "W/\"a593b6ab0f51e0c9391740cd623ef71a\"",
+          "last_modified": "Tue, 01 Dec 2026 09:41:27 GMT",
+          "parse": {
+            "detect": {
+              "format": "rss",
+              "mime": "application/rss+xml",
+              "encoding": "utf-8",
+              "evidence": [
+                "charset_from_header=utf-8",
+                "decoded_with_header_charset",
+                "cjk_chars=0/20000",
+                "xml_root=rss/rdf"
+              ],
+              "warning": null
+            },
+            "feed": {
+              "version": "rss20",
+              "feed_title": "Carbon Brief",
+              "entry_count": 12,
+              "date_field_coverage": {
+                "with_published": 1.0,
+                "with_any_date": 1.0,
+                "with_updated": 1.0
+              },
+              "content_field_coverage": {
+                "with_summary": 1.0,
+                "with_content": 1.0,
+                "with_body_text": 1.0,
+                "with_fulltext_gt_200": 1.0,
+                "with_link": 1.0,
+                "with_guid": 1.0,
+                "with_author": 1.0
+              },
+              "bozo": false,
+              "bozo_exception": null
+            },
+            "item_quality": {
+              "with_link": 12,
+              "with_date": 12,
+              "with_content_gt_300": 12,
+              "with_body_text": 12,
+              "forwarded_summary": 12,
+              "forwarded_content_html": 12,
+              "total_sampled": 12
+            }
+          },
+          "mime": {
+            "declared": "application/rss+xml",
+            "family": "xml",
+            "allowed": true,
+            "magic_ok": null,
+            "sniffed_format": "rss",
+            "issue": null,
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/20000",
+              "xml_root=rss/rdf"
+            ]
+          },
+          "mime_mismatch": false,
+          "recommended_strategy": "直接使用 feed 轮询；保留 ETag/Last-Modified 做增量",
+          "attempts": 3,
+          "capability_score": 100,
+          "capability_class": "direct",
+          "kind_format_mismatch": false,
+          "reproducible": "POST /api/v1/registry/sources/src_reg6lgdayyvcecgz/probe",
+          "status_after": "verified"
+        }
+      },
+      "admission": {
+        "source_id": "src_reg6lgdayyvcecgz",
+        "ok": true,
+        "code": "ADMITTED",
+        "decision_code": "ADMITTED",
+        "actor": "v063-trial",
+        "reason": "bounded personal trial",
+        "at": "2026-12-01T09:50:17.524038Z",
+        "probe_id": "prb_srohky5qwotftgxt",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": true,
+            "code": "OK",
+            "message": "存在 probe 记录",
+            "detail": {
+              "probe_id": "prb_srohky5qwotftgxt"
+            }
+          },
+          {
+            "name": "probe_configuration",
+            "ok": true,
+            "code": "OK",
+            "message": "探测必须绑定当前来源配置",
+            "detail": {}
+          },
+          {
+            "name": "probe_fresh",
+            "ok": true,
+            "code": "OK",
+            "message": "probe 0.0 小时前（≤168h）",
+            "detail": {
+              "age_hours": 0.001,
+              "max_age_hours": 168.0,
+              "tested_at": "2026-12-01T09:50:14.474022Z"
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": true,
+            "code": "OK",
+            "message": "样本可取回且可解析",
+            "detail": {
+              "sample_obtained": true,
+              "sample_parsed": true,
+              "observed_format": "rss",
+              "failure_reason": null
+            }
+          },
+          {
+            "name": "quality",
+            "ok": true,
+            "code": "OK",
+            "message": "质量 89.5/A 达标",
+            "detail": {
+              "score": 89.5,
+              "tier": "A",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://www.carbonbrief.org/feed/"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_vp7fkl6sxtnt2ivq"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=allowed",
+            "detail": {
+              "robots_status": "allowed"
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ],
+        "failed_codes": [],
+        "applied": {
+          "enabled": true,
+          "status": {
+            "from": "verified",
+            "to": "active",
+            "changed": true
+          },
+          "next_run_at": "2026-12-01T09:50:17.524038Z"
+        }
+      },
+      "elapsed_seconds": 3.062999999998283
+    },
+    {
+      "source_id": "src_ynmnhfs2ss2qfyo3",
+      "probe": {
+        "probe_run_id": 398,
+        "cached": false,
+        "result": {
+          "schema": "se_v06.probe/1",
+          "probe_id": "prb_a4uqb7tnrroh3plt",
+          "source_id": "src_ynmnhfs2ss2qfyo3",
+          "display_name": "英国 MHRA 药品安全更新与召回预警 (Atom)",
+          "endpoint": "https://www.gov.uk/drug-safety-update.atom",
+          "endpoint_kind": "atom",
+          "tested_at": "2026-12-01T09:50:17.526545Z",
+          "levels": {
+            "official_entry_reachable": true,
+            "endpoint_reachable": true,
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "lts_stable": null
+          },
+          "issues": [],
+          "configuration_fingerprint": "43a01c1ea65aae680031f639daea395499e27e0558eb02d5e3df51eb67f6fbb6",
+          "request_stats": {
+            "requests": 2,
+            "bytes": 40558,
+            "errors": 0,
+            "retries": 0,
+            "blocked": 0,
+            "attempts": 2,
+            "budget_denied": 0
+          },
+          "dns": {
+            "host": "www.gov.uk",
+            "ok": true,
+            "addresses": [
+              "146.75.44.144"
+            ],
+            "error": null,
+            "elapsed_ms": 14,
+            "registrable_domain": "www.gov.uk"
+          },
+          "robots": {
+            "url": "https://www.gov.uk/drug-safety-update.atom",
+            "robots_url": "https://www.gov.uk/robots.txt",
+            "status": "allowed",
+            "robots_status_code": 200,
+            "crawl_delay": null,
+            "note": null,
+            "sitemaps": [
+              "https://www.gov.uk/sitemap.xml"
+            ]
+          },
+          "robots_status": "allowed",
+          "adapter": "feed_default",
+          "adapter_kind": "feed",
+          "degradation_path": "feed_to_html_list",
+          "http_status": 200,
+          "final_url": "https://www.gov.uk/drug-safety-update.atom",
+          "content_type": "application/atom+xml; charset=utf-8",
+          "observed_format": "atom",
+          "encoding": "utf-8",
+          "truncated": false,
+          "sample_count": 50,
+          "text_chars": 227,
+          "date_available": true,
+          "date_source": "feed_published",
+          "detect": {
+            "format": "atom",
+            "mime": "application/atom+xml",
+            "encoding": "utf-8",
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/20000",
+              "xml_root=atom:feed"
+            ],
+            "warning": null
+          },
+          "requests_used": 2,
+          "bytes_received": 39461,
+          "elapsed_ms": 984,
+          "etag": "W/\"abfdad50903afea8f8f03b26710dc214\"",
+          "last_modified": null,
+          "parse": {
+            "detect": {
+              "format": "atom",
+              "mime": "application/atom+xml",
+              "encoding": "utf-8",
+              "evidence": [
+                "charset_from_header=utf-8",
+                "decoded_with_header_charset",
+                "cjk_chars=0/20000",
+                "xml_root=atom:feed"
+              ],
+              "warning": null
+            },
+            "feed": {
+              "version": "atom10",
+              "feed_title": "Drug Safety Update",
+              "entry_count": 50,
+              "date_field_coverage": {
+                "with_published": 0.0,
+                "with_any_date": 1.0,
+                "with_updated": 1.0
+              },
+              "content_field_coverage": {
+                "with_summary": 1.0,
+                "with_content": 0.0,
+                "with_body_text": 1.0,
+                "with_fulltext_gt_200": 0.9,
+                "with_link": 1.0,
+                "with_guid": 1.0,
+                "with_author": 0.0
+              },
+              "bozo": false,
+              "bozo_exception": null
+            },
+            "item_quality": {
+              "with_link": 30,
+              "with_date": 30,
+              "with_content_gt_300": 27,
+              "with_body_text": 30,
+              "forwarded_summary": 30,
+              "forwarded_content_html": 27,
+              "total_sampled": 30
+            }
+          },
+          "mime": {
+            "declared": "application/atom+xml",
+            "family": "xml",
+            "allowed": true,
+            "magic_ok": null,
+            "sniffed_format": "atom",
+            "issue": null,
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/20000",
+              "xml_root=atom:feed"
+            ]
+          },
+          "mime_mismatch": false,
+          "recommended_strategy": "直接使用 feed 轮询；保留 ETag/Last-Modified 做增量",
+          "attempts": 2,
+          "capability_score": 100,
+          "capability_class": "direct",
+          "kind_format_mismatch": false,
+          "reproducible": "POST /api/v1/registry/sources/src_ynmnhfs2ss2qfyo3/probe",
+          "status_after": "verified"
+        }
+      },
+      "admission": {
+        "source_id": "src_ynmnhfs2ss2qfyo3",
+        "ok": true,
+        "code": "ADMITTED",
+        "decision_code": "ADMITTED",
+        "actor": "v063-trial",
+        "reason": "bounded personal trial",
+        "at": "2026-12-01T09:50:18.848698Z",
+        "probe_id": "prb_a4uqb7tnrroh3plt",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": true,
+            "code": "OK",
+            "message": "存在 probe 记录",
+            "detail": {
+              "probe_id": "prb_a4uqb7tnrroh3plt"
+            }
+          },
+          {
+            "name": "probe_configuration",
+            "ok": true,
+            "code": "OK",
+            "message": "探测必须绑定当前来源配置",
+            "detail": {}
+          },
+          {
+            "name": "probe_fresh",
+            "ok": true,
+            "code": "OK",
+            "message": "probe 0.0 小时前（≤168h）",
+            "detail": {
+              "age_hours": 0.0,
+              "max_age_hours": 168.0,
+              "tested_at": "2026-12-01T09:50:17.526545Z"
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": true,
+            "code": "OK",
+            "message": "样本可取回且可解析",
+            "detail": {
+              "sample_obtained": true,
+              "sample_parsed": true,
+              "observed_format": "atom",
+              "failure_reason": null
+            }
+          },
+          {
+            "name": "quality",
+            "ok": true,
+            "code": "OK",
+            "message": "质量 58.0/C 达标",
+            "detail": {
+              "score": 58.0,
+              "tier": "C",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://www.gov.uk/drug-safety-update.atom"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_6cqwernpmc5y474f"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=allowed",
+            "detail": {
+              "robots_status": "allowed"
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ],
+        "failed_codes": [],
+        "applied": {
+          "enabled": true,
+          "status": {
+            "from": "verified",
+            "to": "active",
+            "changed": true
+          },
+          "next_run_at": "2026-12-01T09:50:18.848698Z"
+        }
+      },
+      "elapsed_seconds": 1.3120000000017171
+    }
+  ],
+  "budget_limit": 24,
+  "before_count": 2759,
+  "tick": {
+    "tick_at": "2026-12-01T09:50:18.852205Z",
+    "claimed": 3,
+    "ran": 3,
+    "ok": 3,
+    "failed": 0,
+    "skipped_deadline": 0,
+    "deadline_hit": false,
+    "budget_limited": false,
+    "reclaimed_stale": 0,
+    "cancelled": 0,
+    "released": 0,
+    "worker": "reg-29964-d7f6af",
+    "results": [
+      {
+        "source_id": "src_oqo4lhpvdoant6g7",
+        "ok": true,
+        "items": 10,
+        "error_type": null,
+        "http_status": 200,
+        "reason_code": null,
+        "budget_used": 4,
+        "budget_left": 0,
+        "budget_denied": 0,
+        "http_attempts": 4,
+        "cancelled": false
+      },
+      {
+        "source_id": "src_reg6lgdayyvcecgz",
+        "ok": true,
+        "items": 12,
+        "error_type": null,
+        "http_status": 200,
+        "reason_code": null,
+        "budget_used": 4,
+        "budget_left": 0,
+        "budget_denied": 0,
+        "http_attempts": 4,
+        "cancelled": false
+      },
+      {
+        "source_id": "src_ynmnhfs2ss2qfyo3",
+        "ok": true,
+        "items": 0,
+        "error_type": null,
+        "http_status": 304,
+        "reason_code": null,
+        "budget_used": 1,
+        "budget_left": 3,
+        "budget_denied": 0,
+        "http_attempts": 1,
+        "cancelled": false
+      }
+    ],
+    "claimed_ids": [
+      "src_oqo4lhpvdoant6g7",
+      "src_reg6lgdayyvcecgz",
+      "src_ynmnhfs2ss2qfyo3"
+    ],
+    "elapsed_ms": 20405
+  },
+  "new_articles": [
+    {
+      "article_id": 2760,
+      "url": "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+      "title": "Egg production kills more animals than beef, pork, and lamb combined",
+      "published_at": "2026-11-30 00:00:00",
+      "collected_at": "2026-12-01 09:50:22.999891",
+      "content_grade": "FULLTEXT",
+      "content_chars": 36060,
+      "source_metadata": {
+        "feed_title": "Our World in Data",
+        "entry_id": "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+        "link": "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+        "summary_chars": 77,
+        "content_chars": 36060,
+        "body_chars": 77,
+        "has_fulltext": false,
+        "content_grade_hint": "SUMMARY",
+        "summary_len": 77,
+        "content_len": 0,
+        "registry_source_id": "src_oqo4lhpvdoant6g7",
+        "provider": null,
+        "provider_record_id": null,
+        "adapter": "feed_default",
+        "observed_format": "atom",
+        "endpoint_kind": "atom",
+        "access_mode": "open",
+        "ingest_bridge": "v0.6.1/ingest_bridge",
+        "run_id": "regrun-e206e05b63",
+        "material_key": "REPRINT:845ef7b99775c2570557b62a",
+        "material_kind": "REPRINT",
+        "extract_note": "结构化容器 article",
+        "extract_method": "article_tag",
+        "content_grade": "FULLTEXT",
+        "content_source": "article_tag",
+        "detail_fetched": true,
+        "thin_content": false,
+        "source_host": "ourworldindata.org",
+        "domain_category": "social_pop",
+        "value_detail": {
+          "content_kind": "OTHER",
+          "value_tier": "C",
+          "impact_scope": 36.0,
+          "novelty": 40.0,
+          "evidence_value": 55.0,
+          "long_term_impact": 30.0,
+          "uniqueness": 70.0,
+          "completeness": 92.0,
+          "global_importance": 42.1,
+          "domain_importance": 55.5,
+          "confidence": 0.85,
+          "reasons": [
+            "未命中足够强的类型信号",
+            "影响范围为全局性表述",
+            "含 46 处可核数字",
+            "全球重要性 42 / 专业重要性 56 / 置信度 0.85"
+          ],
+          "method": "rule",
+          "content_domain": null,
+          "content_domains": [],
+          "domain_method": "unknown",
+          "domain_confidence": 0.0,
+          "topic_tags": [
+            "health",
+            "carbon",
+            "standard",
+            "survey",
+            "industry",
+            "art"
+          ]
+        },
+        "domain_method": "registry_category",
+        "domain_source": "registry_sources.domain_category"
+      }
+    },
+    {
+      "article_id": 2761,
+      "url": "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer",
+      "title": "We’re hiring a Communications and Editorial Officer",
+      "published_at": "2026-11-30 00:00:00",
+      "collected_at": "2026-12-01 09:50:24.891906",
+      "content_grade": "FULLTEXT",
+      "content_chars": 13372,
+      "source_metadata": {
+        "feed_title": "Our World in Data",
+        "entry_id": "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer",
+        "link": "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer",
+        "summary_chars": 114,
+        "content_chars": 13372,
+        "body_chars": 114,
+        "has_fulltext": false,
+        "content_grade_hint": "SUMMARY",
+        "summary_len": 114,
+        "content_len": 0,
+        "registry_source_id": "src_oqo4lhpvdoant6g7",
+        "provider": null,
+        "provider_record_id": null,
+        "adapter": "feed_default",
+        "observed_format": "atom",
+        "endpoint_kind": "atom",
+        "access_mode": "open",
+        "ingest_bridge": "v0.6.1/ingest_bridge",
+        "run_id": "regrun-e206e05b63",
+        "material_key": "REPRINT:9d2fbccf688322094f48c5af",
+        "material_kind": "REPRINT",
+        "extract_note": "trafilatura 网页提取",
+        "extract_method": "trafilatura",
+        "content_grade": "FULLTEXT",
+        "content_source": "trafilatura",
+        "detail_fetched": true,
+        "thin_content": false,
+        "source_host": "ourworldindata.org",
+        "domain_category": "social_pop",
+        "value_detail": {
+          "content_kind": "OTHER",
+          "value_tier": "C",
+          "impact_scope": 30.0,
+          "novelty": 40.0,
+          "evidence_value": 63.0,
+          "long_term_impact": 30.0,
+          "uniqueness": 70.0,
+          "completeness": 92.0,
+          "global_importance": 41.5,
+          "domain_importance": 57.9,
+          "confidence": 0.85,
+          "reasons": [
+            "未命中足够强的类型信号",
+            "含 23 处可核数字",
+            "全球重要性 41 / 专业重要性 58 / 置信度 0.85"
+          ],
+          "method": "rule",
+          "content_domain": null,
+          "content_domains": [],
+          "domain_method": "unknown",
+          "domain_confidence": 0.0,
+          "topic_tags": [
+            "software",
+            "equipment",
+            "migration",
+            "art"
+          ]
+        },
+        "domain_method": "registry_category",
+        "domain_source": "registry_sources.domain_category"
+      }
+    },
+    {
+      "article_id": 2762,
+      "url": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+      "title": "Q&A: What does right-wing victory in Spain mean for climate and energy?",
+      "published_at": "2026-11-30 16:53:56",
+      "collected_at": "2026-12-01 09:50:32.429747",
+      "content_grade": "FULLTEXT",
+      "content_chars": 16045,
+      "source_metadata": {
+        "feed_title": "Carbon Brief",
+        "entry_id": "https://www.carbonbrief.org/?p=85864",
+        "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+        "summary_chars": 238,
+        "content_chars": 16045,
+        "body_chars": 17219,
+        "has_fulltext": true,
+        "content_grade_hint": "FULLTEXT",
+        "summary_len": 238,
+        "content_len": 17219,
+        "registry_source_id": "src_reg6lgdayyvcecgz",
+        "provider": null,
+        "provider_record_id": null,
+        "adapter": "feed_default",
+        "observed_format": "rss",
+        "endpoint_kind": "rss",
+        "access_mode": "open",
+        "ingest_bridge": "v0.6.1/ingest_bridge",
+        "run_id": "regrun-f65f6d7db9",
+        "material_key": "REPRINT:3857d35c8bebc1c85bae2eea",
+        "material_kind": "REPRINT",
+        "extract_note": "来自 feed 全文",
+        "extract_method": "feed_fulltext",
+        "content_grade": "FULLTEXT",
+        "content_source": "feed_fulltext",
+        "detail_fetched": false,
+        "thin_content": false,
+        "source_host": "carbonbrief.org",
+        "domain_category": "energy_env",
+        "value_detail": {
+          "content_kind": "OTHER",
+          "value_tier": "C",
+          "impact_scope": 36.0,
+          "novelty": 40.0,
+          "evidence_value": 55.0,
+          "long_term_impact": 40.0,
+          "uniqueness": 70.0,
+          "completeness": 92.0,
+          "global_importance": 44.1,
+          "domain_importance": 57.5,
+          "confidence": 0.85,
+          "reasons": [
+            "未命中足够强的类型信号",
+            "影响范围为全局性表述",
+            "含 44 处可核数字",
+            "全球重要性 44 / 专业重要性 58 / 置信度 0.85"
+          ],
+          "method": "rule",
+          "content_domain": "能源、资源与生态环境",
+          "content_domains": [],
+          "domain_method": "content",
+          "domain_confidence": 0.89,
+          "topic_tags": [
+            "parliament",
+            "policy",
+            "government",
+            "law",
+            "election",
+            "grid operator"
+          ]
+        },
+        "domain_method": "registry_category",
+        "domain_source": "registry_sources.domain_category"
+      }
+    }
+  ],
+  "budget": {
+    "date": "2026-12-01",
+    "limit": 24,
+    "used": 16,
+    "remaining": 8,
+    "exhausted": false
+  }
+}

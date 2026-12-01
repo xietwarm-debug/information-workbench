@@ -1,0 +1,70 @@
+..............F...............                                           [100%]
+================================== FAILURES ===================================
+_____________ test_ui01_primary_domain_is_controlled_not_hostname _____________
+
+env = <test_v062_collection._Env object at 0x00000140D9A57C80>
+
+    def test_ui01_primary_domain_is_controlled_not_hostname(env):
+        """primary_domain ֻд�ܿ��о�����վ�������� source_host + metadata��"""
+        sid = _source(env, "ui01", domain_category="ai_compute")
+        items = [CollectedItem(url="https://www.carbonbrief.org/story/1",
+                               title="Carbon and compute policy story",
+                               summary="A short official summary about the analysis.")]
+        ingest_items(sid, items, max_detail_fetches=0, run_id="ui01")
+        with session_scope() as s:
+            art = s.query(Article).filter(
+                Article.original_url == "https://www.carbonbrief.org/story/1").one()
+>           assert art.primary_domain == "ai_compute"
+E           AssertionError: assert '��Դ����Դ����̬����' == 'ai_compute'
+E             
+E             - ai_compute
+E             + ��Դ����Դ����̬����
+
+backend\tests\test_v062_collection.py:534: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_v062_collection.py::test_col01_feed_adapter_forwards_actual_text
+backend/tests/test_v062_collection.py::test_col01_description_only_feed_is_still_body
+backend/tests/test_v062_collection.py::test_col01_feed_fulltext_costs_zero_detail_requests
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v063_article_contract.py::test_unknown_and_primary_filter_before_pagination
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/tests/test_v063_article_contract.py::test_unknown_and_primary_filter_before_pagination
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_v063_article_contract.py::test_unknown_and_primary_filter_before_pagination
+backend/tests/test_v063_article_contract.py::test_unknown_and_primary_filter_before_pagination
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_v063_article_contract.py::test_unknown_and_primary_filter_before_pagination
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v062_collection.py::test_ui01_primary_domain_is_controlled_not_hostname
+1 failed, 29 passed, 9 warnings in 6.16s

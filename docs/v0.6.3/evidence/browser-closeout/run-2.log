@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\docs\v0.6.3\scripts\browser_closeout.py", line 27, in <module>
+    page.get_by_role('button',name='下一页',exact=True).click();page.wait_for_load_state('networkidle');assert '2 /' in page.locator('body').inner_text();record('pagination',page=2)
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

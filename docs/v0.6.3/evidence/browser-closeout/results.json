@@ -1,0 +1,218 @@
+{
+  "checks": [
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "light",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "dark",
+      "viewport": [
+        1366,
+        768
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "light",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "page",
+      "path": "/",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 1627
+    },
+    {
+      "name": "page",
+      "path": "/latest",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 17240
+    },
+    {
+      "name": "page",
+      "path": "/article/2759",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 11169
+    },
+    {
+      "name": "page",
+      "path": "/sources/registry",
+      "theme": "dark",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "body_chars": 5620
+    },
+    {
+      "name": "unknown_filter",
+      "count": 132
+    },
+    {
+      "name": "pagination",
+      "page": 2
+    },
+    {
+      "name": "domain_filter",
+      "url": "http://127.0.0.1:8077/latest?domain=%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD"
+    },
+    {
+      "name": "research",
+      "article_id": 2759
+    },
+    {
+      "name": "research",
+      "article_id": 2760
+    },
+    {
+      "name": "research",
+      "article_id": 2762
+    }
+  ],
+  "research": [
+    {
+      "article_id": 2759,
+      "task": "技术变化研究",
+      "original_url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "original_excerpt": "\tWe use optional cookies to improve your experience on our websites, such as through social media connections, and to display personalized advertising based on your online activity. If you reject optional cookies, only cookies necessary to provide you the services will be used. You may change your selection by clicking “Manage Cookies” at the bottom of the page. Privacy Statement Third-Party Cookies\nAcceptRejectManage cookies\nResearch\nOur research\nPrograms & events\nNews\nAbout\nRegister: Research Forum\nAll Microsoft\n Return to Blog Home\nMicrosoft Research Blog\nForgotten, or just hidden? Stress testing how AI models unlearn\n\nPublished November 30, 2026\n\nBy Ayush Gupta  Hima Varshini Surisetty Surisetty  Sreevidya Bollineni  Varad Ingale  Tuhina Tripathi  Abhishek Lalwani  Somya Chatterjee  Sadid Hasan , Principal Data Science Manager\n\nShare this page\n\nShare on Facebook\nShare on X\nShare on LinkedIn\nShare on Reddit\nSubscribe to our RSS feed\nAt a glance\nWhen an AI model is asked to “forget” something, current tests mostly check with plain, straightforward questions. A model can pass those tests and still give up the same information when the question is asked differently.\nWe compared six",
+      "elapsed_seconds": 5.609000000000378,
+      "operations": 6,
+      "note_reloaded": true
+    },
+    {
+      "article_id": 2760,
+      "task": "蛋品产业研究",
+      "original_url": "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined",
+      "original_excerpt": "Our World\nin Data\nBrowse by topic\nData\nLatest\nResources\nAbout\nDonate\nHomeAnimal Welfare\nEgg production kills more animals than beef, pork, and lamb combined\nTechnology now offers us the opportunity to prevent billions of these deaths.\nBy Pablo Rosado\nNovember 30, 2026\nCite this article\n\nNo one is surprised that animals are killed to produce beef, pork, or lamb. After all, meat products are the flesh of what was once a living animal. Almost 90 billion land animals were slaughtered for meat in 2024. 90% of them were chickens.\n\nEggs are different. Hens lay eggs naturally as part of their reproductive cycle. So in theory, it’s possible to produce eggs without killing any animal. I think that’s what many people would assume. But in practice, that’s very far from what happens.\n\nEgg production today kills more land animals than all meat combined, excluding chicken meat.\n\nCount all the cows, pigs, sheep, and all other land animals except chickens, and you get a global total of around 9 billion. That’s billions fewer animals than those killed for eggs, which we estimate at around 14 billion.\n\nDownload\n\nAround half of those chickens are the egg-laying hens, killed once their egg production d",
+      "elapsed_seconds": 2.687999999998283,
+      "operations": 6,
+      "note_reloaded": true
+    },
+    {
+      "article_id": 2762,
+      "task": "政策变化与原始证据研究",
+      "original_url": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+      "original_excerpt": "Skip to content\nSearch\nNewsletters\nSign in\nJoin CB+\nMenu\nHome  Policy  EU policy\nQ&A: What does right-wing victory in Spain mean for climate and energy?\n30.11.26\nEU POLICY\nBy:\nJosh Gabbatiss, Molly Lempriere, Daisy Dunne, Orla Dwyer\nPeople’s Party’s Alberto Núñez Feijóo speaks to the crowd celebrating outside the People’s Party HQ in central Madrid on 29 November 2026. Credit: Michael Clarke / Alamy Stock Photo\nPRINT ARTICLE\nSHARE\nArticle Contents\nExpand menu\n\nAfter a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by a right-wing coalition.\n\nThis is likely to mean a considerable change in climate and energy policies under the centre-right People’s Party (PP), which will seek to form a governing coalition with the far-right – and explicitly climate-sceptic – Vox party.\n\nOver eight years in office, the Sánchez government has overseen a rapid expansion of renewables, cut Spain’s carbon dioxide (CO2) emissions by a fifth and backed a global transition away from fossil fuels.\n\nBoth the PP and Vox have said they will slow down or reverse climate policies, framing them as threats to Spanish businesses and people’s “wellbeing”.\n\nThe",
+      "elapsed_seconds": 2.75,
+      "operations": 6,
+      "note_reloaded": true
+    }
+  ],
+  "errors": []
+}

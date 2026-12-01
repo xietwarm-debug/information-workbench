@@ -1,0 +1,17 @@
+[
+  {
+    "state": "loading",
+    "visible": true,
+    "controlled_response": true
+  },
+  {
+    "state": "error",
+    "visible": true,
+    "controlled_response": true
+  },
+  {
+    "state": "empty",
+    "visible": true,
+    "controlled_response": true
+  }
+]

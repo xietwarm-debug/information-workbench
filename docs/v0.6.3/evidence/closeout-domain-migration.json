@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-01T09:49:46Z",
+  "step": "domain",
+  "step_version": "1",
+  "mode": "apply",
+  "actor": "deploy",
+  "db": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\closeout.db",
+  "schema_fallback": [],
+  "policy": {
+    "host_field": "articles.source_host",
+    "domain_field": "articles.primary_domain",
+    "vocabulary": [
+      "UNKNOWN",
+      "人口与社会趋势",
+      "人文、历史与文化",
+      "信息技术与人工智能",
+      "商业、产业与企业动态",
+      "国际关系与地缘政治",
+      "工程、制造与基础设施",
+      "政治、政策与法律",
+      "教育与社会发展",
+      "数学与基础科学",
+      "生命科学与医疗健康",
+      "经济、金融与资本市场",
+      "能源、资源与生态环境"
+    ],
+    "precedence": "来源受控分类 → 内容推断(conf>=0.5) → UNKNOWN"
+  },
+  "distribution_before": {
+    "信息技术与人工智能": 727,
+    "生命科学与医疗健康": 496,
+    "数学与基础科学": 303,
+    "经济、金融与资本市场": 281,
+    "政治、政策与法律": 236,
+    "工程、制造与基础设施": 153,
+    "(NULL)": 132,
+    "商业、产业与企业动态": 130,
+    "能源、资源与生态环境": 111,
+    "国际关系与地缘政治": 64,
+    "教育与社会发展": 55,
+    "人文、历史与文化": 43,
+    "人口与社会趋势": 27,
+    "ai_compute": 1
+  },
+  "articles_total": 2759,
+  "source_host_backfilled": 0,
+  "source_host_unavailable": 1,
+  "rows_changed": 1,
+  "host_form_rows": 1,
+  "basis": {
+    "source_category": 1
+  },
+  "moved": [
+    {
+      "article_id": 2759,
+      "old_primary_domain": "ai_compute",
+      "new_primary_domain": "信息技术与人工智能",
+      "source_host": "microsoft.com",
+      "domain_category": "ai_compute",
+      "source_id": "src_4rwpphaokciwriid",
+      "basis": "source_category",
+      "inferred_confidence": 0.0,
+      "old_domain_method": "content"
+    }
+  ],
+  "host_values": [
+    "ai_compute"
+  ],
+  "distribution_after": {
+    "信息技术与人工智能": 728,
+    "生命科学与医疗健康": 496,
+    "数学与基础科学": 303,
+    "经济、金融与资本市场": 281,
+    "政治、政策与法律": 236,
+    "工程、制造与基础设施": 153,
+    "(NULL)": 132,
+    "商业、产业与企业动态": 130,
+    "能源、资源与生态环境": 111,
+    "国际关系与地缘政治": 64,
+    "教育与社会发展": 55,
+    "人文、历史与文化": 43,
+    "人口与社会趋势": 27
+  },
+  "validation": {
+    "distinct_values": 13,
+    "legal": 13,
+    "null_pending": 1,
+    "illegal": []
+  },
+  "elapsed_s": 0.19,
+  "rollback": "python research/v0.6.2/scripts/domain_migration.py --rollback --apply"
+}

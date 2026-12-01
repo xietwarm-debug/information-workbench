@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\docs\v0.6.3\scripts\browser_closeout.py", line 25, in <module>
+    page.goto(BASE+'/latest');page.wait_for_load_state('networkidle');page.get_by_role('button',name='显示全部材料',exact=True).click()
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 11045, in click
+    self._sync(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="显示全部材料", exact=True)
+

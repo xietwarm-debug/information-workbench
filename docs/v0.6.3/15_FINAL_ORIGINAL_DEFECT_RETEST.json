@@ -1,0 +1,245 @@
+{
+  "audited_worktree": "40b3b9fd23ca9160f368f693abe75bd3f05a8ef1",
+  "audit_baseline_sha": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "method": "Independent original scripts copied with path isolation; v063 admission positive fixtures explicitly bind configuration fingerprint; old legacy private-client patch adapted to production shared transport. No production database writes.",
+  "counts": {
+    "VERIFIED": 21,
+    "PARTIAL": 1,
+    "NOT_TESTED": 0
+  },
+  "limitations": [
+    "Original security script unadapted failure preserved in security_retest.log; adapted full rerun security_adapted.log.",
+    "Original identity script runtime section intentionally inspects frozen baseline copy, not final migrated trial snapshot.",
+    "Original ungoverned mocked identity positive no longer passes; use actual governed two-org positive from advanced fixture and positive-contracts regression.",
+    "Real LLM safety, enabled JS safety, long-term scale capacity not tested."
+  ],
+  "defects": [
+    {
+      "id": "CLAIM-01",
+      "title": "发布摘要混用历史探测及当前状态快照",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "同一closeout副本重新生成27项，固定代码SHA与文档提交差异检查，原始日志哈希逐项核对。",
+      "evidence": [
+        "09_RELEASE_SNAPSHOT_MANIFEST.json",
+        "evidence/closeout-snapshot-verification.json"
+      ]
+    },
+    {
+      "id": "R2-01",
+      "title": "第二轮结构化采集端点仍包含发布网页及API文档页",
+      "previous_status": "PARTIAL",
+      "status": "PARTIAL",
+      "result": "Offline adapter samples and strict round2 import tested; this agent did not issue new external GitHub/OCDS/SDMX requests. Candidates remain isolated. 本机试用非强制阻断，107候选继续隔离。",
+      "evidence": [
+        "original-retest/positive-contracts.log"
+      ]
+    },
+    {
+      "id": "R2-02",
+      "title": "第二轮52条发现方式枚举与自身交接契约不一致",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Strict 52-field/enum import contract covered by test_v062_round2.py; public source records unchanged.",
+      "evidence": [
+        "original-retest/positive-contracts.log"
+      ]
+    },
+    {
+      "id": "AUD-COL-01",
+      "title": "RSS/Atom正文被适配器主动丢弃",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original independent feed content:encoded positive retains body; _prepare_body uses feed fulltext without detail request.",
+      "evidence": [
+        "original-retest/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "AUD-COL-02",
+      "title": "重复旧条目耗尽详情预算且成功正文不回填",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original controlled backfill queue rerun with per-round limited detail budget and complete material skip; 24 collection/evidence tests pass.",
+      "evidence": [
+        "original-retest/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "AUD-COL-03",
+      "title": "任意非空摘要阻止可用原文抓取",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original short summary still triggers detail body acquisition; complete RSS body remains zero-detail positive.",
+      "evidence": [
+        "original-retest/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "DEP-01",
+      "title": "标准安装不重现v0.6.1注册中心与修复数据",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Independent deployment-clean run: fresh390 disabled; schema0013 upgrade0017, identity rollback/reapply, repeat no-op and backup restore; see deployment report.",
+      "evidence": [
+        "deployment-clean/",
+        "../02_DEPLOYMENT_REPRODUCIBILITY.md"
+      ]
+    },
+    {
+      "id": "DEP-02",
+      "title": "PDF测试要求依赖不存在，安装真实能力后反而失败",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Installed pypdf/readability retained; deterministic fallback and actual dependency tests exercised. No dependency removal used.",
+      "evidence": [
+        "original-retest/positive-contracts.log"
+      ]
+    },
+    {
+      "id": "ID-01",
+      "title": "身份修复未回写融合交付数据；空库导入与运行库不一致",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Committed hash-checked identity_rekey input now makes clean and upgraded registry reconstruction reproducible; old fusion70 differences alone not failure.",
+      "evidence": [
+        "deployment-clean/",
+        "../02_DEPLOYMENT_REPRODUCIBILITY.md"
+      ]
+    },
+    {
+      "id": "ID-02",
+      "title": "生产与研究 organization_id_for 语义漂移",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original production/research pairwise parity retained. Same-name different-domain uncertainty is intentionally not equated with verified common ownership.",
+      "evidence": [
+        "original-retest/identity_signal_results.json",
+        "signals-repair-4.log"
+      ]
+    },
+    {
+      "id": "ID-03",
+      "title": "事件/弱信号独立性仍以旧pub_id计数，未读取新机构及来源角色",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Original advanced fixture: unknown identities contribute0; explicit material_links/source_metadata two institutions count2 and entropy~0.69.",
+      "evidence": [
+        "original-retest/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "SIG-01",
+      "title": "LIVE默认窗口随数据库最新发布日期回退到历史",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Historical LIVE negative retained; governed positive supplied by signal regression tests. Old bare mocked legacy positive no longer qualifies as verified identity.",
+      "evidence": [
+        "original-retest/identity_signal_results.json",
+        "signals-repair-4.log"
+      ]
+    },
+    {
+      "id": "SIG-02",
+      "title": "否定句被正则误判为强证伪",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original not-abandoned sentence yields UNVERIFIED; direct independently supported abandoned sentence retains FALSIFIES.",
+      "evidence": [
+        "original-retest/identity_signal_results.json",
+        "signals-repair-4.log"
+      ]
+    },
+    {
+      "id": "SIG-03",
+      "title": "机会卡财务预测清洗器允许明显未核实数值",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Original unverified predictions and fake Source/According-to prefixes rejected; production generation disabled by default. Real-model injection NOT_TESTED; guarded historical numeric positives tested separately.",
+      "evidence": [
+        "original-retest/identity_collection_advanced.json"
+      ]
+    },
+    {
+      "id": "SIG-04",
+      "title": "首450字符提到同一论文即合并两个独立评议材料",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original distinct reports citing same DOI retain distinct material keys; same paper indices, HTML/PDF and dataset DOI mirrors still collapse.",
+      "evidence": [
+        "original-retest/identity_signal_results.json",
+        "signals-repair-4.log"
+      ]
+    },
+    {
+      "id": "AUD-SEC-01",
+      "title": "跨源重定向保留认证头",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original production HttpClient mocked transport: same-origin auth retained, cross-origin/downgrade auth removed; no real credentials transmitted.",
+      "evidence": [
+        "original-retest/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SEC-02",
+      "title": "错误响应绕过响应体上限与总deadline",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original200/404/compressed500 payloads bounded to1024 stored bytes. This does not validate malicious PDF process resource isolation.",
+      "evidence": [
+        "original-retest/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SEC-03",
+      "title": "采集路径绕过JS全局禁用且未接子请求守卫",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Original global-disabled adapter and direct renderer attempts cause zero navigation. Enabled JS browser safety NOT_TESTED; keep disabled.",
+      "evidence": [
+        "original-retest/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-ADM-01",
+      "title": "人工状态迁移可绕过准入证据与弱信号安全门",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Original supported simultaneous enabled+index+robots-disallowed PATCH rejected; mutation not claimed/executed; legal bound positive enables. Physical enabled without receipt blocked.",
+      "evidence": [
+        "original-retest/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SCH-01",
+      "title": "请求预算漏算重试重定向及详情",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Original probe limit2 sends exactly robots+endpoint2; legacy daily0 sends0; source1/3 redirect accounting preserved. Real controlled-server retry/detail/probe cases in request-final-utc/probe-checkpoint-regression logs.",
+      "evidence": [
+        "original-retest/security_raw.json"
+      ]
+    },
+    {
+      "id": "AUD-SCH-02",
+      "title": "认领后暂停不能阻止新采集请求",
+      "previous_status": "PARTIAL",
+      "status": "VERIFIED",
+      "result": "Original native redirect pause stops at1 request; legacy admitted request-scope controlled server test stops after firstresponse. Original pre-context Fetcher call now fails closed.",
+      "evidence": [
+        "original-retest/security_raw.json"
+      ]
+    },
+    {
+      "id": "UI-01",
+      "title": "注册中心采集把站点域名写入研究领域，污染领域筛选",
+      "previous_status": "VERIFIED",
+      "status": "VERIFIED",
+      "result": "Controlled domain filtering and content-grade API contracts tested; live browser UI acceptance owned by root and not certified here.",
+      "evidence": [
+        "original-retest/positive-contracts.log"
+      ]
+    }
+  ]
+}

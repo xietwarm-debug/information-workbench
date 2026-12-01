@@ -2,3 +2,8 @@ INFO:     127.0.0.1:14869 - "GET /api/v1/articles/2759 HTTP/1.1" 200 OK
 INFO:     127.0.0.1:14870 - "POST /api/v1/notes HTTP/1.1" 200 OK
 INFO:     127.0.0.1:14871 - "GET /api/v1/notes/2759 HTTP/1.1" 200 OK
 INFO:     127.0.0.1:14872 - "GET /api/v1/articles?domain=__UNKNOWN__&material_view=all&size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12601 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12601 - "GET /assets/index-DqG6kUKs.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12602 - "GET /assets/index-DDsoy2JG.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12605 - "GET /api/v1/signals?limit=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:12601 - "GET /api/v1/health HTTP/1.1" 200 OK

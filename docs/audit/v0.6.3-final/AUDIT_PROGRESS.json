@@ -60,9 +60,9 @@
     "verdict": {
       "status": "COMPLETE",
       "command": "综合独立复验、执行路径及验收快照",
-      "result": "A FAIL；B FAIL/未批准。两项阻断及通过标准已交付。",
+      "result": "A FAIL；B FAIL/未批准。五份文件及原始证据已提交并推送独立审计分支。",
       "evidence": "00_FINAL_RELEASE_VERDICT.md",
-      "remaining": "提交并推送独立审计分支"
+      "remaining": ""
     }
   }
 }

@@ -1,0 +1,150 @@
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+{
+  "identity_pairs": [
+    {
+      "case": "same columns",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "same organization two domains",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "Chinese English names",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_xngphoxrhzinzpub",
+      "research_id": "org_xngphoxrhzinzpub"
+    },
+    {
+      "case": "GitHub tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    },
+    {
+      "case": "government departments",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_6djl5fdpr2dxuurb",
+      "research_id": "org_6djl5fdpr2dxuurb"
+    },
+    {
+      "case": "World Bank group policy pending",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_xngphoxrhzinzpub",
+      "research_id": "org_xngphoxrhzinzpub"
+    },
+    {
+      "case": "parent subsidiary separate issuer",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "joint project separate governance",
+      "expected_same": false,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "Zenodo tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    },
+    {
+      "case": "arXiv original authors",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    }
+  ],
+  "signals": {
+    "positive": 0,
+    "one_publisher": 0,
+    "reprints": 0,
+    "BACKFILL": 0,
+    "unknown": 0,
+    "search": 0,
+    "marketing": 0,
+    "stale_default_clock": 0,
+    "blank_state": 0,
+    "one_body": 0,
+    "injection": 0
+  },
+  "counter_quotes": {
+    "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.": [
+      {
+        "quote_verified": true,
+        "verified": true,
+        "quote_match_kind": "VERBATIM",
+        "match_kind": "VERBATIM",
+        "snippet": "Coding agents were not abandoned;",
+        "matched_snippet": "Coding agents were not abandoned;",
+        "raw_quote": "Coding agents were not abandoned;",
+        "char_start": 0,
+        "char_end": 33,
+        "overlap": 1.0,
+        "reason": "exact_substring",
+        "claim_impact": "UNVERIFIED",
+        "claim_reason": "NEGATION_SCOPE_�񶨾䱻���Ϊ֤α",
+        "claim_flags": [
+          "NEGATION_SCOPE"
+        ]
+      },
+      "UNVERIFIED"
+    ],
+    "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.": [
+      {
+        "quote_verified": true,
+        "verified": true,
+        "quote_match_kind": "VERBATIM",
+        "match_kind": "VERBATIM",
+        "snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "matched_snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "raw_quote": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "char_start": 0,
+        "char_end": 97,
+        "overlap": 1.0,
+        "reason": "exact_substring",
+        "claim_impact": "FALSIFIES",
+        "claim_reason": "DIRECT_STRONG_CLAIM",
+        "claim_flags": [
+          "FIRST_PARTY_EXPERIMENT"
+        ]
+      },
+      "FALSIFIES"
+    ]
+  },
+  "forecast_filter": {
+    "Success probability is 99%.": "",
+    "Ԥ������Ϊ500��Ԫ��": "",
+    "ROI 50% guaranteed": "",
+    "Annual revenue will reach $500 million.": ""
+  },
+  "runtime": {}
+}

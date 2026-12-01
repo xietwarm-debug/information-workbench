@@ -1,0 +1,6 @@
+{
+  "env_ai_enabled": false,
+  "db_ai_enabled": true,
+  "effective_ai_enabled": true,
+  "fake_key_only": true
+}

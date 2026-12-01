@@ -1,0 +1,68 @@
+{
+  "target_sha": "6eed3480d838bed70c4c6a5455a25e5e266f90b8",
+  "items": {
+    "prior_snapshot": {
+      "status": "PASS",
+      "command": "见前轮会话",
+      "result": "上轮独立复算：152哈希、数据库哈希、27指标、12领域与132未分类一致；业务差异仅文档证据脚本。",
+      "evidence": "docs/v0.6.3/09_RELEASE_SNAPSHOT_MANIFEST.json",
+      "remaining": ""
+    },
+    "prior_research_frontend": {
+      "status": "PASS",
+      "command": "见前轮会话",
+      "result": "上轮独立运行研究工具64项和前端生产构建通过。",
+      "evidence": "",
+      "remaining": ""
+    },
+    "backend": {
+      "status": "PASS",
+      "command": "python -m pytest backend/tests -q",
+      "result": "进程退出码0；详见日志末尾，完整后端测试通过。",
+      "evidence": "evidence/backend-independent.log",
+      "remaining": ""
+    },
+    "ra_01_11": {
+      "status": "FAIL",
+      "command": "python .audit-runtime/independent-scripts/{security_retest,original_identity_retest,identity_collection_advanced}.py; python -m pytest backend/tests -q",
+      "result": "原RA-01至08/11复跑和后端相关断言通过；RA-09/10原筛选和标签反例通过，但新增发现独立发布者角色被直接等同于一手材料，2762二手政策分析进入一手视图；不能判定整体通过。",
+      "evidence": "evidence/original-retest/",
+      "remaining": "修复文章级证据角色并重测；详见裁决。"
+    },
+    "deployment": {
+      "status": "PASS",
+      "command": "python .audit-runtime/deployment_independent.py",
+      "result": "退出码0；空库、0013升级、重跑、身份回滚与重新应用、备份恢复和重升级均通过；零网络尝试，结果见JSON。",
+      "evidence": "evidence/deployment-clean/",
+      "remaining": ""
+    },
+    "research": {
+      "status": "FAIL",
+      "command": "只读查询验收快照、检查采集日志及浏览器原文",
+      "result": "三个任务均有独立采集与准入、URL、日期、正文和笔记保存刷新；2762二手政策分析在API及一手视图被归为一手材料。",
+      "evidence": "evidence/primary-classification.json; evidence/secondary-in-primary-view.png; evidence/browser-closeout/results.json",
+      "remaining": "不得以发布者独立性代替材料事实来源层级。"
+    },
+    "browser": {
+      "status": "PASS",
+      "command": "python .audit-runtime/browser_independent.py （127.0.0.1:5173，隔离快照副本）",
+      "result": "Playwright Chromium 22项操作、三个真实发布文章打开、三篇笔记保存刷新一致；退出码0，无errors。",
+      "evidence": "evidence/browser-closeout/results.json",
+      "remaining": "原发布文章可打开不证明底层数据或政策附件已核实。"
+    },
+    "gates": {
+      "status": "FAIL",
+      "command": "独立快照、合成密钥运行 ai_runtime_config；关闭参数调用 scheduler.start、registry_runner.job、opportunity、js render",
+      "result": "JS/机会/调度在显式关闭条件下拒绝或不启动；AI数据库 enabled=true 覆盖 IW_AI_ENABLED=false，合成密钥使有效开关变为true。清空key可阻断；当前交接仅设置IW_AI_ENABLED=false不足。未发真实模型请求。",
+      "evidence": "evidence/ai-gate-check.json; evidence/disabled-gates.json",
+      "remaining": "修复硬门禁或重新验收经证实有效的启动隔离方案。"
+    },
+    "verdict": {
+      "status": "COMPLETE",
+      "command": "综合独立复验、执行路径及验收快照",
+      "result": "A FAIL；B FAIL/未批准。两项阻断及通过标准已交付。",
+      "evidence": "00_FINAL_RELEASE_VERDICT.md",
+      "remaining": "提交并推送独立审计分支"
+    }
+  }
+}

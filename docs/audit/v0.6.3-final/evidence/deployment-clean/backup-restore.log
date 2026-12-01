@@ -1,0 +1,19 @@
+{
+  "backup": "E:\\Work\\Knowledge-OS\\information-workbench-final-audit\\.audit-runtime\\deployment-a65f7026e4\\before-upgrade.backup.db",
+  "sha256": "bf816f0d2e79789a142a97cd20b52ecbf4d0e9669403d6100778b9d966447e22",
+  "quick_check": "ok",
+  "tables": 76,
+  "counts": {
+    "registry_sources": 390,
+    "organizations": 301,
+    "articles": 1
+  },
+  "restored": true,
+  "after_quick_check": "ok",
+  "after_counts": {
+    "registry_sources": 390,
+    "organizations": 301,
+    "articles": 1
+  }
+}
+

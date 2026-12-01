@@ -1,0 +1,36 @@
+{
+  "ai": {
+    "enabled": false,
+    "configured": false
+  },
+  "scheduler": {
+    "running": false,
+    "paused": false,
+    "last_run": null,
+    "last_result": null,
+    "owner": null,
+    "jobs": [],
+    "reason": "IW_SCHEDULER=false"
+  },
+  "registry_tick": {
+    "skipped": "REGISTRY_SCHEDULER_DISABLED"
+  },
+  "opportunity": {
+    "ok": false,
+    "error": "OPPORTUNITY_DISABLED",
+    "reason": "Opportunity generation requires independently validated evidence binding."
+  },
+  "js": {
+    "ok": false,
+    "reason_code": "JS_RENDER_DISABLED",
+    "navigations": 0,
+    "subrequests": 0,
+    "redirect_hops": 0,
+    "blocked": [],
+    "guard_installed": false,
+    "guard_verified": false,
+    "pinned_ip": null,
+    "resolver_pinned": false,
+    "error": "Playwright 渲染总开关关闭（IW_REGISTRY_JS_RENDER=false）：零导航，未渲染任何页面"
+  }
+}

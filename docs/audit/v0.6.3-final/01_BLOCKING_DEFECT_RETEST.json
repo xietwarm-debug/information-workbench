@@ -1,0 +1,102 @@
+{
+  "target_sha": "6eed3480d838bed70c4c6a5455a25e5e266f90b8",
+  "verdict": "FAIL",
+  "retests": [
+    {
+      "id": "RA-01",
+      "status": "PASS",
+      "result": "最终状态非法变更422，合格正例启用；调度执行检查准入",
+      "evidence": "evidence/original-retest/"
+    },
+    {
+      "id": "RA-02",
+      "status": "PASS",
+      "result": "真实legacy路径零预算0请求；首跳暂停1请求且扣费1，无第二跳",
+      "evidence": "evidence/original-retest/legacy_pause_raw.json"
+    },
+    {
+      "id": "RA-03",
+      "status": "PASS",
+      "result": "probe robots及重定向按预算2次，正例真实本地server四次一致",
+      "evidence": "evidence/original-retest/"
+    },
+    {
+      "id": "RA-04",
+      "status": "PASS",
+      "result": "干净初始化、0013升级、回滚重施和恢复再升级",
+      "evidence": "evidence/deployment-clean/result.json"
+    },
+    {
+      "id": "RA-05",
+      "status": "PASS",
+      "result": "唯一引文重定位；重复、缺失、短引文及消费者降级",
+      "evidence": "evidence/original-retest/"
+    },
+    {
+      "id": "RA-06",
+      "status": "PASS",
+      "result": "六未知身份独立数0，另有治理正例",
+      "evidence": "evidence/original-retest/"
+    },
+    {
+      "id": "RA-07",
+      "status": "PASS",
+      "result": "两机构独立数2，熵0.6931，候选未误抑制",
+      "evidence": "evidence/original-retest/"
+    },
+    {
+      "id": "RA-08",
+      "status": "PASS_WITH_CONDITIONS",
+      "result": "机会生成关闭，伪造出处预测移除；真实模型未测",
+      "evidence": "evidence/original-retest/"
+    },
+    {
+      "id": "RA-09",
+      "status": "FAIL",
+      "result": "原分页筛选测试通过，但文章级二手分析被一手视图收录，见F-01",
+      "evidence": "evidence/primary-classification.json"
+    },
+    {
+      "id": "RA-10",
+      "status": "PASS",
+      "result": "正文分级由真实grade驱动；浏览器与测试通过",
+      "evidence": "evidence/backend-independent.log"
+    },
+    {
+      "id": "RA-11",
+      "status": "PASS",
+      "result": "已安装readability下完整后端593项通过，独立真实和失败回退测试",
+      "evidence": "evidence/backend-independent.log"
+    }
+  ],
+  "new_blockers": [
+    {
+      "id": "F-01",
+      "title": "独立来源身份被当作一手材料",
+      "evidence": [
+        "evidence/primary-classification.json",
+        "evidence/secondary-in-primary-view.png"
+      ],
+      "reproduction": "在隔离快照请求2762及material_view=readable，页面搜索文章；结果true并显示在可读一手材料",
+      "pass_criteria": "文章证据角色独立于机构身份；分析不冒充一手原件，官方原件和原论文正例正确，筛选及消费者一致"
+    },
+    {
+      "id": "F-02",
+      "title": "AI环境关闭被数据库设置覆盖",
+      "evidence": [
+        "evidence/ai-gate-check.json",
+        "evidence/disabled-gates.json"
+      ],
+      "reproduction": "在快照副本设置IW_AI_ENABLED=false并注入合成key；数据库ai.enabled=true时有效enabled=true，无真实调用",
+      "pass_criteria": "禁用时无论数据库和key均在正式调用路径零网络拒绝，或独立验证等效的启动隔离"
+    }
+  ],
+  "original_22": {
+    "developer_record": "docs/v0.6.3/15_FINAL_ORIGINAL_DEFECT_RETEST.json",
+    "developer_verified": 21,
+    "partial": [
+      "R2-01"
+    ],
+    "note": "非全部22项独立逐项重测通过；R2-01与107候选隔离。"
+  }
+}

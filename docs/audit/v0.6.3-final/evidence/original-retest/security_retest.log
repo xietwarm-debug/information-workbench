@@ -1,0 +1,1023 @@
+{
+  "baseline": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "database": "E:\\Work\\Knowledge-OS\\information-workbench-final-audit\\.audit-runtime\\security-56hcvpbf\\experiment.db",
+  "method": "isolated SQLite, mock network transport, production services; no external attacks",
+  "headers": [
+    {
+      "case": "same",
+      "calls": [
+        {
+          "host": "origin.example",
+          "authorization": "Bearer AUDIT_FAKE",
+          "custom": "opaque-fake"
+        },
+        {
+          "host": "origin.example",
+          "authorization": "Bearer AUDIT_FAKE",
+          "custom": "opaque-fake"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "cross",
+      "calls": [
+        {
+          "host": "origin.example",
+          "authorization": "Bearer AUDIT_FAKE",
+          "custom": "opaque-fake"
+        },
+        {
+          "host": "other.example",
+          "authorization": null,
+          "custom": null
+        }
+      ],
+      "ok": true
+    },
+    {
+      "case": "downgrade",
+      "calls": [
+        {
+          "host": "origin.example",
+          "authorization": "Bearer AUDIT_FAKE",
+          "custom": "opaque-fake"
+        },
+        {
+          "host": "origin.example",
+          "authorization": null,
+          "custom": null
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "bounded": [
+    {
+      "status": 200,
+      "encoding": "",
+      "consumed": 4096,
+      "stored": 1024,
+      "truncated": true
+    },
+    {
+      "status": 404,
+      "encoding": "",
+      "consumed": 4096,
+      "stored": 1024,
+      "truncated": true
+    },
+    {
+      "status": 500,
+      "encoding": "gzip",
+      "consumed": 132,
+      "stored": 1024,
+      "truncated": true
+    }
+  ],
+  "js_disabled": {
+    "render_called": [],
+    "reason": "JS_RENDER_DISABLED",
+    "direct": {
+      "ok": false,
+      "reason_code": "JS_RENDER_DISABLED",
+      "navigations": 0,
+      "subrequests": 0,
+      "redirect_hops": 0,
+      "blocked": [],
+      "guard_installed": false,
+      "guard_verified": false,
+      "pinned_ip": null,
+      "resolver_pinned": false,
+      "error": "Playwright ��Ⱦ�ܿ��عرգ�IW_REGISTRY_JS_RENDER=false�����㵼����δ��Ⱦ�κ�ҳ��"
+    }
+  },
+  "request_budget": [
+    {
+      "limit": 1,
+      "calls": 1,
+      "per_source_used": 1,
+      "daily_used": 1,
+      "reason": "REQUEST_BUDGET",
+      "ok": false
+    },
+    {
+      "limit": 3,
+      "calls": 3,
+      "per_source_used": 3,
+      "daily_used": 3,
+      "reason": null,
+      "ok": true
+    }
+  ],
+  "admission": {
+    "candidate": {
+      "status_code": 422,
+      "body": {
+        "error": {
+          "code": "ADMISSION_DENIED",
+          "message": "STATUS_NOT_ADMITTABLE: status=candidate �������ã��� verified/active/degraded��; NO_PROBE: ��δ������ʵ probe����֤�ݲ�������; PROBE_STALE: �� probe �������ʶ�; NO_PARSED_SAMPLE: �� probe ��������",
+          "detail": {
+            "source_id": "audit_candidate",
+            "ok": false,
+            "code": "STATUS_NOT_ADMITTABLE",
+            "decision_code": "STATUS_NOT_ADMITTABLE",
+            "actor": "user",
+            "reason": "final-state PATCH",
+            "at": "2026-12-01T10:47:44.586652Z",
+            "probe_id": null,
+            "checks": [
+              {
+                "name": "source_exists",
+                "ok": true,
+                "code": "OK",
+                "message": "��Դ������ע���",
+                "detail": {}
+              },
+              {
+                "name": "not_deleted",
+                "ok": true,
+                "code": "OK",
+                "message": "δ��ɾ��",
+                "detail": {}
+              },
+              {
+                "name": "status_admittable",
+                "ok": false,
+                "code": "STATUS_NOT_ADMITTABLE",
+                "message": "status=candidate �������ã��� verified/active/degraded��",
+                "detail": {
+                  "status": "candidate",
+                  "allowed": [
+                    "verified",
+                    "active",
+                    "degraded"
+                  ]
+                }
+              },
+              {
+                "name": "probe_present",
+                "ok": false,
+                "code": "NO_PROBE",
+                "message": "��δ������ʵ probe����֤�ݲ�������",
+                "detail": {
+                  "probe_id": null
+                }
+              },
+              {
+                "name": "probe_fresh",
+                "ok": false,
+                "code": "PROBE_STALE",
+                "message": "�� probe �������ʶ�",
+                "detail": {
+                  "age_hours": null,
+                  "max_age_hours": 168.0
+                }
+              },
+              {
+                "name": "sample_parsed",
+                "ok": false,
+                "code": "NO_PARSED_SAMPLE",
+                "message": "�� probe ��������",
+                "detail": {
+                  "sample_obtained": false,
+                  "sample_parsed": false
+                }
+              },
+              {
+                "name": "quality",
+                "ok": true,
+                "code": "OK",
+                "message": "���� 80.0/A ���",
+                "detail": {
+                  "score": 80.0,
+                  "tier": "A",
+                  "min_score": 50.0
+                }
+              },
+              {
+                "name": "role_primary",
+                "ok": true,
+                "code": "OK",
+                "message": "publisher_role=primary",
+                "detail": {
+                  "publisher_role": "primary"
+                }
+              },
+              {
+                "name": "not_index_pseudo_primary",
+                "ok": true,
+                "code": "OK",
+                "message": "��ڲ�����֪������",
+                "detail": {
+                  "matched_index_domain": null,
+                  "endpoint": "https://example.com/candidate"
+                }
+              },
+              {
+                "name": "organization",
+                "ok": true,
+                "code": "OK",
+                "message": "�ѹ�������",
+                "detail": {
+                  "organization_id": "org_audit"
+                }
+              },
+              {
+                "name": "robots_allowed",
+                "ok": true,
+                "code": "OK",
+                "message": "robots=unknown������������������ probe ��¼��",
+                "detail": {
+                  "robots_status": null
+                }
+              },
+              {
+                "name": "access_mode",
+                "ok": true,
+                "code": "OK",
+                "message": "access_mode=open ���Զ��ɼ�",
+                "detail": {
+                  "access_mode": "open",
+                  "allowed": [
+                    "open",
+                    "free_key",
+                    "public",
+                    "rss",
+                    "api_public"
+                  ],
+                  "auth_ref": false
+                }
+              },
+              {
+                "name": "signal_safety",
+                "ok": true,
+                "code": "OK",
+                "message": "���źŶ����Է���=low",
+                "detail": {
+                  "risk_level": "low",
+                  "blocking": false,
+                  "projected_independent_gain": 1,
+                  "index_as_publisher": [],
+                  "reasons": []
+                }
+              }
+            ],
+            "failed_codes": [
+              "STATUS_NOT_ADMITTABLE",
+              "NO_PROBE",
+              "PROBE_STALE",
+              "NO_PARSED_SAMPLE"
+            ],
+            "applied": null
+          }
+        }
+      }
+    },
+    "positive": {
+      "source": {
+        "source_id": "audit_good",
+        "display_name": "good",
+        "organization_id": "org_audit",
+        "organization_name": "Audit organization",
+        "publisher_id": "pub_audit",
+        "publisher_name": null,
+        "publisher_role": "primary",
+        "source_group_id": null,
+        "group_reason": null,
+        "independence_key": "org_audit",
+        "country": null,
+        "languages": [],
+        "domain_category": null,
+        "endpoint": "https://example.com/good",
+        "endpoint_kind": "rss",
+        "observed_format": null,
+        "access_mode": "open",
+        "status": "verified",
+        "quality": {
+          "score": 80.0,
+          "tier": "A",
+          "access": 0.0,
+          "metadata": 0.0,
+          "freshness": 0.0,
+          "authority": 0.0,
+          "stability": 0.0,
+          "legal": 0.0
+        },
+        "probe": {
+          "tested_at": "2026-12-01T10:47:44.581651Z",
+          "http_status": null,
+          "dns_ok": false,
+          "sample_obtained": true,
+          "sample_parsed": true,
+          "sample_count": null,
+          "text_chars": 600,
+          "date_available": false,
+          "elapsed_ms": null,
+          "bytes": null,
+          "failure_stage": null,
+          "failure_reason": null,
+          "lts_stable": null,
+          "capability_score": null,
+          "capability_class": null,
+          "observed_format": "rss"
+        },
+        "health": {
+          "state": "healthy",
+          "consecutive_failures": 0,
+          "breaker_state": "closed",
+          "next_run_at": "2026-12-01T10:47:44.594088Z",
+          "backoff_until": null,
+          "drift_score": 0.0,
+          "drift_flags": [],
+          "last_error": null
+        },
+        "needs_manual_review": false,
+        "updated_at": "2026-12-01T10:47:44.595090+00:00",
+        "alt_endpoints": [],
+        "auth_notes": "",
+        "rate_policy": {},
+        "legal": {},
+        "adapter": {
+          "name": "feed_default",
+          "config": {},
+          "degradation_path": null
+        },
+        "evidence": [
+          {
+            "kind": "admission",
+            "code": "ADMITTED",
+            "ok": true,
+            "configuration_fingerprint": "850d22c610a2318ebd69ca9afbe03f9148e305de028268fb0485cac3d47769b3",
+            "rule_version": "v0.6.3/1",
+            "at": "2026-12-01T10:47:44.594088Z",
+            "actor": "user",
+            "reason": "final-state PATCH",
+            "probe_id": "probe_good",
+            "checks": [
+              {
+                "name": "source_exists",
+                "ok": true,
+                "code": "OK",
+                "message": "��Դ������ע���",
+                "detail": {}
+              },
+              {
+                "name": "not_deleted",
+                "ok": true,
+                "code": "OK",
+                "message": "δ��ɾ��",
+                "detail": {}
+              },
+              {
+                "name": "status_admittable",
+                "ok": true,
+                "code": "OK",
+                "message": "status=verified ������",
+                "detail": {
+                  "status": "verified",
+                  "allowed": [
+                    "verified",
+                    "active",
+                    "degraded"
+                  ]
+                }
+              },
+              {
+                "name": "probe_present",
+                "ok": true,
+                "code": "OK",
+                "message": "���� probe ��¼",
+                "detail": {
+                  "probe_id": "probe_good"
+                }
+              },
+              {
+                "name": "probe_configuration",
+                "ok": true,
+                "code": "OK",
+                "message": "̽�����󶨵�ǰ��Դ����",
+                "detail": {}
+              },
+              {
+                "name": "probe_fresh",
+                "ok": true,
+                "code": "OK",
+                "message": "probe 0.0 Сʱǰ����168h��",
+                "detail": {
+                  "age_hours": 0.0,
+                  "max_age_hours": 168.0,
+                  "tested_at": "2026-12-01T10:47:44.581651Z"
+                }
+              },
+              {
+                "name": "sample_parsed",
+                "ok": true,
+                "code": "OK",
+                "message": "������ȡ���ҿɽ���",
+                "detail": {
+                  "sample_obtained": true,
+                  "sample_parsed": true,
+                  "observed_format": "rss",
+                  "failure_reason": null
+                }
+              },
+              {
+                "name": "quality",
+                "ok": true,
+                "code": "OK",
+                "message": "���� 80.0/A ���",
+                "detail": {
+                  "score": 80.0,
+                  "tier": "A",
+                  "min_score": 50.0
+                }
+              },
+              {
+                "name": "role_primary",
+                "ok": true,
+                "code": "OK",
+                "message": "publisher_role=primary",
+                "detail": {
+                  "publisher_role": "primary"
+                }
+              },
+              {
+                "name": "not_index_pseudo_primary",
+                "ok": true,
+                "code": "OK",
+                "message": "��ڲ�����֪������",
+                "detail": {
+                  "matched_index_domain": null,
+                  "endpoint": "https://example.com/good"
+                }
+              },
+              {
+                "name": "organization",
+                "ok": true,
+                "code": "OK",
+                "message": "�ѹ�������",
+                "detail": {
+                  "organization_id": "org_audit"
+                }
+              },
+              {
+                "name": "robots_allowed",
+                "ok": true,
+                "code": "OK",
+                "message": "robots=unknown������������������ probe ��¼��",
+                "detail": {
+                  "robots_status": null
+                }
+              },
+              {
+                "name": "access_mode",
+                "ok": true,
+                "code": "OK",
+                "message": "access_mode=open ���Զ��ɼ�",
+                "detail": {
+                  "access_mode": "open",
+                  "allowed": [
+                    "open",
+                    "free_key",
+                    "public",
+                    "rss",
+                    "api_public"
+                  ],
+                  "auth_ref": false
+                }
+              },
+              {
+                "name": "signal_safety",
+                "ok": true,
+                "code": "OK",
+                "message": "���źŶ����Է���=low",
+                "detail": {
+                  "risk_level": "low",
+                  "blocking": false,
+                  "projected_independent_gain": 1,
+                  "index_as_publisher": [],
+                  "reasons": []
+                }
+              }
+            ]
+          }
+        ],
+        "notes": null,
+        "legacy_ep_id": null,
+        "legacy_pub_id": null,
+        "auth_ref": null,
+        "enabled": true,
+        "priority_class": 100,
+        "poll_interval_minutes": 360,
+        "next_run_at": "2026-12-01T10:47:44.594088Z",
+        "created_at": "2026-12-01T10:47:44.581651Z",
+        "status_changed_at": null,
+        "soft_deleted": false
+      },
+      "changed": [
+        "enabled"
+      ]
+    },
+    "same_request_mutation": {
+      "status_code": 422,
+      "body": {
+        "error": {
+          "code": "ADMISSION_DENIED",
+          "message": "PROBE_CONFIG_MISMATCH: ̽�����󶨵�ǰ��Դ����; NON_PRIMARY_ROLE: publisher_role=index����һ����Դ���ü�������źţ�Ҳ�����Զ�����; ROBOTS_DISALLOWED: robots.txt ��ֹ�ɼ�����ͣ��",
+          "detail": {
+            "source_id": "audit_mutate",
+            "ok": false,
+            "code": "PROBE_CONFIG_MISMATCH",
+            "decision_code": "PROBE_CONFIG_MISMATCH",
+            "actor": "user",
+            "reason": "final-state PATCH",
+            "at": "2026-12-01T10:47:44.600602Z",
+            "probe_id": "probe_mutate",
+            "checks": [
+              {
+                "name": "source_exists",
+                "ok": true,
+                "code": "OK",
+                "message": "��Դ������ע���",
+                "detail": {}
+              },
+              {
+                "name": "not_deleted",
+                "ok": true,
+                "code": "OK",
+                "message": "δ��ɾ��",
+                "detail": {}
+              },
+              {
+                "name": "status_admittable",
+                "ok": true,
+                "code": "OK",
+                "message": "status=verified ������",
+                "detail": {
+                  "status": "verified",
+                  "allowed": [
+                    "verified",
+                    "active",
+                    "degraded"
+                  ]
+                }
+              },
+              {
+                "name": "probe_present",
+                "ok": true,
+                "code": "OK",
+                "message": "���� probe ��¼",
+                "detail": {
+                  "probe_id": "probe_mutate"
+                }
+              },
+              {
+                "name": "probe_configuration",
+                "ok": false,
+                "code": "PROBE_CONFIG_MISMATCH",
+                "message": "̽�����󶨵�ǰ��Դ����",
+                "detail": {}
+              },
+              {
+                "name": "probe_fresh",
+                "ok": true,
+                "code": "OK",
+                "message": "probe 0.0 Сʱǰ����168h��",
+                "detail": {
+                  "age_hours": 0.0,
+                  "max_age_hours": 168.0,
+                  "tested_at": "2026-12-01T10:47:44.583652Z"
+                }
+              },
+              {
+                "name": "sample_parsed",
+                "ok": true,
+                "code": "OK",
+                "message": "������ȡ���ҿɽ���",
+                "detail": {
+                  "sample_obtained": true,
+                  "sample_parsed": true,
+                  "observed_format": "rss",
+                  "failure_reason": null
+                }
+              },
+              {
+                "name": "quality",
+                "ok": true,
+                "code": "OK",
+                "message": "���� 80.0/A ���",
+                "detail": {
+                  "score": 80.0,
+                  "tier": "A",
+                  "min_score": 50.0
+                }
+              },
+              {
+                "name": "role_primary",
+                "ok": false,
+                "code": "NON_PRIMARY_ROLE",
+                "message": "publisher_role=index����һ����Դ���ü�������źţ�Ҳ�����Զ�����",
+                "detail": {
+                  "publisher_role": "index"
+                }
+              },
+              {
+                "name": "not_index_pseudo_primary",
+                "ok": true,
+                "code": "OK",
+                "message": "��ڲ�����֪������",
+                "detail": {
+                  "matched_index_domain": null,
+                  "endpoint": "https://example.com/mutate"
+                }
+              },
+              {
+                "name": "organization",
+                "ok": true,
+                "code": "OK",
+                "message": "�ѹ�������",
+                "detail": {
+                  "organization_id": "org_audit"
+                }
+              },
+              {
+                "name": "robots_allowed",
+                "ok": false,
+                "code": "ROBOTS_DISALLOWED",
+                "message": "robots.txt ��ֹ�ɼ�����ͣ��",
+                "detail": {
+                  "robots_status": "disallowed"
+                }
+              },
+              {
+                "name": "access_mode",
+                "ok": true,
+                "code": "OK",
+                "message": "access_mode=open ���Զ��ɼ�",
+                "detail": {
+                  "access_mode": "open",
+                  "allowed": [
+                    "open",
+                    "free_key",
+                    "public",
+                    "rss",
+                    "api_public"
+                  ],
+                  "auth_ref": false
+                }
+              },
+              {
+                "name": "signal_safety",
+                "ok": true,
+                "code": "OK",
+                "message": "���źŶ����Է���=low",
+                "detail": {
+                  "risk_level": "low",
+                  "blocking": false,
+                  "projected_independent_gain": 0,
+                  "index_as_publisher": [],
+                  "reasons": []
+                }
+              }
+            ],
+            "failed_codes": [
+              "PROBE_CONFIG_MISMATCH",
+              "NON_PRIMARY_ROLE",
+              "ROBOTS_DISALLOWED"
+            ],
+            "applied": null
+          }
+        }
+      }
+    },
+    "mutation_postcheck": {
+      "source_id": "audit_mutate",
+      "ok": true,
+      "code": "ADMITTED",
+      "decision_code": "ADMITTED",
+      "actor": "audit",
+      "reason": "verify",
+      "at": "2026-12-01T10:47:44.601602Z",
+      "probe_id": "probe_mutate",
+      "checks": [
+        {
+          "name": "source_exists",
+          "ok": true,
+          "code": "OK",
+          "message": "��Դ������ע���",
+          "detail": {}
+        },
+        {
+          "name": "not_deleted",
+          "ok": true,
+          "code": "OK",
+          "message": "δ��ɾ��",
+          "detail": {}
+        },
+        {
+          "name": "status_admittable",
+          "ok": true,
+          "code": "OK",
+          "message": "status=verified ������",
+          "detail": {
+            "status": "verified",
+            "allowed": [
+              "verified",
+              "active",
+              "degraded"
+            ]
+          }
+        },
+        {
+          "name": "probe_present",
+          "ok": true,
+          "code": "OK",
+          "message": "���� probe ��¼",
+          "detail": {
+            "probe_id": "probe_mutate"
+          }
+        },
+        {
+          "name": "probe_configuration",
+          "ok": true,
+          "code": "OK",
+          "message": "̽�����󶨵�ǰ��Դ����",
+          "detail": {}
+        },
+        {
+          "name": "probe_fresh",
+          "ok": true,
+          "code": "OK",
+          "message": "probe 0.0 Сʱǰ����168h��",
+          "detail": {
+            "age_hours": 0.0,
+            "max_age_hours": 168.0,
+            "tested_at": "2026-12-01T10:47:44.583652Z"
+          }
+        },
+        {
+          "name": "sample_parsed",
+          "ok": true,
+          "code": "OK",
+          "message": "������ȡ���ҿɽ���",
+          "detail": {
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "observed_format": "rss",
+            "failure_reason": null
+          }
+        },
+        {
+          "name": "quality",
+          "ok": true,
+          "code": "OK",
+          "message": "���� 80.0/A ���",
+          "detail": {
+            "score": 80.0,
+            "tier": "A",
+            "min_score": 50.0
+          }
+        },
+        {
+          "name": "role_primary",
+          "ok": true,
+          "code": "OK",
+          "message": "publisher_role=primary",
+          "detail": {
+            "publisher_role": "primary"
+          }
+        },
+        {
+          "name": "not_index_pseudo_primary",
+          "ok": true,
+          "code": "OK",
+          "message": "��ڲ�����֪������",
+          "detail": {
+            "matched_index_domain": null,
+            "endpoint": "https://example.com/mutate"
+          }
+        },
+        {
+          "name": "organization",
+          "ok": true,
+          "code": "OK",
+          "message": "�ѹ�������",
+          "detail": {
+            "organization_id": "org_audit"
+          }
+        },
+        {
+          "name": "robots_allowed",
+          "ok": true,
+          "code": "OK",
+          "message": "robots=unknown������������������ probe ��¼��",
+          "detail": {
+            "robots_status": null
+          }
+        },
+        {
+          "name": "access_mode",
+          "ok": true,
+          "code": "OK",
+          "message": "access_mode=open ���Զ��ɼ�",
+          "detail": {
+            "access_mode": "open",
+            "allowed": [
+              "open",
+              "free_key",
+              "public",
+              "rss",
+              "api_public"
+            ],
+            "auth_ref": false
+          }
+        },
+        {
+          "name": "signal_safety",
+          "ok": true,
+          "code": "OK",
+          "message": "���źŶ����Է���=low",
+          "detail": {
+            "risk_level": "low",
+            "blocking": false,
+            "projected_independent_gain": 1,
+            "index_as_publisher": [],
+            "reasons": []
+          }
+        }
+      ],
+      "failed_codes": [],
+      "applied": null
+    },
+    "mutation_stored_enabled": false
+  },
+  "physical_execution": {
+    "ok": false,
+    "items": 0,
+    "error_type": "CANCELLED",
+    "reason_code": "PAUSED_AFTER_CLAIM",
+    "note": "��Դ��ִ��ǰ/����ǰ����ͣ��before_execute��ADMISSION_INVALID������ֹͣ�Ҳ��ٷ�������",
+    "cancelled": true,
+    "skipped": true,
+    "claim_state": "released",
+    "released": true,
+    "pause_phase": "before_execute",
+    "pause": {
+      "source_id": "audit_physical",
+      "allowed": false,
+      "enabled": null,
+      "status": null,
+      "soft_deleted": null,
+      "reason_code": "ADMISSION_INVALID",
+      "version": 0,
+      "cached": false
+    },
+    "http_attempts": 0,
+    "budget_used": 0,
+    "budget_left": 0,
+    "budget_denied": 0,
+    "path": "gate"
+  },
+  "paused_execution": {
+    "ok": false,
+    "items": 0,
+    "error_type": "CANCELLED",
+    "reason_code": "PAUSED_AFTER_CLAIM",
+    "note": "��Դ��ִ��ǰ/����ǰ����ͣ��before_execute��ADMISSION_INVALID������ֹͣ�Ҳ��ٷ�������",
+    "cancelled": true,
+    "skipped": true,
+    "claim_state": "released",
+    "released": true,
+    "pause_phase": "before_execute",
+    "pause": {
+      "source_id": "audit_physical",
+      "allowed": false,
+      "enabled": null,
+      "status": null,
+      "soft_deleted": null,
+      "reason_code": "ADMISSION_INVALID",
+      "version": 0,
+      "cached": false
+    },
+    "http_attempts": 0,
+    "budget_used": 0,
+    "budget_left": 0,
+    "budget_denied": 0,
+    "path": "gate"
+  },
+  "probe_budget": {
+    "calls": [
+      "/robots.txt",
+      "/probe"
+    ],
+    "daily_used": 2,
+    "declared_budget": 2,
+    "recorded_used": 2,
+    "failure": {
+      "stage": "parse",
+      "reason": "PAUSED",
+      "detail": "per_source ����Ԥ���Ѻľ������� 2����δ����������https://example.com/next��"
+    }
+  }
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+}
+{
+  "legacy_forwarding": {
+    "calls": [],
+    "daily_limit": 0,
+    "daily_used": 0,
+    "per_source_limit": 1,
+    "paused_after_first_request": true,
+    "outcome": {
+      "ok": false,
+      "items": 0,
+      "error_type": "REQUEST_BUDGET",
+      "http_status": null,
+      "skipped": false,
+      "note": "daily ����Ԥ���Ѻľ������� 0����δ����������https://example.com/legacy��",
+      "path": "collector_runner"
+    }
+  },
+  "native_midflight_pause": {
+    "calls": [
+      "https://93.184.216.34/good"
+    ],
+    "outcome": {
+      "ok": false,
+      "items": 0,
+      "new_articles": 0,
+      "duplicates": 0,
+      "filtered": 0,
+      "linked": 0,
+      "ingest_error": null,
+      "run_id": null,
+      "error_type": "UNKNOWN",
+      "http_status": null,
+      "reason_code": "PAUSED_AFTER_CLAIM",
+      "note": null,
+      "text_chars": 0,
+      "date_coverage": null,
+      "observed_format": null,
+      "elapsed_ms": 2047,
+      "bytes_received": 0,
+      "path": "adapter",
+      "adapter": "feed_default",
+      "budget_max": 2,
+      "budget_used": 1,
+      "budget_left": 1,
+      "budget_denied": 0,
+      "http_attempts": 1,
+      "adapter_attempts": 1,
+      "detail_attempts": 0,
+      "detail_denied": 0,
+      "budget_consistent": true,
+      "http_stats": {
+        "attempts": 1,
+        "requests": 1,
+        "budget_denied": 0,
+        "cancelled": 0,
+        "errors": 0,
+        "retries": 0
+      },
+      "cancelled": true,
+      "claim_state": "released",
+      "skipped": true
+    }
+  }
+}
+{
+  "claimed": [
+    "audit_legacy"
+  ],
+  "executed": [],
+  "outcome": {
+    "ok": false,
+    "items": 0,
+    "error_type": "CANCELLED",
+    "reason_code": "PAUSED_AFTER_CLAIM",
+    "note": "\u6765\u6e90\u5728\u6267\u884c\u524d/\u8bf7\u6c42\u524d\u88ab\u6682\u505c\uff08before_execute\uff1aADMISSION_INVALID\uff09\uff0c\u5df2\u505c\u6b62\u4e14\u4e0d\u518d\u53d1\u65b0\u8bf7\u6c42",
+    "cancelled": true,
+    "skipped": true,
+    "claim_state": "released",
+    "released": true,
+    "pause_phase": "before_execute",
+    "pause": {
+      "source_id": "audit_mutate",
+      "allowed": false,
+      "enabled": null,
+      "status": null,
+      "soft_deleted": null,
+      "reason_code": "ADMISSION_INVALID",
+      "version": 0,
+      "cached": false
+    },
+    "http_attempts": 0,
+    "budget_used": 0,
+    "budget_left": 0,
+    "budget_denied": 0,
+    "path": "gate"
+  },
+  "note": "Only the ordinary patch_source API enabled/mutated this source; no raw enabled write for audit_mutate."
+}

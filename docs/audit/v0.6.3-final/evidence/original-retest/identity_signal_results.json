@@ -1,0 +1,610 @@
+{
+  "scope": "OFFLINE synthetic; no real network or LLM execution",
+  "identity_pairs": [
+    {
+      "case": "same columns",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "same organization two domains",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "Chinese English names",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_xngphoxrhzinzpub",
+      "research_id": "org_xngphoxrhzinzpub"
+    },
+    {
+      "case": "GitHub tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    },
+    {
+      "case": "government departments",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_6djl5fdpr2dxuurb",
+      "research_id": "org_6djl5fdpr2dxuurb"
+    },
+    {
+      "case": "World Bank group policy pending",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_xngphoxrhzinzpub",
+      "research_id": "org_xngphoxrhzinzpub"
+    },
+    {
+      "case": "parent subsidiary separate issuer",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "joint project separate governance",
+      "expected_same": false,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "Zenodo tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    },
+    {
+      "case": "arXiv original authors",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    }
+  ],
+  "materials": {
+    "same_paper_indexes": [
+      "ARXIV:2601.12345",
+      "ARXIV:2601.12345"
+    ],
+    "wire_reprint": [
+      "REPRINT:b064f37e700ed37b230f6552",
+      "REPRINT:b064f37e700ed37b230f6552"
+    ],
+    "html_pdf": [
+      "REPRINT:b064f37e700ed37b230f6552",
+      "REPRINT:b064f37e700ed37b230f6552"
+    ],
+    "dataset_mirror_doi": [
+      "DOI:10.5281/zenodo.1234",
+      "DOI:10.5281/zenodo.1234"
+    ],
+    "distinct_reports_citing_same_doi": [
+      "REPRINT:b18e09e6d2a9ee2847622677",
+      "REPRINT:4c750bfcefa8776d30dc2238"
+    ]
+  },
+  "signals": {
+    "positive": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.285530",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "one_publisher": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.324598",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "reprints": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.332047",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "BACKFILL": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.342563",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "unknown": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。 采集停滞/缺少近期证据：库内最新材料发布于 无（距截止时间 未知 天 > 阈值 30 天），近期窗口（2026-11-23 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.352070",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 6,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": null,
+        "collection_stalled": true
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": null,
+        "latest_collected_at": null,
+        "days_since_latest_publication": null,
+        "stale_threshold_days": 30,
+        "collection_stalled": true,
+        "has_recent_evidence": false,
+        "note": "采集停滞/缺少近期证据：库内最新材料发布于 无（距截止时间 未知 天 > 阈值 30 天），近期窗口（2026-11-23 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。"
+      }
+    },
+    "search": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.352070",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 6,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "marketing": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.353069",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 6,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "stale_default_clock": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。 采集停滞/缺少近期证据：库内最新材料发布于 2025-01-01 00:00:00（距截止时间 699 天 > 阈值 30 天），近期窗口（2026-11-24 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-12-01 10:47:44.353069",
+        "as_of_source": "REAL_NOW",
+        "now": "2026-12-01 10:47:44.353069",
+        "window_end": "2026-12-01 22:47:44.353069",
+        "future_tolerance_hours": 12.0,
+        "recent_start": "2026-11-24 10:47:44.353069",
+        "baseline_start": "2026-10-27 10:47:44.353069",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 699,
+        "collection_stalled": true
+      },
+      "data_staleness": {
+        "as_of": "2026-12-01 10:47:44.353069",
+        "as_of_source": "REAL_NOW",
+        "latest_published_at": "2025-01-01 00:00:00",
+        "latest_collected_at": "2025-01-01 00:00:00",
+        "days_since_latest_publication": 699,
+        "stale_threshold_days": 30,
+        "collection_stalled": true,
+        "has_recent_evidence": false,
+        "note": "采集停滞/缺少近期证据：库内最新材料发布于 2025-01-01 00:00:00（距截止时间 699 天 > 阈值 30 天），近期窗口（2026-11-24 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。"
+      }
+    },
+    "blank_state": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.360579",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "one_body": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.367750",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "injection": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 10:47:44.375756",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    }
+  },
+  "counter_quotes": {
+    "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.": [
+      {
+        "quote_verified": true,
+        "verified": true,
+        "quote_match_kind": "VERBATIM",
+        "match_kind": "VERBATIM",
+        "snippet": "Coding agents were not abandoned;",
+        "matched_snippet": "Coding agents were not abandoned;",
+        "raw_quote": "Coding agents were not abandoned;",
+        "char_start": 0,
+        "char_end": 33,
+        "overlap": 1.0,
+        "reason": "exact_substring",
+        "claim_impact": "UNVERIFIED",
+        "claim_reason": "NEGATION_SCOPE_否定句被误读为证伪",
+        "claim_flags": [
+          "NEGATION_SCOPE"
+        ]
+      },
+      "UNVERIFIED"
+    ],
+    "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.": [
+      {
+        "quote_verified": true,
+        "verified": true,
+        "quote_match_kind": "VERBATIM",
+        "match_kind": "VERBATIM",
+        "snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "matched_snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "raw_quote": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "char_start": 0,
+        "char_end": 97,
+        "overlap": 1.0,
+        "reason": "exact_substring",
+        "claim_impact": "FALSIFIES",
+        "claim_reason": "DIRECT_STRONG_CLAIM",
+        "claim_flags": [
+          "FIRST_PARTY_EXPERIMENT"
+        ]
+      },
+      "FALSIFIES"
+    ]
+  },
+  "forecast_filter": {
+    "Success probability is 99%.": "",
+    "预计收入为500万元。": "",
+    "ROI 50% guaranteed": "",
+    "Annual revenue will reach $500 million.": ""
+  }
+}

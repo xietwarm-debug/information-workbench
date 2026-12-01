@@ -1,0 +1,14 @@
+[report] E:\Work\Knowledge-OS\information-workbench-final-audit\.audit-runtime\deployment-a65f7026e4\source\research\v0.6.2\records\deploy_repro\import_registry_init_apply.json
+
+== import_registry init（APPLY）==
+输入      : E:\Work\Knowledge-OS\information-workbench-final-audit\.audit-runtime\deployment-a65f7026e4\source\research\v0.6.1\fusion\out\merged_registry.json  sha256=33c2206b290028f5
+记录      : 390（可用 390，校验 error 0）
+动作      : create=390 update=0 skip=0
+  registry_sources            0 →    390
+  organizations               0 →    261
+  source_groups               0 →    343
+  source_group_members        0 →    390
+  registry_channels           0 →    390
+启用数    : 0（导入不启用：enabled 默认 false）
+审计批次  : imp_hj67m3533z3z4fpd
+

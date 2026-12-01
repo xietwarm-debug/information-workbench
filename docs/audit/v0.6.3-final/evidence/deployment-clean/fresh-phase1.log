@@ -1,0 +1,12 @@
+{
+ "publisher": 1170,
+ "channel": 2830,
+ "endpoint": 2983,
+ "adapter": 2623,
+ "evidence": 3919,
+ "subscriptions_seeded": 55
+}
+cross-check: {'publisher': (1170, 1170, 1170), 'channel': (2830, 2830, 2830), 'endpoint': (2983, 2983, 2983), 'adapter': (2623, 2623, 2623)}
+problems: 无
+report: E:\Work\Knowledge-OS\information-workbench-final-audit\.audit-runtime\deployment-a65f7026e4\import_report.json
+

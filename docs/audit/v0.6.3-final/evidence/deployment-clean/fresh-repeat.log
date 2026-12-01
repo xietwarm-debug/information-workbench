@@ -1,0 +1,15 @@
+[apply] schema rows_changed=0
+[apply] identity_rekey rows_changed=0
+[apply] domain rows_changed=0
+[apply] fulltext rows_changed=0
+[report] E:\Work\Knowledge-OS\information-workbench-final-audit\.audit-runtime\deployment-a65f7026e4\source\research\v0.6.2\records\deploy_repro\migrate_v062_apply_20261201T104824Z.json
+
+== migrate_v062 APPLY ==
+库        : E:\Work\Knowledge-OS\information-workbench-final-audit\.audit-runtime\deployment-a65f7026e4\fresh.db
+  schema           rows_changed=0
+  identity_rekey   rows_changed=0
+  domain           rows_changed=0
+  fulltext         rows_changed=0
+总改动行  : 0   （第二次执行必须是 0）
+明细      : E:\Work\Knowledge-OS\information-workbench-final-audit\.audit-runtime\deployment-a65f7026e4\source\research\v0.6.2\records\deploy_repro\migrate_v062_apply_20261201T104824Z.json
+

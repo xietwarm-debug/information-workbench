@@ -353,10 +353,11 @@ def test_pdf_adapter_real_fixture_and_unsupported_runtime(local, monkeypatch):
 
 
 # ============================================================ 6. js_render 适配器
-def test_js_render_without_playwright_is_honest(local):
+def test_js_render_without_playwright_is_honest(local, monkeypatch):
     from app.registry.adapters import js_render as jsmod
 
-    assert jsmod.playwright_available() is False, "本 venv 未安装 Playwright"
+    monkeypatch.setattr(jsmod, "playwright_available", lambda: False)
+    assert jsmod.playwright_available() is False
     adapter = adapters.adapter_for_kind("js_render")
     res = adapter.probe(_ctx(local.url("/html/list.html"), config={"enabled": True},
                              kind="js_render"))

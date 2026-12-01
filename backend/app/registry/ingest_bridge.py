@@ -631,36 +631,14 @@ def _prepare_body(item: CollectedItem, detail_fetcher=None,
 
 
 # ============================================================ 3b. 受控研究领域（UI-01）
-#: `registry_sources.domain_category` 的合法取值（导入侧的受控词表）。
-REGISTRY_DOMAIN_CATEGORIES = frozenset({
-    "ai_compute", "macro_econ", "gov_policy", "research", "engineering", "health",
-    "energy_env", "other", "jobs_demand", "listed_filings", "social_pop",
-})
-#: 受控**研究领域**词表（`quality/value.py` 的内容推断词表）。域名/主机名一律不属于这里。
-try:
-    from ..quality.value import DOMAIN_MEDIUM as _DM, DOMAIN_STRONG as _DS
-    RESEARCH_DOMAINS = frozenset(_DS) | frozenset(_DM)
-except Exception:  # noqa: BLE001
-    RESEARCH_DOMAINS = frozenset()
-UNKNOWN_DOMAIN = "UNKNOWN"
+from .domain_taxonomy import (REGISTRY_CATEGORIES as REGISTRY_DOMAIN_CATEGORIES,
+                              RESEARCH_DOMAINS, UNKNOWN as UNKNOWN_DOMAIN,
+                              normalize_article_domain)
 
 
 def controlled_primary_domain(inferred: str | None, domain_category: str | None) -> str:
-    """`articles.primary_domain` 的**唯一**写入口径（UI-01）。
-
-    v0.6.1 把 `registrable_domain(url)` 直接写进 `primary_domain`，于是领域菜单里出现
-    `carbonbrief.org` / `www.gov.uk` 这类主机名（审计副本实测 57 条）。现在：
-      1. 内容推断出的**受控研究领域**优先（`quality.value` 词表，`domain_method='content'`）；
-      2. 否则用注册表的受控分类 `domain_category`（必须命中白名单，原样写入）；
-      3. 都不成立 → `UNKNOWN`（**绝不**回落成域名）。
-    站点主机不丢：写 `articles.source_host` + `source_metadata.source_host`。
-    """
-    if inferred and inferred in RESEARCH_DOMAINS:
-        return inferred
-    cat = (domain_category or "").strip()
-    if cat in REGISTRY_DOMAIN_CATEGORIES:
-        return cat
-    return UNKNOWN_DOMAIN
+    """Translate registry categories through the shared research-domain taxonomy."""
+    return normalize_article_domain(None, domain_category, inferred=inferred)
 
 
 # ============================================================ 4. 单条入库
@@ -799,8 +777,7 @@ def _ingest_one(session: Session, src: RegistrySource, prov: dict,
         traceback.print_exc()
 
     # ★ UI-01：无论评估结果如何，primary_domain 一律收敛到"受控研究领域"
-    inferred = art.primary_domain if (art.source_metadata or {}).get("domain_method") == "content" \
-        else None
+    inferred = art.primary_domain if art.domain_method == "content" else None
     art.primary_domain = controlled_primary_domain(inferred, src.domain_category)
     session.execute(text("UPDATE articles SET primary_domain=:d WHERE article_id=:aid"),
                     {"d": art.primary_domain, "aid": art.article_id})

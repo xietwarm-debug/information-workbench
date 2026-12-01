@@ -531,7 +531,8 @@ def test_ui01_primary_domain_is_controlled_not_hostname(env):
     with session_scope() as s:
         art = s.query(Article).filter(
             Article.original_url == "https://www.carbonbrief.org/story/1").one()
-        assert art.primary_domain == "ai_compute"
+        # Content classification takes precedence over the source category.
+        assert art.primary_domain == "能源、资源与生态环境"
         assert "." not in (art.primary_domain or "")
         row = s.execute(text("SELECT source_host FROM articles WHERE article_id=:a"),
                         {"a": art.article_id}).one()
@@ -568,3 +569,24 @@ def test_enqueue_is_idempotent_and_idempotent_for_done_rows(env):
         row = s.execute(text("SELECT attempts, state FROM article_content_queue "
                              "WHERE article_id=:a"), {"a": aid}).first()
         assert int(row[0]) == 2 and row[1] == "DONE"
+
+
+@pytest.mark.parametrize("category", sorted(__import__('app.registry.domain_taxonomy',fromlist=['REGISTRY_CATEGORIES']).REGISTRY_CATEGORIES))
+def test_all_registry_categories_use_research_taxonomy(env, category, monkeypatch):
+    from app.registry.domain_taxonomy import CATEGORY_TO_DOMAIN
+    from app.registry.ingest_bridge import controlled_primary_domain
+    from app.quality import assess_service
+    def no_inference(**kwargs):
+        raise RuntimeError("Controlled absence of content inference")
+    monkeypatch.setattr(assess_service, 'assess_one', no_inference)
+    assert controlled_primary_domain(None,category)==CATEGORY_TO_DOMAIN[category]
+    sid=_source(env,'taxonomy-'+category,domain_category=category)
+    url='https://taxonomy.example/'+category
+    ingest_items(sid,[CollectedItem(url=url,title='Neutral bulletin',summary='No research subject specified.')],max_detail_fetches=0)
+    with session_scope() as session:
+        a=session.query(Article).filter_by(original_url=url).one()
+        from app.registry.domain_taxonomy import LEGAL_DOMAINS
+        assert a.primary_domain in LEGAL_DOMAINS
+        assert a.primary_domain not in CATEGORY_TO_DOMAIN
+        assert a.primary_domain == CATEGORY_TO_DOMAIN[category]
+    assert controlled_primary_domain(None,'unrecognised-category')=='UNKNOWN'

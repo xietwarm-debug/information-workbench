@@ -196,13 +196,17 @@ def _run_impl(*, apply: bool, actor: str, commit: bool, db: str,
         basis_counter: Counter = Counter()
         for a in arts:
             cur = (a.primary_domain or "").strip()
-            if not cur or not T.looks_like_hostname(cur):
+            if not cur or T.is_legal_article_domain(cur):
                 continue
             host = a.source_host or registrable_domain(host_of(
                 a.canonical_url or a.original_url or "")) or T.host_candidate(cur)
             cat, src_id = _source_category(session, a.ep_id, a.ch_id, host)
+            if cur in T.REGISTRY_CATEGORIES:
+                cat = cur
+            elif not T.looks_like_hostname(cur):
+                cat = None
             inferred, conf = (None, 0.0)
-            if T.domain_for_category(cat) == T.UNKNOWN:
+            if T.looks_like_hostname(cur) and T.domain_for_category(cat) == T.UNKNOWN:
                 inferred, conf = _infer(a.original_title or "", a.clean_content or "",
                                         host)
             dom, basis = T.resolve_migrated_domain(cat, inferred, confidence=conf)

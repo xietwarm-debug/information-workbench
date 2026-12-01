@@ -51,7 +51,7 @@ _os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.6.2"
+    version: str = "0.6.3"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -93,6 +93,7 @@ class Settings:
 
     # ---- AI（OpenAI 兼容）
     ai_enabled: bool = _b("IW_AI_ENABLED", False)
+    opportunity_enabled: bool = _b("IW_OPPORTUNITY_ENABLED", False)
     ai_base_url: str = os.getenv("IW_AI_BASE_URL", "https://api.openai.com/v1")
     ai_api_key: str = os.getenv("IW_AI_API_KEY", "")
     ai_model_classify: str = os.getenv("IW_AI_MODEL_CLASSIFY", "gpt-4o-mini")

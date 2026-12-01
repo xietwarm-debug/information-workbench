@@ -1,16 +1,4 @@
-/**
- * materialView.ts —— 「可读一手材料」默认视图 + 正文三态判定的共享规则（v0.6.2）
- *
- * 默认视图只隐藏三类**不可读/非一手**的条目（不改后端数据，一键可恢复）：
- *   1. 预定未来：published_at 晚于当前时刻（或 time_state=FUTURE_DATE）
- *   2. 无正文：正文完全缺失（extraction_status=failed/PENDING 或 clean_content 为空）；
- *      仅有摘要的条目默认保留，但由三态标记明确标注「仅摘要」，不冒充完整正文
- *   3. 纯索引条目：publisher_role=index/aggregator 或 is_primary_material=false
- *
- * 正文三态：完整原文 / 仅摘要 / 正文缺失
- *   优先用后端 `content_completeness`；字段未落地时用 `extraction_status` + 正文字数兼容判定
- *   （见 UI_BACKEND_REQUESTS：请后端在 ArticleCard/ArticleDetail 中提供 content_completeness）。
- */
+/** v0.6.3：正文标签只使用服务端分级；材料筛选在服务端分页前执行。 */
 import { ArticleCard } from "../types";
 import { parseBackendUtc } from "./format";
 import { SemanticTone } from "./labels";
@@ -20,19 +8,24 @@ export interface MaterialLike {
   published_at?: string | null;
   time_state?: string | null;
   extraction_status?: string | null;
+  content_grade?: string | null;
   content_completeness?: string | null;
   content_len?: number | null;
   publisher_role?: string | null;
   is_primary_material?: boolean | null;
 }
 
-export type ContentState = "FULL" | "SUMMARY_ONLY" | "MISSING";
+export type ContentState = "FULL" | "SUMMARY_ONLY" | "PARTIAL" | "STRUCTURED" | "METADATA" | "UNKNOWN" | "MISSING";
 
 export const CONTENT_STATE_META: Record<ContentState, { label: string; tone: SemanticTone; desc: string }> = {
+  PARTIAL: {label: "部分正文", tone: "amber", desc: "正文不完整，需核对原文"},
+  STRUCTURED: {label: "原始结构化数据", tone: "emerald", desc: "已获取结构化数据"},
+  METADATA: {label: "仅元数据", tone: "slate", desc: "仅有书目或元数据"},
+  UNKNOWN: {label: "完整性未核验", tone: "slate", desc: "未获得可靠正文分级"},
   FULL: {
     label: "完整原文",
     tone: "emerald",
-    desc: "已获取可通读的正文（content_completeness=FULL；兼容判定为 extraction_status=ok）",
+    desc: "已获取完整原文，分级来自服务端",
   },
   SUMMARY_ONLY: {
     label: "仅摘要",
@@ -50,46 +43,31 @@ export const CONTENT_STATE_META: Record<ContentState, { label: string; tone: Sem
 export function normalizeCompleteness(v?: string | null): ContentState | null {
   const s = (v ?? "").trim().toUpperCase().replace(/[\s-]+/g, "_");
   if (!s) return null;
+  if (["PARTIAL", "STRUCTURED", "METADATA"].includes(s)) return s as ContentState;
   if (["FULL", "COMPLETE", "FULL_TEXT", "OK", "FULLTEXT"].includes(s)) return "FULL";
   if (["SUMMARY_ONLY", "SUMMARY", "PARTIAL", "THIN", "EXCERPT", "SNIPPET"].includes(s)) return "SUMMARY_ONLY";
   if (["MISSING", "NONE", "EMPTY", "FAILED", "ABSENT"].includes(s)) return "MISSING";
   return null;
 }
 
-/** 正文字数达到该阈值才算“可通读完整原文”（低于此多为摘要/导语） */
-export const FULL_TEXT_MIN_CHARS = 600;
 
 export interface ContentStateInput {
+  content_grade?: string | null;
   content_completeness?: string | null;
   extraction_status?: string | null;
   clean_content?: string | null;
   content_len?: number | null;
 }
 
-/** 正文三态判定：优先 content_completeness，其次 extraction_status + 字数 */
+/** 使用服务端正文分级；未知状态不推断为全文。 */
 export function contentStateOf(input: ContentStateInput): ContentState {
-  const explicit = normalizeCompleteness(input.content_completeness);
-  if (explicit) return explicit;
-  const status = (input.extraction_status ?? "").trim().toLowerCase();
-  const len =
-    typeof input.clean_content === "string"
-      ? input.clean_content.trim().length
-      : typeof input.content_len === "number"
-        ? input.content_len
-        : null;
-  if (len !== null) {
-    if (len === 0) return "MISSING";
-    if (len < FULL_TEXT_MIN_CHARS) return "SUMMARY_ONLY";
-    return status === "failed" ? "SUMMARY_ONLY" : "FULL";
-  }
-  if (status === "ok") return "FULL";
-  if (status === "partial" || status === "summary") return "SUMMARY_ONLY";
-  return "MISSING";
+  return normalizeCompleteness(input.content_grade ?? input.content_completeness) ?? "UNKNOWN";
 }
 
 /** 列表卡片（无正文字数字段）的正文三态 */
 export function contentStateOfCard(card: MaterialLike): ContentState {
   return contentStateOf({
+    content_grade: card.content_grade,
     content_completeness: (card as any).content_completeness ?? null,
     extraction_status: card.extraction_status ?? null,
     content_len: (card as any).content_len ?? null,

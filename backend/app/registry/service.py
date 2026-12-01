@@ -155,13 +155,13 @@ def parse_dt(value: Any) -> datetime | None:
     if value in (None, ""):
         return None
     if isinstance(value, datetime):
-        return value.replace(tzinfo=None) if value.tzinfo else value
+        return value.astimezone(timezone.utc).replace(tzinfo=None) if value.tzinfo else value
     try:
         txt = str(value).strip().replace("Z", "+00:00")
         dt = datetime.fromisoformat(txt)
     except ValueError:
         return None
-    return dt.astimezone(tz=None).replace(tzinfo=None) if dt.tzinfo else dt
+    return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt.tzinfo else dt
 
 
 # ============================================================ 状态机

@@ -259,18 +259,12 @@ def fetch_once(ctx: AdapterContext, *, accept: str | None = None,
     第二个返回值非空 = 已经可以判定失败（预算耗尽 / SSRF / 传输层），调用方直接返回它。
     这样"每源请求预算""逐跳 SSRF""错误码收敛"三件事只有一处实现，适配器不会各自漏掉。
     """
-    try:
-        ctx.budget.take(1)
-    except BudgetExhausted as exc:
-        return None, AdapterResult(ok=False, error_type=ErrorType.PAUSED.value,
-                                   error_message=str(exc),
-                                   reason_code=exc.reason_code,
-                                   note="请求预算耗尽，本轮跳过（不是采集失败）",
-                                   requests_used=ctx.budget.used)
     if ctx.http is None:
         return None, AdapterResult(ok=False, error_type=ErrorType.INTERNAL.value,
                                    error_message="缺少 HttpClient（适配器上下文不完整）",
                                    reason_code="NO_HTTP_CLIENT")
+    if hasattr(ctx.http, "budget"):
+        ctx.http.budget = ctx.budget
     out = ctx.http.get(ctx.endpoint_url, etag=etag, last_modified=last_modified,
                        extra_headers=extra_headers, accept=accept)
     if out.error_type and out.status is None:

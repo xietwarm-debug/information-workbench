@@ -24,7 +24,7 @@ import pytest
 from app.registry import adapters, service
 from app.registry.adapters import (changelog_diff, github_releases, html, json_generic, sdmx)
 from app.registry.adapters.base import AdapterContext
-from app.registry.fetch import FetchOutcome, RequestBudget
+from app.registry.fetch import FetchOutcome, RequestBudget, BudgetExhausted
 
 SAMPLES = Path(__file__).resolve().parents[2] / "research" / "v0.6.1" / "adapter_samples"
 NOW = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
@@ -47,8 +47,14 @@ class FakeHttp:
         self.ctype = ctype
         self.routes = routes or {}
         self.calls: list[str] = []
+        self.budget = None
 
     def get(self, url, *, etag=None, last_modified=None, extra_headers=None, accept=None):
+        if self.budget is not None:
+            try:
+                self.budget.take()
+            except BudgetExhausted:
+                return FetchOutcome(requested_url=url, error_type="REQUEST_BUDGET", reason_code="REQUEST_BUDGET")
         self.calls.append(url)
         body, ctype = self.routes.get(url, (self.body, self.ctype))
         return FetchOutcome(requested_url=url, final_url=url, ok=True, status=200,

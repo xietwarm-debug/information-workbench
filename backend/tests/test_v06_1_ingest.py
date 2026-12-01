@@ -95,6 +95,9 @@ def _make_source(box: _Env, *, tag: str, kind: str = "rss", notes: str | None = 
             request_budget_per_run=3, max_items=60, notes=notes,
             quality_tier="B",
         ))
+        from _v063_admitted_fixture import admit_fixture
+        s.flush()
+        admit_fixture(s, s.get(RegistrySource, sid))
     box.sources.append(sid)
     return sid
 
@@ -128,6 +131,8 @@ def _cleanup(box: _Env) -> None:
                 s.execute(text("DELETE FROM user_article_state WHERE article_id IN (%s)" % body))
                 s.execute(text("DELETE FROM material_links WHERE article_id IN (%s)" % body))
                 s.execute(text("DELETE FROM articles WHERE article_id IN (%s)" % body))
+        for table in ("probe_runs", "source_status_history"):
+            s.execute(text("DELETE FROM %s WHERE source_id IN (%s)" % (table, marks)), params)
         s.execute(text("DELETE FROM source_health WHERE source_id IN (%s)" % marks), params)
         s.execute(text("DELETE FROM registry_sources WHERE source_id IN (%s)" % marks), params)
         if eps:

@@ -26,6 +26,16 @@ import pytest
 from app.identity_service import resolver, rules
 from app.registry import identity as prod_identity
 
+
+@pytest.fixture()
+def identity_db(db):
+    # A session fixture can first run while another module replaces the engine.
+    # Ensure this test's actual engine has all mapped tables, independent of order.
+    from app.db import Base, engine
+    import app.registry.models  # noqa: F401
+    Base.metadata.create_all(engine)
+    return True
+
 REPO = Path(__file__).resolve().parents[2]
 REF_SRC = REPO / "research" / "v0.6" / "source_engineering" / "src"
 if str(REF_SRC) not in sys.path:
@@ -175,7 +185,7 @@ def test_delivery_v2_records_platform_and_organization_separately():
     assert {"index", "aggregator", "republisher"} <= roles
 
 
-def test_import_dry_run_reports_identity_drift_instead_of_silently_accepting(db):
+def test_import_dry_run_reports_identity_drift_instead_of_silently_accepting(identity_db):
     """导入不再"直接接受文件ID"：文件声明与审定解析不一致时会报 IDENTITY_ORG_DRIFT。"""
     from app.db import SessionLocal
     from app.registry import import_service
@@ -238,7 +248,7 @@ def test_independence_unknown_is_uncertain_not_primary():
     assert _ind(organization_id="org_x", publisher_role="mystery").uncertain is True
 
 
-def test_count_independent_sources_uses_registry_roles(db):
+def test_count_independent_sources_uses_registry_roles(identity_db):
     """端到端：同一机构两条不同 pub_id 的文章 → 1（旧口径会是 2）。
 
     注意：conftest 的临时库是**同一个**（session 级），而 `test_v06_registry.py` 会断言
@@ -286,9 +296,9 @@ def test_count_independent_sources_uses_registry_roles(db):
         session.flush()
         session.add_all([
             MaterialLink(material_key="URL:same.example:a", article_id=a.article_id,
-                         source_id="src_test_same_1", link_kind="exact"),
+                         source_id="src_test_same_1", link_kind="exact", is_primary_material=True),
             MaterialLink(material_key="URL:same.example:b", article_id=b.article_id,
-                         source_id="src_test_same_2", link_kind="exact"),
+                         source_id="src_test_same_2", link_kind="exact", is_primary_material=True),
         ])
         session.flush()
         detail = si.count_independent_detail([a.article_id, b.article_id], session=session)

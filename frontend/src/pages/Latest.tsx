@@ -14,8 +14,8 @@ import {
 } from "../components/UIPrimitives";
 import { QUALITY_TABS, QualityTab } from "../components/labels";
 import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
-import { UNKNOWN_DOMAIN, UNKNOWN_DOMAIN_LABEL, isUnknownDomain, useControlledDomains } from "../lib/domains";
-import { splitMaterials } from "../lib/materialView";
+import { UNKNOWN_DOMAIN, UNKNOWN_DOMAIN_LABEL, useControlledDomains } from "../lib/domains";
+
 import { MaterialViewBar } from "../components/MaterialViewBar";
 import { ArticleCard, Facet, Page } from "../types";
 
@@ -130,18 +130,20 @@ export default function Latest() {
 
   useEffect(() => {
     setPage(1);
-  }, [filters, q]);
+  }, [filters, q, showAllMaterials]);
 
   const params = useMemo(
     () => ({
       page,
       // 「未分类」与领域筛选需要在前端做精确收敛，故取更大页
-      size: filters.domain ? 200 : 40,
+      size: 40,
+      domain_scope: "primary",
+      material_view: showAllMaterials ? "all" : "readable",
       sort: filters.sort,
       q: q || undefined,
       quality: filters.quality && filters.quality !== "all" ? filters.quality : undefined,
       value_tier: filters.value_tier || undefined,
-      domain: filters.domain && filters.domain !== UNKNOWN_DOMAIN ? filters.domain : undefined,
+      domain: filters.domain || undefined,
       region: filters.region || undefined,
       country: filters.country || undefined,
       tier: filters.tier || undefined,
@@ -149,31 +151,12 @@ export default function Latest() {
       since_hours: filters.since_hours || undefined,
       unread_only: filters.unread_only || undefined,
     }),
-    [page, filters, q],
+    [page, filters, q, showAllMaterials],
   );
 
   const list = useQuery<Page<ArticleCard>>({
     queryKey: ["articles", params],
     queryFn: () => api.articles(params),
-    enabled: !inUnknownDomain,
-  });
-
-  // 「未分类」：后端无该枚举（也无“主域为空”的过滤参数），前端在最近若干页内兜底识别
-  const UNKNOWN_SCAN_PAGES = 5;
-  const unknownList = useQuery<ArticleCard[]>({
-    queryKey: ["articles", "unknown-domain"],
-    enabled: inUnknownDomain,
-    staleTime: 120_000,
-    queryFn: async () => {
-      const out: ArticleCard[] = [];
-      for (let p = 1; p <= UNKNOWN_SCAN_PAGES; p += 1) {
-        const res = (await api.articles({ page: p, size: 200, sort: "time" })) as Page<ArticleCard>;
-        const pageItems = res.items ?? [];
-        out.push(...pageItems.filter((a) => isUnknownDomain(a.domain)));
-        if (pageItems.length < 200) break;
-      }
-      return out;
-    },
   });
 
   const starMut = useMutation({
@@ -198,17 +181,12 @@ export default function Latest() {
     commit(next, q, 1);
   };
 
-  const rawItems = inUnknownDomain ? (unknownList.data ?? []) : (list.data?.items ?? []);
-  // 领域筛选以「主域精确匹配」为准（后端 domain 参数含模糊匹配，可能放宽范围，这里做最终收敛）
-  const baseItems = useMemo(() => {
-    if (!filters.domain || inUnknownDomain) return rawItems;
-    return rawItems.filter((a) => (a.domain ?? "") === filters.domain);
-  }, [rawItems, filters.domain, inUnknownDomain]);
-  // 默认可读一手材料视图：未来 / 无正文 / 纯索引条目默认隐藏（可一键恢复）
-  const materials = useMemo(() => splitMaterials(baseItems, showAllMaterials), [baseItems, showAllMaterials]);
-  const items = materials.visible;
-  const listLoading = inUnknownDomain ? unknownList.isLoading : list.isLoading;
-  const listError = inUnknownDomain ? unknownList.error : list.error;
+  const baseItems = list.data?.items ?? [];
+  const items = baseItems;
+  const materials = { hiddenCount: list.data?.material_summary?.hidden ?? 0,
+    counts: list.data?.material_summary?.counts ?? {future: 0, no_body: 0, index: 0} };
+  const listLoading = list.isLoading;
+  const listError = list.error;
 
   // 键盘导航：j / k 上下切换，s 收藏
   useEffect(() => {
@@ -300,7 +278,7 @@ export default function Latest() {
             />
             <span className={clsx("shrink-0 font-mono text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
               {inUnknownDomain
-                ? `${formatNumber(baseItems.length)} 条未分类`
+                ? `${formatNumber(list.data?.total ?? 0)} 条未分类`
                 : list.data?.total != null
                   ? `${formatNumber(list.data.total)} 条`
                   : "—"}
@@ -454,14 +432,10 @@ export default function Latest() {
             </span>
           </div>
 
-          {inUnknownDomain && (
-            <div className="rounded bg-slate-100/80 px-2 py-1 text-[10px] leading-relaxed text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-              未分类＝主域为空或历史遗留的机构站点域名（如 www.gov.uk、carbonbrief.org）。已在展示层兜底归类，未改动原始数据；为免全库扫描，此处取最近 5 页（≤1000 条）内命中。
-            </div>
-          )}
+
 
           <MaterialViewBar
-            total={baseItems.length}
+            total={list.data?.material_summary?.total ?? list.data?.total ?? 0}
             hiddenCount={materials.hiddenCount}
             counts={materials.counts}
             showAll={showAllMaterials}
@@ -475,7 +449,7 @@ export default function Latest() {
           {listError && (
             <ErrorBanner
               error={listError}
-              onRetry={() => (inUnknownDomain ? unknownList.refetch() : list.refetch())}
+              onRetry={() => list.refetch()}
               className="m-3"
             />
           )}
@@ -524,7 +498,7 @@ export default function Latest() {
         </>
       )}
       masterFooter={
-        !inUnknownDomain && list.data && list.data.pages > 1 ? (
+        list.data && list.data.pages > 1 ? (
           <div className="flex items-center justify-between text-xs text-slate-500">
             <button
               type="button"

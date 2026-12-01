@@ -180,6 +180,9 @@ def test_event_identity_count_used_for_independence(client):
                     url="https://v40.test/id-a")
     aid2 = _article("id-b", title="Same DOI paper mirror",
                     body="doi:10.9999/xyz " + "b" * 400, url="https://mirror.test/id-b")
+    from _v063_identity_fixture import known_source
+    known_source([aid1])
+    known_source([aid2])
     si.assign_identity(aid1)
     si.assign_identity(aid2)
     eid = ev_cluster.create_event(ev_cluster.seed_from_article(aid1), confidence=0.8)

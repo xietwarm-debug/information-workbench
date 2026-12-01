@@ -242,31 +242,13 @@ def patch_source(source_id: str, payload: dict):
     needs_admission = (enable_requested and not current_enabled) or \
                       (active_requested and current_status != "active")
     decision = None
-    if needs_admission:
-        actor = payload.get("actor") or "user"
-        reason = payload.get("reason") or payload.get("notes") or "人工治理动作"
-        try:
-            with session_scope() as s:
-                decision = admission.admit(s, source_id, actor=actor, reason=reason,
-                                           target_enabled=True)
-                if not decision.ok:
-                    # 拒绝启用必须留痕（复核队列），不允许静默失败
-                    admission.enqueue_denial(s, decision)
-        except service.RegistryError as exc:
-            return _fail(exc.status, exc.code, exc.message, exc.detail)
-        if not decision.ok:
-            # 状态迁移冲突 → 409；纯属性写入（enabled）不满足前置条件 → 422
-            code_status = 409 if active_requested else 422
-            return _fail(code_status, "ADMISSION_DENIED",
-                         "准入未通过（%s）：%s" % (decision.code, decision.summary()),
-                         {"source_id": source_id, "decision_code": decision.code,
-                          "failed_codes": [c.code for c in decision.failed],
-                          "checks": [c.as_dict() for c in decision.checks],
-                          "actor": decision.actor, "reason": decision.reason})
-
     try:
         with session_scope() as s:
+            from sqlalchemy import text
+            s.execute(text("BEGIN IMMEDIATE"))
             row = _source_or_404(s, source_id)
+            if target_status and target_status != row.status and not service.can_transition(row.status, target_status):
+                raise service.RegistryError("INVALID_STATUS_TRANSITION", "来源状态已变化", status=409)
             changed: list[str] = []
             audit: dict[str, tuple] = {}
 
@@ -310,9 +292,9 @@ def patch_source(source_id: str, payload: dict):
             new_key = payload.get("independence_key")
             if new_key and new_key != row.independence_key:
                 if not (payload.get("reason") or payload.get("notes")):
-                    return _fail(422, "REASON_REQUIRED",
+                    raise service.RegistryError("REASON_REQUIRED",
                                  "修改 independence_key 必须给出 reason（人工归并理由要留痕）",
-                                 {"source_id": source_id})
+                                 {"source_id": source_id}, status=422)
                 audit["independence_key"] = (row.independence_key, new_key)
                 row.independence_key = new_key
                 changed.append("independence_key")
@@ -346,19 +328,20 @@ def patch_source(source_id: str, payload: dict):
                                    actor=payload.get("actor") or "user")
                 changed.append("status")
 
-            # `enabled` 的两个方向都在这里落地：
-            #   开 → 只能经 `admission.apply_admission()`（decision 已在上面通过）；
-            #   关 → 随时允许（收紧），并且要立刻让调度器的取消缓存失效。
-            if enable_requested and not row.enabled:
-                admission.apply_admission(s, row, decision,
-                                          actor=payload.get("actor") or "user",
-                                          reason=payload.get("reason") or payload.get("notes")
-                                          or "人工治理动作",
+            desired_enabled = bool(payload.get("enabled", row.enabled))
+            if target_status in {"suspended", "retired", "dead"}:
+                desired_enabled = False
+            if desired_enabled:
+                decision = admission.admit(s, source_id, actor=payload.get("actor") or "user",
+                                           reason=payload.get("reason") or "final-state PATCH")
+                if not decision.ok:
+                    raise service.RegistryError("ADMISSION_DENIED", decision.summary(),
+                                                decision.as_dict(), status=409 if active_requested else 422)
+                admission.apply_admission(s, row, decision, actor=payload.get("actor") or "user",
+                                          reason=payload.get("reason") or "final-state PATCH",
                                           target_status=None)
                 changed.append("enabled")
-            elif payload.get("enabled") is not None and not bool(payload.get("enabled")) \
-                    and row.enabled:
-                audit["enabled"] = (True, False)
+            elif row.enabled:
                 row.enabled = False
                 changed.append("enabled")
 
@@ -366,6 +349,10 @@ def patch_source(source_id: str, payload: dict):
             card = service.snapshot(s, [row])[0]
             card.update(service.source_detail_extra(row))
     except service.RegistryError as exc:
+        if exc.code == "ADMISSION_DENIED":
+            with session_scope() as denied_session:
+                review_service.enqueue(denied_session, subject_type="source", subject_id=source_id,
+                                       code="ADMISSION_DENIED", severity="warning", message=exc.message)
         return _fail(exc.status, exc.code, exc.message, exc.detail)
     if "enabled" in changed or "status" in changed:
         # 同进程内的调度器不用等缓存 TTL：暂停/取消立刻生效（AUD-SCH-02）

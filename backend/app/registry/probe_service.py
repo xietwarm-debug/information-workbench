@@ -30,7 +30,7 @@ from ..db import session_scope
 from ..models import Endpoint, utcnow
 from . import adapters, guards, health_service, identity, service
 from .adapters.base import AdapterContext, UnknownAdapterError
-from .fetch import (DailyRequestBudget, RequestBudget, UnsafeURLError, check_robots,
+from .fetch import (BudgetExhausted, DailyRequestBudget, RequestBudget, UnsafeURLError, check_robots,
                     daily_budget, default_client, resolve_host, sniff_format)
 from .identity import host_of, registrable_domain, url_key
 from .models import ProbeIssue, ProbeRun, RegistrySource
@@ -174,7 +174,7 @@ def persist_probe(source_id: str, record: dict, issues: list[dict],
             observed_format=(record.get("observed_format") or "")[:16] or None,
             encoding=(record.get("encoding") or "")[:32] or None,
             robots_status=(record.get("robots_status") or "")[:16] or None,
-            attempts=int(record.get("attempts") or 1),
+            attempts=int(record.get("attempts") or 0),
             elapsed_ms=record.get("elapsed_ms"),
             bytes_received=record.get("bytes_received"),
             truncated=bool(record.get("truncated")),
@@ -322,6 +322,8 @@ def probe_source(
                                         {"source_id": source_id}, status=404)
         snapshot = {
             "source_id": row.source_id, "display_name": row.display_name,
+            "fingerprint": __import__("app.registry.admission", fromlist=["configuration_fingerprint"]).configuration_fingerprint(row),
+            "initially_enabled": bool(row.enabled),
             "endpoint": row.endpoint, "endpoint_kind": row.endpoint_kind,
             "adapter_config": dict(row.adapter_config or {}),
             "etag": row.etag, "last_modified": row.last_modified,
@@ -344,7 +346,7 @@ def probe_source(
         "endpoint_kind": snapshot["endpoint_kind"], "tested_at": service.iso_z(now_dt),
         "levels": {"official_entry_reachable": False, "endpoint_reachable": False,
                    "sample_obtained": False, "sample_parsed": False, "lts_stable": None},
-        "issues": [],
+        "issues": [], "configuration_fingerprint": snapshot["fingerprint"],
     }
     issues: list[dict] = record["issues"]
 
@@ -363,6 +365,10 @@ def probe_source(
 
     client = http or default_client(daily=daily, sleep=False)
     budget = RequestBudget(max_requests=budget_max)
+    from . import admission
+    client.budget = budget
+    record["request_stats"] = client.stats
+    client.cancel_check = lambda: not admission.probe_execution_check(source_id, snapshot["fingerprint"], snapshot["initially_enabled"]).allowed
     host = host_of(snapshot["endpoint"])
 
     # ---------------- L1: DNS + SSRF ----------------
@@ -398,7 +404,6 @@ def probe_source(
     # ---------------- robots ----------------
     verdict = None
     try:
-        budget.take(1)              # robots 也算 1 次请求
         verdict = check_robots(snapshot["endpoint"], client.ua, client.get_text_probe)
     except Exception as exc:  # noqa: BLE001 —— 预算不足或取回失败都不能中断探测
         record["robots"] = {"status": "unavailable",
@@ -469,7 +474,7 @@ def probe_source(
 
     ctx = AdapterContext(source_id=source_id, endpoint_url=snapshot["endpoint"],
                          config=snapshot["adapter_config"], http=client, budget=budget,
-                         etag=snapshot["etag"], last_modified=snapshot["last_modified"],
+                         etag=None, last_modified=None,
                          max_items=snapshot["max_items"], now=now_dt,
                          kind=snapshot["endpoint_kind"])
     result = adapter.probe(ctx)
@@ -528,6 +533,8 @@ def probe_source(
             if drec and int(drec.get("text_chars") or 0) >= MIN_USABLE_TEXT:
                 record["levels"]["sample_parsed"] = True
 
+    record["requests_used"] = budget.used
+    record["request_stats"] = dict(client.stats)
     record["levels"] = evaluate_levels(record)
     if mime_mismatch:
         # 声明与内容不符 → 不得声称"已解析"（否则等于静默接受 html 冒充 json）
@@ -567,10 +574,6 @@ def _probe_detail(target: str, client, budget: RequestBudget, record: dict,
                   snapshot: dict) -> dict | None:
     """取一篇详情页（唯一的"第 3 次请求"），只用于判定 sample_parsed 与正文长度。"""
     from .fetch import assert_safe_url
-    try:
-        budget.take(1)
-    except Exception:  # noqa: BLE001
-        return None
     try:
         assert_safe_url(target)
     except UnsafeURLError as exc:
@@ -618,6 +621,8 @@ def _probe_detail(target: str, client, budget: RequestBudget, record: dict,
 
 def _finalize_record(record: dict, snapshot: dict, t_start: float, *, adapter_name) -> None:
     """补齐耗时/能力分/审计字段（所有返回路径都要经过，避免半成品记录）。"""
+    record["attempts"] = int((record.get("request_stats") or {}).get("attempts", 0))
+    record["requests_used"] = record["attempts"]
     record.setdefault("elapsed_ms", int((time.monotonic() - t_start) * 1000))
     levels = record.get("levels") or {"official_entry_reachable": False,
                                      "endpoint_reachable": False,
@@ -651,8 +656,16 @@ def _apply_outcome(source_id: str, record: dict, *, ok: bool, error_type: str | 
     failure = record.get("failure") or {}
     http_status = record.get("http_status")
     with session_scope() as session:
+        from sqlalchemy import text
+        from .admission import configuration_fingerprint
+        session.execute(text("BEGIN IMMEDIATE"))
         row = session.get(RegistrySource, source_id)
         if row is None:
+            return
+        if record.get("configuration_fingerprint") != configuration_fingerprint(row):
+            record["failure"] = {"stage": "configuration", "reason": "PROBE_CONFIG_MISMATCH",
+                                 "detail": "Source configuration changed while probing"}
+            record.setdefault("levels", {})["sample_parsed"] = False
             return
         # ---- 源字段：观测格式 / robots / 增量头（双写 legacy endpoint，不变量 C10）
         if record.get("observed_format"):
@@ -662,17 +675,11 @@ def _apply_outcome(source_id: str, record: dict, *, ok: bool, error_type: str | 
             legal["robots_status"] = record["robots_status"]
         legal["last_probe_at"] = record.get("tested_at")
         row.legal = legal
-        if record.get("etag"):
-            row.etag = str(record["etag"])[:300]
-        if record.get("last_modified"):
-            row.last_modified = str(record["last_modified"])[:120]
-        if row.legacy_ep_id:
-            ep = session.get(Endpoint, row.legacy_ep_id)
-            if ep is not None:
-                if row.etag:
-                    ep.etag = row.etag
-                if row.last_modified:
-                    ep.last_modified = row.last_modified
+        # Bind the observed robots decision only after checking the probed config
+        # under the write lock; never bless a concurrent endpoint/policy edit.
+        record["configuration_fingerprint"] = configuration_fingerprint(row)
+        # Probe validators remain in ProbeRun.record. A probe does not ingest
+        # its sample and must never advance the collection checkpoint.
 
         # ---- 状态机
         target = None
@@ -735,8 +742,9 @@ def probe_many(source_ids: list[str], *, concurrency: int = 4, detail: bool = Tr
     if limit:
         ids = ids[: int(limit)]
     per_source = int(getattr(settings, "registry_probe_max_requests", 3))
-    cap = int((global_budget or {}).get("max_requests") or per_source * max(1, len(ids)))
+    cap = int((global_budget or {}).get("max_requests", per_source * max(1, len(ids))))
     daily = daily_budget()
+    batch_budget = RequestBudget(cap, scope="probe_batch")
     ran = {"attempted": 0, "ok": 0, "failed": 0, "cached": 0, "budget_limited": 0}
     used = {"requests": 0}
     lock = threading.Lock()
@@ -748,7 +756,18 @@ def probe_many(source_ids: list[str], *, concurrency: int = 4, detail: bool = Tr
                 return {"source_id": sid, "ok": False,
                         "error": {"code": "PROBE_BUDGET_EXCEEDED", "message": "本轮/每日预算耗尽"}}
         try:
-            res = probe_source(sid, detail=detail, run_kind=run_kind, actor=actor, force=force)
+            class BatchDaily:
+                def take(self, n=1):
+                    with lock:
+                        if batch_budget.remaining < n:
+                            raise BudgetExhausted("probe_batch", cap)
+                        daily.take(n)
+                        batch_budget.take(n)
+                def exhausted(self): return batch_budget.remaining <= 0 or daily.exhausted()
+                @property
+                def remaining(self): return min(batch_budget.remaining, daily.remaining)
+                def snapshot(self): return daily.snapshot()
+            res = probe_source(sid, detail=detail, run_kind=run_kind, actor=actor, force=force, daily=BatchDaily())
         except service.RegistryError as exc:
             return {"source_id": sid, "ok": False,
                     "error": {"code": exc.code, "message": exc.message}}
@@ -775,4 +794,4 @@ def probe_many(source_ids: list[str], *, concurrency: int = 4, detail: bool = Tr
         with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
             results = list(ex.map(_one, ids))
     return {"summary": ran, "results": results,
-            "budget": {"cap": cap, "used": used["requests"], "daily": daily.snapshot()}}
+            "budget": {"cap": cap, "used": batch_budget.used, "daily": daily.snapshot()}}

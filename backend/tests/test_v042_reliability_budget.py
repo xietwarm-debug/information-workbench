@@ -648,7 +648,7 @@ def test_effective_new_info_cjk_search_fast_health_and_path_security(client):
             original_url="https://example.org/rel-2",
             canonical_url="https://example.org/rel-2",
             original_title="Related Material",
-            clean_content="Related content " * 15,
+            clean_content="Verified factory construction began in June. " + "Related content " * 15,
             extraction_status="ok",
         )
         s.add_all([a1, a2])
@@ -693,6 +693,7 @@ def test_effective_new_info_cjk_search_fast_health_and_path_security(client):
             evidence_class="NEW_FACT_EVIDENCE",
             final_evidence_class="NEW_FACT_EVIDENCE",
             quote_verified=True,
+            raw_quote="Verified factory construction began in June.",
         ))
     detail2 = client.get(f"/api/v1/research/tasks/{tid}").json()
     assert detail2["effective_new_info"] is True

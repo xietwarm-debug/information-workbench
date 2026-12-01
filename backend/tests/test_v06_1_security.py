@@ -47,6 +47,27 @@ _LOCAL_IPS = {"127.0.0.1", "127.0.0.2"}
 _SECRET = "SUPERSECRET-TOKEN-1234567890"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def isolated_security_db(db, tmp_path_factory):
+    """Security cases must run alone and cannot inherit another module's data."""
+    from sqlalchemy.orm import sessionmaker
+    from app import db as db_module
+    from app.config import settings
+    from app.internal import schema
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(settings, "db_path", tmp_path_factory.mktemp("security_module") / "security.db")
+        engine = db_module._make_engine()
+        patch.setattr(db_module, "engine", engine)
+        patch.setattr(db_module, "SessionLocal", sessionmaker(bind=engine, autoflush=False, expire_on_commit=False))
+        patch.setattr(schema, "engine", engine)
+        schema.create_all()
+        schema.ensure_defaults()
+        try:
+            yield
+        finally:
+            engine.dispose()
+
+
 # ============================================================ 本地 fixture 服务器
 class _World:
     def __init__(self) -> None:

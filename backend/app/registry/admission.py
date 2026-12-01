@@ -34,6 +34,8 @@ admission.py —— v0.6.2 唯一**生产准入服务**（修复 AUD-ADM-01 / AU
 from __future__ import annotations
 
 import logging
+import hashlib
+import json
 import threading
 import time
 from dataclasses import dataclass, field, replace
@@ -60,6 +62,18 @@ BLOCKED_ROBOTS = ("disallowed", "blocked", "denied")
 ADMITTABLE_STATUSES = ("verified", "active", "degraded")
 
 RECEIPT_KIND = "admission"
+RULE_VERSION = "v0.6.3/1"
+
+
+def configuration_fingerprint(row: RegistrySource) -> str:
+    fields = ("endpoint", "endpoint_kind", "adapter", "adapter_config", "publisher_key",
+              "publisher_name", "organization_id", "publisher_role", "role",
+              "independence_key", "source_group_id", "legal", "access_mode", "auth_notes")
+    data = {k: getattr(row, k, None) for k in fields}
+    # Probe timestamps are observations, not access-policy configuration.
+    data["legal"] = {k: v for k, v in (row.legal or {}).items() if k != "last_probe_at"}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False,
+                                    separators=(",", ":"), default=str).encode()).hexdigest()
 RECEIPT_KEEP = 20                              # evidence 里最多留 20 条准入回执
 
 ADMITTED = "ADMITTED"
@@ -113,6 +127,7 @@ class AdmissionDecision:
 
     def as_dict(self) -> dict:
         return {"source_id": self.source_id, "ok": bool(self.ok), "code": self.code,
+                "decision_code": self.code,
                 "actor": self.actor, "reason": self.reason, "at": self.at,
                 "probe_id": self.probe_id,
                 "checks": [c.as_dict() for c in self.checks],
@@ -244,8 +259,12 @@ def admit(session, source_id: str, *, actor: str, reason: str,
                         {"probe_id": getattr(probe, "probe_id", None)}))
     age_h: float | None = None
     if probe is not None:
+        bound = (probe.record or {}).get("configuration_fingerprint")
+        checks.append(Check("probe_configuration", bound == configuration_fingerprint(row),
+                            "OK" if bound == configuration_fingerprint(row) else "PROBE_CONFIG_MISMATCH",
+                            "探测必须绑定当前来源配置"))
         age_h = _probe_age_hours(probe, now_n)
-        fresh = age_h is not None and age_h <= max_age
+        fresh = age_h is not None and 0 <= age_h <= max_age
         checks.append(Check("probe_fresh", fresh, "OK" if fresh else "PROBE_STALE",
                             "probe %.1f 小时前（≤%.0fh）" % (age_h, max_age) if fresh else
                             "probe 已过期：%.1f 小时前（上限 %.0fh）" % (age_h or -1, max_age),
@@ -360,6 +379,9 @@ def apply_admission(session, row: RegistrySource, decision: AdmissionDecision, *
     now_n = _naive(now) or _naive(utcnow())
     if not decision.ok:
         return decision
+    decision = admit(session, row.source_id, actor=actor, reason=reason, now=now)
+    if not decision.ok:
+        raise service.RegistryError("ADMISSION_DENIED", decision.summary(), status=422)
     changes: dict[str, Any] = {}
     if not row.enabled:
         row.enabled = True
@@ -394,11 +416,53 @@ def _write_receipt(row: RegistrySource, decision: AdmissionDecision) -> None:
     """准入回执写进 `registry_sources.evidence`（谁、何时、依据哪次 probe、结论）。"""
     receipts = [e for e in (row.evidence or []) if isinstance(e, dict)]
     receipts.append({"kind": RECEIPT_KIND, "code": decision.code, "ok": bool(decision.ok),
+                     "configuration_fingerprint": configuration_fingerprint(row),
+                     "rule_version": RULE_VERSION,
                      "at": decision.at, "actor": decision.actor,
                      "reason": (decision.reason or "")[:300],
                      "probe_id": decision.probe_id,
                      "checks": [c.as_dict() for c in decision.checks]})
     row.evidence = receipts[-RECEIPT_KEEP:]
+
+
+def valid_receipt(session, row: RegistrySource, *, now=None) -> bool:
+    if not row.enabled or row.soft_deleted or row.status not in SCHEDULABLE_STATUSES:
+        return False
+    fp = configuration_fingerprint(row)
+    decision = admit(session, row.source_id, actor="scheduler", reason="execution", now=now)
+    return decision.ok and any(
+        isinstance(e, dict) and e.get("kind") == RECEIPT_KIND and e.get("ok") is True
+        and e.get("rule_version") == RULE_VERSION and e.get("configuration_fingerprint") == fp
+        and e.get("probe_id") == decision.probe_id for e in (row.evidence or []))
+
+
+def execution_check(source_id: str, expected_fingerprint: str | None = None) -> PauseState:
+    from ..db import session_scope
+    try:
+        with session_scope() as s:
+            row = s.get(RegistrySource, source_id)
+            ok = row is not None and valid_receipt(s, row)
+            if row is not None and expected_fingerprint is not None:
+                ok = ok and configuration_fingerprint(row) == expected_fingerprint
+            return PauseState(source_id, bool(ok), reason_code=None if ok else "ADMISSION_INVALID")
+    except Exception:
+        log.exception("execution admission check failed: %s", source_id)
+        return PauseState(source_id, False, reason_code="ADMISSION_CHECK_FAILED")
+
+
+def probe_execution_check(source_id: str, expected_fingerprint: str,
+                          initially_enabled: bool = False) -> PauseState:
+    from ..db import session_scope
+    try:
+        with session_scope() as s:
+            row = s.get(RegistrySource, source_id)
+            ok = bool(row is not None and not row.soft_deleted
+                      and row.status not in ("suspended", "dead", "retired")
+                      and (not initially_enabled or row.enabled)
+                      and configuration_fingerprint(row) == expected_fingerprint)
+            return PauseState(source_id, ok, reason_code=None if ok else "PROBE_CANCELLED")
+    except Exception:
+        return PauseState(source_id, False, reason_code="PROBE_CHECK_FAILED")
 
 
 def enqueue_denial(session, decision: AdmissionDecision, *, source_id: str | None = None,

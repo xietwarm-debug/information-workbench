@@ -43,7 +43,28 @@ API = "/api/v1/registry"
 
 # ---------------------------------------------------------------- fixtures
 @pytest.fixture(scope="module")
-def client(db) -> TestClient:
+def isolated_registry_db(db, tmp_path_factory):
+    """The 141-source import contract needs an empty registry, not prior modules' fixtures."""
+    from sqlalchemy.orm import sessionmaker
+    from app import db as db_module
+    from app.config import settings
+    from app.internal import schema
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(settings, "db_path", tmp_path_factory.mktemp("registry_module") / "registry.db")
+        engine = db_module._make_engine()
+        patch.setattr(db_module, "engine", engine)
+        patch.setattr(db_module, "SessionLocal", sessionmaker(bind=engine, autoflush=False, expire_on_commit=False))
+        patch.setattr(schema, "engine", engine)
+        schema.create_all()
+        schema.ensure_defaults()
+        try:
+            yield
+        finally:
+            engine.dispose()
+
+
+@pytest.fixture(scope="module")
+def client(isolated_registry_db) -> TestClient:
     from app.api import registry as registry_api
     app = FastAPI()
     app.include_router(registry_api.router, prefix="/api/v1")

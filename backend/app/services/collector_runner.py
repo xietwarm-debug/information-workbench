@@ -117,7 +117,7 @@ def _prepare_item(item, enable_fetch: bool, budget: int) -> tuple[str, dict, dic
     return ("failed", {"content": "", "html": "", "note": "无正文可用"}, {"fetched_body": False})
 
 
-def run_one(ep_id: str, trigger: str = "manual", enable_fetch_body: bool | None = None,
+def _run_one(ep_id: str, trigger: str = "manual", enable_fetch_body: bool | None = None,
             max_items: int | None = None) -> dict:
     t0 = time.time()
     coll = get_setting("collection", {}) or {}
@@ -374,3 +374,28 @@ def due_subscriptions(now: datetime | None = None) -> list[str]:
             if (now - last) >= timedelta(minutes=max(5, sub.frequency_minutes or 360)):
                 ids.append(sub.ep_id)
     return sorted(ids)
+
+
+def run_one(ep_id: str, trigger: str = "manual", enable_fetch_body=None,
+            max_items=None, request_context=None):
+    from ..registry import admission, fetch
+    from ..registry.models import RegistrySource
+    from ..collectors.http import request_scope
+    if request_context is None:
+        with session_scope() as session:
+            sources = session.scalars(select(RegistrySource).where(RegistrySource.legacy_ep_id == ep_id)).all()
+            if len(sources) != 1:
+                return {"ok": False, "skipped": True, "error_type": "ADMISSION", "error": "Missing or ambiguous registry source"}
+            row = sources[0]
+            sid, fingerprint = row.source_id, admission.configuration_fingerprint(row)
+            budget = fetch.RequestBudget(row.request_budget_per_run or 6)
+        if not admission.execution_check(sid, expected_fingerprint=fingerprint).allowed:
+            return {"ok": False, "skipped": True, "error_type": "ADMISSION", "error": "No valid admission"}
+        request_context = fetch.RequestContext(source_id=sid, admission_fingerprint=fingerprint,
+            budget=budget, daily=fetch.daily_budget(),
+            cancel_check=lambda: not admission.execution_check(sid, expected_fingerprint=fingerprint).allowed)
+    with request_scope(request_context) as client:
+        out = _run_one(ep_id, trigger=trigger, enable_fetch_body=enable_fetch_body, max_items=max_items)
+        out["request_stats"] = dict(client.stats)
+        out["budget_used"] = request_context.budget.used
+        return out

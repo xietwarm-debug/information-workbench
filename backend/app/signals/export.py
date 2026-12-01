@@ -60,7 +60,7 @@ def export_signal_markdown(detail: dict, out_dir: str | Path | None = None) -> d
             f"- **{d.get('label')}**：`{round(float(d.get('score') or 0) * 100)}%` —— {d.get('explanation') or ''}"
         )
 
-    lines += ["", "## 3. 已核实支撑原文与引语"]
+    lines += ["", "## 3. 支撑材料与引语核验状态"]
     for art in detail.get("linked_articles") or []:
         lines.append(
             f"- **#{art.get('article_id')} {art.get('title_zh') or art.get('title')}**（{art.get('publisher') or '—'}｜{art.get('source_tier') or '—'}｜{art.get('published_at') or '未知'}）"
@@ -68,7 +68,8 @@ def export_signal_markdown(detail: dict, out_dir: str | Path | None = None) -> d
         if art.get("url"):
             lines.append(f"  - 原文链接：{art['url']}")
         if art.get("quote"):
-            lines.append(f"  - 逐字核实引语：> “{art['quote']}”")
+            label = "逐字核实引语" if art.get("quote_verified") else "待重新核验引语"
+            lines.append(f"  - {label}：> “{art['quote']}”")
 
     lines += ["", "## 4. 反向证伪与边界局限记录"]
     if detail.get("falsification_notes"):

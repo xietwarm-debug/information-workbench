@@ -52,6 +52,14 @@ def isolated_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
 def _seed_publisher(s, pub_id: str, name: str, pub_type: str = "research", tier: str = "L1"):
     from app.models import Publisher
+    from app.registry.models import Organization, RegistrySource
+
+    s.add(Organization(organization_id=pub_id, display_name=name, canonical_domain=f"{pub_id.lower()}.example.org", independence_key=pub_id))
+    s.flush()
+    s.add(RegistrySource(source_id=pub_id, organization_id=pub_id, publisher_key=pub_id,
+        publisher_name=name, legacy_pub_id=pub_id, display_name=name,
+        endpoint=f"https://{pub_id.lower()}.example.org/feed", endpoint_url_key=pub_id,
+        endpoint_kind="rss", publisher_role="primary", role="primary", independence_key=pub_id, enabled=False, status="verified"))
 
     s.add(Publisher(
         pub_id=pub_id,
@@ -221,7 +229,9 @@ def test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
     assert res["telemetry"]["single_source_bursts_suppressed"] >= 2
 
 
-def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api(isolated_env):
+def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api(isolated_env, monkeypatch):
+    from app.config import settings
+    monkeypatch.setattr(settings, "opportunity_enabled", True)
     """验证真实多源弱信号检出、逐字引语核验、历史回放零未来泄漏、反向证伪自动降级为 FALSIFIED、无伪造 TAM/ROI 及导出保笔记"""
     from app.db import session_scope
     from app.main import app

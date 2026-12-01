@@ -617,6 +617,7 @@ class RequestBudget:
                 "remaining": self.remaining}
 
 
+_ATTEMPT_LOCK = threading.RLock()
 _BUDGET_KEY = "registry_request_budget"
 
 
@@ -689,10 +690,32 @@ class DailyRequestBudget:
 
     def take(self, n: int = 1) -> None:
         with self._lock:
-            if self._used + n > self.limit:
-                raise BudgetExhausted("daily", self.limit)
-            self._used += n
-            self._save()
+            if not self.persist:
+                if self._used + n > self.limit:
+                    raise BudgetExhausted("daily", self.limit)
+                self._used += n
+                return
+            from ..db import raw_connect
+            con = raw_connect()
+            try:
+                con.execute("BEGIN IMMEDIATE")
+                row = con.execute("SELECT value FROM app_settings WHERE key=?", (_BUDGET_KEY,)).fetchone()
+                data = json.loads(row[0]) if row and row[0] else {}
+                used = int(data.get("used", 0)) if data.get("date") == self._date else 0
+                if used + n > self.limit:
+                    raise BudgetExhausted("daily", self.limit)
+                con.execute("INSERT INTO app_settings(key,value,updated_at) VALUES(?,?,datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+                            (_BUDGET_KEY,json.dumps({"date":self._date,"used":used+n})))
+                con.commit()
+                self._used = used+n
+            except BudgetExhausted:
+                con.rollback()
+                raise
+            except Exception:
+                con.rollback()
+                raise BudgetExhausted("daily_unavailable", self.limit)
+            finally:
+                con.close()
 
     def snapshot(self) -> dict:
         return {"date": self._date, "limit": self.limit, "used": self._used,
@@ -773,6 +796,23 @@ class FetchOutcome:
             "content_encoding": self.content_encoding, "raw_bytes": self.raw_bytes,
             "body_truncated_reason": self.body_truncated_reason,
         }
+
+
+@dataclass
+class RequestContext:
+    source_id: str
+    budget: RequestBudget
+    daily: object
+    admission_fingerprint: str = ""
+    task_id: str = ""
+    request_type: str = "collect"
+    cancel_check: object = None
+    deadline_seconds: float = 30.0
+
+    def client(self):
+        return HttpClient(budget=self.budget, daily=self.daily,
+                          cancel_check=self.cancel_check,
+                          total_deadline_s=self.deadline_seconds)
 
 
 class HttpClient:
@@ -866,7 +906,7 @@ class HttpClient:
             self._bump("cancel_check_error")
             out.error_message = "cancel_check() 抛异常：%s: %s" % (type(exc).__name__,
                                                                    str(exc)[:120])
-            return False
+            cancelled = True
         if not cancelled:
             return False
         out.error_type = "CANCELLED"
@@ -885,10 +925,22 @@ class HttpClient:
         if self._check_cancel(out):
             return False
         try:
-            if self.budget is not None:
-                self.budget.take(1)
+            with _ATTEMPT_LOCK:
+                return self._charge_locked(out, url=url)
+        except BudgetExhausted as exc:
+            self._bump("budget_denied")
+            out.error_type = "REQUEST_BUDGET"
+            out.reason_code = exc.reason_code
+            return False
+
+    def _charge_locked(self, out, *, url):
+        try:
+            if self.budget is not None and self.budget.remaining < 1:
+                raise BudgetExhausted(self.budget.scope, self.budget.max_requests)
             if self.daily is not None:
                 self.daily.take(1)
+            if self.budget is not None:
+                self.budget.take(1)
             return True
         except BudgetExhausted as exc:
             self._bump("budget_denied")
@@ -918,29 +970,8 @@ class HttpClient:
 
     # ---- robots 取回（固定 512KB 上限 + 整体 deadline，与其它路径共用读取器）
     def get_text_probe(self, url: str, timeout: float = 10.0) -> tuple[int | None, str | None]:
-        out = FetchOutcome(requested_url=url)
-        try:
-            pin = self._pin(url)
-        except UnsafeURLError:
-            return None, None
-        if not self._charge_attempt(out, url=url):
-            return None, None
-        deadline_at = time.monotonic() + float(self.total_deadline_s)
-        headers = {"Host": pin.host_header} if pin is not None else None
-        target = pin.request_url if pin is not None else url
-        try:
-            with self._client(pin) as c:
-                with c.stream("GET", target, timeout=timeout, headers=headers) as r:
-                    self._bump("attempts")
-                    # 与成功/错误路径**同一个**读取器：分块 + 硬上限 + 分块间 deadline 检查。
-                    # 不能先 r.read()/r.content 再切片，否则一个 120MB 的 robots.txt 会先整块进内存。
-                    read = netguard.read_bounded(r, max_bytes=ROBOTS_MAX_BYTES,
-                                                 deadline_at=deadline_at)
-                    status = r.status_code
-                self._bump("requests")
-                return status, read.body.decode("utf-8", "replace")
-        except Exception:  # noqa: BLE001
-            return None, None
+        out = self.get(url)
+        return out.status, out.content[:ROBOTS_MAX_BYTES].decode("utf-8", "replace") if out.content else None
 
     # ---- 主入口
     def get(self, url: str, *, etag: str | None = None, last_modified: str | None = None,
@@ -984,7 +1015,6 @@ class HttpClient:
         pin = first_pin
         while True:
             attempt += 1
-            out.attempts = attempt
             remaining = self.total_deadline_s - (time.monotonic() - t_start)
             if remaining <= 0:
                 out.error_type = "TIMEOUT"
@@ -1041,6 +1071,7 @@ class HttpClient:
             # 否则 30s 的读超时会突破整体 deadline（慢速吐字节场景的核心漏洞）。
             read_timeout = max(1.0, min(float(self.timeout[1]), remaining))
             t0 = time.monotonic()
+            out.attempts += 1
             self._bump("attempts")        # 真实发出计数（Phase B 用它比对"请求数 == 扣账数"）
             try:
                 with self._client(pin) as c:
@@ -1190,12 +1221,13 @@ class HttpClient:
             out.error_type = "SSRF_BLOCKED"
             out.error_message = str(exc)
             return out
-        if not self._charge_attempt(out, url=url):
-            return out
         if pin is not None:
             out.pinned_ip = pin.ip
             out.resolved_ips = list(pin.resolved)
         self.limiter.wait(urlsplit(url).hostname or "", sleep=self.sleep)
+        if not self._charge_attempt(out, url=url):
+            return out
+        out.attempts += 1
         t0 = time.monotonic()
         self._bump("attempts")
         try:

@@ -453,7 +453,8 @@ def test_historical_evidence_over_30_days_unified_across_tables(monkeypatch):
     url = "https://archive.v42test.org/policy-background"
     body = (
         f"Published on {old_dt}. Under Article 14 of the Regulatory Framework, operators must "
-        "retain audit logs for 36 months and submit bi-annual compliance attestations. " * 2
+        "retain audit logs for 36 months and submit bi-annual compliance attestations. "
+        "The archive contains the original implementation rules and their publication history."
     )
     router = _FakeRouter({
         url: {"text": body, "html": f'<html><head><meta name="pubdate" content="{old_dt}"></head><body><p>{body}</p></body></html>'}
@@ -508,6 +509,16 @@ def test_historical_evidence_over_30_days_unified_across_tables(monkeypatch):
 # ======================================================================
 def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monkeypatch):
     monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0})
+    # This positive scenario has verified publishers; domains/AI labels alone
+    # are no longer independent identity evidence.
+    from _v063_identity_fixture import known_source
+    original_ingest = ingest.ingest_result
+    def governed_ingest(**kwargs):
+        result = original_ingest(**kwargs)
+        if result.get("ok"):
+            known_source([result["article_id"]])
+        return result
+    monkeypatch.setattr(ingest, "ingest_result", governed_ingest)
 
     # ---- 场景 A：跨任意两家非美通社域名转载同一篇通讯社/新闻稿（带不同电头前缀）
     press_core = (
@@ -631,11 +642,13 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
     u_doi2 = "https://pubmed-mirror.v42test.org/2026/11/28/record"
     doi_txt1 = (
         "DOI: 10.1038/s41586-026-99881-2. Randomized trial of 1,240 patients showed "
-        "a 38.5% reduction in 90-day hospital readmission with the biomarker protocol. " * 2
+        "a 38.5% reduction in 90-day hospital readmission with the biomarker protocol. "
+        "The investigators describe their methods and participant selection in the original paper."
     )
     doi_txt2 = (
         "Indexed abstract (doi:10.1038/s41586-026-99881-2). Trial of 1,240 patients demonstrated "
-        "a 38.5% reduction in 90-day hospital readmission under the biomarker protocol. " * 2
+        "a 38.5% reduction in 90-day hospital readmission under the biomarker protocol. "
+        "This record indexes the same trial and links to the journal version of record."
     )
     router_doi = _FakeRouter({
         u_doi1: {"text": doi_txt1, "html": f'<html><head><meta name="citation_publication_date" content="2026/11/28"></head><body>{doi_txt1}</body></html>'},

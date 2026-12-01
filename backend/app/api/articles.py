@@ -146,7 +146,10 @@ def _apply_filters(q, *, domain=None, subdomain=None, country=None, region=None,
                    topic_ids=None):
     if not include_dups:
         q = q.where(Article.duplicate_of.is_(None))
-    if domain:
+    if domain == "__UNKNOWN__":
+        from ..registry.domain_taxonomy import RESEARCH_DOMAINS
+        q = q.where(or_(Article.primary_domain.is_(None), Article.primary_domain.notin_(RESEARCH_DOMAINS)))
+    elif domain:
         q = q.where(or_(Article.primary_domain == domain,
                         Article.secondary_domains.like("%%%s%%" % domain)))
     if country:
@@ -177,8 +180,12 @@ def _apply_filters(q, *, domain=None, subdomain=None, country=None, region=None,
 
 
 def _base_query():
+    latest_analysis = (select(ArticleAnalysis.id)
+                       .where(ArticleAnalysis.article_id == Article.article_id)
+                       .order_by(ArticleAnalysis.analyzed_at.desc(), ArticleAnalysis.id.desc())
+                       .limit(1).correlate(Article).scalar_subquery())
     return (select(Article, ArticleAnalysis, Publisher, UserArticleState)
-            .outerjoin(ArticleAnalysis, ArticleAnalysis.article_id == Article.article_id)
+            .outerjoin(ArticleAnalysis, ArticleAnalysis.id == latest_analysis)
             .outerjoin(Publisher, Publisher.pub_id == Article.pub_id)
             .outerjoin(UserArticleState, UserArticleState.article_id == Article.article_id))
 
@@ -207,7 +214,10 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
                   quality: str | None = Query(None, description="快捷质量筛选: %s"
                                               % ",".join(QUALITY_TABS)),
                   value_tier: str | None = None, content_kind: str | None = None,
-                  time_state: str | None = None, include_backfill: bool = True):
+                  time_state: str | None = None, include_backfill: bool = True,
+                  domain_scope: str = "any", material_view: str = "all",
+                  content_grade: str | None = None, publisher_role: str | None = None,
+                  exclude_future: bool = False):
     with session_scope() as s:
         if q:
             ids, _mode = _search_article_ids(q, limit=500)
@@ -247,6 +257,27 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
                               region=region, lang=lang, content_type=content_type,
                               pub_id=pub_id, ch_id=ch_id, tier=tier, min_score=min_score,
                               read=read, starred=starred, since_hours=since_hours)
+        if domain and domain != "__UNKNOWN__" and domain_scope == "primary":
+            base = base.where(Article.primary_domain == domain)
+        from .common import material_fields
+        from ..events.source_identity import _load_registry
+        lookup = _load_registry(s)
+        eligible = []
+        counts = {"future": 0, "no_body": 0, "index": 0}
+        candidates = s.execute(base).all()
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        for a, an, pub, st in candidates:
+            fields = material_fields(a, lookup)
+            future = a.time_state == "FUTURE_DATE" or (a.published_at is not None and a.published_at.replace(tzinfo=None) > now)
+            no_body = not (a.clean_content or "").strip() or fields["content_grade"] in ("METADATA", "MISSING")
+            nonprimary = not fields["is_primary_material"]
+            if content_grade and fields["content_grade"] not in content_grade.split(","): continue
+            if publisher_role and fields["publisher_role"] not in publisher_role.split(","): continue
+            if exclude_future and future: continue
+            counts["future"] += int(future); counts["no_body"] += int(no_body); counts["index"] += int(nonprimary)
+            if material_view == "readable" and (future or no_body or nonprimary): continue
+            eligible.append(a.article_id)
+        base = base.where(Article.article_id.in_(eligible))
         sub = base.subquery()
         total = s.execute(select(func.count()).select_from(sub)).scalar_one()
         if sort in ("importance", "global"):
@@ -258,9 +289,13 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
         else:
             base = base.order_by(Article.published_at.desc().nullslast(),
                                  Article.collected_at.desc())
+        base = base.order_by(Article.article_id.desc())
         rows = s.execute(base.offset((page - 1) * size).limit(size)).all()
         items = [article_card(a, an, pub, st) for a, an, pub, st in rows]
-    return Page(items, total, page, size).as_dict()
+    result = Page(items, total, page, size).as_dict()
+    result["material_summary"] = {"total": len(candidates), "visible": total,
+                                  "hidden": len(candidates)-total, "counts": counts}
+    return result
 
 
 @router.get("/articles/{article_id}")

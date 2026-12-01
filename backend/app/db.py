@@ -44,6 +44,7 @@ def _make_engine():
 
 engine = _make_engine()
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False, class_=Session)
+from . import evidence_version as _evidence_version  # register centralized evidence guard
 
 
 @contextmanager

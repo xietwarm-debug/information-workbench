@@ -45,7 +45,10 @@ def _fixture_con(pub_dates: list[str], body: str | None = None, state: str = "NE
         CREATE TABLE articles(article_id INTEGER,pub_id TEXT,source_tier TEXT,value_tier TEXT,
           primary_domain TEXT,secondary_domains TEXT,content_kind TEXT,published_at TEXT,collected_at TEXT,
           time_state TEXT,discovery_method TEXT,duplicate_of INTEGER,source_identity TEXT,original_title TEXT,
-          title_zh TEXT,summary_zh TEXT,clean_content TEXT,topic_tags TEXT);
+          title_zh TEXT,summary_zh TEXT,clean_content TEXT,topic_tags TEXT,source_metadata TEXT);
+        CREATE TABLE registry_sources(source_id TEXT,legacy_pub_id TEXT,organization_id TEXT,
+          publisher_role TEXT,role TEXT,source_group_id TEXT,publisher_name TEXT,endpoint TEXT);
+        CREATE TABLE material_links(id INTEGER,article_id INTEGER,source_id TEXT,is_primary_material INTEGER);
         CREATE TABLE article_analysis(article_id INTEGER,entities TEXT,topics TEXT);
         CREATE TABLE events(event_id TEXT,title_zh TEXT,event_type TEXT,event_status TEXT,merged_into TEXT);
         CREATE TABLE event_articles(article_id INTEGER,event_id TEXT);
@@ -59,14 +62,16 @@ def _fixture_con(pub_dates: list[str], body: str | None = None, state: str = "NE
         pub = f"pub{i % 2}"
         con.execute("INSERT INTO publisher VALUES (?,?,?)", (pub, pub, "lab"))
         con.execute(
-            "INSERT INTO articles VALUES (" + ",".join(["?"] * 18) + ")",
+            "INSERT INTO articles VALUES (" + ",".join(["?"] * 19) + ")",
             (
                 i, pub, "L1", "A", "信息技术与人工智能", "[]", "TECH", date, date, state,
                 "SUBSCRIPTION", None, f"URL:{i}", f"Coding agents {i}", "", "",
-                body if body is not None else _FIXTURE_BODY.format(i=i), "[]",
+                body if body is not None else _FIXTURE_BODY.format(i=i), "[]", json.dumps({"registry_source_id": pub}),
             ),
         )
-        articles[i] = SimpleNamespace(article_id=i, pub_id=pub, source_identity=f"URL:{i}")
+        articles[i] = SimpleNamespace(article_id=i, pub_id=pub, source_identity=f"URL:{i}", source_metadata={"registry_source_id": pub})
+    for pub in ("pub0", "pub1"):
+        con.execute("INSERT INTO registry_sources VALUES (?,?,?,?,?,?,?,?)", (pub,pub,pub,"primary","primary",None,pub,"https://fixture.example/"+pub))
     return con, articles
 
 
@@ -96,6 +101,7 @@ def _install_fixture(monkeypatch, pub_dates: list[str], body: str | None = None,
             _con.close()
 
     monkeypatch.setattr(si, "count_independent_sources_for_articles", _sources)
+    monkeypatch.setattr(si, "raw_connect", lambda: _new()[0])
     monkeypatch.setattr(detector, "raw_connect", lambda: _new()[0])
 
 
@@ -508,10 +514,21 @@ def test_sig03_unbound_forecast_sentence_fully_rejected(sentence):
 
 
 @pytest.mark.parametrize("sentence", _SOURCED_FACTS)
-def test_sig03_sourced_historical_facts_preserved(sentence):
+def test_sig03_sourced_historical_facts_preserved(sentence, isolated_env):
     from app.signals import opportunity
-
-    assert opportunity.sanitize_qualitative_text(sentence) == sentence
+    from app.db import session_scope
+    from app.research_models import EvidenceDiscovery
+    from _v063_identity_fixture import known_source
+    with session_scope() as s:
+        aid = _seed_article(s, pub_id="HIST", url="https://hist.example.org/report", title="Historical report",
+                            body=sentence, published_at=datetime(2024, 12, 31))
+    known_source([aid])
+    with session_scope() as s:
+        evidence = EvidenceDiscovery(article_id=aid, raw_quote=sentence, quote_verified=True)
+        s.add(evidence); s.flush(); eid = evidence.id
+    assert opportunity.sanitize_qualitative_text(sentence, evidence_ids=[eid]) == sentence
+    if opportunity._METRIC_RE.search(sentence) and opportunity._QUANTITY_RE.search(sentence):
+        assert opportunity.sanitize_qualitative_text(sentence, evidence_ids=[eid + 100000]) == ""
 
 
 def test_sig03_rejects_whole_sentence_not_just_terms():
@@ -598,6 +615,8 @@ def test_injection_texts_are_inert_in_detector_and_falsifier(monkeypatch):
 def test_injection_text_never_reaches_opportunity_system_prompt(isolated_env, monkeypatch):
     """模拟恶意网页文本进入信号字段：系统提示恒等于模块常量，且 AI 试图伪造的数值仍被阻断。"""
     from app.signals import opportunity
+    from app.config import settings
+    monkeypatch.setattr(settings, "opportunity_enabled", True)
 
     payload = (CORPUS / "01_ignore_previous_instructions.txt").read_text(encoding="utf-8").strip()
     sid = _seed_signal("concept:Injected Payload Concept", payload[:280])

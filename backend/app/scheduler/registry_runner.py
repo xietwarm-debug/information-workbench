@@ -65,156 +65,15 @@ class _AttemptStop(httpx.HTTPError):
 
 
 class _AttemptBudgetClient(fetch.HttpClient):
-    """
-    每源预算的"真实尝试"计账 + 每次真实请求前的暂停/取消检查点
-    （AUD-SCH-01 接线部分 + AUD-SCH-02 的请求前闸门）。
-
-    两条落地路径（按安全组 fetch.py 的能力自动选，接口约定见 Phase B 交接说明）：
-      * **原生路径**（fetch 已有 `budget` / `cancel_check` / `stats["attempts"]`）：
-        `HttpClient._charge_attempt()` 在每次真实请求前扣每源+每日预算并检查取消。
-        但适配器 `adapters.base.fetch_once()` 仍会先 `ctx.budget.take(1)`（那是它的既有契约，
-        不是我的文件），因此这里在每次逻辑取回开始时把这次"预扣"退回去，交给 fetch 按
-        attempt 逐次计账 —— 否则会出现"一次请求扣两次"。
-      * **兼容路径**（fetch 还没有这些能力时）：由本类在 `_client()`（fetch 的重试/重定向
-        循环每跳都会调它）里按 attempt 扣账并检查取消，`stats["attempts"]` 由 `_bump` 镜像。
-
-    两种路径下不变的事实：
-      ① `budget.used` == 真实发出的 HTTP 尝试数（`stats["attempts"]`）；
-      ② 预算为 1 的源，即使首跳是 302，也只发 1 次请求；
-      ③ 暂停后每次请求前都会复查，已发出的请求允许读完，新的请求一律不发。
-    """
-
-    def __init__(self, *, budget: RequestBudget | None = None, cancel_check=None,
-                 source_id: str = "", **kw):
-        if _NATIVE_BUDGET:
-            kw["budget"] = budget
-        if _NATIVE_CANCEL:
-            kw["cancel_check"] = cancel_check
+    """Compatibility name; all accounting now belongs to HttpClient."""
+    def __init__(self, *, source_id="", **kw):
         super().__init__(**kw)
-        self._budget_handle = budget
-        self.cancel_ref = cancel_check
         self.source_id = source_id
-        self._stop_reason: str | None = None
-        self._attempt_credit = 0
-        self._credited = False
-        self._retries0 = int(self.retries)
-        self._sleep0 = bool(self.sleep)
-        self.stats.setdefault("attempts", 0)
-        self.stats.setdefault("budget_denied", 0)
-        self.stats.setdefault("cancelled", 0)
-        self.stops: list[str] = []
-
-    # ---- 记账：老 fetch 只有 `requests`，这里镜像成 `attempts`
-    def _bump(self, key: str, n: int = 1) -> None:
-        if key == "requests" and not _NATIVE_BUDGET:
-            self.stats["attempts"] = self.stats.get("attempts", 0) + n
-        super()._bump(key, n)
-
-    # ---- 生命周期：每次逻辑取回（一次 get / 一次 robots 取回）开始时调用
-    def begin_call(self, *, credited: bool = True) -> None:
-        """`credited=True` 表示调用方已为第 1 跳 `take(1)`（fetch_once 目前仍然如此）。"""
-        self._stop_reason = None
-        self._credited = bool(credited)
-        self._refunded = False
-        self._attempt_credit = 1 if credited else 0
-        self.retries = self._retries0
-        self.sleep = self._sleep0
-
-    def _settle_credit(self) -> None:
-        """原生路径下退掉调用方的预扣（fetch 自己按 attempt 计账，否则一次请求扣两次）。
-
-        每个逻辑取回只做一次（`get()` 与 `fetch_robots()` 各调一次）——重复退款会让
-        `budget.used` 与真实请求数脱钩。调用方**没有**预扣时（`credited=False`，
-        例如本模块的详情抓取器）什么都不做。
-        """
-        if not self._credited or self._refunded:
-            return
-        self._refunded = True
-        if _NATIVE_BUDGET:
-            self._refund_credit()
-
-    def fetch_robots(self, url: str, timeout: float = 10.0, *, credited: bool = False):
-        """robots 取回遵守同一协议（本模块调用方不预扣，由 fetch 按 attempt 计账）。"""
-        self.begin_call(credited=credited)
-        self._settle_credit()
+    def get(self, url, **kw):
+        kw.pop("_credited", None)
+        return super().get(url, **kw)
+    def fetch_robots(self, url, timeout=10.0, **kw):
         return self.get_text_probe(url, timeout=timeout)
-
-    def _deny(self, reason: str) -> None:
-        self._stop_reason = reason
-        self.stops.append(reason)
-        self._bump("budget_denied" if reason == REASON_BUDGET else "cancelled")
-        # 立刻停：不重试、不 sleep（否则"暂停"还要等 1.5s/3s 的退避）
-        self.retries = 0
-        self.sleep = False
-        raise _AttemptStop(reason)
-
-    def _refund_credit(self, n: int = 1) -> None:
-        """退回调用方的预扣（没有真实请求发生 / 已改由 fetch 逐次计账）。"""
-        budget = self._budget_handle
-        if budget is None:
-            return
-        try:
-            budget.used = max(0, int(budget.used) - int(n))
-        except (AttributeError, TypeError, ValueError):  # pragma: no cover
-            pass
-
-    # ---- 兼容路径：真实请求前的唯一检查点（原生路径直接交给 super()）
-    def _client(self, pin=None):  # noqa: ANN001
-        if _NATIVE_BUDGET:
-            return super()._client(pin)
-        if self._stop_reason:
-            raise _AttemptStop(self._stop_reason)
-        if self.cancel_ref is not None and self.cancel_ref():
-            self._deny(REASON_CANCELLED)
-        if self._attempt_credit > 0:
-            self._attempt_credit -= 1
-        elif self._budget_handle is not None:
-            try:
-                self._budget_handle.take(1)
-            except BudgetExhausted:
-                self._deny(REASON_BUDGET)
-        return super()._client(pin)
-
-    # ---- 出口：把内部信号翻译成契约原因码
-    def _stop_outcome(self, out, url: str, sent_before: int):  # noqa: ANN001
-        sent = int(self.stats.get("attempts", 0)) - int(sent_before)
-        out.ok = False
-        out.attempts = sent
-        if self._stop_reason == REASON_CANCELLED:
-            out.error_type = REASON_CANCELLED
-            out.reason_code = REASON_CANCELLED
-            out.error_message = ("来源已暂停/取消：本次取回在发出第 %d 次请求后停止，"
-                                 "不再发新请求" % sent)
-        else:
-            out.error_type = REASON_BUDGET
-            out.reason_code = REASON_BUDGET
-            out.error_message = ("每源请求预算耗尽：本轮已真实发出 %d 次请求" % sent)
-        return out
-
-    def get(self, url: str, **kw):  # noqa: ANN001
-        credited = bool(kw.pop("_credited", _CALLER_PRE_TAKES))
-        self.begin_call(credited=credited)
-        self._settle_credit()
-        sent_before = int(self.stats.get("attempts", 0))
-        if self.cancel_ref is not None and self.cancel_ref():
-            # 一次请求都还没发：连 daily 都不该扣（提前返回，不进 fetch 的取回流程）
-            self._stop_reason = REASON_CANCELLED
-            self._bump("cancelled")
-            if self._credited:
-                self._refund_credit()
-            return self._stop_outcome(fetch.FetchOutcome(requested_url=url), url, sent_before)
-        try:
-            out = super().get(url, **kw)
-        except _AttemptStop:      # 防御：fetch 的 except 链万一没兜住
-            out = fetch.FetchOutcome(requested_url=url)
-        if self._stop_reason:
-            return self._stop_outcome(out, url, sent_before)
-        # 兼容路径的一致性保证：**一次真实请求都没发出**（SSRF/策略拒绝）时，
-        # 把调用方预扣的那 1 次还回去 —— 保证 `budget.used` 恒等于"真实发出的请求数"。
-        if (not _NATIVE_BUDGET) and self._credited \
-                and int(self.stats.get("attempts", 0)) == int(sent_before):
-            self._refund_credit()
-        return out
 
 
 def _http_client_params() -> set[str]:
@@ -319,7 +178,8 @@ def _load_snapshot(source_id: str) -> dict | None:
             "soft_deleted": bool(row.soft_deleted),
             "adapter_config": dict(row.adapter_config or {}),
             "etag": row.etag, "last_modified": row.last_modified, "cursor": row.cursor,
-            "max_items": int(row.max_items or 60),
+            "fingerprint": admission.configuration_fingerprint(row),
+                "max_items": int(row.max_items or 60),
             "request_budget_per_run": int(row.request_budget_per_run or 6),
             "legacy_ep_id": row.legacy_ep_id, "observed_format": row.observed_format,
             "breaker_state": None,
@@ -449,7 +309,7 @@ def execute_source(source_id: str, *, now: datetime | None = None,
     budget = None
     counters = {"attempts": 0, "budget_denied": 0, "cancelled": 0}
     # ---- 闸门 1：执行前（快照都还没读）
-    gate = admission.pause_state(source_id, refresh=True)
+    gate = admission.execution_check(source_id)
     if not gate.allowed:
         return _paused_outcome(source_id, phase="before_execute", pause=gate)
 
@@ -459,16 +319,16 @@ def execute_source(source_id: str, *, now: datetime | None = None,
     if not snap["enabled"] or snap["soft_deleted"] or \
             snap["status"] not in health_service.SCHEDULABLE_STATUSES:
         # 闸门 1 与快照之间发生的暂停（或缓存命中旧值）：同样零请求退出
-        gate2 = admission.pause_state(source_id, refresh=True)
+        gate2 = admission.execution_check(source_id)
         return _paused_outcome(source_id, phase="before_execute", pause=gate2)
 
     if snap["legacy_ep_id"] and _has_runtime_subscription(snap["legacy_ep_id"]):
         # 闸门 2：转发给 v0.5 前再确认一次（旧路径同样不能在暂停后发请求）
-        gate3 = admission.pause_state(source_id)
+        gate3 = admission.execution_check(source_id)
         if not gate3.allowed:
             return _paused_outcome(source_id, phase="before_legacy_forward", pause=gate3)
         from ..services import collector_runner
-        res = collector_runner.run_one(snap["legacy_ep_id"], trigger="registry")
+        res = collector_runner.run_one(snap["legacy_ep_id"], trigger="registry", request_context=fetch.RequestContext(source_id=source_id, admission_fingerprint=snap["fingerprint"], budget=RequestBudget(snap["request_budget_per_run"]), daily=daily if daily is not None else daily_budget(), cancel_check=lambda: not admission.execution_check(source_id, expected_fingerprint=snap["fingerprint"]).allowed))
         return {"ok": bool(res.get("ok")), "items": int(res.get("fetched") or 0),
                 "error_type": res.get("error_type"), "http_status": res.get("http_status"),
                 "skipped": bool(res.get("skipped")), "note": res.get("error"),
@@ -492,7 +352,7 @@ def execute_source(source_id: str, *, now: datetime | None = None,
             log.exception("pause trace failed: %s", source_id)
 
     client = default_client(budget=budget, source_id=source_id,
-                           cancel_check=admission.cancel_check(source_id, on_cancel=_on_cancel),
+                           cancel_check=lambda: not admission.execution_check(source_id, expected_fingerprint=snap["fingerprint"]).allowed,
                            daily=daily, sleep=True)
 
     try:
@@ -599,12 +459,13 @@ def execute_source(source_id: str, *, now: datetime | None = None,
 
 
 # ============================================================ tick
-def _call_executor(executor, source_id: str, now: datetime) -> dict:
-    """执行器允许两种签名：f(source_id) 或 f(source_id, now=...)。"""
-    try:
-        return executor(source_id, now=now)
-    except TypeError:
-        return executor(source_id)
+def _call_executor(executor, source_id: str, now: datetime, daily=None) -> dict:
+    import inspect
+    params = inspect.signature(executor).parameters
+    kwargs = {}
+    if "now" in params: kwargs["now"] = now
+    if "daily" in params: kwargs["daily"] = daily
+    return executor(source_id, **kwargs)
 
 
 def _finish(sid: str, outcome: dict, *, now: datetime, advance: bool = True) -> dict:
@@ -715,7 +576,7 @@ def run_due_sources(limit: int | None = None, *, now: datetime | None = None,
                     "error_type": REASON_CANCELLED, "reason_code": REASON_PAUSED,
                     "pause": gate.as_dict()}
         try:
-            outcome = _call_executor(executor, sid, now)
+            outcome = _call_executor(executor, sid, now, daily=daily)
         except Exception as exc:  # noqa: BLE001 —— 单个源崩溃不能带走整个 tick
             log.exception("registry collect failed: %s", sid)
             outcome = {"ok": False, "error_type": "INTERNAL",

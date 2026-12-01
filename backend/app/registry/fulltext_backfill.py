@@ -400,30 +400,8 @@ def _reanchor_evidence(session: Session, article_id: int, new_text: str) -> dict
       * 定位不到 → `quote_verified=0` + `quote_match_kind='reanchor_failed'`（留痕，不删证据）；
       * 出现多次 → 取第一次出现，并标 `quote_match_kind='reanchor_ambiguous'`。
     """
-    out = {"refs_checked": 0, "refs_reanchored": 0, "refs_invalidated": 0}
-    try:
-        from ..research_models import EvidenceDiscovery
-    except Exception:  # noqa: BLE001
-        return out
-    rows = session.query(EvidenceDiscovery).filter(
-        EvidenceDiscovery.article_id == article_id).all()
-    for r in rows:
-        quote = (r.raw_quote or "").strip()
-        if not quote or len(quote) < 8:
-            continue
-        out["refs_checked"] += 1
-        idx = new_text.find(quote)
-        if idx < 0:
-            r.quote_verified = False
-            r.quote_match_kind = "reanchor_failed"
-            out["refs_invalidated"] += 1
-            continue
-        r.char_start = idx
-        r.char_end = idx + len(quote)
-        if new_text.count(quote) > 1:
-            r.quote_match_kind = "reanchor_ambiguous"
-        out["refs_reanchored"] += 1
-    return out
+    from ..evidence_version import reanchor_article
+    return reanchor_article(session, article_id, new_text)
 
 
 def apply_fulltext(session: Session, art: Article, *, content: str, raw_html: str | None,

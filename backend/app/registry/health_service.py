@@ -661,6 +661,9 @@ def _due_candidates(now: datetime) -> list[RegistrySource]:
         health = {h.source_id: h for h in session.execute(select(SourceHealth)).scalars().all()}
         out: list[RegistrySource] = []
         for row in rows:
+            from .admission import valid_receipt
+            if not valid_receipt(session, row, now=now):
+                continue
             nxt = _naive(row.next_run_at)
             if nxt is not None and nxt > now:
                 continue                  # 还没到期
@@ -725,6 +728,11 @@ def claim_due(limit: int = 24, *, now: datetime | None = None,
         for row in candidates:
             if len(claimed) >= allowed:
                 break
+            # BEGIN IMMEDIATE prevents a configuration writer from racing this
+            # fresh receipt check and the claim. A stale candidate is not authority.
+            from .admission import execution_check, configuration_fingerprint
+            if not execution_check(row.source_id, configuration_fingerprint(row)).allowed:
+                continue
             cur = con.execute(
                 "UPDATE registry_sources SET claimed_at=?, claimed_by=? "
                 "WHERE source_id=? AND claimed_at IS NULL AND enabled=1 AND soft_deleted=0",

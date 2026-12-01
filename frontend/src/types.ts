@@ -28,6 +28,8 @@ export interface ValueDetail {
 }
 
 export interface ArticleCard {
+  content_grade?: string | null;
+  content_source?: string | null;
   article_id: number;
   title: string | null;
   title_zh: string | null;
@@ -180,7 +182,7 @@ export interface ArticleDetail extends Omit<ArticleCard, "publisher" | "language
   raw_content?: string | null;
 }
 
-export interface Page<T> { items: T[]; total: number; page: number; size: number; pages: number }
+export interface Page<T> { material_summary?: {total: number; visible: number; hidden: number; counts: {future: number; no_body: number; index: number}}; items: T[]; total: number; page: number; size: number; pages: number }
 
 export interface Facet { value: string; count: number }
 
@@ -980,6 +982,8 @@ export interface OpportunityHypothesis {
 }
 
 export interface WeakSignalItem {
+  opportunity_enabled?: boolean;
+  hypothesis_status?: string | null;
   signal_id: string;
   title: string;
   summary?: string | null;
@@ -1019,6 +1023,9 @@ export interface WeakSignalDetail extends WeakSignalItem {
     published_at?: string | null;
     url?: string | null;
     quote?: string | null;
+    quote_verified?: boolean;
+    content_digest?: string | null;
+    verification_status?: string | null;
   }[];
   linked_claims?: {
     claim_id: number;

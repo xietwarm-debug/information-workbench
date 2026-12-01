@@ -485,8 +485,8 @@ def verify_signal_counter_evidence(
         non_art_weak = sum(1 for c in existing_ce if c.impact == "WEAKENS" and not c.article_id)
         non_art_fals = sum(1 for c in existing_ce if c.impact == "FALSIFIES" and not c.article_id)
 
-        weak_ind = (si.count_independent_sources_for_articles(weak_aids, session=s) if weak_aids else 0) + non_art_weak
-        fals_ind = (si.count_independent_sources_for_articles(fals_aids, session=s) if fals_aids else 0) + non_art_fals
+        weak_ind = (si.count_independent_sources_for_articles(weak_aids, session=s) if weak_aids else 0)
+        fals_ind = (si.count_independent_sources_for_articles(fals_aids, session=s) if fals_aids else 0)
 
         sig.counter_evidence_count = len(existing_ce)
         deb = dict(sig.debiasing_json or {})

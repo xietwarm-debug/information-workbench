@@ -245,6 +245,8 @@ def scan_and_persist(
 
 
 def _serialize_signal_item(row: WeakSignal, ce_list: list[SignalCounterEvidence] | None = None, hyp: OpportunityHypothesisRow | None = None) -> dict:
+    from ..config import settings
+    opportunity_enabled = bool(getattr(settings, "opportunity_enabled", False))
     ces = [
         {
             "id": c.id,
@@ -262,7 +264,7 @@ def _serialize_signal_item(row: WeakSignal, ce_list: list[SignalCounterEvidence]
         for c in (ce_list or [])
     ]
     hyp_dict = None
-    if hyp is not None:
+    if hyp is not None and opportunity_enabled and hyp.status != "EVIDENCE_STALE":
         hyp_dict = {
             "hypothesis_id": hyp.hypothesis_id,
             "title": hyp.title,
@@ -321,6 +323,8 @@ def _serialize_signal_item(row: WeakSignal, ce_list: list[SignalCounterEvidence]
         "user_note": row.user_note,
         "counter_evidences": ces,
         "hypothesis": hyp_dict,
+        "opportunity_enabled": opportunity_enabled,
+        "hypothesis_status": hyp.status if hyp is not None else None,
         "debiasing_check": row.debiasing_json,
     }
 
@@ -431,7 +435,12 @@ def get_signal_detail(signal_id: str) -> dict | None:
         base = _serialize_signal_item(row, ces, hyp)
         eids = list(row.linked_event_ids or [])
         cids = list(row.linked_claim_ids or [])
-        ev_quote_by_aid = {lk.article_id: lk.quote_snippet for lk in ev_links}
+        ev_quote_by_aid = {lk.article_id: lk.quote_snippet for lk in ev_links if lk.quote_verified}
+        ev_status_by_aid = {lk.article_id: {
+            "quote_verified": bool(lk.quote_verified), "content_digest": lk.content_digest,
+            "verification_status": lk.verification_status, "verified_at": _iso(lk.verified_at),
+            "char_start": lk.char_start, "char_end": lk.char_end,
+        } for lk in ev_links}
         aids = [lk.article_id for lk in ev_links] or list(row.linked_article_ids or [])
 
         snap_list = [
@@ -471,6 +480,7 @@ def get_signal_detail(signal_id: str) -> dict | None:
             ).fetchall():
                 d = dict(r)
                 d["quote"] = ev_quote_by_aid.get(int(d["article_id"]))
+                d.update(ev_status_by_aid.get(int(d["article_id"]), {"quote_verified": False, "verification_status": "UNVERIFIED"}))
                 linked_articles.append(d)
 
         linked_claims = []

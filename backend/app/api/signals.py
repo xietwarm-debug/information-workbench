@@ -97,7 +97,7 @@ def create_hypothesis(signal_id: str, body: HypothesisIn | None = None):
     b = body or HypothesisIn()
     r = sig_service.generate_hypothesis(signal_id, use_ai=bool(b.use_ai))
     if not r.get("ok"):
-        raise HTTPException(status_code=404, detail=r.get("error") or "生成失败")
+        raise HTTPException(status_code=409 if r.get("error") == "OPPORTUNITY_DISABLED" else 404, detail=r.get("error") or "生成失败")
     return r
 
 

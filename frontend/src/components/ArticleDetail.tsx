@@ -202,6 +202,7 @@ export default function ArticleDetailPane({
   const processingMeta = getEnumMeta(PROCESSING_STATUS_META, data.processing_status, "状态未知");
   // ---- v0.6.2 正文三态：完整原文 / 仅摘要 / 正文缺失
   const contentState = contentStateOf({
+    content_grade: data.content_grade,
     content_completeness: data.content_completeness ?? null,
     extraction_status: data.extraction_status,
     clean_content: data.clean_content,
@@ -747,7 +748,7 @@ export default function ArticleDetailPane({
             </div>
           )}
 
-          {contentState === "FULL" && body ? (
+          {body && contentState !== "SUMMARY_ONLY" ? (
             <div data-testid="content-body" className={clsx("read-body", fontCls, fontFamilyCls)}>
               {body}
             </div>

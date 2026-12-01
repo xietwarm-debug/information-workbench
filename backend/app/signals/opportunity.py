@@ -124,8 +124,6 @@ def is_unbound_forecast_claim(sentence: str) -> bool:
     if not s.strip():
         return False
     has_quantity = bool(_QUANTITY_RE.search(s))
-    if has_quantity and _EVIDENCE_BINDING_RE.search(s) and not _NO_SOURCE_RE.search(s):
-        return False  # 有出处的历史事实 / 原始统计数字：保留
     if has_quantity and _metric_adjacent_quantity(s):
         return True
     if has_quantity and _METRIC_RE.search(s) and _PREDICTIVE_RE.search(s):
@@ -136,14 +134,48 @@ def is_unbound_forecast_claim(sentence: str) -> bool:
     return False
 
 
-def sanitize_qualitative_text(text: str | None) -> str:
+def _bound_historical_fact(sentence: str, evidence_ids: list[int]) -> bool:
+    """Only an exact, current, verified source quote can retain a historical number.
+
+    IDs are looked up locally; text prefixes and caller-supplied URLs confer no trust.
+    Forecasts remain disallowed even when a source makes them.
+    """
+    if _PREDICTIVE_RE.search(sentence) or not re.search(r"\b(?:19|20)\d{2}\b", sentence):
+        return False
+    from ..models import Article
+    from ..research_models import EvidenceDiscovery
+    from ..evidence_version import digest
+    from ..events.source_identity import independence_of_article, _load_registry
+    with session_scope() as session:
+        lookup = _load_registry(session)
+        for eid in evidence_ids:
+            if not isinstance(eid, int):
+                continue
+            evidence = session.get(EvidenceDiscovery, eid)
+            if not evidence or not evidence.quote_verified or evidence.verification_status != "CURRENT":
+                continue
+            article = session.get(Article, evidence.article_id)
+            if not article or not article.original_url or evidence.content_digest != digest(article.clean_content or ""):
+                continue
+            identity = independence_of_article(article, lookup=lookup)
+            if identity.uncertain or not identity.independent:
+                continue
+            quote = (evidence.raw_quote or "").strip()
+            if sentence.strip() == quote and (article.clean_content or "").count(quote) == 1:
+                return True
+    return False
+
+
+def sanitize_qualitative_text(text: str | None, *, evidence_ids: list[int] | None = None) -> str:
     """整句拒绝未绑定出处的财务/规模/成功率预测（不做术语替换，不留残值）。"""
     if not text:
         return ""
     raw = str(text).strip()
     kept: list[str] = []
     for sent in _split_sentences(raw):
-        if is_unbound_forecast_claim(sent):
+        numeric_claim = bool(_METRIC_RE.search(sent) and _QUANTITY_RE.search(sent))
+        if (is_unbound_forecast_claim(sent) or numeric_claim) and not (
+                evidence_ids and _bound_historical_fact(sent, evidence_ids)):
             continue
         kept.append(sent)
     return "".join(kept).strip()
@@ -222,6 +254,9 @@ def build_opportunity_hypothesis(
     use_ai: bool = True,
     model: str | None = None,
 ) -> dict:
+    from ..config import settings
+    if not getattr(settings, "opportunity_enabled", False):
+        return {"ok": False, "error": "OPPORTUNITY_DISABLED", "reason": "Opportunity generation requires independently validated evidence binding."}
     with session_scope() as s:
         sig = s.execute(select(WeakSignal).where(WeakSignal.signal_id == signal_id)).scalars().first()
         if sig is None:

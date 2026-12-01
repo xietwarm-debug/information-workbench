@@ -537,6 +537,8 @@ export default function WeakSignals() {
                       <button
                         type="button"
                         className="btn btn-primary !py-1 text-xs"
+                        disabled={!(detailQ.data ?? activeSummary)?.opportunity_enabled}
+                        title={!(detailQ.data ?? activeSummary)?.opportunity_enabled ? "机会生成未完成独立验证，当前已禁用" : undefined}
                         onClick={() => {
                           setHypothesisDrawerOpen(true);
                           if (!(detailQ.data ?? (activeSummary as WeakSignalDetail))?.hypothesis && !hypMut.isPending) {
@@ -544,7 +546,7 @@ export default function WeakSignals() {
                           }
                         }}
                       >
-                        {(detailQ.data ?? (activeSummary as WeakSignalDetail))?.hypothesis
+                        {!(detailQ.data ?? activeSummary)?.opportunity_enabled ? "机会生成已禁用" : (detailQ.data ?? (activeSummary as WeakSignalDetail))?.hypothesis
                           ? "查看机会假设"
                           : hypMut.isPending
                             ? "机会推演中…"

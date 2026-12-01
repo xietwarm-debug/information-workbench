@@ -178,35 +178,36 @@ class _RegistryLookup:
         for s in sources:
             if s.get("legacy_pub_id"):
                 self.by_legacy_pub.setdefault(s["legacy_pub_id"], []).append(s)
-        # article_id → source_id（优先 is_primary_material 的那条边）
-        self.article_source: dict[int, str] = {}
-        for row in sorted(links, key=lambda r: (not r.get("is_primary_material"), r.get("id") or 0)):
-            self.article_source.setdefault(int(row["article_id"]), row.get("source_id") or "")
+        self.article_sources = {}
+        for row in links:
+            if row.get("source_id") and row.get("is_primary_material"):
+                self.article_sources.setdefault(int(row["article_id"]), set()).add(row["source_id"])
 
-    def source_for_article(self, article) -> dict | None:
-        sid = self.article_source.get(int(getattr(article, "article_id", 0) or 0))
-        if sid and sid in self.by_source:
-            return self.by_source[sid]
+    def source_for_article(self, article):
+        ids = set(self.article_sources.get(int(getattr(article, "article_id", 0) or 0), set()))
         meta = getattr(article, "source_metadata", None)
-        if isinstance(meta, dict):
-            rid = str(meta.get("registry_source_id") or "")
-            if rid and rid in self.by_source:
-                return self.by_source[rid]
-        pub = getattr(article, "pub_id", None)
-        if pub:
-            hits = self.by_legacy_pub.get(pub) or []
-            if len(hits) == 1:
-                return hits[0]
-        return None
+        if isinstance(meta, dict) and meta.get("registry_source_id"):
+            ids.add(str(meta["registry_source_id"]))
+        if ids:
+            hits = [self.by_source[i] for i in ids if i in self.by_source]
+            if len(hits) != len(ids):
+                return None
+            identities = {(h.get("organization_id"), h.get("publisher_role"), h.get("source_group_id")) for h in hits}
+            return hits[0] if len(identities) == 1 else None
+        hits = self.by_legacy_pub.get(getattr(article, "pub_id", None)) or []
+        return hits[0] if len(hits) == 1 else None
 
 
-def _load_registry(session=None) -> _RegistryLookup | None:
+def _load_registry(session=None, *, connection=None) -> _RegistryLookup | None:
     sql_sources = ("SELECT source_id, legacy_pub_id, organization_id, publisher_role, role, "
-                   "source_group_id FROM registry_sources")
+                   "source_group_id, publisher_name, endpoint FROM registry_sources")
     sql_links = ("SELECT id, article_id, source_id, is_primary_material FROM material_links"
                  " WHERE article_id IS NOT NULL")
     try:
-        if session is not None and hasattr(session, "execute"):
+        if connection is not None:
+            sources = [dict(r) for r in connection.execute(sql_sources).fetchall()]
+            links = [dict(r) for r in connection.execute(sql_links).fetchall()]
+        elif session is not None and hasattr(session, "execute"):
             sources = [dict(r._mapping) for r in session.execute(text(sql_sources)).fetchall()]
             links = [dict(r._mapping) for r in session.execute(text(sql_links)).fetchall()]
         else:
@@ -256,7 +257,7 @@ def independence_of_article(article: Article, *,
     else:
         key = "LEGACY:AID:%s" % getattr(article, "article_id", 0)
     return IndependenceResolution(
-        key=key, organization_id=None, publisher_role="legacy_unknown", independent=True,
+        key=key, organization_id=None, publisher_role="legacy_unknown", independent=False,
         basis="legacy_pub_id", uncertain=True,
         note="该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险")
 
@@ -309,7 +310,7 @@ def count_independent_detail(article_ids: list[int], *, session=None) -> dict:
             ind = independence_of_article(a, lookup=lookup)
             resolutions.append(ind)
             rows.append({"article_id": aid, "material_key": m_key, **ind.to_dict()})
-            if ind.independent:
+            if ind.independent and not ind.uncertain:
                 pairs.append((m_key, ind.key))
         return {
             "independent_source_count": resolver.count_independent(pairs),
@@ -472,7 +473,7 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
             total_articles += 1
             m_key = material_key_of(a)
             ind = independence_of_article(a, lookup=lookup)
-            if ind.independent:
+            if ind.independent and not ind.uncertain:
                 pairs.append((m_key, ind.key))
                 if ind.organization_id:
                     ind_orgs.add(ind.organization_id)
@@ -595,3 +596,20 @@ def independence_stats(event_id: str | None = None) -> dict:
     finally:
         con.close()
     return {"events": [independence_stats(eid) for eid in eids]}
+
+def article_identity_details(session, articles):
+    """Shared per-article provenance contract for API, event and signal consumers."""
+    lookup = _load_registry(session)
+    result = {}
+    for article in articles:
+        source = lookup.source_for_article(article) if lookup else None
+        identity = independence_of_article(article, lookup=lookup)
+        result[article.article_id] = {
+            **identity.to_dict(),
+            "publisher_role": identity.publisher_role,
+            "registry_source_id": source.get("source_id") if source else None,
+            "original_publisher": source.get("publisher_name") if source else None,
+            "source_url": getattr(article, "original_url", None),
+            "is_primary_material": bool(identity.independent and not identity.uncertain),
+        }
+    return result

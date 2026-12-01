@@ -89,6 +89,7 @@ def _add_probe(source_id: str, *, days_ago: float = 0.0, sample_parsed: bool = T
     pid = identity.make_id("probe", "v062adm", source_id + str(days_ago) + uuid.uuid4().hex[:4])
     with session_scope() as s:
         s.add(ProbeRun(
+            record={"configuration_fingerprint": admission.configuration_fingerprint(s.get(RegistrySource, source_id))},
             probe_id=pid, source_id=source_id, run_kind="manual", tested_at=NOW - timedelta(days=days_ago),
             official_entry_reachable=True, endpoint_reachable=True,
             sample_obtained=sample_obtained, sample_parsed=sample_parsed,
@@ -257,6 +258,7 @@ def test_scheduler_skips_paused_source_after_claim(db):
     sid = _make_source(tag="fence", status="active", enabled=True, quality=80.0, tier="A")
     _add_probe(sid)
     with session_scope() as s:
+        assert admission.enable_source(s, sid, actor="test", reason="valid scheduling fixture", now=NOW).ok
         row = s.get(RegistrySource, sid)
         row.next_run_at = NOW
         row.priority_class = -1000          # 保证本轮唯一被认领者（测试库是共享的）

@@ -27,11 +27,12 @@ from app.registry.fetch import DailyRequestBudget
 from app.registry.models import RegistrySource, SourceHealth
 from app.scheduler import registry_runner
 from _v06_local_server import LocalServer
+from _v063_admitted_fixture import admit_fixture
 
 ORG_ID = "org_v06sched"
 PER_TICK = 12
 TOTAL = 200
-BASE = datetime(2026, 11, 10, 9, 0, 0)
+BASE = datetime.utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
 
 
 # ============================================================ fixtures
@@ -133,6 +134,7 @@ def _seed_sources(count: int, *, prefix: str = "src_sched") -> list[str]:
             s.add(row)
             s.flush()
             service.ensure_health(s, sid)
+            admit_fixture(s, row, now=BASE)
             ids.append(sid)
     return ids
 
@@ -242,6 +244,7 @@ def test_claim_respects_priority_and_breaker_and_backoff(seeded):
                 status="verified", priority_class=1, poll_interval_minutes=60,
                 next_run_at=BASE - timedelta(hours=1), enabled=True, soft_deleted=False))
             s.flush()
+            admit_fixture(s, s.get(RegistrySource, sid), now=BASE)
             h = service.ensure_health(s, sid)
             if tag == "open":
                 h.breaker_state = "open"
@@ -373,6 +376,7 @@ def test_execute_source_runs_adapter_and_records_outcome(local):
             request_budget_per_run=3, max_items=60))
         s.flush()
         service.ensure_health(s, sid)
+        admit_fixture(s, s.get(RegistrySource, sid), now=BASE)
     _EXTRA.append(sid)
     try:
         before = local.hits("/feed.xml")

@@ -484,12 +484,11 @@ def detect_candidates(
         _has_registry = con.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='registry_sources'"
         ).fetchone() is not None
-        _extra_cols = (""",
-                   rs.organization_id AS rs_org, rs.publisher_role AS rs_role,
-                   rs.source_group_id AS rs_group, rs.source_id AS rs_sid"""
-                       if _has_registry else "")
-        _extra_join = ("\n            LEFT JOIN registry_sources rs ON rs.legacy_pub_id = a.pub_id"
-                       if _has_registry else "")
+        article_columns = {row[1] for row in con.execute("PRAGMA table_info(articles)")}
+        _extra_cols = ", a.source_metadata" if "source_metadata" in article_columns else ", NULL AS source_metadata"
+        _extra_join = ""
+        from ..events import source_identity as article_identity
+        identity_lookup = article_identity._load_registry(connection=con)
         all_rows = con.execute("""            SELECT a.article_id, a.pub_id, p.name AS pub_name, p.type AS pub_type,
                    a.source_tier, a.value_tier, a.primary_domain, a.secondary_domains,
                    a.content_kind, a.published_at, a.collected_at, a.time_state,
@@ -596,7 +595,19 @@ def detect_candidates(
             rec["pub_dt"] = pub_dt
             rec["mat_key"] = rec["source_identity"] or f"AID:{aid}"
             # v0.6.2（ID-03 收尾）：独立性/熵口径统一走 identity_service，不再直接用 pub_id。
-            rec["pub_key"], rec["indep_uncertain"] = _independence_key(rec, aid)
+            from types import SimpleNamespace
+            # Resolve exactly the same article provenance used by event counting.
+            metadata = rec.get("source_metadata")
+            if isinstance(metadata, str):
+                try:
+                    metadata = json.loads(metadata)
+                except (ValueError, TypeError):
+                    metadata = None
+            identity_article = SimpleNamespace(article_id=aid, pub_id=rec.get("pub_id"), source_metadata=metadata)
+            resolved = article_identity.independence_of_article(identity_article, lookup=identity_lookup)
+            rec["pub_key"], rec["indep_uncertain"] = resolved.key, resolved.uncertain
+            if not resolved.independent or resolved.uncertain:
+                continue
 
             if recent_start < pub_dt <= window_end_dt:
                 # LIVE 模式下额外检查 time_state：BACKFILL 补采旧闻不得冒充今日/近期新趋势

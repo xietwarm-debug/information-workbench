@@ -25,7 +25,7 @@ class Page:
     size: int
 
     def as_dict(self) -> dict:
-        return {"items": self.items, "total": self.total, "page": self.page, "size": self.size,
+        return {"items": self.items, "total": self.total, "page": self.page, "size": self.size, "page_size": self.size,
                 "pages": (self.total + self.size - 1) // self.size if self.size else 0}
 
 
@@ -35,8 +35,23 @@ def iso(dt: datetime | None) -> str | None:
     return (dt if dt.tzinfo else dt).isoformat()
 
 
+def material_fields(a, lookup=None):
+    from ..events.source_identity import independence_of_article
+    identity = independence_of_article(a, lookup=lookup)
+    meta = a.source_metadata if isinstance(a.source_metadata, dict) else {}
+    grade = getattr(a, "content_grade", None) or meta.get("content_grade")
+    if grade not in {"FULLTEXT", "PARTIAL", "SUMMARY", "STRUCTURED", "METADATA", "MISSING"}:
+        grade = None
+    return {"content_grade": grade, "content_completeness": grade,
+            "content_source": meta.get("content_source"), "content_len": len(a.clean_content or ""),
+            "publisher_role": identity.publisher_role, "is_primary_material": identity.independent and not identity.uncertain,
+            "original_publisher": identity.organization_id if not identity.uncertain else None,
+            "original_source_url": a.original_url, "registry_source_id": meta.get("registry_source_id")}
+
+
 def article_card(a, an=None, pub=None, state=None) -> dict:
     return {
+        **material_fields(a),
         "article_id": a.article_id,
         "title": a.original_title,
         "title_zh": a.title_zh,

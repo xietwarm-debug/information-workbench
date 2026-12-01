@@ -23,7 +23,7 @@ from app.db import session_scope
 from app.registry import admission, identity, service
 from app.registry.adapters import base as adapter_base
 from app.registry.fetch import RequestBudget
-from app.registry.models import RegistrySource, SourceStatusHistory
+from app.registry.models import RegistrySource, SourceStatusHistory, ProbeRun
 from app.scheduler import registry_runner
 from _v06_local_server import LocalServer
 
@@ -97,6 +97,15 @@ def _make_source(local, *, tag: str, path: str = "/feed.xml?items=3", kind: str 
             request_budget_per_run=budget, max_items=20, soft_deleted=False))
         s.flush()
         service.ensure_health(s, sid)
+        row = s.get(RegistrySource, sid)
+        s.add(ProbeRun(probe_id=sid, source_id=sid, tested_at=NOW, sample_obtained=True,
+                       sample_parsed=True, observed_format="rss", text_chars=1200,
+                       record={"configuration_fingerprint": admission.configuration_fingerprint(row)}))
+        s.flush()
+        if enabled:
+            decision = admission.enable_source(s, sid, actor="test", reason="legal budget fixture", now=NOW)
+            assert decision.ok, decision.as_dict()
+
     _CREATED.append(sid)
     return sid
 

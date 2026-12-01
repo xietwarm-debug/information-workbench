@@ -1,0 +1,4 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0015_v062_data_migration_log -> 0016_v063_admission_contract, v0.6.3 configuration-bound admission contract.
+INFO  [alembic.runtime.migration] Running upgrade 0016_v063_admission_contract -> 0017_v063_evidence_version, Bind verified quotations to content digests; old unbound claims require review.

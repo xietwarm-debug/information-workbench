@@ -1,0 +1,135 @@
+E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+{
+  "body_changes": [
+    {
+      "case": "unique",
+      "refs": {
+        "refs_checked": 1,
+        "refs_reanchored": 1,
+        "refs_invalidated": 0
+      },
+      "evidence": {
+        "verified": true,
+        "kind": "VERBATIM",
+        "start": 7,
+        "end": 39,
+        "class": "CORROBORATING_EVIDENCE",
+        "matches": true
+      },
+      "signal_link": {
+        "verified": true,
+        "matches": false
+      },
+      "source_identity": "URL:unique",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    },
+    {
+      "case": "repeat",
+      "refs": {
+        "refs_checked": 1,
+        "refs_reanchored": 1,
+        "refs_invalidated": 0
+      },
+      "evidence": {
+        "verified": true,
+        "kind": "reanchor_ambiguous",
+        "start": 0,
+        "end": 32,
+        "class": "CORROBORATING_EVIDENCE",
+        "matches": true
+      },
+      "signal_link": {
+        "verified": true,
+        "matches": false
+      },
+      "source_identity": "URL:repeat",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    },
+    {
+      "case": "short",
+      "refs": {
+        "refs_checked": 0,
+        "refs_reanchored": 0,
+        "refs_invalidated": 0
+      },
+      "evidence": {
+        "verified": true,
+        "kind": "VERBATIM",
+        "start": 4,
+        "end": 9,
+        "class": "CORROBORATING_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": true,
+        "matches": false
+      },
+      "source_identity": "URL:short",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    },
+    {
+      "case": "missing",
+      "refs": {
+        "refs_checked": 1,
+        "refs_reanchored": 0,
+        "refs_invalidated": 1
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_failed",
+        "start": 4,
+        "end": 36,
+        "class": "CORROBORATING_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": true,
+        "matches": false
+      },
+      "source_identity": "URL:missing",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    }
+  ],
+  "feed": {
+    "summary": "Short source summary",
+    "content_preserved": true,
+    "grade": "FULLTEXT",
+    "detail_calls": 0
+  },
+  "summary": {
+    "grade": "FULLTEXT",
+    "chars": 1753,
+    "calls": 1
+  },
+  "round_calls": [
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "forecast_binding": {
+    "Annual revenue will reach $500 million.": "",
+    "According to our invented report, annual revenue will reach $500 million.": "According to our invented report, annual revenue will reach $500 million.",
+    "Source: hallucination, ROI will be 99%.": "Source: hallucination, ROI will be 99%.",
+    "The audited 2024 annual report recorded revenue of $10 million.": "The audited 2024 annual report recorded revenue of $10 million."
+  },
+  "independent": 2,
+  "candidates": 0,
+  "suppressed": [
+    {
+      "concept_key": "probe:coding_agents_repo_automation",
+      "title": "仓库级编码智能体（Coding Agents）、自动化评测沙盒与安全隔离机制升温",
+      "raw_mentions": 6,
+      "independent_source_count": 2,
+      "publisher_entropy": 0.0,
+      "dominant_publisher": "Platform legacy publisher",
+      "reason": "原始提及 6 篇，但二分图独立信源仅 2 个（主导源：Platform legacy publisher，熵=0.00），判定为单机构集中发布或同源转载，已自动抑制。"
+    }
+  ]
+}

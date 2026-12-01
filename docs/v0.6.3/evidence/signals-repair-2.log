@@ -1,0 +1,271 @@
+FF..................F.....F..........................................F.. [ 87%]
+F.........                                                               [100%]
+================================== FAILURES ===================================
+_ test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search _
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: NOT NULL constraint failed: organizations.canonical_domain
+
+The above exception was the direct cause of the following exception:
+backend\tests\test_v05_weak_signals.py:138: in test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
+    _seed_publisher(s, f"P{i}", f"Institution {i}", pub_type=f"type_{i % 3}")
+backend\tests\test_v05_weak_signals.py:58: in _seed_publisher
+    s.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: organizations.canonical_domain
+E   [SQL: INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, canonical_domain, parent_organization_id, independence_key, authority_base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: ('P1', 'Institution 1', None, None, None, None, None, None, None, 'P1', None, None, 0, None, '2026-12-01 03:19:39.083022', '2026-12-01 03:19:39.083022')]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+_ test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api _
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: NOT NULL constraint failed: organizations.canonical_domain
+
+The above exception was the direct cause of the following exception:
+backend\tests\test_v05_weak_signals.py:244: in test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+    _seed_publisher(s, "PUB_REG", "European Banking Authority", pub_type="regulator", tier="L1")
+backend\tests\test_v05_weak_signals.py:58: in _seed_publisher
+    s.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: organizations.canonical_domain
+E   [SQL: INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, canonical_domain, parent_organization_id, independence_key, authority_base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: ('PUB_REG', 'European Banking Authority', None, None, None, None, None, None, None, 'PUB_REG', None, None, 0, None, '2026-12-01 03:19:40.774419', '2026-12-01 03:19:40.774419')]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+__ test_import_dry_run_reports_identity_drift_instead_of_silently_accepting ___
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.OperationalError: no such table: registry_sources
+
+The above exception was the direct cause of the following exception:
+backend\tests\test_v062_identity.py:188: in test_import_dry_run_reports_identity_drift_instead_of_silently_accepting
+    out = import_service.run_dry_run(
+backend\app\registry\import_service.py:872: in run_dry_run
+    planned = plan(session, records)
+              ^^^^^^^^^^^^^^^^^^^^^^
+backend\app\registry\import_service.py:818: in plan
+    existing = find_existing(session, rec)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\registry\import_service.py:787: in find_existing
+    row = session.get(RegistrySource, sid) if sid else None
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:3934: in get
+    return self._get_impl(
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4121: in _get_impl
+    return db_load_fn(
+.venv\Lib\site-packages\sqlalchemy\orm\loading.py:704: in _load_on_pk_identity
+    session.execute(
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2555: in execute
+    return self._execute_internal(
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2445: in _execute_internal
+    compile_state_cls.orm_execute_statement(
+.venv\Lib\site-packages\sqlalchemy\orm\context.py:357: in orm_execute_statement
+    result = conn.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: registry_sources
+E   [SQL: SELECT registry_sources.source_id, registry_sources.legacy_ep_id, registry_sources.legacy_ch_id, registry_sources.legacy_pub_id, registry_sources.organization_id, registry_sources.publisher_key, registry_sources.publisher_name, registry_sources.source_group_id, registry_sources.independence_key, registry_sources.publisher_role, registry_sources.role, registry_sources.display_name, registry_sources.endpoint, registry_sources.endpoint_url_key, registry_sources.endpoint_kind, registry_sources.adapter, registry_sources.adapter_config, registry_sources.alt_endpoints, registry_sources.observed_format, registry_sources.access_mode, registry_sources.auth_ref, registry_sources.auth_notes, registry_sources.languages, registry_sources.country, registry_sources.domain_category, registry_sources.status, registry_sources.status_changed_at, registry_sources.quality_score, registry_sources.quality_tier, registry_sources.quality_dims, registry_sources.quality_overrides, registry_sources.legal, registry_sources.rate_policy, registry_sources.notes, registry_sources.evidence, registry_sources.priority_class, registry_sources.poll_interval_minutes, registry_sources.schedule_rule, registry_sources.next_run_at, registry_sources.claimed_at, registry_sources.claimed_by, registry_sources.last_run_at, registry_sources.last_success_at, registry_sources.etag, registry_sources.last_modified, registry_sources.cursor, registry_sources.request_budget_per_run, registry_sources.max_items, registry_sources.enabled, registry_sources.soft_deleted, registry_sources.deleted_at, registry_sources.created_by, registry_sources.created_at, registry_sources.updated_at 
+E   FROM registry_sources 
+E   WHERE registry_sources.source_id = ?]
+E   [parameters: ('src_qbtdftpx4szagml6',)]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+_____________ test_count_independent_sources_uses_registry_roles ______________
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.OperationalError: no such table: organizations
+
+The above exception was the direct cause of the following exception:
+backend\tests\test_v062_identity.py:259: in test_count_independent_sources_uses_registry_roles
+    org = ensure_organization(session, organization_id="org_test_same",
+backend\app\registry\service.py:586: in ensure_organization
+    org = session.get(Organization, organization_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:3934: in get
+    return self._get_impl(
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4121: in _get_impl
+    return db_load_fn(
+.venv\Lib\site-packages\sqlalchemy\orm\loading.py:704: in _load_on_pk_identity
+    session.execute(
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2555: in execute
+    return self._execute_internal(
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2445: in _execute_internal
+    compile_state_cls.orm_execute_statement(
+.venv\Lib\site-packages\sqlalchemy\orm\context.py:357: in orm_execute_statement
+    result = conn.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: organizations
+E   [SQL: SELECT organizations.organization_id, organizations.display_name, organizations.display_name_local, organizations.legal_form, organizations.country, organizations.lang, organizations.homepage, organizations.canonical_domain, organizations.extra_domains, organizations.parent_organization_id, organizations.independence_key, organizations.role_summary, organizations.authority_base, organizations.notes, organizations.soft_deleted, organizations.deleted_at, organizations.created_at, organizations.updated_at 
+E   FROM organizations 
+E   WHERE organizations.organization_id = ?]
+E   [parameters: ('org_test_same',)]
+E   (Background on this error at: https://sqlalche.me/e/21/e3q8)
+_ test_sig03_sourced_historical_facts_preserved[\u636e\u5de5\u4fe1\u90e8\u7edf\u8ba1\u516c\u62a5\uff0c2023 \u5e74\u8be5\u884c\u4e1a\u5e02\u573a\u89c4\u6a21\u4e3a 1200 \u4ebf\u5143\u3002] _
+backend\tests\test_v062_signals.py:520: in test_sig03_sourced_historical_facts_preserved
+    assert opportunity.sanitize_qualitative_text(sentence) == sentence
+E   AssertionError: assert '' == '�ݹ��Ų�ͳ�ƹ�����202...����ģΪ 1200 ��Ԫ��'
+E     
+E     - �ݹ��Ų�ͳ�ƹ�����2023 �����ҵ�г���ģΪ 1200 ��Ԫ��
+_ test_sig03_sourced_historical_facts_preserved[According to official statistics, the market size was \u20ac4.2 billion in 2022.] _
+backend\tests\test_v062_signals.py:520: in test_sig03_sourced_historical_facts_preserved
+    assert opportunity.sanitize_qualitative_text(sentence) == sentence
+E   AssertionError: assert '' == 'According to...lion in 2022.'
+E     
+E     - According to official statistics, the market size was \u20ac4.2 billion in 2022.
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v05_weak_signals.py::test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
+FAILED backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+FAILED backend/tests/test_v062_identity.py::test_import_dry_run_reports_identity_drift_instead_of_silently_accepting
+FAILED backend/tests/test_v062_identity.py::test_count_independent_sources_uses_registry_roles
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[\u636e\u5de5\u4fe1\u90e8\u7edf\u8ba1\u516c\u62a5\uff0c2023 \u5e74\u8be5\u884c\u4e1a\u5e02\u573a\u89c4\u6a21\u4e3a 1200 \u4ebf\u5143\u3002]
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[According to official statistics, the market size was \u20ac4.2 billion in 2022.]
+6 failed, 76 passed, 6 warnings in 9.32s

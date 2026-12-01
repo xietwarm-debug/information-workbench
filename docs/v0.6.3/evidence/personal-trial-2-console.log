@@ -1,0 +1,21 @@
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+ingest_bridge: 补全队列本轮失败
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\ingest_bridge.py", line 949, in ingest_items
+    stats["backfill"] = backfill_round(
+                        ^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 616, in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 428, in apply_fulltext
+    refs = _reanchor_evidence(session, art.article_id, content or "")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 404, in _reanchor_evidence
+    return reanchor_article(session, article_id, new_text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\evidence_version.py", line 55, in reanchor_article
+    if article_id in (gap.evidence_article_ids or []): gap.status='OPEN'
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'in <string>' requires string as left operand, not int
+{"new_articles": 1, "budget": {"date": "2026-12-01", "limit": 24, "used": 10, "remaining": 14, "exhausted": false}}

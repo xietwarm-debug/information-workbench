@@ -1,0 +1,7 @@
+{
+  "step": "identity_rekey",
+  "reverted_rows": 70,
+  "conflicts": [],
+  "note": "机构行未删除（新键机构可能已被其它来源复用），只把来源指回旧键"
+}
+

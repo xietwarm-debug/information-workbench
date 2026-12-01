@@ -1,0 +1,295 @@
+.................FFFFFFFF.FFFF.FFF....................                   [100%]
+================================== FAILURES ===================================
+______________ test_json_array_in_array_explicit_and_auto_unwrap ______________
+
+    
+    
+    # ============================================================ 1. json_generic
+    def test_json_array_in_array_explicit_and_auto_unwrap():
+        """World Bank `[meta,[rows]]`：显式 `$[1]` 与"唯一候选自动解包"都要能取到记录。"""
+        data = sample("worldbank_indicator.json")
+        cfg = {"record_path": "$[1]", "title_field": "indicator.value",
+>              "date_field": "date", "id_field": "indicator.id", "unit_field": "unit"}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:78: AssertionError
+_________ test_json_dot_path_aliases_record_nested_and_raw_provenance _________
+
+        assert any(i["code"] == "RECORD_ARRAY_UNWRAPPED" for i in res2.issues)
+    
+    
+    def test_json_dot_path_aliases_record_nested_and_raw_provenance():
+        """点号嵌套路径 + 字段别名列表 + 记录内再嵌套 + `raw["record"]` 溯源。"""
+        payload = json.dumps({"response": {"results": {"result": [
+            {"metadata": {"title": "Nested A"}, "title_s": "alias A", "producedDate_s": "2026-11-01",
+             "uri_s": "https://x/1", "unit": "USD", "period": "2026M11"},
+            {"metadata": {"title": "Nested B"}, "name": "alias B", "producedDate_s": "2026-11-02",
+             "uri_s": "https://x/2"},
+        ]}}}).encode()
+        cfg = {"record_path": "$.response.results.result",
+               "title_field": ["title_s", "name", "metadata.title"],
+               "date_field": "producedDate_s", "url_field": "uri_s", "id_field": "uri_s",
+>              "unit_field": "unit", "period_field": "period"}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E              AssertionError: assert (False)
+E               +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:106: AssertionError
+_________________ test_json_pagination_offset_stops_at_budget _________________
+
+        assert res.raw["passthrough"]["unit_coverage"] == 0.5
+    
+    
+    def test_json_pagination_offset_stops_at_budget():
+        """offset 分页：按预算上限取页；预算耗尽时停在已取页并记原因（不超发请求）。"""
+        page1 = json.dumps({"data": {"items": [{"title": "p1-a", "date": "2026-11-01",
+                                                "url": "https://x/1"}]}}).encode()
+        page2 = json.dumps({"data": {"items": [{"title": "p2-a", "date": "2026-11-02",
+                                                "url": "https://x/2"}]}}).encode()
+        base = "https://x/api?limit=1"
+        http = FakeHttp(routes={base: (page1, "application/json"),
+                                base + "&offset=1": (page2, "application/json")})
+        cfg = {"record_path": "data.items", "title_field": "title", "date_field": "date",
+>              "url_field": "url", "id_field": "url",
+        ^^^^^^^^^^^^^
+               "pagination": {"kind": "offset", "param": "offset", "page_size": 1, "max_pages": 3}}
+E              AssertionError: assert False
+E               +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:132: AssertionError
+______________ test_json_date_formats_iso_epoch_yyyymmdd_custom _______________
+
+        assert len(http.calls) == 2                     # 预算 2 次：入口 1 + 第 2 页 1
+    
+    
+    def test_json_date_formats_iso_epoch_yyyymmdd_custom():
+        """四种声明式时间格式都能解析；非法日期只记 issue，不填采集时间。"""
+        payload = json.dumps({"items": [
+            {"title": "iso", "d": "2026-11-29T10:30:00Z", "u": "https://x/1"},
+            {"title": "epoch", "d": 1796000000, "u": "https://x/2"},
+            {"title": "yyyymmdd", "d": "20261129", "u": "https://x/3"},
+            {"title": "custom", "d": "29/11/2026", "u": "https://x/4"},
+            {"title": "bad", "d": "not-a-date", "u": "https://x/5"},
+        ]}).encode()
+>       base = {"record_path": "items", "title_field": "title", "date_field": "d", "url_field": "u"}
+               ^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+backend\tests\test_v06_1_adapters.py:151: IndexError
+______________ test_json_missing_fields_produce_issues_not_crash ______________
+
+        assert any(i["code"] == "DATE_PARSE_FAILED" for i in res.issues)
+    
+    
+    def test_json_missing_fields_produce_issues_not_crash():
+        """缺字段只产 issue，条目照常渲染（与既有契约一致，不新增崩溃路径）。"""
+        payload = json.dumps({"items": [{"headline": "只有标题"}, {"id": "no-title"}]}).encode()
+        cfg = {"record_path": "items", "title_field": "headline", "date_field": "pub",
+               "url_field": "link", "id_field": "id"}
+>       res = json_generic.ADAPTER.probe(_ctx("https://x/a", cfg,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                              FakeHttp(payload, "application/json")))
+E                                             AssertionError: assert 'FIELD_MISSING' in set()
+
+backend\tests\test_v06_1_adapters.py:174: AssertionError
+________________ test_sdmx_json_real_sample_yields_data_point _________________
+
+    
+    
+    # ============================================================ 2. sdmx
+    def test_sdmx_json_real_sample_yields_data_point():
+        """ECB SDMX-JSON：value/period/unit/status 全部非空，且来源可追溯。"""
+        data = sample("ecb_sdmx_json.json")
+        ctx = _ctx("https://data-api.ecb.europa.eu/service/data/EXR", {},
+>                  FakeHttp(data, "application/vnd.sdmx.data+json;version=1.0.0-wd"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   kind="sdmx")
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:186: AssertionError
+______________ test_sdmx_ml_real_sample_and_never_html_extracted ______________
+
+        assert res.raw["html_extractor_used"] is False
+    
+    
+    def test_sdmx_ml_real_sample_and_never_html_extracted():
+        """ECB SDMX-ML 2.1：解析出数据点；并且**不会**被当作正文交给 HTML 提取器。"""
+        data = sample("ecb_sdmx_ml.xml")
+>       ctype = "application/vnd.sdmx.genericdata+xml;version=2.1"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:207: AssertionError
+__________ test_sdmx_jsonstat_real_sample_has_unit_status_published ___________
+
+        assert html._sdmx_guard(doc, "text/html") is None
+    
+    
+    def test_sdmx_jsonstat_real_sample_has_unit_status_published():
+        """Eurostat JSON-stat 2.0：维度还原出 indicator/geo/period + 单位 + 修订状态 + 发布时间。"""
+        data = sample("eurostat_jsonstat.json")
+>       res = sdmx.ADAPTER.probe(_ctx("https://ec.europa.eu/eurostat/api/dissemination/statistics",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       {"max_points": 20}, FakeHttp(data, "application/json"),
+                                       kind="sdmx", max_items=20))
+E                                      AssertionError: assert (False)
+E                                       +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:230: AssertionError
+________ test_sdmx_reason_codes_no_data_parse_error_unknown_dimension _________
+
+        assert p.status == "E" and p.revision_flag is True       # E = 估计值（非最终）
+    
+    
+    def test_sdmx_reason_codes_no_data_parse_error_unknown_dimension():
+        """三个失败原因码各一例（都不抛异常，都带 reason_code）。"""
+        # ① SDMX_NO_DATA：结构完整但没有任何观测
+        empty = json.dumps({"dataSets": [{"series": {}}],
+                            "structure": {"dimensions": {"observation": [
+>                               {"id": "TIME_PERIOD", "role": "time", "values": []}]}}}).encode()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                               AssertionError: assert (False is False and 'REQUEST_BUDGET' == 'SDMX_NO_DATA'
+E                                +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+E                                 
+E                                 - SDMX_NO_DATA
+E                                 + REQUEST_BUDGET)
+
+backend\tests\test_v06_1_adapters.py:269: AssertionError
+___ test_json_adapter_delegates_stats_payload_instead_of_rendering_articles ___
+
+        assert res.ok is False and res.reason_code == "SDMX_UNKNOWN_DIMENSION"
+    
+    
+    def test_json_adapter_delegates_stats_payload_instead_of_rendering_articles():
+        """声明 json_api 的统计源：自动分流成数据点，而不是渲染成"一条文章"。"""
+        data = sample("eurostat_jsonstat.json")
+>       res = json_generic.ADAPTER.probe(_ctx("https://ec.europa.eu/eurostat/api/x", {},
+        ^^^^^^^^^^^^^
+                                              FakeHttp(data, "application/json"), max_items=5,
+                                              kind="json_api"))
+E                                             AssertionError: assert False
+E                                              +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:297: AssertionError
+____________________ test_github_releases_rest_real_sample ____________________
+
+    
+    
+    # ============================================================ 3. github_releases
+    def test_github_releases_rest_real_sample():
+        """真实 REST 响应：tag / published_at / prerelease / body 摘要 / repo 全部到位。"""
+        data = sample("github_flask_releases_rest.json")
+>       res = github_releases.ADAPTER.probe(
+            _ctx("https://api.github.com/repos/pallets/flask/releases", {},
+                 FakeHttp(data, "application/json"), kind="atom", max_items=10))
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PARSE', error_message='atom 与 REST 通道都没有解析出 release 条目...=0, date_available=False, date_source=None, levels={'sample_obtained': False, 'sample_parsed': False}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:311: AssertionError
+__________ test_github_releases_atom_path_does_not_guess_prerelease ___________
+
+        assert first.url.endswith("/releases/tag/3.1.3")
+    
+    
+    def test_github_releases_atom_path_does_not_guess_prerelease():
+        """atom 通道：解析 tag/时间；`prerelease` 明确记 None（不按标题猜 -rc/-beta）。"""
+        data = sample("github_flask_releases_atom_fixture.atom")
+>       res = github_releases.ADAPTER.probe(
+        ^^^^^^^^^^^^^
+            _ctx("https://github.com/pallets/flask/releases", {},
+                 FakeHttp(data, "application/atom+xml"), kind="atom"))
+E                AssertionError: assert False
+E                 +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PARSE', error_message='atom 与 REST 通道都没有解析出 release 条目...=0, date_available=False, date_source=None, levels={'sample_obtained': False, 'sample_parsed': False}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:327: AssertionError
+______________________ test_changelog_diff_three_states _______________________
+
+        return changelog_diff.ADAPTER.probe(ctx)
+    
+    
+>   def test_changelog_diff_three_states():
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert (False)
+E    +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:377: AssertionError
+________ test_changelog_diff_removed_line_detected_from_cursor_window _________
+
+        assert "更新日志变更" in item.title
+    
+    
+    def test_changelog_diff_removed_line_detected_from_cursor_window():
+        """
+        删除行：**落在游标窗口内**的旧行在新页面里检不到 → 报为 removed 并带原文。
+    
+        窗口之外的移动只能看 `chars_delta`（游标列 String(300) 放不下整页行表，
+        这是本适配器的已知边界，已在模块 docstring 与 `raw["changelog"]` 里说明）。
+        """
+        first = _changelog_run(CHANGELOG_V1)
+>       shrunk = CHANGELOG_V1.replace(
+            "<p>Deprecated the legacy completions endpoint, migration guide published.</p>", "")
+E           AssertionError: assert (False)
+E            +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:413: AssertionError
+______ test_changelog_diff_ignores_yaml_metadata_header_and_needs_no_db _______
+
+        assert any(line.startswith("Deprecated the") for line in res.items[0].raw["removed_lines"])
+    
+    
+>   def test_changelog_diff_ignores_yaml_metadata_header_and_needs_no_db():
+               ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'extract'
+
+backend\tests\test_v06_1_adapters.py:422: KeyError
+============================== warnings summary ===============================
+backend\tests\test_v06_scheduler.py:35
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v06_scheduler.py:35: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    BASE = datetime.utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v06_1_ingest.py: 10 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\_v063_admitted_fixture.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = now or datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v06_1_adapters.py::test_json_array_in_array_explicit_and_auto_unwrap
+FAILED backend/tests/test_v06_1_adapters.py::test_json_dot_path_aliases_record_nested_and_raw_provenance
+FAILED backend/tests/test_v06_1_adapters.py::test_json_pagination_offset_stops_at_budget
+FAILED backend/tests/test_v06_1_adapters.py::test_json_date_formats_iso_epoch_yyyymmdd_custom
+FAILED backend/tests/test_v06_1_adapters.py::test_json_missing_fields_produce_issues_not_crash
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_json_real_sample_yields_data_point
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_ml_real_sample_and_never_html_extracted
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_jsonstat_real_sample_has_unit_status_published
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_reason_codes_no_data_parse_error_unknown_dimension
+FAILED backend/tests/test_v06_1_adapters.py::test_json_adapter_delegates_stats_payload_instead_of_rendering_articles
+FAILED backend/tests/test_v06_1_adapters.py::test_github_releases_rest_real_sample
+FAILED backend/tests/test_v06_1_adapters.py::test_github_releases_atom_path_does_not_guess_prerelease
+FAILED backend/tests/test_v06_1_adapters.py::test_changelog_diff_three_states
+FAILED backend/tests/test_v06_1_adapters.py::test_changelog_diff_removed_line_detected_from_cursor_window
+FAILED backend/tests/test_v06_1_adapters.py::test_changelog_diff_ignores_yaml_metadata_header_and_needs_no_db
+15 failed, 39 passed, 22 warnings in 74.82s (0:01:14)

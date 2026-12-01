@@ -1,0 +1,7 @@
+
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0017_v063_evidence_version -> 0016_v063_admission_contract, Bind verified quotations to content digests; old unbound claims require review.
+INFO  [alembic.runtime.migration] Running downgrade 0016_v063_admission_contract -> 0015_v062_data_migration_log, v0.6.3 configuration-bound admission contract.
+INFO  [alembic.runtime.migration] Running downgrade 0015_v062_data_migration_log -> 0014_v062_fulltext, v0.6.2 迁移：数据迁移台账 `data_migration_log`（DEP-01）
+INFO  [alembic.runtime.migration] Running downgrade 0014_v062_fulltext -> 0013_v06_drift_events, v0.6.2 迁移：正文补全队列 + 正文版本表 + articles 两个新列

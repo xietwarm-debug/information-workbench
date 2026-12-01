@@ -1,0 +1,37 @@
+
+> information-workbench-frontend@0.4.1 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 114 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.95 kB │ gzip:   0.61 kB
+dist/assets/index-DDsoy2JG.css             58.92 kB │ gzip:   9.99 kB
+dist/assets/MaterialViewBar-CNms1XvS.js     1.57 kB │ gzip:   0.83 kB
+dist/assets/sourceTabs-Dpfo46eg.js          2.40 kB │ gzip:   1.53 kB
+dist/assets/ArticleList-BxPqkIVs.js         3.13 kB │ gzip:   1.47 kB
+dist/assets/Notes-C-irxw-l.js               3.35 kB │ gzip:   1.83 kB
+dist/assets/Topics-v0UIildN.js              5.72 kB │ gzip:   2.33 kB
+dist/assets/ui-C5ltwin-.js                  6.39 kB │ gzip:   2.79 kB
+dist/assets/Today-Ba9xOp9c.js               9.01 kB │ gzip:   3.53 kB
+dist/assets/EventCenter-DG8AvJqD.js         9.19 kB │ gzip:   3.56 kB
+dist/assets/Watch-Bo9yzGnP.js               9.30 kB │ gzip:   3.12 kB
+dist/assets/SourceCandidates-D53XUnUw.js    9.73 kB │ gzip:   3.76 kB
+dist/assets/RegistryReview-D6p-P3vp.js      9.74 kB │ gzip:   4.01 kB
+dist/assets/Collect-CKvQCQR5.js            12.10 kB │ gzip:   4.10 kB
+dist/assets/RegistryHealth-C6rMgtsQ.js     12.29 kB │ gzip:   3.83 kB
+dist/assets/Sources-CtXPl6MQ.js            13.17 kB │ gzip:   4.31 kB
+dist/assets/Latest-COTZtt_p.js             13.28 kB │ gzip:   5.50 kB
+dist/assets/Registry-DdaZSFct.js           17.11 kB │ gzip:   5.99 kB
+dist/assets/RegistryImport-HkcTuoiF.js     20.00 kB │ gzip:   6.86 kB
+dist/assets/Settings-Dd4mNzQZ.js           20.97 kB │ gzip:   6.79 kB
+dist/assets/WeakSignals-BsbMVEKb.js        21.85 kB │ gzip:   7.38 kB
+dist/assets/Research-qqN2t7l9.js           22.13 kB │ gzip:   6.86 kB
+dist/assets/ResearchTask-Bs6Hz2b2.js       22.93 kB │ gzip:   7.27 kB
+dist/assets/ArticleDetail-b5fA9qrj.js      23.15 kB │ gzip:   7.52 kB
+dist/assets/RegistrySource-L4ga8idv.js     26.26 kB │ gzip:   8.31 kB
+dist/assets/EventDetail-Bx_0A1xq.js        29.95 kB │ gzip:   8.76 kB
+dist/assets/index-CHSBYXDS.js             359.42 kB │ gzip: 114.78 kB
+✓ built in 1.27s

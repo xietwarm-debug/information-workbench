@@ -1,0 +1,16 @@
+................................                                         [100%]
+============================== warnings summary ===============================
+backend/tests/test_v063_request_control.py: 80 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v063_request_control.py::test_legacy_fetch_scope_pause_after_first_request
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\_v063_admitted_fixture.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = now or datetime.utcnow()
+
+backend/tests/test_v06_1_adapters.py::test_changelog_diff_three_states
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 82 warnings in 6.88s

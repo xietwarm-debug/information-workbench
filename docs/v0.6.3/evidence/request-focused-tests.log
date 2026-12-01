@@ -1,0 +1,45 @@
+......F............................                                      [100%]
+================================== FAILURES ===================================
+__________ test_pause_between_claim_and_first_request_sends_nothing ___________
+
+local = <_v06_local_server.LocalServer object at 0x0000026093C39D00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026095075790>
+
+    def test_pause_between_claim_and_first_request_sends_nothing(local, monkeypatch):
+        sid = _make_source(local, tag="fence1", path="/feed.xml?items=3", budget=6)
+        stub = _PausingAdapter(sid)
+        monkeypatch.setattr(registry_runner.adapters, "resolve_adapter", lambda *a, **k: stub)
+        before = local.hits("/")
+        out = registry_runner.execute_source(sid, now=NOW)
+        assert stub.called == 1, "������ȷʵ�������ˣ������������û��֤������"
+        assert local.hits("/") - before == 0, "��ͣ�������ⲿ����������Ϊ 0"
+        assert out.get("cancelled") is True
+        assert out["http_attempts"] == 0 and out["budget_used"] == 0
+        assert out["reason_code"] == "PAUSED_AFTER_CLAIM"
+        assert out.get("claim_state") == "released"
+        assert stub.out is not None and stub.out.error_type == "CANCELLED"
+>       assert stub.out.attempts == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = FetchOutcome(requested_url='http://127.0.0.1:6773/feed.xml?items=3', final_url='', ok=False, status=None, reason=None,..., mime_ok=True, mime_issue=None, auth_headers_dropped=[], content_encoding='', raw_bytes=0, body_truncated_reason=None).attempts
+E        +    where FetchOutcome(requested_url='http://127.0.0.1:6773/feed.xml?items=3', final_url='', ok=False, status=None, reason=None,..., mime_ok=True, mime_issue=None, auth_headers_dropped=[], content_encoding='', raw_bytes=0, body_truncated_reason=None) = <test_v062_budget._PausingAdapter object at 0x0000026094EA6300>.out
+
+backend\tests\test_v062_budget.py:236: AssertionError
+============================== warnings summary ===============================
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v062_budget.py::test_budget_used_equals_attempts_on_success
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v062_budget.py::test_pause_between_claim_and_first_request_sends_nothing
+1 failed, 34 passed, 5 warnings in 43.15s

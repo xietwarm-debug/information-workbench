@@ -1,0 +1,13 @@
+................................................................         [100%]
+============================== warnings summary ===============================
+research/v0.6/source_engineering/tests/test_se_v06.py::test_feed_parse_and_coverage
+research/v0.6/source_engineering/tests/test_se_v06.py::test_feed_parse_and_coverage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+research/v0.6/source_engineering/tests/test_se_v06.py::test_three_adapters_extract_body_and_skip_nav
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 3 warnings in 4.83s

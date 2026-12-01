@@ -1,0 +1,161 @@
+FF.........................................F........                     [100%]
+================================== FAILURES ===================================
+_ test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search _
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: NOT NULL constraint failed: registry_sources.independence_key
+
+The above exception was the direct cause of the following exception:
+backend\tests\test_v05_weak_signals.py:138: in test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
+    _seed_publisher(s, f"P{i}", f"Institution {i}", pub_type=f"type_{i % 3}")
+backend\tests\test_v05_weak_signals.py:58: in _seed_publisher
+    s.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: registry_sources.independence_key
+E   [SQL: INSERT INTO registry_sources (source_id, legacy_ep_id, legacy_ch_id, legacy_pub_id, organization_id, publisher_key, publisher_name, source_group_id, independence_key, publisher_role, role, display_name, endpoint, endpoint_url_key, endpoint_kind, observed_format, auth_ref, auth_notes, country, domain_category, status, status_changed_at, quality_score, quality_tier, notes, next_run_at, claimed_at, claimed_by, last_run_at, last_success_at, etag, last_modified, cursor, enabled, deleted_at, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING adapter, access_mode, priority_class, poll_interval_minutes, request_budget_per_run, max_items, soft_deleted]
+E   [parameters: ('P1', None, None, 'P1', 'P1', 'P1', 'Institution 1', None, None, 'primary', 'primary', 'Institution 1', 'https://p1.example.org/feed', 'P1', 'rss', None, None, None, None, None, 'verified', None, None, None, None, None, None, None, None, None, None, None, None, 0, None, None, '2026-12-01 03:20:59.211536', '2026-12-01 03:20:59.211536')]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+_ test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api _
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: NOT NULL constraint failed: registry_sources.independence_key
+
+The above exception was the direct cause of the following exception:
+backend\tests\test_v05_weak_signals.py:245: in test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+    _seed_publisher(s, "PUB_LAB", "MIT CSAIL", pub_type="academic", tier="L1")
+backend\tests\test_v05_weak_signals.py:58: in _seed_publisher
+    s.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: registry_sources.independence_key
+E   [SQL: INSERT INTO registry_sources (source_id, legacy_ep_id, legacy_ch_id, legacy_pub_id, organization_id, publisher_key, publisher_name, source_group_id, independence_key, publisher_role, role, display_name, endpoint, endpoint_url_key, endpoint_kind, observed_format, auth_ref, auth_notes, country, domain_category, status, status_changed_at, quality_score, quality_tier, notes, next_run_at, claimed_at, claimed_by, last_run_at, last_success_at, etag, last_modified, cursor, enabled, deleted_at, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING adapter, access_mode, priority_class, poll_interval_minutes, request_budget_per_run, max_items, soft_deleted]
+E   [parameters: ('PUB_REG', None, None, 'PUB_REG', 'PUB_REG', 'PUB_REG', 'European Banking Authority', None, None, 'primary', 'primary', 'European Banking Authority', 'https://pub_reg.example.org/feed', 'PUB_REG', 'rss', None, None, None, None, None, 'verified', None, None, None, None, None, None, None, None, None, None, None, None, 0, None, None, '2026-12-01 03:21:00.923330', '2026-12-01 03:21:00.923330')]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+_ test_sig03_sourced_historical_facts_preserved[\u7edf\u8ba1\u516c\u62a5\u663e\u793a\uff0c2023 \u5e74\u7814\u53d1\u6295\u5165 540 \u4ebf\u5143\u3002] _
+backend\tests\test_v062_signals.py:530: in test_sig03_sourced_historical_facts_preserved
+    assert opportunity.sanitize_qualitative_text(sentence, evidence_ids=[eid + 100000]) == ""
+E   AssertionError: assert 'ͳ�ƹ�����ʾ��2023 ���з�Ͷ�� 540 ��Ԫ��' == ''
+E     
+E     + ͳ�ƹ�����ʾ��2023 ���з�Ͷ�� 540 ��Ԫ��
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v05_weak_signals.py::test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
+FAILED backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[\u7edf\u8ba1\u516c\u62a5\u663e\u793a\uff0c2023 \u5e74\u7814\u53d1\u6295\u5165 540 \u4ebf\u5143\u3002]
+3 failed, 49 passed, 6 warnings in 20.03s

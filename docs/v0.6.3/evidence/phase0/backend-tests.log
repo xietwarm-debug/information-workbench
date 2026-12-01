@@ -1,0 +1,428 @@
+E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+...............................................EEEEEF.EF................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+......................................................F................. [ 90%]
+......................................................                   [100%]
+=================================== ERRORS ====================================
+______ ERROR at setup of test_fresh_install_reproduces_audited_registry _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x0000023C2E867950>, _basetemp=Wi...nowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def fresh_db(tmp_path_factory) -> Path:
+        """空库安装：标准三步（Phase-1 → 注册中心 init → 数据迁移）。"""
+        db = tmp_path_factory.mktemp("deploy_fresh") / "fresh.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...063\\pytest-of-Administrator\\pytest-0\\deploy_fresh0\\fresh.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/deploy_fresh0/fresh.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\deploy_fresh0\fresh.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+_______ ERROR at setup of test_fresh_install_matches_identity_reference _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x0000023C2E867950>, _basetemp=Wi...nowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def fresh_db(tmp_path_factory) -> Path:
+        """空库安装：标准三步（Phase-1 → 注册中心 init → 数据迁移）。"""
+        db = tmp_path_factory.mktemp("deploy_fresh") / "fresh.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...063\\pytest-of-Administrator\\pytest-0\\deploy_fresh0\\fresh.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/deploy_fresh0/fresh.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\deploy_fresh0\fresh.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+_____________ ERROR at setup of test_import_defaults_all_disabled _____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x0000023C2E867950>, _basetemp=Wi...nowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def fresh_db(tmp_path_factory) -> Path:
+        """空库安装：标准三步（Phase-1 → 注册中心 init → 数据迁移）。"""
+        db = tmp_path_factory.mktemp("deploy_fresh") / "fresh.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...063\\pytest-of-Administrator\\pytest-0\\deploy_fresh0\\fresh.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/deploy_fresh0/fresh.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\deploy_fresh0\fresh.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+__________ ERROR at setup of test_upgrade_path_equals_fresh_install ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x0000023C2E867950>, _basetemp=Wi...nowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def fresh_db(tmp_path_factory) -> Path:
+        """空库安装：标准三步（Phase-1 → 注册中心 init → 数据迁移）。"""
+        db = tmp_path_factory.mktemp("deploy_fresh") / "fresh.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...063\\pytest-of-Administrator\\pytest-0\\deploy_fresh0\\fresh.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/deploy_fresh0/fresh.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\deploy_fresh0\fresh.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+_______ ERROR at setup of test_upgrade_path_matches_identity_reference ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x0000023C2E867950>, _basetemp=Wi...nowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def upgrade_db(tmp_path_factory) -> Path:
+        """升级库：Phase-1 已装（v0.6.0 形态）→ 用 --mode upgrade 补注册中心 → 再迁移。"""
+        db = tmp_path_factory.mktemp("deploy_upgrade") / "upgrade.db"
+        phase1(db)
+        import_registry(db, "upgrade")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...\pytest-of-Administrator\\pytest-0\\deploy_upgrade0\\upgrade.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/deploy_upgrade0/upgrade.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\deploy_upgrade0\upgrade.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+___________ ERROR at setup of test_import_and_migration_are_audited ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x0000023C2E867950>, _basetemp=Wi...nowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def fresh_db(tmp_path_factory) -> Path:
+        """空库安装：标准三步（Phase-1 → 注册中心 init → 数据迁移）。"""
+        db = tmp_path_factory.mktemp("deploy_fresh") / "fresh.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...063\\pytest-of-Administrator\\pytest-0\\deploy_fresh0\\fresh.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/deploy_fresh0/fresh.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\deploy_fresh0\fresh.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+================================== FAILURES ===================================
+___________________________ test_second_run_is_noop ___________________________
+
+tmp_path = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/test_second_run_is_noop0')
+
+    def test_second_run_is_noop(tmp_path):
+        """第二次执行：注册中心 0 create / 0 update、迁移 0 改动。"""
+        db = tmp_path / "idem.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...t-of-Administrator\\pytest-0\\test_second_run_is_noop0\\idem.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/test_second_run_is_noop0/idem.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\test_second_run_is_noop0\idem.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+__________________ test_rollback_and_reapply_identity_rekey ___________________
+
+tmp_path = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/test_rollback_and_reapply_iden0')
+
+    def test_rollback_and_reapply_identity_rekey(tmp_path):
+        db = tmp_path / "rollback.db"
+        phase1(db)
+        import_registry(db, "init")
+>       migrate(db)
+
+backend\tests\test_v062_deployment.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v062_deployment.py:92: in migrate
+    return _run(args, db, cwd=REPO)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = ['E:\\Work\\Knowledge-OS\\information-workbench-v063\\scripts\\migrate_v062.py', '--db', 'E:\\Work\\Knowledge-OS\\info...strator\\pytest-0\\test_rollback_and_reapply_iden0\\rollback.db', '--steps', 'schema,identity_rekey,domain', '--apply']
+db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-0/test_rollback_and_reapply_iden0/rollback.db')
+cwd = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063')
+timeout = 600
+
+    def _run(args: list[str], db: Path, *, cwd: Path = BACKEND, timeout: int = 600) -> str:
+        proc = subprocess.run([PY, "-X", "utf8", *args], cwd=str(cwd), env=_env(db),
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=timeout)
+        if proc.returncode != 0:
+>           raise AssertionError("命令失败：%s\nSTDOUT:\n%s\nSTDERR:\n%s"
+                                 % (" ".join(args), proc.stdout[-4000:], proc.stderr[-4000:]))
+E           AssertionError: 命令失败：E:\Work\Knowledge-OS\information-workbench-v063\scripts\migrate_v062.py --db E:\Work\Knowledge-OS\information-workbench-v063\pytest-of-Administrator\pytest-0\test_rollback_and_reapply_iden0\rollback.db --steps schema,identity_rekey,domain --apply
+E           STDOUT:
+E           [apply] schema rows_changed=0
+E           
+E           STDERR:
+E           [ABORT] 缺少身份修复金标数据：E:\Work\Knowledge-OS\information-workbench-v063\data\migrations\v0.6.2\identity_rekey.json
+E             生成命令：python research/v0.6.2/scripts/make_identity_golden.py
+
+backend\tests\test_v062_deployment.py:69: AssertionError
+__________ test_html_extraction_fallback_order_is_actually_exercised __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023C3B3223C0>
+
+    def test_html_extraction_fallback_order_is_actually_exercised(monkeypatch):
+        from app.registry.adapters import html as htmlmod
+    
+        body = html_article_body().decode("utf-8")
+    
+        def _fail(name):
+            def _inner(*_a, **_k):
+                return htmlmod.ExtractionResult(name, False, error="patched failure")
+            return _inner
+    
+        # ① trafilatura 被 patch 成失败 → 继续 readability（未安装→失败）→ bs4_heuristic
+        monkeypatch.setitem(htmlmod.EXTRACTORS, "trafilatura", _fail("trafilatura"))
+        res = htmlmod.extract_content(body, "http://127.0.0.1/html/article.html")
+        stages = [a["stage"] for a in res["attempts"]]
+>       assert stages[:3] == ["trafilatura", "readability", "bs4_heuristic"], stages
+E       AssertionError: ['trafilatura', 'readability']
+E       assert ['trafilatura', 'readability'] == ['trafilatura...s4_heuristic']
+E         
+E         Right contains one more item: 'bs4_heuristic'
+E         Use -v to get more diff
+
+backend\tests\test_v06_probe_health.py:277: AssertionError
+============================== warnings summary ===============================
+..\information-workbench-audit\.audit-venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+..\information-workbench-audit\.audit-venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_research_v040.py: 2 warnings
+backend/tests/test_v041_state_machine.py: 53 warnings
+backend/tests/test_v042_evidence_gaps_dates.py: 1 warning
+backend/tests/test_v042_reliability_budget.py: 12 warnings
+  E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+backend/tests/test_v062_budget.py: 3 warnings
+backend/tests/test_v062_collection.py: 3 warnings
+backend/tests/test_v06_probe_health.py: 54 warnings
+backend/tests/test_v06_scheduler.py: 6 warnings
+  E:\Work\Knowledge-OS\information-workbench-audit\.audit-venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v062_deployment.py::test_second_run_is_noop - Asser...
+FAILED backend/tests/test_v062_deployment.py::test_rollback_and_reapply_identity_rekey
+FAILED backend/tests/test_v06_probe_health.py::test_html_extraction_fallback_order_is_actually_exercised
+ERROR backend/tests/test_v062_deployment.py::test_fresh_install_reproduces_audited_registry
+ERROR backend/tests/test_v062_deployment.py::test_fresh_install_matches_identity_reference
+ERROR backend/tests/test_v062_deployment.py::test_import_defaults_all_disabled
+ERROR backend/tests/test_v062_deployment.py::test_upgrade_path_equals_fresh_install
+ERROR backend/tests/test_v062_deployment.py::test_upgrade_path_matches_identity_reference
+ERROR backend/tests/test_v062_deployment.py::test_import_and_migration_are_audited
+3 failed, 549 passed, 142 warnings, 6 errors in 138.43s (0:02:18)

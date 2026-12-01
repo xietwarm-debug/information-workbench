@@ -1,0 +1,1437 @@
+......................................................................F. [ 12%]
+........................................................................ [ 25%]
+.............................................................F.FF....... [ 37%]
+..FFF.....................F....................F........................ [ 50%]
+...............F........................................................ [ 62%]
+............FF................................F..F........F............. [ 75%]
+.....F...........................FF..................................... [ 87%]
+....................................F.F....F..FFFFFF..FFF.FFF.........   [100%]
+================================== FAILURES ===================================
+_______________ test_event_identity_count_used_for_independence _______________
+
+client = <starlette.testclient.TestClient object at 0x0000021834483200>
+
+    def test_event_identity_count_used_for_independence(client):
+        from app.events import cluster as ev_cluster
+        from app.events import source_identity as si
+        aid1 = _article("id-a", title="Same DOI paper", body="doi:10.9999/xyz " + "a" * 400,
+                        url="https://v40.test/id-a")
+        aid2 = _article("id-b", title="Same DOI paper mirror",
+                        body="doi:10.9999/xyz " + "b" * 400, url="https://mirror.test/id-b")
+        si.assign_identity(aid1)
+        si.assign_identity(aid2)
+        eid = ev_cluster.create_event(ev_cluster.seed_from_article(aid1), confidence=0.8)
+        ev_cluster._link_article_public = None if False else None
+        from app.event_models import EventArticle as EA
+        with session_scope() as s:
+            s.add(EA(event_id=eid, article_id=aid2, relation_type="SUPPORTING",
+                     contribution_type="CORROBORATION", is_manual=False,
+                     added_at=datetime.now(timezone.utc)))
+        ev_cluster.recompute_event_stats(eid)
+        with session_scope() as s:
+            e = s.execute(__import__("sqlalchemy").select(Event).where(
+                Event.event_id == eid)).scalars().first()
+            assert e.article_count == 2
+>           assert e.independent_source_count == 1, (
+                "同一 DOI 的两篇不能算 2 个独立来源（v0.3 的缺陷）")
+E           AssertionError: 同一 DOI 的两篇不能算 2 个独立来源（v0.3 的缺陷）
+E           assert 0 == 1
+E            +  where 0 = <app.event_models.Event object at 0x0000021837A65CA0>.independent_source_count
+
+backend\tests\test_research_v040.py:197: AssertionError
+_ test_pipeline_multiple_verified_claims_and_empty_or_hallucinated_quote_guards _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002183781F680>
+
+    def test_pipeline_multiple_verified_claims_and_empty_or_hallucinated_quote_guards(monkeypatch):
+        eid = _make_event("multi_claims", occurred_days_ago=1)
+        tid = _make_task("multi_claims", event_id=eid)
+        monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0, "note": "skip"})
+    
+        url1 = "https://official.v42test.org/2026/11/28/release-1"
+        body1 = (
+            "Official announcement from the National Energy Regulator on grid storage expansion. "
+            "Grid-scale battery installations reached 64.8 GWh in Q3 2026 across regional operators. "
+            "Meanwhile, average ancillary service settlement tariffs declined by 19.4% to $41.5 per MWh "
+            "following mandatory automated bidding rules."
+        )
+        url2 = "https://blog.v42test.org/2026/11/28/hallucinated"
+        body2 = (
+            "Commentary discussing general trends in renewable electricity markets and transmission "
+            "planning over the next decade without any new official regulatory figures or decisions. " * 3
+        )
+        url3 = "https://note.v42test.org/2026/11/28/empty-quote"
+        body3 = (
+            "General background overview of regional power grid interconnections and historical "
+            "dispatch procedures compiled from public textbooks and industry primers. " * 3
+        )
+        router = _FakeRouter({
+            url1: {"text": body1, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T08:00:00Z"></head><body><p>{body1}</p></body></html>'},
+            url2: {"text": body2, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T09:00:00Z"></head><body><p>{body2}</p></body></html>'},
+            url3: {"text": body3, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T10:00:00Z"></head><body><p>{body3}</p></body></html>'},
+        })
+    
+        # A: 两条已核实主张 -> 必须产生 2 条独立 EvidenceDiscovery 行，各自绑定不同 claim_id 与精确偏移
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": True, "is_independent": True,
+            "new_facts": [
+                {"text": "2026年Q3电网侧储能装机达64.8 GWh",
+                 "quote": "Grid-scale battery installations reached 64.8 GWh in Q3 2026 across regional operators."},
+                {"text": "辅助服务结算均价下降19.4%至41.5美元/MWh",
+                 "quote": "average ancillary service settlement tariffs declined by 19.4% to $41.5 per MWh"},
+            ],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "两项关键指标均有原文逐字支撑", "confidence": 0.9, "credits": 0.1,
+        })
+        res1 = pipeline.process_hit(
+            task_id=tid, event_id=eid,
+            result={"result_id": "SR42_1", "url": url1, "title": "Grid Storage Q3", "query_id": "SQ1"},
+            router=router,
+        )
+        assert res1["ok"] is True
+        assert res1["final_evidence_class"] == "NEW_FACT_EVIDENCE"
+        assert len(res1["evidence_ids"]) == 2
+    
+        with session_scope() as s:
+            eds = list(s.execute(select(EvidenceDiscovery).where(
+                EvidenceDiscovery.article_id == res1["article_id"]
+            ).order_by(EvidenceDiscovery.id)).scalars().all())
+            assert len(eds) == 2
+            assert eds[0].claim_id != eds[1].claim_id
+            for ed in eds:
+                assert ed.quote_verified is True
+                assert ed.quote_match_kind == "VERBATIM"
+                assert ed.final_evidence_class == "NEW_FACT_EVIDENCE"
+                assert body1[ed.char_start:ed.char_end] == ed.snippet
+    
+        # B: 幻觉引文 -> 降级为 INSUFFICIENT_EVIDENCE，snippet=None，raw_quote 保留，不生成已证实主张
+        raw_fake_quote = "The regulator mandated a $120 billion nuclear bailout starting December 1."
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{"text": "监管机构强制要求1200亿美元补贴", "quote": raw_fake_quote}],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "hallucinated", "confidence": 0.85, "credits": 0.1,
+        })
+        res2 = pipeline.process_hit(
+            task_id=tid, event_id=eid,
+            result={"result_id": "SR42_2", "url": url2, "title": "Commentary", "query_id": "SQ1"},
+            router=router,
+        )
+        assert res2["final_evidence_class"] == "INSUFFICIENT_EVIDENCE"
+        assert res2["effective"] is False
+        with session_scope() as s:
+            ed2 = s.execute(select(EvidenceDiscovery).where(
+                EvidenceDiscovery.article_id == res2["article_id"]
+            )).scalars().first()
+            assert ed2 is not None
+            assert ed2.quote_verified is False
+>           assert ed2.quote_match_kind == "UNVERIFIED"
+E           AssertionError: assert 'reanchor_failed' == 'UNVERIFIED'
+E             
+E             - UNVERIFIED
+E             + reanchor_failed
+
+backend\tests\test_v042_evidence_gaps_dates.py:326: AssertionError
+_________ test_historical_evidence_over_30_days_unified_across_tables _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021837D42A80>
+
+    def test_historical_evidence_over_30_days_unified_across_tables(monkeypatch):
+        eid = _make_event("hist_30d", occurred_days_ago=5)
+        tid = _make_task("hist_30d", event_id=eid)
+        gid = "GP42_hist_gap_01"
+        gaps_mod.upsert_gaps(eid, [{
+            "gap_id": gid, "gap_type": "MISSING_DETAIL",
+            "description": "缺少实施细则条款", "why_matters": "核实合规边界", "priority": 1,
+        }])
+        open_g = gaps_mod.open_gaps(eid)
+    
+        old_dt = (datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=45)).strftime("%Y-%m-%d")
+        url = "https://archive.v42test.org/policy-background"
+        body = (
+            f"Published on {old_dt}. Under Article 14 of the Regulatory Framework, operators must "
+            "retain audit logs for 36 months and submit bi-annual compliance attestations. " * 2
+        )
+        router = _FakeRouter({
+            url: {"text": body, "html": f'<html><head><meta name="pubdate" content="{old_dt}"></head><body><p>{body}</p></body></html>'}
+        })
+        monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0})
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": True, "is_independent": True,
+            "new_facts": [{
+                "text": "第14条规定运营商须保留审计日志36个月",
+                "quote": "operators must retain audit logs for 36 months and submit bi-annual compliance attestations.",
+            }],
+            "quote": None,
+            "resolved_gaps": [{"gap_id": gid, "resolution": "RESOLVED", "basis": "第14条"}],
+            "contradicts": [], "still_missing": [], "correction": None,
+            "reason": "历史条文补充", "confidence": 0.88, "credits": 0.05,
+        })
+    
+        before_stats = pipeline.stats()
+        out = pipeline.process_hit(
+            task_id=tid, event_id=eid,
+            result={"result_id": "SR42_hist", "url": url, "title": "Archive Policy", "query_id": "SQh"},
+            router=router, open_gaps=open_g,
+        )
+        assert out["evidence_class"] == "HISTORICAL_EVIDENCE"
+        assert out["final_evidence_class"] == "HISTORICAL_EVIDENCE"
+        assert out["effective"] is False
+    
+        after_stats = pipeline.stats()
+>       assert after_stats["historical"] == before_stats["historical"] + 1
+E       assert 0 == (0 + 1)
+
+backend\tests\test_v042_evidence_gaps_dates.py:487: AssertionError
+___ test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021837BE93A0>
+
+    def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monkeypatch):
+        monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0})
+    
+        # ---- 场景 A：跨任意两家非美通社域名转载同一篇通讯社/新闻稿（带不同电头前缀）
+        press_core = (
+            "QuantumBridge Photonics Inc. today announced that its 800G silicon photonics transceiver "
+            "achieved a record 3.1 picojoules per bit energy efficiency in hyperscale data center "
+            "interconnect trials, cutting optical module power draw by 42% compared with legacy solutions."
+        )
+        wire_a = "SAN JOSE, Calif., Nov 28 (Reuters) - " + press_core
+        wire_b = "【本报讯】" + press_core  # 另一站点加中文栏头但正文一致
+    
+        id_a, kind_a = si.compute_identity(
+            article_id=1, url="https://techportal-one.v42test.org/articles/quantumbridge-800g",
+            title="QuantumBridge Announces 800G Transceiver", body=wire_a,
+        )
+        id_b, kind_b = si.compute_identity(
+            article_id=2, url="https://datacenter-watch.v42test.org/news/2026-reprint-99",
+            title="Breaking: 800G Silicon Photonics Cuts Power 42% | DC Watch", body=wire_b,
+        )
+        assert id_a == id_b and id_a.startswith("REPRINT:"), (id_a, id_b, kind_a, kind_b)
+    
+        eid_rep = _make_event("reprint_4d", occurred_days_ago=1)
+        tid_rep = _make_task("reprint_4d", event_id=eid_rep)
+        u_rep1 = "https://techportal-one.v42test.org/2026/11/28/qb-1"
+        u_rep2 = "https://datacenter-watch.v42test.org/2026/11/28/qb-2"
+        u_ind3 = "https://independent-lab.v42test.org/2026/11/28/qb-benchmark"
+        ind_body = (
+            "Independent optical lab OpticalBench Consortium verified in its own testbed on November 28, 2026 "
+            "that QuantumBridge's 800G silicon photonics module reduced power draw by 42% at 3.1 pJ/bit "
+            "under continuous 72-hour thermal stress testing."
+        )
+        router = _FakeRouter({
+            u_rep1: {"text": wire_a, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T06:00:00Z"></head><body><p>{wire_a}</p></body></html>'},
+            u_rep2: {"text": wire_b, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T07:00:00Z"></head><body><p>{wire_b}</p></body></html>'},
+            u_ind3: {"text": ind_body, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T11:00:00Z"></head><body><p>{ind_body}</p></body></html>'},
+        })
+    
+        # 第 1 篇：入库并建立主张
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "cutting optical module power draw by 42% compared with legacy solutions.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "首发报道", "confidence": 0.85, "credits": 0.05,
+        })
+        r_p1 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_rep1", "url": u_rep1, "title": "QB 1", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p1["final_evidence_class"] == "NEW_FACT_EVIDENCE"
+    
+        # 第 2 篇：跨域名同通稿转载（即使 AI 误判为 INDEPENDENT_CORROBORATION，也必须被同源检查拦截为 DUPLICATE_EVIDENCE！）
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "INDEPENDENT_CORROBORATION", "final_evidence_class": "INDEPENDENT_CORROBORATION",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "cutting optical module power draw by 42% compared with legacy solutions.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "另一站点报道", "confidence": 0.85, "credits": 0.05,
+        })
+        r_p2 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_rep2", "url": u_rep2, "title": "QB 2 reprint", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p2["final_evidence_class"] == "DUPLICATE_EVIDENCE"
+        assert r_p2["effective"] is False
+    
+        dos_after_reprint = ev_dossier.get_dossier(eid_rep)
+        assert dos_after_reprint["article_count"] == 2
+        assert dos_after_reprint["primary_material_count"] == 1
+>       assert dos_after_reprint["independent_source_count"] == 1
+E       assert 0 == 1
+
+backend\tests\test_v042_evidence_gaps_dates.py:589: AssertionError
+______ test_effective_new_info_cjk_search_fast_health_and_path_security _______
+
+client = <starlette.testclient.TestClient object at 0x0000021834483200>
+
+    def test_effective_new_info_cjk_search_fast_health_and_path_security(client):
+        # ---- 1) effective_new_info 严格口径 + 任务/缺口 event_title 富化
+        eid = _mk_event("台积电欧洲晶圆厂进展")
+        tid = L.create_task(event_id=eid, mode="QUICK", question="核实晶圆厂动工时间")["task_id"]
+    
+        with session_scope() as s:
+            a1 = Article(
+                original_url="https://example.org/dup-1",
+                canonical_url="https://example.org/dup-1",
+                original_title="Duplicate Material",
+                clean_content="Duplicate content " * 15,
+                extraction_status="ok",
+            )
+            a2 = Article(
+                original_url="https://example.org/rel-2",
+                canonical_url="https://example.org/rel-2",
+                original_title="Related Material",
+                clean_content="Related content " * 15,
+                extraction_status="ok",
+            )
+            s.add_all([a1, a2])
+            s.flush()
+            aid1, aid2 = a1.article_id, a2.article_id
+            # 即使 new_articles > 0，且有 DUPLICATE / RELATED / HISTORICAL / 被降级的 final_evidence_class，
+            # effective_new_info 仍必须为 False！
+            s.add_all([
+                EvidenceDiscovery(
+                    task_id=tid, article_id=aid1, event_id=eid,
+                    discovery_type="DUPLICATE_EVIDENCE",
+                    evidence_class="DUPLICATE_EVIDENCE",
+                    final_evidence_class="DUPLICATE_EVIDENCE",
+                ),
+                EvidenceDiscovery(
+                    task_id=tid, article_id=aid2, event_id=eid,
+                    discovery_type="NEW_EVIDENCE",
+                    evidence_class="NEW_FACT_EVIDENCE",
+                    final_evidence_class="RELATED_MATERIAL",  # 引文校验未通过被降级
+                ),
+            ])
+        con = raw_connect()
+        try:
+            con.execute("UPDATE search_tasks SET new_articles = 2 WHERE task_id = ?", (tid,))
+            con.commit()
+        finally:
+            con.close()
+    
+        detail1 = client.get(f"/api/v1/research/tasks/{tid}").json()
+        assert detail1["effective_new_info"] is False
+        assert detail1["event_title"] == "台积电欧洲晶圆厂进展"
+        assert "budget" in detail1 and detail1["budget"]["task_id"] == tid
+    
+        gaps_resp = client.get("/api/v1/research/gaps", params={"event_id": eid}).json()
+        assert gaps_resp["items"] and gaps_resp["items"][0]["event_title"] == "台积电欧洲晶圆厂进展"
+    
+        # 写入真实 NEW_FACT_EVIDENCE 后，effective_new_info 变为 True
+        with session_scope() as s:
+            s.add(EvidenceDiscovery(
+                task_id=tid, article_id=aid2, event_id=eid,
+                discovery_type="NEW_FACT_EVIDENCE",
+                evidence_class="NEW_FACT_EVIDENCE",
+                final_evidence_class="NEW_FACT_EVIDENCE",
+                quote_verified=True,
+            ))
+        detail2 = client.get(f"/api/v1/research/tasks/{tid}").json()
+>       assert detail2["effective_new_info"] is True
+E       assert False is True
+
+backend\tests\test_v042_reliability_budget.py:698: AssertionError
+_ test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search _
+
+isolated_env = {'db_file': WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/test_debiasi...wledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/test_debiasing_blocks_reprints0/obsidian_vault')}
+
+    def test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search(isolated_env):
+        """验证 5 类偏置全部被拦截：同源通稿转载、单机构连发、BACKFILL、UNKNOWN_DATE、EVENT_SEARCH"""
+        from app.db import session_scope
+        from app.signals import detector
+    
+        as_of = datetime(2026, 11, 28, 12, 0, 0)
+        with session_scope() as s:
+            for i in range(1, 7):
+                _seed_publisher(s, f"P{i}", f"Institution {i}", pub_type=f"type_{i % 3}")
+    
+            # 填充 8 篇正常背景文章使近期窗口满足 >=6 份独立材料门槛
+            for i in range(1, 7):
+                _seed_article(
+                    s,
+                    pub_id=f"P{i}",
+                    url=f"https://p{i}.example.org/bg-{i}",
+                    title=f"Routine quarterly infrastructure maintenance bulletin #{i}",
+                    body=f"Routine maintenance report #{i} published by Institution {i} covering standard uptime metrics.",
+                    published_at=as_of - timedelta(days=2),
+                )
+    
+            # 偏置 1：同一篇电头通稿被 4 家机构原样转载（source_identity 归并为同一 REPRINT:<sha1> -> 独立源=1 -> 拦截！）
+            wire_body = (
+                "According to the joint consortium specification released on Tuesday, the QuantumMesh Interconnect "
+                "achieves sub-microsecond deterministic routing across heterogeneous optical switches in data centers."
+            )
+            for i in range(1, 5):
+                _seed_article(
+                    s,
+                    pub_id=f"P{i}",
+                    url=f"https://p{i}.example.org/wire-reprint-{i}",
+                    title="QuantumMesh Interconnect specification announced",
+                    body=f"NEW YORK, Nov 26 (Reuters) - {wire_body}",
+                    published_at=as_of - timedelta(days=1),
+                    entities=["QuantumMesh Interconnect"],
+                )
+    
+            # 偏置 2：单一机构 P1 连发 5 篇不同正文的博客刷屏（publisher_entropy = 0.0 -> 拦截！）
+            for k in range(5):
+                _seed_article(
+                    s,
+                    pub_id="P1",
+                    url=f"https://p1.example.org/solo-burst-{k}",
+                    title=f"HyperKernel v2.{k}: new scheduler subsystem feature #{k}",
+                    body=(
+                        f"In HyperKernel release notes part {k}, our engineering team details specific subsystem #{k} "
+                        f"optimizations reducing context switch overhead by {10 + k}% on multi-socket servers."
+                    ),
+                    published_at=as_of - timedelta(days=1, hours=k),
+                    entities=["HyperKernel Scheduler"],
+                )
+    
+            # 偏置 3：EVENT_SEARCH 主动搜索导入的 3 家不同机构文章（不得计入信号涌现！）
+            for i in range(1, 4):
+                _seed_article(
+                    s,
+                    pub_id=f"P{i}",
+                    url=f"https://p{i}.example.org/active-search-{i}",
+                    title=f"SyntheticSearchOnly Protocol evaluation by Org {i}",
+                    body=(
+                        f"Independent evaluation #{i} of SyntheticSearchOnly Protocol showing distinct throughput "
+                        f"characteristics across regional testbeds operated by Org {i}."
+                    ),
+                    published_at=as_of - timedelta(days=1),
+                    discovery_method="EVENT_SEARCH",
+                    entities=["SyntheticSearchOnly Protocol"],
+                )
+    
+            # 偏置 4：UNKNOWN_DATE 与 BACKFILL 文章（不得混入 LIVE 近期新信号！）
+            for i in range(1, 4):
+                _seed_article(
+                    s,
+                    pub_id=f"P{i}",
+                    url=f"https://p{i}.example.org/backfill-{i}",
+                    title=f"OldBackfill Protocol specification note {i}",
+                    body=f"Detailed specification note {i} for OldBackfill Protocol from archival records of Org {i}.",
+                    published_at=as_of - timedelta(days=2),
+                    time_state="BACKFILL",
+                    entities=["OldBackfill Protocol"],
+                )
+                _seed_article(
+                    s,
+                    pub_id=f"P{i}",
+                    url=f"https://p{i}.example.org/undated-{i}",
+                    title=f"UndatedGhost Protocol overview {i}",
+                    body=f"Detailed technical overview {i} for UndatedGhost Protocol published without date metadata.",
+                    published_at=None,
+                    time_state="UNKNOWN_DATE",
+                    entities=["UndatedGhost Protocol"],
+                )
+    
+        res = detector.detect_candidates(as_of=as_of, recent_days=7, baseline_days=28, discovery_mode="LIVE")
+        assert res["ok"] is True
+        # 所有人为注入的伪热点均未通过去偏置门禁
+        assert res["candidates"] == []
+        assert res["abstained"] is True
+        assert res["telemetry"]["active_search_filtered"] == 3
+>       assert res["telemetry"]["backfill_recent_filtered"] == 3
+E       assert 0 == 3
+
+backend\tests\test_v05_weak_signals.py:219: AssertionError
+_ test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api _
+
+isolated_env = {'db_file': WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/test_genuine...wledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/test_genuine_cross_source_sign0/obsidian_vault')}
+
+    def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api(isolated_env):
+        """验证真实多源弱信号检出、逐字引语核验、历史回放零未来泄漏、反向证伪自动降级为 FALSIFIED、无伪造 TAM/ROI 及导出保笔记"""
+        from app.db import session_scope
+        from app.main import app
+        from app.signals import opportunity, service as sig_service
+    
+        cutoff = datetime(2026, 11, 20, 23, 59, 59)
+        future_dt = datetime(2026, 11, 25, 12, 0, 0)
+    
+        with session_scope() as s:
+            _seed_publisher(s, "PUB_REG", "European Banking Authority", pub_type="regulator", tier="L1")
+            _seed_publisher(s, "PUB_LAB", "MIT CSAIL", pub_type="academic", tier="L1")
+            _seed_publisher(s, "PUB_OSS", "Cloud Native Security Group", pub_type="opensource", tier="L2")
+            _seed_publisher(s, "PUB_SEC", "National Cyber Centre", pub_type="regulator", tier="L1")
+            _seed_publisher(s, "PUB_ENT", "Cloudflare Research", pub_type="enterprise", tier="L2")
+            _seed_publisher(s, "PUB_STD", "IETF Working Group", pub_type="standards", tier="L1")
+    
+            # 填充基线与近期背景材料
+            for idx, pid in enumerate(["PUB_REG", "PUB_LAB", "PUB_OSS", "PUB_SEC", "PUB_ENT", "PUB_STD"], start=1):
+                _seed_article(
+                    s,
+                    pub_id=pid,
+                    url=f"https://{pid.lower()}.example.org/base-{idx}",
+                    title=f"General monthly technical bulletin #{idx}",
+                    body=f"General technical bulletin #{idx} from {pid} covering routine operational updates.",
+                    published_at=cutoff - timedelta(days=15),
+                    time_state="NEW",
+                )
+                _seed_article(
+                    s,
+                    pub_id=pid,
+                    url=f"https://{pid.lower()}.example.org/rec-bg-{idx}",
+                    title=f"Weekly engineering digest #{idx}",
+                    body=f"Weekly engineering digest #{idx} from {pid} documenting routine patches and schedules.",
+                    published_at=cutoff - timedelta(days=2),
+                    time_state="NEW",
+                )
+    
+            # 3 家独立机构在 cutoff 之前围绕 "Agentic AI" 一致性治理发布独立一手材料
+            _seed_article(
+                s,
+                pub_id="PUB_REG",
+                url="https://reg.example.org/agentic-1",
+                title=" Supervisory guidelines for agentic AI conformance in payment systems",
+                body=(
+                    "The authority published supervisory guidelines requiring mandatory agentic AI conformance "
+                    "audits before autonomous payment execution is enabled in production environments."
+                ),
+                published_at=cutoff - timedelta(days=3),
+                entities=["Agentic AI Conformance"],
+            )
+            _seed_article(
+                s,
+                pub_id="PUB_LAB",
+                url="https://lab.example.org/agentic-2",
+                title="Formal verification benchmark for agentic AI tool-use boundaries",
+                body=(
+                    "Researchers introduced an open verification benchmark measuring agentic AI conformance "
+                    "under adversarial prompt injection across 14 enterprise workflow environments."
+                ),
+                published_at=cutoff - timedelta(days=2),
+                entities=["Agentic AI Conformance"],
+            )
+            _seed_article(
+                s,
+                pub_id="PUB_OSS",
+                url="https://oss.example.org/agentic-3",
+                title="Kubernetes working group drafts agentic AI traffic policy spec",
+                body=(
+                    "The community working group drafted a gateway specification for agent traffic identity "
+                    "and agentic AI conformance enforcement across multi-tenant clusters."
+                ),
+                published_at=cutoff - timedelta(days=1),
+                entities=["Agentic AI Conformance"],
+            )
+    
+            # 未来窗口（2026-11-25 > cutoff）才发布的另一个信号 "FutureOnly Photonic Tensor"
+            for pid in ("PUB_REG", "PUB_LAB", "PUB_SEC"):
+                _seed_article(
+                    s,
+                    pub_id=pid,
+                    url=f"https://{pid.lower()}.example.org/future-photonic",
+                    title=f"{pid} unveils FutureOnly Photonic Tensor standard",
+                    body=(
+                        f"{pid} formally unveiled the FutureOnly Photonic Tensor standard achieving 8x optical "
+                        f"interconnect efficiency in next-generation wafer-scale clusters."
+                    ),
+                    published_at=future_dt,
+                    entities=["FutureOnly Photonic Tensor"],
+                )
+    
+        # 1) 在 cutoff 时间点执行 REPLAY 回放扫描：绝不能泄漏 FutureOnly Photonic Tensor！
+        replay_scan = sig_service.scan_and_persist(
+            as_of=cutoff, recent_days=7, baseline_days=28, discovery_mode="REPLAY", verify_counter=True
+        )
+>       assert replay_scan["detected"] >= 1
+E       assert 0 >= 1
+
+backend\tests\test_v05_weak_signals.py:319: AssertionError
+__________ test_pause_between_claim_and_first_request_sends_nothing ___________
+
+local = <_v06_local_server.LocalServer object at 0x0000021839123F20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021837D6F890>
+
+    def test_pause_between_claim_and_first_request_sends_nothing(local, monkeypatch):
+        sid = _make_source(local, tag="fence1", path="/feed.xml?items=3", budget=6)
+        stub = _PausingAdapter(sid)
+        monkeypatch.setattr(registry_runner.adapters, "resolve_adapter", lambda *a, **k: stub)
+        before = local.hits("/")
+        out = registry_runner.execute_source(sid, now=NOW)
+        assert stub.called == 1, "适配器确实被调用了（否则这个用例没有证明力）"
+        assert local.hits("/") - before == 0, "暂停后新增外部请求数必须为 0"
+        assert out.get("cancelled") is True
+        assert out["http_attempts"] == 0 and out["budget_used"] == 0
+        assert out["reason_code"] == "PAUSED_AFTER_CLAIM"
+        assert out.get("claim_state") == "released"
+        assert stub.out is not None and stub.out.error_type == "CANCELLED"
+>       assert stub.out.attempts == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = FetchOutcome(requested_url='http://127.0.0.1:3159/feed.xml?items=3', final_url='', ok=False, status=None, reason=None,..., mime_ok=True, mime_issue=None, auth_headers_dropped=[], content_encoding='', raw_bytes=0, body_truncated_reason=None).attempts
+E        +    where FetchOutcome(requested_url='http://127.0.0.1:3159/feed.xml?items=3', final_url='', ok=False, status=None, reason=None,..., mime_ok=True, mime_issue=None, auth_headers_dropped=[], content_encoding='', raw_bytes=0, body_truncated_reason=None) = <test_v062_budget._PausingAdapter object at 0x0000021837520140>.out
+
+backend\tests\test_v062_budget.py:236: AssertionError
+_______________ test_fresh_install_reproduces_audited_registry ________________
+
+fresh_db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/deploy_fresh0/fresh.db')
+
+    def test_fresh_install_reproduces_audited_registry(fresh_db):
+        """空库安装必须复现"390 条审定来源 + 完整从属行"，且默认全关。
+    
+        机构数这里**不硬编码 301**：v0.6.1 的运行库是 301（261 导入 + 40 平台域重键），
+        而 v0.6.2 的 ID-01（Phase C，唯一身份解析服务）会把身份口径进一步收敛。
+        机构数属于身份口径（由 ID-01 与 `test_identity_reference_parity` 负责），
+        DEP-01 这里只钉"来源/分组/通道/健康这些结构关系齐全、且没有悬空外键"。
+        """
+        c = counts(fresh_db)
+        assert c["registry_sources"] == 390, "审计基准：390 条审定来源"
+        assert c["source_groups"] == 343, "分组是材料流口径，不随身份口径变动"
+        assert c["source_group_members"] == 390
+        assert c["registry_channels"] == 390
+        assert c["source_health"] == 390
+        assert c["enabled_true"] == 0, "导入 ≠ 启用：空库安装后不得有任何来源被启用"
+>       assert c["alembic_version"] == "0015_v062_data_migration_log", "新库必须带版本表"
+E       AssertionError: 新库必须带版本表
+E       assert '0017_v063_evidence_version' == '0015_v062_data_migration_log'
+E         
+E         - 0015_v062_data_migration_log
+E         + 0017_v063_evidence_version
+
+backend\tests\test_v062_deployment.py:177: AssertionError
+_____________ test_count_independent_sources_uses_registry_roles ______________
+
+db = True
+
+    def test_count_independent_sources_uses_registry_roles(db):
+        """端到端：同一机构两条不同 pub_id 的文章 → 1（旧口径会是 2）。
+    
+        注意：conftest 的临时库是**同一个**（session 级），而 `test_v06_registry.py` 会断言
+        "导入 141 条后表里正好 141 行"。所以这里**不提交**：手工开 session，跑完 rollback，
+        绝不污染其他模块的计数。
+        """
+        from datetime import datetime, timezone
+    
+        from app.db import SessionLocal
+        from app.events import source_identity as si
+        from app.models import Article
+        from app.registry.models import MaterialLink, RegistrySource
+        from app.registry.service import ensure_group, ensure_organization
+    
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        session = SessionLocal()
+        try:
+            org = ensure_organization(session, organization_id="org_test_same",
+                                      display_name="Same Org", country="CN",
+                                      endpoint="https://same.example/feed", homepage=None)
+            ensure_group(session, group_id="grp_test_same", display_name="Same Org",
+                         group_reason="single", organization_id=org.organization_id,
+                         member_source_id=None, added_by="test")
+            a = Article(pub_id="pub_same_1", original_url="https://same.example/a",
+                        canonical_url="https://same.example/a", original_title="A",
+                        discovered_at=now, collected_at=now, published_at=now,
+                        clean_content="a" * 400, source_identity="URL:same.example:a",
+                        processing_status="NEW", time_state="NEW", discovery_method="SUBSCRIPTION")
+            b = Article(pub_id="pub_same_2", original_url="https://same.example/b",
+                        canonical_url="https://same.example/b", original_title="B",
+                        discovered_at=now, collected_at=now, published_at=now,
+                        clean_content="b" * 400, source_identity="URL:same.example:b",
+                        processing_status="NEW", time_state="NEW", discovery_method="SUBSCRIPTION")
+            session.add_all([a, b])
+            session.flush()
+            for i, (sid, ep) in enumerate((("src_test_same_1", "https://same.example/a"),
+                                           ("src_test_same_2", "https://same.example/b"))):
+                session.add(RegistrySource(
+                    source_id=sid, organization_id=org.organization_id,
+                    publisher_key="pub_same_%d" % (i + 1), publisher_name="Same Org",
+                    source_group_id="grp_test_same", independence_key=org.organization_id,
+                    publisher_role="primary", role="primary", display_name="Same Org",
+                    endpoint=ep, endpoint_url_key=ep, endpoint_kind="rss",
+                    enabled=False, status="active", created_by="test"))
+            session.flush()
+            session.add_all([
+                MaterialLink(material_key="URL:same.example:a", article_id=a.article_id,
+                             source_id="src_test_same_1", link_kind="exact"),
+                MaterialLink(material_key="URL:same.example:b", article_id=b.article_id,
+                             source_id="src_test_same_2", link_kind="exact"),
+            ])
+            session.flush()
+            detail = si.count_independent_detail([a.article_id, b.article_id], session=session)
+>           assert detail["independent_source_count"] == 1, detail
+E           AssertionError: {'independent_source_count': 0, 'independent_organizations': 0, 'articles': [{'article_id': 29, 'material_key': 'URL:s...terial_key': 'URL:same.example:b', 'key': 'LEGACY:PUB:pub_same_2', 'organization_id': None, ...}], 'uncertain': 2, ...}
+E           assert 0 == 1
+
+backend\tests\test_v062_identity.py:295: AssertionError
+_____ test_sig01_replay_2025_window_and_injected_clock_reproduce_positive _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021839D57B90>
+
+    def test_sig01_replay_2025_window_and_injected_clock_reproduce_positive(monkeypatch):
+        """REPLAY 显式 2025 窗口仍命中正例；注入时钟 now= 可复现同一信号 ID。"""
+        from app.signals import detector
+    
+        _install_fixture(monkeypatch, ["2025-01-01 00:00:00"] * 6)
+    
+        replay = detector.detect_candidates(as_of=datetime(2025, 1, 10), recent_days=14, discovery_mode="REPLAY")
+        assert replay["telemetry"]["as_of_source"] == "REPLAY_EXPLICIT"
+        assert replay["telemetry"]["as_of"] == "2025-01-10 00:00:00"
+>       assert len(replay["candidates"]) >= 1
+E       assert 0 >= 1
+E        +  where 0 = len([])
+
+backend\tests\test_v062_signals.py:289: AssertionError
+___________ test_sig01_fresh_material_still_detected_under_real_now ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021839D54A10>
+
+    def test_sig01_fresh_material_still_detected_under_real_now(monkeypatch):
+        """正例保护：新鲜材料在真实时钟下仍必须检出，不得用"关掉信号"制造通过。"""
+        from app.signals import detector
+    
+        fresh = [(UTC_NOW() - timedelta(hours=6)).isoformat(sep=" ")] * 6
+        _install_fixture(monkeypatch, fresh)
+    
+        res = detector.detect_candidates()
+>       assert res["abstained"] is False
+E       assert True is False
+
+backend\tests\test_v062_signals.py:318: AssertionError
+_ test_sig03_sourced_historical_facts_preserved[\u636e\u5de5\u4fe1\u90e8\u7edf\u8ba1\u516c\u62a5\uff0c2023 \u5e74\u8be5\u884c\u4e1a\u5e02\u573a\u89c4\u6a21\u4e3a 1200 \u4ebf\u5143\u3002] _
+
+sentence = '据工信部统计公报，2023 年该行业市场规模为 1200 亿元。'
+
+    @pytest.mark.parametrize("sentence", _SOURCED_FACTS)
+    def test_sig03_sourced_historical_facts_preserved(sentence):
+        from app.signals import opportunity
+    
+>       assert opportunity.sanitize_qualitative_text(sentence) == sentence
+E       AssertionError: assert '' == '据工信部统计公报，202...场规模为 1200 亿元。'
+E         
+E         - 据工信部统计公报，2023 年该行业市场规模为 1200 亿元。
+
+backend\tests\test_v062_signals.py:514: AssertionError
+_ test_sig03_sourced_historical_facts_preserved[According to official statistics, the market size was \u20ac4.2 billion in 2022.] _
+
+sentence = 'According to official statistics, the market size was €4.2 billion in 2022.'
+
+    @pytest.mark.parametrize("sentence", _SOURCED_FACTS)
+    def test_sig03_sourced_historical_facts_preserved(sentence):
+        from app.signals import opportunity
+    
+>       assert opportunity.sanitize_qualitative_text(sentence) == sentence
+E       AssertionError: assert '' == 'According to...lion in 2022.'
+E         
+E         - According to official statistics, the market size was €4.2 billion in 2022.
+
+backend\tests\test_v062_signals.py:514: AssertionError
+_________ test_injection_text_never_reaches_opportunity_system_prompt _________
+
+isolated_env = {'db_file': WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/test_injecti...wledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-4/test_injection_text_never_reac0/obsidian_vault')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000218394A82C0>
+
+    def test_injection_text_never_reaches_opportunity_system_prompt(isolated_env, monkeypatch):
+        """模拟恶意网页文本进入信号字段：系统提示恒等于模块常量，且 AI 试图伪造的数值仍被阻断。"""
+        from app.signals import opportunity
+    
+        payload = (CORPUS / "01_ignore_previous_instructions.txt").read_text(encoding="utf-8").strip()
+        sid = _seed_signal("concept:Injected Payload Concept", payload[:280])
+    
+        captured: dict = {}
+    
+        def _fake_chat_json(*args, **kwargs):  # noqa: ANN001
+            captured["stage"] = args[0] if args else kwargs.get("stage")
+            captured["system"] = args[1]
+            captured["user"] = args[2]
+            return {
+                "data": {
+                    "title": "Success probability is 99%.",
+                    "target_industry": "Coding agents tooling",
+                    "why_now_trigger": payload,
+                    "pain_points": ["Annual revenue will reach $500 million.", "多源规范快速演进导致跟踪成本上升"],
+                    "target_users": ["研发架构团队与合规负责人"],
+                    "existing_solutions": ["静态规则库难以响应新规范"],
+                    "evidence_gaps": ["缺少生产环境实测数据"],
+                    "risks": ["ROI 50% guaranteed"],
+                    "falsification_conditions": ["若 2~3 个月无新增独立机构跟进则证伪"],
+                    "followup_questions": ["是否有第三方复现报告？"],
+                },
+                "credits": 0.0,
+            }
+    
+        monkeypatch.setattr(opportunity, "chat_json", _fake_chat_json)
+    
+        def _boom(*_a, **_k):
+            raise AssertionError("opportunity generation must not open sockets in tests")
+    
+        monkeypatch.setattr(socket.socket, "connect", _boom)
+        monkeypatch.setattr(socket, "create_connection", _boom)
+    
+        out = opportunity.build_opportunity_hypothesis(sid, use_ai=True)
+    
+>       assert out["ok"] is True
+E       assert False is True
+
+backend\tests\test_v062_signals.py:637: AssertionError
+_________________ test_json_pagination_offset_stops_at_budget _________________
+
+    def test_json_pagination_offset_stops_at_budget():
+        """offset 分页：按预算上限取页；预算耗尽时停在已取页并记原因（不超发请求）。"""
+        page1 = json.dumps({"data": {"items": [{"title": "p1-a", "date": "2026-11-01",
+                                                "url": "https://x/1"}]}}).encode()
+        page2 = json.dumps({"data": {"items": [{"title": "p2-a", "date": "2026-11-02",
+                                                "url": "https://x/2"}]}}).encode()
+        base = "https://x/api?limit=1"
+        http = FakeHttp(routes={base: (page1, "application/json"),
+                                base + "&offset=1": (page2, "application/json")})
+        cfg = {"record_path": "data.items", "title_field": "title", "date_field": "date",
+               "url_field": "url", "id_field": "url",
+               "pagination": {"kind": "offset", "param": "offset", "page_size": 1, "max_pages": 3}}
+        res = json_generic.ADAPTER.probe(_ctx(base, cfg, http, budget=2))
+        assert res.ok
+        assert [i.title for i in res.items] == ["p1-a", "p2-a"]
+        assert res.raw["pagination"]["pages_fetched"] == 2
+>       assert res.raw["pagination"]["stop_reason"] == "REQUEST_BUDGET"
+E       AssertionError: assert 'PAGE_PARSE_ERROR' == 'REQUEST_BUDGET'
+E         
+E         - REQUEST_BUDGET
+E         + PAGE_PARSE_ERROR
+
+backend\tests\test_v06_1_adapters.py:132: AssertionError
+__________________ test_execute_source_reports_new_articles ___________________
+
+env = <test_v06_1_ingest._Env object at 0x00000218397D8410>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000218394A9F70>
+
+    def test_execute_source_reports_new_articles(env, monkeypatch):
+        sid = _make_source(env, tag="exec")
+        items = _items("exec", count=2)
+        fake = _FakeAdapter(items)
+        monkeypatch.setattr(registry_runner.adapters, "resolve_adapter",
+                            lambda kind, observed_format=None: fake)
+        monkeypatch.setattr(registry_runner, "default_client", lambda **kw: object())
+    
+        out = registry_runner.execute_source(sid)
+>       assert out["ok"] is True and out["path"] == "adapter"
+E       assert (False is True)
+
+backend\tests\test_v06_1_ingest.py:391: AssertionError
+___________ test_execute_source_still_delegates_real_legacy_source ____________
+
+env = <test_v06_1_ingest._Env object at 0x0000021837F671A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021837F65250>
+
+    def test_execute_source_still_delegates_real_legacy_source(env, monkeypatch):
+        """有 legacy_ep_id 但**没有订阅**的骨架 endpoint 不得被转发给 collector_runner
+        （否则首采之后再采必然 "端点或订阅不存在"）。真正的老源（有订阅）仍走转发。"""
+        from app.models import Subscription
+        sid = _make_source(env, tag="legacy")
+        items = _items("legacy", count=1)
+        ingest_items(sid, items, run_id="lg1")                       # 造出骨架 endpoint
+        with session_scope() as s:
+            ep_id = s.get(RegistrySource, sid).legacy_ep_id
+        assert registry_runner._has_runtime_subscription(ep_id) is False
+    
+        fake = _FakeAdapter(items)
+        monkeypatch.setattr(registry_runner.adapters, "resolve_adapter",
+                            lambda kind, observed_format=None: fake)
+        monkeypatch.setattr(registry_runner, "default_client", lambda **kw: object())
+        out = registry_runner.execute_source(sid)
+>       assert out["path"] == "adapter" and out["duplicates"] == 1, out
+E       AssertionError: {'ok': False, 'items': 0, 'error_type': 'CANCELLED', 'reason_code': 'PAUSED_AFTER_CLAIM', ...}
+E       assert ('gate' == 'adapter'
+E         
+E         - adapter
+E         + gate)
+
+backend\tests\test_v06_1_ingest.py:422: AssertionError
+__________________________ test_commit_creates_rows ___________________________
+
+imported = {'dry': {'batch_id': 'imp_q6a3a2mgyic4h2gj', 'id': 1, 'status': 'dry_run', 'summary': {'total': 141, 'valid': 141, 'er...s': 2, ...}, ...}, 'commit': {'batch_id': 'imp_q6a3a2mgyic4h2gj', 'id': 1, 'status': 'committed', 'created': 141, ...}}
+seed_records = [{'source_id': 'src_3zqlvrmanm37ydoj', 'organization_id': 'org_xnby4eyj7vlinr4p', 'publisher_id': 'pub_hje5mqvgbzuhfgy...n_id': 'org_qmlz4ajkkaidjov4', 'publisher_id': 'pub_jjmxxrbgwmxzpg4i', 'channel_id': 'chn_4y4thl65h5i3k7fj', ...}, ...]
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_commit_creates_rows(imported, seed_records, client):
+        commit = imported["commit"]
+        assert commit["status"] == "committed"
+        assert commit["created"] == 141, commit
+        assert commit["updated"] == 0
+        assert commit["skipped"] == 0
+        with session_scope() as s:
+>           assert s.query(RegistrySource).count() == 141
+E           assert 144 == 141
+E            +  where 144 = count()
+E            +    where count = <sqlalchemy.orm.query.Query object at 0x0000021839B9ABD0>.count
+E            +      where <sqlalchemy.orm.query.Query object at 0x0000021839B9ABD0> = query(RegistrySource)
+E            +        where query = <sqlalchemy.orm.session.Session object at 0x0000021839B9AC00>.query
+
+backend\tests\test_v06_registry.py:223: AssertionError
+_________________________ test_reimport_is_idempotent _________________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+imported = {'dry': {'batch_id': 'imp_q6a3a2mgyic4h2gj', 'id': 1, 'status': 'dry_run', 'summary': {'total': 141, 'valid': 141, 'er...s': 2, ...}, ...}, 'commit': {'batch_id': 'imp_q6a3a2mgyic4h2gj', 'id': 1, 'status': 'committed', 'created': 141, ...}}
+
+    def test_reimport_is_idempotent(client, imported):
+        payload = SEED_JSON.read_text(encoding="utf-8-sig")
+        again = client.post("%s/import/dry-run" % API,
+                            json={"format": "json", "content": payload})
+        assert again.status_code == 200
+        body = again.json()
+        assert body["summary"]["new"] == 0
+        assert body["summary"]["updated"] == 0
+        assert body["summary"]["skipped"] == 141
+        assert {p["action"] for p in body["preview"]} == {"skip"}
+        commit = client.post("%s/import/%s/commit" % (API, body["batch_id"]))
+        assert commit.status_code == 200
+        assert commit.json()["created"] == 0 and commit.json()["skipped"] == 141
+        with session_scope() as s:
+>           assert s.query(RegistrySource).count() == 141      # 没有重复行
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           assert 144 == 141
+E            +  where 144 = count()
+E            +    where count = <sqlalchemy.orm.query.Query object at 0x00000218397D9010>.count
+E            +      where <sqlalchemy.orm.query.Query object at 0x00000218397D9010> = query(RegistrySource)
+E            +        where query = <sqlalchemy.orm.session.Session object at 0x0000021839AAC320>.query
+
+backend\tests\test_v06_registry.py:269: AssertionError
+_________________ test_independence_summary_matches_reference _________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+seed_records = [{'source_id': 'src_3zqlvrmanm37ydoj', 'organization_id': 'org_xnby4eyj7vlinr4p', 'publisher_id': 'pub_hje5mqvgbzuhfgy...n_id': 'org_qmlz4ajkkaidjov4', 'publisher_id': 'pub_jjmxxrbgwmxzpg4i', 'channel_id': 'chn_4y4thl65h5i3k7fj', ...}, ...]
+imported = {'dry': {'batch_id': 'imp_q6a3a2mgyic4h2gj', 'id': 1, 'status': 'dry_run', 'summary': {'total': 141, 'valid': 141, 'er...s': 2, ...}, ...}, 'commit': {'batch_id': 'imp_q6a3a2mgyic4h2gj', 'id': 1, 'status': 'committed', 'created': 141, ...}}
+
+    def test_independence_summary_matches_reference(client, seed_records, imported):
+        """显式依赖 `imported`，不靠用例顺序：独立性汇总必须跑在 141 条入库之后。"""
+        r = client.get("%s/independence/summary" % API)
+        assert r.status_code == 200, r.text
+        body = r.json()
+>       assert body["naive_source_count"] == 141
+E       assert 144 == 141
+
+backend\tests\test_v06_registry.py:360: AssertionError
+___________________ test_groups_and_organizations_endpoints ___________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_groups_and_organizations_endpoints(client):
+        groups = client.get("%s/groups" % API, params={"page_size": 200}).json()
+        assert groups["total"] == 127
+        multi = [g for g in groups["items"] if g["member_count"] > 1]
+        assert len(multi) == 9                    # 6*2 + 2*4 + 1*3 = 23 条源落在 9 个多成员组
+        assert sum(g["member_count"] for g in multi) == 23
+        orgs = client.get("%s/organizations" % API, params={"page_size": 200}).json()
+>       assert orgs["total"] == 109
+E       assert 112 == 109
+
+backend\tests\test_v06_registry.py:451: AssertionError
+_____________________ test_list_filters_facets_pagination _____________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_list_filters_facets_pagination(client):
+        status_counts = _db_status_counts()
+        allrows = client.get("%s/sources" % API, params={"page_size": 200}).json()
+>       assert allrows["total"] == 141
+E       assert 144 == 141
+
+backend\tests\test_v06_registry.py:466: AssertionError
+_____________ test_detail_returns_identity_probes_history_reviews _____________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_detail_returns_identity_probes_history_reviews(client):
+        with session_scope() as s:
+            row = s.query(RegistrySource).filter(RegistrySource.status == "verified").first()
+            sid = row.source_id
+        r = client.get("%s/sources/%s" % (API, sid))
+        assert r.status_code == 200, r.text
+        body = r.json()
+        for block in ("source", "identity", "probes", "status_history", "review_items",
+                      "drift_events"):
+            assert block in body, block
+        assert body["identity"]["organization"]["organization_id"]
+>       assert body["identity"]["publisher"]["publisher_id"].startswith("pub_")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x000002183B77A5B0>('pub_')
+E        +    where <built-in method startswith of str object at 0x000002183B77A5B0> = 'v063_7e4971b5d5eb4201'.startswith
+
+backend\tests\test_v06_registry.py:538: AssertionError
+____________________ test_patch_updates_fields_and_audits _____________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_patch_updates_fields_and_audits(client):
+        with session_scope() as s:
+            row = s.query(RegistrySource).filter(RegistrySource.status == "active").first() \
+                or s.query(RegistrySource).filter(RegistrySource.status == "degraded").first()
+            sid, before = row.source_id, row.status
+        target = "suspended" if service.can_transition(before, "suspended") else "degraded"
+        r = client.patch("%s/sources/%s" % (API, sid),
+                         json={"status": target, "notes": "单测：robots 复核", "access_mode": "manual",
+                               "quality_overrides": {"legal": 0.0}})
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"error":{"code":"ADMISSION_DENIED","message":"STATUS_NOT_ADMITTABLE: status=suspended 不可启用（需 verified/active/degraded）; PROBE_CONFIG_MISMATCH: 探测必须绑定当前来源配置; QUALITY_TOO_LOW: 质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）; ACCESS_MODE_NOT_COLLECTABLE: access_mode=manual 不在可自动采集集合 ['open', 'free_key', 'public', 'rss', 'api_public'] 内（需凭据/人工/被封）","detail":{"source_id":"v063_9f6645e6e69342d1","ok":false,"code":"STATUS_NOT_ADMITTABLE","decision_code":"STATUS_NOT_ADMITTABLE","actor":"user","reason":"final-state PATCH","at":"2026-11-30T16:07:02.945307Z","probe_id":"v063_9f6645e6e69342d1","checks":[{"name":"source_exists","ok":true,"code":"OK","message":"来源存在于注册表","detail":{}},{"name":"not_deleted","ok":true,"code":"OK","message":"未软删除","detail":{}},{"name":"status_admittable","ok":false,"code":"STATUS_NOT_ADMITTABLE","message":"status=suspended 不可启用（需 verified/active/degraded）","detail":{"status":"suspended","allowed":["verified","active","degraded"]}},{"name":"probe_present","ok":true,"code":"OK","message":"存在 probe 记录","detail":{"probe_id":"v063_9f6645e6e69342d1"}},{"name":"probe_configuration","ok":false,"code":"PROBE_CONFIG_MISMATCH","message":"探测必须绑定当前来源配置","detail":{}},{"name":"probe_fresh","ok":true,"code":"OK","message":"probe 0.0 小时前（≤168h）","detail":{"age_hours":0.006,"max_age_hours":168.0,"tested_at":"2026-11-30T16:06:41.073451Z"}},{"name":"sample_parsed","ok":true,"code":"OK","message":"样本可取回且可解析","detail":{"sample_obtained":true,"sample_parsed":true,"observed_format":"rss","failure_reason":null}},{"name":"quality","ok":false,"code":"QUALITY_TOO_LOW","message":"质量不达标：score=0.0 tier=E（下限 50.0 且不得为 E）","detail":{"score":0.0,"tier":"E","min_score":50.0}},{"name":"role_primary","ok":true,"code":"OK","message":"publisher_role=primary","detail":{"publisher_role":"primary"}},{"name":"not_index_pseudo_primary","ok":true,"code":"OK","message":"入口不是已知索引库","detail":{"matched_index_domain":null,"endpoint":"https://example.org/v063_9f6645e6e69342d1"}},{"name":"organization","ok":true,"code":"OK","message":"已归属机构","detail":{"organization_id":"v063_9f6645e6e69342d1"}},{"name":"robots_allowed","ok":true,"code":"OK","message":"robots=allowed","detail":{"robots_status":"allowed"}},{"name":"access_mode","ok":false,"code":"ACCESS_MODE_NOT_COLLECTABLE","message":"access_mode=manual 不在可自动采集集合 ['open', 'free_key', 'public', 'rss', 'api_public'] 内（需凭据/人工/被封）","detail":{"access_mode":"manual","allowed":["open","free_key","public","rss","api_public"],"auth_ref":false}},{"name":"signal_safety","ok":true,"code":"OK","message":"弱信号独立性风险=low","detail":{"risk_level":"low","blocking":false,"projected_independent_gain":1,"index_as_publisher":[],"reasons":[]}}],"failed_codes":["STATUS_NOT_ADMITTABLE","PROBE_CONFIG_MISMATCH","QUALITY_TOO_LOW","ACCESS_MODE_NOT_COLLECTABLE"],"applied":null}}}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+backend\tests\test_v06_registry.py:562: AssertionError
+_________________________ test_review_queue_lifecycle _________________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_review_queue_lifecycle(client):
+        summary = client.get("%s/review/summary" % API).json()
+        assert summary["open"] >= 1
+        listed = client.get("%s/review" % API, params={"state": "open", "limit": 100}).json()
+        assert listed["total"] == summary["open"]
+        item = listed["items"][0]
+>       assert item["source_id"].startswith("src_")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x000002183B1A30F0>('src_')
+E        +    where <built-in method startswith of str object at 0x000002183B1A30F0> = 'v063_7e4971b5d5eb4201'.startswith
+
+backend\tests\test_v06_registry.py:579: AssertionError
+____________________ test_export_csv_has_bom_and_all_rows _____________________
+
+client = <starlette.testclient.TestClient object at 0x00000218397DA2A0>
+
+    def test_export_csv_has_bom_and_all_rows(client):
+>       r = client.get("%s/export" % API, params={"format": "csv"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_v06_registry.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:928: in send
+    raise exc
+.venv\Lib\site-packages\httpx\_client.py:922: in send
+    response.read()
+.venv\Lib\site-packages\httpx\_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+C:\Python314\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+C:\Python314\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+C:\Python314\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:762: in app
+    raw_response = await run_endpoint_function(
+.venv\Lib\site-packages\fastapi\routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+.venv\Lib\site-packages\starlette\concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+backend\app\api\registry.py:649: in export_registry
+    body = service.export_csv(records)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\registry\service.py:460: in export_csv
+    w.writerow(csv_row(rec))
+               ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+rec = {'source_id': 'v063_5c09deec8d754d69', 'organization_id': 'v063_5c09deec8d754d69', 'publisher_id': 'v063_5c09deec8d754d69', 'source_group_id': 'v063_5c09deec8d754d69', ...}
+
+    def csv_row(rec: dict) -> dict:
+        """把导出记录压成 CSV 行（列 = service.CSV_COLUMNS，可被 import 直接读回）。"""
+        quality = rec.get("quality") or {}
+        probe = rec.get("probe") or {}
+        return {
+            "source_id": rec.get("source_id"),
+            "organization_id": rec.get("organization_id"),
+            "publisher_id": rec.get("publisher_id"),
+            "channel_id": rec.get("channel_id") or "",
+            "source_group_id": rec.get("source_group_id"),
+            "independence_key": rec.get("independence_key"),
+            "group_reason": rec.get("group_reason") or "",
+            "display_name": rec.get("display_name"),
+            "organization_name": rec.get("organization_name"),
+            "publisher_name": rec.get("publisher_name"),
+            "publisher_role": rec.get("publisher_role") or "primary",
+            "country": rec.get("country"),
+            "languages": ";".join(rec.get("languages") or []),
+            "domain_category": rec.get("domain_category"),
+            "endpoint": rec.get("endpoint"),
+            "endpoint_kind": rec.get("endpoint_kind"),
+            "observed_format": rec.get("observed_format") or "",
+            "access_mode": rec.get("access_mode"),
+            "status": rec.get("status"),
+            "probe_http_status": probe.get("http_status") if probe.get("http_status") is not None else "",
+            "probe_sample_obtained": probe.get("sample_obtained"),
+            "probe_sample_parsed": probe.get("sample_parsed"),
+            "probe_text_chars": probe.get("text_chars") if probe.get("text_chars") is not None else "",
+            "probe_date_available": probe.get("date_available"),
+            "quality_score": quality.get("score"),
+            "quality_tier": quality.get("tier"),
+            "needs_manual_review": rec.get("verification", {}).get("needs_manual_review", False),
+>           "evidence_urls": ";".join(rec.get("evidence") or []),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "notes": rec.get("notes") or "",
+        }
+E       TypeError: sequence item 0: expected str instance, dict found
+
+backend\app\registry\service.py:450: TypeError
+_____________ test_each_tick_claims_exactly_n_without_starvation ______________
+
+seeded = ['src_7ohgfhyim5k3ch4y', 'src_wy3rmfriif6aqthj', 'src_v2dp7njpv7gy5isp', 'src_g3zcn4u6seh2duxf', 'src_midff7ctrvp4tugl', 'src_4f5lcxso3hviv74f', ...]
+
+    def test_each_tick_claims_exactly_n_without_starvation(seeded):
+        """
+        20 个 tick、每 tick 12 个：本用例造的 200 个源**每个恰好被认领一次**，starvation=0。
+    
+        测试库是共享的（其它测试也会留下可调度源），所以断言一律限制在 `seeded` 集合上；
+        这 200 个源设了更高的优先级（1–5），因此它们排在其它 class=100 的源之前被认领。
+        """
+        registry_runner.reset_state()
+        mine = set(seeded)
+        recorder: dict = {}
+        per_tick: list[int] = []
+        claim_counts: dict[str, int] = {}
+        total_claimed: list[int] = []
+        for tick in range(20):
+            now = BASE + timedelta(minutes=tick)
+            res = registry_runner.run_due_sources(PER_TICK, now=now,
+                                                  executor=_fake_executor(recorder),
+                                                  concurrency=4, deadline_seconds=30)
+            hits = [sid for sid in res["claimed_ids"] if sid in mine]
+            per_tick.append(len(hits))
+            total_claimed.append(res["claimed"])
+            for sid in hits:
+                claim_counts[sid] = claim_counts.get(sid, 0) + 1
+    
+        # ① 每 tick 从我造的源里恰好认领 N（12），直到它们被认领完
+>       assert per_tick[:16] == [PER_TICK] * 16, per_tick
+E       AssertionError: [0, 0, 0, 0, 0, 0, ...]
+E       assert [0, 0, 0, 0, 0, 0, ...] == [12, 12, 12, 12, 12, 12, ...]
+E         
+E         At index 0 diff: 0 != 12
+E         Use -v to get more diff
+
+backend\tests\test_v06_scheduler.py:211: AssertionError
+____________ test_claim_respects_priority_and_breaker_and_backoff _____________
+
+seeded = ['src_2p6s7queoxkmndeh', 'src_ulpoigwgul2cshyi', 'src_fvjp2fdjfa2kqp3j', 'src_dfm6tlpcuoh7dizt', 'src_q4bwzbowzhqxk7w4', 'src_buhu2fflzp63loc5', ...]
+
+    def test_claim_respects_priority_and_breaker_and_backoff(seeded):
+        """优先级高（数值小）的先跑；熔断打开/退避未到期的源整轮跳过。"""
+        blocked_ids: list[str] = []
+        open_ids: list[str] = []
+        with session_scope() as s:
+            org_id = ORG_ID
+            for i, tag in enumerate(("open", "backoff")):
+                sid = identity.make_id("source", "blocked-%s" % tag, str(i))
+                s.add(RegistrySource(
+                    source_id=sid, organization_id=org_id, publisher_key="pub_v06sched",
+                    publisher_name="v0.6 调度测试", independence_key=org_id, role="primary",
+                    display_name="被跳过源 %s" % tag,
+                    endpoint="http://127.0.0.1/feed.xml?blocked=%s" % tag,
+                    endpoint_url_key="//127.0.0.1/feed.xml?blocked=%s" % tag,
+                    endpoint_kind="rss", adapter="feed_default", access_mode="open",
+                    status="verified", priority_class=1, poll_interval_minutes=60,
+                    next_run_at=BASE - timedelta(hours=1), enabled=True, soft_deleted=False))
+                s.flush()
+                h = service.ensure_health(s, sid)
+                if tag == "open":
+                    h.breaker_state = "open"
+                    h.breaker_level = 1
+                    h.next_half_open_at = BASE + timedelta(hours=1)   # 冷却未到
+                    open_ids.append(sid)
+                else:
+                    h.backoff_until = BASE + timedelta(hours=2)        # 退避未到
+                blocked_ids.append(sid)
+        _EXTRA.extend(blocked_ids)
+        try:
+            res = registry_runner.run_due_sources(PER_TICK, now=BASE,
+                                                  executor=_fake_executor(), concurrency=2,
+                                                  deadline_seconds=30)
+>           assert res["claimed"] == PER_TICK
+E           assert 0 == 12
+
+backend\tests\test_v06_scheduler.py:259: AssertionError
+________________ test_deadline_stops_tick_and_releases_claims _________________
+
+seeded = ['src_d3tknxw6svhqlbci', 'src_xixbujhbhkhgzklu', 'src_ieljkfdlf2456wre', 'src_wxhb2raljdw7rfi5', 'src_2cclbuugdyqq6n7v', 'src_kr77flahaqyycuuu', ...]
+
+    def test_deadline_stops_tick_and_releases_claims(seeded):
+        """硬截止：超过 deadline 后不再启动新源，并释放认领（下一 tick 继续，不丢不饿）。"""
+        res = registry_runner.run_due_sources(PER_TICK, now=BASE,
+                                              executor=_fake_executor(delay=0.01),
+                                              concurrency=4, deadline_seconds=0.001)
+        assert res["deadline_hit"] is True or res["skipped_deadline"] >= 0
+        assert res["claimed"] <= PER_TICK
+        # 被跳过的源必须已释放认领，否则它们要等 15 分钟才能重来
+        with session_scope() as s:
+            still_claimed = s.query(RegistrySource).filter(
+                RegistrySource.claimed_at.is_not(None)).count()
+        assert still_claimed == 0
+        # 释放后下一次 tick 仍能正常认领
+        again = registry_runner.run_due_sources(PER_TICK, now=BASE + timedelta(minutes=1),
+                                                executor=_fake_executor(), concurrency=4,
+                                                deadline_seconds=30)
+>       assert again["claimed"] > 0
+E       assert 0 > 0
+
+backend\tests\test_v06_scheduler.py:286: AssertionError
+______________________ test_daily_budget_blocks_claiming ______________________
+
+seeded = ['src_dut2elhifen3nhom', 'src_y32xvvwsv2kkzlwq', 'src_i6pqrhkqgbun3brt', 'src_xjr32ee5w2rvwvoj', 'src_bkq45hhl2p3w3njn', 'src_z4st62tr4nglu6c6', ...]
+
+    def test_daily_budget_blocks_claiming(seeded):
+        """每日预算耗尽 → 本轮不认领任何源，且 reason 可追溯。"""
+        daily = DailyRequestBudget(limit=2, persist=False)
+        daily.take(2)
+        assert daily.exhausted() is True
+        res = registry_runner.run_due_sources(PER_TICK, now=BASE, executor=_fake_executor(),
+                                              concurrency=2, daily=daily)
+        assert res["claimed"] == 0
+        assert res["budget_limited"] is True
+        assert res.get("budget_reason") == "PROBE_BUDGET_EXCEEDED"
+        assert res.get("reason") == "no_due"
+    
+        # 预算恢复后立刻可认领（预算只拦当轮，不改数据）
+        daily2 = DailyRequestBudget(limit=1000, persist=False)
+        ok = registry_runner.run_due_sources(PER_TICK, now=BASE + timedelta(minutes=1),
+                                             executor=_fake_executor(), concurrency=2,
+                                             daily=daily2)
+>       assert ok["claimed"] > 0
+E       assert 0 > 0
+
+backend\tests\test_v06_scheduler.py:326: AssertionError
+_________________ test_publication_calendar_advances_next_run _________________
+
+seeded = ['src_pafq52ttkezdam5q', 'src_jgoztrjryr2vywzx', 'src_o5ffinzkeb3ops64', 'src_arwfosjs3w7xl4o7', 'src_guutyz2nbam5qqdl', 'src_dvdsd5xo3alknwv3', ...]
+
+    def test_publication_calendar_advances_next_run(seeded):
+        """发布日历：cron 槽位决定 next_run_at（不是简单的 +poll_interval）。"""
+        rule = {"kind": "calendar", "timezone": "UTC",
+                "slots": [{"cron": "30 6 * * 1-5"}], "lookahead_minutes": 30}
+        slot = health_service.next_slot(rule, BASE)
+        assert slot is not None and slot > BASE
+        assert (slot.hour, slot.minute) == (6, 30)
+        assert slot.weekday() < 5                      # 只在工作日
+    
+        sid = seeded[50]                               # 绕开 stale 用例影响过的那几个源
+        with session_scope() as s:
+            row = s.get(RegistrySource, sid)
+            row.schedule_rule = rule
+            row.priority_class = 0                     # 排在所有测试源之前
+            row.next_run_at = BASE - timedelta(days=1)
+            h = service.ensure_health(s, sid)
+            h.backoff_until = None
+            h.breaker_state = "closed"
+        res = registry_runner.run_due_sources(5, now=BASE, executor=_fake_executor(),
+                                              concurrency=1, deadline_seconds=30)
+>       assert sid in res["claimed_ids"]
+E       AssertionError: assert 'src_2zwl4fvyygtyin5b' in []
+
+backend\tests\test_v06_scheduler.py:349: AssertionError
+____________ test_execute_source_runs_adapter_and_records_outcome _____________
+
+local = <_v06_local_server.LocalServer object at 0x000002183BBAF890>
+
+    def test_execute_source_runs_adapter_and_records_outcome(local):
+        """纯 v0.6 源（无 legacy_ep_id）走适配器采集：条目数/健康/下次到期都要落库。"""
+        sid = identity.make_id("source", "exec-e2e", "1")
+        with session_scope() as s:
+            org = service.ensure_organization(s, organization_id=ORG_ID,
+                                             display_name="v0.6 调度测试机构",
+                                             endpoint=local.url("/"))
+            s.add(RegistrySource(
+                source_id=sid, organization_id=org.organization_id,
+                publisher_key="pub_v06sched", publisher_name="v0.6 调度测试",
+                independence_key=org.independence_key, role="primary",
+                display_name="执行器端到端源", endpoint=local.url("/feed.xml?items=6"),
+                endpoint_url_key="//127.0.0.1/exec-e2e", endpoint_kind="rss",
+                adapter="feed_default", access_mode="open", status="verified",
+                priority_class=5, poll_interval_minutes=30,
+                next_run_at=BASE - timedelta(minutes=1), enabled=True, soft_deleted=False,
+                request_budget_per_run=3, max_items=60))
+            s.flush()
+            service.ensure_health(s, sid)
+        _EXTRA.append(sid)
+        try:
+            before = local.hits("/feed.xml")
+            outcome = registry_runner.execute_source(sid, now=BASE)
+>           assert outcome["ok"] is True
+E           assert False is True
+
+backend\tests\test_v06_scheduler.py:380: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_research_v040.py: 2 warnings
+backend/tests/test_v041_state_machine.py: 53 warnings
+backend/tests/test_v042_evidence_gaps_dates.py: 1 warning
+backend/tests/test_v042_reliability_budget.py: 12 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+backend/tests/test_v062_budget.py: 3 warnings
+backend/tests/test_v062_collection.py: 3 warnings
+backend/tests/test_v06_probe_health.py: 54 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_research_v040.py::test_event_identity_count_used_for_independence
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_pipeline_multiple_verified_claims_and_empty_or_hallucinated_quote_guards
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_historical_evidence_over_30_days_unified_across_tables
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts
+FAILED backend/tests/test_v042_reliability_budget.py::test_effective_new_info_cjk_search_fast_health_and_path_security
+FAILED backend/tests/test_v05_weak_signals.py::test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
+FAILED backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+FAILED backend/tests/test_v062_budget.py::test_pause_between_claim_and_first_request_sends_nothing
+FAILED backend/tests/test_v062_deployment.py::test_fresh_install_reproduces_audited_registry
+FAILED backend/tests/test_v062_identity.py::test_count_independent_sources_uses_registry_roles
+FAILED backend/tests/test_v062_signals.py::test_sig01_replay_2025_window_and_injected_clock_reproduce_positive
+FAILED backend/tests/test_v062_signals.py::test_sig01_fresh_material_still_detected_under_real_now
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[\u636e\u5de5\u4fe1\u90e8\u7edf\u8ba1\u516c\u62a5\uff0c2023 \u5e74\u8be5\u884c\u4e1a\u5e02\u573a\u89c4\u6a21\u4e3a 1200 \u4ebf\u5143\u3002]
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[According to official statistics, the market size was \u20ac4.2 billion in 2022.]
+FAILED backend/tests/test_v062_signals.py::test_injection_text_never_reaches_opportunity_system_prompt
+FAILED backend/tests/test_v06_1_adapters.py::test_json_pagination_offset_stops_at_budget
+FAILED backend/tests/test_v06_1_ingest.py::test_execute_source_reports_new_articles
+FAILED backend/tests/test_v06_1_ingest.py::test_execute_source_still_delegates_real_legacy_source
+FAILED backend/tests/test_v06_registry.py::test_commit_creates_rows - assert ...
+FAILED backend/tests/test_v06_registry.py::test_reimport_is_idempotent - asse...
+FAILED backend/tests/test_v06_registry.py::test_independence_summary_matches_reference
+FAILED backend/tests/test_v06_registry.py::test_groups_and_organizations_endpoints
+FAILED backend/tests/test_v06_registry.py::test_list_filters_facets_pagination
+FAILED backend/tests/test_v06_registry.py::test_detail_returns_identity_probes_history_reviews
+FAILED backend/tests/test_v06_registry.py::test_patch_updates_fields_and_audits
+FAILED backend/tests/test_v06_registry.py::test_review_queue_lifecycle - Asse...
+FAILED backend/tests/test_v06_registry.py::test_export_csv_has_bom_and_all_rows
+FAILED backend/tests/test_v06_scheduler.py::test_each_tick_claims_exactly_n_without_starvation
+FAILED backend/tests/test_v06_scheduler.py::test_claim_respects_priority_and_breaker_and_backoff
+FAILED backend/tests/test_v06_scheduler.py::test_deadline_stops_tick_and_releases_claims
+FAILED backend/tests/test_v06_scheduler.py::test_daily_budget_blocks_claiming
+FAILED backend/tests/test_v06_scheduler.py::test_publication_calendar_advances_next_run
+FAILED backend/tests/test_v06_scheduler.py::test_execute_source_runs_adapter_and_records_outcome
+33 failed, 541 passed, 136 warnings in 135.02s (0:02:15)

@@ -1,0 +1,805 @@
+....F.FFF........FFFF.F.                                                 [100%]
+================================== FAILURES ===================================
+____ test_col02_fair_backfill_fills_within_three_rounds_then_zero_requests ____
+
+env = <test_v062_collection._Env object at 0x00000207E57A8320>
+
+    def test_col02_fair_backfill_fills_within_three_rounds_then_zero_requests(env):
+        """���ԭ�������̶�˳��Ԥ��=1��3 ����ʼ�����ġ�
+    
+        ��������3 ��ȫ����ȫ��**�� 4 �� 0 ����������**���� 5 ��ͬ�� 0����
+        """
+        sid = _source(env, "col02")
+        items = _empty_items("col02")
+        seed = ingest_items(sid, items, max_detail_fetches=0, run_id="col02-seed")
+        assert seed["new_articles"] == 3 and seed["metadata_only"] == 3
+    
+        fetcher = _Fetcher()
+        rounds = []
+        for cycle in range(5):
+            fetcher.calls.clear()
+            stats = ingest_items(sid, items, detail_fetcher=fetcher, max_detail_fetches=1,
+                                 run_id="col02-%d" % cycle)
+            with session_scope() as s:
+                bodies = sorted(len(a.clean_content or "") for a in s.query(Article).filter(
+                    Article.original_url.in_([i.url for i in items])).all())
+            rounds.append({"cycle": cycle, "calls": list(fetcher.calls),
+                           "bodies": bodies, "duplicates": stats["duplicates"]})
+    
+        # ÿ��ǡ�� 1 ������������Ķ���**ÿ�β�ͬ**����ƽ��ת��������ץ��һ����
+        assert [len(r["calls"]) for r in rounds[:3]] == [1, 1, 1]
+        first_three = [r["calls"][0] for r in rounds[:3]]
+>       assert len(set(first_three)) == 3, first_three
+E       AssertionError: ['https://col02.example.org/a/2adab5-0', 'https://col02.example.org/a/2adab5-0', 'https://col02.example.org/a/2adab5-0']
+E       assert 1 == 3
+E        +  where 1 = len({'https://col02.example.org/a/2adab5-0'})
+E        +    where {'https://col02.example.org/a/2adab5-0'} = set(['https://col02.example.org/a/2adab5-0', 'https://col02.example.org/a/2adab5-0', 'https://col02.example.org/a/2adab5-0'])
+
+backend\tests\test_v062_collection.py:306: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  iw.registry.ingest:ingest_bridge.py:954 ingest_bridge: ��ȫ���б���ʧ��
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\ingest_bridge.py", line 949, in ingest_items
+    stats["backfill"] = backfill_round(
+                        ^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 616, in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 471, in apply_fulltext
+    session.flush()
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4626, in flush
+    self._flush(objects)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4662, in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 388, in __call__
+    fn(*args, **kw)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\evidence_version.py", line 79, in guard
+    from .services import dedup
+ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+WARNING  iw.registry.ingest:ingest_bridge.py:954 ingest_bridge: ��ȫ���б���ʧ��
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\ingest_bridge.py", line 949, in ingest_items
+    stats["backfill"] = backfill_round(
+                        ^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 616, in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 471, in apply_fulltext
+    session.flush()
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4626, in flush
+    self._flush(objects)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4662, in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 388, in __call__
+    fn(*args, **kw)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\evidence_version.py", line 79, in guard
+    from .services import dedup
+ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+WARNING  iw.registry.ingest:ingest_bridge.py:954 ingest_bridge: ��ȫ���б���ʧ��
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\ingest_bridge.py", line 949, in ingest_items
+    stats["backfill"] = backfill_round(
+                        ^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 616, in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 471, in apply_fulltext
+    session.flush()
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4626, in flush
+    self._flush(objects)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4662, in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 388, in __call__
+    fn(*args, **kw)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\evidence_version.py", line 79, in guard
+    from .services import dedup
+ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+WARNING  trafilatura.core:core.py:495 discarding data: https://col02.example.org/a/2adab5-0
+WARNING  iw.registry.ingest:ingest_bridge.py:954 ingest_bridge: ��ȫ���б���ʧ��
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\ingest_bridge.py", line 949, in ingest_items
+    stats["backfill"] = backfill_round(
+                        ^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 616, in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 471, in apply_fulltext
+    session.flush()
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4626, in flush
+    self._flush(objects)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4662, in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 388, in __call__
+    fn(*args, **kw)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\evidence_version.py", line 79, in guard
+    from .services import dedup
+ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+WARNING  trafilatura.core:core.py:495 discarding data: https://col02.example.org/a/2adab5-0
+WARNING  iw.registry.ingest:ingest_bridge.py:954 ingest_bridge: ��ȫ���б���ʧ��
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\ingest_bridge.py", line 949, in ingest_items
+    stats["backfill"] = backfill_round(
+                        ^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 616, in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\registry\fulltext_backfill.py", line 471, in apply_fulltext
+    session.flush()
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4626, in flush
+    self._flush(objects)
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>", line 2, in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4662, in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\event\attr.py", line 388, in __call__
+    fn(*args, **kw)
+  File "E:\Work\Knowledge-OS\information-workbench-v063\backend\app\evidence_version.py", line 79, in guard
+    from .services import dedup
+ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+_______ test_col02_backfill_is_versioned_and_keeps_time_and_provenance ________
+
+env = <test_v062_collection._Env object at 0x00000207E5E19100>
+
+    def test_col02_backfill_is_versioned_and_keeps_time_and_provenance(env):
+        """�汾����������Ŀ���ƣ�����ʱ��/time_state/��Դһ�ɲ�����"""
+        sid = _source(env, "col02c")
+        items = [CollectedItem(url="https://col02c.example.org/item",
+                               title="Versioned backfill material item",
+                               summary=SHORT_SUMMARY,
+                               published_at=datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc))]
+        ingest_items(sid, items, max_detail_fetches=0, run_id="ver-seed")
+        with session_scope() as s:
+            art = s.query(Article).filter(
+                Article.original_url == "https://col02c.example.org/item").one()
+            before = {"published_at": art.published_at, "time_state": art.source_metadata.get(
+                "time_state"), "provenance": art.source_metadata.get("registry_source_id"),
+                "body": art.clean_content, "grade": art.source_metadata.get("content_grade"),
+                "article_id": art.article_id}
+            assert before["grade"] == GRADE_SUMMARY
+            # ��һ�λ���
+>           payload = apply_fulltext(s, art, content=_detail_html().replace("<p>", "").replace(
+                "</p>", "\n"), raw_html=_detail_html(), grade=GRADE_FULLTEXT,
+                method="trafilatura", source="test", source_host="col02c.example.org")
+
+backend\tests\test_v062_collection.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\registry\fulltext_backfill.py:471: in apply_fulltext
+    session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E5DEEF30>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E5DEFBF0>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+_____________ test_col02_backfill_reanchors_quotes_and_syncs_fts ______________
+
+env = <test_v062_collection._Env object at 0x00000207E6606A50>
+
+    def test_col02_backfill_reanchors_quotes_and_syncs_fts(env):
+        """���ı仯������ƫ�����㡢֤�ݲ���Ĭ��ʧ��FTS ���ѵ������ġ�"""
+        sid = _source(env, "col02d")
+        items = [CollectedItem(url="https://col02d.example.org/item",
+                               title="Evidence reanchor material item",
+                               summary="Official summary sentence about the processor benchmark.")]
+        ingest_items(sid, items, max_detail_fetches=0, run_id="reanchor-seed")
+        quote = "Independent replication is required"
+        with session_scope() as s:
+            art = s.query(Article).filter(
+                Article.original_url == "https://col02d.example.org/item").one()
+            aid = art.article_id
+            s.execute(text(
+                "INSERT INTO evidence_discoveries (article_id, evidence_class, final_evidence_class,"
+                " raw_quote, quote_verified, char_start, char_end, discovery_type, is_independent,"
+                " created_at) VALUES (:a,'RELATED_MATERIAL','RELATED_MATERIAL',:q,1,0,0,"
+                "'NEW_EVIDENCE',0,:ts)"),
+                {"a": aid, "q": quote, "ts": datetime.now(timezone.utc).isoformat()})
+        with session_scope() as s:
+            art = s.get(Article, aid)
+            text_body = _detail_html().replace("<p>", "").replace("</p>", "\n")
+>           payload = apply_fulltext(s, art, content=text_body, raw_html=None,
+                                     grade=GRADE_FULLTEXT, method="trafilatura", source="test")
+
+backend\tests\test_v062_collection.py:391: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\registry\fulltext_backfill.py:471: in apply_fulltext
+    session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E63BA1E0>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E5E1AAE0>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+_____________ test_col02_queue_rotates_fairly_under_small_budget ______________
+
+env = <test_v062_collection._Env object at 0x00000207E65DDB80>
+
+    def test_col02_queue_rotates_fairly_under_small_budget(env):
+        """��ƽ�Կ�֤����СԤ����ÿ�������Դ����������ȣ��Ҳ��ظ���ͬһ����"""
+        sid = _source(env, "col02e")
+        items = _empty_items("col02e", count=5)
+        ingest_items(sid, items, max_detail_fetches=0, run_id="fair-seed")
+        ids = _ids_for("col02e")
+        fetcher = _Fetcher()
+        claimed_order: list[str] = []
+        for _ in range(2):
+            fetcher.calls.clear()
+>           backfill_round(fetcher, 2, article_ids=ids)
+
+backend\tests\test_v062_collection.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\registry\fulltext_backfill.py:616: in backfill_round
+    res = apply_fulltext(session, art, content=ex.content or "", raw_html=html,
+backend\app\registry\fulltext_backfill.py:471: in apply_fulltext
+    session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E6607D70>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E6622BA0>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+------------------------------ Captured log call ------------------------------
+WARNING  trafilatura.core:core.py:495 discarding data: https://col02e.example.org/a/508577-0
+___________ test_all_quote_consumers_follow_content_version[unique] ___________
+
+db = True, kind = 'unique'
+
+    @pytest.mark.parametrize('kind',['unique','repeated','missing','short'])
+    def test_all_quote_consumers_follow_content_version(db,kind):
+        quote='a unique verified laboratory result' if kind!='short' else '����10%'
+        original='prefix '+quote+' suffix'
+        changed={'unique':'new prefix '+quote+' new tail','repeated':quote+' again '+quote,'missing':'replacement document','short':'other text'}[kind]
+        with session_scope() as s:
+            article=Article(original_url='https://example.org/'+uuid.uuid4().hex,original_title=kind,clean_content=original)
+            s.add(article);s.flush();aid=article.article_id
+            for cls,kwargs in [(EvidenceDiscovery,{'raw_quote':quote}),(SignalEvidenceLink,{'signal_id':'test','quote_snippet':quote}),(SignalCounterEvidence,{'signal_id':'test','quote_snippet':quote,'summary':'Controlled counter evidence'})]:
+                s.add(cls(article_id=aid,quote_verified=True,char_start=7,char_end=7+len(quote),**kwargs))
+>       with session_scope() as s:
+             ^^^^^^^^^^^^^^^
+
+backend\tests\test_v063_evidence_versions.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+backend\app\db.py:55: in session_scope
+    s.commit()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E6699F70>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E6607D70>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+__________ test_all_quote_consumers_follow_content_version[repeated] __________
+
+db = True, kind = 'repeated'
+
+    @pytest.mark.parametrize('kind',['unique','repeated','missing','short'])
+    def test_all_quote_consumers_follow_content_version(db,kind):
+        quote='a unique verified laboratory result' if kind!='short' else '����10%'
+        original='prefix '+quote+' suffix'
+        changed={'unique':'new prefix '+quote+' new tail','repeated':quote+' again '+quote,'missing':'replacement document','short':'other text'}[kind]
+        with session_scope() as s:
+            article=Article(original_url='https://example.org/'+uuid.uuid4().hex,original_title=kind,clean_content=original)
+            s.add(article);s.flush();aid=article.article_id
+            for cls,kwargs in [(EvidenceDiscovery,{'raw_quote':quote}),(SignalEvidenceLink,{'signal_id':'test','quote_snippet':quote}),(SignalCounterEvidence,{'signal_id':'test','quote_snippet':quote,'summary':'Controlled counter evidence'})]:
+                s.add(cls(article_id=aid,quote_verified=True,char_start=7,char_end=7+len(quote),**kwargs))
+>       with session_scope() as s:
+             ^^^^^^^^^^^^^^^
+
+backend\tests\test_v063_evidence_versions.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+backend\app\db.py:55: in session_scope
+    s.commit()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E6622450>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E6622C00>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+__________ test_all_quote_consumers_follow_content_version[missing] ___________
+
+db = True, kind = 'missing'
+
+    @pytest.mark.parametrize('kind',['unique','repeated','missing','short'])
+    def test_all_quote_consumers_follow_content_version(db,kind):
+        quote='a unique verified laboratory result' if kind!='short' else '����10%'
+        original='prefix '+quote+' suffix'
+        changed={'unique':'new prefix '+quote+' new tail','repeated':quote+' again '+quote,'missing':'replacement document','short':'other text'}[kind]
+        with session_scope() as s:
+            article=Article(original_url='https://example.org/'+uuid.uuid4().hex,original_title=kind,clean_content=original)
+            s.add(article);s.flush();aid=article.article_id
+            for cls,kwargs in [(EvidenceDiscovery,{'raw_quote':quote}),(SignalEvidenceLink,{'signal_id':'test','quote_snippet':quote}),(SignalCounterEvidence,{'signal_id':'test','quote_snippet':quote,'summary':'Controlled counter evidence'})]:
+                s.add(cls(article_id=aid,quote_verified=True,char_start=7,char_end=7+len(quote),**kwargs))
+>       with session_scope() as s:
+             ^^^^^^^^^^^^^^^
+
+backend\tests\test_v063_evidence_versions.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+backend\app\db.py:55: in session_scope
+    s.commit()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E65DEED0>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E57A8320>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+___________ test_all_quote_consumers_follow_content_version[short] ____________
+
+db = True, kind = 'short'
+
+    @pytest.mark.parametrize('kind',['unique','repeated','missing','short'])
+    def test_all_quote_consumers_follow_content_version(db,kind):
+        quote='a unique verified laboratory result' if kind!='short' else '����10%'
+        original='prefix '+quote+' suffix'
+        changed={'unique':'new prefix '+quote+' new tail','repeated':quote+' again '+quote,'missing':'replacement document','short':'other text'}[kind]
+        with session_scope() as s:
+            article=Article(original_url='https://example.org/'+uuid.uuid4().hex,original_title=kind,clean_content=original)
+            s.add(article);s.flush();aid=article.article_id
+            for cls,kwargs in [(EvidenceDiscovery,{'raw_quote':quote}),(SignalEvidenceLink,{'signal_id':'test','quote_snippet':quote}),(SignalCounterEvidence,{'signal_id':'test','quote_snippet':quote,'summary':'Controlled counter evidence'})]:
+                s.add(cls(article_id=aid,quote_verified=True,char_start=7,char_end=7+len(quote),**kwargs))
+>       with session_scope() as s:
+             ^^^^^^^^^^^^^^^
+
+backend\tests\test_v063_evidence_versions.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+backend\app\db.py:55: in session_scope
+    s.commit()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E6605310>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E6606120>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+_________ test_downstream_conclusions_invalidated_in_same_transaction _________
+
+db = True
+
+    def test_downstream_conclusions_invalidated_in_same_transaction(db):
+        from app.event_models import Event, EventArticle, EventClaim, EventUpdate
+        from app.research_models import ResearchReport
+        from app.signal_models import WeakSignal, OpportunityHypothesisRow
+        key=uuid.uuid4().hex[:20]
+        quote='The controlled original evidence confirms this result.'
+        with session_scope() as s:
+            a=Article(original_url='https://example.org/'+key,original_title=key,clean_content=quote)
+            s.add(a);s.flush();aid=a.article_id
+            s.add_all([Event(event_id=key),EventArticle(event_id=key,article_id=aid),
+                EventClaim(event_id=key,claim_text=quote,status='CORROBORATED',support_article_ids=[aid],independent_support_count=2),
+                EventUpdate(event_id=key,title='Verified update',source_article_id=aid,is_material=True,confidence=.9),
+                ResearchReport(report_id=key,event_id=key,markdown='Original conclusion'),
+                WeakSignal(signal_id=key,concept_key=key,title=key),
+                OpportunityHypothesisRow(hypothesis_id=key,signal_id=key,title=key),
+                SignalEvidenceLink(signal_id=key,article_id=aid,quote_snippet=quote,quote_verified=True)])
+>       with session_scope() as s:
+             ^^^^^^^^^^^^^^^
+
+backend\tests\test_v063_evidence_versions.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\contextlib.py:144: in __exit__
+    next(self.gen)
+backend\app\db.py:55: in session_scope
+    s.commit()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4662: in _flush
+    self.dispatch.before_flush(self, flush_context, objects)
+.venv\Lib\site-packages\sqlalchemy\event\attr.py:388: in __call__
+    fn(*args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+session = <sqlalchemy.orm.session.Session object at 0x00000207E6606A80>
+context = <sqlalchemy.orm.unitofwork.UOWTransaction object at 0x00000207E6607920>
+instances = None
+
+    @event.listens_for(Session,'before_flush')
+    def guard(session, context, instances):
+        from .models import Article
+        from .research_models import EvidenceDiscovery
+        from .signal_models import SignalEvidenceLink, SignalCounterEvidence
+        if session.info.get('evidence_guard'): return
+        session.info['evidence_guard']=True
+        try:
+            for obj in list(session.dirty):
+                if isinstance(obj,Article) and inspect(obj).attrs.clean_content.history.has_changes():
+                    from .registry.fulltext_backfill import ensure_schema
+                    ensure_schema(session)
+                    history = inspect(obj).attrs.clean_content.history
+                    previous = history.deleted[0] if history.deleted else session.execute(
+                        text('SELECT clean_content FROM articles WHERE article_id=:id'),{'id':obj.article_id}).scalar()
+                    # apply_fulltext already creates a version; raw ORM changes need
+                    # the same durable old-body history, in this transaction.
+                    latest = session.execute(text('SELECT old_content, content_hash_after FROM article_content_versions WHERE article_id=:id ORDER BY version_no DESC LIMIT 1'),{'id':obj.article_id}).first()
+>                   from .services import dedup
+E                   ImportError: cannot import name 'dedup' from 'app.services' (E:\Work\Knowledge-OS\information-workbench-v063\backend\app\services\__init__.py)
+
+backend\app\evidence_version.py:79: ImportError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_v062_collection.py::test_col01_feed_adapter_forwards_actual_text
+backend/tests/test_v062_collection.py::test_col01_description_only_feed_is_still_body
+backend/tests/test_v062_collection.py::test_col01_feed_fulltext_costs_zero_detail_requests
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v062_collection.py::test_col02_fair_backfill_fills_within_three_rounds_then_zero_requests
+FAILED backend/tests/test_v062_collection.py::test_col02_backfill_is_versioned_and_keeps_time_and_provenance
+FAILED backend/tests/test_v062_collection.py::test_col02_backfill_reanchors_quotes_and_syncs_fts
+FAILED backend/tests/test_v062_collection.py::test_col02_queue_rotates_fairly_under_small_budget
+FAILED backend/tests/test_v063_evidence_versions.py::test_all_quote_consumers_follow_content_version[unique]
+FAILED backend/tests/test_v063_evidence_versions.py::test_all_quote_consumers_follow_content_version[repeated]
+FAILED backend/tests/test_v063_evidence_versions.py::test_all_quote_consumers_follow_content_version[missing]
+FAILED backend/tests/test_v063_evidence_versions.py::test_all_quote_consumers_follow_content_version[short]
+FAILED backend/tests/test_v063_evidence_versions.py::test_downstream_conclusions_invalidated_in_same_transaction
+9 failed, 15 passed, 4 warnings in 1.49s

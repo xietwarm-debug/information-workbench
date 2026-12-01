@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source_file_count": 295,
+  "source_snapshot": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\source",
+  "revision": "0017_v063_evidence_version",
+  "sources": 390,
+  "enabled_sources": 0,
+  "identity_rollback_rows": 70,
+  "offline_processes_guarded": 24,
+  "network_attempts": 0,
+  "backup_sha256": "05dc938925daafe5b7a83489b3ea13f624763f40ce95a24873bf551428e1c925",
+  "restored_upgrade_identity_equal": true,
+  "upgraded_summary_grade": "SUMMARY",
+  "foreign_key_violations": 0
+}

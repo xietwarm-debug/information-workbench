@@ -1,0 +1,176 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 37%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+........................................................................ [ 74%]
+.......F.........................................................F...... [ 86%]
+........................................................................ [ 99%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+________ test_production_probe_counts_robots_and_multihop_then_admits _________
+
+server = <_v06_local_server.LocalServer object at 0x0000029BE8767710>
+source = 'request_a9912be2c8d4'
+
+        with session_scope() as s:
+            for table in ("probe_issues","probe_runs","source_health","source_status_history","source_drift_events"):
+                s.execute(text("DELETE FROM "+table+" WHERE source_id=:sid"),{"sid":sid})
+            s.execute(text("DELETE FROM review_queue WHERE subject_id=:sid"),{"sid":sid})
+            s.execute(text("DELETE FROM registry_sources WHERE source_id=:sid"),{"sid":sid})
+            s.execute(text("DELETE FROM organizations WHERE organization_id=:sid"),{"sid":sid})
+    
+    
+    def test_production_probe_counts_robots_and_multihop_then_admits(server,source):
+        from app.registry import probe_service,admission
+        from app.registry.models import RegistrySource
+        from app.db import session_scope
+        daily=fetch.DailyRequestBudget(4,persist=False)
+>       before=server.hits("/")
+            ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {'source_id': 'request_a9912be2c8d4', 'ok': False, 'code': 'PROBE_STALE', 'decision_code': 'PROBE_STALE', ...}
+E       assert False
+E        +  where False = AdmissionDecision(source_id='request_a9912be2c8d4', ok=False, code='PROBE_STALE', actor='test', reason='actual control...jected_independent_gain': 1, 'index_as_publisher': [], 'reasons': []})], probe_id='prb_cmp6fcstwkm6wvie', applied=None).ok
+
+backend\tests\test_v063_request_control.py:88: AssertionError
+___ test_chunked_commit_keeps_write_lock_short_and_allows_concurrent_writer ___
+
+    def test_chunked_commit_keeps_write_lock_short_and_allows_concurrent_writer():
+        """2000 �����룺10 ����Ƭ�����������ʱ�ܿأ���һ�߳�ͬʱд��ɹ��� 100%��"""
+        recs = _bulk_records(2000, "v061bulk")
+        with session_scope() as s:
+            dry = import_service.run_dry_run(s, content=json.dumps({"sources": recs}),
+                                            fmt="json", mode="merge")
+            batch_ref = dry["batch_id"]
+        assert dry["summary"]["valid"] == 2000
+        assert dry["summary"]["errors"] == 0
+    
+        stop = threading.Event()
+        stats = {"ok": 0, "fail": 0, "max_ms": 0, "errors": []}
+    
+        def writer() -> None:                       # ����ԭʼ���ӣ��ȼ��ڲɼ�/�����̣߳�
+            con = raw_connect()
+            try:
+                i = 0
+                while not stop.is_set():
+                    t0 = time.monotonic()
+                    try:
+                        con.execute(
+                            "INSERT INTO import_batches(batch_id,mode,source_kind,input_ref,"
+                            "status,started_at) VALUES(?,?,?,?,?,datetime('now'))",
+                            (identity.make_id("import", "v061w", str(i)), "dry_run", "json",
+                             "concurrent-writer", "dry_run"))
+                        con.commit()
+                        stats["ok"] += 1
+                    except Exception as exc:        # noqa: BLE001
+                        stats["fail"] += 1
+                        stats["errors"].append("%s: %s" % (type(exc).__name__, str(exc)[:80]))
+                    stats["max_ms"] = max(stats["max_ms"], int((time.monotonic() - t0) * 1000))
+                    i += 1
+                    time.sleep(0.02)
+            finally:
+                con.close()
+    
+        th = threading.Thread(target=writer, daemon=True)
+        th.start()
+        t0 = time.monotonic()
+        try:
+            with session_scope() as s:
+                res = import_service.commit_batch(s, batch_ref, enqueue_reviews=False)
+            commit_ms = int((time.monotonic() - t0) * 1000)
+        finally:
+            stop.set()
+            th.join(timeout=10)
+    
+        print("\n[v0.6.1] 2000 �����룺commit=%dms chunks=%d max_chunk_ms=%d��"
+              "����д ok=%d fail=%d max_wait=%dms"
+              % (commit_ms, res["chunks"], res["max_chunk_ms"], stats["ok"], stats["fail"],
+                 stats["max_ms"]))
+        assert res["status"] == "committed"
+        assert res["created"] == 2000
+        assert res["chunks"] == 10 and res["chunk_size"] == 200
+        assert res["max_chunk_ms"] < 2000, "������Ƭ���񲻵ó�ʱ���д��"
+        assert stats["fail"] == 0, stats["errors"][:3]
+        assert stats["ok"] >= 3, "����д�߱������д�ɹ����������û��֤������"
+>       assert stats["max_ms"] < 2000, "����д���εȴ�����������һ����Ƭ������ʵ�� ~0.4-0.8s��"
+E       AssertionError: ����д���εȴ�����������һ����Ƭ������ʵ�� ~0.4-0.8s��
+E       assert 2625 < 2000
+
+backend\tests\test_v06_1_security.py:661: AssertionError
+---------------------------- Captured stdout call -----------------------------
+
+[v0.6.1] 2000 �����룺commit=8125ms chunks=10 max_chunk_ms=609������д ok=75 fail=0 max_wait=2625ms
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend\tests\test_v06_scheduler.py:35
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v06_scheduler.py:35: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    BASE = datetime.utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_research_v040.py: 2 warnings
+backend/tests/test_v041_state_machine.py: 53 warnings
+backend/tests/test_v042_evidence_gaps_dates.py: 1 warning
+backend/tests/test_v042_reliability_budget.py: 12 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+backend/tests/test_v062_budget.py: 3 warnings
+backend/tests/test_v062_collection.py: 3 warnings
+backend/tests/test_v063_request_control.py: 80 warnings
+backend/tests/test_v06_probe_health.py: 54 warnings
+backend/tests/test_v06_scheduler.py: 6 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v063_request_control.py: 1 warning
+backend/tests/test_v06_1_ingest.py: 10 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\_v063_admitted_fixture.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = now or datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v063_request_control.py::test_production_probe_counts_robots_and_multihop_then_admits
+FAILED backend/tests/test_v06_1_security.py::test_chunked_commit_keeps_write_lock_short_and_allows_concurrent_writer
+2 failed, 579 passed, 234 warnings in 210.47s (0:03:30)

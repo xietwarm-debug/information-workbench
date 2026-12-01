@@ -1,0 +1,156 @@
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+.............................................................F
+================================== FAILURES ===================================
+_ test_pipeline_multiple_verified_claims_and_empty_or_hallucinated_quote_guards _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002862BCFA120>
+
+    def test_pipeline_multiple_verified_claims_and_empty_or_hallucinated_quote_guards(monkeypatch):
+        eid = _make_event("multi_claims", occurred_days_ago=1)
+        tid = _make_task("multi_claims", event_id=eid)
+        monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0, "note": "skip"})
+    
+        url1 = "https://official.v42test.org/2026/11/28/release-1"
+        body1 = (
+            "Official announcement from the National Energy Regulator on grid storage expansion. "
+            "Grid-scale battery installations reached 64.8 GWh in Q3 2026 across regional operators. "
+            "Meanwhile, average ancillary service settlement tariffs declined by 19.4% to $41.5 per MWh "
+            "following mandatory automated bidding rules."
+        )
+        url2 = "https://blog.v42test.org/2026/11/28/hallucinated"
+        body2 = (
+            "Commentary discussing general trends in renewable electricity markets and transmission "
+            "planning over the next decade without any new official regulatory figures or decisions. " * 3
+        )
+        url3 = "https://note.v42test.org/2026/11/28/empty-quote"
+        body3 = (
+            "General background overview of regional power grid interconnections and historical "
+            "dispatch procedures compiled from public textbooks and industry primers. " * 3
+        )
+        router = _FakeRouter({
+            url1: {"text": body1, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T08:00:00Z"></head><body><p>{body1}</p></body></html>'},
+            url2: {"text": body2, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T09:00:00Z"></head><body><p>{body2}</p></body></html>'},
+            url3: {"text": body3, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T10:00:00Z"></head><body><p>{body3}</p></body></html>'},
+        })
+    
+        # A: 两条已核实主张 -> 必须产生 2 条独立 EvidenceDiscovery 行，各自绑定不同 claim_id 与精确偏移
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": True, "is_independent": True,
+            "new_facts": [
+                {"text": "2026年Q3电网侧储能装机达64.8 GWh",
+                 "quote": "Grid-scale battery installations reached 64.8 GWh in Q3 2026 across regional operators."},
+                {"text": "辅助服务结算均价下降19.4%至41.5美元/MWh",
+                 "quote": "average ancillary service settlement tariffs declined by 19.4% to $41.5 per MWh"},
+            ],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "两项关键指标均有原文逐字支撑", "confidence": 0.9, "credits": 0.1,
+        })
+        res1 = pipeline.process_hit(
+            task_id=tid, event_id=eid,
+            result={"result_id": "SR42_1", "url": url1, "title": "Grid Storage Q3", "query_id": "SQ1"},
+            router=router,
+        )
+        assert res1["ok"] is True
+        assert res1["final_evidence_class"] == "NEW_FACT_EVIDENCE"
+        assert len(res1["evidence_ids"]) == 2
+    
+        with session_scope() as s:
+            eds = list(s.execute(select(EvidenceDiscovery).where(
+                EvidenceDiscovery.article_id == res1["article_id"]
+            ).order_by(EvidenceDiscovery.id)).scalars().all())
+            assert len(eds) == 2
+            assert eds[0].claim_id != eds[1].claim_id
+            for ed in eds:
+                assert ed.quote_verified is True
+                assert ed.quote_match_kind == "VERBATIM"
+                assert ed.final_evidence_class == "NEW_FACT_EVIDENCE"
+                assert body1[ed.char_start:ed.char_end] == ed.snippet
+    
+        # B: 幻觉引文 -> 降级为 INSUFFICIENT_EVIDENCE，snippet=None，raw_quote 保留，不生成已证实主张
+        raw_fake_quote = "The regulator mandated a $120 billion nuclear bailout starting December 1."
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{"text": "监管机构强制要求1200亿美元补贴", "quote": raw_fake_quote}],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "hallucinated", "confidence": 0.85, "credits": 0.1,
+        })
+        res2 = pipeline.process_hit(
+            task_id=tid, event_id=eid,
+            result={"result_id": "SR42_2", "url": url2, "title": "Commentary", "query_id": "SQ1"},
+            router=router,
+        )
+        assert res2["final_evidence_class"] == "INSUFFICIENT_EVIDENCE"
+        assert res2["effective"] is False
+        with session_scope() as s:
+            ed2 = s.execute(select(EvidenceDiscovery).where(
+                EvidenceDiscovery.article_id == res2["article_id"]
+            )).scalars().first()
+            assert ed2 is not None
+            assert ed2.quote_verified is False
+>           assert ed2.quote_match_kind == "UNVERIFIED"
+E           AssertionError: assert 'reanchor_failed' == 'UNVERIFIED'
+E             
+E             - UNVERIFIED
+E             + reanchor_failed
+
+backend\tests\test_v042_evidence_gaps_dates.py:326: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_research_v040.py: 2 warnings
+backend/tests/test_v041_state_machine.py: 53 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_pipeline_multiple_verified_claims_and_empty_or_hallucinated_quote_guards
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 205 passed, 63 warnings in 3.87s

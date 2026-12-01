@@ -1,0 +1,43 @@
+.....F.........................                                          [100%]
+================================== FAILURES ===================================
+________ test_production_probe_counts_robots_and_multihop_then_admits _________
+
+server = <_v06_local_server.LocalServer object at 0x00000248502D7F80>
+source = 'request_219ca1926634'
+
+    def test_production_probe_counts_robots_and_multihop_then_admits(server,source):
+        from app.registry import probe_service,admission
+        from app.registry.models import RegistrySource
+        from app.db import session_scope
+        daily=fetch.DailyRequestBudget(4,persist=False)
+        before=server.hits("/")
+        result=probe_service.probe_source(source,force=True,detail=False,requests_budget=4,daily=daily)
+        assert result["result"]["levels"]["sample_parsed"],result
+        assert server.hits("/")-before==daily.used==result["result"]["attempts"]==4
+        with session_scope() as s:
+            row=s.get(RegistrySource,source)
+            assert result["result"]["configuration_fingerprint"]==admission.configuration_fingerprint(row)
+            decision=admission.enable_source(s,source,actor="test",reason="actual controlled probe")
+>           assert decision.ok,decision.as_dict()
+E           AssertionError: {'source_id': 'request_219ca1926634', 'ok': False, 'code': 'PROBE_STALE', 'decision_code': 'PROBE_STALE', ...}
+E           assert False
+E            +  where False = AdmissionDecision(source_id='request_219ca1926634', ok=False, code='PROBE_STALE', actor='test', reason='actual control...jected_independent_gain': 1, 'index_as_publisher': [], 'reasons': []})], probe_id='prb_apll4cpibg2cxr4j', applied=None).ok
+
+backend\tests\test_v063_request_control.py:88: AssertionError
+============================== warnings summary ===============================
+backend/tests/test_v063_request_control.py: 80 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v063_request_control.py::test_legacy_fetch_scope_pause_after_first_request
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\_v063_admitted_fixture.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = now or datetime.utcnow()
+
+backend/tests/test_v06_1_adapters.py::test_changelog_diff_three_states
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v063_request_control.py::test_production_probe_counts_robots_and_multihop_then_admits
+1 failed, 30 passed, 82 warnings in 6.91s

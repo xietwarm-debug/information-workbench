@@ -1,0 +1,84 @@
+......................................................................F
+================================== FAILURES ===================================
+_______________ test_event_identity_count_used_for_independence _______________
+
+client = <starlette.testclient.TestClient object at 0x0000024871A1BB60>
+
+    def test_event_identity_count_used_for_independence(client):
+        from app.events import cluster as ev_cluster
+        from app.events import source_identity as si
+        aid1 = _article("id-a", title="Same DOI paper", body="doi:10.9999/xyz " + "a" * 400,
+                        url="https://v40.test/id-a")
+        aid2 = _article("id-b", title="Same DOI paper mirror",
+                        body="doi:10.9999/xyz " + "b" * 400, url="https://mirror.test/id-b")
+        si.assign_identity(aid1)
+        si.assign_identity(aid2)
+        eid = ev_cluster.create_event(ev_cluster.seed_from_article(aid1), confidence=0.8)
+        ev_cluster._link_article_public = None if False else None
+        from app.event_models import EventArticle as EA
+        with session_scope() as s:
+            s.add(EA(event_id=eid, article_id=aid2, relation_type="SUPPORTING",
+                     contribution_type="CORROBORATION", is_manual=False,
+                     added_at=datetime.now(timezone.utc)))
+        ev_cluster.recompute_event_stats(eid)
+        with session_scope() as s:
+            e = s.execute(__import__("sqlalchemy").select(Event).where(
+                Event.event_id == eid)).scalars().first()
+            assert e.article_count == 2
+>           assert e.independent_source_count == 1, (
+                "同一 DOI 的两篇不能算 2 个独立来源（v0.3 的缺陷）")
+E           AssertionError: 同一 DOI 的两篇不能算 2 个独立来源（v0.3 的缺陷）
+E           assert 0 == 1
+E            +  where 0 = <app.event_models.Event object at 0x000002487509E690>.independent_source_count
+
+backend\tests\test_research_v040.py:197: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_research_v040.py::test_event_identity_count_used_for_independence
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 70 passed, 8 warnings in 2.21s

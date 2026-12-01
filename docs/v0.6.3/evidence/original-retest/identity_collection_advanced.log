@@ -1,0 +1,125 @@
+{
+  "body_changes": [
+    {
+      "case": "unique",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 2,
+        "refs_invalidated": 0
+      },
+      "evidence": {
+        "verified": true,
+        "kind": "VERBATIM",
+        "start": 7,
+        "end": 39,
+        "class": "CORROBORATING_EVIDENCE",
+        "matches": true
+      },
+      "signal_link": {
+        "verified": true,
+        "matches": true
+      },
+      "source_identity": "URL:unique",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    },
+    {
+      "case": "repeat",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_ambiguous",
+        "start": null,
+        "end": null,
+        "class": "INSUFFICIENT_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": false,
+        "matches": false
+      },
+      "source_identity": "URL:repeat",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    },
+    {
+      "case": "short",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_failed",
+        "start": null,
+        "end": null,
+        "class": "INSUFFICIENT_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": false,
+        "matches": false
+      },
+      "source_identity": "URL:short",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    },
+    {
+      "case": "missing",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_failed",
+        "start": null,
+        "end": null,
+        "class": "INSUFFICIENT_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": false,
+        "matches": false
+      },
+      "source_identity": "URL:missing",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00"
+    }
+  ],
+  "feed": {
+    "summary": "Short source summary",
+    "content_preserved": true,
+    "grade": "FULLTEXT",
+    "detail_calls": 0
+  },
+  "summary": {
+    "grade": "FULLTEXT",
+    "chars": 1753,
+    "calls": 1
+  },
+  "round_calls": [
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "forecast_binding": {
+    "Annual revenue will reach $500 million.": "",
+    "According to our invented report, annual revenue will reach $500 million.": "",
+    "Source: hallucination, ROI will be 99%.": "",
+    "The audited 2024 annual report recorded revenue of $10 million.": ""
+  },
+  "independent": 2,
+  "candidates": 1,
+  "suppressed": []
+}
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(

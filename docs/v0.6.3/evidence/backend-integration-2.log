@@ -1,0 +1,801 @@
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 37%]
+...FF...............................F................................... [ 50%]
+........................................................................ [ 62%]
+..............................................F..F...................... [ 75%]
+.....FFFFFFFF.FFFF.FFF.................................................. [ 87%]
+........................................................................ [100%]
+================================== FAILURES ===================================
+_ test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search _
+
+self = <sqlalchemy.engine.base.Connection object at 0x0000022287C0BE90>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x0000022287CD9A60>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x0000022287C74B00>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x0000022287C0AA20>
+parameters = [('P1', 'Institution 1', None, None, None, None, ...)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x0000022287CD9A60>
+cursor = <sqlite3.Cursor object at 0x0000022287BB5C40>
+statement = 'INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, ca...base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+parameters = ('P1', 'Institution 1', None, None, None, None, ...)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x0000022287C74B00>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlite3.IntegrityError: NOT NULL constraint failed: organizations.canonical_domain
+
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+isolated_env = {'db_file': WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-11/test_debias...ledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-11/test_debiasing_blocks_reprints0/obsidian_vault')}
+
+    def test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search(isolated_env):
+        """��֤ 5 ��ƫ��ȫ�������أ�ͬԴͨ��ת�ء�������������BACKFILL��UNKNOWN_DATE��EVENT_SEARCH"""
+        from app.db import session_scope
+        from app.signals import detector
+    
+        as_of = datetime(2026, 11, 28, 12, 0, 0)
+        with session_scope() as s:
+            for i in range(1, 7):
+>               _seed_publisher(s, f"P{i}", f"Institution {i}", pub_type=f"type_{i % 3}")
+
+backend\tests\test_v05_weak_signals.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v05_weak_signals.py:58: in _seed_publisher
+    s.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x0000022287CD9A60>
+cursor = <sqlite3.Cursor object at 0x0000022287BB5C40>
+statement = 'INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, ca...base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+parameters = ('P1', 'Institution 1', None, None, None, None, ...)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x0000022287C74B00>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: organizations.canonical_domain
+E       [SQL: INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, canonical_domain, parent_organization_id, independence_key, authority_base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E       [parameters: ('P1', 'Institution 1', None, None, None, None, None, None, None, 'P1', None, None, 0, None, '2026-12-01 03:17:06.498383', '2026-12-01 03:17:06.498383')]
+E       (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: IntegrityError
+_ test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api _
+
+self = <sqlalchemy.engine.base.Connection object at 0x0000022287CA9EB0>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x0000022287C771A0>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x0000022287CAA120>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x0000022287CAB0B0>
+parameters = [('PUB_REG', 'European Banking Authority', None, None, None, None, ...)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x0000022287C771A0>
+cursor = <sqlite3.Cursor object at 0x0000022289A9CCC0>
+statement = 'INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, ca...base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+parameters = ('PUB_REG', 'European Banking Authority', None, None, None, None, ...)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x0000022287CAA120>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlite3.IntegrityError: NOT NULL constraint failed: organizations.canonical_domain
+
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+isolated_env = {'db_file': WindowsPath('E:/Work/Knowledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-11/test_genuin...ledge-OS/information-workbench-v063/pytest-of-Administrator/pytest-11/test_genuine_cross_source_sign0/obsidian_vault')}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022287C77D40>
+
+    def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api(isolated_env, monkeypatch):
+        from app.config import settings
+        monkeypatch.setattr(settings, "opportunity_enabled", True)
+        """��֤��ʵ��Դ���źż��������������顢��ʷ�ط���δ��й©������֤α�Զ�����Ϊ FALSIFIED����α�� TAM/ROI ���������ʼ�"""
+        from app.db import session_scope
+        from app.main import app
+        from app.signals import opportunity, service as sig_service
+    
+        cutoff = datetime(2026, 11, 20, 23, 59, 59)
+        future_dt = datetime(2026, 11, 25, 12, 0, 0)
+    
+        with session_scope() as s:
+>           _seed_publisher(s, "PUB_REG", "European Banking Authority", pub_type="regulator", tier="L1")
+
+backend\tests\test_v05_weak_signals.py:244: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\tests\test_v05_weak_signals.py:58: in _seed_publisher
+    s.flush()
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+.venv\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+.venv\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x0000022287C771A0>
+cursor = <sqlite3.Cursor object at 0x0000022289A9CCC0>
+statement = 'INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, ca...base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+parameters = ('PUB_REG', 'European Banking Authority', None, None, None, None, ...)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x0000022287CAA120>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: organizations.canonical_domain
+E       [SQL: INSERT INTO organizations (organization_id, display_name, display_name_local, legal_form, country, lang, homepage, canonical_domain, parent_organization_id, independence_key, authority_base, notes, soft_deleted, deleted_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E       [parameters: ('PUB_REG', 'European Banking Authority', None, None, None, None, None, None, None, 'PUB_REG', None, None, 0, None, '2026-12-01 03:17:08.126687', '2026-12-01 03:17:08.126687')]
+E       (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: IntegrityError
+_______ test_col02_backfill_is_versioned_and_keeps_time_and_provenance ________
+
+env = <test_v062_collection._Env object at 0x0000022287BEC0E0>
+
+    def test_col02_backfill_is_versioned_and_keeps_time_and_provenance(env):
+        """�汾����������Ŀ���ƣ�����ʱ��/time_state/��Դһ�ɲ�����"""
+        sid = _source(env, "col02c")
+        items = [CollectedItem(url="https://col02c.example.org/item",
+                               title="Versioned backfill material item",
+                               summary=SHORT_SUMMARY,
+                               published_at=datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc))]
+        ingest_items(sid, items, max_detail_fetches=0, run_id="ver-seed")
+        with session_scope() as s:
+            art = s.query(Article).filter(
+                Article.original_url == "https://col02c.example.org/item").one()
+            before = {"published_at": art.published_at, "time_state": art.source_metadata.get(
+                "time_state"), "provenance": art.source_metadata.get("registry_source_id"),
+                "body": art.clean_content, "grade": art.source_metadata.get("content_grade"),
+                "article_id": art.article_id}
+            assert before["grade"] == GRADE_SUMMARY
+            # ��һ�λ���
+            payload = apply_fulltext(s, art, content=_detail_html().replace("<p>", "").replace(
+                "</p>", "\n"), raw_html=_detail_html(), grade=GRADE_FULLTEXT,
+                method="trafilatura", source="test", source_host="col02c.example.org")
+            s.flush()
+            assert payload["version_no"] == 1 and payload["grade_before"] == GRADE_SUMMARY
+            # �ڶ��λ���������� �ڶ���
+            longer = (_detail_html().replace("<p>", "").replace("</p>", "\n") +
+                      "Additional concluding paragraph with further verification details.")
+            apply_fulltext(s, art, content=longer, raw_html=None, grade=GRADE_FULLTEXT,
+                           method="readability", source="test")
+            s.flush()
+            assert art.published_at == before["published_at"], "���ø�ԭ����ʱ��"
+            assert art.source_metadata.get("time_state") == before["time_state"]
+            assert art.source_metadata.get("registry_source_id") == before["provenance"]
+>           assert art.source_metadata["content_version"] == 2
+E           assert 3 == 2
+
+backend\tests\test_v062_collection.py:362: AssertionError
+_ test_sig03_sourced_historical_facts_preserved[\u636e\u5de5\u4fe1\u90e8\u7edf\u8ba1\u516c\u62a5\uff0c2023 \u5e74\u8be5\u884c\u4e1a\u5e02\u573a\u89c4\u6a21\u4e3a 1200 \u4ebf\u5143\u3002] _
+
+sentence = '�ݹ��Ų�ͳ�ƹ�����2023 �����ҵ�г���ģΪ 1200 ��Ԫ��'
+
+    @pytest.mark.parametrize("sentence", _SOURCED_FACTS)
+    def test_sig03_sourced_historical_facts_preserved(sentence):
+        from app.signals import opportunity
+    
+>       assert opportunity.sanitize_qualitative_text(sentence) == sentence
+E       AssertionError: assert '' == '�ݹ��Ų�ͳ�ƹ�����202...����ģΪ 1200 ��Ԫ��'
+E         
+E         - �ݹ��Ų�ͳ�ƹ�����2023 �����ҵ�г���ģΪ 1200 ��Ԫ��
+
+backend\tests\test_v062_signals.py:520: AssertionError
+_ test_sig03_sourced_historical_facts_preserved[According to official statistics, the market size was \u20ac4.2 billion in 2022.] _
+
+sentence = 'According to official statistics, the market size was \u20ac4.2 billion in 2022.'
+
+    @pytest.mark.parametrize("sentence", _SOURCED_FACTS)
+    def test_sig03_sourced_historical_facts_preserved(sentence):
+        from app.signals import opportunity
+    
+>       assert opportunity.sanitize_qualitative_text(sentence) == sentence
+E       AssertionError: assert '' == 'According to...lion in 2022.'
+E         
+E         - According to official statistics, the market size was \u20ac4.2 billion in 2022.
+
+backend\tests\test_v062_signals.py:520: AssertionError
+______________ test_json_array_in_array_explicit_and_auto_unwrap ______________
+
+    def test_json_array_in_array_explicit_and_auto_unwrap():
+        """World Bank `[meta,[rows]]`����ʽ `$[1]` ��"Ψһ��ѡ�Զ����"��Ҫ��ȡ����¼��"""
+        data = sample("worldbank_indicator.json")
+        cfg = {"record_path": "$[1]", "title_field": "indicator.value",
+               "date_field": "date", "id_field": "indicator.id", "unit_field": "unit"}
+        res = json_generic.ADAPTER.probe(_ctx("https://api.worldbank.org/v2/x", cfg,
+                                              FakeHttp(data, "application/json")))
+>       assert res.ok and len(res.items) == 3
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:78: AssertionError
+_________ test_json_dot_path_aliases_record_nested_and_raw_provenance _________
+
+    def test_json_dot_path_aliases_record_nested_and_raw_provenance():
+        """���Ƕ��·�� + �ֶα����б� + ��¼����Ƕ�� + `raw["record"]` ��Դ��"""
+        payload = json.dumps({"response": {"results": {"result": [
+            {"metadata": {"title": "Nested A"}, "title_s": "alias A", "producedDate_s": "2026-11-01",
+             "uri_s": "https://x/1", "unit": "USD", "period": "2026M11"},
+            {"metadata": {"title": "Nested B"}, "name": "alias B", "producedDate_s": "2026-11-02",
+             "uri_s": "https://x/2"},
+        ]}}}).encode()
+        cfg = {"record_path": "$.response.results.result",
+               "title_field": ["title_s", "name", "metadata.title"],
+               "date_field": "producedDate_s", "url_field": "uri_s", "id_field": "uri_s",
+               "unit_field": "unit", "period_field": "period"}
+        res = json_generic.ADAPTER.probe(_ctx("https://x/api", cfg,
+                                              FakeHttp(payload, "application/json")))
+>       assert res.ok and len(res.items) == 2
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:106: AssertionError
+_________________ test_json_pagination_offset_stops_at_budget _________________
+
+    def test_json_pagination_offset_stops_at_budget():
+        """offset ��ҳ����Ԥ������ȡҳ��Ԥ��ľ�ʱͣ����ȡҳ����ԭ�򣨲��������󣩡�"""
+        page1 = json.dumps({"data": {"items": [{"title": "p1-a", "date": "2026-11-01",
+                                                "url": "https://x/1"}]}}).encode()
+        page2 = json.dumps({"data": {"items": [{"title": "p2-a", "date": "2026-11-02",
+                                                "url": "https://x/2"}]}}).encode()
+        base = "https://x/api?limit=1"
+        http = FakeHttp(routes={base: (page1, "application/json"),
+                                base + "&offset=1": (page2, "application/json")})
+        cfg = {"record_path": "data.items", "title_field": "title", "date_field": "date",
+               "url_field": "url", "id_field": "url",
+               "pagination": {"kind": "offset", "param": "offset", "page_size": 1, "max_pages": 3}}
+        res = json_generic.ADAPTER.probe(_ctx(base, cfg, http, budget=2))
+>       assert res.ok
+E       AssertionError: assert False
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:132: AssertionError
+______________ test_json_date_formats_iso_epoch_yyyymmdd_custom _______________
+
+    def test_json_date_formats_iso_epoch_yyyymmdd_custom():
+        """��������ʽʱ���ʽ���ܽ������Ƿ�����ֻ�� issue������ɼ�ʱ�䡣"""
+        payload = json.dumps({"items": [
+            {"title": "iso", "d": "2026-11-29T10:30:00Z", "u": "https://x/1"},
+            {"title": "epoch", "d": 1796000000, "u": "https://x/2"},
+            {"title": "yyyymmdd", "d": "20261129", "u": "https://x/3"},
+            {"title": "custom", "d": "29/11/2026", "u": "https://x/4"},
+            {"title": "bad", "d": "not-a-date", "u": "https://x/5"},
+        ]}).encode()
+        base = {"record_path": "items", "title_field": "title", "date_field": "d", "url_field": "u"}
+        res = json_generic.ADAPTER.probe(_ctx("https://x/a", dict(base, date_format="iso"),
+                                              FakeHttp(payload, "application/json")))
+>       assert res.items[0].published_at.isoformat().startswith("2026-11-29T10:30")
+               ^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+backend\tests\test_v06_1_adapters.py:151: IndexError
+______________ test_json_missing_fields_produce_issues_not_crash ______________
+
+    def test_json_missing_fields_produce_issues_not_crash():
+        """ȱ�ֶ�ֻ�� issue����Ŀ�ճ���Ⱦ���������Լһ�£�����������·������"""
+        payload = json.dumps({"items": [{"headline": "ֻ�б���"}, {"id": "no-title"}]}).encode()
+        cfg = {"record_path": "items", "title_field": "headline", "date_field": "pub",
+               "url_field": "link", "id_field": "id"}
+        res = json_generic.ADAPTER.probe(_ctx("https://x/a", cfg,
+                                              FakeHttp(payload, "application/json")))
+        codes = {i["code"] for i in res.issues}
+>       assert "FIELD_MISSING" in codes
+E       AssertionError: assert 'FIELD_MISSING' in set()
+
+backend\tests\test_v06_1_adapters.py:174: AssertionError
+________________ test_sdmx_json_real_sample_yields_data_point _________________
+
+    def test_sdmx_json_real_sample_yields_data_point():
+        """ECB SDMX-JSON��value/period/unit/status ȫ���ǿգ�����Դ��׷�ݡ�"""
+        data = sample("ecb_sdmx_json.json")
+        ctx = _ctx("https://data-api.ecb.europa.eu/service/data/EXR", {},
+                   FakeHttp(data, "application/vnd.sdmx.data+json;version=1.0.0-wd"),
+                   kind="sdmx")
+        res = sdmx.ADAPTER.probe(ctx)
+>       assert res.ok and len(res.items) >= 1
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:186: AssertionError
+______________ test_sdmx_ml_real_sample_and_never_html_extracted ______________
+
+    def test_sdmx_ml_real_sample_and_never_html_extracted():
+        """ECB SDMX-ML 2.1�����������ݵ㣻����**����**���������Ľ��� HTML ��ȡ����"""
+        data = sample("ecb_sdmx_ml.xml")
+        ctype = "application/vnd.sdmx.genericdata+xml;version=2.1"
+        res = sdmx.ADAPTER.probe(_ctx("https://data-api.ecb.europa.eu/service/data/EXR", {},
+                                       FakeHttp(data, ctype), kind="sdmx"))
+>       assert res.ok and len(res.items) == 1
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:207: AssertionError
+__________ test_sdmx_jsonstat_real_sample_has_unit_status_published ___________
+
+    def test_sdmx_jsonstat_real_sample_has_unit_status_published():
+        """Eurostat JSON-stat 2.0��ά�Ȼ�ԭ�� indicator/geo/period + ��λ + �޶�״̬ + ����ʱ�䡣"""
+        data = sample("eurostat_jsonstat.json")
+        res = sdmx.ADAPTER.probe(_ctx("https://ec.europa.eu/eurostat/api/dissemination/statistics",
+                                       {"max_points": 20}, FakeHttp(data, "application/json"),
+                                       kind="sdmx", max_items=20))
+>       assert res.ok and len(res.items) == 20
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:230: AssertionError
+________ test_sdmx_reason_codes_no_data_parse_error_unknown_dimension _________
+
+    def test_sdmx_reason_codes_no_data_parse_error_unknown_dimension():
+        """����ʧ��ԭ�����һ�����������쳣������ reason_code����"""
+        # �� SDMX_NO_DATA���ṹ������û���κι۲�
+        empty = json.dumps({"dataSets": [{"series": {}}],
+                            "structure": {"dimensions": {"observation": [
+                                {"id": "TIME_PERIOD", "role": "time", "values": []}]}}}).encode()
+        res = sdmx.ADAPTER.probe(_ctx("https://x/sdmx", {}, FakeHttp(empty, "application/json"),
+                                       kind="sdmx"))
+>       assert res.ok is False and res.reason_code == "SDMX_NO_DATA"
+E       AssertionError: assert (False is False and 'REQUEST_BUDGET' == 'SDMX_NO_DATA'
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+E         
+E         - SDMX_NO_DATA
+E         + REQUEST_BUDGET)
+
+backend\tests\test_v06_1_adapters.py:269: AssertionError
+___ test_json_adapter_delegates_stats_payload_instead_of_rendering_articles ___
+
+    def test_json_adapter_delegates_stats_payload_instead_of_rendering_articles():
+        """���� json_api ��ͳ��Դ���Զ����������ݵ㣬��������Ⱦ��"һ������"��"""
+        data = sample("eurostat_jsonstat.json")
+        res = json_generic.ADAPTER.probe(_ctx("https://ec.europa.eu/eurostat/api/x", {},
+                                              FakeHttp(data, "application/json"), max_items=5,
+                                              kind="json_api"))
+>       assert res.ok
+E       AssertionError: assert False
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:297: AssertionError
+____________________ test_github_releases_rest_real_sample ____________________
+
+    def test_github_releases_rest_real_sample():
+        """��ʵ REST ��Ӧ��tag / published_at / prerelease / body ժҪ / repo ȫ����λ��"""
+        data = sample("github_flask_releases_rest.json")
+        res = github_releases.ADAPTER.probe(
+            _ctx("https://api.github.com/repos/pallets/flask/releases", {},
+                 FakeHttp(data, "application/json"), kind="atom", max_items=10))
+>       assert res.ok and len(res.items) == 3
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PARSE', error_message='atom �� REST ͨ����û�н����� release ��Ŀ...=0, date_available=False, date_source=None, levels={'sample_obtained': False, 'sample_parsed': False}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:311: AssertionError
+__________ test_github_releases_atom_path_does_not_guess_prerelease ___________
+
+    def test_github_releases_atom_path_does_not_guess_prerelease():
+        """atom ͨ�������� tag/ʱ�䣻`prerelease` ��ȷ�� None����������� -rc/-beta����"""
+        data = sample("github_flask_releases_atom_fixture.atom")
+        res = github_releases.ADAPTER.probe(
+            _ctx("https://github.com/pallets/flask/releases", {},
+                 FakeHttp(data, "application/atom+xml"), kind="atom"))
+>       assert res.ok
+E       AssertionError: assert False
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PARSE', error_message='atom �� REST ͨ����û�н����� release ��Ŀ...=0, date_available=False, date_source=None, levels={'sample_obtained': False, 'sample_parsed': False}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:327: AssertionError
+______________________ test_changelog_diff_three_states _______________________
+
+    def test_changelog_diff_three_states():
+        """��ץ �� �ޱ仯 �� �б仯����̬������ȷ����ÿ����� 1 ����¼��"""
+        first = _changelog_run(CHANGELOG_V1)
+>       assert first.ok and len(first.items) == 1               # ��ץ��1 �����߼�¼
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:377: AssertionError
+________ test_changelog_diff_removed_line_detected_from_cursor_window _________
+
+    def test_changelog_diff_removed_line_detected_from_cursor_window():
+        """
+        ɾ���У�**�����α괰����**�ľ�������ҳ����첻�� �� ��Ϊ removed ����ԭ�ġ�
+    
+        ����֮����ƶ�ֻ�ܿ� `chars_delta`���α��� String(300) �Ų�����ҳ�б���
+        ���Ǳ�����������֪�߽磬����ģ�� docstring �� `raw["changelog"]` ��˵������
+        """
+        first = _changelog_run(CHANGELOG_V1)
+        shrunk = CHANGELOG_V1.replace(
+            "<p>Deprecated the legacy completions endpoint, migration guide published.</p>", "")
+        res = _changelog_run(shrunk, cursor=first.cursor)
+>       assert res.ok and len(res.items) == 1
+E       AssertionError: assert (False)
+E        +  where False = AdapterResult(ok=False, items=[], http_status=None, error_type='PAUSED', error_message=None, reason_code='REQUEST_BUDG...one, truncated=False, sample_count=0, text_chars=0, date_available=False, date_source=None, levels={}, detail_url=None).ok
+
+backend\tests\test_v06_1_adapters.py:413: AssertionError
+______ test_changelog_diff_ignores_yaml_metadata_header_and_needs_no_db _______
+
+    def test_changelog_diff_ignores_yaml_metadata_header_and_needs_no_db():
+        """trafilatura �� YAML ͷ������ָ�ƣ�����"�ޱ仯"��Զ�в��У���״ֻ̬�� cursor �"""
+        res = _changelog_run(CHANGELOG_V1)
+>       text = res.raw["extract"]
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'extract'
+
+backend\tests\test_v06_1_adapters.py:422: KeyError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend\tests\test_v06_scheduler.py:35
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\test_v06_scheduler.py:35: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    BASE = datetime.utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_research_v040.py: 2 warnings
+backend/tests/test_v041_state_machine.py: 53 warnings
+backend/tests/test_v042_evidence_gaps_dates.py: 1 warning
+backend/tests/test_v042_reliability_budget.py: 12 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+backend/tests/test_v062_budget.py: 3 warnings
+backend/tests/test_v062_collection.py: 3 warnings
+backend/tests/test_v06_probe_health.py: 54 warnings
+backend/tests/test_v06_scheduler.py: 6 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v06_1_ingest.py: 10 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\backend\tests\_v063_admitted_fixture.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = now or datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v05_weak_signals.py::test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
+FAILED backend/tests/test_v05_weak_signals.py::test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api
+FAILED backend/tests/test_v062_collection.py::test_col02_backfill_is_versioned_and_keeps_time_and_provenance
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[\u636e\u5de5\u4fe1\u90e8\u7edf\u8ba1\u516c\u62a5\uff0c2023 \u5e74\u8be5\u884c\u4e1a\u5e02\u573a\u89c4\u6a21\u4e3a 1200 \u4ebf\u5143\u3002]
+FAILED backend/tests/test_v062_signals.py::test_sig03_sourced_historical_facts_preserved[According to official statistics, the market size was \u20ac4.2 billion in 2022.]
+FAILED backend/tests/test_v06_1_adapters.py::test_json_array_in_array_explicit_and_auto_unwrap
+FAILED backend/tests/test_v06_1_adapters.py::test_json_dot_path_aliases_record_nested_and_raw_provenance
+FAILED backend/tests/test_v06_1_adapters.py::test_json_pagination_offset_stops_at_budget
+FAILED backend/tests/test_v06_1_adapters.py::test_json_date_formats_iso_epoch_yyyymmdd_custom
+FAILED backend/tests/test_v06_1_adapters.py::test_json_missing_fields_produce_issues_not_crash
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_json_real_sample_yields_data_point
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_ml_real_sample_and_never_html_extracted
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_jsonstat_real_sample_has_unit_status_published
+FAILED backend/tests/test_v06_1_adapters.py::test_sdmx_reason_codes_no_data_parse_error_unknown_dimension
+FAILED backend/tests/test_v06_1_adapters.py::test_json_adapter_delegates_stats_payload_instead_of_rendering_articles
+FAILED backend/tests/test_v06_1_adapters.py::test_github_releases_rest_real_sample
+FAILED backend/tests/test_v06_1_adapters.py::test_github_releases_atom_path_does_not_guess_prerelease
+FAILED backend/tests/test_v06_1_adapters.py::test_changelog_diff_three_states
+FAILED backend/tests/test_v06_1_adapters.py::test_changelog_diff_removed_line_detected_from_cursor_window
+FAILED backend/tests/test_v06_1_adapters.py::test_changelog_diff_ignores_yaml_metadata_header_and_needs_no_db
+20 failed, 556 passed, 153 warnings in 203.04s (0:03:23)

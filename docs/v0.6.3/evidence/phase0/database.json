@@ -1,0 +1,6 @@
+{
+  "source": "E:\\Work\\search\\iw-v062\\data\\runtime\\workbench.db",
+  "backup": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\readonly_copy_workbench.db",
+  "sha256": "94d29887394d471eac1e5c37f7cdf7fea85c2891da6997fba0e22355d98d5b7a",
+  "schema": "0015_v062_data_migration_log"
+}

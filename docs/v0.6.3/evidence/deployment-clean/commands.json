@@ -1,0 +1,138 @@
+[
+  {
+    "label": "fresh-phase1",
+    "args": [
+      "-m",
+      "app.internal.import_sources"
+    ],
+    "exit": 0,
+    "seconds": 2.078
+  },
+  {
+    "label": "fresh-registry",
+    "args": [
+      "scripts/import_registry.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\fresh.db",
+      "--mode",
+      "init",
+      "--apply"
+    ],
+    "exit": 0,
+    "seconds": 2.25
+  },
+  {
+    "label": "fresh-migrate",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\fresh.db",
+      "--apply",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext"
+    ],
+    "exit": 0,
+    "seconds": 2.187
+  },
+  {
+    "label": "fresh-repeat",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\fresh.db",
+      "--apply",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext"
+    ],
+    "exit": 0,
+    "seconds": 1.563
+  },
+  {
+    "label": "identity-rollback",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\fresh.db",
+      "--rollback",
+      "identity_rekey",
+      "--apply"
+    ],
+    "exit": 0,
+    "seconds": 0.453
+  },
+  {
+    "label": "identity-reapply",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\fresh.db",
+      "--apply",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext"
+    ],
+    "exit": 0,
+    "seconds": 1.593
+  },
+  {
+    "label": "downgrade-0013",
+    "args": [
+      "-m",
+      "alembic",
+      "downgrade",
+      "0013_v06_drift_events"
+    ],
+    "exit": 0,
+    "seconds": 0.594
+  },
+  {
+    "label": "upgrade-0013",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\old0013.db",
+      "--apply",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext"
+    ],
+    "exit": 0,
+    "seconds": 1.656
+  },
+  {
+    "label": "upgrade-repeat",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\old0013.db",
+      "--apply",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext"
+    ],
+    "exit": 0,
+    "seconds": 1.64
+  },
+  {
+    "label": "backup-restore",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\old0013.db",
+      "--rollback-from-backup",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\before-upgrade.backup.db"
+    ],
+    "exit": 0,
+    "seconds": 0.141
+  },
+  {
+    "label": "restored-upgrade",
+    "args": [
+      "scripts/migrate_v062.py",
+      "--db",
+      "E:\\Work\\Knowledge-OS\\information-workbench-v063\\.audit-runtime\\deployment-6819dec16c\\old0013.db",
+      "--apply",
+      "--steps",
+      "schema,identity_rekey,domain,fulltext"
+    ],
+    "exit": 0,
+    "seconds": 1.671
+  }
+]

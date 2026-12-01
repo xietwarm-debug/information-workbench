@@ -1,0 +1,1073 @@
+{
+  "scope": "OFFLINE synthetic data + production execution paths; no real network/LLM",
+  "db": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\iw-v062-audit-aok12my5\\isolated.db",
+  "body_changes": [
+    {
+      "case": "unique",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 2,
+        "refs_invalidated": 0
+      },
+      "evidence": {
+        "verified": true,
+        "kind": "VERBATIM",
+        "start": 7,
+        "end": 39,
+        "class": "CORROBORATING_EVIDENCE",
+        "matches": true
+      },
+      "signal_link": {
+        "verified": true,
+        "matches": true
+      },
+      "source_identity": "URL:unique",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00",
+      "version": {
+        "id": 1,
+        "article_id": 1,
+        "version_no": 1,
+        "grade_before": "SUMMARY",
+        "grade_after": "FULLTEXT",
+        "chars_before": 43,
+        "chars_after": 44,
+        "content_hash_before": null,
+        "content_hash_after": "3086af5279789f02ae2197910adc0d6453a51811579f26b613934f8119ae3a48",
+        "method": "audit",
+        "source": "backfill",
+        "old_content": "PRE Long original verified quotation SUFFIX",
+        "published_at_snapshot": "2025-01-01T00:00:00",
+        "time_state_snapshot": "BACKFILL",
+        "provenance_snapshot": "{}",
+        "refs_checked": 2,
+        "refs_reanchored": 2,
+        "refs_invalidated": 0,
+        "offset_shift": null,
+        "fts_synced": 0,
+        "note": "",
+        "created_at": "2026-12-01T03:26:42.507903+00:00"
+      },
+      "fts_content": "PREFIX Long original verified quotation tail"
+    },
+    {
+      "case": "repeat",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_ambiguous",
+        "start": null,
+        "end": null,
+        "class": "INSUFFICIENT_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": false,
+        "matches": false
+      },
+      "source_identity": "URL:repeat",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00",
+      "version": {
+        "id": 2,
+        "article_id": 2,
+        "version_no": 1,
+        "grade_before": "SUMMARY",
+        "grade_after": "FULLTEXT",
+        "chars_before": 43,
+        "chars_after": 80,
+        "content_hash_before": null,
+        "content_hash_after": "bbe8a6a336b7d2d2bf755f21be2ec8c4c5cf5a254a2a29d87672a19b14d5a68e",
+        "method": "audit",
+        "source": "backfill",
+        "old_content": "PRE Long original verified quotation SUFFIX",
+        "published_at_snapshot": "2025-01-01T00:00:00",
+        "time_state_snapshot": "BACKFILL",
+        "provenance_snapshot": "{}",
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2,
+        "offset_shift": null,
+        "fts_synced": 0,
+        "note": "",
+        "created_at": "2026-12-01T03:26:42.525314+00:00"
+      },
+      "fts_content": "Long original verified quotation first. Long original verified quotation second."
+    },
+    {
+      "case": "short",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_failed",
+        "start": null,
+        "end": null,
+        "class": "INSUFFICIENT_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": false,
+        "matches": false
+      },
+      "source_identity": "URL:short",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00",
+      "version": {
+        "id": 3,
+        "article_id": 3,
+        "version_no": 1,
+        "grade_before": "SUMMARY",
+        "grade_after": "FULLTEXT",
+        "chars_before": 16,
+        "chars_after": 45,
+        "content_hash_before": null,
+        "content_hash_after": "2e3fcf448587535534b14d230558c1ba88f81f8845651b11bf8a48f1127d2fe7",
+        "method": "audit",
+        "source": "backfill",
+        "old_content": "PRE 增长10% SUFFIX",
+        "published_at_snapshot": "2025-01-01T00:00:00",
+        "time_state_snapshot": "BACKFILL",
+        "provenance_snapshot": "{}",
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2,
+        "offset_shift": null,
+        "fts_synced": 0,
+        "note": "",
+        "created_at": "2026-12-01T03:26:42.532820+00:00"
+      },
+      "fts_content": "Changed text without original short quotation"
+    },
+    {
+      "case": "missing",
+      "refs": {
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2
+      },
+      "evidence": {
+        "verified": false,
+        "kind": "reanchor_failed",
+        "start": null,
+        "end": null,
+        "class": "INSUFFICIENT_EVIDENCE",
+        "matches": false
+      },
+      "signal_link": {
+        "verified": false,
+        "matches": false
+      },
+      "source_identity": "URL:missing",
+      "time_state": "BACKFILL",
+      "published": "2025-01-01 00:00:00",
+      "version": {
+        "id": 4,
+        "article_id": 4,
+        "version_no": 1,
+        "grade_before": "SUMMARY",
+        "grade_after": "FULLTEXT",
+        "chars_before": 43,
+        "chars_after": 46,
+        "content_hash_before": null,
+        "content_hash_after": "87ffa5771f3b681a9b1210e6a4a142f87062251c5635aee05bddddc5b7cbdbce",
+        "method": "audit",
+        "source": "backfill",
+        "old_content": "PRE Long original verified quotation SUFFIX",
+        "published_at_snapshot": "2025-01-01T00:00:00",
+        "time_state_snapshot": "BACKFILL",
+        "provenance_snapshot": "{}",
+        "refs_checked": 2,
+        "refs_reanchored": 0,
+        "refs_invalidated": 2,
+        "offset_shift": null,
+        "fts_synced": 0,
+        "note": "",
+        "created_at": "2026-12-01T03:26:42.539968+00:00"
+      },
+      "fts_content": "Entirely replaced independent document content"
+    }
+  ],
+  "feed": {
+    "summary": "Short source summary",
+    "content_preserved": true,
+    "grade": "FULLTEXT",
+    "detail_calls": 0
+  },
+  "short_summary": {
+    "grade": "FULLTEXT",
+    "chars": 1753,
+    "calls": 1
+  },
+  "rounds": [
+    {
+      "calls": [
+        "https://audit.example/item0"
+      ],
+      "stats": {
+        "items": 3,
+        "new_articles": 3,
+        "duplicates": 0,
+        "filtered": 0,
+        "linked": 3,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgefjk23r67qtaz6",
+        "source_id": "src_audit",
+        "run_id": "audit-0",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 1,
+          "METADATA": 2
+        },
+        "fulltext_articles": 1,
+        "summary_only": 0,
+        "metadata_only": 2,
+        "detail_fetches": 1,
+        "queued_for_backfill": 2,
+        "detail_budget_left": 0,
+        "backfill": null,
+        "backfill_requests": 0
+      }
+    },
+    {
+      "calls": [
+        "https://audit.example/item1"
+      ],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 1,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgefjk23r67qtaz6",
+        "source_id": "src_audit",
+        "run_id": "audit-1",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 1,
+          "METADATA": 2
+        },
+        "fulltext_articles": 1,
+        "summary_only": 0,
+        "metadata_only": 2,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 1,
+          "fetched": 1,
+          "filled": 1,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [
+            "https://audit.example/item1"
+          ],
+          "reasons": {},
+          "fts_synced": 1
+        },
+        "backfill_requests": 1
+      }
+    },
+    {
+      "calls": [
+        "https://audit.example/item2"
+      ],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 0,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgefjk23r67qtaz6",
+        "source_id": "src_audit",
+        "run_id": "audit-2",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 2,
+          "METADATA": 1
+        },
+        "fulltext_articles": 2,
+        "summary_only": 0,
+        "metadata_only": 1,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 1,
+          "fetched": 1,
+          "filled": 1,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [
+            "https://audit.example/item2"
+          ],
+          "reasons": {},
+          "fts_synced": 1
+        },
+        "backfill_requests": 1
+      }
+    },
+    {
+      "calls": [],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 0,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgefjk23r67qtaz6",
+        "source_id": "src_audit",
+        "run_id": "audit-3",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 3
+        },
+        "fulltext_articles": 3,
+        "summary_only": 0,
+        "metadata_only": 0,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 0,
+          "fetched": 0,
+          "filled": 0,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [],
+          "reasons": {},
+          "fts_synced": 0
+        },
+        "backfill_requests": 0
+      }
+    },
+    {
+      "calls": [],
+      "stats": {
+        "items": 3,
+        "new_articles": 0,
+        "duplicates": 3,
+        "filtered": 0,
+        "linked": 0,
+        "skipped": 0,
+        "errors": 0,
+        "legacy_ep_id": "rgefjk23r67qtaz6",
+        "source_id": "src_audit",
+        "run_id": "audit-4",
+        "material_keys": 3,
+        "grade_counts": {
+          "FULLTEXT": 3
+        },
+        "fulltext_articles": 3,
+        "summary_only": 0,
+        "metadata_only": 0,
+        "detail_fetches": 0,
+        "queued_for_backfill": 0,
+        "detail_budget_left": 1,
+        "backfill": {
+          "claimed": 0,
+          "fetched": 0,
+          "filled": 0,
+          "improved_partial": 0,
+          "failed": 0,
+          "dead": 0,
+          "retried": 0,
+          "skipped": 0,
+          "recovered": 0,
+          "detail_calls": [],
+          "reasons": {},
+          "fts_synced": 0
+        },
+        "backfill_requests": 0
+      }
+    }
+  ],
+  "forecast_binding": {
+    "Annual revenue will reach $500 million.": "",
+    "According to our invented report, annual revenue will reach $500 million.": "",
+    "Source: hallucination, ROI will be 99%.": "",
+    "The audited 2024 annual report recorded revenue of $10 million.": ""
+  },
+  "independence_count": {
+    "independent_source_count": 2,
+    "independent_organizations": 2,
+    "articles": [
+      {
+        "article_id": 8,
+        "material_key": "URL:independent0",
+        "key": "ORG:org_ind1",
+        "organization_id": "org_ind1",
+        "publisher_role": "primary",
+        "independent": true,
+        "basis": "organization+independent_role",
+        "uncertain": false,
+        "note": ""
+      },
+      {
+        "article_id": 9,
+        "material_key": "URL:independent1",
+        "key": "ORG:org_ind2",
+        "organization_id": "org_ind2",
+        "publisher_role": "primary",
+        "independent": true,
+        "basis": "organization+independent_role",
+        "uncertain": false,
+        "note": ""
+      },
+      {
+        "article_id": 10,
+        "material_key": "URL:independent2",
+        "key": "ORG:org_ind1",
+        "organization_id": "org_ind1",
+        "publisher_role": "primary",
+        "independent": true,
+        "basis": "organization+independent_role",
+        "uncertain": false,
+        "note": ""
+      },
+      {
+        "article_id": 11,
+        "material_key": "URL:independent3",
+        "key": "ORG:org_ind2",
+        "organization_id": "org_ind2",
+        "publisher_role": "primary",
+        "independent": true,
+        "basis": "organization+independent_role",
+        "uncertain": false,
+        "note": ""
+      },
+      {
+        "article_id": 12,
+        "material_key": "URL:independent4",
+        "key": "ORG:org_ind1",
+        "organization_id": "org_ind1",
+        "publisher_role": "primary",
+        "independent": true,
+        "basis": "organization+independent_role",
+        "uncertain": false,
+        "note": ""
+      },
+      {
+        "article_id": 13,
+        "material_key": "URL:independent5",
+        "key": "ORG:org_ind2",
+        "organization_id": "org_ind2",
+        "publisher_role": "primary",
+        "independent": true,
+        "basis": "organization+independent_role",
+        "uncertain": false,
+        "note": ""
+      }
+    ],
+    "uncertain": 0,
+    "non_independent": 0,
+    "legacy": 0
+  },
+  "entropy_path": {
+    "ok": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "candidates": [
+      {
+        "signal_id": "WS8d3be63562e76728",
+        "concept_key": "probe:coding_agents_repo_automation",
+        "title": "仓库级编码智能体（Coding Agents）、自动化评测沙盒与安全隔离机制升温",
+        "summary": "在 2026-11-23 至 2026-11-30 窗口内，共 2 个独立发布机构（Platform legacy publisher）发布了 6 份独立一手/专业材料（原始提及 6 篇，已剔除同源转载 0 篇）。 研发工具链从单文件代码补全转向具备沙盒执行、跨文件重构与端到端补丁验证能力的仓库级智能体。",
+        "signal_kind": "EARLY_TECH_SHIFT",
+        "domain": "信息技术与人工智能",
+        "secondary_domains": [],
+        "state": "OBSERVING",
+        "discovery_mode": "LIVE",
+        "as_of_source": "EXPLICIT",
+        "window_start": "2026-11-23 00:00:00",
+        "window_end": "2026-11-30 00:00:00",
+        "what_changed": "在 2026-11-23 至 2026-11-30 窗口内，共 2 个独立发布机构（Platform legacy publisher）发布了 6 份独立一手/专业材料（原始提及 6 篇，已剔除同源转载 0 篇）。",
+        "why_early": "历史基线窗口（前 28 天）同口径材料仅 0 份，经活跃信源体量归一化后出现频率上升至基线的 25.0 倍，尚未演化为大众媒体泛滥通稿。",
+        "why_important": "研发工具链从单文件代码补全转向具备沙盒执行、跨文件重构与端到端补丁验证能力的仓库级智能体。",
+        "uncertainty_note": "当前仍属早期多源异动线索：部分机构材料侧重局部场景验证或征求意见阶段，需结合反向证伪检索排查既有成熟替代方案、落地阻力与统计抽样偏差。",
+        "keywords": [
+          "Coding agents"
+        ],
+        "raw_mention_count": 6,
+        "supporting_evidence_count": 6,
+        "primary_material_count": 6,
+        "independent_source_count": 2,
+        "distinct_institution_types": 1,
+        "reprint_filtered_count": 0,
+        "backfill_filtered_count": 0,
+        "active_search_filtered_count": 0,
+        "publisher_entropy": 0.6931,
+        "baseline_rate": 0.0,
+        "recent_rate": 1.0,
+        "growth_ratio": 25.0,
+        "debiasing_check": {
+          "passed": true,
+          "min_independent_sources": 2,
+          "actual_independent_sources": 2,
+          "publisher_entropy": 0.6931,
+          "l1_l2_ratio": 1.0,
+          "new_publisher_share": 0.0,
+          "reasons": [
+            "二分图独立信源 2 个 ≥ 门槛 2",
+            "发布机构香农熵 0.69 ≥ 0.45（非单机构连发）",
+            "原文逐字核实引语 6/6 篇",
+            "已严格排除 BACKFILL 历史补采、UNKNOWN_DATE 无日期页与 EVENT_SEARCH 主动搜索回声"
+          ]
+        },
+        "linked_event_ids": [],
+        "linked_article_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "linked_topic_ids": [],
+        "linked_entity_ids": [],
+        "linked_claim_ids": [],
+        "evidence_items": [
+          {
+            "article_id": 8,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent0",
+            "title": "Coding agents independent experiment 0",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 0 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 9,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent1",
+            "title": "Coding agents independent experiment 1",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 1 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 10,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent2",
+            "title": "Coding agents independent experiment 2",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 2 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 11,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent3",
+            "title": "Coding agents independent experiment 3",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 3 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 12,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent4",
+            "title": "Coding agents independent experiment 4",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 4 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 13,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent5",
+            "title": "Coding agents independent experiment 5",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 5 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          }
+        ],
+        "score_primary_density": 1.0,
+        "score_independence": 0.383,
+        "score_low_noise": 1.0,
+        "score_novelty": 0.78,
+        "score_cross_domain": 0.15,
+        "score_actionability": 0.6,
+        "score_momentum": 0.6,
+        "score_counter_resilience": 0.55,
+        "confidence": 0.67,
+        "score_total": 64.2,
+        "dimensions": [
+          {
+            "key": "primary_density",
+            "label": "一手信源密度",
+            "score": 1.0,
+            "explanation": "L1/L2 权威或一手材料占比 100%，原文逐字核实引语占比 100%"
+          },
+          {
+            "key": "source_independence",
+            "label": "独立信源分散度",
+            "score": 0.383,
+            "explanation": "经原始材料指纹二分图去重后共 2 个独立机构信源（机构熵 0.69）"
+          },
+          {
+            "key": "low_media_noise",
+            "label": "低媒体泡沫度",
+            "score": 1.0,
+            "explanation": "原始提及 6 篇，已折叠同源转载 0 篇（有效独立材料 6 份）"
+          },
+          {
+            "key": "novelty",
+            "label": "实体/路径新颖度",
+            "score": 0.78,
+            "explanation": "历史基线窗口接近零提及（新出现议题）（已做小样本保守折算）"
+          },
+          {
+            "key": "cross_domain_resonance",
+            "label": "跨领域共振度",
+            "score": 0.15,
+            "explanation": "覆盖 1 类不同属性机构、1 个学科/行业领域"
+          },
+          {
+            "key": "actionability",
+            "label": "可验证推演性",
+            "score": 0.6,
+            "explanation": "已有初步方向陈述，待补充量化指标或正式细则"
+          },
+          {
+            "key": "temporal_momentum",
+            "label": "时间演进斜率",
+            "score": 0.6,
+            "explanation": "窗口内跨 1 天持续出现，变化斜率系数 25.00"
+          },
+          {
+            "key": "counter_resilience",
+            "label": "反例抗压度",
+            "score": 0.55,
+            "explanation": "尚未完成深度外部反向证伪检索，保持中性保守分"
+          }
+        ]
+      }
+    ],
+    "suppressed_examples": [],
+    "telemetry": {
+      "as_of": "2026-11-30 00:00:00",
+      "as_of_source": "EXPLICIT",
+      "now": "2026-12-01 03:26:42.719248",
+      "window_end": "2026-11-30 00:00:00",
+      "future_tolerance_hours": 0.0,
+      "recent_start": "2026-11-23 00:00:00",
+      "baseline_start": "2026-10-26 00:00:00",
+      "discovery_mode": "LIVE",
+      "strict_collected": false,
+      "unknown_date_filtered": 3,
+      "future_after_cutoff_masked": 0,
+      "active_search_filtered": 0,
+      "backfill_recent_filtered": 0,
+      "marketing_or_dup_filtered": 0,
+      "single_source_bursts_suppressed": 0,
+      "recent_eligible_articles": 6,
+      "recent_distinct_materials": 6,
+      "baseline_eligible_articles": 0,
+      "baseline_distinct_materials": 0,
+      "data_staleness_days": 1,
+      "collection_stalled": false
+    },
+    "data_staleness": {
+      "as_of": "2026-11-30 00:00:00",
+      "as_of_source": "EXPLICIT",
+      "latest_published_at": "2026-11-29 00:00:00",
+      "latest_collected_at": "2026-12-01 03:26:42",
+      "days_since_latest_publication": 1,
+      "stale_threshold_days": 30,
+      "collection_stalled": false,
+      "has_recent_evidence": true,
+      "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 6 份。"
+    }
+  },
+  "unknown_identity_count": {
+    "independent_source_count": 0,
+    "independent_organizations": 0,
+    "articles": [
+      {
+        "article_id": 14,
+        "material_key": "URL:unknown0",
+        "key": "LEGACY:PUB:unknown0",
+        "organization_id": null,
+        "publisher_role": "legacy_unknown",
+        "independent": false,
+        "basis": "legacy_pub_id",
+        "uncertain": true,
+        "note": "该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险"
+      },
+      {
+        "article_id": 15,
+        "material_key": "URL:unknown1",
+        "key": "LEGACY:PUB:unknown1",
+        "organization_id": null,
+        "publisher_role": "legacy_unknown",
+        "independent": false,
+        "basis": "legacy_pub_id",
+        "uncertain": true,
+        "note": "该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险"
+      },
+      {
+        "article_id": 16,
+        "material_key": "URL:unknown2",
+        "key": "LEGACY:PUB:unknown2",
+        "organization_id": null,
+        "publisher_role": "legacy_unknown",
+        "independent": false,
+        "basis": "legacy_pub_id",
+        "uncertain": true,
+        "note": "该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险"
+      },
+      {
+        "article_id": 17,
+        "material_key": "URL:unknown3",
+        "key": "LEGACY:PUB:unknown3",
+        "organization_id": null,
+        "publisher_role": "legacy_unknown",
+        "independent": false,
+        "basis": "legacy_pub_id",
+        "uncertain": true,
+        "note": "该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险"
+      },
+      {
+        "article_id": 18,
+        "material_key": "URL:unknown4",
+        "key": "LEGACY:PUB:unknown4",
+        "organization_id": null,
+        "publisher_role": "legacy_unknown",
+        "independent": false,
+        "basis": "legacy_pub_id",
+        "uncertain": true,
+        "note": "该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险"
+      },
+      {
+        "article_id": 19,
+        "material_key": "URL:unknown5",
+        "key": "LEGACY:PUB:unknown5",
+        "organization_id": null,
+        "publisher_role": "legacy_unknown",
+        "independent": false,
+        "basis": "legacy_pub_id",
+        "uncertain": true,
+        "note": "该材料没有 v0.6 治理记录（机构/角色未知）：退回旧 pub_id 口径，属已知残余风险"
+      }
+    ],
+    "uncertain": 6,
+    "non_independent": 0,
+    "legacy": 6
+  },
+  "unknown_identity_detection": {
+    "ok": true,
+    "abstained": false,
+    "abstain_reason": null,
+    "candidates": [
+      {
+        "signal_id": "WS8d3be63562e76728",
+        "concept_key": "probe:coding_agents_repo_automation",
+        "title": "仓库级编码智能体（Coding Agents）、自动化评测沙盒与安全隔离机制升温",
+        "summary": "在 2026-11-23 至 2026-11-30 窗口内，共 2 个独立发布机构（Platform legacy publisher）发布了 6 份独立一手/专业材料（原始提及 6 篇，已剔除同源转载 0 篇）。 研发工具链从单文件代码补全转向具备沙盒执行、跨文件重构与端到端补丁验证能力的仓库级智能体。",
+        "signal_kind": "EARLY_TECH_SHIFT",
+        "domain": "信息技术与人工智能",
+        "secondary_domains": [],
+        "state": "OBSERVING",
+        "discovery_mode": "LIVE",
+        "as_of_source": "EXPLICIT",
+        "window_start": "2026-11-23 00:00:00",
+        "window_end": "2026-11-30 00:00:00",
+        "what_changed": "在 2026-11-23 至 2026-11-30 窗口内，共 2 个独立发布机构（Platform legacy publisher）发布了 6 份独立一手/专业材料（原始提及 6 篇，已剔除同源转载 0 篇）。",
+        "why_early": "历史基线窗口（前 28 天）同口径材料仅 0 份，经活跃信源体量归一化后出现频率上升至基线的 25.0 倍，尚未演化为大众媒体泛滥通稿。",
+        "why_important": "研发工具链从单文件代码补全转向具备沙盒执行、跨文件重构与端到端补丁验证能力的仓库级智能体。",
+        "uncertainty_note": "当前仍属早期多源异动线索：部分机构材料侧重局部场景验证或征求意见阶段，需结合反向证伪检索排查既有成熟替代方案、落地阻力与统计抽样偏差。",
+        "keywords": [
+          "Coding agents"
+        ],
+        "raw_mention_count": 6,
+        "supporting_evidence_count": 6,
+        "primary_material_count": 6,
+        "independent_source_count": 2,
+        "distinct_institution_types": 1,
+        "reprint_filtered_count": 0,
+        "backfill_filtered_count": 0,
+        "active_search_filtered_count": 0,
+        "publisher_entropy": 0.6931,
+        "baseline_rate": 0.0,
+        "recent_rate": 1.0,
+        "growth_ratio": 25.0,
+        "debiasing_check": {
+          "passed": true,
+          "min_independent_sources": 2,
+          "actual_independent_sources": 2,
+          "publisher_entropy": 0.6931,
+          "l1_l2_ratio": 1.0,
+          "new_publisher_share": 0.0,
+          "reasons": [
+            "二分图独立信源 2 个 ≥ 门槛 2",
+            "发布机构香农熵 0.69 ≥ 0.45（非单机构连发）",
+            "原文逐字核实引语 6/6 篇",
+            "已严格排除 BACKFILL 历史补采、UNKNOWN_DATE 无日期页与 EVENT_SEARCH 主动搜索回声"
+          ]
+        },
+        "linked_event_ids": [],
+        "linked_article_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "linked_topic_ids": [],
+        "linked_entity_ids": [],
+        "linked_claim_ids": [],
+        "evidence_items": [
+          {
+            "article_id": 8,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent0",
+            "title": "Coding agents independent experiment 0",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 0 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 9,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent1",
+            "title": "Coding agents independent experiment 1",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 1 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 10,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent2",
+            "title": "Coding agents independent experiment 2",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 2 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 11,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent3",
+            "title": "Coding agents independent experiment 3",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 3 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 12,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent4",
+            "title": "Coding agents independent experiment 4",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 4 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          },
+          {
+            "article_id": 13,
+            "event_id": null,
+            "pub_id": "shared_audit",
+            "publisher_name": "Platform legacy publisher",
+            "source_tier": "L1",
+            "source_identity": "URL:independent5",
+            "title": "Coding agents independent experiment 5",
+            "title_zh": null,
+            "published_at": "2026-11-29 00:00:00",
+            "quote_snippet": "Coding agents independent experiment 5 measures reproducible changes in repository sandbox isolation and documents independent results.",
+            "quote_verified": true,
+            "char_start": 0,
+            "char_end": 135
+          }
+        ],
+        "score_primary_density": 1.0,
+        "score_independence": 0.383,
+        "score_low_noise": 1.0,
+        "score_novelty": 0.78,
+        "score_cross_domain": 0.15,
+        "score_actionability": 0.6,
+        "score_momentum": 0.6,
+        "score_counter_resilience": 0.55,
+        "confidence": 0.67,
+        "score_total": 64.2,
+        "dimensions": [
+          {
+            "key": "primary_density",
+            "label": "一手信源密度",
+            "score": 1.0,
+            "explanation": "L1/L2 权威或一手材料占比 100%，原文逐字核实引语占比 100%"
+          },
+          {
+            "key": "source_independence",
+            "label": "独立信源分散度",
+            "score": 0.383,
+            "explanation": "经原始材料指纹二分图去重后共 2 个独立机构信源（机构熵 0.69）"
+          },
+          {
+            "key": "low_media_noise",
+            "label": "低媒体泡沫度",
+            "score": 1.0,
+            "explanation": "原始提及 6 篇，已折叠同源转载 0 篇（有效独立材料 6 份）"
+          },
+          {
+            "key": "novelty",
+            "label": "实体/路径新颖度",
+            "score": 0.78,
+            "explanation": "历史基线窗口接近零提及（新出现议题）（已做小样本保守折算）"
+          },
+          {
+            "key": "cross_domain_resonance",
+            "label": "跨领域共振度",
+            "score": 0.15,
+            "explanation": "覆盖 1 类不同属性机构、1 个学科/行业领域"
+          },
+          {
+            "key": "actionability",
+            "label": "可验证推演性",
+            "score": 0.6,
+            "explanation": "已有初步方向陈述，待补充量化指标或正式细则"
+          },
+          {
+            "key": "temporal_momentum",
+            "label": "时间演进斜率",
+            "score": 0.6,
+            "explanation": "窗口内跨 1 天持续出现，变化斜率系数 25.00"
+          },
+          {
+            "key": "counter_resilience",
+            "label": "反例抗压度",
+            "score": 0.55,
+            "explanation": "尚未完成深度外部反向证伪检索，保持中性保守分"
+          }
+        ]
+      }
+    ],
+    "suppressed_examples": [],
+    "telemetry": {
+      "as_of": "2026-11-30 00:00:00",
+      "as_of_source": "EXPLICIT",
+      "now": "2026-12-01 03:26:42.730257",
+      "window_end": "2026-11-30 00:00:00",
+      "future_tolerance_hours": 0.0,
+      "recent_start": "2026-11-23 00:00:00",
+      "baseline_start": "2026-10-26 00:00:00",
+      "discovery_mode": "LIVE",
+      "strict_collected": false,
+      "unknown_date_filtered": 3,
+      "future_after_cutoff_masked": 0,
+      "active_search_filtered": 0,
+      "backfill_recent_filtered": 0,
+      "marketing_or_dup_filtered": 0,
+      "single_source_bursts_suppressed": 0,
+      "recent_eligible_articles": 6,
+      "recent_distinct_materials": 6,
+      "baseline_eligible_articles": 0,
+      "baseline_distinct_materials": 0,
+      "data_staleness_days": 1,
+      "collection_stalled": false
+    },
+    "data_staleness": {
+      "as_of": "2026-11-30 00:00:00",
+      "as_of_source": "EXPLICIT",
+      "latest_published_at": "2026-11-29 00:00:00",
+      "latest_collected_at": "2026-12-01 03:26:42",
+      "days_since_latest_publication": 1,
+      "stale_threshold_days": 30,
+      "collection_stalled": false,
+      "has_recent_evidence": true,
+      "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 6 份。"
+    }
+  }
+}

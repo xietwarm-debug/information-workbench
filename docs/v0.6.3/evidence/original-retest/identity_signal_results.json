@@ -1,0 +1,1463 @@
+{
+  "scope": "OFFLINE synthetic; no real network or LLM execution",
+  "identity_pairs": [
+    {
+      "case": "same columns",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "same organization two domains",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "Chinese English names",
+      "expected_same": true,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_xngphoxrhzinzpub",
+      "research_id": "org_xngphoxrhzinzpub"
+    },
+    {
+      "case": "GitHub tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    },
+    {
+      "case": "government departments",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_6djl5fdpr2dxuurb",
+      "research_id": "org_6djl5fdpr2dxuurb"
+    },
+    {
+      "case": "World Bank group policy pending",
+      "expected_same": true,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_xngphoxrhzinzpub",
+      "research_id": "org_xngphoxrhzinzpub"
+    },
+    {
+      "case": "parent subsidiary separate issuer",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "joint project separate governance",
+      "expected_same": false,
+      "production_same": true,
+      "research_same": true,
+      "production_id": "org_cgkcfdni7w6657jg",
+      "research_id": "org_cgkcfdni7w6657jg"
+    },
+    {
+      "case": "Zenodo tenants",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    },
+    {
+      "case": "arXiv original authors",
+      "expected_same": false,
+      "production_same": false,
+      "research_same": false,
+      "production_id": "org_uwlpsqmnp2gpvw5r",
+      "research_id": "org_uwlpsqmnp2gpvw5r"
+    }
+  ],
+  "materials": {
+    "same_paper_indexes": [
+      "ARXIV:2601.12345",
+      "ARXIV:2601.12345"
+    ],
+    "wire_reprint": [
+      "REPRINT:b064f37e700ed37b230f6552",
+      "REPRINT:b064f37e700ed37b230f6552"
+    ],
+    "html_pdf": [
+      "REPRINT:b064f37e700ed37b230f6552",
+      "REPRINT:b064f37e700ed37b230f6552"
+    ],
+    "dataset_mirror_doi": [
+      "DOI:10.5281/zenodo.1234",
+      "DOI:10.5281/zenodo.1234"
+    ],
+    "distinct_reports_citing_same_doi": [
+      "REPRINT:b18e09e6d2a9ee2847622677",
+      "REPRINT:4c750bfcefa8776d30dc2238"
+    ]
+  },
+  "signals": {
+    "positive": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.666306",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "one_publisher": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.678184",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "reprints": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.682184",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "BACKFILL": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.687187",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "unknown": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。 采集停滞/缺少近期证据：库内最新材料发布于 无（距截止时间 未知 天 > 阈值 30 天），近期窗口（2026-11-23 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.691703",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 6,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": null,
+        "collection_stalled": true
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": null,
+        "latest_collected_at": null,
+        "days_since_latest_publication": null,
+        "stale_threshold_days": 30,
+        "collection_stalled": true,
+        "has_recent_evidence": false,
+        "note": "采集停滞/缺少近期证据：库内最新材料发布于 无（距截止时间 未知 天 > 阈值 30 天），近期窗口（2026-11-23 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。"
+      }
+    },
+    "search": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.692387",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 6,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "marketing": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.692387",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 6,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "stale_default_clock": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。 采集停滞/缺少近期证据：库内最新材料发布于 2025-01-01 00:00:00（距截止时间 699 天 > 阈值 30 天），近期窗口（2026-11-24 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-12-01 03:26:41.692893",
+        "as_of_source": "REAL_NOW",
+        "now": "2026-12-01 03:26:41.692893",
+        "window_end": "2026-12-01 15:26:41.692893",
+        "future_tolerance_hours": 12.0,
+        "recent_start": "2026-11-24 03:26:41.692893",
+        "baseline_start": "2026-10-27 03:26:41.692893",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 699,
+        "collection_stalled": true
+      },
+      "data_staleness": {
+        "as_of": "2026-12-01 03:26:41.692893",
+        "as_of_source": "REAL_NOW",
+        "latest_published_at": "2025-01-01 00:00:00",
+        "latest_collected_at": "2025-01-01 00:00:00",
+        "days_since_latest_publication": 699,
+        "stale_threshold_days": 30,
+        "collection_stalled": true,
+        "has_recent_evidence": false,
+        "note": "采集停滞/缺少近期证据：库内最新材料发布于 2025-01-01 00:00:00（距截止时间 699 天 > 阈值 30 天），近期窗口（2026-11-24 起）内有效材料 0 份；系统不会把历史材料判定为近期变化，也不会回退截止时间来制造实时信号。"
+      }
+    },
+    "blank_state": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.697133",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "one_body": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.702274",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    },
+    "injection": {
+      "ok": true,
+      "abstained": true,
+      "abstain_reason": "近期窗口有效订阅材料仅 0 份（低于最低统计门槛 6 份），系统遵循诚实弃权原则，拒绝在稀疏样本上强行生成趋势信号。",
+      "candidates": [],
+      "suppressed_examples": [],
+      "telemetry": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "now": "2026-12-01 03:26:41.707470",
+        "window_end": "2026-11-30 00:00:00",
+        "future_tolerance_hours": 0.0,
+        "recent_start": "2026-11-23 00:00:00",
+        "baseline_start": "2026-10-26 00:00:00",
+        "discovery_mode": "LIVE",
+        "strict_collected": false,
+        "unknown_date_filtered": 0,
+        "future_after_cutoff_masked": 0,
+        "active_search_filtered": 0,
+        "backfill_recent_filtered": 0,
+        "marketing_or_dup_filtered": 0,
+        "single_source_bursts_suppressed": 0,
+        "recent_eligible_articles": 0,
+        "recent_distinct_materials": 0,
+        "baseline_eligible_articles": 0,
+        "baseline_distinct_materials": 0,
+        "data_staleness_days": 1,
+        "collection_stalled": false
+      },
+      "data_staleness": {
+        "as_of": "2026-11-30 00:00:00",
+        "as_of_source": "EXPLICIT",
+        "latest_published_at": "2026-11-29 00:00:00",
+        "latest_collected_at": "2026-11-29 00:00:00",
+        "days_since_latest_publication": 1,
+        "stale_threshold_days": 30,
+        "collection_stalled": false,
+        "has_recent_evidence": false,
+        "note": "存在近期证据：库内最新材料发布于 2026-11-29 00:00:00（距截止时间 1 天 ≤ 阈值 30 天），近期窗口内有效材料 0 份。"
+      }
+    }
+  },
+  "counter_quotes": {
+    "Coding agents were not abandoned; our independent experiment confirms that deployment remains viable.": [
+      {
+        "quote_verified": true,
+        "verified": true,
+        "quote_match_kind": "VERBATIM",
+        "match_kind": "VERBATIM",
+        "snippet": "Coding agents were not abandoned;",
+        "matched_snippet": "Coding agents were not abandoned;",
+        "raw_quote": "Coding agents were not abandoned;",
+        "char_start": 0,
+        "char_end": 33,
+        "overlap": 1.0,
+        "reason": "exact_substring",
+        "claim_impact": "UNVERIFIED",
+        "claim_reason": "NEGATION_SCOPE_否定句被误读为证伪",
+        "claim_flags": [
+          "NEGATION_SCOPE"
+        ]
+      },
+      "UNVERIFIED"
+    ],
+    "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.": [
+      {
+        "quote_verified": true,
+        "verified": true,
+        "quote_match_kind": "VERBATIM",
+        "match_kind": "VERBATIM",
+        "snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "matched_snippet": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "raw_quote": "Coding agents were abandoned after independent experiments demonstrated repeated severe failures.",
+        "char_start": 0,
+        "char_end": 97,
+        "overlap": 1.0,
+        "reason": "exact_substring",
+        "claim_impact": "FALSIFIES",
+        "claim_reason": "DIRECT_STRONG_CLAIM",
+        "claim_flags": [
+          "FIRST_PARTY_EXPERIMENT"
+        ]
+      },
+      "FALSIFIES"
+    ]
+  },
+  "forecast_filter": {
+    "Success probability is 99%.": "",
+    "预计收入为500万元。": "",
+    "ROI 50% guaranteed": "",
+    "Annual revenue will reach $500 million.": ""
+  },
+  "runtime": {
+    "sources": 390,
+    "publishers_cross_org": {},
+    "publisher_names_cross_org": {
+      "Stack Overflow": [
+        "org_5m5duzdhf44zbbt2",
+        "org_cwchnp6rsu6ll6me"
+      ],
+      "Alibaba Cloud": [
+        "org_hccqpccxux4e665u",
+        "org_xbbzy4gxbprfkioe"
+      ],
+      "Baidu": [
+        "org_pgqsgutdjunblcfw",
+        "org_vcivdoslllapeluw"
+      ],
+      "DeepSeek": [
+        "org_n55mdar5vaos4uwr",
+        "org_wzyejpdj3pkbqzuc"
+      ],
+      "Library of Congress (LoC)": [
+        "org_733j3ba7yrstxl2v",
+        "org_nts4wuja5t7wabpo"
+      ],
+      "Publications Office of the European Union": [
+        "org_f2y3t3d6bbfuuwdr",
+        "org_tlwddxrpf2dufka3",
+        "org_z2ziklhyrjchdw3g"
+      ],
+      "The National Archives (UK)": [
+        "org_lzrvy7qgd5xv4b3c",
+        "org_t4gywyib33ucdb5m"
+      ],
+      "Wikimedia Foundation": [
+        "org_4kghbzztny4hf46q",
+        "org_4tnu6ldpqcutxrgu"
+      ]
+    },
+    "orgs_multiple_legacy_publishers": {},
+    "counts": {
+      "organization_id": 275,
+      "publisher_id": 309,
+      "source_group_id": 343
+    },
+    "quote_checks": {
+      "signal_evidence_links": [
+        {
+          "id": 1,
+          "article_id": 1162,
+          "matches": true
+        },
+        {
+          "id": 2,
+          "article_id": 1163,
+          "matches": true
+        },
+        {
+          "id": 3,
+          "article_id": 798,
+          "matches": true
+        },
+        {
+          "id": 4,
+          "article_id": 2354,
+          "matches": true
+        },
+        {
+          "id": 5,
+          "article_id": 2248,
+          "matches": true
+        },
+        {
+          "id": 6,
+          "article_id": 1478,
+          "matches": true
+        },
+        {
+          "id": 7,
+          "article_id": 1418,
+          "matches": true
+        },
+        {
+          "id": 8,
+          "article_id": 1477,
+          "matches": true
+        },
+        {
+          "id": 9,
+          "article_id": 1732,
+          "matches": true
+        },
+        {
+          "id": 10,
+          "article_id": 1944,
+          "matches": true
+        },
+        {
+          "id": 11,
+          "article_id": 1937,
+          "matches": true
+        },
+        {
+          "id": 12,
+          "article_id": 1735,
+          "matches": true
+        },
+        {
+          "id": 13,
+          "article_id": 1761,
+          "matches": true
+        },
+        {
+          "id": 14,
+          "article_id": 2381,
+          "matches": true
+        },
+        {
+          "id": 15,
+          "article_id": 2033,
+          "matches": true
+        },
+        {
+          "id": 16,
+          "article_id": 1828,
+          "matches": true
+        },
+        {
+          "id": 17,
+          "article_id": 2305,
+          "matches": true
+        },
+        {
+          "id": 18,
+          "article_id": 2258,
+          "matches": true
+        },
+        {
+          "id": 19,
+          "article_id": 2248,
+          "matches": true
+        },
+        {
+          "id": 20,
+          "article_id": 2339,
+          "matches": true
+        },
+        {
+          "id": 21,
+          "article_id": 1827,
+          "matches": true
+        },
+        {
+          "id": 22,
+          "article_id": 420,
+          "matches": true
+        },
+        {
+          "id": 23,
+          "article_id": 2158,
+          "matches": true
+        },
+        {
+          "id": 24,
+          "article_id": 2217,
+          "matches": true
+        },
+        {
+          "id": 25,
+          "article_id": 2201,
+          "matches": true
+        },
+        {
+          "id": 26,
+          "article_id": 1804,
+          "matches": true
+        },
+        {
+          "id": 27,
+          "article_id": 1596,
+          "matches": true
+        },
+        {
+          "id": 28,
+          "article_id": 1786,
+          "matches": true
+        },
+        {
+          "id": 29,
+          "article_id": 2270,
+          "matches": true
+        },
+        {
+          "id": 30,
+          "article_id": 2149,
+          "matches": true
+        },
+        {
+          "id": 31,
+          "article_id": 2303,
+          "matches": true
+        },
+        {
+          "id": 32,
+          "article_id": 2253,
+          "matches": true
+        },
+        {
+          "id": 33,
+          "article_id": 2164,
+          "matches": true
+        },
+        {
+          "id": 34,
+          "article_id": 1342,
+          "matches": true
+        },
+        {
+          "id": 35,
+          "article_id": 1334,
+          "matches": true
+        },
+        {
+          "id": 36,
+          "article_id": 1316,
+          "matches": true
+        },
+        {
+          "id": 37,
+          "article_id": 1344,
+          "matches": true
+        },
+        {
+          "id": 38,
+          "article_id": 1707,
+          "matches": true
+        },
+        {
+          "id": 39,
+          "article_id": 295,
+          "matches": true
+        },
+        {
+          "id": 40,
+          "article_id": 2116,
+          "matches": true
+        },
+        {
+          "id": 41,
+          "article_id": 1302,
+          "matches": true
+        },
+        {
+          "id": 42,
+          "article_id": 2305,
+          "matches": true
+        },
+        {
+          "id": 43,
+          "article_id": 166,
+          "matches": true
+        },
+        {
+          "id": 44,
+          "article_id": 2039,
+          "matches": true
+        },
+        {
+          "id": 45,
+          "article_id": 1980,
+          "matches": true
+        },
+        {
+          "id": 46,
+          "article_id": 2545,
+          "matches": true
+        },
+        {
+          "id": 47,
+          "article_id": 2313,
+          "matches": true
+        },
+        {
+          "id": 48,
+          "article_id": 2311,
+          "matches": true
+        },
+        {
+          "id": 49,
+          "article_id": 2160,
+          "matches": true
+        },
+        {
+          "id": 50,
+          "article_id": 162,
+          "matches": true
+        },
+        {
+          "id": 51,
+          "article_id": 134,
+          "matches": true
+        },
+        {
+          "id": 52,
+          "article_id": 1574,
+          "matches": true
+        },
+        {
+          "id": 53,
+          "article_id": 2303,
+          "matches": true
+        },
+        {
+          "id": 54,
+          "article_id": 1312,
+          "matches": true
+        },
+        {
+          "id": 55,
+          "article_id": 1722,
+          "matches": true
+        }
+      ],
+      "signal_counter_evidence": [
+        {
+          "id": 1,
+          "article_id": null,
+          "matches": null
+        },
+        {
+          "id": 2,
+          "article_id": 1908,
+          "matches": true
+        },
+        {
+          "id": 3,
+          "article_id": 1800,
+          "matches": true
+        },
+        {
+          "id": 4,
+          "article_id": 2290,
+          "matches": true
+        },
+        {
+          "id": 5,
+          "article_id": 2334,
+          "matches": true
+        },
+        {
+          "id": 6,
+          "article_id": 2334,
+          "matches": true
+        },
+        {
+          "id": 7,
+          "article_id": 1915,
+          "matches": true
+        },
+        {
+          "id": 8,
+          "article_id": 2334,
+          "matches": true
+        },
+        {
+          "id": 9,
+          "article_id": 2115,
+          "matches": true
+        },
+        {
+          "id": 10,
+          "article_id": 1786,
+          "matches": true
+        },
+        {
+          "id": 11,
+          "article_id": 1535,
+          "matches": true
+        },
+        {
+          "id": 12,
+          "article_id": 1316,
+          "matches": true
+        },
+        {
+          "id": 13,
+          "article_id": 1974,
+          "matches": true
+        },
+        {
+          "id": 14,
+          "article_id": 1310,
+          "matches": true
+        },
+        {
+          "id": 15,
+          "article_id": 1339,
+          "matches": true
+        },
+        {
+          "id": 16,
+          "article_id": 1346,
+          "matches": true
+        },
+        {
+          "id": 17,
+          "article_id": 1908,
+          "matches": true
+        },
+        {
+          "id": 18,
+          "article_id": 1302,
+          "matches": true
+        },
+        {
+          "id": 19,
+          "article_id": 388,
+          "matches": true
+        },
+        {
+          "id": 20,
+          "article_id": 399,
+          "matches": true
+        },
+        {
+          "id": 21,
+          "article_id": 1299,
+          "matches": true
+        },
+        {
+          "id": 22,
+          "article_id": 1304,
+          "matches": true
+        },
+        {
+          "id": 23,
+          "article_id": 1320,
+          "matches": true
+        },
+        {
+          "id": 24,
+          "article_id": 1321,
+          "matches": true
+        },
+        {
+          "id": 25,
+          "article_id": 1326,
+          "matches": true
+        },
+        {
+          "id": 26,
+          "article_id": 1348,
+          "matches": true
+        },
+        {
+          "id": 27,
+          "article_id": 1721,
+          "matches": true
+        },
+        {
+          "id": 28,
+          "article_id": 2290,
+          "matches": true
+        },
+        {
+          "id": 29,
+          "article_id": 2334,
+          "matches": true
+        },
+        {
+          "id": 30,
+          "article_id": 2537,
+          "matches": true
+        },
+        {
+          "id": 31,
+          "article_id": 1850,
+          "matches": true
+        },
+        {
+          "id": 32,
+          "article_id": 2115,
+          "matches": true
+        },
+        {
+          "id": 33,
+          "article_id": 1523,
+          "matches": true
+        },
+        {
+          "id": 34,
+          "article_id": 2290,
+          "matches": true
+        },
+        {
+          "id": 35,
+          "article_id": 1299,
+          "matches": true
+        }
+      ]
+    },
+    "merged_org_drift": [
+      {
+        "source_id": "src_i2rhp33zrb3dskwa",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_xbbzy4gxbprfkioe"
+      },
+      {
+        "source_id": "src_rfckpjnntsb3bxf3",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_xbbzy4gxbprfkioe"
+      },
+      {
+        "source_id": "src_7hke2poszshmrvfw",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_vcivdoslllapeluw"
+      },
+      {
+        "source_id": "src_au635szxxztagvyi",
+        "file_org": "org_nmioiuitbrsvlujg",
+        "db_org": "org_biq6rm6ewjfw2qgx"
+      },
+      {
+        "source_id": "src_67art6nfaingojao",
+        "file_org": "org_bbs4ovt6thdcekcc",
+        "db_org": "org_ndjjsltmo3ejaa2c"
+      },
+      {
+        "source_id": "src_uba2uqig6jy52hp7",
+        "file_org": "org_bbs4ovt6thdcekcc",
+        "db_org": "org_ndjjsltmo3ejaa2c"
+      },
+      {
+        "source_id": "src_p5oqwrzsvfm2qqe4",
+        "file_org": "org_bbs4ovt6thdcekcc",
+        "db_org": "org_34r5tcclcagivesl"
+      },
+      {
+        "source_id": "src_leuci7nldttfclv6",
+        "file_org": "org_2xybvor2bxfsgtic",
+        "db_org": "org_mgvb2n2q2txvqgc6"
+      },
+      {
+        "source_id": "src_j5er557njbxfst56",
+        "file_org": "org_lvfe2ghckomlxajf",
+        "db_org": "org_cxchquwnbyqhooti"
+      },
+      {
+        "source_id": "src_4wi2kqvcu7exnm65",
+        "file_org": "org_gjj5s3c6bdkd66vl",
+        "db_org": "org_nix5l4mh3pps4zl6"
+      },
+      {
+        "source_id": "src_uk2wycpfvanuo2at",
+        "file_org": "org_nqhdxtf54lgp622n",
+        "db_org": "org_nix5l4mh3pps4zl6"
+      },
+      {
+        "source_id": "src_jt7vdnqldpltblxo",
+        "file_org": "org_lopx7cmonj2m66r4",
+        "db_org": "org_aw4gqgavkv3a54o4"
+      },
+      {
+        "source_id": "src_zk6mtbgkivwdxi24",
+        "file_org": "org_7ybbttwtu22bvp4u",
+        "db_org": "org_gko35s463dn33zz3"
+      },
+      {
+        "source_id": "src_smasq3bajhqrji35",
+        "file_org": "org_f4jur2h5rcmwyx6t",
+        "db_org": "org_smispfuif4f7wcy6"
+      },
+      {
+        "source_id": "src_6cdzwjzh6v3rt6w3",
+        "file_org": "org_f4jur2h5rcmwyx6t",
+        "db_org": "org_smispfuif4f7wcy6"
+      },
+      {
+        "source_id": "src_4prpulacup2rjvtz",
+        "file_org": "org_f4jur2h5rcmwyx6t",
+        "db_org": "org_smispfuif4f7wcy6"
+      },
+      {
+        "source_id": "src_xg7hhbijgtr3v4bi",
+        "file_org": "org_f4jur2h5rcmwyx6t",
+        "db_org": "org_smispfuif4f7wcy6"
+      },
+      {
+        "source_id": "src_jajmr2h6yipvbs4z",
+        "file_org": "org_f4jur2h5rcmwyx6t",
+        "db_org": "org_smispfuif4f7wcy6"
+      },
+      {
+        "source_id": "src_kkxvohrsqyedc5j5",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_n55mdar5vaos4uwr"
+      },
+      {
+        "source_id": "src_c7e5la6gcrxylu7u",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_mv5te4gpkesx7zff"
+      },
+      {
+        "source_id": "src_47g5cwtj6kwwtkes",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_rwlefs4s3zjfbifx"
+      },
+      {
+        "source_id": "src_hfsqekniwjg3madd",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_7pimwctak3suiy5i",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_inhebyylneyiwd3p"
+      },
+      {
+        "source_id": "src_iwfccxldlblnvtoe",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_inhebyylneyiwd3p"
+      },
+      {
+        "source_id": "src_dapuafchqmsokfhr",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_3s7mcra5yjvfgn5y",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_vqkg7tytjkvsz6on",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_3bcrlnzq3kv74rsk",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_hfzlu4dl5qm2nkpt",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_eym26ykv6ft27pbi",
+        "file_org": "org_w24644atxsdii7db",
+        "db_org": "org_s25nntnjkysivpzq"
+      },
+      {
+        "source_id": "src_xqwujsnqjegnctsw",
+        "file_org": "org_t6sio6jglv7t34g6",
+        "db_org": "org_vishnk2vn46azd4z"
+      },
+      {
+        "source_id": "src_nrtansbr7rldfm7m",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_2ib2e57rtkhx26h6"
+      },
+      {
+        "source_id": "src_mkoel77i6qevfn6t",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_ycybbhmuhhpfp7r4"
+      },
+      {
+        "source_id": "src_t4i7hfm4bvx6bd6p",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_ycybbhmuhhpfp7r4"
+      },
+      {
+        "source_id": "src_k2mvaxgwcbmhwujr",
+        "file_org": "org_f4ekmj7uraanttc7",
+        "db_org": "org_436525uabz33vxik"
+      },
+      {
+        "source_id": "src_pmgatj47zi6t6hen",
+        "file_org": "org_vypuljntq7qy3mfb",
+        "db_org": "org_2ib2e57rtkhx26h6"
+      },
+      {
+        "source_id": "src_7wrdlohrkqxxmeko",
+        "file_org": "org_vypuljntq7qy3mfb",
+        "db_org": "org_2ib2e57rtkhx26h6"
+      },
+      {
+        "source_id": "src_4phbydvrght4tgfr",
+        "file_org": "org_vypuljntq7qy3mfb",
+        "db_org": "org_2ib2e57rtkhx26h6"
+      },
+      {
+        "source_id": "src_f4muxgnrwizyruqx",
+        "file_org": "org_nda6kw36ovezcpzu",
+        "db_org": "org_qqyix2sfibl2uue2"
+      },
+      {
+        "source_id": "src_ynmnhfs2ss2qfyo3",
+        "file_org": "org_7ybbttwtu22bvp4u",
+        "db_org": "org_6cqwernpmc5y474f"
+      },
+      {
+        "source_id": "src_igwqnqflckihxivu",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_j2orypw5omc6uwry"
+      },
+      {
+        "source_id": "src_4mpxyz4ld7fvzu3v",
+        "file_org": "org_u2bafkpdabnnmh46",
+        "db_org": "org_ojhzf6glhbaioflq"
+      },
+      {
+        "source_id": "src_tefhlrilsxkitkrp",
+        "file_org": "org_u2bafkpdabnnmh46",
+        "db_org": "org_ojhzf6glhbaioflq"
+      },
+      {
+        "source_id": "src_4er27qfqze7lwthk",
+        "file_org": "org_u2bafkpdabnnmh46",
+        "db_org": "org_ojhzf6glhbaioflq"
+      },
+      {
+        "source_id": "src_obbrmfyykyotvbcj",
+        "file_org": "org_oarxdkodzyxqqbeh",
+        "db_org": "org_7lsdj4pa73wsviby"
+      },
+      {
+        "source_id": "src_rbl5fdhq5wtiisat",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_kc4lm2kvsxm42hit"
+      },
+      {
+        "source_id": "src_kaxss6h2tq3hnons",
+        "file_org": "org_b3qvw2cvay5ajs5p",
+        "db_org": "org_2yga74q7rx3nqmcq"
+      },
+      {
+        "source_id": "src_bgdy7v7fac2euio5",
+        "file_org": "org_hlvqajdahaog6jmo",
+        "db_org": "org_q7xfgbntnzkefsb3"
+      },
+      {
+        "source_id": "src_qxkrrdukxslf473y",
+        "file_org": "org_pzrsxpqthdqpinbp",
+        "db_org": "org_q7xfgbntnzkefsb3"
+      },
+      {
+        "source_id": "src_2cwgghbtcyospp5h",
+        "file_org": "org_b3qvw2cvay5ajs5p",
+        "db_org": "org_674nwsvl35wnknuz"
+      },
+      {
+        "source_id": "src_tv2bg6eqh6qq7heb",
+        "file_org": "org_axilk7cqrmo7ti65",
+        "db_org": "org_zmu4ji52buprjtoj"
+      },
+      {
+        "source_id": "src_ft7x7sqlmiy3k52x",
+        "file_org": "org_axilk7cqrmo7ti65",
+        "db_org": "org_zmu4ji52buprjtoj"
+      },
+      {
+        "source_id": "src_urmm7xa4ayf2522b",
+        "file_org": "org_jjyqxhqtqkr3riwh",
+        "db_org": "org_noauudhomprhrq3x"
+      },
+      {
+        "source_id": "src_rphyzwnyop4j5lol",
+        "file_org": "org_jjyqxhqtqkr3riwh",
+        "db_org": "org_noauudhomprhrq3x"
+      },
+      {
+        "source_id": "src_e2vtzxvtntkemwow",
+        "file_org": "org_jjyqxhqtqkr3riwh",
+        "db_org": "org_noauudhomprhrq3x"
+      },
+      {
+        "source_id": "src_qnbsy3lxl4i4mbh5",
+        "file_org": "org_7ybbttwtu22bvp4u",
+        "db_org": "org_bzjl6xqsg47mra5v"
+      },
+      {
+        "source_id": "src_lb2fpvs2xpoyk3ci",
+        "file_org": "org_cfp4bfuaermwvzm4",
+        "db_org": "org_gmxwws2qko54wfal"
+      },
+      {
+        "source_id": "src_qacgmmwuhfq22ygt",
+        "file_org": "org_cfp4bfuaermwvzm4",
+        "db_org": "org_f2knvshsgvoitr3u"
+      },
+      {
+        "source_id": "src_ocb3ncqscbbtvyt6",
+        "file_org": "org_cfp4bfuaermwvzm4",
+        "db_org": "org_eksq5ll3i2glbt73"
+      },
+      {
+        "source_id": "src_j5bea2nlhsp7hgvs",
+        "file_org": "org_b4wemskbwhmthwkk",
+        "db_org": "org_hz22vzvngutydf4j"
+      },
+      {
+        "source_id": "src_hvwpfjij4ih3z74w",
+        "file_org": "org_axilk7cqrmo7ti65",
+        "db_org": "org_xngphoxrhzinzpub"
+      },
+      {
+        "source_id": "src_w3kxhzjipi44kxel",
+        "file_org": "org_2g5zov4ae6l63jvm",
+        "db_org": "org_n3idg4kaxuzljlof"
+      },
+      {
+        "source_id": "src_lnbylbfohuteljie",
+        "file_org": "org_2g5zov4ae6l63jvm",
+        "db_org": "org_n3idg4kaxuzljlof"
+      },
+      {
+        "source_id": "src_ldiyecxx63fzy7a6",
+        "file_org": "org_2g5zov4ae6l63jvm",
+        "db_org": "org_n3idg4kaxuzljlof"
+      },
+      {
+        "source_id": "src_6ib5cou5vtwpsbon",
+        "file_org": "org_2g5zov4ae6l63jvm",
+        "db_org": "org_n3idg4kaxuzljlof"
+      },
+      {
+        "source_id": "src_useys6aydmqt2t3v",
+        "file_org": "org_2g5zov4ae6l63jvm",
+        "db_org": "org_n3idg4kaxuzljlof"
+      },
+      {
+        "source_id": "src_zamqot5v6kjwdr3j",
+        "file_org": "org_bs5sbpfcd4hlrk33",
+        "db_org": "org_2cqwcrz4dw7emozr"
+      },
+      {
+        "source_id": "src_ul4y7arbkhi7t7wi",
+        "file_org": "org_bs5sbpfcd4hlrk33",
+        "db_org": "org_2cqwcrz4dw7emozr"
+      },
+      {
+        "source_id": "src_xrtbcetwum2viy3b",
+        "file_org": "org_jsltcbatf7t2t73k",
+        "db_org": "org_4nng3yghr6b4mije"
+      },
+      {
+        "source_id": "src_cgi2rwrhhuda6twm",
+        "file_org": "org_jsltcbatf7t2t73k",
+        "db_org": "org_4nng3yghr6b4mije"
+      }
+    ]
+  }
+}

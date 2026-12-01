@@ -1,0 +1,407 @@
+{
+  "schema": "v0.6.3/remediation/1",
+  "as_of": "2026-12-01",
+  "development_baseline": "f3d34c646bf8a27228acab6445b8a117c672a6ea",
+  "audit_baseline": "3014ce60b87dc811fb78af8cc86610f3709637f1",
+  "release_status": "PENDING_FINAL_VERIFICATION",
+  "findings": [
+    {
+      "id": "RA-01",
+      "severity": "P1",
+      "original_problem": "支持的PATCH可使不合格来源通过调度",
+      "reproduction_steps": "先对旧row做admit，再把同请求publisher_role=index、legal.robots_status=disallowed写入；audit_mutate仍被认领和执行。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/security_raw.json",
+      "root_cause": "先验旧状态和未绑定配置的准入回执",
+      "fix_files": [
+        "api/registry.py",
+        "registry/admission.py",
+        "registry/health_service.py"
+      ],
+      "regression_tests": [
+        "test_v063_admission.py",
+        "test_v062_admission.py"
+      ],
+      "evidence": [
+        "evidence/deployment-registry-regression.log"
+      ],
+      "migration_impact": "0016记录准入契约；旧物理默认值保留，执行门禁拒绝无有效回执来源",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-02",
+      "severity": "P1",
+      "original_problem": "legacy转发绕过预算与中途暂停",
+      "reproduction_steps": "真实execute_source→collector_runner→RSS Fetcher：daily limit=0、per-source=1仍请求2次，首请求暂停后仍发第二跳。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/security_raw.json",
+      "root_cause": "legacy使用独立Fetcher，未继承统一请求上下文",
+      "fix_files": [
+        "collectors/http.py",
+        "services/collector_runner.py",
+        "scheduler/registry_runner.py",
+        "registry/fetch.py"
+      ],
+      "regression_tests": [
+        "test_v063_request_control.py",
+        "test_v062_budget.py"
+      ],
+      "evidence": [
+        "evidence/request-final-utc.log"
+      ],
+      "migration_impact": "无需结构迁移",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-03",
+      "severity": "P2",
+      "original_problem": "probe预算漏算内部重定向",
+      "reproduction_steps": "requests_budget=2，robots+两次重定向+final共4次，记录used=2。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/security_raw.json",
+      "root_cause": "按逻辑请求扣账，未计算底层重定向与重试",
+      "fix_files": [
+        "registry/probe_service.py",
+        "registry/fetch.py"
+      ],
+      "regression_tests": [
+        "test_v063_request_control.py"
+      ],
+      "evidence": [
+        "evidence/probe-checkpoint-regression.log"
+      ],
+      "migration_impact": "探测证据新增配置指纹；旧探测需要重做",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-04",
+      "severity": "P1",
+      "original_problem": "干净部署缺少身份迁移数据文件",
+      "reproduction_steps": "GOLDEN_IDENTITY指向data/migrations/v0.6.2/identity_rekey.json，固定HEAD未交付；空库和旧库标准步骤均ABORT。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/deploy_empty_2.log",
+      "root_cause": "固定Git提交缺失迁移输入",
+      "fix_files": [
+        "scripts/migrate_v062.py",
+        "data/migrations/v0.6.2/identity_rekey.json"
+      ],
+      "regression_tests": [
+        "test_v063_deployment_inputs.py",
+        "test_v062_deployment.py",
+        "scripts/deployment_acceptance.py"
+      ],
+      "evidence": [
+        "evidence/deployment-clean/result.json"
+      ],
+      "migration_impact": "公开不可变输入校验SHA；70条身份迁移可回滚",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-05",
+      "severity": "P1",
+      "original_problem": "正文变化后仍保留失效已核实证据",
+      "reproduction_steps": "短于8字符引文完全跳过；多处重复取首处仍verified；SignalEvidenceLink不重定位/不失效；missing正文例其已核实标记仍真。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/identity_collection_advanced.json",
+      "root_cause": "引用没有正文版本绑定，仅局部重定位",
+      "fix_files": [
+        "evidence_version.py",
+        "registry/fulltext_backfill.py",
+        "research_models.py",
+        "signal_models.py",
+        "signals/export.py"
+      ],
+      "regression_tests": [
+        "test_v063_evidence_versions.py",
+        "test_v062_collection.py"
+      ],
+      "evidence": [
+        "evidence/collection-evidence-5.log"
+      ],
+      "migration_impact": "0017添加正文摘要与核验字段；历史无绑定核验撤销",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-06",
+      "severity": "P1",
+      "original_problem": "未知身份仍作为独立证据进入信号",
+      "reproduction_steps": "6条无registry身份的legacy文章：uncertain=6、independent_source_count=6；与已有2个明确机构合并后detect_candidates产生独立源8的候选。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/identity_collection_advanced.json",
+      "root_cause": "未知legacy身份被按pub_id视作独立",
+      "fix_files": [
+        "events/source_identity.py",
+        "signals/detector.py",
+        "signals/falsifier.py"
+      ],
+      "regression_tests": [
+        "test_v063_evidence_versions.py",
+        "test_v05_weak_signals.py",
+        "test_v062_identity.py"
+      ],
+      "evidence": [
+        "evidence/signals-repair-4.log"
+      ],
+      "migration_impact": "不删除未知材料；独立计数改为保守口径",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-07",
+      "severity": "P2",
+      "original_problem": "统一身份熵的接线仍可错误归属",
+      "reproduction_steps": "代码确有pub_key/resolver；但按legacy_pub_id JOIN再按article_id丢重，忽略逐文source_metadata/material_links。两机构计数2、熵0并误抑制。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/identity_collection_advanced.json",
+      "root_cause": "legacy_pub_id多对多JOIN丢失逐文出处",
+      "fix_files": [
+        "events/source_identity.py",
+        "signals/detector.py"
+      ],
+      "regression_tests": [
+        "test_v062_identity.py",
+        "test_v062_signals.py",
+        "test_v05_weak_signals.py"
+      ],
+      "evidence": [
+        "evidence/signals-repair-4.log"
+      ],
+      "migration_impact": "使用文章metadata及主材料关系；冲突返回不确定",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-08",
+      "severity": "P1",
+      "original_problem": "伪造出处短语可放行未核实预测",
+      "reproduction_steps": "According to our invented report, annual revenue will reach $500 million及Source: hallucination, ROI will be 99%保留。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/identity_collection_advanced.json",
+      "root_cause": "字符串来源前缀被错误当作证据",
+      "fix_files": [
+        "signals/opportunity.py",
+        "signals/service.py",
+        "api/signals.py",
+        "frontend/src/pages/WeakSignals.tsx"
+      ],
+      "regression_tests": [
+        "test_v062_signals.py",
+        "test_v063_evidence_versions.py"
+      ],
+      "evidence": [
+        "evidence/signals-repair-4.log"
+      ],
+      "migration_impact": "默认禁用机会生成；历史事实引用需要当前正文匹配证据",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-09",
+      "severity": "P2",
+      "original_problem": "前端筛选与服务端分页口径不一致",
+      "reproduction_steps": "API全量132条未分类，前1000条0；浏览器显示未分类132菜单却0结果。AI领域API total921第一页200条，仅111条主域匹配。列表缺角色字段，索引过滤不能得到可靠输入。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/ui-api-audit.json",
+      "root_cause": "客户端扫描1000条并二次过滤，total失真",
+      "fix_files": [
+        "api/articles.py",
+        "api/common.py",
+        "frontend/src/pages/Latest.tsx"
+      ],
+      "regression_tests": [
+        "test_v063_article_contract.py"
+      ],
+      "evidence": [
+        "evidence/pagination-contract.log"
+      ],
+      "migration_impact": "无数据迁移；全部筛选先于分页",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-10",
+      "severity": "P2",
+      "original_problem": "正文标签仍以长度冒充全文质量",
+      "reproduction_steps": "arXiv摘要被详情标完整原文；content_grade未接入卡片/详情契约，>=600且非failed即FULL。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/task1-saved.txt",
+      "root_cause": "用长度代替实际正文分级",
+      "fix_files": [
+        "api/common.py",
+        "frontend/src/lib/materialView.ts",
+        "frontend/src/components/ArticleDetail.tsx"
+      ],
+      "regression_tests": [
+        "test_v063_article_contract.py"
+      ],
+      "evidence": [
+        "evidence/pagination-contract.log"
+      ],
+      "migration_impact": "透传真实grade/source；未知不推断全文",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    },
+    {
+      "id": "RA-11",
+      "severity": "P2",
+      "original_problem": "HTML回退测试仍假定readability未安装",
+      "reproduction_steps": "实际安装readability后回退在readability成功，测试硬要求继续bs4而失败；这不是线上提取失败证据。",
+      "baseline_result": "复审失败反例存在；原始证据见 docs/audit/v0.6.2/evidence/backend-tests.log",
+      "root_cause": "回退测试依赖可选库未安装假设",
+      "fix_files": [
+        "backend/tests/test_v06_probe_health.py",
+        "backend/tests/test_v063_deployment_inputs.py"
+      ],
+      "regression_tests": [
+        "test_v063_deployment_inputs.py",
+        "test_v06_probe_health.py"
+      ],
+      "evidence": [
+        "evidence/deployment-input-tests.log"
+      ],
+      "migration_impact": "无数据迁移",
+      "status": "IMPLEMENTED_PENDING_FINAL_VERIFICATION",
+      "result": "所列专项已有运行记录；最终固定提交全量、原始脚本和浏览器验收尚待汇总。",
+      "residual_risk": "不替代独立复审；真实模型、JS启用及长期容量未验证。"
+    }
+  ],
+  "original_22_retest": [
+    {
+      "id": "CLAIM-01",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "R2-01",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "R2-02",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-COL-01",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-COL-02",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-COL-03",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "DEP-01",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "DEP-02",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "ID-01",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "ID-02",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "ID-03",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "SIG-01",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "SIG-02",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "SIG-03",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "SIG-04",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-SEC-01",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-SEC-02",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-SEC-03",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-ADM-01",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-SCH-01",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "AUD-SCH-02",
+      "previous_status": "PARTIAL",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    },
+    {
+      "id": "UI-01",
+      "previous_status": "VERIFIED",
+      "current_status": "PENDING_FINAL_RETEST",
+      "note": "不直接继承上一轮VERIFIED；最终固定提交重新执行后更新。"
+    }
+  ]
+}

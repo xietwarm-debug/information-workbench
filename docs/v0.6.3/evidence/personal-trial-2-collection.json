@@ -1,0 +1,1118 @@
+{
+  "database": "isolated consistent backup",
+  "sources": [
+    {
+      "source_id": "src_4rwpphaokciwriid",
+      "probe": {
+        "probe_run_id": 392,
+        "cached": false,
+        "result": {
+          "schema": "se_v06.probe/1",
+          "probe_id": "prb_ajjp6upwmzqqf5lk",
+          "source_id": "src_4rwpphaokciwriid",
+          "display_name": "Microsoft Research Blog",
+          "endpoint": "https://www.microsoft.com/en-us/research/feed/",
+          "endpoint_kind": "rss",
+          "tested_at": "2026-12-01T03:24:42.922335Z",
+          "levels": {
+            "official_entry_reachable": true,
+            "endpoint_reachable": true,
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "lts_stable": null
+          },
+          "issues": [],
+          "configuration_fingerprint": "53511b91a3b36a39b44e8c17d3f925fc6b4752ce148860f09d0fe5f77478ce45",
+          "request_stats": {
+            "requests": 2,
+            "bytes": 402463,
+            "errors": 0,
+            "retries": 0,
+            "blocked": 0,
+            "attempts": 2,
+            "budget_denied": 0
+          },
+          "dns": {
+            "host": "www.microsoft.com",
+            "ok": true,
+            "addresses": [
+              "28.0.0.4"
+            ],
+            "error": null,
+            "elapsed_ms": 0,
+            "registrable_domain": "microsoft.com"
+          },
+          "robots": {
+            "url": "https://www.microsoft.com/en-us/research/feed/",
+            "robots_url": "https://www.microsoft.com/robots.txt",
+            "status": "allowed",
+            "robots_status_code": 200,
+            "crawl_delay": null,
+            "note": null,
+            "sitemaps": [
+              "https://www.microsoft.com/store/sitemap-index.xml",
+              "https://www.microsoft.com/en-us/surface/surface.index.xml",
+              "https://www.microsoft.com/en-us/windows/windows-index.xml",
+              "https://www.microsoft.com/sitemaps/ai/sitemapindex.xml",
+              "https://www.microsoft.com/sitemaps/dynamics-365/sitemapindex.xml",
+              "https://www.microsoft.com/sitemaps/isv/sitemapindex.xml",
+              "https://www.microsoft.com/sitemaps/microsoft-365/sitemapindex.xml",
+              "https://www.microsoft.com/sitemaps/microsoft-copilot/sitemapindex.xml",
+              "https://www.microsoft.com/sitemaps/microsoft-fabric/sitemapindex.xml",
+              "https://www.microsoft.com/sitemaps/microsoft-teams/sitemapindex.xml"
+            ]
+          },
+          "robots_status": "allowed",
+          "adapter": "feed_default",
+          "adapter_kind": "feed",
+          "degradation_path": "feed_to_html_list",
+          "http_status": 200,
+          "final_url": "https://www.microsoft.com/en-us/research/feed/",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "observed_format": "rss",
+          "encoding": "utf-8",
+          "truncated": false,
+          "sample_count": 10,
+          "text_chars": 54358,
+          "date_available": true,
+          "date_source": "feed_published",
+          "detect": {
+            "format": "rss",
+            "mime": "application/rss+xml",
+            "encoding": "utf-8",
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/20000",
+              "xml_root=rss/rdf"
+            ],
+            "warning": null
+          },
+          "requests_used": 2,
+          "bytes_received": 393337,
+          "elapsed_ms": 1015,
+          "etag": "\"6dbbea23a7c83e811aed454662cd25ed\"",
+          "last_modified": "Tue, 01 Dec 2026 00:03:18 GMT",
+          "parse": {
+            "detect": {
+              "format": "rss",
+              "mime": "application/rss+xml",
+              "encoding": "utf-8",
+              "evidence": [
+                "charset_from_header=utf-8",
+                "decoded_with_header_charset",
+                "cjk_chars=0/20000",
+                "xml_root=rss/rdf"
+              ],
+              "warning": null
+            },
+            "feed": {
+              "version": "rss20",
+              "feed_title": "Microsoft Research",
+              "entry_count": 10,
+              "date_field_coverage": {
+                "with_published": 1.0,
+                "with_any_date": 1.0,
+                "with_updated": 1.0
+              },
+              "content_field_coverage": {
+                "with_summary": 1.0,
+                "with_content": 1.0,
+                "with_body_text": 1.0,
+                "with_fulltext_gt_200": 1.0,
+                "with_link": 1.0,
+                "with_guid": 1.0,
+                "with_author": 1.0
+              },
+              "bozo": false,
+              "bozo_exception": null
+            },
+            "item_quality": {
+              "with_link": 10,
+              "with_date": 10,
+              "with_content_gt_300": 10,
+              "with_body_text": 10,
+              "forwarded_summary": 10,
+              "forwarded_content_html": 10,
+              "total_sampled": 10
+            }
+          },
+          "mime": {
+            "declared": "application/rss+xml",
+            "family": "xml",
+            "allowed": true,
+            "magic_ok": null,
+            "sniffed_format": "rss",
+            "issue": null,
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/20000",
+              "xml_root=rss/rdf"
+            ]
+          },
+          "mime_mismatch": false,
+          "recommended_strategy": "直接使用 feed 轮询；保留 ETag/Last-Modified 做增量",
+          "attempts": 2,
+          "capability_score": 100,
+          "capability_class": "direct",
+          "kind_format_mismatch": false,
+          "reproducible": "POST /api/v1/registry/sources/src_4rwpphaokciwriid/probe",
+          "status_after": "verified"
+        }
+      },
+      "admission": {
+        "source_id": "src_4rwpphaokciwriid",
+        "ok": true,
+        "code": "ADMITTED",
+        "decision_code": "ADMITTED",
+        "actor": "v063-trial",
+        "reason": "bounded personal trial",
+        "at": "2026-12-01T03:24:44.228343Z",
+        "probe_id": "prb_ajjp6upwmzqqf5lk",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": true,
+            "code": "OK",
+            "message": "存在 probe 记录",
+            "detail": {
+              "probe_id": "prb_ajjp6upwmzqqf5lk"
+            }
+          },
+          {
+            "name": "probe_configuration",
+            "ok": true,
+            "code": "OK",
+            "message": "探测必须绑定当前来源配置",
+            "detail": {}
+          },
+          {
+            "name": "probe_fresh",
+            "ok": true,
+            "code": "OK",
+            "message": "probe 0.0 小时前（≤168h）",
+            "detail": {
+              "age_hours": 0.0,
+              "max_age_hours": 168.0,
+              "tested_at": "2026-12-01T03:24:42.922335Z"
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": true,
+            "code": "OK",
+            "message": "样本可取回且可解析",
+            "detail": {
+              "sample_obtained": true,
+              "sample_parsed": true,
+              "observed_format": "rss",
+              "failure_reason": null
+            }
+          },
+          {
+            "name": "quality",
+            "ok": true,
+            "code": "OK",
+            "message": "质量 88.5/A 达标",
+            "detail": {
+              "score": 88.5,
+              "tier": "A",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://www.microsoft.com/en-us/research/feed/"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_equz6omrlmp2k3v2"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=allowed",
+            "detail": {
+              "robots_status": "allowed"
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ],
+        "failed_codes": [],
+        "applied": {
+          "enabled": true,
+          "status": {
+            "from": "verified",
+            "to": "active",
+            "changed": true
+          },
+          "next_run_at": "2026-12-01T03:24:44.228343Z"
+        }
+      },
+      "elapsed_seconds": 1.296999999999798
+    },
+    {
+      "source_id": "src_bz6jjorth5qgnumq",
+      "probe": {
+        "probe_run_id": 393,
+        "cached": false,
+        "result": {
+          "schema": "se_v06.probe/1",
+          "probe_id": "prb_xrosctpmlp622lll",
+          "source_id": "src_bz6jjorth5qgnumq",
+          "display_name": "美联储全部新闻稿",
+          "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml",
+          "endpoint_kind": "rss",
+          "tested_at": "2026-12-01T03:24:44.230342Z",
+          "levels": {
+            "official_entry_reachable": true,
+            "endpoint_reachable": true,
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "lts_stable": null
+          },
+          "issues": [],
+          "configuration_fingerprint": "28bb0b7a5569ae978be2bc5250693c7665abc35f9c0eceaaac2142ec7dfa92b4",
+          "request_stats": {
+            "requests": 2,
+            "bytes": 14567,
+            "errors": 1,
+            "retries": 0,
+            "blocked": 0,
+            "attempts": 2,
+            "budget_denied": 0
+          },
+          "dns": {
+            "host": "www.federalreserve.gov",
+            "ok": true,
+            "addresses": [
+              "28.0.0.29"
+            ],
+            "error": null,
+            "elapsed_ms": 16,
+            "registrable_domain": "federalreserve.gov"
+          },
+          "robots": {
+            "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+            "robots_url": "https://www.federalreserve.gov/robots.txt",
+            "status": "allowed",
+            "robots_status_code": 404,
+            "crawl_delay": null,
+            "note": null,
+            "sitemaps": []
+          },
+          "robots_status": "allowed",
+          "adapter": "feed_default",
+          "adapter_kind": "feed",
+          "degradation_path": "feed_to_html_list",
+          "http_status": 200,
+          "final_url": "https://www.federalreserve.gov/feeds/press_all.xml",
+          "content_type": "text/xml",
+          "observed_format": "rss",
+          "encoding": "utf-8-sig",
+          "truncated": false,
+          "sample_count": 20,
+          "text_chars": 208,
+          "date_available": true,
+          "date_source": "feed_published",
+          "detect": {
+            "format": "rss",
+            "mime": "text/xml",
+            "encoding": "utf-8-sig",
+            "evidence": [
+              "bom=utf-8-sig",
+              "decoded_with_header_charset",
+              "cjk_chars=0/14560",
+              "xml_root=rss/rdf"
+            ],
+            "warning": null
+          },
+          "requests_used": 2,
+          "bytes_received": 14567,
+          "elapsed_ms": 375,
+          "etag": "W/\"b960da96177ddd1:0\"",
+          "last_modified": "Wed, 25 Nov 2026 20:00:15 GMT",
+          "parse": {
+            "detect": {
+              "format": "rss",
+              "mime": "text/xml",
+              "encoding": "utf-8-sig",
+              "evidence": [
+                "bom=utf-8-sig",
+                "decoded_with_header_charset",
+                "cjk_chars=0/14560",
+                "xml_root=rss/rdf"
+              ],
+              "warning": null
+            },
+            "feed": {
+              "version": "rss20",
+              "feed_title": "FRB: Press Release - All Releases",
+              "entry_count": 20,
+              "date_field_coverage": {
+                "with_published": 1.0,
+                "with_any_date": 1.0,
+                "with_updated": 1.0
+              },
+              "content_field_coverage": {
+                "with_summary": 1.0,
+                "with_content": 0.0,
+                "with_body_text": 1.0,
+                "with_fulltext_gt_200": 0.1,
+                "with_link": 1.0,
+                "with_guid": 1.0,
+                "with_author": 0.0
+              },
+              "bozo": false,
+              "bozo_exception": null
+            },
+            "item_quality": {
+              "with_link": 10,
+              "with_date": 10,
+              "with_content_gt_300": 1,
+              "with_body_text": 10,
+              "forwarded_summary": 10,
+              "forwarded_content_html": 1,
+              "total_sampled": 10
+            }
+          },
+          "mime": {
+            "declared": "text/xml",
+            "family": "xml",
+            "allowed": true,
+            "magic_ok": null,
+            "sniffed_format": "rss",
+            "issue": null,
+            "evidence": [
+              "bom=utf-8-sig",
+              "decoded_with_header_charset",
+              "cjk_chars=0/14560",
+              "xml_root=rss/rdf"
+            ]
+          },
+          "mime_mismatch": false,
+          "recommended_strategy": "直接使用 feed 轮询；保留 ETag/Last-Modified 做增量",
+          "attempts": 2,
+          "capability_score": 100,
+          "capability_class": "direct",
+          "kind_format_mismatch": false,
+          "reproducible": "POST /api/v1/registry/sources/src_bz6jjorth5qgnumq/probe",
+          "status_after": "verified"
+        }
+      },
+      "admission": {
+        "source_id": "src_bz6jjorth5qgnumq",
+        "ok": true,
+        "code": "ADMITTED",
+        "decision_code": "ADMITTED",
+        "actor": "v063-trial",
+        "reason": "bounded personal trial",
+        "at": "2026-12-01T03:24:44.978478Z",
+        "probe_id": "prb_xrosctpmlp622lll",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": true,
+            "code": "OK",
+            "message": "存在 probe 记录",
+            "detail": {
+              "probe_id": "prb_xrosctpmlp622lll"
+            }
+          },
+          {
+            "name": "probe_configuration",
+            "ok": true,
+            "code": "OK",
+            "message": "探测必须绑定当前来源配置",
+            "detail": {}
+          },
+          {
+            "name": "probe_fresh",
+            "ok": true,
+            "code": "OK",
+            "message": "probe 0.0 小时前（≤168h）",
+            "detail": {
+              "age_hours": 0.0,
+              "max_age_hours": 168.0,
+              "tested_at": "2026-12-01T03:24:44.230342Z"
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": true,
+            "code": "OK",
+            "message": "样本可取回且可解析",
+            "detail": {
+              "sample_obtained": true,
+              "sample_parsed": true,
+              "observed_format": "rss",
+              "failure_reason": null
+            }
+          },
+          {
+            "name": "quality",
+            "ok": true,
+            "code": "OK",
+            "message": "质量 88.5/A 达标",
+            "detail": {
+              "score": 88.5,
+              "tier": "A",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://www.federalreserve.gov/feeds/press_all.xml"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_gp56ty6e76pw2wad"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=allowed",
+            "detail": {
+              "robots_status": "allowed"
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ],
+        "failed_codes": [],
+        "applied": {
+          "enabled": true,
+          "status": {
+            "from": "verified",
+            "to": "active",
+            "changed": true
+          },
+          "next_run_at": "2026-12-01T03:24:44.978478Z"
+        }
+      },
+      "elapsed_seconds": 0.75
+    },
+    {
+      "source_id": "src_frwy2iqspql6gaow",
+      "probe": {
+        "probe_run_id": 394,
+        "cached": false,
+        "result": {
+          "schema": "se_v06.probe/1",
+          "probe_id": "prb_nmpkcmxsk2huuxef",
+          "source_id": "src_frwy2iqspql6gaow",
+          "display_name": "PostgreSQL 官方发布与 RSS",
+          "endpoint": "https://www.postgresql.org/versions.rss",
+          "endpoint_kind": "rss",
+          "tested_at": "2026-12-01T03:24:44.979537Z",
+          "levels": {
+            "official_entry_reachable": true,
+            "endpoint_reachable": true,
+            "sample_obtained": true,
+            "sample_parsed": true,
+            "lts_stable": null
+          },
+          "issues": [],
+          "configuration_fingerprint": "9db237213bc52d0584ef3435b12ff19ac84ae9a0d5876cb7e248ce00907d8868",
+          "request_stats": {
+            "requests": 2,
+            "bytes": 10053,
+            "errors": 0,
+            "retries": 0,
+            "blocked": 0,
+            "attempts": 2,
+            "budget_denied": 0
+          },
+          "dns": {
+            "host": "www.postgresql.org",
+            "ok": true,
+            "addresses": [
+              "28.0.0.30"
+            ],
+            "error": null,
+            "elapsed_ms": 0,
+            "registrable_domain": "postgresql.org"
+          },
+          "robots": {
+            "url": "https://www.postgresql.org/versions.rss",
+            "robots_url": "https://www.postgresql.org/robots.txt",
+            "status": "allowed",
+            "robots_status_code": 200,
+            "crawl_delay": null,
+            "note": null,
+            "sitemaps": [
+              "https://www.postgresql.org/sitemap.xml"
+            ]
+          },
+          "robots_status": "allowed",
+          "adapter": "feed_default",
+          "adapter_kind": "feed",
+          "degradation_path": "feed_to_html_list",
+          "http_status": 200,
+          "final_url": "https://www.postgresql.org/versions.rss",
+          "content_type": "application/rss+xml; charset=utf-8",
+          "observed_format": "rss",
+          "encoding": "utf-8",
+          "truncated": false,
+          "sample_count": 30,
+          "text_chars": 74,
+          "date_available": true,
+          "date_source": "feed_published",
+          "detect": {
+            "format": "rss",
+            "mime": "application/rss+xml",
+            "encoding": "utf-8",
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/9780",
+              "xml_root=rss/rdf"
+            ],
+            "warning": null
+          },
+          "requests_used": 2,
+          "bytes_received": 9780,
+          "elapsed_ms": 687,
+          "etag": null,
+          "last_modified": "Thu, 19 Nov 2026 00:00:00 GMT",
+          "parse": {
+            "detect": {
+              "format": "rss",
+              "mime": "application/rss+xml",
+              "encoding": "utf-8",
+              "evidence": [
+                "charset_from_header=utf-8",
+                "decoded_with_header_charset",
+                "cjk_chars=0/9780",
+                "xml_root=rss/rdf"
+              ],
+              "warning": null
+            },
+            "feed": {
+              "version": "rss20",
+              "feed_title": "PostgreSQL latest versions",
+              "entry_count": 30,
+              "date_field_coverage": {
+                "with_published": 1.0,
+                "with_any_date": 1.0,
+                "with_updated": 1.0
+              },
+              "content_field_coverage": {
+                "with_summary": 1.0,
+                "with_content": 0.0,
+                "with_body_text": 1.0,
+                "with_fulltext_gt_200": 0.0,
+                "with_link": 1.0,
+                "with_guid": 1.0,
+                "with_author": 0.0
+              },
+              "bozo": false,
+              "bozo_exception": null
+            },
+            "item_quality": {
+              "with_link": 10,
+              "with_date": 10,
+              "with_content_gt_300": 0,
+              "with_body_text": 10,
+              "forwarded_summary": 10,
+              "forwarded_content_html": 0,
+              "total_sampled": 10
+            }
+          },
+          "mime": {
+            "declared": "application/rss+xml",
+            "family": "xml",
+            "allowed": true,
+            "magic_ok": null,
+            "sniffed_format": "rss",
+            "issue": null,
+            "evidence": [
+              "charset_from_header=utf-8",
+              "decoded_with_header_charset",
+              "cjk_chars=0/9780",
+              "xml_root=rss/rdf"
+            ]
+          },
+          "mime_mismatch": false,
+          "recommended_strategy": "直接使用 feed 轮询；保留 ETag/Last-Modified 做增量",
+          "attempts": 2,
+          "capability_score": 100,
+          "capability_class": "direct",
+          "kind_format_mismatch": false,
+          "reproducible": "POST /api/v1/registry/sources/src_frwy2iqspql6gaow/probe",
+          "status_after": "verified"
+        }
+      },
+      "admission": {
+        "source_id": "src_frwy2iqspql6gaow",
+        "ok": true,
+        "code": "ADMITTED",
+        "decision_code": "ADMITTED",
+        "actor": "v063-trial",
+        "reason": "bounded personal trial",
+        "at": "2026-12-01T03:24:46.458584Z",
+        "probe_id": "prb_nmpkcmxsk2huuxef",
+        "checks": [
+          {
+            "name": "source_exists",
+            "ok": true,
+            "code": "OK",
+            "message": "来源存在于注册表",
+            "detail": {}
+          },
+          {
+            "name": "not_deleted",
+            "ok": true,
+            "code": "OK",
+            "message": "未软删除",
+            "detail": {}
+          },
+          {
+            "name": "status_admittable",
+            "ok": true,
+            "code": "OK",
+            "message": "status=verified 可启用",
+            "detail": {
+              "status": "verified",
+              "allowed": [
+                "verified",
+                "active",
+                "degraded"
+              ]
+            }
+          },
+          {
+            "name": "probe_present",
+            "ok": true,
+            "code": "OK",
+            "message": "存在 probe 记录",
+            "detail": {
+              "probe_id": "prb_nmpkcmxsk2huuxef"
+            }
+          },
+          {
+            "name": "probe_configuration",
+            "ok": true,
+            "code": "OK",
+            "message": "探测必须绑定当前来源配置",
+            "detail": {}
+          },
+          {
+            "name": "probe_fresh",
+            "ok": true,
+            "code": "OK",
+            "message": "probe 0.0 小时前（≤168h）",
+            "detail": {
+              "age_hours": 0.0,
+              "max_age_hours": 168.0,
+              "tested_at": "2026-12-01T03:24:44.979537Z"
+            }
+          },
+          {
+            "name": "sample_parsed",
+            "ok": true,
+            "code": "OK",
+            "message": "样本可取回且可解析",
+            "detail": {
+              "sample_obtained": true,
+              "sample_parsed": true,
+              "observed_format": "rss",
+              "failure_reason": null
+            }
+          },
+          {
+            "name": "quality",
+            "ok": true,
+            "code": "OK",
+            "message": "质量 58.0/C 达标",
+            "detail": {
+              "score": 58.0,
+              "tier": "C",
+              "min_score": 50.0
+            }
+          },
+          {
+            "name": "role_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "publisher_role=primary",
+            "detail": {
+              "publisher_role": "primary"
+            }
+          },
+          {
+            "name": "not_index_pseudo_primary",
+            "ok": true,
+            "code": "OK",
+            "message": "入口不是已知索引库",
+            "detail": {
+              "matched_index_domain": null,
+              "endpoint": "https://www.postgresql.org/versions.rss"
+            }
+          },
+          {
+            "name": "organization",
+            "ok": true,
+            "code": "OK",
+            "message": "已归属机构",
+            "detail": {
+              "organization_id": "org_3jip2q3xg4obz4vp"
+            }
+          },
+          {
+            "name": "robots_allowed",
+            "ok": true,
+            "code": "OK",
+            "message": "robots=allowed",
+            "detail": {
+              "robots_status": "allowed"
+            }
+          },
+          {
+            "name": "access_mode",
+            "ok": true,
+            "code": "OK",
+            "message": "access_mode=open 可自动采集",
+            "detail": {
+              "access_mode": "open",
+              "allowed": [
+                "open",
+                "free_key",
+                "public",
+                "rss",
+                "api_public"
+              ],
+              "auth_ref": false
+            }
+          },
+          {
+            "name": "signal_safety",
+            "ok": true,
+            "code": "OK",
+            "message": "弱信号独立性风险=low",
+            "detail": {
+              "risk_level": "low",
+              "blocking": false,
+              "projected_independent_gain": 1,
+              "index_as_publisher": [],
+              "reasons": []
+            }
+          }
+        ],
+        "failed_codes": [],
+        "applied": {
+          "enabled": true,
+          "status": {
+            "from": "verified",
+            "to": "active",
+            "changed": true
+          },
+          "next_run_at": "2026-12-01T03:24:46.458584Z"
+        }
+      },
+      "elapsed_seconds": 1.484000000000151
+    }
+  ],
+  "budget_limit": 24,
+  "before_count": 2758,
+  "tick": {
+    "tick_at": "2026-12-01T03:24:46.460128Z",
+    "claimed": 3,
+    "ran": 3,
+    "ok": 3,
+    "failed": 0,
+    "skipped_deadline": 0,
+    "deadline_hit": false,
+    "budget_limited": false,
+    "reclaimed_stale": 0,
+    "cancelled": 0,
+    "released": 0,
+    "worker": "reg-28304-a0623d",
+    "results": [
+      {
+        "source_id": "src_4rwpphaokciwriid",
+        "ok": true,
+        "items": 10,
+        "error_type": null,
+        "http_status": 200,
+        "reason_code": null,
+        "budget_used": 2,
+        "budget_left": 2,
+        "budget_denied": 0,
+        "http_attempts": 2,
+        "cancelled": false
+      },
+      {
+        "source_id": "src_bz6jjorth5qgnumq",
+        "ok": true,
+        "items": 0,
+        "error_type": null,
+        "http_status": 304,
+        "reason_code": null,
+        "budget_used": 1,
+        "budget_left": 3,
+        "budget_denied": 0,
+        "http_attempts": 1,
+        "cancelled": false
+      },
+      {
+        "source_id": "src_frwy2iqspql6gaow",
+        "ok": true,
+        "items": 0,
+        "error_type": null,
+        "http_status": 304,
+        "reason_code": null,
+        "budget_used": 1,
+        "budget_left": 3,
+        "budget_denied": 0,
+        "http_attempts": 1,
+        "cancelled": false
+      }
+    ],
+    "claimed_ids": [
+      "src_4rwpphaokciwriid",
+      "src_bz6jjorth5qgnumq",
+      "src_frwy2iqspql6gaow"
+    ],
+    "elapsed_ms": 4797
+  },
+  "new_articles": [
+    {
+      "article_id": 2759,
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+      "published_at": "2026-11-30 17:00:54",
+      "collected_at": "2026-12-01 03:24:48.035535",
+      "content_grade": "FULLTEXT",
+      "content_chars": 10248,
+      "source_metadata": {
+        "feed_title": "Microsoft Research",
+        "entry_id": "https://www.microsoft.com/en-us/research/?p=1195778",
+        "link": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+        "summary_chars": 494,
+        "content_chars": 10248,
+        "body_chars": 10317,
+        "has_fulltext": true,
+        "content_grade_hint": "FULLTEXT",
+        "summary_len": 494,
+        "content_len": 10317,
+        "registry_source_id": "src_4rwpphaokciwriid",
+        "provider": null,
+        "provider_record_id": null,
+        "adapter": "feed_default",
+        "observed_format": "rss",
+        "endpoint_kind": "rss",
+        "access_mode": "open",
+        "ingest_bridge": "v0.6.1/ingest_bridge",
+        "run_id": "regrun-93114d6494",
+        "material_key": "REPRINT:8bc1bae76f3d1591316c3b38",
+        "material_kind": "REPRINT",
+        "extract_note": "来自 feed 全文",
+        "extract_method": "feed_fulltext",
+        "content_grade": "FULLTEXT",
+        "content_source": "feed_fulltext",
+        "detail_fetched": false,
+        "thin_content": false,
+        "source_host": "microsoft.com",
+        "domain_category": "ai_compute",
+        "value_detail": {
+          "content_kind": "OTHER",
+          "value_tier": "C",
+          "impact_scope": 36.0,
+          "novelty": 40.0,
+          "evidence_value": 55.0,
+          "long_term_impact": 30.0,
+          "uniqueness": 70.0,
+          "completeness": 92.0,
+          "global_importance": 42.1,
+          "domain_importance": 55.5,
+          "confidence": 0.85,
+          "reasons": [
+            "未命中足够强的类型信号",
+            "影响范围为全局性表述",
+            "含 38 处可核数字",
+            "全球重要性 42 / 专业重要性 56 / 置信度 0.85"
+          ],
+          "method": "rule",
+          "content_domain": "信息技术与人工智能",
+          "content_domains": [],
+          "domain_method": "content",
+          "domain_confidence": 0.77,
+          "topic_tags": [
+            "llm",
+            "algorithm",
+            "regulator",
+            "security",
+            "material",
+            "standard"
+          ]
+        },
+        "domain_method": "registry_category",
+        "domain_source": "registry_sources.domain_category"
+      }
+    }
+  ],
+  "budget": {
+    "date": "2026-12-01",
+    "limit": 24,
+    "used": 10,
+    "remaining": 14,
+    "exhausted": false
+  }
+}

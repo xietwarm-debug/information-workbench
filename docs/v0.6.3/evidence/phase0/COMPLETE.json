@@ -1,0 +1,100 @@
+{
+  "python": "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+  "results": [
+    {
+      "name": "pip-freeze",
+      "command": [
+        "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063",
+      "exit": 0,
+      "seconds": 0.391
+    },
+    {
+      "name": "security_retest",
+      "command": [
+        "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+        "E:\\Work\\Knowledge-OS\\information-workbench-v063\\docs\\audit\\v0.6.2\\scripts\\security_retest.py"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063",
+      "exit": 0,
+      "seconds": 3.734
+    },
+    {
+      "name": "original_identity_retest",
+      "command": [
+        "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+        "E:\\Work\\Knowledge-OS\\information-workbench-v063\\docs\\audit\\v0.6.2\\scripts\\original_identity_retest.py"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063",
+      "exit": 0,
+      "seconds": 0.735
+    },
+    {
+      "name": "identity_collection_advanced",
+      "command": [
+        "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+        "E:\\Work\\Knowledge-OS\\information-workbench-v063\\docs\\audit\\v0.6.2\\scripts\\identity_collection_advanced.py"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063",
+      "exit": 0,
+      "seconds": 1.047
+    },
+    {
+      "name": "backend-tests",
+      "command": [
+        "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "backend/tests",
+        "-q"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063",
+      "exit": 1,
+      "seconds": 139.515
+    },
+    {
+      "name": "research-tests",
+      "command": [
+        "E:\\Work\\Knowledge-OS\\information-workbench-audit\\.audit-venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests",
+        "-q"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\research\\v0.6\\source_engineering",
+      "exit": 0,
+      "seconds": 5.235
+    },
+    {
+      "name": "frontend-install",
+      "command": [
+        "cmd",
+        "/c",
+        "npm",
+        "ci",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\frontend",
+      "exit": 0,
+      "seconds": 2.171
+    },
+    {
+      "name": "frontend-build",
+      "command": [
+        "cmd",
+        "/c",
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "E:\\Work\\Knowledge-OS\\information-workbench-v063\\frontend",
+      "exit": 0,
+      "seconds": 4.204
+    }
+  ]
+}

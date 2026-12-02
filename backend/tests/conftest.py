@@ -33,3 +33,17 @@ def client(db):
     from app.main import app
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture
+def approve_material(monkeypatch):
+    import hashlib
+    from app.material_evidence import APPROVED_REVIEWS
+
+    def approve(article, basis, **details):
+        key = str(article.article_id)
+        entry = dict(url=article.original_url, reviewer="test reviewer", basis=basis,
+                     body_sha256=hashlib.sha256((article.clean_content or "").encode("utf-8")).hexdigest(),
+                     **details)
+        monkeypatch.setitem(APPROVED_REVIEWS, key, [*APPROVED_REVIEWS.get(key, []), entry])
+    return approve

@@ -16,7 +16,7 @@ LEGACY = dict(taxonomy_version="pre-v0.6.4", review_status="NEEDS_REVIEW",
 TABLES = {"articles", "events", "weak_signals", "event_articles", "event_claims",
           "signal_counter_evidence", "signal_snapshots", "search_tasks", "search_results",
           "research_gaps", "evidence_discoveries", "daily_briefs", "research_reports",
-          "opportunity_hypotheses"}
+          "opportunity_hypotheses", "event_updates"}
 EVENT_FIELDS = ("article_count", "deduped_material_count", "independent_source_count",
                 "independent_organization_count", "primary_material_count", "analysis_material_count",
                 "unknown_role_material_count", "verified_evidence_count", "derived_taxonomy_version")
@@ -26,12 +26,21 @@ def encode(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def journal(con, phase, table, key, before, after):
+def _phase(version, phase):
+    # An older 0018 checkout queries by phase without filtering the migration ID.
+    return phase if version == VERSION else "correction_" + phase
+
+
+def _marker(version):
+    return "migration" if version == VERSION else "correction_migration"
+
+
+def journal(con, phase, table, key, before, after, version=VERSION):
     encoded = encode(after)
     con.exec_driver_sql(
         "INSERT INTO v064_migration_audit(run_id,phase,entity_type,entity_id,before_json,after_json,"
         "after_sha256,applied_at) VALUES(?,?,?,?,?,?,?,?)",
-        (VERSION, phase, table, str(key), encode(before), encoded,
+        (version, _phase(version, phase), _marker(version) if table == "migration" else table, str(key), encode(before), encoded,
          hashlib.sha256(encoded.encode()).hexdigest(), datetime.now(timezone.utc).isoformat()))
 
 
@@ -43,21 +52,21 @@ def archive_document(session, row):
     journal(con, "archive", table, row.id, dict(data), {})
 
 
-def change(con, table, key, fields):
+def change(con, table, key, fields, version=VERSION):
     assert table in TABLES
     pk = "article_id" if table == "articles" else "id"
     columns = ",".join(fields)
     old = dict(con.exec_driver_sql(f"SELECT {columns} FROM {table} WHERE {pk}=?", (key,)).mappings().one())
     if old == fields:
         return
-    journal(con, "apply", table, key, old, fields)
+    journal(con, "apply", table, key, old, fields, version)
     setters = ",".join(k+"=?" for k in fields)
     con.exec_driver_sql(f"UPDATE {table} SET {setters} WHERE {pk}=?", (*fields.values(), key))
 
 
-def active(con):
-    return con.exec_driver_sql("SELECT phase FROM v064_migration_audit WHERE entity_type='migration' "
-                               "ORDER BY id DESC LIMIT 1").scalar() == "complete"
+def active(con, version=VERSION):
+    return con.exec_driver_sql("SELECT phase FROM v064_migration_audit WHERE entity_type=? AND run_id=? "
+                               "ORDER BY id DESC LIMIT 1",(_marker(version), version)).scalar() == _phase(version, "complete")
 
 
 def apply(con):
@@ -135,12 +144,13 @@ def apply(con):
     journal(con, "complete", "migration", VERSION, {}, {})
 
 
-def rollback(con):
-    if not active(con):
+def rollback(con, version=VERSION):
+    con.exec_driver_sql("UPDATE v064_migration_audit SET phase=phase WHERE 0")
+    if not active(con, version):
         return
-    since = con.exec_driver_sql("SELECT COALESCE(MAX(id),0) FROM v064_migration_audit WHERE phase='rolled_back'").scalar()
-    records = con.exec_driver_sql("SELECT * FROM v064_migration_audit WHERE phase='apply' AND id>? "
-                                  "ORDER BY id DESC",(since,)).mappings().all()
+    since = con.exec_driver_sql("SELECT COALESCE(MAX(id),0) FROM v064_migration_audit WHERE phase=? AND run_id=?",(_phase(version, 'rolled_back'), version)).scalar()
+    records = con.exec_driver_sql("SELECT * FROM v064_migration_audit WHERE phase=? AND run_id=? AND id>? "
+                                  "ORDER BY id DESC",(_phase(version, "apply"), version, since)).mappings().all()
     for row in records:
         table, key = row["entity_type"], row["entity_id"]
         if table not in TABLES:
@@ -152,4 +162,4 @@ def rollback(con):
             raise ValueError(f"Rollback conflict at {table}/{key}; restore the backup or resolve intervening edits")
         setters = ",".join(k+"=?" for k in before)
         con.exec_driver_sql(f"UPDATE {table} SET {setters} WHERE {pk}=?", (*before.values(),key))
-    journal(con, "rolled_back", "migration", VERSION, {}, {})
+    journal(con, "rolled_back", "migration", version, {}, {}, version)

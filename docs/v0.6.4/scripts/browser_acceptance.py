@@ -59,7 +59,9 @@ def run(page, db, checks):
 
     cases = [(2762,"INDEPENDENT_ANALYSIS","analysis"), (2760,"INDEPENDENT_ANALYSIS","analysis"),
              (2759,"ORIGINAL_RESEARCH","original_research"), (1177,"PRIMARY_RECORD","readable"),
-             (2236,"PRIMARY_RECORD","readable"), (1295,"ORIGINAL_RESEARCH","original_research")]
+             (2236,"PRIMARY_RECORD","readable"), (1295,"ORIGINAL_RESEARCH","original_research"),
+             (134,"PRIMARY_RECORD","readable"), (136,"UNKNOWN","unknown"), (2543,"UNKNOWN","unknown"),
+             (425,"PRIMARY_STATEMENT","all"), (426,"PRIMARY_STATEMENT","all")]
     for aid, role, view in cases:
         title, url = db.execute("SELECT original_title,original_url FROM articles WHERE article_id=?", (aid,)).fetchone()
         # Search the full title. The list and detail must agree about the selected article.
@@ -69,16 +71,28 @@ def run(page, db, checks):
         items = api("articles?" + urlencode(query))["items"]
         assert any(a["article_id"] == aid and a["material_role"] == role for a in items), (aid, query)
         expect(page.get_by_test_id("material-visible-count")).not_to_have_text("0")
-        if role == "INDEPENDENT_ANALYSIS":
+        shell = aid in (425, 426)
+        if role in ("INDEPENDENT_ANALYSIS", "UNKNOWN") or shell:
             check_view("readable")
             excluded = api("articles?" + urlencode({**query,"material_view":"readable"}))
             assert aid not in [r["article_id"] for r in excluded["items"]]
             expect(page.get_by_test_id("material-visible-count")).to_have_text(str(excluded["total"]))
         visit("/article/" + str(aid))
-        label = {"ORIGINAL_RESEARCH":"原创研究","PRIMARY_RECORD":"原始记录","INDEPENDENT_ANALYSIS":"专业分析"}[role]
+        label = {"ORIGINAL_RESEARCH":"原创研究","PRIMARY_RECORD":"原始记录","INDEPENDENT_ANALYSIS":"专业分析",
+                 "PRIMARY_STATEMENT":"主体声明", "UNKNOWN":"角色待核验"}[role]
         expect(page.get_by_text(label, exact=True).first).to_be_visible()
         expect(page.get_by_role("link", name="原文 ↗", exact=True)).to_have_attribute("href", url)
-        checks.append({"article":aid, "material_role":role,"view":view,"link":url})
+        detail = api(f"articles/{aid}")
+        assert detail["material_role"] == role
+        if shell:
+            assert detail["content_grade"] == "METADATA"
+            assert not detail["clean_content"] and detail["content_len"] == 0
+            expect(page.get_by_text("完整原文", exact=True)).to_have_count(0)
+            expect(page.get_by_test_id("content-missing")).to_be_visible()
+            expect(page.get_by_test_id("content-body")).to_have_count(0)
+            page.screenshot(path=OUT / f"{aid}-detail.png")
+        checks.append({"article":aid, "material_role":role,"view":view,"link":url,
+                       "grade":detail["content_grade"], "excluded_from_readable":role in ("INDEPENDENT_ANALYSIS","UNKNOWN") or shell})
 
     visit("/article/2759")
     note = page.get_by_test_id("note-textarea")
@@ -115,9 +129,12 @@ def run(page, db, checks):
 
 
 def main():
+    global OUT
     p = argparse.ArgumentParser()
     p.add_argument("--snapshot", type=Path, required=True)
+    p.add_argument("--output-dir", type=Path, default=OUT)
     args = p.parse_args()
+    OUT = args.output_dir.resolve()
     OUT.mkdir(parents=True,exist_ok=True)
     checks = []
     with tempfile.TemporaryDirectory() as tmp:

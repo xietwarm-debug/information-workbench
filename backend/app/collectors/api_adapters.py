@@ -270,6 +270,8 @@ class ZenodoAdapter(BaseApiAdapter):
                       (m.get("keywords") or [])][:8],
                 content_type_hint="研究成果",
                 raw={"zenodo_id": h.get("id"), "doi": m.get("doi"),
+                     "zenodo_files": [f["key"] for f in h.get("files") or []
+                                      if isinstance(f, dict) and isinstance(f.get("key"), str)],
                      "resource_type": (m.get("resource_type") or {}).get("title")},
             ))
         total = int(hits.get("total") or 0)

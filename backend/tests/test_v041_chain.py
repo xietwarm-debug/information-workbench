@@ -125,11 +125,22 @@ def test_historical_downgrade_when_publish_time_unknown(cleanup):
     assert after == before, "历史材料不得新增当日时间线记录"
 
 
-def test_timeline_writes_with_real_signature(cleanup):
+def test_timeline_writes_with_real_signature(cleanup, approve_material):
     """时间线写入必须真的落库（复核发现的签名不符问题）"""
     eid, aid = _event_with_article(occurred_days_ago=2)
-    j = {"new_facts": [{"text": "欧盟委员会公布实施细则", "quote": "原文"}],
+    fact = {"text": "欧盟委员会公布实施细则", "quote": "委员会今天公布实施细则。"}
+    j = {"new_facts": [fact],
          "confidence": 0.8}
+    with session_scope() as s:
+        article = s.get(Article, aid)
+        article.clean_content = fact["quote"]
+        approve_material(article, "核对公告发布者", role="PRIMARY_STATEMENT")
+        article.source_metadata = {"reviewed_direct_claims": [dict(claim=fact["text"], quote=fact["quote"],
+                                   method="manual-review-v064", url=article.original_url, basis="untrusted")]}
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    assert not pipeline._write_timeline(eid, aid, j, now, "NEW_FACT_EVIDENCE")["written"]
+    with session_scope() as s:
+        approve_material(s.get(Article, aid), "公告确认发布行为", claim=fact["text"], quote=fact["quote"])
     tl = pipeline._write_timeline(eid, aid, j, datetime.now(timezone.utc).replace(tzinfo=None),
                                   "NEW_FACT_EVIDENCE")
     assert tl.get("written") is True, tl
@@ -142,10 +153,15 @@ def test_timeline_writes_with_real_signature(cleanup):
     assert row[1] == 1 and row[2] == 0 and row[3] == aid
 
 
-def test_updates_readable_via_api(client, cleanup):
+def test_updates_readable_via_api(client, cleanup, approve_material):
     """事件更新必须能通过 API 读出来（前端数据通路）"""
     eid, aid = _event_with_article(occurred_days_ago=2)
-    j = {"new_facts": [{"text": "API 可见性测试事实", "quote": "原文"}], "confidence": 0.7}
+    quote = "本次调查收到了二十份有效答卷。"
+    j = {"new_facts": [{"text": quote, "quote": quote}], "confidence": 0.7}
+    with session_scope() as s:
+        article = s.get(Article, aid)
+        article.clean_content = quote
+        approve_material(article, "调查原件确认有效答卷数", role="PRIMARY_RECORD", claim=quote, quote=quote)
     pipeline._write_timeline(eid, aid, j,
                              datetime.now(timezone.utc).replace(tzinfo=None),
                              "NEW_FACT_EVIDENCE")

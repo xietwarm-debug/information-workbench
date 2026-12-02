@@ -14,7 +14,10 @@ Hard rules:
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
@@ -45,6 +48,22 @@ ROLE_LABELS_ZH: dict[str, str] = {
     "REPRINT_OR_MIRROR": "转载或镜像",
     "UNKNOWN": "角色待核验",
 }
+
+
+# This ledger ships with the application. Collectors, models and API settings
+# cannot append to it. A local reviewer records approvals in a reviewed commit.
+APPROVED_REVIEWS = json.loads(Path(__file__).with_name("approved_material_reviews.json").read_text("utf-8"))
+
+
+def current_reviews(article):
+    records = APPROVED_REVIEWS.get(str(getattr(article, "article_id", None)), [])
+    if not records:
+        return []
+    url = getattr(article, "original_url", None)
+    body = getattr(article, "clean_content", None) or ""
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return [r for r in records if url and r.get("url") == url and r.get("body_sha256") == digest
+            and r.get("reviewer") and r.get("basis")]
 
 
 # Controlled manual reviews (highest precedence, URL-verified)
@@ -131,7 +150,22 @@ _URL_COLLECTIONS = (
 )
 
 
-def evaluate_article_role(*, article_id, original_url, pub_id, source_metadata,
+_DEPOSIT_DESCRIPTION = re.compile(
+    r"(?:^|\bDescription\s*[:\n]?\s+)(?:"
+    r"this (?:dataset|data set|record|archive) (?:contains|provides|includes) "
+    r"[^.!?\n]{0,110}?\b(?:data|maps|images|tables|records|alignments|measurements|predictions|results|files)\b"
+    r"|(?:data and code|code and data|data files|supporting data|reproduction data|"
+    r"replication (?:data|package)|reproducibility data and code) (?:for|supporting|accompanying)\b"
+    r"|machine-readable (?:versions of|tables)\b)", re.I)
+_DATA_FILE_SUFFIXES = (".csv", ".tsv", ".parquet", ".nc", ".h5", ".hdf5", ".geojson", ".xlsx")
+_DEPOSIT_TITLE = re.compile(
+    r"^(?:(?:supporting |supplementary |derived |experimental |reproduction |run |core )?"
+    r"(?:data and code|code and data|data files|data|dataset|results tables?) (?:for|of|behind)\b"
+    r"|(?:replication|reproduction) package (?:for|and)\b"
+    r"|data for:\s|(?:.*?\s)?\((?:data and code|dataset)\)$)", re.I)
+
+
+def evaluate_article_role(*, article_id, original_url, pub_id, source_metadata, deposit_description=None, original_title=None,
                           discovery_method=None, content_kind=None, content_type=None,
                           publisher_role=None, registry_source_id=None):
     """Classify this publication from its review or document provenance."""
@@ -145,13 +179,6 @@ def evaluate_article_role(*, article_id, original_url, pub_id, source_metadata,
     manual = MANUAL_REVIEWS.get(article_id)
     if manual and manual["url"] == url:
         return decision(manual["role"], manual["rule_id"], manual["basis"], manual["method"])
-    record = meta.get("material_evidence_role")
-    if (isinstance(record, dict) and record.get("method") == "manual-review-v064"
-            and record.get("role") in ROLES and record.get("evidence") == url and url
-            and isinstance(record.get("basis"), str) and record["basis"].strip()
-            and not record.get("review_required")):
-        return decision(record["role"], "MANUAL", record["basis"], record["method"])
-
     try:
         parsed = urlparse(url)
         host = (parsed.hostname or "").lower()
@@ -169,11 +196,21 @@ def evaluate_article_role(*, article_id, original_url, pub_id, source_metadata,
                 and path.lower() == "/content/" + doi and meta.get("type") == "new results"
                 and pub_id in ("P352daec983", "P28e3293678") and discovery_method != "EVENT_SEARCH"):
             return decision("ORIGINAL_RESEARCH", "RXIV_RESULTS", f"预印本元数据 new results 与原件 DOI {doi} 一致", "official-metadata-v064")
-        if (host == "zenodo.org" and doi.startswith("10.5281/zenodo.")
+        if (host == "zenodo.org" and re.fullmatch(r"10\.5281/zenodo\.\d+", doi)
                 and path.rstrip("/") in ("/doi/" + doi, "/records/" + doi.split(".")[-1])
                 and str(meta.get("resource_type")).lower() == "dataset"
-                and pub_id in ("P053fcf3eae", "P1b3cc23a31") and discovery_method != "EVENT_SEARCH"):
-            return decision("PRIMARY_RECORD", "ZENODO_DATASET", f"存缴数据集类型与仓储原件 DOI {doi} 一致", "official-metadata-v064")
+                and pub_id in ("P053fcf3eae", "P1b3cc23a31") and discovery_method == "SUBSCRIPTION"):
+            files = meta.get("zenodo_files")
+            data_files = files if isinstance(files, list) else []
+            data_file = next((name for name in data_files if isinstance(name, str)
+                              and name.lower().endswith(_DATA_FILE_SUFFIXES)), None)
+            description = _DEPOSIT_DESCRIPTION.search((deposit_description or "").strip())
+            title = _DEPOSIT_TITLE.match((original_title or "").strip())
+            designation = description or title
+            if data_file or designation:
+                detail = f"仓储附件 {data_file}" if data_file else f"存缴说明「{designation.group().strip()}」"
+                return decision("PRIMARY_RECORD", "ZENODO_DATASET", f"{detail}，与 Dataset 类型及 DOI {doi} 对应。", "official-metadata-v064")
+            return decision("UNKNOWN", "ZENODO_PENDING", f"DOI {doi} 标为 Dataset，现有记录缺少可核对的数据附件或明确的存缴说明。", "unverified-default-v064")
     return decision("UNKNOWN", "DEFAULT_UNKNOWN", "缺少经复核的文章分类或与该原件匹配的受控文档类型。", "unverified-default-v064")
 
 
@@ -183,7 +220,15 @@ def classify_material(article):
     record = evaluate_article_role(article_id=getattr(article, "article_id", None),
                                    original_url=getattr(article, "original_url", None),
                                    pub_id=getattr(article, "pub_id", None), source_metadata=meta,
+                                   deposit_description=getattr(article, "clean_content", None),
+                                   original_title=getattr(article, "original_title", None),
                                    discovery_method=getattr(article, "discovery_method", None))
+    for approval in current_reviews(article):
+        if approval.get("role") in ROLES:
+            record = {"role": approval["role"], "basis": approval["basis"], "evidence": approval["url"],
+                      "method": "controlled-review", "rule_id": "MANUAL", "taxonomy_version": TAXONOMY_VERSION,
+                      "review_required": approval["role"] == "UNKNOWN"}
+            break
     role = record["role"]
     return {**record, "is_primary": role in PRIMARY_ROLES, "is_analysis": role in ANALYSIS_ROLES,
             "is_unknown": role == "UNKNOWN", "candidate": meta.get("material_role_candidate")}
@@ -193,19 +238,13 @@ def reviewed_direct_claim(article, claim, quote):
     """A verbatim quote establishes text presence. A reviewed pair records entailment."""
     if not claim or not quote or not classify_material(article)["is_primary"]:
         return False
-    metadata = getattr(article, "source_metadata", None) or {}
     body = getattr(article, "clean_content", None) or ""
-    return quote in body and any(
-        isinstance(record, dict) and record.get("method") == "manual-review-v064"
-        and record.get("claim") == claim and record.get("quote") == quote
-        and record.get("url") == article.original_url and bool(record.get("basis"))
-        for record in metadata.get("reviewed_direct_claims") or []
-    )
+    return quote in body and any(r.get("claim") == claim and r.get("quote") == quote
+                                 for r in current_reviews(article))
 
 
 def has_reviewed_direct_claim(article, claim):
-    records = (getattr(article, "source_metadata", None) or {}).get("reviewed_direct_claims") or []
-    return any(isinstance(rec, dict) and reviewed_direct_claim(article, claim, rec.get("quote")) for rec in records)
+    return any(reviewed_direct_claim(article, claim, r.get("quote")) for r in current_reviews(article))
 
 
 def evaluate_research_primary_gate(article, judgement=None, *, quote_verified=False, quotes=None):

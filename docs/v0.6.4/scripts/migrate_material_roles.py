@@ -17,7 +17,7 @@ def main():
     args = parser.parse_args()
     if not args.db.is_file():
         parser.error("select an existing database copy")
-    command = ["downgrade", "0017_v063_evidence_version"] if args.rollback else ["upgrade", "0018_v064_derived_audit"]
+    command = ["downgrade", "0017_v063_evidence_version"] if args.rollback else ["upgrade", "0019_review_corrections"]
     subprocess.run([sys.executable, "-m", "alembic", *command], cwd=ROOT / "backend",
                    env=dict(os.environ, IW_DB_PATH=str(args.db.resolve())), check=True)
 

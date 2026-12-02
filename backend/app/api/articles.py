@@ -383,7 +383,7 @@ def get_article(article_id: int):
                 "confidence": a.lang_confidence,
                 "title_zh_present": bool(a.title_zh),
             },
-            "clean_content": a.clean_content,
+            "clean_content": a.clean_content if out["content_len"] else "",
             "raw_content": (a.raw_content or "")[:20000],
             "canonical_url": a.canonical_url,
             "source_metadata": a.source_metadata or {},

@@ -42,10 +42,14 @@ def material_fields(a, lookup=None):
     material = classify_material(a)
     meta = a.source_metadata if isinstance(a.source_metadata, dict) else {}
     grade = getattr(a, "content_grade", None) or meta.get("content_grade")
+    from ..processing.readability import is_template_only
+    body = (a.clean_content or "").strip()
+    if is_template_only(body):
+        grade, body = "METADATA", ""
     if grade not in {"FULLTEXT", "PARTIAL", "SUMMARY", "STRUCTURED", "METADATA", "MISSING"}:
         grade = None
     return {"content_grade": grade, "content_completeness": grade,
-            "content_source": meta.get("content_source"), "content_len": len((a.clean_content or "").strip()),
+            "content_source": meta.get("content_source"), "content_len": len(body),
             "publisher_role": identity.publisher_role, "is_primary_material": material['is_primary'],
             "material_role": material['role'], "material_role_label": ROLE_LABELS_ZH[material["role"]], "material_role_basis": material['basis'],
             "material_role_evidence": material['evidence'],

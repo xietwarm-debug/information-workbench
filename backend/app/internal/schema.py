@@ -230,8 +230,10 @@ def create_all() -> None:
     ensure_v06_columns()
     ensure_v064_columns()
     from ..material_migration import apply
+    from ..review_migration import apply as apply_review_corrections
     with engine.begin() as con:
         apply(con)
+        apply_review_corrections(con)
 
 
 def ensure_defaults() -> None:

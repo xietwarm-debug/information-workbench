@@ -507,7 +507,7 @@ def test_historical_evidence_over_30_days_unified_across_tables(monkeypatch):
 # ======================================================================
 # 4. §7.4 同源独立性（同 DOI + 跨域名电头通稿 REPRINT）与事件四维计数
 # ======================================================================
-def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monkeypatch):
+def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monkeypatch, approve_material):
     monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0})
     # This positive scenario has verified publishers; domains/AI labels alone
     # are no longer independent identity evidence.
@@ -521,16 +521,11 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
             with session_scope() as s:
                 article = s.get(Article, result["article_id"])
                 if 'independent-lab.v42test.org' in article.original_url or 'journal-a.v42test.org' in article.original_url:
-                    article.source_metadata = {**(article.source_metadata or {}), 'material_evidence_role': {
-                        'role': 'ORIGINAL_RESEARCH', 'method': 'manual-review-v064', 'basis': 'controlled original research fixture',
-                        'evidence': article.original_url}}
+                    approve_material(article, "Reviewed original research", role="ORIGINAL_RESEARCH")
                     if 'independent-lab.v42test.org' in article.original_url:
-                        article.source_metadata = {**article.source_metadata, "reviewed_direct_claims": [{
-                            "method": "manual-review-v064", "url": article.original_url,
-                            "claim": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
-                            "quote": "reduced power draw by 42% at 3.1 pJ/bit under continuous 72-hour thermal stress testing.",
-                            "basis": "Direct independent measurement in controlled fixture",
-                        }]}
+                        approve_material(article, "Direct independent measurement in controlled fixture",
+                                         claim="QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                                         quote="reduced power draw by 42% at 3.1 pJ/bit under continuous 72-hour thermal stress testing.")
         return result
     monkeypatch.setattr(ingest, "ingest_result", governed_ingest)
 
@@ -624,7 +619,7 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
         assert cl_row.independent_support_count == 1
         assert cl_row.status != "CORROBORATED", "同源通稿转载绝不能把主张升格为 CORROBORATED"
 
-    # 第 3 篇：真正独立的第三方实验室评测 -> 独立支持数升为 2，主张升格 CORROBORATED，四维计数更新
+    # 两个机构提供了材料，仅实验室的测量经过针对该具体主张的复核。
     monkeypatch.setattr(pipeline, "judge", lambda **kw: {
         "ok": True, "relation": "SAME_EVENT",
         "evidence_class": "INDEPENDENT_CORROBORATION", "final_evidence_class": "INDEPENDENT_CORROBORATION",
@@ -648,8 +643,20 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
     assert dos_after_ind["independent_source_count"] == 2
     assert dos_after_ind["deduped_material_count"] == 2
     assert dos_after_ind["verified_evidence_count"] == 1
-    assert any(f["status"] == "DIRECTLY_SUPPORTED" and f["independent_support_count"] == 2
-               for f in dos_after_ind["facts"])
+    fact = next(f for f in dos_after_ind["facts"] if f["status"] == "DIRECTLY_SUPPORTED")
+    assert fact["independent_support_count"] == 1
+    assert fact["support_article_ids"] == [r_p3["article_id"]]
+    with session_scope() as s:
+        candidates = s.get(EventClaim, fact["claim_id"]).support_article_ids
+        assert set(candidates) == {r_p1["article_id"], r_p2["article_id"], r_p3["article_id"]}
+    from app.events.export import render_markdown
+    from app.research.report import build as build_report
+    confirmed = render_markdown(dos_after_ind).split("## 已确认事实\n")[1].split("\n## ")[0]
+    assert f"[[#证据 {r_p3['article_id']}]]" in confirmed
+    assert f"[[#证据 {r_p1['article_id']}]]" not in confirmed
+    assert f"[[#证据 {r_p2['article_id']}]]" not in confirmed
+    assert any(f["text"] == fact["text"] and f["evidence"] == fact["support_article_ids"]
+               for f in build_report(tid_rep)["sections"]["6_confirmed_facts"])
 
     # ---- 场景 B：相同 DOI 跨两个不同域名镜像 -> 四维计数 (2, 1, 1)
     eid_doi = _make_event("same_doi_4d", occurred_days_ago=1)
@@ -700,7 +707,7 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
 # ======================================================================
 # 5. §7.5–§7.7 检查点、预算结算、重试幂等、部分失败留痕
 # ======================================================================
-def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
+def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch, approve_material):
     eid = _make_event("ops_idem", occurred_days_ago=1)
     tid = _make_task("ops_idem", event_id=eid, budget=4.0)
 
@@ -752,6 +759,12 @@ def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
         }],
     }
     pipeline._link_claims(eid, j_idem, aid, "NEW_FACT_EVIDENCE")
+    assert not pipeline._write_timeline(eid, aid, j_idem, pub_dt, "NEW_FACT_EVIDENCE")["written"]
+    with session_scope() as s:
+        fact = j_idem["new_facts"][0]
+        approve_material(s.get(Article, aid), "Reviewed the issuing department's notice",
+                         role="PRIMARY_STATEMENT", claim=fact["text"], quote=fact["quote"])
+    assert pipeline._write_timeline(eid, aid, j_idem, pub_dt, "NEW_FACT_EVIDENCE")["written"]
     tl_retry = pipeline._write_timeline(eid, aid, j_idem, pub_dt, "NEW_FACT_EVIDENCE")
     assert tl_retry.get("already") is True and tl_retry.get("written") is False
     with session_scope() as s:

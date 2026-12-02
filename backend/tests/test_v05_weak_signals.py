@@ -229,7 +229,7 @@ def test_debiasing_blocks_reprints_single_org_backfill_unknown_and_active_search
     assert res["telemetry"]["single_source_bursts_suppressed"] >= 2
 
 
-def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api(isolated_env, monkeypatch):
+def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualitative_api(isolated_env, monkeypatch, approve_material):
     from app.config import settings
     monkeypatch.setattr(settings, "opportunity_enabled", True)
     """验证真实多源弱信号检出、逐字引语核验、历史回放零未来泄漏、反向证伪自动降级为 FALSIFIED、无伪造 TAM/ROI 及导出保笔记"""
@@ -372,12 +372,9 @@ def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualita
     with session_scope() as session:
         for idx, role in [(1, "PRIMARY_STATEMENT"), (2, "ORIGINAL_RESEARCH")]:
             article = session.query(Article).filter(Article.original_url.like(f"%/counter-{idx}")).one()
-            article.source_metadata = {**(article.source_metadata or {}),
-                "material_evidence_role": {"method":"manual-review-v064", "role":role,
-                    "basis":"Reviewed the issuing party's withdrawal or lab replication", "evidence":article.original_url},
-                "reviewed_direct_claims":[{"method":"manual-review-v064", "url":article.original_url,
-                    "quote":article.clean_content, "claim":article.original_title, "signal_id":sig_id,
-                    "basis":"Reviewer matched the adverse result to the linked benchmark", "impact":"FALSIFIES"}]}
+            approve_material(article, "Reviewed the adverse result for the linked benchmark", role=role,
+                             claim=article.original_title, quote=article.clean_content, signal_id=sig_id,
+                             impact="FALSIFIES")
     r_ver = client.post(f"/api/v1/signals/{sig_id}/verify-counter", json={"launch_task": False})
     assert r_ver.status_code == 200
     ver_body = r_ver.json()

@@ -93,14 +93,13 @@ def event_articles(event_id: str) -> list[dict]:
         return out
 
 
-def _effective_claim_info(s, claim: EventClaim) -> tuple[str, int]:
-    """返回 `(effective_status, independent_support_count)`：
+def _effective_claim_info(s, claim: EventClaim) -> tuple[str, int, list[int]]:
+    """返回展示状态、独立机构支持数和该状态可引用的文章 ID。
       · 独立支持数严格按不同 `source_identity` × 不同发布机构/根域名计算；
       · 若主动研究对该主张创建了 `EvidenceDiscovery` 且全部 `quote_verified == False`，降级为 `INSUFFICIENT_EVIDENCE`；
       · `PLAN` / `OPINION` 类主张不得作为已证实事实 (`DIRECTLY_SUPPORTED` / `CORROBORATED`) 展示。
     """
     sup_ids = [int(x) for x in (claim.support_article_ids or [])]
-    ind_cnt = si.count_independent_sources_for_articles(sup_ids, session=s)
 
     st = claim.status or "SOURCE_CLAIM"
     if st not in CLAIM_STATUS_LABEL:
@@ -122,14 +121,15 @@ def _effective_claim_info(s, claim: EventClaim) -> tuple[str, int]:
         if st in ("DIRECTLY_SUPPORTED", "CORROBORATED"):
             st = "INSUFFICIENT_EVIDENCE"
 
-    if st == "CORROBORATED":
-        st = si.reviewed_support_status(s, sup_ids, claim.claim_text)
-    if st == "DIRECTLY_SUPPORTED" and not any(
-        has_reviewed_direct_claim(s.get(Article, aid), claim.claim_text) for aid in sup_ids
-    ):
-        st = "INSUFFICIENT_EVIDENCE"
-
-    return st, ind_cnt
+    if st in ("DIRECTLY_SUPPORTED", "CORROBORATED"):
+        reviewed_ids = [aid for aid in sup_ids if has_reviewed_direct_claim(s.get(Article, aid), claim.claim_text)]
+        if reviewed_ids:
+            independent = si.count_independent_sources_for_articles(reviewed_ids, session=s)
+            if st == "CORROBORATED" and independent < 2:
+                st = "DIRECTLY_SUPPORTED"
+            return st, independent, reviewed_ids
+        st = "SOURCE_CLAIM" if st == "CORROBORATED" else "INSUFFICIENT_EVIDENCE"
+    return st, si.count_independent_sources_for_articles(sup_ids, session=s), sup_ids
 
 
 def _is_valid_material_change(s, u: EventUpdate) -> bool:
@@ -170,10 +170,10 @@ def build_dossier(event_id: str) -> dict | None:
             (EventRelation.related_event_id == event_id))).scalars().all()
         ues = s.get(UserEventState, event_id)
 
-        eff_info: dict[int, tuple[str, int]] = {}
+        eff_info: dict[int, tuple[str, int, list[int]]] = {}
         for c in claims:
-            st_c, ind_c = _effective_claim_info(s, c)
-            eff_info[c.id] = (st_c, ind_c)
+            eff_info[c.id] = _effective_claim_info(s, c)
+            _, ind_c, _ = eff_info[c.id]
             if c.independent_support_count != ind_c:
                 c.independent_support_count = ind_c
 
@@ -225,13 +225,13 @@ def build_dossier(event_id: str) -> dict | None:
         facts_list = []
         other_claims_list = []
         for c in claims:
-            st_c, ind_c = eff_info[c.id]
+            st_c, ind_c, evidence_ids = eff_info[c.id]
             if st_c in ("DIRECTLY_SUPPORTED", "CORROBORATED") and (c.claim_kind or "").upper() not in ("PLAN", "OPINION"):
                 facts_list.append({
                     "claim_id": c.id, "text": c.claim_text, "kind": c.claim_kind,
                     "claimant": c.claimant, "status": st_c,
                     "status_label": CLAIM_STATUS_LABEL.get(st_c, st_c),
-                    "support_article_ids": c.support_article_ids or [],
+                    "support_article_ids": evidence_ids,
                     "contradict_article_ids": c.contradict_article_ids or [],
                     "independent_support_count": ind_c,
                     "confidence": c.confidence,

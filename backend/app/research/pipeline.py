@@ -721,7 +721,7 @@ def process_material(*, task_id: str | None, event_id: str | None, result: dict,
     verified_facts = j.get("_verified_facts") or []
     has_new = bool(verified_facts) and final_eclass in EFFECTIVE_CLASSES
     st.add("11_NEW_INFO", "OK" if has_new else "SKIP",
-           "已核实新事实 %d/%d 条；最终分级 %s"
+           "已在原文找到引文 %d/%d 条；最终分级 %s"
            % (len(verified_facts), len(j.get("new_facts") or []), final_eclass))
 
     # 检查点：写事实与证据前
@@ -839,7 +839,8 @@ def process_material(*, task_id: str | None, event_id: str | None, result: dict,
 
     # 17 用户提醒（仅实质、已核实、有明确日期的新增证据才提醒）
     try:
-        al = _maybe_alert(event_id, j, final_eclass, pub=pub)
+        al = (_maybe_alert(event_id, j, final_eclass, pub=pub) if not critical_failed
+              and st.ok("15_TIMELINE") else {"ok": False, "note": "没有新核实的实质进展"})
         st.add("17_ALERT", "OK" if al.get("ok") else
                ("FAILED" if al.get("error") else "SKIP"), al.get("note", "")[:160])
         if al.get("error"):
@@ -1264,13 +1265,20 @@ def _write_timeline(event_id: str, aid: int, j: dict, pub: datetime | None, ecla
     if "_verified_facts" in j and not facts and not j.get("correction"):
         return {"written": False, "note": "无已核实事实，不写时间线"}
 
-    body = ((facts[0].get("text") if facts else None) or j.get("correction") or "")[:400]
-    title = ("纠正：%s" % body[:60]) if final_cls == "CORRECTION_EVIDENCE" else body[:80]
     utype = ("CORRECTION" if final_cls == "CORRECTION_EVIDENCE" else
              ("DISPUTE" if final_cls == "CONTRADICTING_EVIDENCE" else "NEW_EVIDENCE"))
 
     # 幂等检查：(event_id, source_article_id, update_type)
     with session_scope() as s:
+        article = s.get(Article, aid)
+        candidates = list(facts or [])
+        if j.get("correction"):
+            candidates.append({"text": j["correction"], "quote": j.get("quote")})
+        body = next((fact["text"] for fact in candidates
+                     if reviewed_direct_claim(article, fact.get("text"), fact.get("quote"))), None)
+        if not body:
+            return {"written": False, "note": "候选主张保留在研究证据中，待复核后可加入实质进展"}
+        title = ("纠正：%s" % body[:60]) if final_cls == "CORRECTION_EVIDENCE" else body[:80]
         existing_upd = s.execute(
             select(EventUpdate).where(
                 EventUpdate.event_id == event_id,
@@ -1422,7 +1430,7 @@ def _update_gaps(event_id: str, j: dict, aid: int, open_gaps: list[dict],
             "still_missing": all_missing,
         }
         reason_str = (
-            f"文章 #{aid}（{final_cls}）提供已核实证据"
+            f"文章 #{aid}（{final_cls}）提供可在原文定位的引文"
             + (f"，但仍缺：{'、'.join(all_missing[:3])}" if all_missing else "，已完整补齐该缺口")
         )[:380]
         note_str = (

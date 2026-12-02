@@ -18,7 +18,7 @@ from sqlalchemy import select
 
 from ..db import raw_connect, session_scope
 from ..events import source_identity as si
-from ..material_evidence import reviewed_direct_claim
+from ..material_evidence import current_reviews, reviewed_direct_claim
 from ..models import Article
 from ..research import quote_verifier
 from ..signal_models import SignalCounterEvidence, SignalEvidenceLink, SignalSnapshot, WeakSignal
@@ -197,8 +197,7 @@ def _extract_counter_quote(body: str, anchor_terms: list[str]) -> tuple[dict | N
 
 def reviewed_counter_impact(article, signal_id, quote, proposed):
     """Bind the reviewed claim and its impact to this signal and verbatim passage."""
-    meta = getattr(article, "source_metadata", None)
-    for item in (meta.get("reviewed_direct_claims") or []) if isinstance(meta, dict) else []:
+    for item in current_reviews(article):
         if (isinstance(item, dict) and item.get("signal_id") == signal_id
                 and item.get("impact") == proposed and item.get("quote") == quote
                 and reviewed_direct_claim(article, item.get("claim"), quote)):

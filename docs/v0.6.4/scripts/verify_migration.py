@@ -12,8 +12,7 @@ from contextlib import closing
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "docs/v0.6.4/evidence/impact"
-OUT.mkdir(exist_ok=True, parents=True)
+OUT = ROOT / "docs/v0.6.4/evidence/followup/impact"
 SNAP_HASH = "656ad79439191a818a8fca9984de09cbf8f2c4f624690e1109dc1a12c87313ae"
 
 
@@ -95,7 +94,7 @@ def impact(src, path):
         tables, changed = Counter(), Counter()
         changed_cols = {"alembic_version":{"version_num"}}
         with (OUT / "derived.jsonl").open("w",encoding="utf8") as f:
-            for r in b.execute("select entity_type,entity_id,before_json,after_json from v064_migration_audit where phase='apply' order by id"):
+            for r in b.execute("select entity_type,entity_id,before_json,after_json from v064_migration_audit where phase in ('apply','correction_apply') order by id"):
                 table, key, before, after = r
                 before, after = json.loads(before),json.loads(after)
                 changed_cols.setdefault(table,set()).update(after)
@@ -137,6 +136,7 @@ def main():
     p.add_argument("--snapshot",type=Path,required=True)
     p.add_argument("--output-copy",type=Path,required=True)
     args=p.parse_args()
+    OUT.mkdir(exist_ok=True, parents=True)
     assert hashlib.sha256(args.snapshot.read_bytes()).hexdigest()==SNAP_HASH
     target=args.output_copy.resolve()
     backup(args.snapshot,target)
@@ -153,7 +153,8 @@ def main():
         cli(restored,"downgrade","0017_v063_evidence_version")
         with closing(read(restored)) as b:
             compare(source,b)
-            assert b.execute("select count(*) from v064_migration_audit where phase='rolled_back'").fetchone()[0]==1
+            versions = {r[0] for r in b.execute("select run_id from v064_migration_audit where phase in ('rolled_back','correction_rolled_back')")}
+            assert versions == {"v0.6.4", "0019_review_corrections"}
         cli(restored,"upgrade","head")
         with closing(read(target)) as a, closing(read(restored)) as b:
             compare(a,b,{"v064_migration_audit":set(original_schema(a)["v064_migration_audit"])})

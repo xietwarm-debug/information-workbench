@@ -42,6 +42,7 @@ from sqlalchemy.orm import Session
 from ..db import session_scope
 from ..models import Article
 from ..processing import dedup, extract
+from ..processing.readability import is_template_only
 from ..processing.text import canonical_url
 
 log = logging.getLogger("iw.registry.fulltext")
@@ -226,6 +227,8 @@ def _meta(art: Article) -> dict:
 
 def _current_grade(art: Article) -> str:
     """读材料当前分级：优先新列 `content_grade`，退回 source_metadata，再退回推导。"""
+    if is_template_only(art.clean_content):
+        return GRADE_METADATA
     grade = None
     try:
         grade = art.__dict__.get("content_grade")
@@ -598,7 +601,7 @@ def backfill_round(detail_fetcher, budget: int, *, limit: int | None = None,
                 stats.failed += 1
                 continue
             prev_grade = _current_grade(art)
-            prev_chars = len(art.clean_content or "")
+            prev_chars = 0 if is_template_only(art.clean_content) else len(art.clean_content or "")
             worth = (grade == GRADE_FULLTEXT and prev_grade != GRADE_FULLTEXT) or \
                     (grade == GRADE_PARTIAL and prev_grade != GRADE_FULLTEXT
                      and chars > int(prev_chars * 1.1))

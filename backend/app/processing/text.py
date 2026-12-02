@@ -183,7 +183,8 @@ def link_density(text: str) -> float:
 
 def strip_boilerplate(text: str) -> str:
     """删除 Cookie 提示 / 订阅 / 分享 / 相关阅读 / 导航 / 版权 等样板行，保留段落与小标题。"""
-    if not text:
+    from .readability import is_template_only
+    if not text or is_template_only(text):
         return ""
     kept: list[str] = []
     seen: set[str] = set()

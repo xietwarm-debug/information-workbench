@@ -1,0 +1,78 @@
+{
+  "commit": "8bc0763a033f1e2d5cebf510c016eda5e7893d50",
+  "verified_hashes": 139,
+  "articles": 2762,
+  "roles": {
+    "NEWS_REPORT": 84,
+    "UNKNOWN": 1937,
+    "PRIMARY_RECORD": 306,
+    "PRIMARY_STATEMENT": 140,
+    "ORIGINAL_RESEARCH": 261,
+    "COMMUNITY_SIGNAL": 28,
+    "INDEPENDENT_ANALYSIS": 6
+  },
+  "transitions": {
+    "old_False__new_False": 1925,
+    "old_False__new_True": 586,
+    "old_True__new_False": 130,
+    "old_True__new_True": 121
+  },
+  "events_checked": 1453,
+  "legacy_counts_changed": 1430,
+  "history_statuses": {
+    "weak_signals": [
+      {
+        "review_status": "NEEDS_REVIEW",
+        "taxonomy_version": "pre-v0.6.4",
+        "n": 21
+      }
+    ],
+    "signal_snapshots": [
+      {
+        "review_status": "NEEDS_REVIEW",
+        "taxonomy_version": "pre-v0.6.4",
+        "n": 192
+      }
+    ],
+    "daily_briefs": [
+      {
+        "review_status": "NEEDS_REVIEW",
+        "taxonomy_version": "pre-v0.6.4",
+        "n": 4
+      }
+    ],
+    "research_reports": [
+      {
+        "review_status": "NEEDS_REVIEW",
+        "taxonomy_version": "pre-v0.6.4",
+        "n": 1
+      }
+    ],
+    "opportunity_hypotheses": [
+      {
+        "review_status": "NEEDS_REVIEW",
+        "taxonomy_version": "pre-v0.6.4",
+        "n": 4
+      }
+    ],
+    "search_tasks": [
+      {
+        "review_status": "NEEDS_REVIEW",
+        "taxonomy_version": "pre-v0.6.4",
+        "n": 129
+      }
+    ],
+    "counter_impacts": [
+      {
+        "impact": "NONE",
+        "n": 3
+      },
+      {
+        "impact": "PENDING_REVIEW",
+        "n": 32
+      }
+    ]
+  },
+  "impact_files_equal": true,
+  "note": "Old flags reconstructed from registry tables. New classifier run on pre-migration rows. Event aggregates independently computed by enumeration of distinct keys and maximum disjoint pairs."
+}

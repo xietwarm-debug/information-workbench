@@ -1,0 +1,803 @@
+{
+  "ZENODO_DATASET": {
+    "all": 146,
+    "new": 146,
+    "content_grades": {
+      "SUMMARY": 92,
+      "FULLTEXT": 42,
+      "METADATA": 12
+    },
+    "sample": [
+      {
+        "id": 134,
+        "newly_primary": true,
+        "url": "https://zenodo.org/records/24127922",
+        "title": "Emergent constraints reveal a weaker projected global land carbon sink (data and code)",
+        "grade": "SUMMARY",
+        "body_chars": 574,
+        "excerpt": "Data and code for the paper \"Emergent constraints reveal a weaker projected global land carbon sink\" in Communications Earth & Emvironment. \n Please adjust the directory links in t",
+        "metadata": {
+          "doi": "10.5281/zenodo.24127922",
+          "resource_type": "Dataset",
+          "zenodo_id": 24127922
+        }
+      },
+      {
+        "id": 1916,
+        "newly_primary": true,
+        "url": "https://zenodo.org/doi/10.5281/zenodo.24621890",
+        "title": "ZULFIYA SHE'RLARINI IFODALI O'QISH VA BADIIY-USLUBIY TAHLIL QILISH METODIKASI",
+        "grade": "SUMMARY",
+        "body_chars": 603,
+        "excerpt": "Mazkur maqolada o‘zbek adabiyotining yirik namoyandasi Zulfiya lirikasining badiiy-estetik xususiyatlari hamda uning she’rlarini ifodali o‘qish va tahlil qilishning samarali usulla",
+        "metadata": {
+          "doi": "10.5281/zenodo.24621890",
+          "resource_type": "Dataset"
+        }
+      },
+      {
+        "id": 2543,
+        "newly_primary": true,
+        "url": "https://zenodo.org/doi/10.5281/zenodo.24644737",
+        "title": "The Absence of Laws Relational Settings, Highly Reproducible Operational Shapes, and the Critique of Physical Universality",
+        "grade": "SUMMARY",
+        "body_chars": 1200,
+        "excerpt": "This book develops the theory of law absence as an internal theoretical and methodological foundation of Xenoscience. It distinguishes highly reproducible operational shapes arisin",
+        "metadata": {
+          "doi": "10.5281/zenodo.24644737",
+          "resource_type": "Dataset"
+        }
+      },
+      {
+        "id": 136,
+        "newly_primary": true,
+        "url": "https://zenodo.org/records/24591946",
+        "title": "METHODS OF ENSURING FAULT TOLERANCE AND REDUNDANCY IN MULTISERVICE TRANSMISSION NETWORKS",
+        "grade": "SUMMARY",
+        "body_chars": 874,
+        "excerpt": "This article analyzes methods of ensuring fault tolerance and redundancy that maintain uninterrupted service delivery in multiservice transmission networks. Because modern telecomm",
+        "metadata": {
+          "doi": "10.5281/zenodo.24591946",
+          "resource_type": "Dataset",
+          "zenodo_id": 24591946
+        }
+      }
+    ]
+  },
+  "REVIEW_200": {
+    "all": 1,
+    "new": 1,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 200,
+        "newly_primary": true,
+        "url": "https://www.bankofcanada.ca/2026/09/bank-canada-unveils-new-vertical-20-bank-note/",
+        "title": "Bank of Canada unveils new vertical $20 bank note",
+        "grade": "FULLTEXT",
+        "body_chars": 4501,
+        "excerpt": "Her Excellency the Right Honourable Louise Arbour, Governor General of Canada, and the Honourable Wayne Long, Secretary of State (Canada Revenue Agency and Financial Institutions),",
+        "metadata": {}
+      }
+    ]
+  },
+  "REVIEW_235": {
+    "all": 1,
+    "new": 1,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 235,
+        "newly_primary": true,
+        "url": "https://www.gov.uk/government/consultations/extending-rtfo-eligibility-to-new-development-fuels-and-seeking-evidence-on-low-carbon-fuels-policy",
+        "title": "Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy",
+        "grade": "FULLTEXT",
+        "body_chars": 870,
+        "excerpt": "Extending RTFO eligibility to new development fuels and seeking evidence on low carbon fuels policy\nConsultation description\nWe are seeking views on proposals to amend the Renewabl",
+        "metadata": {}
+      }
+    ]
+  },
+  "REVIEW_247": {
+    "all": 1,
+    "new": 1,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 247,
+        "newly_primary": true,
+        "url": "https://www.gov.uk/government/publications/road-investment-strategy-3-ris3-2026-to-2031",
+        "title": "Policy paper: Road Investment Strategy 3 (RIS3): 2026 to 2031",
+        "grade": "FULLTEXT",
+        "body_chars": 2022,
+        "excerpt": "Our 5 year strategy for investment in and management of the strategic road network from April 2026 to March 2031.\n\n26 November 2026\n— See all updates\n\nDocuments\n\nPDF , 6.2 MB , 92 ",
+        "metadata": {}
+      }
+    ]
+  },
+  "REVIEW_253": {
+    "all": 1,
+    "new": 1,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 253,
+        "newly_primary": true,
+        "url": "https://www.gov.uk/government/publications/government-response-to-the-cmas-civil-engineering-market-study",
+        "title": "Policy paper: Government response to the CMA’s Civil Engineering Market Study",
+        "grade": "FULLTEXT",
+        "body_chars": 814,
+        "excerpt": "Response to the recommendations from the Competition and Markets Authority’s (CMA) market study into the supply of railway and public road infrastructure by the civil engineering s",
+        "metadata": {}
+      }
+    ]
+  },
+  "UAE_RELEASE": {
+    "all": 60,
+    "new": 60,
+    "content_grades": {
+      "FULLTEXT": 3,
+      "METADATA": 57
+    },
+    "sample": [
+      {
+        "id": 425,
+        "newly_primary": true,
+        "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/seminar-on-banking-supervision-and-examination/",
+        "title": "Seminar on Banking Supervision and Examination",
+        "grade": "FULLTEXT",
+        "body_chars": 218,
+        "excerpt": "Text size\nA-\nA+\nTheme color\nColor blind mode\nNight reading mode\nBack\nLast updated on: Tuesday 24 February 2026\nTotal visitors 1622\nReset Password\nYou don’t have an account yet?\nAdd",
+        "metadata": {}
+      },
+      {
+        "id": 455,
+        "newly_primary": true,
+        "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/issue-of-certificate-of-deposits-by-central-bank/",
+        "title": "Issue of Certificate of Deposits by Central Bank",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {}
+      },
+      {
+        "id": 484,
+        "newly_primary": true,
+        "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/2nd-meeting-of-the-new-board-of-directors/",
+        "title": "2nd Meeting of the New Board of Directors",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {}
+      },
+      {
+        "id": 426,
+        "newly_primary": true,
+        "url": "https://centralbank.ae/en/news-and-publications/news-and-insights/press-release/the-uae-committee-for-anti-money-laundering-meeting-129/",
+        "title": "The UAE committee for Anti Money Laundering meeting 12/9",
+        "grade": "FULLTEXT",
+        "body_chars": 218,
+        "excerpt": "Text size\nA-\nA+\nTheme color\nColor blind mode\nNight reading mode\nBack\nLast updated on: Tuesday 24 February 2026\nTotal visitors 1703\nReset Password\nYou don’t have an account yet?\nAdd",
+        "metadata": {}
+      }
+    ]
+  },
+  "BOE_MINUTES": {
+    "all": 2,
+    "new": 2,
+    "content_grades": {
+      "FULLTEXT": 1,
+      "SUMMARY": 1
+    },
+    "sample": [
+      {
+        "id": 613,
+        "newly_primary": true,
+        "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2026/november-2026",
+        "title": "Financial Policy Committee Record – November 2026",
+        "grade": "FULLTEXT",
+        "body_chars": 64109,
+        "excerpt": "Record of the Financial Policy Committee meeting on 19 November 2026\nHeadline judgements and policy actions\nOverall summary\n- Since the July Financial Stability Report (FSR), the c",
+        "metadata": {}
+      },
+      {
+        "id": 642,
+        "newly_primary": true,
+        "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2026/september-2026",
+        "title": "Financial Policy Committee Record – September 2026",
+        "grade": "SUMMARY",
+        "body_chars": 173,
+        "excerpt": "Our Financial Policy Committee (FPC) meets to identify risks to financial stability and agree policy actions aimed at safeguarding the resilience of the UK financial system.",
+        "metadata": {}
+      }
+    ]
+  },
+  "BEA_RELEASE": {
+    "all": 28,
+    "new": 28,
+    "content_grades": {
+      "FULLTEXT": 25,
+      "SUMMARY": 3
+    },
+    "sample": [
+      {
+        "id": 909,
+        "newly_primary": true,
+        "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+        "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+        "grade": "FULLTEXT",
+        "body_chars": 546,
+        "excerpt": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released t",
+        "metadata": {}
+      },
+      {
+        "id": 930,
+        "newly_primary": true,
+        "url": "https://www.bea.gov/news/2026/us-international-transactions-3rd-quarter-2025",
+        "title": "U.S. International Transactions, 3rd Quarter 2025",
+        "grade": "FULLTEXT",
+        "body_chars": 364,
+        "excerpt": "The U.S. current-account deficit narrowed by $22.8 billion, or 9.2 percent, to $226.4 billion in the third quarter of 2025, according to statistics released today by BEA. The revis",
+        "metadata": {}
+      },
+      {
+        "id": 952,
+        "newly_primary": true,
+        "url": "https://www.bea.gov/news/2019/gross-domestic-product-commonwealth-northern-mariana-islands-cnmi-2018",
+        "title": "Gross Domestic Product for the Commonwealth of the Northern Mariana Islands (CNMI), 2018",
+        "grade": "FULLTEXT",
+        "body_chars": 328,
+        "excerpt": "The estimates of GDP for the CNMI show that real GDP-GDP adjusted to remove price changes-decreased 19.6 percent in 2018 after increasing 25.5 percent in 2017 (see Table 1.3). For ",
+        "metadata": {}
+      }
+    ]
+  },
+  "BEA_SERIES": {
+    "all": 5,
+    "new": 5,
+    "content_grades": {
+      "FULLTEXT": 5
+    },
+    "sample": [
+      {
+        "id": 954,
+        "newly_primary": true,
+        "url": "https://apps.bea.gov/newsreleases/international/fdici/2018/fdici0718.htm",
+        "title": "Foreign Direct Investment by Country and Industry, 2017",
+        "grade": "FULLTEXT",
+        "body_chars": 341,
+        "excerpt": "In 2017, the U.S. direct investment abroad position increased to $6,013.3 billion and the foreign direct investment in the United States position increased to $4,025.5 billion, acc",
+        "metadata": {}
+      },
+      {
+        "id": 956,
+        "newly_primary": true,
+        "url": "https://apps.bea.gov/newsreleases/regional/gdp_metro/2017/gdp_metro0917.htm",
+        "title": "Gross Domestic Product by Metropolitan Area, 2016",
+        "grade": "FULLTEXT",
+        "body_chars": 429,
+        "excerpt": "Real gross domestic product (GDP) increased in 267 out of 382 metropolitan areas in 2016. Real GDP by metropolitan area growth ranged from 8.1 percent in Lake Charles, LA and Bend-",
+        "metadata": {}
+      },
+      {
+        "id": 958,
+        "newly_primary": true,
+        "url": "https://apps.bea.gov/newsreleases/international/mnc/2013/mnc2011.htm",
+        "title": "Summary Estimates for Multinational Companies, 2011",
+        "grade": "FULLTEXT",
+        "body_chars": 479,
+        "excerpt": "U.S. multinational companies: U.S. and foreign operations: Worldwide employment by U.S. multinational companies (MNCs) increased 1.5 percent in 2011 to 34.5 million workers, with t",
+        "metadata": {}
+      }
+    ]
+  },
+  "UK_JUDGMENT": {
+    "all": 8,
+    "new": 8,
+    "content_grades": {
+      "FULLTEXT": 5,
+      "METADATA": 3
+    },
+    "sample": [
+      {
+        "id": 959,
+        "newly_primary": true,
+        "url": "https://caselaw.nationalarchives.gov.uk/ewfc/2026/354",
+        "title": "Murphy v Cox & Ors (Publication and Anonymisation)",
+        "grade": "FULLTEXT",
+        "body_chars": 25392,
+        "excerpt": "Sitting at Bristol\nThe Bristol Civil and Family Justice Centre\n2 Redcliffe Street, Bristol, BS1 6GR\nBefore :\nMR JUSTICE HARRISON\nMurphy v Cox and others (Publication and Anonymisat",
+        "metadata": {}
+      },
+      {
+        "id": 963,
+        "newly_primary": true,
+        "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1494",
+        "title": "Michael Saunders v The Commissioners for HMRC",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {}
+      },
+      {
+        "id": 1583,
+        "newly_primary": true,
+        "url": "https://caselaw.nationalarchives.gov.uk/ewhc/bp/2026/3133",
+        "title": "Hipgnosis Music Limited v Merck Mercuriadis & Ors",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {}
+      }
+    ]
+  },
+  "UK_STATUTE": {
+    "all": 20,
+    "new": 20,
+    "content_grades": {
+      "FULLTEXT": 7,
+      "SUMMARY": 13
+    },
+    "sample": [
+      {
+        "id": 1176,
+        "newly_primary": true,
+        "url": "http://www.legislation.gov.uk/ukpga/2026/28/2026-11-02/data.htm",
+        "title": "Sovereign Grant Act 2026",
+        "grade": "FULLTEXT",
+        "body_chars": 440,
+        "excerpt": "An Act to specify the amount of the Sovereign Grant for the financial year 2027-28 and the percentage of the income account net surplus of the Crown Estate to be used by the Royal ",
+        "metadata": {}
+      },
+      {
+        "id": 1186,
+        "newly_primary": true,
+        "url": "http://www.legislation.gov.uk/ukpga/2026/18/2026-10-29/data.htm",
+        "title": "Tobacco and Vapes Act 2026",
+        "grade": "FULLTEXT",
+        "body_chars": 548,
+        "excerpt": "An Act to make provision about the supply of tobacco, vapes and other products, including provision prohibiting the sale of tobacco to people born on or after 1 January 2009 and pr",
+        "metadata": {}
+      },
+      {
+        "id": 1195,
+        "newly_primary": true,
+        "url": "http://www.legislation.gov.uk/ukpga/2026/9/2026-05-05/data.htm",
+        "title": "Sustainable Aviation Fuel Act 2026",
+        "grade": "SUMMARY",
+        "body_chars": 57,
+        "excerpt": "An Act to make provision about sustainable aviation fuel.",
+        "metadata": {}
+      },
+      {
+        "id": 1177,
+        "newly_primary": true,
+        "url": "http://www.legislation.gov.uk/ukpga/2026/27/2026-07-15/data.htm",
+        "title": "Steel Industry (Nationalisation) Act 2026",
+        "grade": "FULLTEXT",
+        "body_chars": 88690,
+        "excerpt": "- Latest available (Revised)\n- Point in Time (15/07/2026)\n- Original (As enacted)\n- UK Public General Acts\n- 2026 c. 27\n- Whole Act\n- Previous\n- Next\n- Show Geographical Extent(e.g",
+        "metadata": {}
+      }
+    ]
+  },
+  "RXIV_RESULTS": {
+    "all": 259,
+    "new": 259,
+    "content_grades": {
+      "FULLTEXT": 92,
+      "SUMMARY": 167
+    },
+    "sample": [
+      {
+        "id": 1269,
+        "newly_primary": true,
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.14.766640",
+        "title": "Genome architecture and duplication-associated functional diversification in the carnivorous plant Sarracenia purpurea",
+        "grade": "FULLTEXT",
+        "body_chars": 2307,
+        "excerpt": "Abstract\nThe repeated evolution of complex traits raises the question of how genomes generate ecological novelty while preserving developmental organization. We present a chromosom",
+        "metadata": {
+          "doi": "10.64898/2026.11.14.766640",
+          "type": "new results",
+          "server": "biorxiv",
+          "version": "2"
+        }
+      },
+      {
+        "id": 1917,
+        "newly_primary": true,
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.22.768424",
+        "title": "Aiolos is specifically altered in schizophrenia, is expressed in hippocampal neurons and regulates structural synaptic plasticity through complement-mediated mechanisms",
+        "grade": "FULLTEXT",
+        "body_chars": 1469,
+        "excerpt": "## ABSTRACT\n\nAiolos (Ikzf3), a member of the Ikzf family, has been primarily characterized in the immune system, whereas other Ikzf family members have reported roles in the brain ",
+        "metadata": {
+          "doi": "10.64898/2026.11.22.768424",
+          "type": "new results",
+          "server": "biorxiv",
+          "version": "1"
+        }
+      },
+      {
+        "id": 2538,
+        "newly_primary": true,
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.22.768385",
+        "title": "Cell-free DNA from ascites is a suitable source for the identification of driver mutations and aligns well with functional chemoresistance testing in late-stage ovarian cancer patients",
+        "grade": "SUMMARY",
+        "body_chars": 1200,
+        "excerpt": "AimOvarian cancer is the leading cause of cancer-related deaths among gynaecological malignancies. This is mainly caused by late diagnosis and resistance development to standard-of",
+        "metadata": {
+          "doi": "10.64898/2026.11.22.768385",
+          "type": "new results",
+          "server": "biorxiv",
+          "version": "1"
+        }
+      }
+    ]
+  },
+  "MANUAL_1295": {
+    "all": 1,
+    "new": 1,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 1295,
+        "newly_primary": true,
+        "url": "https://arxiv.org/abs/2611.33160",
+        "title": "Context Scaling: A New Frontier of AI Scaling",
+        "grade": "FULLTEXT",
+        "body_chars": 1549,
+        "excerpt": "arXiv:2611.33160v1 Announce Type: new \nAbstract: Many failures of deployed AI arise not from weak inference but from a mismatch between the state a task depends on and the context ",
+        "metadata": {}
+      }
+    ]
+  },
+  "JP_RELEASE": {
+    "all": 30,
+    "new": 30,
+    "content_grades": {
+      "FULLTEXT": 3,
+      "METADATA": 27
+    },
+    "sample": [
+      {
+        "id": 1355,
+        "newly_primary": true,
+        "url": "https://www.env.go.jp/press/press_05876.html",
+        "title": "東アジア酸性雨モニタリングネットワーク(EANET)第28回政府間会合(IG28)及びEANET設立25周年記念式典の結果について",
+        "grade": "FULLTEXT",
+        "body_chars": 2559,
+        "excerpt": "報道発表資料\n                  2026年11月27日\n                  \n                    - \n                      地球環境\n                    \n- \n                      大気環境\n                    \n東ア",
+        "metadata": {}
+      },
+      {
+        "id": 1370,
+        "newly_primary": true,
+        "url": "https://www.env.go.jp/press/press_05839.html",
+        "title": "「令和8年度第60回全国野生生物保護活動発表大会」の開催及び参加校(環境大臣賞等受賞校)の決定について",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {}
+      },
+      {
+        "id": 1384,
+        "newly_primary": true,
+        "url": "https://www.env.go.jp/press/press_05844.html",
+        "title": "「自治体向け衣類回収ガイドラインに関する検討会」(第2回)の開催について",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {}
+      }
+    ]
+  },
+  "STEEL_RELEASE": {
+    "all": 7,
+    "new": 7,
+    "content_grades": {
+      "FULLTEXT": 5,
+      "SUMMARY": 2
+    },
+    "sample": [
+      {
+        "id": 1465,
+        "newly_primary": true,
+        "url": "https://worldsteel.org/media/press-releases/2026/worldsteel-announces-steelchallenge-21-world-championship-finaliststs/",
+        "title": "worldsteel announces steelChallenge-21 World Championship Finalists",
+        "grade": "FULLTEXT",
+        "body_chars": 388,
+        "excerpt": "The Regional Championship of steelChallenge-21 took place online for 24 hours on 17 November 2026, with 1,698 registered participants worldwide — 620 university students, 748 indus",
+        "metadata": {}
+      },
+      {
+        "id": 1669,
+        "newly_primary": true,
+        "url": "https://worldsteel.org/media/press-releases/2026/worldsteel-welcomes-new-members-october-2026/",
+        "title": "worldsteel elects new officers and welcomes new members",
+        "grade": "FULLTEXT",
+        "body_chars": 259,
+        "excerpt": "The Board of Members of worldsteel has today elected its Executive Board of Directors for the 2026/2027 period and welcomed new regular and affiliated members.\nThe post worldsteel ",
+        "metadata": {}
+      },
+      {
+        "id": 1673,
+        "newly_primary": true,
+        "url": "https://worldsteel.org/media/press-releases/2026/worldsteel-short-range-outlook-october-2026/",
+        "title": "worldsteel Short Range Outlook October 2026",
+        "grade": "FULLTEXT",
+        "body_chars": 341,
+        "excerpt": "worldsteel today released its Short Range Outlook (SRO) steel demand forecast for 2026 and 2027. Compared with 2025, worldsteel forecasts that global steel demand will remain essen",
+        "metadata": {}
+      }
+    ]
+  },
+  "US_FEDREG": {
+    "all": 4,
+    "new": 4,
+    "content_grades": {
+      "FULLTEXT": 4
+    },
+    "sample": [
+      {
+        "id": 1895,
+        "newly_primary": true,
+        "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+        "title": "Federal Register :: Addressing Remote Access to Advanced ...",
+        "grade": "FULLTEXT",
+        "body_chars": 196386,
+        "excerpt": "This site displays a prototype of a “Web 2.0” version of the daily Federal Register. It is not an official legal edition of the Federal Register, and does not replace the official ",
+        "metadata": {}
+      },
+      {
+        "id": 2371,
+        "newly_primary": true,
+        "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14542/notice-of-action-brazils-acts-policies-and-practices-related-to-digital-trade-and-electronic-payment",
+        "title": "Federal Register :: Notice of Action: Brazil's Acts, Policies ...",
+        "grade": "FULLTEXT",
+        "body_chars": 90183,
+        "excerpt": "This site displays a prototype of a “Web 2.0” version of the daily Federal Register. It is not an official legal edition of the Federal Register, and does not replace the official ",
+        "metadata": {}
+      },
+      {
+        "id": 2446,
+        "newly_primary": true,
+        "url": "https://www.federalregister.gov/documents/2026/10/14/2026-20941/removing-deference-to-prior-uscis-determinations-of-eligibility",
+        "title": "Removing Deference to Prior USCIS ... - Federal Register",
+        "grade": "FULLTEXT",
+        "body_chars": 98861,
+        "excerpt": "This site displays a prototype of a “Web 2.0” version of the daily Federal Register. It is not an official legal edition of the Federal Register, and does not replace the official ",
+        "metadata": {}
+      }
+    ]
+  },
+  "PYTHON_PEP": {
+    "all": 11,
+    "new": 11,
+    "content_grades": {
+      "SUMMARY": 7,
+      "FULLTEXT": 4
+    },
+    "sample": [
+      {
+        "id": 2137,
+        "newly_primary": true,
+        "url": "https://peps.python.org/pep-8108/",
+        "title": "PEP 8108: 2027 Term Steering Council election",
+        "grade": "SUMMARY",
+        "body_chars": 208,
+        "excerpt": "This document describes the schedule and other details of the 2026 election for the Python steering council, as specified in PEP 13. This is the steering council election for the 2",
+        "metadata": {}
+      },
+      {
+        "id": 2142,
+        "newly_primary": true,
+        "url": "https://peps.python.org/pep-0824/",
+        "title": "PEP 824: None-coalescing operators",
+        "grade": "SUMMARY",
+        "body_chars": 43,
+        "excerpt": "This PEP proposes adding two new operators.",
+        "metadata": {}
+      },
+      {
+        "id": 2147,
+        "newly_primary": true,
+        "url": "https://peps.python.org/pep-0772/",
+        "title": "PEP 772 – Packaging Council governance process | peps.python.org",
+        "grade": "FULLTEXT",
+        "body_chars": 23394,
+        "excerpt": "PEP 772 – Packaging Council governance process PEP 772 – Packaging Council governance process - Author: Barry Warsaw <barry at python.org>, Deb Nicholson <deb at python.org>, Prady",
+        "metadata": {}
+      }
+    ]
+  },
+  "ONS_BULLETIN": {
+    "all": 1,
+    "new": 1,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 2236,
+        "newly_primary": true,
+        "url": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/february2023",
+        "title": "UK trade: February 2023 - Office for National Statistics",
+        "grade": "FULLTEXT",
+        "body_chars": 24820,
+        "excerpt": "1. Main points - The value of goods imports decreased by £0.7 billion (1.4%) in February 2023; after removing the effect of inflation, imports of goods fell by £0.6 billion (1.5%).",
+        "metadata": {}
+      }
+    ]
+  },
+  "FED_RELEASE": {
+    "all": 20,
+    "new": 0,
+    "content_grades": {
+      "FULLTEXT": 6,
+      "METADATA": 14
+    },
+    "sample": [
+      {
+        "id": 2587,
+        "newly_primary": false,
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+        "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "grade": "FULLTEXT",
+        "body_chars": 1209,
+        "excerpt": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions\n\nConsumer Financial Protection Burea",
+        "metadata": {
+          "registry_source_id": "src_bz6jjorth5qgnumq"
+        }
+      },
+      {
+        "id": 2597,
+        "newly_primary": false,
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm",
+        "title": "Federal Reserve Board issues enforcement action with former employee of United Community Bank",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {
+          "registry_source_id": "src_bz6jjorth5qgnumq"
+        }
+      },
+      {
+        "id": 2606,
+        "newly_primary": false,
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+        "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {
+          "registry_source_id": "src_bz6jjorth5qgnumq"
+        }
+      }
+    ]
+  },
+  "PG_RELEASE": {
+    "all": 20,
+    "new": 0,
+    "content_grades": {
+      "FULLTEXT": 6,
+      "METADATA": 14
+    },
+    "sample": [
+      {
+        "id": 2607,
+        "newly_primary": false,
+        "url": "https://www.postgresql.org/docs/19/release-19.html",
+        "title": "19.0",
+        "grade": "FULLTEXT",
+        "body_chars": 44905,
+        "excerpt": "November 19, 2026: PostgreSQL 19 Released!\n\n**Release date:** 2026-11-19\n\nPostgreSQL 19 contains many new features and enhancements, including:\n\n- New REPACK command that reclaims ",
+        "metadata": {
+          "registry_source_id": "src_frwy2iqspql6gaow"
+        }
+      },
+      {
+        "id": 2617,
+        "newly_primary": false,
+        "url": "https://www.postgresql.org/docs/9.6/release-9-6-24.html",
+        "title": "9.6.24",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {
+          "registry_source_id": "src_frwy2iqspql6gaow"
+        }
+      },
+      {
+        "id": 2626,
+        "newly_primary": false,
+        "url": "https://www.postgresql.org/docs/8.2/release-8-2-23.html",
+        "title": "8.2.23",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {
+          "registry_source_id": "src_frwy2iqspql6gaow"
+        }
+      }
+    ]
+  },
+  "UK_REGULATOR": {
+    "all": 80,
+    "new": 0,
+    "content_grades": {
+      "FULLTEXT": 12,
+      "METADATA": 68
+    },
+    "sample": [
+      {
+        "id": 2659,
+        "newly_primary": false,
+        "url": "https://www.gov.uk/drug-safety-update/duvyzat-r-v-givinostat-interim-advice-on-risk-mitigation-measures-following-reports-of-deaths-in-patients-while-taking-givinostat",
+        "title": "Duvyzat®▼ (givinostat): interim advice on risk mitigation measures following reports of deaths in patients while taking givinostat",
+        "grade": "FULLTEXT",
+        "body_chars": 6430,
+        "excerpt": "Summary \n\n There have been several reports internationally of deaths in patients with Duchenne muscular dystrophy (DMD) while being treated with Duvyzat® (givinostat). Following a ",
+        "metadata": {
+          "registry_source_id": "src_ynmnhfs2ss2qfyo3"
+        }
+      },
+      {
+        "id": 2699,
+        "newly_primary": false,
+        "url": "https://www.gov.uk/cma-cases/the-brinks-company-slash-ncr-atleos-corporation-merger-inquiry",
+        "title": "The Brink’s Company / NCR Atleos Corporation merger inquiry",
+        "grade": "FULLTEXT",
+        "body_chars": 3636,
+        "excerpt": "Statutory timetable \n\n \n \n \n Date \n Action \n \n \n \n \n 26 November 2026 \n Consultation on proposed undertakings in lieu of reference \n \n \n 8 October 2026 \n CMA to consider undertakin",
+        "metadata": {
+          "registry_source_id": "src_zk6mtbgkivwdxi24"
+        }
+      },
+      {
+        "id": 2738,
+        "newly_primary": false,
+        "url": "https://www.gov.uk/cma-cases/firstcash-slash-ramsdens-merger-inquiry",
+        "title": "FirstCash / Ramsdens merger inquiry",
+        "grade": "METADATA",
+        "body_chars": 0,
+        "excerpt": "",
+        "metadata": {
+          "registry_source_id": "src_zk6mtbgkivwdxi24"
+        }
+      }
+    ]
+  },
+  "MANUAL_2759": {
+    "all": 1,
+    "new": 0,
+    "content_grades": {
+      "FULLTEXT": 1
+    },
+    "sample": [
+      {
+        "id": 2759,
+        "newly_primary": false,
+        "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+        "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+        "grade": "FULLTEXT",
+        "body_chars": 10248,
+        "excerpt": "At a glance\n\nWhen an AI model is asked to &#8220;forget&#8221; something, current tests mostly check with plain, straightforward questions. A model can pass those tests and still g",
+        "metadata": {
+          "registry_source_id": "src_4rwpphaokciwriid"
+        }
+      }
+    ]
+  }
+}

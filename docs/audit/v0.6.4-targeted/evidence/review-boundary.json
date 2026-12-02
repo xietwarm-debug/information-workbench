@@ -1,0 +1,10 @@
+{
+  "unreviewed": "UNKNOWN",
+  "model_candidate_only": "UNKNOWN",
+  "untrusted_dataset_label_on_unrelated_publication": "UNKNOWN",
+  "repository_url_and_dataset_label_without_controlled_publisher": "UNKNOWN",
+  "self_declared_review_without_authorization": "PRIMARY_RECORD",
+  "wrong_claim_without_pair": false,
+  "self_declared_pair_future_quote_past_claim": true,
+  "snapshot_articles_with_untrusted_review_records": 0
+}

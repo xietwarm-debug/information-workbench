@@ -1,0 +1,241 @@
+{
+  "审计日期": "2026-12-02",
+  "提交": "8bc0763a033f1e2d5cebf510c016eda5e7893d50",
+  "上一轮": "776d769d37aa1470b8b6eff8a15b22ccaa593486",
+  "快照_SHA256": "656ad79439191a818a8fca9984de09cbf8f2c4f624690e1109dc1a12c87313ae",
+  "裁决": {
+    "A": "不通过",
+    "B": "不批准",
+    "F01": "未通过",
+    "F02": "通过"
+  },
+  "对照证据": {
+    "原目录": "docs/audit/v0.6.3-final/，按上一轮 SHA 读取",
+    "F01": "evidence/primary-classification.json；evidence/secondary-in-primary-view.txt",
+    "F02": "evidence/ai-gate-check.json"
+  },
+  "F01": [
+    {
+      "检查": "原始反例和正例；列表、详情与角色标签",
+      "结果": "通过",
+      "专业分析且排除于可读一手": [
+        2762,
+        2760
+      ],
+      "原创研究": [
+        2759,
+        1295
+      ],
+      "官方法规及统计": [
+        1177,
+        2236
+      ],
+      "证据": "evidence/browser-checks.json"
+    },
+    {
+      "检查": "全库规则复算与分层抽查",
+      "结果": "机械复算一致；发现实质性例外",
+      "数目": 2762,
+      "原始记录": 306,
+      "主体声明": 140,
+      "原创研究": 261,
+      "分析": 6,
+      "报道": 84,
+      "社区信号": 28,
+      "UNKNOWN": 1937,
+      "旧标志": 251,
+      "保留": 121,
+      "撤销": 130,
+      "另新增": 586,
+      "原一手规则与独立复算说明": "旧标志按注册表出处重建；新角色对旧库重放正式分类器，逐条比对材料清单；另按来源规则独立抽查文档性质。",
+      "证据": [
+        "evidence/snapshot-audit.json",
+        "evidence/stratified-sample.json"
+      ]
+    },
+    {
+      "检查": "模型候选、第三方数据与正常一手正例",
+      "结果": "模型单独建议未获正式资格；无受控发布身份的伪造 Dataset/DOI 元数据得到 UNKNOWN",
+      "管线": "模拟研究搜索到网页入库与事件关联，包括受控 ONS 页面引用第三方估计。原文中有引文但主张无复核时，effective_is_primary_source 为 false。合成真实配对正例保留，换主张或正文后配对失效。",
+      "证据": [
+        "evidence/focus.log",
+        "evidence/review-boundary.json"
+      ]
+    },
+    {
+      "检查": "未经授权的人工复核标志和配对",
+      "结果": "阻断",
+      "预期": [
+        "UNKNOWN",
+        false
+      ],
+      "实际": [
+        "PRIMARY_RECORD",
+        true
+      ],
+      "范围": "正式分类和主张判断函数的内存输入对照。固定旧快照未见此类配对，没有推定生产数据或对外接口已被写入。",
+      "复现": "从审计根目录运行下列 snapshot_audit.py 命令，比对 review-boundary.json。",
+      "最小修复": "正式复核绑定受控审批记录及目标材料、正文版本、主张和引文。拒绝仅来自普通元数据的复核标志。",
+      "证据": "evidence/review-boundary.json"
+    },
+    {
+      "检查": "可读一手正文可用性",
+      "结果": "阻断",
+      "材料": [
+        425,
+        426
+      ],
+      "规则": "UAE_RELEASE",
+      "每篇正文字符数": 218,
+      "预期": "只有网页模板的条目保留出处，退出可读一手视图，详情使用相应内容等级。",
+      "实际": "按标题查 readable 均为 1 条；详情显示 PRIMARY_STATEMENT、FULLTEXT、完整原文。",
+      "复现": "在副本按证据中的完整标题查询 /latest，打开 /article/425 和 /article/426，并比对 /api/v1/articles 对应筛选结果。",
+      "最小修复": "识别模板、回查快照同类条目并纠正可读性和展示，保留有效正文正例。",
+      "证据": [
+        "evidence/browser-counterexamples/checks.json",
+        "evidence/browser-counterexamples/425-detail.png"
+      ]
+    },
+    {
+      "检查": "存缴类型与内容冲突",
+      "结果": "需人工复核",
+      "材料": [
+        136,
+        2543
+      ],
+      "观察": "Dataset 标签与自述为文章或书的摘要同时存在。快照未提供足够附件证据，不据此推断整个 Zenodo 批次错误。",
+      "证据": "evidence/stratified-sample.json"
+    },
+    {
+      "检查": "历史事件、信号和报告等消费者",
+      "结果": "固定副本逐项对账通过",
+      "事件": 1453,
+      "旧统计发生变化": 1430,
+      "旧弱信号": 21,
+      "待复核反证": 32,
+      "原无影响反证": 3,
+      "信号快照": 192,
+      "简报": 4,
+      "研究报告": 1,
+      "研究任务": 129,
+      "机会假设": 4,
+      "其他受影响行": {
+        "事件材料关联": 1044,
+        "搜索结果": 472,
+        "研究证据发现": 37,
+        "事件主张": 347
+      },
+      "证据": [
+        "evidence/signals-and-counters.json",
+        "evidence/snapshot-audit.json",
+        "evidence/migration.log",
+        "evidence/browser-checks.json"
+      ]
+    }
+  ],
+  "F02": {
+    "结果": "通过",
+    "配置": "独立进程启动时读取部署开关；显式 false 否决数据库偏好。正式客户端在进入调用和重试发包前检查配置。",
+    "入口": "分析队列、研究与简报等任务共用 backend/app/analysis/client.py 的 chat_json。检查代码中的 /chat/completions 发送位置，并结合下列运行验证。",
+    "场景": [
+      [
+        "合成密钥、数据库 enabled=true、IW_AI_ENABLED=false",
+        "禁用进程实收 0 次"
+      ],
+      [
+        "设置 API 写回 enabled=true",
+        "requested_enabled 保留，实际仍关闭，实收 0 次"
+      ],
+      [
+        "服务重启",
+        "先保存 true 偏好，再以 false 启动新进程读取同一临时数据库"
+      ],
+      [
+        "排队任务",
+        "任务实际出队执行，返回 AI_DISABLED，实收 0 次"
+      ],
+      [
+        "直接调用正式客户端",
+        "分类及研究调用均被阻止"
+      ],
+      [
+        "重试",
+        "受控传输在获准首请求返回 429 后施加否决，否决后新增发送 0 次；此处动态替换测试设置以覆盖重试边界"
+      ],
+      [
+        "备用模型",
+        "未识别任务的默认回退及显式指定其他模型均被否决"
+      ],
+      [
+        "合法启用正例",
+        "独立启用进程实收 1 个回环 POST，返回合成 JSON"
+      ]
+    ],
+    "外部模型请求": 0,
+    "证据": [
+      "evidence/ai-loopback.json",
+      "evidence/ai-loopback.log",
+      "evidence/focus.log"
+    ]
+  },
+  "迁移": {
+    "结果": "通过",
+    "验证": [
+      "0017 升 0018",
+      "空库走标准部署入口",
+      "重复升级逐表一致",
+      "降级后所有原始字段逐值相同",
+      "在线备份恢复再升级",
+      "注入事件更新中断，事务回退，重跑成功",
+      "SQLite 完整性与外键",
+      "原文、版本、笔记、URL、引文和来源准入字段保留",
+      "107 个第二轮候选固定快照命中 0、启用 0"
+    ],
+    "核对发布文件": 139,
+    "证据": "evidence/migration.log"
+  },
+  "回归": {
+    "后端": {
+      "通过": 624,
+      "警告": 237
+    },
+    "研究工具": {
+      "通过": 64,
+      "警告": 3
+    },
+    "专项": {
+      "通过": 31,
+      "其中AI门禁": 13,
+      "计入后端全量": true
+    },
+    "前端生产构建": "成功",
+    "隔离浏览器": {
+      "原有检查组": 15,
+      "额外抽查条目": 4
+    },
+    "日志": [
+      "evidence/backend.log",
+      "evidence/research.log",
+      "evidence/build.log",
+      "evidence/focus.log",
+      "evidence/browser.log",
+      "evidence/browser-sample.log"
+    ]
+  },
+  "复跑": {
+    "隔离条件": "固定提交源码解包到审计根的 .audit-runtime/regression，安装或复用测试依赖，设置独立可写的 TEMP、数据和日志目录，运行前显式关闭 AI、两类调度、JS 采集及机会生成。基线参数为上述哈希的固定备份，只向新文件路径写副本。",
+    "固定源码目录命令": [
+      "python -m pytest -q backend/tests",
+      "python -m pytest -q research/v0.6/source_engineering/tests",
+      "python -m pytest -v backend/tests/test_v064_ai_veto.py backend/tests/test_v064_material_role.py backend/tests/test_v064_signal_review.py backend/tests/test_v064_report_history.py",
+      "npm --prefix frontend run build",
+      "python docs/v0.6.4/scripts/verify_migration.py --snapshot <baseline.db> --output-copy <new-migrated.db>",
+      "python docs/v0.6.4/scripts/browser_acceptance.py --snapshot <migrated.db>"
+    ],
+    "审计根目录命令": [
+      "python docs/audit/v0.6.4-targeted/evidence/snapshot_audit.py <baseline.db> <migrated.db>",
+      "python docs/audit/v0.6.4-targeted/evidence/ai_loopback.py",
+      "python docs/audit/v0.6.4-targeted/evidence/browser_sample.py --snapshot <migrated.db>"
+    ]
+  }
+}

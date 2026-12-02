@@ -1,0 +1,25 @@
+{
+  "phases": [
+    {
+      "fresh_process": "seed",
+      "deployment_switch": "true",
+      "requests": 0
+    },
+    {
+      "fresh_process": "disabled",
+      "deployment_switch": "false",
+      "requests": 0
+    },
+    {
+      "fresh_process": "positive",
+      "deployment_switch": "true",
+      "requests": 1
+    }
+  ],
+  "received": [
+    {
+      "path": "/v1/chat/completions",
+      "model": "gpt-4o-mini"
+    }
+  ]
+}

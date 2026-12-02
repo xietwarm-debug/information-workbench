@@ -1,0 +1,454 @@
+{
+  "signals": [
+    {
+      "signal": "WSb9e45542a8c08e95",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 3,
+      "primary_material_count": 0,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 3,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS9764a0f0f71a99fe",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 2,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS6fab1bde34576bed",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 3,
+      "primary_material_count": 0,
+      "analysis_material_count": 2,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS080b5fdb54bc5daa",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 1,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WSdb36b01213e37255",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 0,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 2,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS47d378bdf2185f17",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 1,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS5a1de65f04a1e971",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 4,
+      "primary_material_count": 4,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS7ef8419697998a41",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 3,
+      "primary_material_count": 3,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS00844b75af4a5069",
+      "old_state": "WEAKENING",
+      "deduped_material_count": 2,
+      "primary_material_count": 2,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS06889c4b4990a9e2",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 6,
+      "primary_material_count": 5,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WSabe38f66d68729c9",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 1,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WSd572026873cc34a1",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 2,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WSf3be654077fe9c4a",
+      "old_state": "WEAKENING",
+      "deduped_material_count": 5,
+      "primary_material_count": 1,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 4,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WSb4d4b885610ad471",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 0,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS5d34d9b47604de0b",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 1,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS3d540722d6c24e3a",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 2,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WSc0854133fc2be797",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 2,
+      "primary_material_count": 0,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 2,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS9e6242f94184b9cc",
+      "old_state": "OBSERVING",
+      "deduped_material_count": 3,
+      "primary_material_count": 3,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS169430cb24b964c5",
+      "old_state": "WEAKENING",
+      "deduped_material_count": 2,
+      "primary_material_count": 2,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS96fda0b1a0831238",
+      "old_state": "WEAKENING",
+      "deduped_material_count": 2,
+      "primary_material_count": 2,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 0,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    },
+    {
+      "signal": "WS6c9fefd8bfe68a20",
+      "old_state": "WEAKENING",
+      "deduped_material_count": 2,
+      "primary_material_count": 1,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 1,
+      "independent_organization_count": 0,
+      "independent_source_count": 0,
+      "counter_evidence_count": 0,
+      "state": "PENDING_VERIFICATION",
+      "review_status": "NEEDS_REVIEW"
+    }
+  ],
+  "counter_evidence": [
+    {
+      "id": 1,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 2,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 3,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 4,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 5,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 6,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 7,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 8,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 9,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 10,
+      "before": "NONE",
+      "after": "NONE"
+    },
+    {
+      "id": 11,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 12,
+      "before": "NONE",
+      "after": "NONE"
+    },
+    {
+      "id": 13,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 14,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 15,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 16,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 17,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 18,
+      "before": "NONE",
+      "after": "NONE"
+    },
+    {
+      "id": 19,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 20,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 21,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 22,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 23,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 24,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 25,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 26,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 27,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 28,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 29,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 30,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 31,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 32,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 33,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 34,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    },
+    {
+      "id": 35,
+      "before": "WEAKENS",
+      "after": "PENDING_REVIEW"
+    }
+  ]
+}

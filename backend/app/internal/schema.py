@@ -153,12 +153,85 @@ def ensure_v06_columns() -> None:
         con.close()
 
 
+def ensure_v064_columns() -> None:
+    """幂等补齐 v0.6.4 新增的六维统计、旧分类复核状态与迁移审计表。"""
+    specs: dict[str, list[tuple[str, str]]] = {
+        "events": [
+            ("independent_organization_count", "INTEGER DEFAULT 0"),
+            ("deduped_material_count", "INTEGER DEFAULT 0"),
+            ("analysis_material_count", "INTEGER DEFAULT 0"),
+            ("unknown_role_material_count", "INTEGER DEFAULT 0"),
+            ("derived_taxonomy_version", "VARCHAR(24)"),
+        ],
+        "weak_signals": [
+            ("independent_organization_count", "INTEGER DEFAULT 0"),
+            ("deduped_material_count", "INTEGER DEFAULT 0"),
+            ("analysis_material_count", "INTEGER DEFAULT 0"),
+            ("unknown_role_material_count", "INTEGER DEFAULT 0"),
+            ("taxonomy_version", "VARCHAR(24)"),
+            ("review_status", "VARCHAR(24)"),
+            ("review_note", "TEXT"),
+        ],
+        "daily_briefs": [
+            ("taxonomy_version", "VARCHAR(24)"),
+            ("review_status", "VARCHAR(24)"),
+            ("review_note", "TEXT"),
+        ],
+        "research_reports": [
+            ("taxonomy_version", "VARCHAR(24)"),
+            ("review_status", "VARCHAR(24)"),
+            ("review_note", "TEXT"),
+        ],
+        "opportunity_hypotheses": [
+            ("taxonomy_version", "VARCHAR(24)"),
+            ("review_status", "VARCHAR(24)"),
+            ("review_note", "TEXT"),
+        ],
+    }
+    for table in ("signal_snapshots", "search_tasks"):
+        specs[table] = specs["daily_briefs"]
+    con = raw_connect()
+    try:
+        existing_tables = {
+            r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        for table, cols in specs.items():
+            if table not in existing_tables:
+                continue
+            have = {c[1] for c in con.execute(f'PRAGMA table_info("{table}")').fetchall()}
+            for col_name, col_ddl in cols:
+                if col_name not in have:
+                    con.execute(f'ALTER TABLE "{table}" ADD COLUMN {col_name} {col_ddl}')
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS v064_migration_audit (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id VARCHAR(48) NOT NULL,
+                phase VARCHAR(32) NOT NULL,
+                entity_type VARCHAR(32) NOT NULL,
+                entity_id VARCHAR(64) NOT NULL,
+                before_json TEXT,
+                after_json TEXT,
+                after_sha256 VARCHAR(64) NOT NULL,
+                applied_at VARCHAR(32) NOT NULL
+            )
+        """)
+        con.execute("CREATE INDEX IF NOT EXISTS ix_v064_audit_entity ON v064_migration_audit (entity_type, entity_id)")
+        con.execute("CREATE INDEX IF NOT EXISTS ix_v064_audit_run ON v064_migration_audit (run_id, phase)")
+        con.commit()
+    finally:
+        con.close()
+
+
 def create_all() -> None:
     Base.metadata.create_all(engine)
     with engine.begin() as con:
         con.exec_driver_sql(FTS_SQL)
     ensure_v042_columns()
     ensure_v06_columns()
+    ensure_v064_columns()
+    from ..material_migration import apply
+    with engine.begin() as con:
+        apply(con)
 
 
 def ensure_defaults() -> None:

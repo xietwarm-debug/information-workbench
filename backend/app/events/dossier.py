@@ -21,6 +21,7 @@ from ..db import session_scope
 from ..event_models import (Entity, Event, EventArticle, EventClaim, EventEntity, EventRelation,
                             EventUpdate, UserEventState)
 from ..models import Article, Publisher
+from ..material_evidence import ROLE_LABELS_ZH, classify_material, has_reviewed_direct_claim
 from ..research_models import EvidenceDiscovery
 from . import source_identity as si
 
@@ -53,6 +54,10 @@ def event_articles(event_id: str) -> list[dict]:
             if a is None:
                 continue
             p = s.get(Publisher, a.pub_id) if a.pub_id else None
+            mat = classify_material(a)
+            relation = ea.relation_type
+            if relation == "PRIMARY" and not mat["is_primary"]:
+                relation = "SUPPORTING"
             out.append({
                 "article_id": a.article_id,
                 "title": a.original_title,
@@ -64,18 +69,23 @@ def event_articles(event_id: str) -> list[dict]:
                 "source_tier": a.source_tier,
                 "source_identity": a.source_identity or si.material_key_of(a),
                 "source_identity_kind": a.source_identity_kind,
+                "material_role": mat["role"], "material_role_label": ROLE_LABELS_ZH[mat["role"]],
+                "material_role_basis": mat["basis"],
+                "is_primary_material": mat["is_primary"],
                 "published_at": _iso(a.published_at),
                 "published_precision": getattr(a, "published_precision", None) or ("DAY" if a.published_at else "UNKNOWN"),
                 "collected_at": _iso(a.collected_at),
                 "time_state": a.time_state,
                 "value_tier": a.value_tier,
                 "content_kind": a.content_kind,
-                "relation_type": ea.relation_type,
-                "relation_label": SOURCE_ROLE.get(ea.relation_type, ea.relation_type),
+                "relation_type": relation,
+                "relation_label": SOURCE_ROLE.get(relation, relation),
                 "contribution_type": ea.contribution_type,
                 "match_confidence": ea.match_confidence,
                 "match_reason": ea.match_reason,
                 "is_manual": ea.is_manual,
+                "content_len": len((a.clean_content or "").strip()),
+                "content_grade": a.content_grade or (a.source_metadata or {}).get("content_grade"),
                 "body_chars": len(a.clean_content or ""),
                 "_body": (a.clean_content or ""),
             })
@@ -112,9 +122,11 @@ def _effective_claim_info(s, claim: EventClaim) -> tuple[str, int]:
         if st in ("DIRECTLY_SUPPORTED", "CORROBORATED"):
             st = "INSUFFICIENT_EVIDENCE"
 
-    if st == "CORROBORATED" and ind_cnt < 2:
-        st = "SOURCE_CLAIM"
-    if st == "DIRECTLY_SUPPORTED" and not sup_ids:
+    if st == "CORROBORATED":
+        st = si.reviewed_support_status(s, sup_ids, claim.claim_text)
+    if st == "DIRECTLY_SUPPORTED" and not any(
+        has_reviewed_direct_claim(s.get(Article, aid), claim.claim_text) for aid in sup_ids
+    ):
         st = "INSUFFICIENT_EVIDENCE"
 
     return st, ind_cnt
@@ -173,7 +185,7 @@ def build_dossier(event_id: str) -> dict | None:
         for a in arts:
             if a["published_at"]:
                 timeline.append({"at": a["published_at"], "kind": "REPORTED",
-                                 "label": "信息首次公开" if a["relation_type"] == "PRIMARY" else "后续报道",
+                                 "label": "材料发布",
                                  "precision": a.get("published_precision") or "DAY",
                                  "title": a["title_zh"] or a["title"],
                                  "source": a["publisher"], "article_id": a["article_id"],
@@ -250,11 +262,16 @@ def build_dossier(event_id: str) -> dict | None:
             "first_discovered_at": _iso(e.first_discovered_at),
             "last_updated_at": _iso(e.last_updated_at),
             "last_material_update_at": _iso(e.last_material_update_at),
-            # 四维材料与证据计数（v0.4.2 §7.4）
+            # 六维材料与证据计数（v0.6.4 严格分离去重材料/一手材料/专业分析/未知角色/独立机构/核实证据）
             "article_count": counts["article_count"],
+            "deduped_material_count": counts["deduped_material_count"],
             "primary_material_count": counts["primary_material_count"],
+            "analysis_material_count": counts["analysis_material_count"],
+            "unknown_role_material_count": counts["unknown_role_material_count"],
+            "independent_organization_count": counts["independent_organization_count"],
             "independent_source_count": counts["independent_source_count"],
             "verified_evidence_count": counts["verified_evidence_count"],
+            "derived_taxonomy_version": counts.get("derived_taxonomy_version"),
             "evidence_counts": counts,
             "update_count": e.update_count, "material_update_count": e.material_update_count,
             "claim_count": e.claim_count,
@@ -271,8 +288,12 @@ def build_dossier(event_id: str) -> dict | None:
                 "occurred_at": _iso(e.occurred_at), "occurred_precision": e.occurred_precision,
                 "last_material_update_at": _iso(e.last_material_update_at),
                 "article_count": counts["article_count"],
+                "deduped_material_count": counts["deduped_material_count"],
                 "primary_material_count": counts["primary_material_count"],
-                "independent_source_count": counts["independent_source_count"],
+                "analysis_material_count": counts["analysis_material_count"],
+                "unknown_role_material_count": counts["unknown_role_material_count"],
+                "independent_organization_count": counts["independent_organization_count"],
+            "independent_source_count": counts["independent_source_count"],
                 "verified_evidence_count": counts["verified_evidence_count"],
                 "entities": [{"name": ent.name, "type": ent.entity_type, "role": ee.role,
                               "is_primary": bool(ee.is_primary)} for ent, ee in ents][:12],
@@ -364,9 +385,11 @@ def extract_claims_for_event(event_id: str, *, model: str | None = None) -> dict
             if kind in ("PLAN", "OPINION") and status in ("DIRECTLY_SUPPORTED", "CORROBORATED"):
                 status = "SOURCE_CLAIM"
             ind_cnt = si.count_independent_sources_for_articles(sup, session=s)
-            if status == "CORROBORATED" and ind_cnt < 2:
+            if status == "CORROBORATED":  # Model-selected IDs alone do not verify this claim.
                 status = "SOURCE_CLAIM"
-            if status == "DIRECTLY_SUPPORTED" and not sup:
+            if status == "DIRECTLY_SUPPORTED" and not any(
+                has_reviewed_direct_claim(s.get(Article, aid), text) for aid in sup
+            ):
                 status = "INSUFFICIENT_EVIDENCE"
             now_dt = datetime.now(timezone.utc).replace(tzinfo=None)
             s.add(EventClaim(event_id=event_id, claim_text=text[:800],

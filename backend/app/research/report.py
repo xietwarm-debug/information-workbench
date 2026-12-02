@@ -7,6 +7,8 @@ research/report.py —— 用户主动研究报告（任务书 §27）
 """
 from __future__ import annotations
 
+from ..material_migration import archive_document
+
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -59,7 +61,7 @@ def build(task_id: str, *, model: str | None = None) -> dict:
                            FROM evidence_discoveries d JOIN articles a
                              ON a.article_id = d.article_id
                            WHERE d.task_id = ?
-                             AND COALESCE(d.quote_verified, 0) = 1
+                             AND COALESCE(d.quote_verified, 0) = 1 AND d.verification_status = 'CURRENT'
                              AND COALESCE(d.final_evidence_class, d.evidence_class, '') IN (
                                  'NEW_FACT_EVIDENCE','INDEPENDENT_CORROBORATION',
                                  'CONTRADICTING_EVIDENCE','CORRECTION','CORRECTION_EVIDENCE'
@@ -112,7 +114,13 @@ def build(task_id: str, *, model: str | None = None) -> dict:
             "occurred_at": (d or {}).get("occurred_at"),
             "occurred_precision": (d or {}).get("occurred_precision"),
             "existing_articles": len((d or {}).get("articles") or []),
-            "independent_materials": (d or {}).get("independent_identity_count"),
+            "deduped_materials": (d or {}).get("deduped_material_count"),
+            "primary_materials": (d or {}).get("primary_material_count"),
+            "analysis_materials": (d or {}).get("analysis_material_count"),
+            "unknown_role_materials": (d or {}).get("unknown_role_material_count"),
+            "independent_organizations": (d or {}).get("independent_organization_count"),
+            "independent_sources": (d or {}).get("independent_source_count"),
+            "verified_evidence": (d or {}).get("verified_evidence_count"),
         },
         "3_scope": {"mode": t.get("mode"), "task_type": t.get("task_type"),
                     "budget_limit": t.get("budget_limit"),
@@ -129,7 +137,7 @@ def build(task_id: str, *, model: str | None = None) -> dict:
                                     "title": e["original_title"], "url": e["original_url"],
                                     "type": e["discovery_type"],
                                     "independent": bool(e["is_independent"])}
-                                   for e in discoveries],
+                                   for e in discoveries if e["is_independent"]],
         "8_viewpoints": [{"text": c["text"], "claimant": c.get("claimant"),
                           "status": c["status"]} for c in other],
         "9_disputes": disputes,
@@ -147,6 +155,8 @@ def build(task_id: str, *, model: str | None = None) -> dict:
         "ai_summary": ai.get("summary"),
         "ai_status": ai_status,
     }
+    review_status = "NEEDS_REVIEW" if t.get("review_status") == "NEEDS_REVIEW" else "AUTO"
+    review_note = t.get("review_note") if review_status == "NEEDS_REVIEW" else None
     md = render_markdown(t, sections)
     rid = "RR" + hashlib.sha1(task_id.encode("utf-8")).hexdigest()[:18]
     with session_scope() as s:
@@ -157,14 +167,22 @@ def build(task_id: str, *, model: str | None = None) -> dict:
                                  title=("研究报告：" + (asked or "")[:100]),
                                  question=asked, sections=sections, markdown=md,
                                  credits=credits,
+                                 taxonomy_version="v0.6.4",
+                                 review_status=review_status,
+                                 review_note=review_note,
                                  created_at=datetime.now(timezone.utc))
             s.add(row)
         else:
+            archive_document(s, row)
             row.sections = sections
             row.markdown = md
             row.credits = credits
+            row.taxonomy_version = "v0.6.4"
+            row.review_status = review_status
+            row.review_note = review_note
             row.created_at = datetime.now(timezone.utc)
     return {"ok": True, "report_id": rid, "task_id": task_id, "ai_status": ai_status,
+            "taxonomy_version": "v0.6.4", "review_status": review_status, "review_note": review_note,
             "credits": credits, "markdown": md, "sections": sections}
 
 
@@ -182,8 +200,9 @@ def render_markdown(t: dict, sec: dict) -> str:
           "- 概述：%s" % (b.get("summary") or "—"),
           "- 发生时间：%s（精度 %s）" % (b.get("occurred_at") or "未知",
                                        b.get("occurred_precision") or "UNKNOWN"),
-          "- 现有材料：%s 篇 / %s 个独立原始材料" % (b.get("existing_articles"),
-                                                    b.get("independent_materials")), ""]
+          "- 收录 %s 篇，去重材料 %s，独立发布机构 %s" % (b.get("existing_articles"), b.get("deduped_materials"), b.get("independent_organizations")),
+          "- 一手材料 %s，专业分析及报道 %s，角色待核验 %s，已核验具体事实证据 %s" % (
+              b.get("primary_materials"), b.get("analysis_materials"), b.get("unknown_role_materials"), b.get("verified_evidence")), ""]
     s = sec["3_scope"]
     L += ["## 3 搜索范围", "- 模式：%s｜类型：%s｜预算：%s credits｜最多 %s 轮" %
           (s.get("mode"), s.get("task_type"), s.get("budget_limit"), s.get("max_iterations")),
@@ -195,7 +214,7 @@ def render_markdown(t: dict, sec: dict) -> str:
                                                     q.get("valid_results")))
     if not sec["4_queries"]:
         L.append("- （未执行查询）")
-    L += ["", "## 5 原始信息来源（按质量分排序）"]
+    L += ["", "## 5 检索到的材料（按质量分排序）"]
     for x in sec["5_sources"][:15]:
         L.append("- %s｜%s｜%s｜分 %s｜%s" % (x.get("title") or "-", x.get("domain") or "-",
                                             x.get("url") or "-", x.get("score"),
@@ -251,7 +270,7 @@ def render_markdown(t: dict, sec: dict) -> str:
 def export(report_id: str, out_dir: Path) -> dict:
     con = raw_connect()
     try:
-        r = con.execute("SELECT task_id, markdown FROM research_reports WHERE "
+        r = con.execute("SELECT task_id, markdown, review_note, review_status FROM research_reports WHERE "
                         "report_id = ?", (report_id,)).fetchone()
     finally:
         con.close()
@@ -260,15 +279,18 @@ def export(report_id: str, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / ("%s-%s.md" % (report_id, (r[0] or "")[:20]))
     body = r[1] or ""
+    note = r[2] or ("历史报告待复核" if r[3] == "NEEDS_REVIEW" else None)
+    if note:
+        body = body.replace(AUTO_BEGIN, AUTO_BEGIN + "\n\n> " + note, 1) if AUTO_BEGIN in body else "> " + note + "\n\n" + body
     if path.exists():
         old = path.read_text(encoding="utf-8", errors="replace")
         if AUTO_BEGIN in old and AUTO_END in old:
-            pre = old.split(AUTO_BEGIN)[0]
             post = old.split(AUTO_END, 1)[1]
-            path.write_text(pre + body + post, encoding="utf-8")
+            generated = body.partition(AUTO_END)[0] + AUTO_END
+            path.write_text(generated + post, encoding="utf-8")
         elif NOTE_MARK in old:
             user = old.split(NOTE_MARK, 1)[1]
-            path.write_text(body + NOTE_MARK + user, encoding="utf-8")
+            path.write_text(body.partition(NOTE_MARK)[0] + NOTE_MARK + user, encoding="utf-8")
         else:
             path.write_text(body + "\n" + old, encoding="utf-8")
     else:

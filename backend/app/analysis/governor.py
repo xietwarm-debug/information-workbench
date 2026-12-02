@@ -225,14 +225,10 @@ def reserved_credits() -> float:
 
 def daily_credit_remaining() -> float | None:
     """返回全局当日剩余 AI credit（已扣在途预留）；AI 未启用或未设正数上限时返回 None。"""
-    from ..config import settings
     from .client import _today_usage_full
 
     cfg = ai_runtime_config()
-    db_ai = get_setting("ai", {}) or {}
-    enabled = bool(cfg.get("enabled")) or bool(db_ai.get("enabled")) or bool(
-        getattr(settings, "ai_enabled", False)
-    )
+    enabled = bool(cfg.get("enabled"))
     limit = float(cfg.get("daily_credit_limit") or 0.0)
     if not enabled or limit <= 0:
         return None

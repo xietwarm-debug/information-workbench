@@ -12,6 +12,7 @@ from ..db import raw_connect, session_scope
 from ..models import (Article, ArticleAnalysis, Channel, Publisher, Subscription,
                       UserArticleState)
 from ..search import fts_service
+from ..material_evidence import ANALYSIS_ROLES
 from .common import ApiError, Page, article_card, iso
 
 router = APIRouter(tags=["articles"])
@@ -193,7 +194,7 @@ def _base_query():
 QUALITY_TABS = {
     "all": "全部信息",
     "high_value": "高价值信息（S/A）",
-    "primary": "一手信息（L1）",
+    "primary": "一手材料",
     "research": "专业研究（论文/数据集/科研）",
     "backfill": "历史补采",
     "pending": "尚待分析（U）",
@@ -217,6 +218,7 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
                   time_state: str | None = None, include_backfill: bool = True,
                   domain_scope: str = "any", material_view: str = "all",
                   content_grade: str | None = None, publisher_role: str | None = None,
+                  material_role: str | None = None,
                   exclude_future: bool = False):
     with session_scope() as s:
         if q:
@@ -233,7 +235,7 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
         if qs == "high_value":
             base = base.where(Article.value_tier.in_(("S", "A")))
         elif qs == "primary":
-            base = base.where(Article.source_tier == "L1")
+            pass  # Article evidence role is evaluated below, before pagination.
         elif qs == "research":
             base = base.where(Article.content_kind.in_(("PAPER", "DATASET", "SCIENCE")))
         elif qs == "backfill":
@@ -263,19 +265,40 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
         from ..events.source_identity import _load_registry
         lookup = _load_registry(s)
         eligible = []
-        counts = {"future": 0, "no_body": 0, "index": 0}
+        counts = {
+            "future": 0, "no_body": 0, "index": 0, "nonprimary": 0,
+            "primary": 0, "original_research": 0, "analysis": 0, "unknown": 0,
+        }
+        matching_count = 0
         candidates = s.execute(base).all()
         now = datetime.now(timezone.utc).replace(tzinfo=None)
+        wanted_roles = (
+            {r.strip().upper() for r in material_role.split(",") if r.strip()}
+            if material_role else None
+        )
         for a, an, pub, st in candidates:
             fields = material_fields(a, lookup)
             future = a.time_state == "FUTURE_DATE" or (a.published_at is not None and a.published_at.replace(tzinfo=None) > now)
             no_body = not (a.clean_content or "").strip() or fields["content_grade"] in ("METADATA", "MISSING")
             nonprimary = not fields["is_primary_material"]
+            role = fields['material_role']
+            if qs == 'primary' and nonprimary: continue
             if content_grade and fields["content_grade"] not in content_grade.split(","): continue
             if publisher_role and fields["publisher_role"] not in publisher_role.split(","): continue
+            if wanted_roles and role not in wanted_roles: continue
             if exclude_future and future: continue
-            counts["future"] += int(future); counts["no_body"] += int(no_body); counts["index"] += int(nonprimary)
+            matching_count += 1
+            counts["future"] += int(future); counts["no_body"] += int(no_body)
+            counts["index"] += int(role in ('INDEX_OR_AGGREGATOR', 'REPRINT_OR_MIRROR'))
+            counts["nonprimary"] += int(nonprimary)
+            counts["primary"] += int(fields["is_primary_material"])
+            counts["original_research"] += int(role == 'ORIGINAL_RESEARCH')
+            counts["analysis"] += int(role in ANALYSIS_ROLES)
+            counts["unknown"] += int(role == 'UNKNOWN')
             if material_view == "readable" and (future or no_body or nonprimary): continue
+            if material_view == "original_research" and (future or no_body or role != 'ORIGINAL_RESEARCH'): continue
+            if material_view == "analysis" and (future or no_body or role not in ANALYSIS_ROLES): continue
+            if material_view == "unknown" and role != 'UNKNOWN': continue
             eligible.append(a.article_id)
         base = base.where(Article.article_id.in_(eligible))
         sub = base.subquery()
@@ -293,8 +316,8 @@ def list_articles(page: int = Query(1, ge=1), size: int = Query(30, ge=1, le=200
         rows = s.execute(base.offset((page - 1) * size).limit(size)).all()
         items = [article_card(a, an, pub, st) for a, an, pub, st in rows]
     result = Page(items, total, page, size).as_dict()
-    result["material_summary"] = {"total": len(candidates), "visible": total,
-                                  "hidden": len(candidates)-total, "counts": counts}
+    result["material_summary"] = {"total": matching_count, "visible": total,
+                                  "hidden": matching_count-total, "counts": counts}
     return result
 
 

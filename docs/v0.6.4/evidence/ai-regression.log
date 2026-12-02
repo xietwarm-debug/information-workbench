@@ -1,0 +1,281 @@
+..........................FF....................................FF...    [100%]
+================================== FAILURES ===================================
+__________________ test_one_log_per_attempt_no_double_count ___________________
+
+client = <starlette.testclient.TestClient object at 0x000001A0AB56BFE0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A0ADD68E30>
+
+    def test_one_log_per_attempt_no_double_count(client, monkeypatch):
+        """模型返回非法 JSON 后重试成功：每次尝试只能落一条账"""
+        from app.analysis import client as cl
+        from app.models import AiUsageLog
+    
+        _ai_on(monkeypatch)
+    
+        calls = {"n": 0}
+    
+        class FakeResp:
+            def __init__(self, payload):
+                self.status_code = 200
+                self._p = payload
+    
+            def json(self):
+                return self._p
+    
+        payloads = [
+            {"choices": [{"message": {"content": '{"a": 1'}, "finish_reason": "length"}],
+             "usage": {"prompt_tokens": 10, "completion_tokens": 5, "credit": 0.3}},
+            {"choices": [{"message": {"content": '{"a": 1}'}, "finish_reason": "stop"}],
+             "usage": {"prompt_tokens": 10, "completion_tokens": 5, "credit": 0.3}},
+        ]
+    
+        class FakeClient:
+            def __init__(self, *a, **k):
+                pass
+    
+            def __enter__(self):
+                return self
+    
+            def __exit__(self, *a):
+                return False
+    
+            def post(self, *a, **k):
+                i = min(calls["n"], 1)
+                calls["n"] += 1
+                return FakeResp(payloads[i])
+    
+        monkeypatch.setattr(cl.httpx, "Client", FakeClient)
+        with session_scope() as s:
+            n0 = s.query(AiUsageLog).filter(AiUsageLog.model == "test-model-nodouble").count()
+>       r = cl.chat_json("classify", "s", "u", model="test-model-nodouble", stage=2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_stability_v023.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+task = 'classify', system = 's', user = 'u', article_id = None
+model = 'test-model-nodouble', temperature = 0.1, max_tokens = None, stage = 2
+
+    def chat_json(task: str, system: str, user: str, *, article_id: int | None = None,
+                  model: str | None = None, temperature: float = 0.1,
+                  max_tokens: int | None = None, stage: int | None = None) -> dict:
+        """调用模型并解析 JSON；失败抛异常（绝不返回假数据）
+    
+        v0.2.3 修复三个记账/预算缺陷：
+        1. **一次尝试只写一条账**：v0.2.2 在校验 JSON 之前就写了 ok=True，解析失败后又写一条
+           ok=False，同一次调用被记两遍（成本重复计入）。
+        2. **失败调用也计花费**：模型已返回但内容为空/被截断时，反代照样扣 credit，
+           这条账必须带 credits 落库，否则预算被低估。
+        3. **重试之间复查预算**：v0.2.2 只在函数入口检查一次，重试循环可以把预算打穿。
+        """
+        cfg = ai_runtime_config()
+        if cfg.get("deployment_forced_disabled"):
+>           raise AiNotConfigured("AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭")
+E           app.analysis.client.AiNotConfigured: AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭
+
+backend\app\analysis\client.py:146: AiNotConfigured
+_____________________ test_budget_gate_blocks_before_call _____________________
+
+client = <starlette.testclient.TestClient object at 0x000001A0AB56BFE0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A0ADD22F90>
+
+    def test_budget_gate_blocks_before_call(client, monkeypatch):
+        from app.analysis import client as cl
+        from app.analysis.client import AiBudgetExceeded
+    
+        _ai_on(monkeypatch)
+        monkeypatch.setattr(cl, "_today_usage_full", lambda: (0, 0.0, 10_000.0))
+        monkeypatch.setattr(cl.httpx, "Client", lambda *a, **k: (_ for _ in ()).throw(
+            AssertionError("预算已超时不得发起 HTTP 调用")))
+        with pytest.raises(AiBudgetExceeded):
+>           cl.chat_json("classify", "s", "u", model="test-model-budget")
+
+backend\tests\test_stability_v023.py:310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+task = 'classify', system = 's', user = 'u', article_id = None
+model = 'test-model-budget', temperature = 0.1, max_tokens = None, stage = None
+
+    def chat_json(task: str, system: str, user: str, *, article_id: int | None = None,
+                  model: str | None = None, temperature: float = 0.1,
+                  max_tokens: int | None = None, stage: int | None = None) -> dict:
+        """调用模型并解析 JSON；失败抛异常（绝不返回假数据）
+    
+        v0.2.3 修复三个记账/预算缺陷：
+        1. **一次尝试只写一条账**：v0.2.2 在校验 JSON 之前就写了 ok=True，解析失败后又写一条
+           ok=False，同一次调用被记两遍（成本重复计入）。
+        2. **失败调用也计花费**：模型已返回但内容为空/被截断时，反代照样扣 credit，
+           这条账必须带 credits 落库，否则预算被低估。
+        3. **重试之间复查预算**：v0.2.2 只在函数入口检查一次，重试循环可以把预算打穿。
+        """
+        cfg = ai_runtime_config()
+        if cfg.get("deployment_forced_disabled"):
+>           raise AiNotConfigured("AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭")
+E           app.analysis.client.AiNotConfigured: AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭
+
+backend\app\analysis\client.py:146: AiNotConfigured
+_____ test_budget_overrun_global_governor_ceiling_and_unconfirmed_status ______
+
+db = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A0ADF33980>
+
+    def test_budget_overrun_global_governor_ceiling_and_unconfirmed_status(db, monkeypatch):
+        # 1) 超支（actual > reserved）全额入账并阻断后续超限预留
+        tid = L.create_task(question="超支与治理联动", budget=0.50)["task_id"]
+        r = B.reserve(tid, 0.20, "AI", provider="llm", detail="heavy_call")
+        B.settle(tid, 0.20, 0.55, "AI", provider="llm", ok=True, confirmed=True,
+                 detail="heavy_call", reservation_id=r["reservation_id"])
+        sm = B.summarise(tid)
+        assert sm["spent"] == pytest.approx(0.55, abs=1e-5)
+        assert sm["remaining"] == pytest.approx(-0.05, abs=1e-5)
+        row = _rows("SELECT actual, released, detail FROM budget_ledger WHERE reservation_id = ?",
+                    (r["reservation_id"],))[0]
+        assert row["actual"] == pytest.approx(0.55, abs=1e-5)
+        assert row["released"] == 0.0
+        assert "overrun(" in (row["detail"] or "")
+    
+        with pytest.raises(B.BudgetExceeded):
+            B.reserve(tid, 0.01, "AI", provider="llm")
+    
+        # 2) 未确认外部搜索调用必须把 cost_status 标为 PARTIAL_UNCONFIRMED
+        tid2 = L.create_task(question="未定价搜索成本状态", budget=2.0)["task_id"]
+        rs = B.reserve(tid2, 0.01, "SEARCH", provider="bing")
+        B.settle(tid2, 0.01, 0.0, "SEARCH", provider="bing", ok=True, confirmed=False,
+                 reservation_id=rs["reservation_id"])
+        sm2 = B.summarise(tid2)
+        assert sm2["unconfirmed_calls"] == 1
+        assert sm2["has_unconfirmed_cost"] is True
+        assert sm2["cost_status"] == "PARTIAL_UNCONFIRMED"
+    
+        # 3) 全局 AI governor 当日额度上限低于任务预算时，reserve("AI") 必须被全局上限拦住
+        tid3 = L.create_task(question="全局日上限约束", budget=10.0)["task_id"]
+        monkeypatch.setattr(settings, "ai_enabled", True)
+        monkeypatch.setattr(settings, "ai_api_key", "sk-test-governor-limit-123456")
+        prev_ai_cfg = settings_service.get("ai", {})
+        try:
+            settings_service.set_many({"ai": {**prev_ai_cfg, "enabled": True, "daily_credit_limit": 0.30}})
+            with session_scope() as s:
+                s.add(AiUsageLog(
+                    task="test_seed", model="gpt-test", tokens_in=100, tokens_out=50,
+                    cost_usd=0.01, credits=0.22, ok=True,
+                    called_at=datetime.now(timezone.utc),
+                ))
+            # 任务自身还有 10.0，但全局今日只剩 ~0.08 < 0.20 -> 必须抛 BudgetExceeded
+>           with pytest.raises(B.BudgetExceeded) as ei:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BudgetExceeded
+
+backend\tests\test_v042_reliability_budget.py:369: Failed
+_____ test_ai_call_error_carries_credits_and_planner_settles_failed_spend _____
+
+db = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A0ADFDEF90>
+
+    def test_ai_call_error_carries_credits_and_planner_settles_failed_spend(db, monkeypatch):
+        # 3a) 验证 client.chat_json 在截断重试失败抛 AiCallError 时携带累计真实 credits 与 tokens
+        monkeypatch.setattr(settings, "ai_enabled", True)
+        monkeypatch.setattr(settings, "ai_api_key", "sk-test-valid-placeholder-999999")
+        monkeypatch.setattr(settings, "ai_retries", 0)
+        prev_ai_cfg = settings_service.get("ai", {})
+        settings_service.set_many({"ai": {**prev_ai_cfg, "enabled": True}})
+    
+        class _FakeResp:
+            status_code = 200
+            text = '{"choices":[{"message":{"content":"{truncated"},"finish_reason":"length"}]}'
+    
+            def json(self):
+                return {
+                    "choices": [{"message": {"content": "{truncated_json"}, "finish_reason": "length"}],
+                    "usage": {"prompt_tokens": 120, "completion_tokens": 80, "credits": 0.14},
+                }
+    
+        class _FakeHttpClient:
+            def __init__(self, *a, **kw):
+                pass
+    
+            def __enter__(self):
+                return self
+    
+            def __exit__(self, *a):
+                return False
+    
+            def post(self, *a, **kw):
+                return _FakeResp()
+    
+        monkeypatch.setattr(httpx, "Client", _FakeHttpClient)
+        try:
+            with pytest.raises(ai_client.AiCallError) as exc_info:
+>               ai_client.chat_json("research_plan", "sys", "usr")
+
+backend\tests\test_v042_reliability_budget.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+task = 'research_plan', system = 'sys', user = 'usr', article_id = None
+model = None, temperature = 0.1, max_tokens = None, stage = None
+
+    def chat_json(task: str, system: str, user: str, *, article_id: int | None = None,
+                  model: str | None = None, temperature: float = 0.1,
+                  max_tokens: int | None = None, stage: int | None = None) -> dict:
+        """调用模型并解析 JSON；失败抛异常（绝不返回假数据）
+    
+        v0.2.3 修复三个记账/预算缺陷：
+        1. **一次尝试只写一条账**：v0.2.2 在校验 JSON 之前就写了 ok=True，解析失败后又写一条
+           ok=False，同一次调用被记两遍（成本重复计入）。
+        2. **失败调用也计花费**：模型已返回但内容为空/被截断时，反代照样扣 credit，
+           这条账必须带 credits 落库，否则预算被低估。
+        3. **重试之间复查预算**：v0.2.2 只在函数入口检查一次，重试循环可以把预算打穿。
+        """
+        cfg = ai_runtime_config()
+        if cfg.get("deployment_forced_disabled"):
+>           raise AiNotConfigured("AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭")
+E           app.analysis.client.AiNotConfigured: AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭
+
+backend\app\analysis\client.py:146: AiNotConfigured
+============================== warnings summary ===============================
+backend/tests/test_v064_ai_veto.py::test_settings_api_cannot_override_deployment_veto
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/tests/test_v064_ai_veto.py::test_settings_api_cannot_override_deployment_veto
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_v064_ai_veto.py::test_settings_api_cannot_override_deployment_veto
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_v064_ai_veto.py::test_settings_api_cannot_override_deployment_veto
+backend/tests/test_v064_ai_veto.py::test_settings_api_cannot_override_deployment_veto
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_v064_ai_veto.py::test_settings_api_cannot_override_deployment_veto
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_v042_reliability_budget.py: 12 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_stability_v023.py::test_one_log_per_attempt_no_double_count
+FAILED backend/tests/test_stability_v023.py::test_budget_gate_blocks_before_call
+FAILED backend/tests/test_v042_reliability_budget.py::test_budget_overrun_global_governor_ceiling_and_unconfirmed_status
+FAILED backend/tests/test_v042_reliability_budget.py::test_ai_call_error_carries_credits_and_planner_settles_failed_spend
+4 failed, 65 passed, 18 warnings in 3.43s

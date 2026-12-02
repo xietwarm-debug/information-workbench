@@ -275,8 +275,8 @@ export default function WeakSignals() {
         />
         <MetricCard
           compact
-          label="最低 L1/L2 一手比"
-          value={summaryStats.min_primary_ratio ?? "≥ 40%"}
+          label="平均一手材料占比"
+          value={summaryStats.min_primary_ratio ?? "暂无样本"}
           sublabel="遏制同源营销回声"
         />
       </div>
@@ -337,7 +337,7 @@ export default function WeakSignals() {
                 1. 去偏置准入门槛
               </div>
               <p className="mt-1 leading-relaxed text-slate-500 dark:text-slate-400">
-                候选信号必须剥离同源通稿转发，满足至少 2 个独立机构或 L1/L2 高一手权重异常密度，防止营销泡沫混入。
+                候选信号必须剥离同源通稿转发，按独立信源与材料角色计算证据密度，防止营销泡沫混入。
               </p>
             </div>
             <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
@@ -420,6 +420,7 @@ export default function WeakSignals() {
                           {kindMeta.label}
                         </span>
                       )}
+                      {sig.review_status === "NEEDS_REVIEW" && <span className="chip">历史信号待复核</span>}
                       {sig.domain && <span className="chip">{sig.domain}</span>}
                     </div>
                     {sig.score_total != null && (
@@ -488,6 +489,8 @@ export default function WeakSignals() {
                         >
                           {weakSignalStateMeta(activeSummary.state).label}
                         </span>
+                        {activeSummary.review_status === "NEEDS_REVIEW" && <span className="chip">历史信号待复核</span>}
+                        {activeSummary.hypothesis_review_status === "NEEDS_REVIEW" && <span className="chip">历史机会假设待复核</span>}
                         <span className="font-mono text-[10px] text-slate-400">
                           {activeSummary.signal_id}
                         </span>

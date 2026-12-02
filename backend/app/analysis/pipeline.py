@@ -427,6 +427,15 @@ def _persist_basic(article_id: int, r: dict) -> None:
             a.content_kind = kind
         if d.get("topics"):
             a.topic_tags = ",".join(str(x) for x in d["topics"][:6])[:300]
+        if d.get("source_type") or d.get("material_role"):
+            from ..material_evidence import record_model_role_candidate
+            a.source_metadata = record_model_role_candidate(
+                a.source_metadata if isinstance(a.source_metadata, dict) else {},
+                suggested_source_type=str(d.get("source_type") or "") or None,
+                suggested_role=str(d.get("material_role") or "") or None,
+                source="analysis_l2_basic",
+                reason="模型基础分析候选建议（不可自动覆盖文章级证据角色）",
+            )
         a.processing_status = "ANALYZED"
         a.ai_level = max(a.ai_level or 0, STAGE_BASIC)
 

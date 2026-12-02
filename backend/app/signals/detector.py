@@ -486,6 +486,7 @@ def detect_candidates(
         ).fetchone() is not None
         article_columns = {row[1] for row in con.execute("PRAGMA table_info(articles)")}
         _extra_cols = ", a.source_metadata" if "source_metadata" in article_columns else ", NULL AS source_metadata"
+        _extra_cols += ", a.original_url" if "original_url" in article_columns else ", NULL AS original_url"
         _extra_join = ""
         from ..events import source_identity as article_identity
         identity_lookup = article_identity._load_registry(connection=con)
@@ -603,7 +604,14 @@ def detect_candidates(
                     metadata = json.loads(metadata)
                 except (ValueError, TypeError):
                     metadata = None
-            identity_article = SimpleNamespace(article_id=aid, pub_id=rec.get("pub_id"), source_metadata=metadata)
+            identity_article = SimpleNamespace(article_id=aid, pub_id=rec.get("pub_id"), original_url=rec.get("original_url"),
+                                               discovery_method=rec.get("discovery_method"), source_metadata=metadata)
+            from ..material_evidence import classify_material
+            mat = classify_material(identity_article)
+            rec['material_role'] = mat['role']
+            rec['is_primary_material'] = mat['is_primary']
+            rec['is_analysis_material'] = mat['is_analysis']
+            rec['is_unknown_material'] = mat['is_unknown']
             resolved = article_identity.independence_of_article(identity_article, lookup=identity_lookup)
             rec["pub_key"], rec["indep_uncertain"] = resolved.key, resolved.uncertain
             if not resolved.independent or resolved.uncertain:
@@ -736,8 +744,12 @@ def detect_candidates(
                 continue
 
             aid_list = [int(x["article_id"]) for x in r_arts]
-            ind_sources = si.count_independent_sources_for_articles(aid_list)
+            identities = si.count_independent_detail(aid_list)
+            ind_sources = identities["independent_source_count"]
             distinct_mats = len({x["mat_key"] for x in r_arts})
+            primary_mats = len({x['mat_key'] for x in r_arts if x['is_primary_material']})
+            analysis_mats = len({x['mat_key'] for x in r_arts if x.get('is_analysis_material')})
+            unknown_mats = len({x['mat_key'] for x in r_arts if x.get('is_unknown_material')})
             reprint_filtered = max(0, raw_mentions - distinct_mats)
 
             pub_Counter = Counter(x["pub_key"] for x in r_arts)
@@ -782,8 +794,7 @@ def detect_candidates(
             new_pub_share = (new_pub_mentions / raw_mentions) if baseline_pubs else 0.0
 
             # L1/L2 一手比例、机构类型多样性与领域分布
-            l1_l2_cnt = sum(1 for x in r_arts if (x.get("source_tier") or "") in ("L1", "L2"))
-            l1_l2_ratio = l1_l2_cnt / raw_mentions
+            primary_ratio = primary_mats / distinct_mats
             inst_types = {str(x.get("pub_type") or "机构") for x in r_arts if x.get("pub_type")}
             dom_Counter = Counter(x["primary_domain"] for x in r_arts if x.get("primary_domain"))
             primary_dom = dom_Counter.most_common(1)[0][0] if dom_Counter else "信息技术与人工智能"
@@ -796,11 +807,11 @@ def detect_candidates(
             for x in sorted(
                 r_arts,
                 key=lambda item: (
-                    0 if (item.get("source_tier") or "") == "L1" else 1,
+                    0 if item["is_primary_material"] else 1,
                     -(len(item.get("clean_body") or "")),
                 ),
             ):
-                if x["mat_key"] in seen_mats_ev and len(evidence_items) >= 4:
+                if x["mat_key"] in seen_mats_ev:
                     continue
                 seen_mats_ev.add(x["mat_key"])
                 vq = _extract_verified_quote(x.get("clean_body"), kws)
@@ -839,10 +850,10 @@ def detect_candidates(
 
             score_pack = scoring.compute_scores(
                 independent_source_count=ind_sources,
-                primary_material_count=distinct_mats,
+                primary_material_count=primary_mats,
                 raw_mention_count=raw_mentions,
                 reprint_filtered_count=reprint_filtered,
-                l1_l2_ratio=l1_l2_ratio,
+                primary_ratio=primary_ratio,
                 verified_quote_ratio=verified_ratio,
                 publisher_entropy=pub_entropy,
                 distinct_institution_types=max(1, len(inst_types)),
@@ -893,11 +904,11 @@ def detect_candidates(
             if ckey.startswith("concept:") and len(evidence_items) >= 2:
                 # 为多源实体概念生成更可读的中文标题
                 lead_term = kws[0] if kws else ckey.replace("concept:", "")
-                title_final = f"围绕「{lead_term}」的跨机构一手技术/政策动态升温（{ind_sources} 独立源）"
+                title_final = f"围绕「{lead_term}」的跨机构技术/政策动态升温（{ind_sources} 独立源）"
 
             what_changed = (
                 f"在 {recent_start.strftime('%Y-%m-%d')} 至 {as_of_dt.strftime('%Y-%m-%d')} 窗口内，"
-                f"共 {ind_sources} 个独立发布机构（{'、'.join(pub_names[:4])}）发布了 {distinct_mats} 份独立一手/专业材料"
+                f"共 {identities['independent_organizations']} 个独立发布机构（{'、'.join(pub_names[:4])}）发布了 {distinct_mats} 份去重材料"
                 f"（原始提及 {raw_mentions} 篇，已剔除同源转载 {reprint_filtered} 篇）。"
             )
             why_early = (
@@ -905,7 +916,7 @@ def detect_candidates(
                 f"经活跃信源体量归一化后出现频率上升至基线的 {growth_ratio:.1f} 倍，尚未演化为大众媒体泛滥通稿。"
             )
             why_imp = meta["why"] or (
-                f"涉及 {primary_dom} 领域的多个无转载关联机构（含 {round(l1_l2_ratio * 100)}% L1/L2 信源）"
+                f"涉及 {primary_dom} 领域的多个无转载关联机构（含 {round(primary_ratio * 100)}% 一手材料）"
                 "在相近时间窗口独立披露相关技术演进或治理动作。"
             )
             uncertainty = (
@@ -944,8 +955,12 @@ def detect_candidates(
                 "uncertainty_note": uncertainty,
                 "keywords": kws,
                 "raw_mention_count": raw_mentions,
+                "deduped_material_count": distinct_mats,
+                "independent_organization_count": identities["independent_organizations"],
                 "supporting_evidence_count": len(evidence_items),
-                "primary_material_count": distinct_mats,
+                "primary_material_count": primary_mats,
+                "analysis_material_count": analysis_mats,
+                "unknown_role_material_count": unknown_mats,
                 "independent_source_count": ind_sources,
                 "distinct_institution_types": max(1, len(inst_types)),
                 "reprint_filtered_count": reprint_filtered,
@@ -960,7 +975,7 @@ def detect_candidates(
                     "min_independent_sources": min_independent_sources,
                     "actual_independent_sources": ind_sources,
                     "publisher_entropy": pub_entropy,
-                    "l1_l2_ratio": round(l1_l2_ratio, 3),
+                    "primary_ratio": round(primary_ratio, 3),
                     "new_publisher_share": round(new_pub_share, 3),
                     "reasons": [
                         f"二分图独立信源 {ind_sources} 个 ≥ 门槛 {min_independent_sources}",

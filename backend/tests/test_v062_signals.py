@@ -80,15 +80,14 @@ def _install_fixture(monkeypatch, pub_dates: list[str], body: str | None = None,
     from app.events import source_identity as si
     from app.signals import detector
 
-    real = getattr(si, "_v062_original_count_independent", None)
-    if real is None:
-        real = si.count_independent_sources_for_articles
-        si._v062_original_count_independent = real
+    real = si.count_independent_detail
 
     def _new():
         return _fixture_con(pub_dates, body=body, state=state)
 
-    def _sources(ids):  # noqa: ANN001
+    def _sources(ids, *, session=None):  # noqa: ANN001
+        if session is not None:
+            return real(ids, session=session)
         _con, articles = _new()
 
         class _Session:
@@ -100,7 +99,7 @@ def _install_fixture(monkeypatch, pub_dates: list[str], body: str | None = None,
         finally:
             _con.close()
 
-    monkeypatch.setattr(si, "count_independent_sources_for_articles", _sources)
+    monkeypatch.setattr(si, "count_independent_detail", _sources)
     monkeypatch.setattr(si, "raw_connect", lambda: _new()[0])
     monkeypatch.setattr(detector, "raw_connect", lambda: _new()[0])
 

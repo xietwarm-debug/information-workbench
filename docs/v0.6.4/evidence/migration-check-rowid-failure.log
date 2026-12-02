@@ -1,0 +1,19 @@
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 176, in <module>
+    main()
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 135, in main
+    summary=impact(source,target)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 107, in impact
+    compare(src, b, changed_cols)
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 65, in compare
+    assert fingerprint(a,t,kept) == fingerprint(b,t,kept), t
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 48, in fingerprint
+    for row in con.execute(f'SELECT {",".join(cols)} FROM "{table}" ORDER BY rowid'):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: rowid

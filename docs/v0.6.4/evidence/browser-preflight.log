@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\browser_acceptance.py", line 159, in <module>
+    main()
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\browser_acceptance.py", line 138, in main
+    browser = pw.chromium.launch(headless=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 4113, in launch
+    self._sync(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\browser_type.py", line 176, in launch
+    await self._channel.launch(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserType.launch: EPERM: operation not permitted, mkdtemp 'C:\Users\ADMINI~1\AppData\Local\Temp\playwright-artifacts-XXXXXX'

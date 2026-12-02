@@ -16,6 +16,7 @@ import { QUALITY_TABS, QualityTab } from "../components/labels";
 import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
 import { UNKNOWN_DOMAIN, UNKNOWN_DOMAIN_LABEL, useControlledDomains } from "../lib/domains";
 
+import type { MaterialView } from "../lib/materialView";
 import { MaterialViewBar } from "../components/MaterialViewBar";
 import { ArticleCard, Facet, Page } from "../types";
 
@@ -100,7 +101,7 @@ export default function Latest() {
   );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
   // v0.6.2：默认可读一手材料视图（默认隐藏 未来/无正文/纯索引），一键可恢复全部
-  const [showAllMaterials, setShowAllMaterials] = useState(false);
+  const [materialView, setMaterialView] = useState<MaterialView>("readable");
   const appliedSaved = useRef(false);
   const q = sp.get("q") ?? "";
   const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets, staleTime: 300_000 });
@@ -130,7 +131,7 @@ export default function Latest() {
 
   useEffect(() => {
     setPage(1);
-  }, [filters, q, showAllMaterials]);
+  }, [filters, q, materialView]);
 
   const params = useMemo(
     () => ({
@@ -138,7 +139,7 @@ export default function Latest() {
       // 「未分类」与领域筛选需要在前端做精确收敛，故取更大页
       size: 40,
       domain_scope: "primary",
-      material_view: showAllMaterials ? "all" : "readable",
+      material_view: materialView,
       sort: filters.sort,
       q: q || undefined,
       quality: filters.quality && filters.quality !== "all" ? filters.quality : undefined,
@@ -151,7 +152,7 @@ export default function Latest() {
       since_hours: filters.since_hours || undefined,
       unread_only: filters.unread_only || undefined,
     }),
-    [page, filters, q, showAllMaterials],
+    [page, filters, q, materialView],
   );
 
   const list = useQuery<Page<ArticleCard>>({
@@ -184,7 +185,7 @@ export default function Latest() {
   const baseItems = list.data?.items ?? [];
   const items = baseItems;
   const materials = { hiddenCount: list.data?.material_summary?.hidden ?? 0,
-    counts: list.data?.material_summary?.counts ?? {future: 0, no_body: 0, index: 0} };
+    counts: list.data?.material_summary?.counts ?? {future: 0, no_body: 0, index: 0, nonprimary: 0} };
   const listLoading = list.isLoading;
   const listError = list.error;
 
@@ -438,8 +439,10 @@ export default function Latest() {
             total={list.data?.material_summary?.total ?? list.data?.total ?? 0}
             hiddenCount={materials.hiddenCount}
             counts={materials.counts}
-            showAll={showAllMaterials}
-            onChange={setShowAllMaterials}
+            showAll={materialView !== "readable"}
+            onChange={(all) => setMaterialView(all ? "all" : "readable")}
+            view={materialView}
+            onViewChange={setMaterialView}
           />
         </div>
       }
@@ -455,14 +458,14 @@ export default function Latest() {
           )}
           {!listLoading && !listError && items.length === 0 && (
             <div className="p-4">
-              {!showAllMaterials && baseItems.length > 0 ? (
+              {materialView !== "all" && materials.hiddenCount > 0 ? (
                 <EmptyState
                   compact
                   kind="filtered"
-                  title="当前筛选下没有被判为可读的一手材料"
-                  description={`已隐藏 ${materials.hiddenCount} 条预定未来 / 无正文 / 纯索引条目。材料仍在库中，可一键恢复查看。`}
+                  title="当前材料视图没有匹配条目"
+                  description={`已隐藏 ${materials.hiddenCount} 条其他材料。材料仍在库中，可一键恢复查看。`}
                   action={
-                    <button type="button" className="btn" onClick={() => setShowAllMaterials(true)}>
+                    <button type="button" className="btn" onClick={() => setMaterialView("all")}>
                       显示全部材料
                     </button>
                   }

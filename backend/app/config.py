@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]          # information-workbench/
 load_dotenv(ROOT / ".env", override=False)
 
 
+def _is_env_explicitly_disabled(name: str) -> bool:
+    v = os.getenv(name)
+    if v is None or not v.strip():
+        return False
+    return v.strip().lower() not in ("1", "true", "yes", "on")
+
+
 def _b(name: str, default: bool = False) -> bool:
     v = os.getenv(name)
     if v is None:
@@ -51,7 +58,7 @@ _os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 class Settings:
     # ---- 基础
     app_name: str = "Information Workbench"
-    version: str = "0.6.3"
+    version: str = "0.6.4"
     host: str = os.getenv("IW_HOST", "127.0.0.1")      # 默认只监听本地
     port: int = _i("IW_PORT", 8077)
     data_dir: Path = Path(os.getenv("IW_DATA_DIR", str(ROOT / "data" / "runtime")))
@@ -93,6 +100,9 @@ class Settings:
 
     # ---- AI（OpenAI 兼容）
     ai_enabled: bool = _b("IW_AI_ENABLED", False)
+    # An explicitly false deployment setting is a veto, not a DB default.
+    # Unset (or empty) preserves the historical database preference behavior.
+    ai_force_disabled: bool = _is_env_explicitly_disabled("IW_AI_ENABLED")
     opportunity_enabled: bool = _b("IW_OPPORTUNITY_ENABLED", False)
     ai_base_url: str = os.getenv("IW_AI_BASE_URL", "https://api.openai.com/v1")
     ai_api_key: str = os.getenv("IW_AI_API_KEY", "")

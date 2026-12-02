@@ -49,8 +49,12 @@ def ai_runtime_config() -> dict:
     """合并 .env（密钥/模型）+ 数据库（预算/开关）"""
     from ..config import settings
     db = get("ai", {}) or {}
+    requested = bool(db.get("enabled", settings.ai_enabled))
+    forced_off = bool(settings.ai_force_disabled)
     return {
-        "enabled": bool(db.get("enabled", settings.ai_enabled)) and bool(settings.ai_api_key),
+        "enabled": requested and bool(settings.ai_api_key) and not forced_off,
+        "requested_enabled": requested,
+        "deployment_forced_disabled": forced_off,
         "configured": bool(settings.ai_api_key),
         "base_url": settings.ai_base_url,
         "models": {

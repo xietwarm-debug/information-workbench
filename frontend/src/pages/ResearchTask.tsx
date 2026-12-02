@@ -203,6 +203,7 @@ export default function ResearchTask() {
         eyebrow={
           <span className="flex flex-wrap items-center gap-1.5">
             <span className={clsx("chip", TONE_STYLES[stMeta.tone].badge)}>{stMeta.label}</span>
+            {t.review_status === "NEEDS_REVIEW" && <span className="chip">历史任务结论待复核</span>}
             <span className={clsx("chip", TONE_STYLES[typeMeta.tone].badge)}>{typeMeta.label}</span>
             <span className={clsx("chip", TONE_STYLES[modeMeta.tone].badge)}>{modeMeta.label}</span>
             <span className="font-mono text-[10px] text-slate-400">{t.task_id}</span>
@@ -563,7 +564,7 @@ export default function ResearchTask() {
                             </span>
                           </td>
                           <td className="py-2 text-[11px] text-slate-500 whitespace-nowrap">
-                            {r.is_primary ? "一手来源" : "常规来源"}
+                            {r.primary_candidate ? "一手材料候选（待核验）" : "常规来源"}
                           </td>
                         </tr>
                       );
@@ -794,6 +795,15 @@ export default function ResearchTask() {
             </section>
           )}
 
+          {d.reports?.map((saved) => (
+            <div key={saved.report_id} className="panel p-3 text-sm">
+              <h3 className="font-medium">{saved.title}</h3>
+              {saved.taxonomy_version !== "v0.6.4" || saved.review_status === "NEEDS_REVIEW" ? (
+                <p className="mt-1 text-amber-700">历史报告待复核 · {saved.review_note || "由旧材料分类生成"}</p>
+              ) : <p>材料分类版本 {saved.taxonomy_version}</p>}
+              {saved.markdown && <details className="mt-2"><summary>阅读保存的报告</summary><pre className="mt-2 whitespace-pre-wrap">{saved.markdown}</pre></details>}
+            </div>
+          ))}
           {report && (
             <section className="card p-3.5 space-y-2">
               <div className="flex items-center justify-between gap-2">

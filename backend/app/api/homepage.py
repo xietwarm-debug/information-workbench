@@ -162,6 +162,7 @@ def home(day: str | None = None, hours: int = 24, include_pending: bool = True):
         "stats": {**gate["stats"], **counts},
         "brief": {
             "exists": brief is not None,
+            "review_status": brief.review_status if brief else None,
             "ai_status": brief.ai_status if brief else None,
             "generated_at": iso(brief.generated_at) if brief else None,
             "narrative_zh": brief.narrative_zh if brief else None,

@@ -111,13 +111,19 @@ def list_events(*, domain: str | None = None, event_type: str | None = None,
     for d in raw_items:
         eid = d["event_id"]
         art_cnt = int(d.get("article_count") or 0)
+        dedup_cnt = int(d.get("deduped_material_count") or 0)
         pm_cnt = int(d.get("primary_material_count") or 0)
+        ana_cnt = int(d.get("analysis_material_count") or 0)
+        unk_cnt = int(d.get("unknown_role_material_count") or 0)
         ind_cnt = int(d.get("independent_source_count") or 0)
         ver_cnt = int(d.get("verified_evidence_count") or 0)
-        if art_cnt > 0 and pm_cnt == 0:
+        if art_cnt > 0 and dedup_cnt == 0 and not d.get("derived_taxonomy_version"):
             c4 = si.compute_event_counts(eid, persist=True)
             art_cnt = c4["article_count"]
+            dedup_cnt = c4["deduped_material_count"]
             pm_cnt = c4["primary_material_count"]
+            ana_cnt = c4["analysis_material_count"]
+            unk_cnt = c4["unknown_role_material_count"]
             ind_cnt = c4["independent_source_count"]
             ver_cnt = c4["verified_evidence_count"]
         ues = ues_map.get(eid)
@@ -137,9 +143,14 @@ def list_events(*, domain: str | None = None, event_type: str | None = None,
             "last_updated_at": d["last_updated_at"],
             "last_material_update_at": d["last_material_update_at"],
             "article_count": art_cnt,
+            "deduped_material_count": dedup_cnt,
             "primary_material_count": pm_cnt,
+            "analysis_material_count": ana_cnt,
+            "unknown_role_material_count": unk_cnt,
             "independent_source_count": ind_cnt,
+            "independent_organization_count": int(d.get("independent_organization_count") or 0),
             "verified_evidence_count": ver_cnt,
+            "derived_taxonomy_version": d.get("derived_taxonomy_version"),
             "update_count": d["update_count"],
             "material_update_count": d["material_update_count"],
             "claim_count": d["claim_count"],

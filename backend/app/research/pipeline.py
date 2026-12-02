@@ -28,6 +28,7 @@ from sqlalchemy import select
 from ..db import raw_connect, session_scope
 from ..event_models import EventClaim, EventUpdate
 from ..models import Article
+from ..material_evidence import classify_material, reviewed_direct_claim
 from ..research_models import EvidenceDiscovery, SearchTask
 from . import budget as budget_mod
 from . import date_extractor, ingest, quality, quote_verifier
@@ -290,7 +291,10 @@ def judge(*, event_summary: dict, article_title: str, article_text: str,
         "relation": relation,
         "evidence_class": eclass,
         "final_evidence_class": eclass,
-        "is_primary_source": bool(d.get("is_primary_source")),
+        "is_primary_source": False,
+        "model_primary_candidate": bool(d.get("is_primary_source")),
+        "model_role_candidate": str(d.get("material_role") or d.get("evidence_role") or "")[:64] or None,
+        "source_type": (str(d.get("source_type")).strip()[:64] if d.get("source_type") else None),
         "is_independent": bool(d.get("is_independent")),
         "new_facts": facts,
         "quote": top_quote,
@@ -670,12 +674,43 @@ def process_material(*, task_id: str | None, event_id: str | None, result: dict,
         })
         return out
 
-    # 执行原文引文核验 + 统一裁决 final_evidence_class
+    # 执行原文引文核验 + 统一裁决 final_evidence_class + Phase D 材料角色门禁
     _verify_judgement_quotes(j, text, article_lang=art_lang)
     final_eclass, downgrade_notes = _compute_final_evidence_class(
         j=j, same_group=same_group, pub=pub,
         event_summary=event_summary, existing_claims=existing_claims or [],
     )
+    from ..material_evidence import evaluate_research_primary_gate, record_model_role_candidate
+    with session_scope() as s:
+        art_obj = s.get(Article, aid)
+        primary_gate = evaluate_research_primary_gate(
+            art_obj,
+            j,
+            quote_verified=bool(j.get("quote_verified")),
+            quotes=[f.get("quote") for f in (j.get("_verified_facts") or []) if isinstance(f, dict) and f.get("quote")],
+        )
+        from ..events import source_identity as si
+        identity = si.independence_of_article(art_obj, lookup=si._load_registry(s))
+        j["is_independent"] = not same_group and identity.independent and not identity.uncertain
+        if final_eclass == "INDEPENDENT_CORROBORATION" and not j["is_independent"]:
+            downgrade_notes.append("缺少可核验的独立机构身份，保留关联材料待复核")
+            final_eclass = "RELATED_MATERIAL"
+            j["evidence_class"] = j["final_evidence_class"] = final_eclass
+        if art_obj is not None and (j.get("is_primary_source") is not None or j.get("source_type") is not None):
+            art_obj.source_metadata = record_model_role_candidate(
+                art_obj.source_metadata if isinstance(art_obj.source_metadata, dict) else {},
+                suggested_primary=primary_gate["model_primary_candidate"],
+                suggested_role=j.get("model_role_candidate"),
+                suggested_source_type=j.get("source_type"),
+                source="research_evidence_classify",
+                reason=primary_gate["gate_reason"],
+            )
+    j["model_primary_candidate"] = primary_gate["model_primary_candidate"]
+    j["is_primary_source"] = primary_gate["effective_is_primary_source"]
+    j["primary_gate"] = primary_gate
+    out["primary_gate"] = primary_gate
+    if primary_gate["model_primary_candidate"] and not primary_gate["effective_is_primary_source"]:
+        downgrade_notes.append(primary_gate["gate_reason"])
     if downgrade_notes:
         st.add("12_CLAIMS", "SKIP" if not j.get("quote_verified") else "OK",
                "；".join(downgrade_notes)[:200])
@@ -966,13 +1001,13 @@ def _link_claims_detailed(event_id: str, j: dict, article_id: int, eclass: str) 
                     cur.append(article_id)
                 hit.support_article_ids = cur
                 ind_cnt = si.count_independent_sources_for_articles(cur, session=s)
-                hit.independent_support_count = max(1, ind_cnt) if cur else 0
+                hit.independent_support_count = ind_cnt
                 if (
                     hit.independent_support_count >= 2
                     and final_cls in ("INDEPENDENT_CORROBORATION", "NEW_FACT_EVIDENCE")
                     and hit.status not in ("DISPUTED", "RETRACTED", "CORRECTED")
                 ):
-                    hit.status = "CORROBORATED"
+                    hit.status = si.reviewed_support_status(s, cur, hit.claim_text)
                 hit.updated_at = _now()
                 links.append({"claim_id": str(hit.id), "fact": f})
             else:
@@ -983,7 +1018,7 @@ def _link_claims_detailed(event_id: str, j: dict, article_id: int, eclass: str) 
                     init_status = "DISPUTED"
                 elif final_cls == "CORRECTION_EVIDENCE":
                     init_status = "CORRECTED"
-                elif final_cls in ("NEW_FACT_EVIDENCE", "INDEPENDENT_CORROBORATION") and j.get("is_primary_source"):
+                elif final_cls in ("NEW_FACT_EVIDENCE", "INDEPENDENT_CORROBORATION") and reviewed_direct_claim(s.get(Article, article_id), txt, f.get("quote")):
                     init_status = "DIRECTLY_SUPPORTED"
                 else:
                     init_status = "SOURCE_CLAIM"
@@ -995,7 +1030,7 @@ def _link_claims_detailed(event_id: str, j: dict, article_id: int, eclass: str) 
                     status=init_status,
                     support_article_ids=[article_id],
                     contradict_article_ids=[],
-                    independent_support_count=1,
+                    independent_support_count=si.count_independent_sources_for_articles([article_id], session=s),
                     confidence=float(j.get("confidence") or 0.5),
                     correction_note=(j.get("correction") or None),
                     created_at=_now(),
@@ -1359,6 +1394,10 @@ def _update_gaps(event_id: str, j: dict, aid: int, open_gaps: list[dict],
 
         if target_gap is None:
             continue
+        if target_gap.get("gap_type") == "MISSING_PRIMARY_SOURCE":
+            with session_scope() as s:
+                if not classify_material(s.get(Article, aid))["is_primary"]:
+                    continue
         gid = target_gap["gap_id"]
         if gid in seen_gids:
             continue

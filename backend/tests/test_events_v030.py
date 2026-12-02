@@ -301,6 +301,12 @@ def test_period_and_version_guards_block_wrong_merges():
 # ============================================================ 聚类落地
 def test_cluster_creates_event_with_entities_and_history(client):
     aid = _article("ev-basic", title="某部发布 2026 年数据安全管理办法")
+    with session_scope() as s:
+        official = s.get(Article, aid)
+        official.source_metadata = {"material_evidence_role": {
+            "role": "PRIMARY_RECORD", "method": "manual-review-v064",
+            "evidence": official.original_url, "basis": "受控正例：已核对发布部门签发的办法原件",
+        }}
     r = ev_cluster.cluster_one(aid, use_ai=False)
     assert r["decision"] in ("UNRELATED", "SAME_TOPIC_ONLY", "UNCERTAIN")
     eid = r["event_id"]
@@ -520,6 +526,16 @@ def test_dossier_has_eight_sections_and_evidence_links(client):
     aid = _article("dos-1", title="某部发布新规", summary_zh="某部于 2026 年 4 月 1 日发布新规")
     eid = ev_cluster.create_event(ev_cluster.seed_from_article(aid), confidence=0.7)
     with session_scope() as s:
+        article = s.get(Article, aid)
+        original = "新规自 2026 年 5 月 1 日起施行"
+        article.clean_content = original
+        article.source_metadata = {
+            "material_evidence_role": {"role": "PRIMARY_RECORD", "method": "manual-review-v064",
+                                       "basis": "测试法规原件", "evidence": article.original_url},
+            "reviewed_direct_claims": [{"claim": original, "quote": original,
+                                        "method": "manual-review-v064", "url": article.original_url,
+                                        "basis": "复核法规生效日期原文"}],
+        }
         s.add(EventClaim(event_id=eid, claim_text="新规自 2026 年 5 月 1 日起施行",
                          claim_kind="DATE", claimant="某部", status="DIRECTLY_SUPPORTED",
                          support_article_ids=[aid], independent_support_count=1))

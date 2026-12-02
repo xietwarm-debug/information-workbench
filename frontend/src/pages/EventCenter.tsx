@@ -319,7 +319,11 @@ export default function EventCenter() {
                         variant="compact"
                         articleCount={e.article_count}
                         primaryMaterialCount={e.primary_material_count}
+                dedupedMaterialCount={e.deduped_material_count}
+                analysisMaterialCount={e.analysis_material_count}
+                unknownRoleMaterialCount={e.unknown_role_material_count}
                         independentSourceCount={e.independent_source_count}
+                independentOrganizationCount={e.independent_organization_count}
                         verifiedEvidenceCount={e.verified_evidence_count}
                       />
                       <TimeSemanticsBar

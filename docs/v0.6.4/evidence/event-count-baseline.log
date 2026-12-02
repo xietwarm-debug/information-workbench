@@ -1,0 +1,102 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002D717ABC260>
+
+    def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monkeypatch):
+        monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0})
+        # This positive scenario has verified publishers; domains/AI labels alone
+        # are no longer independent identity evidence.
+        from _v063_identity_fixture import known_source
+        original_ingest = ingest.ingest_result
+        def governed_ingest(**kwargs):
+            result = original_ingest(**kwargs)
+            if result.get("ok"):
+                known_source([result["article_id"]])
+            return result
+        monkeypatch.setattr(ingest, "ingest_result", governed_ingest)
+    
+        # ---- 场景 A：跨任意两家非美通社域名转载同一篇通讯社/新闻稿（带不同电头前缀）
+        press_core = (
+            "QuantumBridge Photonics Inc. today announced that its 800G silicon photonics transceiver "
+            "achieved a record 3.1 picojoules per bit energy efficiency in hyperscale data center "
+            "interconnect trials, cutting optical module power draw by 42% compared with legacy solutions."
+        )
+        wire_a = "SAN JOSE, Calif., Nov 28 (Reuters) - " + press_core
+        wire_b = "【本报讯】" + press_core  # 另一站点加中文栏头但正文一致
+    
+        id_a, kind_a = si.compute_identity(
+            article_id=1, url="https://techportal-one.v42test.org/articles/quantumbridge-800g",
+            title="QuantumBridge Announces 800G Transceiver", body=wire_a,
+        )
+        id_b, kind_b = si.compute_identity(
+            article_id=2, url="https://datacenter-watch.v42test.org/news/2026-reprint-99",
+            title="Breaking: 800G Silicon Photonics Cuts Power 42% | DC Watch", body=wire_b,
+        )
+        assert id_a == id_b and id_a.startswith("REPRINT:"), (id_a, id_b, kind_a, kind_b)
+    
+        eid_rep = _make_event("reprint_4d", occurred_days_ago=1)
+        tid_rep = _make_task("reprint_4d", event_id=eid_rep)
+        u_rep1 = "https://techportal-one.v42test.org/2026/11/28/qb-1"
+        u_rep2 = "https://datacenter-watch.v42test.org/2026/11/28/qb-2"
+        u_ind3 = "https://independent-lab.v42test.org/2026/11/28/qb-benchmark"
+        ind_body = (
+            "Independent optical lab OpticalBench Consortium verified in its own testbed on November 28, 2026 "
+            "that QuantumBridge's 800G silicon photonics module reduced power draw by 42% at 3.1 pJ/bit "
+            "under continuous 72-hour thermal stress testing."
+        )
+        router = _FakeRouter({
+            u_rep1: {"text": wire_a, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T06:00:00Z"></head><body><p>{wire_a}</p></body></html>'},
+            u_rep2: {"text": wire_b, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T07:00:00Z"></head><body><p>{wire_b}</p></body></html>'},
+            u_ind3: {"text": ind_body, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T11:00:00Z"></head><body><p>{ind_body}</p></body></html>'},
+        })
+    
+        # 第 1 篇：入库并建立主张
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "cutting optical module power draw by 42% compared with legacy solutions.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "首发报道", "confidence": 0.85, "credits": 0.05,
+        })
+        r_p1 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_rep1", "url": u_rep1, "title": "QB 1", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p1["final_evidence_class"] == "NEW_FACT_EVIDENCE"
+    
+        # 第 2 篇：跨域名同通稿转载（即使 AI 误判为 INDEPENDENT_CORROBORATION，也必须被同源检查拦截为 DUPLICATE_EVIDENCE！）
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "INDEPENDENT_CORROBORATION", "final_evidence_class": "INDEPENDENT_CORROBORATION",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "cutting optical module power draw by 42% compared with legacy solutions.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "另一站点报道", "confidence": 0.85, "credits": 0.05,
+        })
+        r_p2 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_rep2", "url": u_rep2, "title": "QB 2 reprint", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p2["final_evidence_class"] == "DUPLICATE_EVIDENCE"
+        assert r_p2["effective"] is False
+    
+        dos_after_reprint = ev_dossier.get_dossier(eid_rep)
+        assert dos_after_reprint["article_count"] == 2
+>       assert dos_after_reprint["primary_material_count"] == 1
+E       assert 0 == 1
+
+backend\tests\test_v042_evidence_gaps_dates.py:599: AssertionError
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts
+1 failed in 0.79s

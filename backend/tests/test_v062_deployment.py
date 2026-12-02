@@ -174,7 +174,7 @@ def test_fresh_install_reproduces_audited_registry(fresh_db):
     assert c["registry_channels"] == 390
     assert c["source_health"] == 390
     assert c["enabled_true"] == 0, "导入 ≠ 启用：空库安装后不得有任何来源被启用"
-    assert c["alembic_version"] == "0017_v063_evidence_version", "新库必须迁移至当前版本"
+    assert c["alembic_version"] == "0018_v064_derived_audit", "新库必须迁移至当前版本"
     # 机构数与"被来源引用的机构数"必须自洽，且不存在悬空引用
     assert c["organizations"] >= 261, "至少要包含融合层的 261 个机构"
     referenced = scalar(fresh_db,

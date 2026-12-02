@@ -517,6 +517,20 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
         result = original_ingest(**kwargs)
         if result.get("ok"):
             known_source([result["article_id"]])
+            # Classify actual original research, not the wire reprints or index.
+            with session_scope() as s:
+                article = s.get(Article, result["article_id"])
+                if 'independent-lab.v42test.org' in article.original_url or 'journal-a.v42test.org' in article.original_url:
+                    article.source_metadata = {**(article.source_metadata or {}), 'material_evidence_role': {
+                        'role': 'ORIGINAL_RESEARCH', 'method': 'manual-review-v064', 'basis': 'controlled original research fixture',
+                        'evidence': article.original_url}}
+                    if 'independent-lab.v42test.org' in article.original_url:
+                        article.source_metadata = {**article.source_metadata, "reviewed_direct_claims": [{
+                            "method": "manual-review-v064", "url": article.original_url,
+                            "claim": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                            "quote": "reduced power draw by 42% at 3.1 pJ/bit under continuous 72-hour thermal stress testing.",
+                            "basis": "Direct independent measurement in controlled fixture",
+                        }]}
         return result
     monkeypatch.setattr(ingest, "ingest_result", governed_ingest)
 
@@ -596,9 +610,10 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
 
     dos_after_reprint = ev_dossier.get_dossier(eid_rep)
     assert dos_after_reprint["article_count"] == 2
-    assert dos_after_reprint["primary_material_count"] == 1
+    assert dos_after_reprint["primary_material_count"] == 0
     assert dos_after_reprint["independent_source_count"] == 1
-    assert dos_after_reprint["verified_evidence_count"] == 1
+    assert dos_after_reprint["deduped_material_count"] == 1
+    assert dos_after_reprint["verified_evidence_count"] == 0  # Both wire copies lack a reviewed direct claim.
     with session_scope() as s:
         ed_dup = s.execute(select(EvidenceDiscovery).where(
             EvidenceDiscovery.article_id == r_p2["article_id"]
@@ -629,10 +644,11 @@ def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monke
     assert r_p3["final_evidence_class"] == "INDEPENDENT_CORROBORATION"
     dos_after_ind = ev_dossier.get_dossier(eid_rep)
     assert dos_after_ind["article_count"] == 3
-    assert dos_after_ind["primary_material_count"] == 2
+    assert dos_after_ind["primary_material_count"] == 1
     assert dos_after_ind["independent_source_count"] == 2
-    assert dos_after_ind["verified_evidence_count"] == 2
-    assert any(f["status"] == "CORROBORATED" and f["independent_support_count"] == 2
+    assert dos_after_ind["deduped_material_count"] == 2
+    assert dos_after_ind["verified_evidence_count"] == 1
+    assert any(f["status"] == "DIRECTLY_SUPPORTED" and f["independent_support_count"] == 2
                for f in dos_after_ind["facts"])
 
     # ---- 场景 B：相同 DOI 跨两个不同域名镜像 -> 四维计数 (2, 1, 1)
@@ -693,12 +709,16 @@ def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
     monkeypatch.setattr(an_pipe, "analyze_article", lambda aid, level=2: {
         "ok": True, "credits": 0.18, "title_zh": "L2标题",
     })
-    url = "https://gov.v42test.org/2026/11/28/notice"
+    # Keep both attempts inside the production 72-hour timeline window.
+    pub_dt = (datetime.now(timezone.utc) - timedelta(days=1)).replace(
+        hour=0, minute=0, second=0, microsecond=0, tzinfo=None)
+    day = pub_dt.date().isoformat()
+    url = f"https://gov.v42test.org/{pub_dt:%Y/%m/%d}/notice"
     body = (
-        "The Ministry of Industry issued Notice No. 42 on November 28, 2026 establishing "
+        f"The Ministry of Industry issued Notice No. 42 on {day} establishing "
         "mandatory safety testing benchmarks for autonomous logistics vehicles nationwide. " * 2
     )
-    router = _FakeRouter({url: {"text": body, "html": f"<html><body><time datetime='2026-11-28'>{body}</time></body></html>"}})
+    router = _FakeRouter({url: {"text": body, "html": f"<html><body><time datetime='{day}'>{body}</time></body></html>"}})
     monkeypatch.setattr(pipeline, "judge", lambda **kw: {
         "ok": True, "relation": "SAME_EVENT",
         "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
@@ -719,7 +739,6 @@ def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
 
     # 2) EventUpdate 与 EventClaim 重试幂等
     aid = out["article_id"]
-    pub_dt = datetime(2026, 11, 28)
     j_idem = {
         "evidence_class": "NEW_FACT_EVIDENCE",
         "final_evidence_class": "NEW_FACT_EVIDENCE",
@@ -756,7 +775,7 @@ def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
     monkeypatch.setattr(cl_mod, "chat_json", lambda *a, **kw: (_ for _ in ()).throw(_CreditedErr()))
     j_err = pipeline.judge(
         event_summary={"title": "t"}, article_title="a", article_text="x" * 300,
-        existing_claims=[], open_gaps=[], published_at="2026-11-28",
+        existing_claims=[], open_gaps=[], published_at=day,
         is_primary_domain=True, task_id=tid_err,
     )
     assert j_err["ok"] is False and j_err["credits"] == pytest.approx(0.09, abs=1e-5)
@@ -773,14 +792,14 @@ def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
 
     # 5) 关键证据写入异常时记录 partial_failure + failed_steps，结果标为 PARTIAL_ERROR 而非 DONE
     tid_pf = _make_task("partial_fail", event_id=eid, budget=3.0)
-    url_pf = "https://gov.v42test.org/2026/11/28/pf-doc"
+    url_pf = f"https://gov.v42test.org/{pub_dt:%Y/%m/%d}/pf-doc"
     with session_scope() as s:
         s.add(SearchResult(
             result_id="SR42_pf", query_id="SQpf", task_id=tid_pf,
             title="PF Doc", url=url_pf, canonical_url=url_pf,
             decision="ACCEPT", extraction_status="DISCOVERED",
         ))
-    router_pf = _FakeRouter({url_pf: {"text": body, "html": f"<html><body><time datetime='2026-11-28'>{body}</time></body></html>"}})
+    router_pf = _FakeRouter({url_pf: {"text": body, "html": f"<html><body><time datetime='{day}'>{body}</time></body></html>"}})
     monkeypatch.setattr(pipeline, "judge", lambda **kw: {
         "ok": True, "relation": "SAME_EVENT",
         "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",

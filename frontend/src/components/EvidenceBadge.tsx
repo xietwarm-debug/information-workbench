@@ -46,6 +46,7 @@ export interface EpistemicDerivationInput {
   /** 时间状态：BACKFILL / HISTORICAL / UNKNOWN_DATE / DATE_CONFLICT */
   timeState?: string | null;
   /** 独立来源数（用于校验假独立印证） */
+  independentOrganizationCount?: number | null;
   independentSourceCount?: number | null;
   /** 反例或反驳证据条数 */
   contradictCount?: number | null;
@@ -333,9 +334,13 @@ export function QuoteMatchBadge({
 // 3. SourceIndependenceStrip —— 四维证据独立性漏斗条
 // ============================================================================
 export interface SourceIndependenceStripProps {
+  independentOrganizationCount?: number | null;
   /** 关联报道总篇数（含同源编译转载） */
   articleCount?: number | null;
   /** 去重后的原始材料数（DOI / 官方原文 / 原始通稿数） */
+  dedupedMaterialCount?: number | null;
+  analysisMaterialCount?: number | null;
+  unknownRoleMaterialCount?: number | null;
   primaryMaterialCount?: number | null;
   /** 按 source_identity 归并后的独立来源机构/证据链数 */
   independentSourceCount?: number | null;
@@ -349,6 +354,10 @@ export interface SourceIndependenceStripProps {
 export function SourceIndependenceStrip({
   articleCount = 0,
   primaryMaterialCount,
+  independentOrganizationCount,
+  dedupedMaterialCount,
+  analysisMaterialCount,
+  unknownRoleMaterialCount,
   independentSourceCount = 0,
   verifiedEvidenceCount,
   variant = "compact",
@@ -360,7 +369,7 @@ export function SourceIndependenceStrip({
   const hasPrimary = primaryMaterialCount !== undefined && primaryMaterialCount !== null;
   const hasVerified = verifiedEvidenceCount !== undefined && verifiedEvidenceCount !== null;
 
-  const highRepostWarning = articles >= 3 && independent > 0 && articles >= independent * 2;
+  const highRepostWarning = dedupedMaterialCount != null && articles > dedupedMaterialCount;
 
   const cells: {
     key: string;
@@ -378,17 +387,17 @@ export function SourceIndependenceStrip({
     },
     {
       key: "primary",
-      label: "原始材料",
+      label: "一手材料",
       value: hasPrimary ? String(Math.max(0, primaryMaterialCount)) : "—",
       tone: "blue",
       hint: "去重后的一手官方公告、法规原件、财报或原始论文数",
     },
     {
       key: "independent",
-      label: "独立来源",
+      label: "独立信源",
       value: String(independent),
       tone: independent >= 2 ? "indigo" : "slate",
-      hint: "按 source_identity 归并后的独立证据链数量，同源通稿只计 1 个",
+      hint: "同时满足材料与发布机构独立的信源数",
     },
     {
       key: "verified",
@@ -398,6 +407,11 @@ export function SourceIndependenceStrip({
       hint: "已完成原文引语定位或结构化事实核对的有效证据条数",
     },
   ];
+
+  if (independentOrganizationCount != null) cells.push({ key: "organizations", label: "独立机构", value: String(independentOrganizationCount), tone: "indigo", hint: "按已确认的发布机构身份去重" });
+  if (dedupedMaterialCount != null) cells.push({ key: "unique", label: "去重材料", value: String(dedupedMaterialCount), tone: "slate", hint: "按原始材料身份去重" });
+  if (analysisMaterialCount != null) cells.push({ key: "analysis", label: "分析及报道", value: String(analysisMaterialCount), tone: "blue", hint: "专业分析与新闻报道材料" });
+  if (unknownRoleMaterialCount != null) cells.push({ key: "unknown", label: "角色待核验", value: String(unknownRoleMaterialCount), tone: "amber", hint: "缺少确定分类依据" });
 
   if (variant === "compact") {
     return (
@@ -419,10 +433,10 @@ export function SourceIndependenceStrip({
         ))}
         {highRepostWarning && (
           <span
-            title={`共抓取 ${articles} 篇报道，但去重后仅对应 ${independent} 个独立来源，已自动折叠转载噪音`}
+            title={`共抓取 ${articles} 篇报道，但去重后为 ${dedupedMaterialCount} 条材料`}
             className="ml-1 rounded bg-amber-500/15 px-1 py-0.5 text-[10px] text-amber-700 dark:text-amber-300"
           >
-            含同源转载
+            含重复材料
           </span>
         )}
       </div>
@@ -464,7 +478,7 @@ export function SourceIndependenceStrip({
         <div className="flex items-center gap-1.5 text-[11px] text-amber-700 dark:text-amber-300">
           <span className="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0" />
           <span>
-            转载传播提示：{articles} 篇文章源自 {independent} 个独立信源，系统已按原始材料身份去重，不计作多源印证。
+            {articles} 篇文章按材料身份去重后共 {dedupedMaterialCount} 条。
           </span>
         </div>
       )}

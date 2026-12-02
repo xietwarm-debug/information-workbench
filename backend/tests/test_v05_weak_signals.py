@@ -365,6 +365,19 @@ def test_genuine_cross_source_signal_replay_no_leakage_falsification_and_qualita
         )
 
     client = TestClient(app)
+    # A verbatim adverse sentence alone cannot establish its impact on this signal.
+    candidate = client.post(f"/api/v1/signals/{sig_id}/verify-counter", json={"launch_task": False})
+    assert candidate.json()["falsifies_independent"] == 0
+    from app.models import Article
+    with session_scope() as session:
+        for idx, role in [(1, "PRIMARY_STATEMENT"), (2, "ORIGINAL_RESEARCH")]:
+            article = session.query(Article).filter(Article.original_url.like(f"%/counter-{idx}")).one()
+            article.source_metadata = {**(article.source_metadata or {}),
+                "material_evidence_role": {"method":"manual-review-v064", "role":role,
+                    "basis":"Reviewed the issuing party's withdrawal or lab replication", "evidence":article.original_url},
+                "reviewed_direct_claims":[{"method":"manual-review-v064", "url":article.original_url,
+                    "quote":article.clean_content, "claim":article.original_title, "signal_id":sig_id,
+                    "basis":"Reviewer matched the adverse result to the linked benchmark", "impact":"FALSIFIES"}]}
     r_ver = client.post(f"/api/v1/signals/{sig_id}/verify-counter", json={"launch_task": False})
     assert r_ver.status_code == 200
     ver_body = r_ver.json()

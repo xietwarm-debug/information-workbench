@@ -307,6 +307,9 @@ class ResearchReport(Base):
     sections: Mapped[dict | None] = mapped_column(JSON)
     markdown: Mapped[str | None] = mapped_column(Text)
     credits: Mapped[float] = mapped_column(Float, default=0.0)
+    taxonomy_version: Mapped[str | None] = mapped_column(String(24))
+    review_status: Mapped[str | None] = mapped_column(String(24))
+    review_note: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 

@@ -37,14 +37,22 @@ def iso(dt: datetime | None) -> str | None:
 
 def material_fields(a, lookup=None):
     from ..events.source_identity import independence_of_article
+    from ..material_evidence import ROLE_LABELS_ZH, classify_material
     identity = independence_of_article(a, lookup=lookup)
+    material = classify_material(a)
     meta = a.source_metadata if isinstance(a.source_metadata, dict) else {}
     grade = getattr(a, "content_grade", None) or meta.get("content_grade")
     if grade not in {"FULLTEXT", "PARTIAL", "SUMMARY", "STRUCTURED", "METADATA", "MISSING"}:
         grade = None
     return {"content_grade": grade, "content_completeness": grade,
-            "content_source": meta.get("content_source"), "content_len": len(a.clean_content or ""),
-            "publisher_role": identity.publisher_role, "is_primary_material": identity.independent and not identity.uncertain,
+            "content_source": meta.get("content_source"), "content_len": len((a.clean_content or "").strip()),
+            "publisher_role": identity.publisher_role, "is_primary_material": material['is_primary'],
+            "material_role": material['role'], "material_role_label": ROLE_LABELS_ZH[material["role"]], "material_role_basis": material['basis'],
+            "material_role_evidence": material['evidence'],
+            "material_role_method": material.get('method'),
+            "material_role_review_required": bool(material.get('review_required')),
+            "material_role_candidate": material.get('candidate'),
+            "publisher_independent": bool(identity.independent and not identity.uncertain),
             "original_publisher": identity.organization_id if not identity.uncertain else None,
             "original_source_url": a.original_url, "registry_source_id": meta.get("registry_source_id")}
 

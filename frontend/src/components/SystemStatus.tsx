@@ -359,6 +359,7 @@ export default function SystemStatus() {
                 k="编排状态"
                 v={getEnumMeta(BRIEF_AI_STATUS_META, lastBrief.ai_status, "已生成").label}
               />
+              {lastBrief.review_status === "NEEDS_REVIEW" && <Row k="材料分类" v="历史简报待复核" />}
               <Row k="入选条目" v={formatNumber(lastBrief.count)} tabular />
               {lastBrief.backfill_rebuild && (
                 <div className="text-[11px] text-amber-700 dark:text-amber-300">

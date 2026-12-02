@@ -85,6 +85,7 @@ function TaskCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className={clsx("chip", TONE_STYLES[stMeta.tone].badge)}>{stMeta.label}</span>
+            {t.review_status === "NEEDS_REVIEW" && <span className="chip">历史任务结论待复核</span>}
           <span className={clsx("chip", TONE_STYLES[typeMeta.tone].badge)}>{typeMeta.label}</span>
           <span className={clsx("chip", TONE_STYLES[modeMeta.tone].badge)}>{modeMeta.label}</span>
           <span

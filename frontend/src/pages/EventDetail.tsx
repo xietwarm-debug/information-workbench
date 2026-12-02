@@ -480,7 +480,11 @@ export default function EventDetail() {
                 variant="detailed"
                 articleCount={d.article_count}
                 primaryMaterialCount={d.primary_material_count}
+                dedupedMaterialCount={d.deduped_material_count}
+                analysisMaterialCount={d.analysis_material_count}
+                unknownRoleMaterialCount={d.unknown_role_material_count}
                 independentSourceCount={d.independent_source_count}
+                independentOrganizationCount={d.independent_organization_count}
                 verifiedEvidenceCount={d.verified_evidence_count}
               />
             </div>
@@ -1049,6 +1053,7 @@ export default function EventDetail() {
                       {a.time_state === "BACKFILL" && (
                         <span className="chip">历史补采</span>
                       )}
+                      <span className="chip" title={a.material_role_basis}>{a.material_role_label || "角色待核验"}</span>
                       <ContentStateChip state={contentStateOfCard(a)} />
                     </div>
                     <div className="mt-1 font-medium leading-snug text-slate-800 dark:text-slate-100">

@@ -1,0 +1,44 @@
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+downgrade 0017_v063_evidence_version exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0018_v064_derived_audit -> 0017_v063_evidence_version, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 1 orkbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) injected interruption
+[SQL: UPDATE events SET article_count=?,deduped_material_count=?,independent_source_count=?,independent_organization_count=?,primary_material_count=?,analysis_material_count=?,unknown_role_material_count=?,verified_evidence_count=?,derived_taxonomy_version=? WHERE id=?]
+[parameters: (1, 1, 0, 0, 0, 0, 1, 0, 'v0.6.4', 823)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 1 (exc_info[2]) from e
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) duplicate column name: content_hash
+[SQL: ALTER TABLE article_analysis ADD COLUMN content_hash VARCHAR(64)]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 179, in <module>
+    main()
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 166, in main
+    cli(fresh,"upgrade","head")
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_migration.py", line 44, in cli
+    assert bool(r.returncode) == fail
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

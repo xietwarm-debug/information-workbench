@@ -285,6 +285,9 @@ def link_to_event(event_id: str, article_id: int, *, relation: str = "EVIDENCE",
         if dup:
             si.compute_event_counts(event_id, persist=True)
             return {"ok": True, "already": True}
+        from ..material_evidence import classify_material
+        if relation == "PRIMARY" and not classify_material(s.get(Article, article_id))["is_primary"]:
+            relation = "EVIDENCE"
         s.add(EventArticle(event_id=event_id, article_id=article_id, relation_type=relation,
                            match_confidence=confidence, match_reason=(reason or "")[:400],
                            contribution_type=contribution or "NEW_FACT",

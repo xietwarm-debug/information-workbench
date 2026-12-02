@@ -35,6 +35,9 @@ def export_signal_markdown(detail: dict, out_dir: str | Path | None = None) -> d
         f"state: {detail.get('state')}",
         f"score_total: {detail.get('score_total')}",
         f"confidence: {detail.get('confidence')}",
+        f"taxonomy_version: {detail.get('taxonomy_version') or 'unknown'}",
+        f"review_status: {detail.get('review_status') or 'unknown'}",
+        f"independent_organizations: {detail.get('independent_organization_count')}",
         f"independent_sources: {detail.get('independent_source_count')}",
         f"exported_at: {datetime.now(timezone.utc).isoformat()}",
         "---",
@@ -45,12 +48,13 @@ def export_signal_markdown(detail: dict, out_dir: str | Path | None = None) -> d
         "",
         f"> **认知层级声明**：本档案属于 **v0.5 弱信号与研究假设（`{detail.get('state')}`）**，不等同于已定论事实；请结合下方反向证伪记录审慎研判。",
         "",
+        detail.get("review_note") or "",
         "## 1. 核心异动与早期判断",
         f"- **发生了什么变化**：{detail.get('what_changed') or detail.get('summary') or '—'}",
         f"- **为何属于早期信号**：{detail.get('why_early') or '—'}",
         f"- **潜在重要性**：{detail.get('why_important') or '—'}",
         f"- **关键不确定性**：{detail.get('uncertainty_note') or '—'}",
-        f"- **综合评分 / 置信度**：`{detail.get('score_total')}` / `{detail.get('confidence')}`（独立信源 `{detail.get('independent_source_count')}` 个，原始材料 `{detail.get('primary_material_count')}` 份）",
+        f"- **综合评分 / 置信度**：`{detail.get('score_total')}` / `{detail.get('confidence')}`（独立信源 `{detail.get('independent_source_count')}` 个，去重材料 `{detail.get('deduped_material_count') or 0}` 份，一手材料 `{detail.get('primary_material_count')}` 份，专业分析 `{detail.get('analysis_material_count') or 0}` 份，角色待核验 `{detail.get('unknown_role_material_count') or 0}` 份）",
         "",
         "## 2. 八维可解释评分",
     ]
@@ -101,10 +105,9 @@ def export_signal_markdown(detail: dict, out_dir: str | Path | None = None) -> d
     if path.exists():
         old = path.read_text(encoding="utf-8", errors="replace")
         if AUTO_BEGIN in old and AUTO_END in old:
-            pre = old.split(AUTO_BEGIN)[0]
             post = old.split(AUTO_END, 1)[1]
-            middle = auto_block.split(AUTO_BEGIN, 1)[1].split(AUTO_END, 1)[0]
-            path.write_text(pre + AUTO_BEGIN + middle + AUTO_END + post, encoding="utf-8")
+            head = auto_block.split(AUTO_END, 1)[0] + AUTO_END
+            path.write_text(head + post, encoding="utf-8")
         elif NOTE_MARK in old:
             user_tail = old.split(NOTE_MARK, 1)[1]
             path.write_text(auto_block + user_tail, encoding="utf-8")

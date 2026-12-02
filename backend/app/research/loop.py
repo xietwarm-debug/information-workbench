@@ -16,6 +16,8 @@ from typing import Callable
 from sqlalchemy import select
 
 from ..db import raw_connect, session_scope
+from ..models import Article
+from ..events import source_identity as si
 from ..research_models import SearchQuery, SearchResult, SearchTask
 from . import budget as budget_mod
 from . import dossier_helpers as dh
@@ -671,7 +673,16 @@ def judge_evidence(event_id: str, article_id: int, body: str, open_g: list[dict]
     if not j.get("ok"):
         return {"relation": "UNCERTAIN", "credits": 0.0,
                 "reason": "判断不可用：%s" % (j.get("message") or "")}
-    return {"relation": j["relation"], "is_primary_source": j["is_primary_source"],
-            "is_independent": j["is_independent"], "contribution": j["evidence_class"],
+    from ..material_evidence import evaluate_research_primary_gate
+    with session_scope() as db_s:
+        art = db_s.get(Article, article_id)
+        pipeline._verify_judgement_quotes(j, getattr(art, "clean_content", None) or "")
+        gate = evaluate_research_primary_gate(art, j, quote_verified=j["quote_verified"])
+        identity = si.independence_of_article(art, lookup=si._load_registry(db_s)) if art else None
+    return {"relation": j["relation"], "is_primary_source": gate["effective_is_primary_source"],
+            "model_primary_candidate": gate["model_primary_candidate"],
+            "primary_gate": gate,
+            "is_independent": bool(identity and identity.independent and not identity.uncertain),
+            "contribution": j["evidence_class"],
             "resolved_gaps": j["resolved_gaps"], "new_facts": [f["text"] for f in j["new_facts"]],
             "reason": j["reason"], "confidence": j["confidence"], "credits": j["credits"]}

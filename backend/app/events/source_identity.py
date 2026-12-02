@@ -271,6 +271,16 @@ def publisher_key_of(article: Article, *, lookup: _RegistryLookup | None = None)
     return independence_of_article(article, lookup=lookup).key
 
 
+def reviewed_support_status(session, article_ids, claim):
+    from ..material_evidence import has_reviewed_direct_claim
+    reviewed = [aid for aid in article_ids if has_reviewed_direct_claim(session.get(Article, aid), claim)]
+    if not reviewed:
+        return "SOURCE_CLAIM"
+    if count_independent_sources_for_articles(reviewed, session=session) >= 2:
+        return "CORROBORATED"
+    return "DIRECTLY_SUPPORTED"
+
+
 def count_independent_sources_for_articles(article_ids: list[int], *, session=None) -> int:
     """给定一组 `support_article_ids`，计算其**真实独立来源数**（绝不用 `len(article_ids)`）。
 
@@ -412,14 +422,18 @@ def citing_articles(material_key: str, *, session=None) -> list[int]:
 # ---------------------------------------------------------------------------
 
 
-def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -> dict:
-    """计算并（可选）写回事件的四维证据统计：
-      1. `article_count`
-      2. `primary_material_count`
-      3. `independent_source_count`   ← v0.6.2 起按**原始机构 + 角色**计数（ID-03）
-      4. `verified_evidence_count`
+def compute_event_counts(event_id: str, *, persist: bool = True, session=None, registry=None) -> dict:
+    """计算并（可选）写回事件的六维材料与证据统计（v0.6.4 严格分离各口径）：
+      1. `article_count`              原始关联文章数
+      2. `deduped_material_count`     去重后的材料数量（按 source_identity 归并）
+      3. `independent_source_count`   独立发布机构数量（按原始机构 + 角色计数，ID-03）
+      4. `primary_material_count`     一手材料数量（经核实文章角色属于 PRIMARY_ROLES 且去重）
+      5. `analysis_material_count`    专业分析及报道材料数量（INDEPENDENT_ANALYSIS / NEWS_REPORT 且去重）
+      6. `verified_evidence_count`    已核验的具体事实证据数量
+      7. `unknown_role_material_count` 尚未确认角色的材料数量（UNKNOWN 且去重）
     """
     from ..event_models import Event, EventArticle, EventClaim
+    from ..material_evidence import TAXONOMY_VERSION, classify_material, reviewed_direct_claim
     from ..research_models import EvidenceDiscovery
 
     def _run(s) -> dict:
@@ -427,7 +441,11 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
         if e is None:
             return {
                 "article_count": 0,
+                "independent_organization_count": 0,
+                "deduped_material_count": 0,
                 "primary_material_count": 0,
+                "analysis_material_count": 0,
+                "unknown_role_material_count": 0,
                 "independent_source_count": 0,
                 "verified_evidence_count": 0,
             }
@@ -442,27 +460,21 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
                 )
             ).scalars().all()
         )
-        verified_ed_aids = {int(ed.article_id) for ed in ed_rows if ed.article_id is not None}
-
-        claim_rows = list(
-            s.execute(select(EventClaim).where(EventClaim.event_id == event_id)).scalars().all()
-        )
-        verified_claim_aids: set[int] = set()
-        for c in claim_rows:
-            if c.claim_kind in ("PLAN", "OPINION"):
-                continue
-            if c.status in ("DIRECTLY_SUPPORTED", "CORROBORATED"):
-                for aid in (c.support_article_ids or []):
-                    try:
-                        verified_claim_aids.add(int(aid))
-                    except Exception:  # noqa: BLE001
-                        continue
-
+        claim_texts = {str(c.id): c.claim_text for c in s.scalars(select(EventClaim).where(
+            EventClaim.event_id == event_id)) if c.claim_kind not in ("PLAN", "OPINION")
+            and not c.is_retracted}
+        verified_links = {(ed.claim_id, ed.article_id) for ed in ed_rows
+                          if ed.claim_id in claim_texts and ed.verification_status == "CURRENT"
+                          and reviewed_direct_claim(s.get(Article, ed.article_id), claim_texts[ed.claim_id], ed.raw_quote)
+                          and ed.final_evidence_class in ("NEW_FACT_EVIDENCE", "INDEPENDENT_CORROBORATION",
+                                                          "CONTRADICTING_EVIDENCE", "CORRECTION_EVIDENCE")}
         total_articles = 0
-        materials: set[str] = set()
+        deduped_materials: set[str] = set()
+        primary_materials: set[str] = set()
+        analysis_materials: set[str] = set()
+        unknown_materials: set[str] = set()
         pairs: list[tuple[str, str]] = []
-        verified_materials: set[str] = set()
-        lookup = _load_registry(s)
+        lookup = registry if registry is not None else _load_registry(s)
         ind_orgs: set[str] = set()
         uncertain = 0
 
@@ -489,35 +501,39 @@ def compute_event_counts(event_id: str, *, persist: bool = True, session=None) -
                 a.source_identity = ident
                 a.source_identity_kind = ikind
                 m_key = ident
-            materials.add(m_key)
-
-            has_ed_verified = a.article_id in verified_ed_aids
-            has_tier_sa_claim = (
-                a.article_id in verified_claim_aids
-                and (
-                    (a.value_tier or "") in ("S", "A")
-                    or (a.source_tier or "") == "L1"
-                    or (ea.relation_type or "") == "PRIMARY"
-                )
-            )
-            if has_ed_verified or has_tier_sa_claim:
-                verified_materials.add(m_key)
+            deduped_materials.add(m_key)
+            mat = classify_material(a)
+            if mat["is_primary"]:
+                primary_materials.add(m_key)
+            elif mat["is_analysis"]:
+                analysis_materials.add(m_key)
+            elif mat["is_unknown"]:
+                unknown_materials.add(m_key)
 
         ind_sources = resolver.count_independent(pairs)
         res = {
             "article_count": total_articles,
-            "primary_material_count": len(materials),
+            "deduped_material_count": len(deduped_materials),
+            "primary_material_count": len(primary_materials),
+            "analysis_material_count": len(analysis_materials),
+            "unknown_role_material_count": len(unknown_materials),
             "independent_source_count": ind_sources,
-            "verified_evidence_count": len(verified_materials),
+            "verified_evidence_count": len(verified_links),
             # 口径明细（不写库，供审计/接口展示）
             "independent_organization_count": len(ind_orgs),
             "uncertain_independence_count": uncertain,
+            "derived_taxonomy_version": TAXONOMY_VERSION,
         }
         if persist:
             e.article_count = res["article_count"]
+            e.independent_organization_count = len(ind_orgs)
+            e.deduped_material_count = res["deduped_material_count"]
             e.primary_material_count = res["primary_material_count"]
+            e.analysis_material_count = res["analysis_material_count"]
+            e.unknown_role_material_count = res["unknown_role_material_count"]
             e.independent_source_count = res["independent_source_count"]
             e.verified_evidence_count = res["verified_evidence_count"]
+            e.derived_taxonomy_version = TAXONOMY_VERSION
         return res
 
     if session is not None:
@@ -586,7 +602,7 @@ def independence_stats(event_id: str | None = None) -> dict:
         return {
             "event_id": event_id,
             "articles": c["article_count"],
-            "identities": c["primary_material_count"],
+            "identities": c["deduped_material_count"],
             "publishers": c["independent_source_count"],
             **c,
         }
@@ -600,6 +616,7 @@ def independence_stats(event_id: str | None = None) -> dict:
 def article_identity_details(session, articles):
     """Shared per-article provenance contract for API, event and signal consumers."""
     lookup = _load_registry(session)
+    from ..material_evidence import classify_material
     result = {}
     for article in articles:
         source = lookup.source_for_article(article) if lookup else None
@@ -610,6 +627,7 @@ def article_identity_details(session, articles):
             "registry_source_id": source.get("source_id") if source else None,
             "original_publisher": source.get("publisher_name") if source else None,
             "source_url": getattr(article, "original_url", None),
-            "is_primary_material": bool(identity.independent and not identity.uncertain),
+            "is_primary_material": classify_material(article)['is_primary'],
+            "material_role": classify_material(article)['role'],
         }
     return result

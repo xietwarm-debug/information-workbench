@@ -103,6 +103,7 @@ export default function ArticleList({
                   )}
                   <div className={clsx("mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400", TABULAR_NUM_CLASS)}>
                     <ValueTierBadge tier={a.value_tier} small />
+                    <span className="chip" title={a.material_role_basis || "尚未核验材料角色"}>{a.material_role_label || "角色待核验"}</span>
                     {a.tier && (
                       <span className="chip" title={tierInfo?.desc}>
                         {a.tier}

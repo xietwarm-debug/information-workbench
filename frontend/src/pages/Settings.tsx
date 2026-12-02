@@ -39,7 +39,7 @@ export default function Settings() {
       setBudget({
         daily_token_limit: settings.data.settings.ai?.daily_token_limit ?? 800000,
         daily_cost_limit_usd: settings.data.settings.ai?.daily_cost_limit_usd ?? 2,
-        enabled: !!settings.data.ai?.enabled,
+        enabled: !!settings.data.settings.ai?.enabled,
       });
     }
   }, [settings.data]);
@@ -166,6 +166,7 @@ export default function Settings() {
               <span className="text-slate-400">凭据状态</span>
               <span>{env.ai_key_present ? "已从环境变量加载（安全隔离）" : "未配置密钥"}</span>
             </div>
+            <div>部署强制关闭：{aiCfg.deployment_forced_disabled ? "是" : "否"}；用户偏好：{aiCfg.requested_enabled ? "启用" : "关闭"}；实际调用：{aiCfg.enabled ? "启用" : "关闭"}</div>
             <div className="rounded-md border border-slate-100 bg-slate-50/70 p-2.5 text-[11px] leading-relaxed dark:border-slate-800 dark:bg-slate-950/50">
               <div className="font-medium text-slate-700 dark:text-slate-200 mb-1">分任务路由模型</div>
               <div>分类：{aiCfg.models?.classify || "—"}</div>

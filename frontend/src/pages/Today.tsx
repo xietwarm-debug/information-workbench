@@ -81,6 +81,7 @@ export default function Today() {
       future: topMaterials.counts.future + pendingMaterials.counts.future,
       no_body: topMaterials.counts.no_body + pendingMaterials.counts.no_body,
       index: topMaterials.counts.index + pendingMaterials.counts.index,
+      nonprimary: topMaterials.counts.nonprimary + pendingMaterials.counts.nonprimary,
     }),
     [topMaterials, pendingMaterials],
   );
@@ -275,6 +276,7 @@ export default function Today() {
               >
                 每日综述 · {d.day}
               </SectionTitle>
+              {d.brief.review_status === "NEEDS_REVIEW" && <p className="text-amber-700">历史简报待复核 · 由旧材料分类生成</p>}
               {d.brief.narrative_zh ? (
                 <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   {cleanSummary(d.brief.narrative_zh)}

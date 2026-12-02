@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\browser_acceptance.py", line 163, in <module>
+    main()
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\browser_acceptance.py", line 145, in main
+    run(page, db, checks)
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\browser_acceptance.py", line 91, in run
+    assert data[key] == value, (event,key,data[key],value)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('EVfb6fcc1fdf817093d1', 'deduped_material_count', 8, 0)

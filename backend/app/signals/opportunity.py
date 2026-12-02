@@ -9,6 +9,8 @@ signals/opportunity.py —— 基于已核实正反证据的定性机会假设�
 """
 from __future__ import annotations
 
+from ..material_migration import archive_document
+
 from datetime import datetime, timezone
 import hashlib
 import re
@@ -262,6 +264,9 @@ def build_opportunity_hypothesis(
         if sig is None:
             return {"ok": False, "error": "SIGNAL_NOT_FOUND"}
 
+        if sig.review_status == "NEEDS_REVIEW":
+            return {"ok": False, "error": "SIGNAL_REVIEW_REQUIRED"}
+
         ev_links = list(
             s.execute(
                 select(SignalEvidenceLink).where(
@@ -354,6 +359,7 @@ def build_opportunity_hypothesis(
             )
             s.add(row)
         else:
+            archive_document(s, row)
             row.title = title
             row.target_industry = target_ind
             row.why_now_trigger = why_now
@@ -369,6 +375,9 @@ def build_opportunity_hypothesis(
             row.credits = round(float(row.credits or 0.0) + credits, 4)
             row.updated_at = now
 
+        row.taxonomy_version = "v0.6.4"
+        row.review_status = "AUTO"
+        row.review_note = None
         s.flush()
         return {
             "ok": True,

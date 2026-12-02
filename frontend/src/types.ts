@@ -86,6 +86,9 @@ export interface ArticleCard {
   content_len?: number | null;
   publisher_role?: string | null;
   is_primary_material?: boolean | null;
+  material_role_label?: string;
+  material_role?: string | null;
+  material_role_basis?: string | null;
 }
 
 export interface ArticleValue {
@@ -182,7 +185,7 @@ export interface ArticleDetail extends Omit<ArticleCard, "publisher" | "language
   raw_content?: string | null;
 }
 
-export interface Page<T> { material_summary?: {total: number; visible: number; hidden: number; counts: {future: number; no_body: number; index: number}}; items: T[]; total: number; page: number; size: number; pages: number }
+export interface Page<T> { material_summary?: {total: number; visible: number; hidden: number; counts: {future: number; no_body: number; index: number; nonprimary: number}}; items: T[]; total: number; page: number; size: number; pages: number }
 
 export interface Facet { value: string; count: number }
 
@@ -219,6 +222,7 @@ export interface HomeStats {
 }
 
 export interface HomeBrief {
+  review_status?: string | null;
   exists: boolean;
   ai_status: string | null;
   generated_at: string | null;
@@ -295,6 +299,7 @@ export interface BriefLevels {
 }
 
 export interface Brief {
+  review_status?: string | null;
   brief_date: string; generated_at: string; timezone?: string | null;
   window: { start: string | null; end: string | null };
   levels?: BriefLevels;
@@ -308,6 +313,7 @@ export interface Brief {
 }
 
 export interface BriefListItem {
+  review_status?: string | null;
   brief_date: string; generated_at: string; ai_status: string;
   count: number; backfill_rebuild: boolean;
 }
@@ -408,7 +414,7 @@ export interface CollectionStatus {
     high_value_count: number;
     high_value_ratio: number;
   };
-  brief?: { last_date: string | null; last_generated_at: string | null; ai_status: string | null };
+  brief?: { review_status?: string | null; last_date: string | null; last_generated_at: string | null; ai_status: string | null };
 }
 
 export interface Health {
@@ -453,7 +459,7 @@ export interface EventListItem {
   last_updated_at: string | null;
   last_material_update_at: string | null;
   article_count: number;
-  primary_material_count?: number;
+  primary_material_count?: number; independent_organization_count?: number; deduped_material_count?: number; analysis_material_count?: number; unknown_role_material_count?: number;
   independent_source_count: number;
   verified_evidence_count?: number;
   update_count: number;
@@ -484,6 +490,8 @@ export interface EventTimelineNode {
 }
 
 export interface EventArticleView {
+  material_role_label?: string;
+  material_role?: string; material_role_basis?: string; content_len?: number;
   article_id: number; title: string | null; title_zh: string | null; summary: string | null;
   url: string | null; publisher: string | null; source_tier: string | null;
   published_at: string | null; collected_at: string | null; time_state: string | null;
@@ -502,7 +510,7 @@ export interface EventDetail {
   occurred_at: string | null; occurred_end_at: string | null; occurred_precision: string;
   first_reported_at: string | null; first_discovered_at?: string | null; last_updated_at: string | null;
   last_material_update_at: string | null;
-  article_count: number; primary_material_count?: number; independent_source_count: number;
+  article_count: number; primary_material_count?: number; independent_organization_count?: number; deduped_material_count?: number; analysis_material_count?: number; unknown_role_material_count?: number; independent_source_count: number;
   verified_evidence_count?: number;
   update_count: number;
   material_update_count: number; claim_count: number;
@@ -512,7 +520,7 @@ export interface EventDetail {
     event_type_label: string; status: string; importance: number | null;
     personal_relevance: number | null; occurred_at: string | null;
     occurred_precision: string; last_material_update_at: string | null;
-    article_count?: number; primary_material_count?: number;
+    article_count?: number; primary_material_count?: number; independent_organization_count?: number; deduped_material_count?: number; analysis_material_count?: number; unknown_role_material_count?: number;
     independent_source_count?: number; verified_evidence_count?: number;
     entities: { name: string; type: string; role: string | null; is_primary: boolean }[];
   };
@@ -627,6 +635,7 @@ export interface TaskBudgetSummary {
 
 /** search_tasks 一行（原样返回；时间字段是 sqlite 的字符串） */
 export interface ResearchTask {
+  review_status?: string | null;
   task_id: string;
   task_type: string;
   mode: string;
@@ -732,7 +741,7 @@ export interface SearchResultRow {
   domain: string | null;
   rank: number;
   quality_score: number | null;
-  is_primary: boolean;
+  primary_candidate: boolean;
   decision: string;
   reject_reason: string | null;
   article_id: number | null;
@@ -764,6 +773,7 @@ export interface EvidenceDiscovery {
 }
 
 export interface ResearchTaskDetail {
+  reports?: { report_id: string; title: string; markdown?: string; taxonomy_version?: string; review_status?: string; review_note?: string }[];
   task: ResearchTask;
   event_title?: string | null;
   partial_failure?: boolean;
@@ -982,7 +992,9 @@ export interface OpportunityHypothesis {
 }
 
 export interface WeakSignalItem {
+  review_status?: string | null;
   opportunity_enabled?: boolean;
+  hypothesis_review_status?: string | null;
   hypothesis_status?: string | null;
   signal_id: string;
   title: string;
@@ -996,7 +1008,7 @@ export interface WeakSignalItem {
   supporting_evidence_count?: number;
   counter_evidence_count?: number;
   independent_source_count?: number;
-  primary_material_count?: number;
+  primary_material_count?: number; independent_organization_count?: number; deduped_material_count?: number; analysis_material_count?: number; unknown_role_material_count?: number;
   first_detected_at?: string | null;
   last_updated_at?: string | null;
   linked_event_ids?: string[];

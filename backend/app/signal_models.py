@@ -84,10 +84,17 @@ class WeakSignal(Base):
 
     # 去偏置与独立性计数
     raw_mention_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    independent_organization_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    deduped_material_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     supporting_evidence_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     counter_evidence_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     primary_material_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    analysis_material_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    unknown_role_material_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     independent_source_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    taxonomy_version: Mapped[str | None] = mapped_column(String(24))
+    review_status: Mapped[str | None] = mapped_column(String(24))
+    review_note: Mapped[str | None] = mapped_column(Text)
     distinct_institution_types: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     reprint_filtered_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     backfill_filtered_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
@@ -193,6 +200,10 @@ class SignalSnapshot(Base):
 
     __tablename__ = "signal_snapshots"
 
+    taxonomy_version: Mapped[str | None] = mapped_column(String(24))
+    review_status: Mapped[str | None] = mapped_column(String(24))
+    review_note: Mapped[str | None] = mapped_column(Text)
+
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     signal_id: Mapped[str] = mapped_column(String(28), nullable=False, index=True)
     window_end: Mapped[datetime | None] = mapped_column(DateTime, index=True)
@@ -226,6 +237,9 @@ class OpportunityHypothesisRow(Base):
     status: Mapped[str] = mapped_column(
         String(24), default="HYPOTHESIS", server_default="HYPOTHESIS", index=True
     )
+    taxonomy_version: Mapped[str | None] = mapped_column(String(24))
+    review_status: Mapped[str | None] = mapped_column(String(24))
+    review_note: Mapped[str | None] = mapped_column(Text)
     generation_mode: Mapped[str] = mapped_column(
         String(24), default="RULE_GROUNDED", server_default="RULE_GROUNDED"
     )

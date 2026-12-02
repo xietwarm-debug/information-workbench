@@ -1,0 +1,9 @@
+
+> information-workbench-frontend@0.4.1 build
+> tsc -b && vite build
+
+src/components/EvidenceBadge.tsx(356,3): error TS2339: Property 'independentOrganizationCount' does not exist on type 'SourceIndependenceStripProps'.
+src/pages/EventCenter.tsx(326,17): error TS2322: Type '{ variant: "compact"; articleCount: number; primaryMaterialCount: number | undefined; dedupedMaterialCount: number | undefined; analysisMaterialCount: number | undefined; unknownRoleMaterialCount: number | undefined; independentSourceCount: number; independentOrganizationCount: number | undefined; verifiedEvidenceCo...' is not assignable to type 'IntrinsicAttributes & SourceIndependenceStripProps'.
+  Property 'independentOrganizationCount' does not exist on type 'IntrinsicAttributes & SourceIndependenceStripProps'.
+src/pages/EventDetail.tsx(487,17): error TS2322: Type '{ variant: "detailed"; articleCount: number; primaryMaterialCount: number | undefined; dedupedMaterialCount: number | undefined; analysisMaterialCount: number | undefined; unknownRoleMaterialCount: number | undefined; independentSourceCount: number; independentOrganizationCount: number | undefined; verifiedEvidenceC...' is not assignable to type 'IntrinsicAttributes & SourceIndependenceStripProps'.
+  Property 'independentOrganizationCount' does not exist on type 'IntrinsicAttributes & SourceIndependenceStripProps'.

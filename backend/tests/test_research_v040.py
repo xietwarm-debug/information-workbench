@@ -10,13 +10,14 @@ test_research_v040.py —— v0.4 主动研究 + P0 修复的回归测试（不�
 """
 from __future__ import annotations
 
+import json
 import importlib.util
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
-from app.db import session_scope
+from app.db import raw_connect, session_scope
 from app.event_models import Event, EventArticle
 from app.models import Article, Channel, Endpoint, Publisher
 from app.research import gaps as gaps_mod
@@ -375,6 +376,23 @@ def test_report_export_preserves_user_notes(tmp_path, client):
     text2 = p.read_text(encoding="utf-8")
     assert "我自己写的研究笔记：需要继续跟踪。" in text2, "重复导出不得覆盖用户笔记"
     assert text2.count(report.AUTO_BEGIN) == 1
+    assert text2.count(report.NOTE_MARK) == 1
+    # An explicit rebuild archives the prior report before updating its stable ID.
+    con = raw_connect()
+    try:
+        con.execute("UPDATE research_reports SET markdown=?, review_note=?, review_status='NEEDS_REVIEW' "
+                    "WHERE report_id=?", ("历史报告全文", "旧分类待复核", built["report_id"]))
+        con.commit()
+        report.export(built["report_id"], tmp_path)
+        exported = p.read_text(encoding="utf-8")
+        assert "旧分类待复核" in exported and "我自己写的研究笔记" in exported
+        report.build(tid)
+        history = con.execute("SELECT before_json FROM v064_migration_audit WHERE "
+                              "phase='archive' AND entity_type='research_reports' ORDER BY id DESC LIMIT 1").fetchone()
+        assert json.loads(history[0])["markdown"] == "历史报告全文"
+    finally:
+        con.close()
+
 
 
 # ============================================================ API 契约

@@ -142,6 +142,8 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
     3. **重试之间复查预算**：v0.2.2 只在函数入口检查一次，重试循环可以把预算打穿。
     """
     cfg = ai_runtime_config()
+    if cfg.get("deployment_forced_disabled"):
+        raise AiNotConfigured("AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭")
     if not cfg["configured"]:
         raise AiNotConfigured("未配置模型 API（缺少 IW_AI_API_KEY）")
     if not cfg["enabled"]:
@@ -176,6 +178,11 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
     spent_out = 0
     expect = float(cfg.get("expected_credits_per_call", 0.3))
     for attempt in range(cfg["retries"] + 3):
+        live_cfg = ai_runtime_config()
+        if live_cfg.get("deployment_forced_disabled"):
+            raise AiNotConfigured("AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭")
+        if not live_cfg["enabled"]:
+            raise AiNotConfigured("AI_DISABLED: 模型调用在请求前被关闭")
         _check_budget(0.0, spent_cr=spent_credits, spent_tin=spent_in, spent_tout=spent_out)
         # v0.3：熔断 + 并发感知的预算预留（并发请求不会同时越过上限）
         ok_slot, why = governor.acquire_slot(expected_credits=expect)

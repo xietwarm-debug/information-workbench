@@ -110,7 +110,7 @@ def _fake_cfg() -> dict:
     from app.analysis import pipeline
     base = pipeline.ai_runtime_config()
     fake = dict(base)
-    fake.update({"configured": True, "enabled": True, "base_url": "http://127.0.0.1:7863/v1",
+    fake.update({"configured": True, "enabled": True, "deployment_forced_disabled": False, "base_url": "http://127.0.0.1:7863/v1",
                  "retries": 0, "timeout": 10, "max_output_tokens": 2048, "json_mode": "auto",
                  "daily_token_limit": 20_000_000, "daily_cost_limit_usd": 100.0,
                  "daily_credit_limit": 10_000.0,

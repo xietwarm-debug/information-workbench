@@ -430,6 +430,7 @@ export default function ArticleDetailPane({
 
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <ValueTierBadge tier={tier} desc={val?.value_tier_zh} />
+          <span className="chip" title={data.material_role_basis || "尚未核验材料角色"}>{data.material_role_label || "角色待核验"}</span>
           <ContentKindChip kind={val?.content_kind ?? data.content_kind} label={val?.content_kind_zh} />
           <TimeStateChip
             state={tm?.time_state ?? data.time_state}

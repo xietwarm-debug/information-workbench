@@ -1,0 +1,83 @@
+[
+  {
+    "view": "readable",
+    "total": 500,
+    "pages": 13
+  },
+  {
+    "view": "analysis",
+    "total": 82,
+    "pages": 3
+  },
+  {
+    "view": "original_research",
+    "total": 261,
+    "pages": 7
+  },
+  {
+    "view": "unknown",
+    "total": 1878,
+    "pages": 47
+  },
+  {
+    "view": "all",
+    "total": 2687,
+    "pages": 68
+  },
+  {
+    "article": 2762,
+    "material_role": "INDEPENDENT_ANALYSIS",
+    "view": "analysis",
+    "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy"
+  },
+  {
+    "article": 2760,
+    "material_role": "INDEPENDENT_ANALYSIS",
+    "view": "analysis",
+    "link": "https://ourworldindata.org/egg-production-kills-more-animals-than-beef-pork-and-lamb-combined"
+  },
+  {
+    "article": 2759,
+    "material_role": "ORIGINAL_RESEARCH",
+    "view": "original_research",
+    "link": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+  },
+  {
+    "article": 1177,
+    "material_role": "PRIMARY_RECORD",
+    "view": "readable",
+    "link": "http://www.legislation.gov.uk/ukpga/2026/27/2026-07-15/data.htm"
+  },
+  {
+    "article": 2236,
+    "material_role": "PRIMARY_RECORD",
+    "view": "readable",
+    "link": "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/bulletins/uktrade/february2023"
+  },
+  {
+    "article": 1295,
+    "material_role": "ORIGINAL_RESEARCH",
+    "view": "original_research",
+    "link": "https://arxiv.org/abs/2611.33160"
+  },
+  {
+    "note_save_and_reload": true
+  },
+  {
+    "event": "EVfb6fcc1fdf817093d1",
+    "counts": {
+      "deduped_material_count": 8,
+      "independent_organization_count": 0,
+      "primary_material_count": 0,
+      "analysis_material_count": 0,
+      "unknown_role_material_count": 8,
+      "verified_evidence_count": 0
+    }
+  },
+  {
+    "legacy_report_task": "RTb1964f12df8e154e59"
+  },
+  {
+    "ai_deployment_veto": true
+  }
+]

@@ -1,0 +1,245 @@
+..........F........F................................                     [100%]
+================================== FAILURES ===================================
+_____________ test_review_migration_is_reversible_and_idempotent ______________
+backend\tests\test_v064_material_role.py:44: in test_review_migration_is_reversible_and_idempotent
+    assert run()['changed'] == [2759, 2760, 2762]
+           ^^^^^
+backend\tests\test_v064_material_role.py:43: in run
+    return json.loads(subprocess.check_output([sys.executable, str(script), '--db', str(db), '--apply', *args], text=True))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Python314\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+C:\Python314\Lib\subprocess.py:571: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['E:\\Work\\Knowledge-OS\\information-workbench-v063\\.venv\\Scripts\\python.exe', 'E:\\Work\\Knowledge-OS\\information-workbench-v064\\docs\\v0.6.4\\scripts\\migrate_material_roles.py', '--db', 'E:\\Work\\Knowledge-OS\\information-workbench-v064\\.audit-runtime\\pytest-of-Administrator\\pytest-2\\test_review_migration_is_rever0\\isolated.db', '--apply']' returned non-zero exit status 1.
+---------------------------- Captured stderr call -----------------------------
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_baseline, 0001 baseline —— 建立 v0.1/v0.2 的完整表结构
+
+INFO  [alembic.runtime.migration] Running upgrade 0001_baseline -> 0002_analysis_hash, 0002_analysis_content_hash —— 为 article_analysis 增加 content_hash
+
+Traceback (most recent call last):
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+
+    self.dialect.do_execute(
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+
+    cursor.execute(statement, parameters)
+
+sqlite3.OperationalError: duplicate column name: content_hash
+
+
+
+The above exception was the direct cause of the following exception:
+
+
+
+Traceback (most recent call last):
+
+  File "<frozen runpy>", line 198, in _run_module_as_main
+
+  File "<frozen runpy>", line 88, in _run_code
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\__main__.py", line 4, in <module>
+
+    main(prog="alembic")
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\config.py", line 1039, in main
+
+    CommandLine(prog=prog).main(argv=argv)
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\config.py", line 1029, in main
+
+    self.run_cmd(cfg, options)
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\config.py", line 963, in run_cmd
+
+    fn(
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\command.py", line 487, in upgrade
+
+    script.run_env()
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\script\base.py", line 550, in run_env
+
+    util.load_python_file(self.dir, "env.py")
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\util\pyfiles.py", line 114, in load_python_file
+
+    module = load_module_py(module_id, path)
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\util\pyfiles.py", line 132, in load_module_py
+
+    spec.loader.exec_module(module)  # type: ignore
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+
+  File "E:\Work\Knowledge-OS\information-workbench-v064\backend\migrations\env.py", line 52, in <module>
+
+    run_migrations_online()
+
+  File "E:\Work\Knowledge-OS\information-workbench-v064\backend\migrations\env.py", line 45, in run_migrations_online
+
+    context.run_migrations()
+
+  File "<string>", line 8, in run_migrations
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\runtime\environment.py", line 970, in run_migrations
+
+    self.get_context().run_migrations(**kw)
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\runtime\migration.py", line 616, in run_migrations
+
+    step.migration_fn(**kw)
+
+  File "E:\Work\Knowledge-OS\information-workbench-v064\backend\migrations\versions\0002_analysis_content_hash.py", line 19, in upgrade
+
+    with op.batch_alter_table("article_analysis") as batch:
+
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "C:\Python314\Lib\contextlib.py", line 144, in __exit__
+
+    next(self.gen)
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\operations\base.py", line 404, in batch_alter_table
+
+    impl.flush()
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\operations\batch.py", line 115, in flush
+
+    fn(*arg, **kw)
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\ddl\impl.py", line 384, in add_column
+
+    self._exec(
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\alembic\ddl\impl.py", line 252, in _exec
+
+    return conn.execute(construct, params)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+
+    return meth(
+
+           ^^^^^
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\sql\ddl.py", line 203, in _execute_on_connection
+
+    return connection._execute_ddl(
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1603, in _execute_ddl
+
+    ret = self._execute_context(
+
+          ^^^^^^^^^^^^^^^^^^^^^^
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+
+    return self._exec_single_context(
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+
+    self._handle_dbapi_exception(
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+
+    self.dialect.do_execute(
+
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+
+    cursor.execute(statement, parameters)
+
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) duplicate column name: content_hash
+
+[SQL: ALTER TABLE article_analysis ADD COLUMN content_hash VARCHAR(64)]
+
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+Traceback (most recent call last):
+
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\migrate_material_roles.py", line 26, in <module>
+
+    main()
+
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\migrate_material_roles.py", line 21, in main
+
+    subprocess.run([sys.executable, "-m", "alembic", *command], cwd=ROOT / "backend",
+
+  File "C:\Python314\Lib\subprocess.py", line 571, in run
+
+    raise CalledProcessError(retcode, process.args,
+
+subprocess.CalledProcessError: Command '['E:\\Work\\Knowledge-OS\\information-workbench-v063\\.venv\\Scripts\\python.exe', '-m', 'alembic', 'upgrade', '0018_v064_derived_audit']' returned non-zero exit status 1.
+
+___ test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts ____
+backend\tests\test_v042_evidence_gaps_dates.py:608: in test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts
+    assert dos_after_reprint["verified_evidence_count"] == 1
+E   assert 0 == 1
+============================== warnings summary ===============================
+backend/tests/test_v042_evidence_gaps_dates.py::test_checkpoints_budget_idempotency_and_partial_failure
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+backend/tests/test_v042_evidence_gaps_dates.py::test_unknown_date_and_backfill_excluded_from_24h_brief_homepage_and_export
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/tests/test_v042_evidence_gaps_dates.py::test_unknown_date_and_backfill_excluded_from_24h_brief_homepage_and_export
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend/tests/test_v042_evidence_gaps_dates.py::test_unknown_date_and_backfill_excluded_from_24h_brief_homepage_and_export
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_v042_evidence_gaps_dates.py::test_unknown_date_and_backfill_excluded_from_24h_brief_homepage_and_export
+backend/tests/test_v042_evidence_gaps_dates.py::test_unknown_date_and_backfill_excluded_from_24h_brief_homepage_and_export
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_v042_evidence_gaps_dates.py::test_unknown_date_and_backfill_excluded_from_24h_brief_homepage_and_export
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v064_material_role.py::test_review_migration_is_reversible_and_idempotent
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts
+2 failed, 50 passed, 7 warnings in 4.64s

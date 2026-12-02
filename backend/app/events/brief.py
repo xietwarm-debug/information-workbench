@@ -11,6 +11,8 @@ events/brief.py —— 事件级每日简报（§20 & v0.4.2 §7.8 时间语义�
 """
 from __future__ import annotations
 
+from ..material_migration import archive_document
+
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
@@ -246,6 +248,8 @@ def build_event_brief(day: str, *, window_hours: int = 24, ai: bool = True,
         if row is None:
             row = DailyBrief(brief_date=day_key, generated_at=_now())
             s.add(row)
+        else:
+            archive_document(s, row)
         row.window_start = datetime.fromisoformat(sec["window_start"])
         row.window_end = datetime.fromisoformat(sec["window_end"])
         row.top_changes = payload["top_changes"]
@@ -256,6 +260,9 @@ def build_event_brief(day: str, *, window_hours: int = 24, ai: bool = True,
         row.narrative_zh = narrative
         row.ai_status = ai_status
         row.model = model
+        row.taxonomy_version = "v0.6.4"
+        row.review_status = "AUTO"
+        row.review_note = None
         s.flush()
         brief_id = row.id
     return {"ok": True, "brief_id": brief_id, "day": day_key, "ai_status": ai_status,

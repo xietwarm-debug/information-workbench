@@ -229,7 +229,7 @@ def get_task(task_id: str):
     enriched = _enrich_tasks([t])[0]
     queries = _rows("SELECT * FROM search_queries WHERE task_id = ? ORDER BY id", (task_id,))
     results = _rows("""SELECT result_id, query_id, title, url, domain, rank, quality_score,
-                              is_primary, decision, reject_reason, article_id, accessible,
+                              is_primary AS primary_candidate, decision, reject_reason, article_id, accessible,
                               published_at, date_confidence, extraction_status, failure_reason
                        FROM search_results WHERE task_id = ?
                        ORDER BY quality_score DESC LIMIT 200""", (task_id,))
@@ -255,6 +255,9 @@ def get_task(task_id: str):
         and bool(d.get("quote_verified"))
         for d in discoveries
     )
+    reports = _rows("""SELECT report_id, task_id, event_id, title, question, credits, markdown,
+                              taxonomy_version, review_status, review_note, created_at
+                       FROM research_reports WHERE task_id = ? ORDER BY created_at DESC""", (task_id,))
     return {
         "task": enriched,
         "event_title": enriched.get("event_title"),
@@ -267,6 +270,8 @@ def get_task(task_id: str):
         "gaps": gaps,
         "usage": usage,
         "discoveries": discoveries,
+        "reports": reports,
+        "latest_report": reports[0] if reports else None,
         "effective_new_info": effective_new_info,
     }
 

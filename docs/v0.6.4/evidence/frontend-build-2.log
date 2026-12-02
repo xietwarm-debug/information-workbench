@@ -1,0 +1,5 @@
+
+> information-workbench-frontend@0.4.1 build
+> tsc -b && vite build
+
+src/pages/Today.tsx(160,17): error TS2741: Property 'nonprimary' is missing in type '{ future: number; no_body: number; index: number; }' but required in type 'Record<HideReason, number>'.

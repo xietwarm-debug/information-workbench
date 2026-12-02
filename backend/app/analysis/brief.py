@@ -13,6 +13,8 @@ brief.py —— 每日情报简报（v0.2.1 重写）
 """
 from __future__ import annotations
 
+from ..material_migration import archive_document
+
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
@@ -187,13 +189,14 @@ def build_brief(day: str | None = None, window_hours: int = 24, ai: bool = True,
         old = s.execute(select(DailyBrief).where(DailyBrief.brief_date == day_str)
                         ).scalars().first()
         if old is not None:
+            archive_document(s, old)
             s.delete(old)
             s.flush()
         brief = DailyBrief(brief_date=day_str, generated_at=datetime.now(timezone.utc),
                            window_start=start, window_end=end, top_changes=top10,
                            domain_updates=by_domain, watchlist=watch, personal=personal,
                            narrative_zh=narrative, stats=stats, model=model_name,
-                           ai_status=ai_status)
+                           ai_status=ai_status, taxonomy_version="v0.6.4", review_status="AUTO")
         s.add(brief)
 
         return {
@@ -232,6 +235,9 @@ def get_brief(day: str) -> dict | None:
             "watchlist": b.watchlist or [], "personal": b.personal or [],
             "narrative_zh": b.narrative_zh, "stats": stats,
             "ai_status": b.ai_status, "model": b.model,
+            "taxonomy_version": getattr(b, "taxonomy_version", None),
+            "review_status": getattr(b, "review_status", None),
+            "review_note": getattr(b, "review_note", None),
         }
 
 
@@ -241,6 +247,7 @@ def list_briefs(limit: int = 30) -> list[dict]:
                          .limit(limit)).scalars().all()
         return [{"brief_date": b.brief_date, "generated_at": b.generated_at.isoformat(),
                  "ai_status": b.ai_status, "count": len(b.top_changes or []),
+                 "review_status": b.review_status, "taxonomy_version": b.taxonomy_version,
                  "backfill_rebuild": bool((b.stats or {}).get("rebuild_from_backfill"))}
                 for b in rows]
 

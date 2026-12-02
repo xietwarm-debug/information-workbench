@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14844, in to_be_visible
+    self._sync(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: strict mode violation: locator("[data-article-id=\"2762\"]") resolved to 2 elements:
+    1) <li id="art-2762" data-time-state="NEW" data-article-id="2762" data-domain="能源、资源与生态环境" data-testid="article-row" data-content-state="FULL" data-extraction-status="ok">…</li> aka get_by_test_id("article-row")
+    2) <div data-article-id="2762" data-testid="article-detail" class="h-full overflow-y-auto">…</div> aka get_by_test_id("article-detail")
+ 
+Call log:
+  - Expect "to_be_visible" locator("[data-article-id=\"2762\"]") with timeout 5000ms
+  - waiting for locator("[data-article-id=\"2762\"]")
+

@@ -391,6 +391,9 @@ def _link_article(s, event_id: str, article_id: int, *, relation_type: str,
         EventArticle.article_id == article_id)).scalars().first()
     if exists:
         return False
+    from ..material_evidence import classify_material
+    if relation_type == "PRIMARY" and not classify_material(s.get(Article, article_id))["is_primary"]:
+        relation_type = "SUPPORTING"
     s.add(EventArticle(event_id=event_id, article_id=article_id, relation_type=relation_type,
                        match_confidence=confidence, match_reason=(reason or "")[:400],
                        contribution_type=contribution, is_manual=is_manual,
@@ -484,9 +487,13 @@ def recompute_event_stats(event_id: str) -> dict:
         claim_rows = s.execute(select(EventClaim).where(EventClaim.event_id == event_id)
                                ).scalars().all()
         e.article_count = counts4d["article_count"]
+        e.deduped_material_count = counts4d.get("deduped_material_count", 0)
         e.primary_material_count = counts4d["primary_material_count"]
+        e.analysis_material_count = counts4d.get("analysis_material_count", 0)
+        e.unknown_role_material_count = counts4d.get("unknown_role_material_count", 0)
         e.independent_source_count = counts4d["independent_source_count"]
         e.verified_evidence_count = counts4d["verified_evidence_count"]
+        e.derived_taxonomy_version = counts4d.get("derived_taxonomy_version")
         e.update_count = len(ups)
         e.material_update_count = sum(1 for u in ups if u.is_material and not u.is_backfill)
         e.claim_count = len(claim_rows)

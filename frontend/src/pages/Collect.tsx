@@ -457,6 +457,7 @@ export default function Collect() {
                 {c.brief?.last_generated_at && (
                   <span className="chip">
                     最近简报 {formatRelativeShanghai(c.brief.last_generated_at)}
+                    {c.brief.review_status === "NEEDS_REVIEW" && " · 历史简报待复核"}
                     {c.brief.ai_status
                       ? ` · ${getEnumMeta(BRIEF_AI_STATUS_META, c.brief.ai_status, "已生成").label}`
                       : ""}

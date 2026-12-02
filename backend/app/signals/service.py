@@ -99,9 +99,15 @@ def scan_and_persist(
                     score_total=cand["score_total"],
                     dimensions_json=cand["dimensions"],
                     raw_mention_count=cand["raw_mention_count"],
+                    independent_organization_count=cand.get("independent_organization_count", 0),
+                    deduped_material_count=cand.get("deduped_material_count", 0),
                     supporting_evidence_count=cand["supporting_evidence_count"],
                     primary_material_count=cand["primary_material_count"],
+                    analysis_material_count=cand.get("analysis_material_count", 0),
+                    unknown_role_material_count=cand.get("unknown_role_material_count", 0),
                     independent_source_count=cand["independent_source_count"],
+                    taxonomy_version="v0.6.4",
+                    review_status="AUTO",
                     distinct_institution_types=cand["distinct_institution_types"],
                     reprint_filtered_count=cand["reprint_filtered_count"],
                     backfill_filtered_count=cand["backfill_filtered_count"],
@@ -149,9 +155,14 @@ def scan_and_persist(
                 row.score_total = cand["score_total"]
                 row.dimensions_json = cand["dimensions"]
                 row.raw_mention_count = cand["raw_mention_count"]
+                row.independent_organization_count = cand.get("independent_organization_count", 0)
+                row.deduped_material_count = cand.get("deduped_material_count", 0)
                 row.supporting_evidence_count = cand["supporting_evidence_count"]
                 row.primary_material_count = cand["primary_material_count"]
+                row.analysis_material_count = cand.get("analysis_material_count", 0)
+                row.unknown_role_material_count = cand.get("unknown_role_material_count", 0)
                 row.independent_source_count = cand["independent_source_count"]
+                row.taxonomy_version = "v0.6.4"
                 row.distinct_institution_types = cand["distinct_institution_types"]
                 row.reprint_filtered_count = cand["reprint_filtered_count"]
                 row.backfill_filtered_count = cand["backfill_filtered_count"]
@@ -209,6 +220,7 @@ def scan_and_persist(
                     ))
 
             s.add(SignalSnapshot(
+                taxonomy_version=row.taxonomy_version, review_status=row.review_status, review_note=row.review_note,
                 signal_id=sid,
                 window_end=cand["window_end"],
                 state=row.state,
@@ -303,10 +315,17 @@ def _serialize_signal_item(row: WeakSignal, ce_list: list[SignalCounterEvidence]
         "score_total": row.score_total,
         "dimensions": row.dimensions_json or [],
         "raw_mention_count": row.raw_mention_count,
+        "independent_organization_count": row.independent_organization_count,
+        "deduped_material_count": getattr(row, "deduped_material_count", 0) or 0,
         "supporting_evidence_count": row.supporting_evidence_count,
         "counter_evidence_count": row.counter_evidence_count,
         "independent_source_count": row.independent_source_count,
         "primary_material_count": row.primary_material_count,
+        "analysis_material_count": getattr(row, "analysis_material_count", 0) or 0,
+        "unknown_role_material_count": getattr(row, "unknown_role_material_count", 0) or 0,
+        "taxonomy_version": getattr(row, "taxonomy_version", None),
+        "review_status": getattr(row, "review_status", None),
+        "review_note": getattr(row, "review_note", None),
         "reprint_filtered_count": row.reprint_filtered_count,
         "publisher_entropy": row.publisher_entropy,
         "growth_ratio": row.growth_ratio,
@@ -324,6 +343,7 @@ def _serialize_signal_item(row: WeakSignal, ce_list: list[SignalCounterEvidence]
         "counter_evidences": ces,
         "hypothesis": hyp_dict,
         "opportunity_enabled": opportunity_enabled,
+        "hypothesis_review_status": hyp.review_status if hyp else None,
         "hypothesis_status": hyp.status if hyp is not None else None,
         "debiasing_check": row.debiasing_json,
     }
@@ -382,15 +402,9 @@ def list_signals(
         all_live = list(
             s.execute(select(WeakSignal).where(WeakSignal.discovery_mode == mode.upper())).scalars().all()
         )
-        avg_l1_l2 = (
-            round(
-                sum(float((x.debiasing_json or {}).get("l1_l2_ratio", x.score_primary_density or 0.6)) for x in all_live)
-                / len(all_live)
-                * 100
-            )
-            if all_live
-            else 60
-        )
+        assessed = [x for x in all_live if x.deduped_material_count]
+        avg_primary = (round(100 * sum(x.primary_material_count / x.deduped_material_count
+                                       for x in assessed) / len(assessed)) if assessed else None)
         summary = {
             "total": len(all_live),
             "strengthening_count": sum(1 for x in all_live if x.state in ("STRENGTHENING", "TREND_CANDIDATE")),
@@ -398,7 +412,7 @@ def list_signals(
             "falsified_count": sum(1 for x in all_live if x.state == "FALSIFIED"),
             "weakening_count": sum(1 for x in all_live if x.state == "WEAKENING"),
             "min_independent_sources": "≥ 2 独立机构",
-            "min_primary_ratio": f"均值 {avg_l1_l2}% (L1/L2)",
+            "min_primary_ratio": f"{avg_primary}%" if avg_primary is not None else "暂无样本",
             "bootstrap": bootstrap_meta["telemetry"] if bootstrap_meta else None,
         }
         return {"items": items, "summary": summary}
@@ -452,6 +466,7 @@ def get_signal_detail(signal_id: str) -> dict | None:
                 "counter_evidence_count": sn.counter_evidence_count,
                 "note": sn.note,
                 "snapshot_at": _iso(sn.snapshot_at),
+                "taxonomy_version": sn.taxonomy_version, "review_status": sn.review_status, "review_note": sn.review_note,
             }
             for sn in snaps
         ]

@@ -39,7 +39,7 @@ def compute_scores(
     primary_material_count: int,
     raw_mention_count: int,
     reprint_filtered_count: int,
-    l1_l2_ratio: float,
+    primary_ratio: float,
     verified_quote_ratio: float,
     publisher_entropy: float,
     distinct_institution_types: int,
@@ -55,9 +55,9 @@ def compute_scores(
     counter_checked: bool = False,
 ) -> dict:
     # 1) 一手信源密度
-    s_primary = _clamp(0.60 * l1_l2_ratio + 0.40 * verified_quote_ratio)
+    s_primary = _clamp(0.60 * primary_ratio + 0.40 * verified_quote_ratio)
     exp_primary = (
-        f"L1/L2 权威或一手材料占比 {round(l1_l2_ratio * 100)}%，"
+        f"去重后的一手材料占比 {round(primary_ratio * 100)}%，"
         f"原文逐字核实引语占比 {round(verified_quote_ratio * 100)}%"
     )
 
@@ -76,7 +76,7 @@ def compute_scores(
 
     # 3) 低媒体泡沫度（转载率越低、L1/L2 越高得分越高）
     reprint_ratio = reprint_filtered_count / max(1, raw_mention_count)
-    s_low_noise = _clamp(1.0 - 0.75 * reprint_ratio - 0.25 * max(0.0, 1.0 - l1_l2_ratio))
+    s_low_noise = _clamp(1.0 - 0.75 * reprint_ratio - 0.25 * max(0.0, 1.0 - primary_ratio))
     exp_noise = (
         f"原始提及 {raw_mention_count} 篇，已折叠同源转载 {reprint_filtered_count} 篇"
         f"（有效独立材料 {primary_material_count} 份）"

@@ -203,7 +203,8 @@ def collection_status():
         "quality": {"by_tier": tier_counts, "by_time_state": time_counts,
                     "high_value_count": high,
                     "high_value_ratio": round(100.0 * high / total_arts, 1) if total_arts else 0.0},
-        "brief": {"last_date": last_brief.brief_date if last_brief else None,
+        "brief": {"review_status": last_brief.review_status if last_brief else None,
+                  "last_date": last_brief.brief_date if last_brief else None,
                   "last_generated_at": iso(last_brief.generated_at) if last_brief else None,
                   "ai_status": last_brief.ai_status if last_brief else None},
     }

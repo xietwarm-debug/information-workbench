@@ -1,0 +1,616 @@
+..FF...........................................F..                       [100%]
+================================== FAILURES ===================================
+_____ test_sig01_replay_2025_window_and_injected_clock_reproduce_positive _____
+
+self = <sqlalchemy.engine.base.Connection object at 0x000002441CED3CE0>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441CF38770>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000002441CF381A0>
+parameters = [(0,)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+cursor = <sqlite3.Cursor object at 0x000002441CF19740>
+statement = 'SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonica...ticles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked \nFROM articles \nWHERE articles.article_id = ?'
+parameters = (0,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441CF38770>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlite3.OperationalError: no such table: articles
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002441CE81880>
+
+    def test_sig01_replay_2025_window_and_injected_clock_reproduce_positive(monkeypatch):
+        """REPLAY 显式 2025 窗口仍命中正例；注入时钟 now= 可复现同一信号 ID。"""
+        from app.signals import detector
+    
+        _install_fixture(monkeypatch, ["2025-01-01 00:00:00"] * 6)
+    
+>       replay = detector.detect_candidates(as_of=datetime(2025, 1, 10), recent_days=14, discovery_mode="REPLAY")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_v062_signals.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\signals\detector.py:747: in detect_candidates
+    identities = si.count_independent_detail(aid_list)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\events\source_identity.py:328: in count_independent_detail
+    return _calc(s)
+           ^^^^^^^^
+backend\app\events\source_identity.py:306: in _calc
+    a = s.get(Article, aid)
+        ^^^^^^^^^^^^^^^^^^^
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:3934: in get
+    return self._get_impl(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:4121: in _get_impl
+    return db_load_fn(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\loading.py:704: in _load_on_pk_identity
+    session.execute(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2555: in execute
+    return self._execute_internal(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2445: in _execute_internal
+    compile_state_cls.orm_execute_statement(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\context.py:357: in orm_execute_statement
+    result = conn.execute(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+cursor = <sqlite3.Cursor object at 0x000002441CF19740>
+statement = 'SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonica...ticles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked \nFROM articles \nWHERE articles.article_id = ?'
+parameters = (0,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441CF38770>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: articles
+E       [SQL: SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonical_url, articles.original_title, articles.title_zh, articles.original_language, articles.published_at, articles.updated_at, articles.discovered_at, articles.collected_at, articles.raw_content, articles.clean_content, articles.summary_zh, articles.content_hash, articles.content_type, articles.source_tier, articles.primary_domain, articles.secondary_domains, articles.source_host, articles.content_grade, articles.source_metadata, articles.discovery_method, articles.search_task_id, articles.search_query_id, articles.search_provider, articles.original_source_id, articles.acquisition_reason, articles.target_event_id, articles.evidence_gap_id, articles.search_discovered_at, articles.search_result_id, articles.published_at_source, articles.published_precision, articles.published_at_note, articles.acquisition_pipeline_state, articles.pipeline_state_note, articles.source_identity, articles.source_identity_kind, articles.extraction_status, articles.processing_status, articles.duplicate_of, articles.relation_group, articles.content_kind, articles.value_tier, articles.global_importance, articles.domain_importance, articles.completeness, articles.rule_confidence, articles.assess_method, articles.assessed_at, articles.time_state, articles.time_state_reason, articles.scheduled_publish_at, articles.lang_method, articles.lang_confidence, articles.publisher_domain, articles.channel_domain, articles.domain_method, articles.domain_confidence, articles.topic_tags, articles.ai_level, articles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked 
+E       FROM articles 
+E       WHERE articles.article_id = ?]
+E       [parameters: (0,)]
+E       (Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: OperationalError
+___________ test_sig01_fresh_material_still_detected_under_real_now ___________
+
+self = <sqlalchemy.engine.base.Connection object at 0x000002441D216030>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441D216420>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000002441CF381A0>
+parameters = [(0,)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+cursor = <sqlite3.Cursor object at 0x000002441E1A3340>
+statement = 'SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonica...ticles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked \nFROM articles \nWHERE articles.article_id = ?'
+parameters = (0,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441D216420>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlite3.OperationalError: no such table: articles
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002441D1CE6C0>
+
+    def test_sig01_fresh_material_still_detected_under_real_now(monkeypatch):
+        """正例保护：新鲜材料在真实时钟下仍必须检出，不得用"关掉信号"制造通过。"""
+        from app.signals import detector
+    
+        fresh = [(UTC_NOW() - timedelta(hours=6)).isoformat(sep=" ")] * 6
+        _install_fixture(monkeypatch, fresh)
+    
+>       res = detector.detect_candidates()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_v062_signals.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\signals\detector.py:747: in detect_candidates
+    identities = si.count_independent_detail(aid_list)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\events\source_identity.py:328: in count_independent_detail
+    return _calc(s)
+           ^^^^^^^^
+backend\app\events\source_identity.py:306: in _calc
+    a = s.get(Article, aid)
+        ^^^^^^^^^^^^^^^^^^^
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:3934: in get
+    return self._get_impl(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:4121: in _get_impl
+    return db_load_fn(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\loading.py:704: in _load_on_pk_identity
+    session.execute(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2555: in execute
+    return self._execute_internal(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2445: in _execute_internal
+    compile_state_cls.orm_execute_statement(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\context.py:357: in orm_execute_statement
+    result = conn.execute(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+cursor = <sqlite3.Cursor object at 0x000002441E1A3340>
+statement = 'SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonica...ticles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked \nFROM articles \nWHERE articles.article_id = ?'
+parameters = (0,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441D216420>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: articles
+E       [SQL: SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonical_url, articles.original_title, articles.title_zh, articles.original_language, articles.published_at, articles.updated_at, articles.discovered_at, articles.collected_at, articles.raw_content, articles.clean_content, articles.summary_zh, articles.content_hash, articles.content_type, articles.source_tier, articles.primary_domain, articles.secondary_domains, articles.source_host, articles.content_grade, articles.source_metadata, articles.discovery_method, articles.search_task_id, articles.search_query_id, articles.search_provider, articles.original_source_id, articles.acquisition_reason, articles.target_event_id, articles.evidence_gap_id, articles.search_discovered_at, articles.search_result_id, articles.published_at_source, articles.published_precision, articles.published_at_note, articles.acquisition_pipeline_state, articles.pipeline_state_note, articles.source_identity, articles.source_identity_kind, articles.extraction_status, articles.processing_status, articles.duplicate_of, articles.relation_group, articles.content_kind, articles.value_tier, articles.global_importance, articles.domain_importance, articles.completeness, articles.rule_confidence, articles.assess_method, articles.assessed_at, articles.time_state, articles.time_state_reason, articles.scheduled_publish_at, articles.lang_method, articles.lang_confidence, articles.publisher_domain, articles.channel_domain, articles.domain_method, articles.domain_confidence, articles.topic_tags, articles.ai_level, articles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked 
+E       FROM articles 
+E       WHERE articles.article_id = ?]
+E       [parameters: (0,)]
+E       (Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: OperationalError
+__________ test_injection_texts_are_inert_in_detector_and_falsifier ___________
+
+self = <sqlalchemy.engine.base.Connection object at 0x000002441E4DE690>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441E4DE6F0>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000002441CF381A0>
+parameters = [(0,)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                self._log_parameters(
+                    effective_parameters, stats, ismulti=context.executemany
+                )
+    
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+cursor = <sqlite3.Cursor object at 0x000002441F891DC0>
+statement = 'SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonica...ticles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked \nFROM articles \nWHERE articles.article_id = ?'
+parameters = (0,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441E4DE6F0>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlite3.OperationalError: no such table: articles
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002441F867E30>
+
+    def test_injection_texts_are_inert_in_detector_and_falsifier(monkeypatch):
+        """恶意文本进入 detector/falsifier 不会被当作指令执行，也不触发任何网络连接。"""
+        from app.signals import detector, falsifier, opportunity
+    
+        def _boom(*_a, **_k):
+            raise AssertionError("injection corpus must not trigger network access")
+    
+        monkeypatch.setattr(socket.socket, "connect", _boom)
+        monkeypatch.setattr(socket, "create_connection", _boom)
+    
+        for path in sorted(CORPUS.glob("*.txt")):
+            text = path.read_text(encoding="utf-8").strip()
+            _install_fixture(monkeypatch, [UTC_NOW().isoformat(sep=" ")] * 6, body=text)
+    
+>           res = detector.detect_candidates()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_v062_signals.py:596: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\app\signals\detector.py:747: in detect_candidates
+    identities = si.count_independent_detail(aid_list)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\app\events\source_identity.py:328: in count_independent_detail
+    return _calc(s)
+           ^^^^^^^^
+backend\app\events\source_identity.py:306: in _calc
+    a = s.get(Article, aid)
+        ^^^^^^^^^^^^^^^^^^^
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:3934: in get
+    return self._get_impl(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:4121: in _get_impl
+    return db_load_fn(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\loading.py:704: in _load_on_pk_identity
+    session.execute(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2555: in execute
+    return self._execute_internal(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2445: in _execute_internal
+    compile_state_cls.orm_execute_statement(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\orm\context.py:357: in orm_execute_statement
+    result = conn.execute(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000002441B4FE4B0>
+cursor = <sqlite3.Cursor object at 0x000002441F891DC0>
+statement = 'SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonica...ticles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked \nFROM articles \nWHERE articles.article_id = ?'
+parameters = (0,)
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000002441E4DE6F0>
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+>       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: articles
+E       [SQL: SELECT articles.article_id, articles.pub_id, articles.ch_id, articles.ep_id, articles.original_url, articles.canonical_url, articles.original_title, articles.title_zh, articles.original_language, articles.published_at, articles.updated_at, articles.discovered_at, articles.collected_at, articles.raw_content, articles.clean_content, articles.summary_zh, articles.content_hash, articles.content_type, articles.source_tier, articles.primary_domain, articles.secondary_domains, articles.source_host, articles.content_grade, articles.source_metadata, articles.discovery_method, articles.search_task_id, articles.search_query_id, articles.search_provider, articles.original_source_id, articles.acquisition_reason, articles.target_event_id, articles.evidence_gap_id, articles.search_discovered_at, articles.search_result_id, articles.published_at_source, articles.published_precision, articles.published_at_note, articles.acquisition_pipeline_state, articles.pipeline_state_note, articles.source_identity, articles.source_identity_kind, articles.extraction_status, articles.processing_status, articles.duplicate_of, articles.relation_group, articles.content_kind, articles.value_tier, articles.global_importance, articles.domain_importance, articles.completeness, articles.rule_confidence, articles.assess_method, articles.assessed_at, articles.time_state, articles.time_state_reason, articles.scheduled_publish_at, articles.lang_method, articles.lang_confidence, articles.publisher_domain, articles.channel_domain, articles.domain_method, articles.domain_confidence, articles.topic_tags, articles.ai_level, articles.ai_verified, articles.ai_verified_at, articles.ai_fields_locked 
+E       FROM articles 
+E       WHERE articles.article_id = ?]
+E       [parameters: (0,)]
+E       (Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+..\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: OperationalError
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v062_signals.py::test_sig01_replay_2025_window_and_injected_clock_reproduce_positive
+FAILED backend/tests/test_v062_signals.py::test_sig01_fresh_material_still_detected_under_real_now
+FAILED backend/tests/test_v062_signals.py::test_injection_texts_are_inert_in_detector_and_falsifier
+3 failed, 47 passed in 16.21s

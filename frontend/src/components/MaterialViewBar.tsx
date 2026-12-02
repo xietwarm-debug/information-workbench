@@ -6,7 +6,7 @@
  */
 import clsx from "clsx";
 import { TABULAR_NUM_CLASS } from "../lib/format";
-import { describeHidden, HideReason } from "../lib/materialView";
+import { describeHidden, HideReason, MATERIAL_VIEWS, MaterialView } from "../lib/materialView";
 
 export function MaterialViewBar({
   total,
@@ -16,6 +16,8 @@ export function MaterialViewBar({
   onChange,
   compact,
   className,
+  view,
+  onViewChange,
 }: {
   total: number;
   hiddenCount: number;
@@ -24,6 +26,8 @@ export function MaterialViewBar({
   onChange: (next: boolean) => void;
   compact?: boolean;
   className?: string;
+  view?: MaterialView;
+  onViewChange?: (view: MaterialView) => void;
 }) {
   const detail = describeHidden(counts);
   return (
@@ -36,7 +40,7 @@ export function MaterialViewBar({
     >
       <span className="flex flex-wrap items-center gap-1.5">
         <span className="font-medium text-slate-600 dark:text-slate-300">
-          材料视图：{showAll ? "全部材料" : "可读一手材料"}
+          材料视图：{view ? MATERIAL_VIEWS[view] : showAll ? "全部材料" : "可读一手材料"}
         </span>
         <span className={clsx("font-mono text-slate-400", TABULAR_NUM_CLASS)}>
           <span data-testid="material-visible-count">{Math.max(total - hiddenCount, 0)}</span>
@@ -54,7 +58,7 @@ export function MaterialViewBar({
           </span>
         )}
       </span>
-      <label
+      {onViewChange ? <div className="flex flex-wrap gap-2">{(Object.keys(MATERIAL_VIEWS) as MaterialView[]).map((value) => <button type="button" key={value} aria-pressed={view === value} className="btn !py-0.5 !px-2" onClick={() => onViewChange(value)}>{MATERIAL_VIEWS[value]}</button>)}</div> : <label
         className={clsx(
           "inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-200 px-1.5 py-0.5 dark:border-slate-700",
           compact && "text-[10px]",
@@ -68,7 +72,7 @@ export function MaterialViewBar({
           onChange={(e) => onChange(e.target.checked)}
         />
         <span>显示全部材料</span>
-      </label>
+      </label>}
     </div>
   );
 }

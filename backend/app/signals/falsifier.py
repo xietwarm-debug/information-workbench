@@ -18,6 +18,8 @@ from sqlalchemy import select
 
 from ..db import raw_connect, session_scope
 from ..events import source_identity as si
+from ..material_evidence import reviewed_direct_claim
+from ..models import Article
 from ..research import quote_verifier
 from ..signal_models import SignalCounterEvidence, SignalEvidenceLink, SignalSnapshot, WeakSignal
 from . import scoring
@@ -193,6 +195,17 @@ def _extract_counter_quote(body: str, anchor_terms: list[str]) -> tuple[dict | N
     return None, "NONE"
 
 
+def reviewed_counter_impact(article, signal_id, quote, proposed):
+    """Bind the reviewed claim and its impact to this signal and verbatim passage."""
+    meta = getattr(article, "source_metadata", None)
+    for item in (meta.get("reviewed_direct_claims") or []) if isinstance(meta, dict) else []:
+        if (isinstance(item, dict) and item.get("signal_id") == signal_id
+                and item.get("impact") == proposed and item.get("quote") == quote
+                and reviewed_direct_claim(article, item.get("claim"), quote)):
+            return proposed
+    return "PENDING_REVIEW"
+
+
 def verify_signal_counter_evidence(
     signal_id: str,
     *,
@@ -299,7 +312,7 @@ def verify_signal_counter_evidence(
                 "CORRECTED": "已更正",
             }
             for cid, eid, ctext, cstatus in disputed_rows:
-                imp = "FALSIFIES" if cstatus == "RETRACTED" else "WEAKENS"
+                imp = "PENDING_REVIEW"
                 st_zh = _CLAIM_STATUS_ZH.get(str(cstatus).upper(), "争议")
                 new_counter_items.append({
                     "check_type": "DISPUTED_CLAIM",
@@ -310,9 +323,9 @@ def verify_signal_counter_evidence(
                     "url": None,
                     "source_identity": f"CLAIM:{cid}",
                     "quote_snippet": str(ctext)[:300],
-                    "quote_verified": True,
-                    "char_start": 0,
-                    "char_end": len(str(ctext)[:300]),
+                    "quote_verified": False,
+                    "char_start": None,
+                    "char_end": None,
                     "impact": imp,
                     "published_at": None,
                 })
@@ -378,7 +391,10 @@ def verify_signal_counter_evidence(
             if not is_external_to_support:
                 eff_impact = "NONE"
             elif impact in ("FALSIFIES", "WEAKENS"):
-                eff_impact = impact
+                # A matched sentence is a candidate until its bearing on this signal is reviewed.
+                with session_scope() as review_session:
+                    eff_impact = reviewed_counter_impact(review_session.get(Article, aid), signal_id, vq["snippet"], impact)
+                downgraded = eff_impact == "PENDING_REVIEW"
             elif impact in ("UNVERIFIED", "PENDING_REVIEW"):
                 eff_impact = impact
                 downgraded = True
@@ -451,13 +467,13 @@ def verify_signal_counter_evidence(
         existing_ce = list(
             s.execute(select(SignalCounterEvidence).where(SignalCounterEvidence.signal_id == signal_id)).scalars().all()
         )
-        existing_keys = {(c.article_id, (c.quote_snippet or "")[:80]) for c in existing_ce}
+        existing_keys = {(c.article_id, c.source_identity, c.quote_snippet): c for c in existing_ce}
 
         for item in new_counter_items:
-            k = (item["article_id"], (item["quote_snippet"] or "")[:80])
+            k = (item["article_id"], item["source_identity"], item["quote_snippet"])
             if k in existing_keys:
+                existing_keys[k].impact = item["impact"]
                 continue
-            existing_keys.add(k)
             row = SignalCounterEvidence(
                 signal_id=signal_id,
                 search_task_id=created_task_id,
@@ -478,19 +494,19 @@ def verify_signal_counter_evidence(
             )
             s.add(row)
             existing_ce.append(row)
+            existing_keys[k] = row
 
         # 按独立 source_identity 统计真正削弱/证伪该信号的外部反例数
         weak_aids = [c.article_id for c in existing_ce if c.impact == "WEAKENS" and c.article_id]
         fals_aids = [c.article_id for c in existing_ce if c.impact == "FALSIFIES" and c.article_id]
-        non_art_weak = sum(1 for c in existing_ce if c.impact == "WEAKENS" and not c.article_id)
-        non_art_fals = sum(1 for c in existing_ce if c.impact == "FALSIFIES" and not c.article_id)
 
         weak_ind = (si.count_independent_sources_for_articles(weak_aids, session=s) if weak_aids else 0)
         fals_ind = (si.count_independent_sources_for_articles(fals_aids, session=s) if fals_aids else 0)
 
-        sig.counter_evidence_count = len(existing_ce)
+        sig.counter_evidence_count = sum(c.impact in ("WEAKENS", "FALSIFIES") and bool(c.quote_verified) for c in existing_ce)
         deb = dict(sig.debiasing_json or {})
-        l1_l2_ratio = float(deb.get("l1_l2_ratio") or sig.score_primary_density or 0.6)
+        primary_ratio = sig.primary_material_count / max(1, sig.deduped_material_count or 0)
+        verified_quotes = sum(bool(link.quote_verified) for link in sup_links)
         new_pub_share = float(deb.get("new_publisher_share") or 0.0)
 
         re_scores = scoring.compute_scores(
@@ -498,8 +514,8 @@ def verify_signal_counter_evidence(
             primary_material_count=sig.primary_material_count,
             raw_mention_count=max(sig.raw_mention_count, sig.primary_material_count),
             reprint_filtered_count=sig.reprint_filtered_count,
-            l1_l2_ratio=l1_l2_ratio,
-            verified_quote_ratio=max(0.5, sig.score_primary_density),
+            primary_ratio=primary_ratio,
+            verified_quote_ratio=verified_quotes / max(1, len(sup_links)),
             publisher_entropy=sig.publisher_entropy,
             distinct_institution_types=max(1, sig.distinct_institution_types),
             distinct_domains_count=1 + len(sig.secondary_domains or []),
@@ -522,7 +538,7 @@ def verify_signal_counter_evidence(
         new_state = scoring.decide_lifecycle_state(
             abstained=sig.abstained,
             independent_source_count=sig.independent_source_count,
-            verified_quote_count=max(1, sig.supporting_evidence_count),
+            verified_quote_count=verified_quotes,
             growth_ratio=sig.growth_ratio,
             score_total=sig.score_total,
             counter_weakens_count=weak_ind,
@@ -530,7 +546,7 @@ def verify_signal_counter_evidence(
             counter_checked=True,
         )
         old_state = sig.state
-        if old_state != "ARCHIVED":
+        if old_state != "ARCHIVED" and sig.review_status != "NEEDS_REVIEW":
             sig.state = new_state
 
         if fals_ind > 0:
@@ -561,6 +577,7 @@ def verify_signal_counter_evidence(
 
         sig.last_updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         s.add(SignalSnapshot(
+            taxonomy_version=sig.taxonomy_version, review_status=sig.review_status, review_note=sig.review_note,
             signal_id=signal_id,
             window_end=sig.window_end,
             state=sig.state,

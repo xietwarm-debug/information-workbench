@@ -355,6 +355,7 @@ def test_budget_overrun_global_governor_ceiling_and_unconfirmed_status(db, monke
     # 3) 全局 AI governor 当日额度上限低于任务预算时，reserve("AI") 必须被全局上限拦住
     tid3 = L.create_task(question="全局日上限约束", budget=10.0)["task_id"]
     monkeypatch.setattr(settings, "ai_enabled", True)
+    monkeypatch.setattr(settings, "ai_force_disabled", False)
     monkeypatch.setattr(settings, "ai_api_key", "sk-test-governor-limit-123456")
     prev_ai_cfg = settings_service.get("ai", {})
     try:
@@ -385,6 +386,7 @@ def test_budget_overrun_global_governor_ceiling_and_unconfirmed_status(db, monke
 def test_ai_call_error_carries_credits_and_planner_settles_failed_spend(db, monkeypatch):
     # 3a) 验证 client.chat_json 在截断重试失败抛 AiCallError 时携带累计真实 credits 与 tokens
     monkeypatch.setattr(settings, "ai_enabled", True)
+    monkeypatch.setattr(settings, "ai_force_disabled", False)
     monkeypatch.setattr(settings, "ai_api_key", "sk-test-valid-placeholder-999999")
     monkeypatch.setattr(settings, "ai_retries", 0)
     prev_ai_cfg = settings_service.get("ai", {})

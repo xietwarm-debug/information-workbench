@@ -80,16 +80,15 @@ def analyze_event(event_id: str) -> list[dict]:
                      "expected_sources": expected or []})
 
     arts = d.get("articles") or []
-    roles = {a.get("relation_type") for a in arts}
-    primary_n = sum(1 for a in arts if a.get("relation_type") == "PRIMARY")
+    primary_n = sum(1 for a in arts if a.get("is_primary_material"))
     identities = d.get("independent_source_count")
     if identities is None:
         identities = d.get("independent_identity_count") or 0
 
     # 1) 原始来源
-    if primary_n == 0 or not ({"PRIMARY"} & roles):
+    if primary_n == 0:
         add("MISSING_PRIMARY_SOURCE",
-            "事件目前只有二次报道/转载，没有定位到原始发布材料",
+            "事件尚无已核实角色的一手材料",
             "没有原始材料就无法核实细节，也无法判断转述是否失真",
             key="no_primary", priority=1,
             evidence=[a["article_id"] for a in arts[:3]],

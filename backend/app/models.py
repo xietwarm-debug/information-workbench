@@ -377,6 +377,9 @@ class DailyBrief(Base):
     model: Mapped[str | None] = mapped_column(String(80))
     ai_status: Mapped[str] = mapped_column(String(20), default="RULE_ONLY")
     # RULE_ONLY / AI_ENHANCED / FAILED
+    taxonomy_version: Mapped[str | None] = mapped_column(String(24))
+    review_status: Mapped[str | None] = mapped_column(String(24))
+    review_note: Mapped[str | None] = mapped_column(Text)
 
 
 class Topic(Base):

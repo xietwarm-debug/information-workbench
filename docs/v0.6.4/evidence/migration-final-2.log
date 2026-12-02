@@ -1,0 +1,112 @@
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+downgrade 0017_v063_evidence_version exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0018_v064_derived_audit -> 0017_v063_evidence_version, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+upgrade head exit 1 orkbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) injected interruption
+[SQL: UPDATE events SET article_count=?,deduped_material_count=?,independent_source_count=?,independent_organization_count=?,primary_material_count=?,analysis_material_count=?,unknown_role_material_count=?,verified_evidence_count=?,derived_taxonomy_version=? WHERE id=?]
+[parameters: (1, 1, 0, 0, 0, 0, 1, 0, 'v0.6.4', 823)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+upgrade head exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0017_v063_evidence_version -> 0018_v064_derived_audit, v0.6.4: separate 6 material/evidence metrics and add legacy review status + migration audit table.
+
+[apply] schema rows_changed=0
+[report] E:\Work\Knowledge-OS\information-workbench-v064\research\v0.6.2\records\deploy_repro\migrate_v062_apply_20261202T070911Z.json
+
+== migrate_v062 APPLY ==
+库        : E:\Work\Knowledge-OS\information-workbench-v064\.audit-runtime\tmp27xq6x4n\fresh.db
+  schema           rows_changed=0
+总改动行  : 0   （第二次执行必须是 0）
+明细      : E:\Work\Knowledge-OS\information-workbench-v064\research\v0.6.2\records\deploy_repro\migrate_v062_apply_20261202T070911Z.json
+{
+  "snapshot_sha256": "656ad79439191a818a8fca9984de09cbf8f2c4f624690e1109dc1a12c87313ae",
+  "articles": 2762,
+  "legacy_primary": {
+    "False": 2511,
+    "True": 251
+  },
+  "new_roles": {
+    "NEWS_REPORT": 84,
+    "UNKNOWN": 1941,
+    "PRIMARY_RECORD": 305,
+    "PRIMARY_STATEMENT": 137,
+    "ORIGINAL_RESEARCH": 261,
+    "COMMUNITY_SIGNAL": 28,
+    "INDEPENDENT_ANALYSIS": 6
+  },
+  "rule_hits": {
+    "NEWS_DESK": 62,
+    "DEFAULT_UNKNOWN": 1941,
+    "ZENODO_DATASET": 146,
+    "UAE_RELEASE": 60,
+    "BOE_MINUTES": 2,
+    "BEA_RELEASE": 28,
+    "BEA_SERIES": 5,
+    "UK_JUDGMENT": 8,
+    "UK_STATUTE": 20,
+    "RXIV_RESULTS": 259,
+    "MANUAL_1295": 1,
+    "JP_RELEASE": 30,
+    "STEEL_RELEASE": 7,
+    "US_FEDREG": 4,
+    "PYTHON_FORUM": 28,
+    "NATURE_NEWS": 22,
+    "PYTHON_PEP": 11,
+    "ONS_BULLETIN": 1,
+    "FED_RELEASE": 20,
+    "PG_RELEASE": 20,
+    "CB_ANALYSIS": 4,
+    "UK_REGULATOR": 80,
+    "MANUAL_2759": 1,
+    "MANUAL_2760": 1,
+    "MANUAL_2762": 1
+  },
+  "explicit_classification": 821,
+  "removed_from_primary": 130,
+  "previously_primary_unknown": 124,
+  "confirmed_nonprimary_previously_primary": 6,
+  "journalled_entities": {
+    "event_articles": 1048,
+    "search_results": 472,
+    "evidence_discoveries": 37,
+    "event_claims": 347,
+    "events": 1453,
+    "weak_signals": 21,
+    "signal_counter_evidence": 32,
+    "daily_briefs": 4,
+    "research_reports": 1,
+    "opportunity_hypotheses": 4,
+    "search_tasks": 129,
+    "signal_snapshots": 192
+  },
+  "events_legacy_metrics_changed": 1430,
+  "untouched_original_columns_verified": true,
+  "r2_imported": 0,
+  "r2_enabled": 0,
+  "checks": [
+    "fresh initialization",
+    "0017 upgrade",
+    "repeat upgrade identical",
+    "online backup and restored upgrade",
+    "downgrade equals every original field",
+    "reapply identical current business data",
+    "injected interruption atomic",
+    "retry succeeds",
+    "SQLite integrity and foreign keys",
+    "unchanged source governance, bodies, URLs, notes and quotes"
+  ]
+}

@@ -1,0 +1,480 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+................................................................FF...... [ 35%]
+..........................................................F............. [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+...................................FFFFFFFF............................. [ 81%]
+........................................................................ [ 93%]
+.........................................                                [100%]
+================================== FAILURES ===================================
+___ test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002009489CAA0>
+
+    def test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts(monkeypatch):
+        monkeypatch.setattr(pipeline, "_run_l2", lambda aid, task_id=None: {"ok": True, "credits": 0.0})
+        # This positive scenario has verified publishers; domains/AI labels alone
+        # are no longer independent identity evidence.
+        from _v063_identity_fixture import known_source
+        original_ingest = ingest.ingest_result
+        def governed_ingest(**kwargs):
+            result = original_ingest(**kwargs)
+            if result.get("ok"):
+                known_source([result["article_id"]])
+                # Classify actual original research, not the wire reprints or index.
+                with session_scope() as s:
+                    article = s.get(Article, result["article_id"])
+                    if 'independent-lab.v42test.org' in article.original_url or 'journal-a.v42test.org' in article.original_url:
+                        article.source_metadata = {**(article.source_metadata or {}), 'material_evidence_role': {
+                            'role': 'ORIGINAL_RESEARCH', 'basis': 'controlled original research fixture',
+                            'evidence': article.original_url}}
+            return result
+        monkeypatch.setattr(ingest, "ingest_result", governed_ingest)
+    
+        # ---- 场景 A：跨任意两家非美通社域名转载同一篇通讯社/新闻稿（带不同电头前缀）
+        press_core = (
+            "QuantumBridge Photonics Inc. today announced that its 800G silicon photonics transceiver "
+            "achieved a record 3.1 picojoules per bit energy efficiency in hyperscale data center "
+            "interconnect trials, cutting optical module power draw by 42% compared with legacy solutions."
+        )
+        wire_a = "SAN JOSE, Calif., Nov 28 (Reuters) - " + press_core
+        wire_b = "【本报讯】" + press_core  # 另一站点加中文栏头但正文一致
+    
+        id_a, kind_a = si.compute_identity(
+            article_id=1, url="https://techportal-one.v42test.org/articles/quantumbridge-800g",
+            title="QuantumBridge Announces 800G Transceiver", body=wire_a,
+        )
+        id_b, kind_b = si.compute_identity(
+            article_id=2, url="https://datacenter-watch.v42test.org/news/2026-reprint-99",
+            title="Breaking: 800G Silicon Photonics Cuts Power 42% | DC Watch", body=wire_b,
+        )
+        assert id_a == id_b and id_a.startswith("REPRINT:"), (id_a, id_b, kind_a, kind_b)
+    
+        eid_rep = _make_event("reprint_4d", occurred_days_ago=1)
+        tid_rep = _make_task("reprint_4d", event_id=eid_rep)
+        u_rep1 = "https://techportal-one.v42test.org/2026/11/28/qb-1"
+        u_rep2 = "https://datacenter-watch.v42test.org/2026/11/28/qb-2"
+        u_ind3 = "https://independent-lab.v42test.org/2026/11/28/qb-benchmark"
+        ind_body = (
+            "Independent optical lab OpticalBench Consortium verified in its own testbed on November 28, 2026 "
+            "that QuantumBridge's 800G silicon photonics module reduced power draw by 42% at 3.1 pJ/bit "
+            "under continuous 72-hour thermal stress testing."
+        )
+        router = _FakeRouter({
+            u_rep1: {"text": wire_a, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T06:00:00Z"></head><body><p>{wire_a}</p></body></html>'},
+            u_rep2: {"text": wire_b, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T07:00:00Z"></head><body><p>{wire_b}</p></body></html>'},
+            u_ind3: {"text": ind_body, "html": f'<html><head><meta property="article:published_time" content="2026-11-28T11:00:00Z"></head><body><p>{ind_body}</p></body></html>'},
+        })
+    
+        # 第 1 篇：入库并建立主张
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "cutting optical module power draw by 42% compared with legacy solutions.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "首发报道", "confidence": 0.85, "credits": 0.05,
+        })
+        r_p1 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_rep1", "url": u_rep1, "title": "QB 1", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p1["final_evidence_class"] == "NEW_FACT_EVIDENCE"
+    
+        # 第 2 篇：跨域名同通稿转载（即使 AI 误判为 INDEPENDENT_CORROBORATION，也必须被同源检查拦截为 DUPLICATE_EVIDENCE！）
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "INDEPENDENT_CORROBORATION", "final_evidence_class": "INDEPENDENT_CORROBORATION",
+            "is_primary_source": False, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "cutting optical module power draw by 42% compared with legacy solutions.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "另一站点报道", "confidence": 0.85, "credits": 0.05,
+        })
+        r_p2 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_rep2", "url": u_rep2, "title": "QB 2 reprint", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p2["final_evidence_class"] == "DUPLICATE_EVIDENCE"
+        assert r_p2["effective"] is False
+    
+        dos_after_reprint = ev_dossier.get_dossier(eid_rep)
+        assert dos_after_reprint["article_count"] == 2
+        assert dos_after_reprint["primary_material_count"] == 0
+        assert dos_after_reprint["independent_source_count"] == 1
+        assert dos_after_reprint["verified_evidence_count"] == 1
+        with session_scope() as s:
+            ed_dup = s.execute(select(EvidenceDiscovery).where(
+                EvidenceDiscovery.article_id == r_p2["article_id"]
+            )).scalars().first()
+            cl_row = s.execute(select(EventClaim).where(EventClaim.event_id == eid_rep)).scalars().first()
+            assert ed_dup.is_independent is False
+            assert ed_dup.final_evidence_class == "DUPLICATE_EVIDENCE"
+            assert cl_row.independent_support_count == 1
+            assert cl_row.status != "CORROBORATED", "同源通稿转载绝不能把主张升格为 CORROBORATED"
+    
+        # 第 3 篇：真正独立的第三方实验室评测 -> 独立支持数升为 2，主张升格 CORROBORATED，四维计数更新
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "INDEPENDENT_CORROBORATION", "final_evidence_class": "INDEPENDENT_CORROBORATION",
+            "is_primary_source": True, "is_independent": True,
+            "new_facts": [{
+                "text": "QuantumBridge 800G硅光模块功耗降低42%至3.1 pJ/bit",
+                "quote": "reduced power draw by 42% at 3.1 pJ/bit under continuous 72-hour thermal stress testing.",
+            }],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "独立实验室实测印证", "confidence": 0.92, "credits": 0.05,
+        })
+        r_p3 = pipeline.process_hit(
+            task_id=tid_rep, event_id=eid_rep,
+            result={"result_id": "SR42_ind3", "url": u_ind3, "title": "Independent Lab", "query_id": "SQ1"},
+            router=router,
+        )
+        assert r_p3["final_evidence_class"] == "INDEPENDENT_CORROBORATION"
+        dos_after_ind = ev_dossier.get_dossier(eid_rep)
+        assert dos_after_ind["article_count"] == 3
+>       assert dos_after_ind["primary_material_count"] == 1
+E       assert 0 == 1
+
+backend\tests\test_v042_evidence_gaps_dates.py:639: AssertionError
+___________ test_checkpoints_budget_idempotency_and_partial_failure ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000200948D0A10>
+
+    def test_checkpoints_budget_idempotency_and_partial_failure(monkeypatch):
+        eid = _make_event("ops_idem", occurred_days_ago=1)
+        tid = _make_task("ops_idem", event_id=eid, budget=4.0)
+    
+        # 1) L2 调用预算预留与结算
+        import app.analysis.pipeline as an_pipe
+        monkeypatch.setattr(an_pipe, "analyze_article", lambda aid, level=2: {
+            "ok": True, "credits": 0.18, "title_zh": "L2标题",
+        })
+        url = "https://gov.v42test.org/2026/11/28/notice"
+        body = (
+            "The Ministry of Industry issued Notice No. 42 on November 28, 2026 establishing "
+            "mandatory safety testing benchmarks for autonomous logistics vehicles nationwide. " * 2
+        )
+        router = _FakeRouter({url: {"text": body, "html": f"<html><body><time datetime='2026-11-28'>{body}</time></body></html>"}})
+        monkeypatch.setattr(pipeline, "judge", lambda **kw: {
+            "ok": True, "relation": "SAME_EVENT",
+            "evidence_class": "NEW_FACT_EVIDENCE", "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "is_primary_source": True, "is_independent": True,
+            "new_facts": [{"text": "工信部门发布第42号通知建立自动驾驶物流车强制安全测试基准",
+                           "quote": "establishing mandatory safety testing benchmarks for autonomous logistics vehicles nationwide."}],
+            "quote": None, "resolved_gaps": [], "contradicts": [], "still_missing": [],
+            "correction": None, "reason": "官方通知", "confidence": 0.9, "credits": 0.12,
+        })
+        out = pipeline.process_hit(
+            task_id=tid, event_id=eid,
+            result={"result_id": "SR42_ops1", "url": url, "title": "Notice 42", "query_id": "SQo"},
+            router=router,
+        )
+        assert out["ok"] is True
+        b_sum = budget_mod.summarise(tid)
+        assert b_sum["by_kind"]["AI"]["actual"] == pytest.approx(0.18, abs=1e-4)
+    
+        # 2) EventUpdate 与 EventClaim 重试幂等
+        aid = out["article_id"]
+        pub_dt = datetime(2026, 11, 28)
+        j_idem = {
+            "evidence_class": "NEW_FACT_EVIDENCE",
+            "final_evidence_class": "NEW_FACT_EVIDENCE",
+            "quote_verified": True,
+            "is_primary_source": True,
+            "confidence": 0.9,
+            "new_facts": [{
+                "text": "工信部门发布第42号通知建立自动驾驶物流车强制安全测试基准",
+                "quote": "establishing mandatory safety testing benchmarks for autonomous logistics vehicles nationwide.",
+                "quote_verified": True,
+            }],
+        }
+        pipeline._link_claims(eid, j_idem, aid, "NEW_FACT_EVIDENCE")
+        tl_retry = pipeline._write_timeline(eid, aid, j_idem, pub_dt, "NEW_FACT_EVIDENCE")
+>       assert tl_retry.get("already") is True and tl_retry.get("written") is False
+E       AssertionError: assert (None is True)
+E        +  where None = <built-in method get of dict object at 0x0000020095F30140>('already')
+E        +    where <built-in method get of dict object at 0x0000020095F30140> = {'written': False, 'note': '文章发布超过 72 小时（历史补采），不写入当日实质进展'}.get
+
+backend\tests\test_v042_evidence_gaps_dates.py:744: AssertionError
+_______________ test_fresh_install_reproduces_audited_registry ________________
+
+fresh_db = WindowsPath('E:/Work/Knowledge-OS/information-workbench-v064/pytest-of-Administrator/pytest-8/deploy_fresh0/fresh.db')
+
+    def test_fresh_install_reproduces_audited_registry(fresh_db):
+        """空库安装必须复现"390 条审定来源 + 完整从属行"，且默认全关。
+    
+        机构数这里**不硬编码 301**：v0.6.1 的运行库是 301（261 导入 + 40 平台域重键），
+        而 v0.6.2 的 ID-01（Phase C，唯一身份解析服务）会把身份口径进一步收敛。
+        机构数属于身份口径（由 ID-01 与 `test_identity_reference_parity` 负责），
+        DEP-01 这里只钉"来源/分组/通道/健康这些结构关系齐全、且没有悬空外键"。
+        """
+        c = counts(fresh_db)
+        assert c["registry_sources"] == 390, "审计基准：390 条审定来源"
+        assert c["source_groups"] == 343, "分组是材料流口径，不随身份口径变动"
+        assert c["source_group_members"] == 390
+        assert c["registry_channels"] == 390
+        assert c["source_health"] == 390
+        assert c["enabled_true"] == 0, "导入 ≠ 启用：空库安装后不得有任何来源被启用"
+>       assert c["alembic_version"] == "0017_v063_evidence_version", "新库必须迁移至当前版本"
+E       AssertionError: 新库必须迁移至当前版本
+E       assert '0018_v064_derived_audit' == '0017_v063_evidence_version'
+E         
+E         - 0017_v063_evidence_version
+E         + 0018_v064_derived_audit
+
+backend\tests\test_v062_deployment.py:177: AssertionError
+____ test_role_is_explicit_not_publisher_independence[PRIMARY_RECORD-True] ____
+
+role = 'PRIMARY_RECORD', primary = True
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+>       assert classify_material(a)['is_primary'] is primary
+E       assert False is True
+
+backend\tests\test_v064_material_role.py:21: AssertionError
+__ test_role_is_explicit_not_publisher_independence[PRIMARY_STATEMENT-True] ___
+
+role = 'PRIMARY_STATEMENT', primary = True
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+>       assert classify_material(a)['is_primary'] is primary
+E       assert False is True
+
+backend\tests\test_v064_material_role.py:21: AssertionError
+__ test_role_is_explicit_not_publisher_independence[ORIGINAL_RESEARCH-True] ___
+
+role = 'ORIGINAL_RESEARCH', primary = True
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+>       assert classify_material(a)['is_primary'] is primary
+E       assert False is True
+
+backend\tests\test_v064_material_role.py:21: AssertionError
+_ test_role_is_explicit_not_publisher_independence[INDEPENDENT_ANALYSIS-False] _
+
+role = 'INDEPENDENT_ANALYSIS', primary = False
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+        assert classify_material(a)['is_primary'] is primary
+>       assert classify_material(a)['role'] == role
+E       AssertionError: assert 'UNKNOWN' == 'INDEPENDENT_ANALYSIS'
+E         
+E         - INDEPENDENT_ANALYSIS
+E         + UNKNOWN
+
+backend\tests\test_v064_material_role.py:22: AssertionError
+_____ test_role_is_explicit_not_publisher_independence[NEWS_REPORT-False] _____
+
+role = 'NEWS_REPORT', primary = False
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+        assert classify_material(a)['is_primary'] is primary
+>       assert classify_material(a)['role'] == role
+E       AssertionError: assert 'UNKNOWN' == 'NEWS_REPORT'
+E         
+E         - NEWS_REPORT
+E         + UNKNOWN
+
+backend\tests\test_v064_material_role.py:22: AssertionError
+__ test_role_is_explicit_not_publisher_independence[COMMUNITY_SIGNAL-False] ___
+
+role = 'COMMUNITY_SIGNAL', primary = False
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+        assert classify_material(a)['is_primary'] is primary
+>       assert classify_material(a)['role'] == role
+E       AssertionError: assert 'UNKNOWN' == 'COMMUNITY_SIGNAL'
+E         
+E         - COMMUNITY_SIGNAL
+E         + UNKNOWN
+
+backend\tests\test_v064_material_role.py:22: AssertionError
+_ test_role_is_explicit_not_publisher_independence[INDEX_OR_AGGREGATOR-False] _
+
+role = 'INDEX_OR_AGGREGATOR', primary = False
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+        assert classify_material(a)['is_primary'] is primary
+>       assert classify_material(a)['role'] == role
+E       AssertionError: assert 'UNKNOWN' == 'INDEX_OR_AGGREGATOR'
+E         
+E         - INDEX_OR_AGGREGATOR
+E         + UNKNOWN
+
+backend\tests\test_v064_material_role.py:22: AssertionError
+__ test_role_is_explicit_not_publisher_independence[REPRINT_OR_MIRROR-False] __
+
+role = 'REPRINT_OR_MIRROR', primary = False
+
+    @pytest.mark.parametrize('role,primary', [
+        ('PRIMARY_RECORD', True), ('PRIMARY_STATEMENT', True),
+        ('ORIGINAL_RESEARCH', True), ('INDEPENDENT_ANALYSIS', False),
+        ('NEWS_REPORT', False), ('COMMUNITY_SIGNAL', False),
+        ('INDEX_OR_AGGREGATOR', False), ('REPRINT_OR_MIRROR', False),
+        ('UNKNOWN', False),
+    ])
+    def test_role_is_explicit_not_publisher_independence(role, primary):
+        metadata = {'material_evidence_role': {'role': role, 'basis': 'reviewed', 'method': 'manual-review-v064', 'evidence': 'https://example.org/item'}}
+        a = SimpleNamespace(source_metadata=metadata, original_url="https://example.org/item")
+        assert classify_material(a)['is_primary'] is primary
+>       assert classify_material(a)['role'] == role
+E       AssertionError: assert 'UNKNOWN' == 'REPRINT_OR_MIRROR'
+E         
+E         - REPRINT_OR_MIRROR
+E         + UNKNOWN
+
+backend\tests\test_v064_material_role.py:22: AssertionError
+============================== warnings summary ===============================
+..\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend\tests\test_v062_admission.py:30
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\tests\test_v062_admission.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+backend\tests\test_v062_budget.py:31
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\tests\test_v062_budget.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    NOW = datetime.utcnow().replace(microsecond=0)
+
+..\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+backend\tests\test_v06_scheduler.py:35
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\tests\test_v06_scheduler.py:35: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    BASE = datetime.utcnow().replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+backend/tests/test_ai_v022.py::test_stage_cache_is_independent_per_stage
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\app\main.py:105: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+backend/tests/test_research_v040.py: 2 warnings
+backend/tests/test_v041_state_machine.py: 53 warnings
+backend/tests/test_v042_reliability_budget.py: 12 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+backend/tests/test_v062_budget.py: 3 warnings
+backend/tests/test_v062_collection.py: 3 warnings
+backend/tests/test_v063_request_control.py: 80 warnings
+backend/tests/test_v06_probe_health.py: 57 warnings
+backend/tests/test_v06_scheduler.py: 6 warnings
+  E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\feedparser\util.py:95: DeprecationWarning: To avoid breaking existing software while fixing issue 310, a temporary mapping has been created from `updated_parsed` to `published_parsed` if `updated_parsed` doesn't exist. This fallback will be removed in a future version of feedparser.
+    warnings.warn(
+
+backend/tests/test_v063_request_control.py: 1 warning
+backend/tests/test_v06_1_ingest.py: 10 warnings
+  E:\Work\Knowledge-OS\information-workbench-v064\backend\tests\_v063_admitted_fixture.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = now or datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_source_independence_same_doi_and_syndicated_reprint_and_4d_counts
+FAILED backend/tests/test_v042_evidence_gaps_dates.py::test_checkpoints_budget_idempotency_and_partial_failure
+FAILED backend/tests/test_v062_deployment.py::test_fresh_install_reproduces_audited_registry
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[PRIMARY_RECORD-True]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[PRIMARY_STATEMENT-True]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[ORIGINAL_RESEARCH-True]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[INDEPENDENT_ANALYSIS-False]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[NEWS_REPORT-False]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[COMMUNITY_SIGNAL-False]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[INDEX_OR_AGGREGATOR-False]
+FAILED backend/tests/test_v064_material_role.py::test_role_is_explicit_not_publisher_independence[REPRINT_OR_MIRROR-False]
+11 failed, 606 passed, 236 warnings in 181.31s (0:03:01)

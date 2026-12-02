@@ -67,7 +67,11 @@ def render_markdown(d: dict) -> str:
     lines.append("first_reported_at: %s" % _yaml_val(d.get("first_reported_at")))
     lines.append("last_material_update_at: %s" % _yaml_val(d.get("last_material_update_at")))
     lines.append("article_count: %s" % _yaml_val(d.get("article_count")))
+    lines.append("deduped_materials: %s" % _yaml_val(d.get("deduped_material_count")))
     lines.append("primary_materials: %s" % _yaml_val(d.get("primary_material_count")))
+    lines.append("analysis_materials: %s" % _yaml_val(d.get("analysis_material_count")))
+    lines.append("unknown_role_materials: %s" % _yaml_val(d.get("unknown_role_material_count")))
+    lines.append("independent_organizations: %s" % _yaml_val(d.get("independent_organization_count")))
     lines.append("independent_sources: %s" % _yaml_val(d.get("independent_source_count")))
     lines.append("verified_evidence: %s" % _yaml_val(d.get("verified_evidence_count")))
     lines.append("tags: [%s]" % ", ".join(_safe(t) for t in

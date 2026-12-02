@@ -79,24 +79,25 @@ export function isFuturePublish(card: MaterialLike, now: number = Date.now()): b
   if ((card.time_state ?? "") === "FUTURE_DATE") return true;
   const d = parseBackendUtc(card.published_at ?? null);
   if (!d) return false;
-  return d.getTime() > now + 60_000;
+  return d.getTime() > now;
 }
 
-/** 是否纯索引/聚合条目（非一手材料） */
-export function isIndexEntry(card: MaterialLike): boolean {
-  const role = ((card as any).publisher_role ?? "").toString().trim().toLowerCase();
-  if (role === "index" || role === "aggregator" || role === "index_page" || role === "listing") return true;
-  const primary = (card as any).is_primary_material;
-  if (primary === false) return true;
-  return false;
-}
+export const MATERIAL_VIEWS = {
+  readable: "可读一手材料",
+  analysis: "专业分析及报道",
+  original_research: "原创研究",
+  unknown: "角色待核验",
+  all: "全部材料",
+} as const;
+export type MaterialView = keyof typeof MATERIAL_VIEWS;
 
-export type HideReason = "future" | "no_body" | "index";
+export type HideReason = "future" | "no_body" | "index" | "nonprimary";
 
 export const HIDE_REASON_LABEL: Record<HideReason, string> = {
   future: "预定未来",
   no_body: "无正文",
-  index: "索引条目",
+  index: "索引或转载",
+  nonprimary: "非一手或待核验材料",
 };
 
 /** 一条材料在“默认可读一手材料视图”里应当被隐藏的原因 */
@@ -104,8 +105,8 @@ export function cardHideReasons(card: MaterialLike, now: number = Date.now()): H
   const reasons: HideReason[] = [];
   if (isFuturePublish(card, now)) reasons.push("future");
   // 只隐藏“确实没有正文”的条目；仅有摘要的条目保留，但由三态标记明确标注「仅摘要」
-  if (contentStateOfCard(card) === "MISSING") reasons.push("no_body");
-  if (isIndexEntry(card)) reasons.push("index");
+  if (!card.content_len || ["METADATA", "MISSING"].includes(contentStateOfCard(card))) reasons.push("no_body");
+  if (card.is_primary_material !== true) reasons.push("nonprimary");
   return reasons;
 }
 
@@ -123,7 +124,7 @@ export function splitMaterials<T extends MaterialLike>(
   showAll: boolean,
   now: number = Date.now(),
 ): MaterialSplit<T> {
-  const counts: Record<HideReason, number> = { future: 0, no_body: 0, index: 0 };
+  const counts: Record<HideReason, number> = { future: 0, no_body: 0, index: 0, nonprimary: 0 };
   if (showAll) return { visible: items, hidden: [], counts, hiddenCount: 0 };
   const visible: T[] = [];
   const hidden: T[] = [];
@@ -141,7 +142,7 @@ export function splitMaterials<T extends MaterialLike>(
 
 /** 隐藏原因的可读摘要，例如 “未来 3 · 无正文 12 · 索引 2” */
 export function describeHidden(counts: Record<HideReason, number>): string {
-  const parts = (["future", "no_body", "index"] as HideReason[])
+  const parts = (["future", "no_body", "nonprimary"] as HideReason[])
     .filter((r) => counts[r] > 0)
     .map((r) => `${HIDE_REASON_LABEL[r].replace("预定", "")} ${counts[r]}`);
   return parts.join(" · ");

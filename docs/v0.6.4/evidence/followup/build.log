@@ -1,0 +1,37 @@
+
+> information-workbench-frontend@0.4.1 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 114 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.95 kB │ gzip:   0.60 kB
+dist/assets/index-B0zoBg1b.css             59.19 kB │ gzip:  10.00 kB
+dist/assets/MaterialViewBar-8hYCRl3e.js     1.80 kB │ gzip:   0.96 kB
+dist/assets/sourceTabs-CtHPsJwh.js          2.40 kB │ gzip:   1.53 kB
+dist/assets/ArticleList-Bh29u5ag.js         3.27 kB │ gzip:   1.53 kB
+dist/assets/Notes-C4mQUBG9.js               3.35 kB │ gzip:   1.84 kB
+dist/assets/Topics-BUiX6H6j.js              5.72 kB │ gzip:   2.33 kB
+dist/assets/ui-DFPx3_Gw.js                  6.44 kB │ gzip:   2.86 kB
+dist/assets/Today-Dwerof3d.js               9.20 kB │ gzip:   3.61 kB
+dist/assets/Watch-CWU9DgJp.js               9.30 kB │ gzip:   3.12 kB
+dist/assets/EventCenter-ovguUlu6.js         9.40 kB │ gzip:   3.61 kB
+dist/assets/SourceCandidates-DjpAqBHI.js    9.73 kB │ gzip:   3.76 kB
+dist/assets/RegistryReview-DiFbkK2z.js      9.74 kB │ gzip:   4.01 kB
+dist/assets/Collect-CgzesqKP.js            12.17 kB │ gzip:   4.14 kB
+dist/assets/RegistryHealth-C00mTjs4.js     12.29 kB │ gzip:   3.84 kB
+dist/assets/Sources-Cu70oTiN.js            13.17 kB │ gzip:   4.31 kB
+dist/assets/Latest-DQYBuFaF.js             13.31 kB │ gzip:   5.47 kB
+dist/assets/Registry-DOACUazj.js           17.11 kB │ gzip:   5.99 kB
+dist/assets/RegistryImport-8i4s4_RJ.js     20.00 kB │ gzip:   6.86 kB
+dist/assets/Settings-DHLLPkAK.js           21.26 kB │ gzip:   6.94 kB
+dist/assets/Research-wgIKgEVW.js           22.24 kB │ gzip:   6.91 kB
+dist/assets/WeakSignals-BZbMxPUJ.js        22.40 kB │ gzip:   7.53 kB
+dist/assets/ArticleDetail-BtNGw8rT.js      23.29 kB │ gzip:   7.58 kB
+dist/assets/ResearchTask-B44ZAfWC.js       23.68 kB │ gzip:   7.53 kB
+dist/assets/RegistrySource-DVhbKi5-.js     26.26 kB │ gzip:   8.31 kB
+dist/assets/EventDetail-DkapRyjG.js        30.27 kB │ gzip:   8.85 kB
+dist/assets/index-BR4-7jvW.js             359.87 kB │ gzip: 114.92 kB
+✓ built in 1.55s

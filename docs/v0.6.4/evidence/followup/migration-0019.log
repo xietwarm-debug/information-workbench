@@ -1,0 +1,11 @@
+upgrade 0019_review_corrections exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0018_v064_derived_audit -> 0019_review_corrections, Reconcile evidence review provenance and content grades on existing 0018 databases.
+
+Traceback (most recent call last):
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_review_corrections.py", line 66, in <module>
+    main()
+  File "E:\Work\Knowledge-OS\information-workbench-v064\docs\v0.6.4\scripts\verify_review_corrections.py", line 43, in main
+    assert shells == [(425,218,"METADATA","failed"),(426,218,"METADATA","failed")]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

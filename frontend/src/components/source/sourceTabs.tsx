@@ -36,7 +36,7 @@ export interface SourceTabDef {
 export const SOURCE_TABS: SourceTabDef[] = [
   {
     key: "library",
-    label: "正式权威信源库",
+    label: "已登记机构",
     to: "/sources",
     hint: "机构 → 渠道 → 入口三级目录，默认仅订阅精选可用入口",
   },

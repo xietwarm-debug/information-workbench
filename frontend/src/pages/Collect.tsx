@@ -106,9 +106,8 @@ export default function Collect() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow="订阅调度与分析队列 · COLLECTION & PIPELINE"
-        title="采集与分析调度"
-        subtitle="管理常驻 RSS/API 订阅、正文提取率、异常端点降级诊断，以及 L2/L3 模型分析队列健康度。"
+        title="采集文章"
+        subtitle="手动检查已到期的订阅，每次最多 12 个。只有已获准且能对应到登记来源的订阅才会抓取文章。"
         actions={
           <>
             <button
@@ -125,7 +124,7 @@ export default function Collect() {
               onClick={() => runMut.mutate()}
               disabled={runMut.isPending}
             >
-              {runMut.isPending ? "采集中…" : "立即采集（到期+启用）"}
+              {runMut.isPending ? "采集中…" : "采集到期订阅（最多 12 个）"}
             </button>
           </>
         }
@@ -221,7 +220,7 @@ export default function Collect() {
                   常驻订阅列表（共 {items.length} 条）
                 </span>
                 <span className="text-[11px] text-slate-400">
-                  默认仅启用核心信源中已验证可采集的入口
+                  启用后仍须通过采集许可检查
                 </span>
               </div>
               <div className="overflow-x-auto">

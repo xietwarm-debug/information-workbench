@@ -204,14 +204,8 @@ export default function WeakSignals() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow={
-          <span className="flex items-center gap-1.5">
-            <EpistemicBadge level="WEAK_SIGNAL" customLabel="v0.5 弱信号实验室" />
-            <span>早期结构性线索与定性假设推演</span>
-          </span>
-        }
-        title="弱信号与机会发现实验室"
-        subtitle="从低媒体噪声、高一手源密度的早期异动中提炼可检验假设；强制同时追踪正向支撑与反向证伪证据，严禁伪造预测数字。"
+        title="待核实的线索"
+        subtitle="打开一条线索，看看哪些材料支持它，哪些材料提出了疑问。"
         actions={
           <>
             <button

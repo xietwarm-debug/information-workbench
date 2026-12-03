@@ -355,9 +355,8 @@ export default function Research() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow="主动求证与证据溯源 · ACTIVE RESEARCH"
-        title="主动研究工作台"
-        subtitle="每次研究任务均受有界检索轮次、页面配额与调用级预算账本约束；支持自由问题、关联事件补证、主题追踪与指定网址核验。"
+        title="研究任务与报告"
+        subtitle="查看研究任务和已有报告。运行需要 AI 的步骤前，可在设置中查看 AI 是否开启。"
         actions={
           <button
             type="button"

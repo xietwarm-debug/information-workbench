@@ -81,11 +81,10 @@ export default function TodayIntel() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow="晨间情报分诊 · 24 小时全球实质变化"
-        title="今日全球情报态势"
+        title="今日简报"
         subtitle={
           <span className="flex flex-wrap items-center gap-2">
-            <span>聚焦过去 24 小时已核实发生或实质演进的事件；历史补采材料与日期未载明条目已自动分流隔离。</span>
+            <span>看当天有哪些新事件，或生成一份简报。想先读文章，可以从左侧「找文章」开始。</span>
             {d?.day && (
               <span className={clsx("chip font-mono", TABULAR_NUM_CLASS)}>
                 {d.day} · UTC+8
@@ -96,10 +95,10 @@ export default function TodayIntel() {
         actions={
           <>
             <button type="button" className="btn" onClick={() => nav("/home")}>
-              文章准入视图
+              按日期看文章
             </button>
             <button type="button" className="btn" onClick={() => nav("/events")}>
-              事件情报中心
+              看事件进展
             </button>
             <button
               type="button"

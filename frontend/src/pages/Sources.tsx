@@ -199,7 +199,7 @@ export default function Sources() {
           items={[
             {
               key: "library",
-              label: "正式权威信源库",
+              label: "已登记机构",
               count: list.data?.total != null ? formatNumber(list.data.total) : undefined,
               tone: "emerald",
             },
@@ -211,7 +211,7 @@ export default function Sources() {
           ]}
         />
         <span className="text-[11px] text-slate-400">
-          Phase 1 机构 → 渠道 → 入口三级目录 · 默认仅订阅精选可用入口
+          选择机构可查看其网站和订阅入口。已登记的机构中，只有部分来源可以采集。
         </span>
       </div>
 

@@ -125,7 +125,7 @@ export default function SourceCandidates() {
             if (k === "library") nav("/sources");
           }}
           items={[
-            { key: "library", label: "正式权威信源库" },
+            { key: "library", label: "已登记机构" },
             {
               key: "candidates",
               label: "发现候选信源",

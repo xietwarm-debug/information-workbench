@@ -98,9 +98,8 @@ export default function Watch() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow="持续追踪与复核队列 · WATCHLIST & TOPICS"
-        title="关注事件与专题追踪"
-        subtitle="追踪已关注事件的实质性新进展（自动过滤同源转载），并支持可检索式快速加关注与专题规则管理。"
+        title="我关注的事件和专题"
+        subtitle="查看已关注事件的进展，也可以按关键词追踪专题。"
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <SegmentedTabs

@@ -93,9 +93,8 @@ export default function Settings() {
   return (
     <div className="mx-auto max-w-[1200px] space-y-5 p-4 lg:p-5">
       <PageHeader
-        eyebrow="工作台配置与预算护栏 · SYSTEM & BUDGET"
-        title="系统与预算设置"
-        subtitle="配置 AI 模型额度上限、评分权重、采集并发频率、主题风格及 SQLite WAL 在线备份。"
+        title="设置与备份"
+        subtitle="查看 AI 开关和预算，调整阅读设置或备份数据库。"
         actions={
           msg && (
             <span className="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300">

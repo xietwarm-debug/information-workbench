@@ -83,9 +83,8 @@ export default function EventCenter() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        eyebrow="事件情报档案库 · EVENT INTELLIGENCE"
-        title="事件情报中心"
-        subtitle="以现实世界中一次独立事件为单位聚合并去重同源转载，严格区分文章数、原始材料、独立来源与核实证据。"
+        title="看事件进展"
+        subtitle="选一个事件，按时间查看进展和相关报道。"
         actions={
           <>
             <button

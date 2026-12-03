@@ -36,7 +36,6 @@ interface NavItem {
   to: string;
   label: string;
   matchPrefixes?: string[];
-  badge?: string;
 }
 
 interface NavGroup {
@@ -46,50 +45,50 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: "态势与线索",
+    title: "阅读",
     items: [
-      { to: "/", label: "今日态势" },
-      { to: "/events", label: "事件情报中心", matchPrefixes: ["/events"] },
-      { to: "/signals", label: "弱信号实验室", matchPrefixes: ["/signals"], badge: "v0.5" },
+      { to: "/", label: "今日简报" },
+      { to: "/latest", label: "找文章", matchPrefixes: ["/latest", "/stream", "/article"] },
+      { to: "/events", label: "看事件进展", matchPrefixes: ["/events"] },
     ],
   },
   {
-    title: "研究与求证",
+    title: "调查线索",
     items: [
-      { to: "/research", label: "主动研究工作台", matchPrefixes: ["/research"] },
-      { to: "/latest", label: "全球信息流", matchPrefixes: ["/latest", "/stream", "/article"] },
+      { to: "/signals", label: "待核实的线索", matchPrefixes: ["/signals"] },
+      { to: "/research", label: "研究任务与报告", matchPrefixes: ["/research"] },
     ],
   },
   {
-    title: "追踪与沉淀",
+    title: "我的资料",
     items: [
-      { to: "/watch", label: "关注与专题", matchPrefixes: ["/watch", "/topics"] },
-      { to: "/notes", label: "收藏与研究笔记", matchPrefixes: ["/notes"] },
+      { to: "/watch", label: "我关注的事件和专题", matchPrefixes: ["/watch", "/topics"] },
+      { to: "/notes", label: "我的收藏和笔记", matchPrefixes: ["/notes"] },
     ],
   },
   {
-    title: "信源与运维",
+    title: "来源与设置",
     items: [
-      { to: "/sources", label: "权威信源库", matchPrefixes: ["/sources"] },
-      { to: "/collect", label: "采集与分析调度", matchPrefixes: ["/collect"] },
-      { to: "/settings", label: "系统与预算设置", matchPrefixes: ["/settings"] },
+      { to: "/sources", label: "来源目录", matchPrefixes: ["/sources"] },
+      { to: "/collect", label: "采集文章", matchPrefixes: ["/collect"] },
+      { to: "/settings", label: "设置与备份", matchPrefixes: ["/settings"] },
     ],
   },
 ];
 
 const ROUTE_TITLES: { match: (path: string) => boolean; label: string }[] = [
-  { match: (p) => p === "/", label: "今日情报态势" },
+  { match: (p) => p === "/", label: "今日简报" },
   { match: (p) => p === "/home", label: "每日简报与文章准入" },
   { match: (p) => p.startsWith("/events/"), label: "事件情报档案" },
-  { match: (p) => p.startsWith("/events"), label: "事件情报中心" },
-  { match: (p) => p.startsWith("/signals"), label: "弱信号与机会实验室" },
+  { match: (p) => p.startsWith("/events"), label: "看事件进展" },
+  { match: (p) => p.startsWith("/signals"), label: "待核实的线索" },
   { match: (p) => p.startsWith("/research/task/"), label: "研究任务详情" },
-  { match: (p) => p.startsWith("/research"), label: "主动研究工作台" },
-  { match: (p) => p.startsWith("/stream") || p.startsWith("/latest"), label: "全球信息流与阅读器" },
+  { match: (p) => p.startsWith("/research"), label: "研究任务与报告" },
+  { match: (p) => p.startsWith("/stream") || p.startsWith("/latest"), label: "找文章" },
   { match: (p) => p.startsWith("/article/"), label: "原文深度阅读" },
-  { match: (p) => p.startsWith("/watch"), label: "关注与专题追踪" },
+  { match: (p) => p.startsWith("/watch"), label: "我关注的事件和专题" },
   { match: (p) => p.startsWith("/topics"), label: "专题监测规则" },
-  { match: (p) => p.startsWith("/notes"), label: "收藏与研究笔记" },
+  { match: (p) => p.startsWith("/notes"), label: "我的收藏和笔记" },
   // v0.6 注册中心族标题必须排在 `/sources` 之前（首个匹配生效）
   { match: (p) => p.startsWith("/sources/registry/"), label: "信源治理详情" },
   { match: (p) => p.startsWith("/sources/registry"), label: "信息源注册中心" },
@@ -97,9 +96,9 @@ const ROUTE_TITLES: { match: (path: string) => boolean; label: string }[] = [
   { match: (p) => p.startsWith("/sources/health"), label: "信息源健康总览" },
   { match: (p) => p.startsWith("/sources/review"), label: "信源人工复核" },
   { match: (p) => p.startsWith("/sources/candidates"), label: "发现候选信源" },
-  { match: (p) => p.startsWith("/sources"), label: "权威信源库" },
-  { match: (p) => p.startsWith("/collect"), label: "采集与分析调度" },
-  { match: (p) => p.startsWith("/settings"), label: "系统与预算设置" },
+  { match: (p) => p.startsWith("/sources"), label: "来源目录" },
+  { match: (p) => p.startsWith("/collect"), label: "采集文章" },
+  { match: (p) => p.startsWith("/settings"), label: "设置与备份" },
 ];
 
 function Sidebar({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: () => void }) {
@@ -222,11 +221,6 @@ function Sidebar({ isDark, onToggleTheme }: { isDark: boolean; onToggleTheme: ()
                       />
                       <span className="truncate">{n.label}</span>
                     </span>
-                    {n.badge && (
-                      <span className="shrink-0 rounded border border-amber-500/35 bg-amber-500/10 px-1 py-0.2 font-mono text-[9px] text-amber-700 dark:text-amber-300">
-                        {n.badge}
-                      </span>
-                    )}
                   </NavLink>
                 );
               })}

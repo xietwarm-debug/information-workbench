@@ -540,7 +540,7 @@ export default function Latest() {
         />
       )}
       overviewSummary={{
-        eyebrow: "全球信息流与精读器",
+        eyebrow: "找文章",
         title: "暂未选中阅读条目",
         description: "左侧列表加载后会自动定位首条文章，支持字号、CJK 衬线/无衬线切换、全文高亮检索与 Markdown 导出。",
       }}

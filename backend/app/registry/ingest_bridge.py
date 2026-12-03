@@ -834,7 +834,7 @@ def _handle_duplicate(session: Session, src: RegistrySource, ids: tuple[str, str
 # ============================================================ 5. 批量入库
 def ingest_items(registry_source_id: str, items: list[CollectedItem],
                  *, run_id: str | None = None, detail_fetcher=None,
-                 max_detail_fetches: int = 6) -> dict:
+                 max_detail_fetches: int = 6, defer_details: bool = False) -> dict:
     """把一次适配器采集到的条目落成材料（`articles` + `material_links`）。
 
     返回计数（`registry_runner` 直接并进 outcome）：
@@ -871,7 +871,7 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
                 # 每条一个 SAVEPOINT：单条坏数据不得连坐整批（SQLite 支持嵌套事务）
                 with session.begin_nested():
                     res = _ingest_one(session, src, prov, ids, item, run_id,
-                                      detail_fetcher=detail_fetcher,
+                                      detail_fetcher=None if defer_details else detail_fetcher,
                                       fetch_budget=fetch_budget)
             except Exception as exc:  # noqa: BLE001 —— 坏条目只记账，不炸整轮
                 stats["errors"] += 1
@@ -880,6 +880,7 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
             status = res.get("status")
             if status == "new":
                 stats["new_articles"] += 1
+                stats.setdefault("first_new_article_id", res["article_id"])
                 if res.get("filtered"):
                     stats["filtered"] += 1
                 if res.get("fts"):
@@ -921,7 +922,7 @@ def ingest_items(registry_source_id: str, items: list[CollectedItem],
 
     # ★ AUD-COL-02：本批没用完的详情预算交给**公平补全队列**（而不是留在列表顺序上）。
     #   队列跨轮次持久化：固定顺序的旧条目第二轮起不会再抢到预算，缺正文的旧材料轮转补全。
-    if detail_fetcher is not None and fetch_budget[0] > 0:
+    if touched_ids and detail_fetcher is not None and fetch_budget[0] > 0:
         try:
             stats["backfill"] = backfill_round(
                 detail_fetcher, fetch_budget[0],

@@ -222,6 +222,31 @@ def test_col01_short_summary_is_not_promoted_to_body():
     assert res.text_chars == len(SHORT_SUMMARY)
 
 
+def test_registry_detail_fetch_can_write_budget_after_feed_commit(env):
+    from app.db import raw_connect
+
+    sid = _source(env, "manual-budget")
+    item = CollectedItem(url="https://manual-budget.example.org/a", title="Manual collection test",
+                         summary=SHORT_SUMMARY)
+
+    def fetch_detail(url):
+        con = raw_connect()
+        try:
+            con.execute("PRAGMA busy_timeout=50")
+            con.execute("BEGIN IMMEDIATE")
+            assert con.execute("SELECT 1 FROM articles WHERE original_url=?", (url,)).fetchone()
+            con.commit()
+        finally:
+            con.close()
+        return _detail_html()
+
+    result = ingest_items(sid, [item], detail_fetcher=fetch_detail, defer_details=True,
+                          max_detail_fetches=1, run_id="manual-budget")
+    assert result["new_articles"] == result["backfill"]["filled"] == 1
+    with session_scope() as session:
+        assert TAIL in session.get(Article, result["first_new_article_id"]).clean_content
+
+
 def test_col01_feed_fulltext_costs_zero_detail_requests(env):
     """feed 已给完整原文 → 从 collect 到 articles 全链路**零**详情请求，正文含尾部句子。"""
     sid = _source(env, "col01")

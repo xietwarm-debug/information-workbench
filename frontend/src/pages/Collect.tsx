@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
+import { Link } from "react-router-dom";
 import { api } from "../api";
 import { SectionTitle } from "../components/ui";
 import {
@@ -44,19 +45,15 @@ export default function Collect() {
   const queue = useQuery({ queryKey: ["analysis-queue"], queryFn: api.analysisQueue });
 
   const runMut = useMutation({
-    mutationFn: () => api.collectRun({ due_only: true, limit: 12 }),
+    mutationFn: api.collectDueSources,
     onMutate: () => setMsg(null),
-    onSuccess: ({ attempted, results, new_articles }) => {
-      const skipped = results.filter((item) => item.skipped);
-      const denied = skipped.filter((item) => item.error_type === "ADMISSION").length;
-      const failed = results.filter((item) => !item.ok && !item.skipped);
-      const succeeded = results.filter((item) => item.ok).length;
-      const reasons = [
-        denied > 0 && `${denied} 个订阅尚未取得采集许可或无法唯一对应到已登记来源。`,
-        failed[0]?.error && `首个错误：${failed[0].error}`,
-      ].filter(Boolean).join(" ");
-      setMsg(attempted === 0 ? "当前没有已启用且到期的订阅。" :
-        `检查 ${attempted} 个订阅，成功 ${succeeded}，跳过 ${skipped.length}，失败 ${failed.length}，新增 ${new_articles ?? 0} 篇。${reasons}`);
+    onSuccess: ({ results, budget_limited }) => {
+      if (results.length) {
+        const added = results.reduce((sum, item) => sum + (item.new_articles ?? 0), 0);
+        setMsg(`本轮检查了 ${results.length} 个已获准来源，新增 ${added} 篇文章。`);
+      } else {
+        setMsg(budget_limited ? "本轮请求额度不足，请稍后再试。" : "当前没有到期且可采集的获准来源。");
+      }
       qc.invalidateQueries();
     },
     onError: (e: any) => setMsg("采集失败：" + (e?.message ?? "")),
@@ -107,7 +104,7 @@ export default function Collect() {
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
         title="采集文章"
-        subtitle="手动检查已到期的订阅，每次最多 12 个。只有已获准且能对应到登记来源的订阅才会抓取文章。"
+        subtitle="手动采集已获准且到期的来源，每次最多 12 个。下方另列旧订阅及其历史记录。"
         actions={
           <>
             <button
@@ -124,7 +121,7 @@ export default function Collect() {
               onClick={() => runMut.mutate()}
               disabled={runMut.isPending}
             >
-              {runMut.isPending ? "采集中…" : "采集到期订阅（最多 12 个）"}
+              {runMut.isPending ? "采集中…" : "采集已获准来源"}
             </button>
           </>
         }
@@ -133,6 +130,20 @@ export default function Collect() {
       {msg && (
         <div role="status" className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
           {msg}
+          {runMut.data && msg.startsWith("本轮检查了") && (
+            <ul className="mt-2 space-y-1">
+              {runMut.data.results.map((item) => (
+                <li key={item.source_id}>
+                  {item.name} · {item.skipped ? "已跳过" : item.ingest_error ? "入库有错误" : item.ok ? "已采集" : "采集失败"}
+                  {(item.reason_code || item.ingest_error || item.error_type) && `（${item.reason_code || item.ingest_error || item.error_type}）`}
+                  {item.items != null && ` · 取回 ${item.items} 条，新增 ${item.new_articles ?? 0} 篇，重复 ${item.duplicates ?? 0} 条`}
+                  {item.first_new_article_id && (
+                    <Link className="ml-2 underline" to={`/article/${item.first_new_article_id}`}>阅读新增文章</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
@@ -147,7 +158,7 @@ export default function Collect() {
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
               <MetricCard
                 compact
-                label="启用订阅"
+                label="旧订阅已启用"
                 value={`${c.subscriptions.enabled} / ${c.subscriptions.total}`}
                 tone="emerald"
               />
@@ -217,7 +228,7 @@ export default function Collect() {
             <section className="card overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  常驻订阅列表（共 {items.length} 条）
+                  旧订阅列表（共 {items.length} 条）
                 </span>
                 <span className="text-[11px] text-slate-400">
                   启用后仍须通过采集许可检查

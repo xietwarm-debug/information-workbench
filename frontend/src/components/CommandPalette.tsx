@@ -148,7 +148,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     to: "/collect",
     label: "采集文章",
     group: "工程与治理",
-    subtitle: "手动检查已到期的订阅，每次最多 12 个。只有已获准且能对应到登记来源的订阅才会抓取文章。",
+    subtitle: "手动采集已获准且到期的来源，每次最多 12 个。下方另列旧订阅及其历史记录。",
     keywords: ["采集与分析调度", "collect", "pipeline", "jobs", "queue", "cj", "diaodu", "采集", "队列"],
   },
   {

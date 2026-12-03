@@ -49,6 +49,24 @@ def _guard() -> JSONResponse | None:
     return None
 
 
+@router.post("/registry/collect-due")
+def collect_due_sources():
+    """手动执行一轮已准入来源的采集，沿用到期、认领和预算检查。"""
+    blocked = _guard()
+    if blocked is not None:
+        return blocked
+    from ..scheduler import registry_runner
+
+    batch = registry_runner.run_due_sources(limit=12)
+    results = batch["results"]
+    if results:
+        with session_scope() as session:
+            names = dict(session.execute(select(RegistrySource.source_id, RegistrySource.display_name)
+                         .where(RegistrySource.source_id.in_(item["source_id"] for item in results))).all())
+        results = [{**item, "name": names.get(item["source_id"], item["source_id"])} for item in results]
+    return {"results": results, "budget_limited": batch["budget_limited"]}
+
+
 # ============================================================ §4 探测
 @router.post("/registry/sources/{source_id}/probe")
 def probe_source(source_id: str, detail: bool | None = None, force: bool = False,

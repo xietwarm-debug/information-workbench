@@ -565,13 +565,26 @@ def backfill_round(detail_fetcher, budget: int, *, limit: int | None = None,
             remaining -= 1
             stats.fetched += 1
             stats.detail_calls.append(url)
+            # The HTTP client records its budget in the same SQLite database.
+            # Publish the lease and release the write transaction before fetching.
+            session.commit()
+            fetch_error = None
             try:
                 html = detail_fetcher(url)
             except Exception as exc:  # noqa: BLE001 —— 抓取失败只记账，不炸队列
                 html = None
-                err = "%s: %s" % (type(exc).__name__, str(exc)[:200])
+                fetch_error = "%s: %s" % (type(exc).__name__, str(exc)[:200])
+            owned = session.execute(text(
+                "UPDATE article_content_queue SET state='INFLIGHT' WHERE id=:id "
+                "AND state='INFLIGHT' AND lease_until=:lease AND attempts=:attempts"),
+                {"id": row["id"], "lease": row["lease_until"], "attempts": row["attempts"]})
+            if owned.rowcount != 1:
+                stats.bump("lease_lost")
+                continue
+            session.refresh(art)
+            if fetch_error:
                 state = finish_attempt(session, row["id"], ok=False,
-                                       error_code="FETCH_ERROR", error=err,
+                                       error_code="FETCH_ERROR", error=fetch_error,
                                        max_attempts=max_attempts,
                                        retry_delay_sec=retry_delay_sec)
                 stats.bump("fetch_error")

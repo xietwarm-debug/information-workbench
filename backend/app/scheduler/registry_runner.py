@@ -255,13 +255,8 @@ def _ingest(source_id: str, items, run_id: str, client=None,
             max_detail = max(0, min(6, budget.remaining))
         detail_fetcher = (_detail_fetcher(client, budget=budget, counter=detail_counter)
                           if client is not None else None)
-        try:
-            out = ingest_items(source_id, items, run_id=run_id,
-                               detail_fetcher=detail_fetcher,
-                               max_detail_fetches=max_detail)
-        except TypeError:      # 旧签名（ingest_bridge 由别的 owner 维护，兼容两版）
-            out = ingest_items(source_id, items, run_id=run_id,
-                               detail_fetcher=detail_fetcher)
+        out = ingest_items(source_id, items, run_id=run_id, detail_fetcher=detail_fetcher,
+                           max_detail_fetches=max_detail, defer_details=True)
         if detail_counter:
             out = dict(out or {})
             out["detail"] = detail_counter
@@ -332,7 +327,8 @@ def execute_source(source_id: str, *, now: datetime | None = None,
         return {"ok": bool(res.get("ok")), "items": int(res.get("fetched") or 0),
                 "error_type": res.get("error_type"), "http_status": res.get("http_status"),
                 "skipped": bool(res.get("skipped")), "note": res.get("error"),
-                "path": "collector_runner"}
+                "path": "collector_runner", "new_articles": res.get("new", 0),
+                "duplicates": res.get("duplicates", 0)}
 
     if daily is None:
         daily = daily_budget()
@@ -391,8 +387,15 @@ def execute_source(source_id: str, *, now: datetime | None = None,
     stats_after_collect = int(_client_stats(client).get("attempts", 0))
     result = adapter.collect(ctx)
     stats_after_collect = int(_client_stats(client).get("attempts", 0)) - stats_after_collect
-    # 增量头双写（不变量 C10：registry_sources 与 endpoint 同名列都要写）
-    if result.etag or result.last_modified or result.cursor:
+    # v0.6.1：适配器只"把字节变成条目"，落成材料是这一步的事。
+    # 仅走适配器路径才入库 —— 上面的 legacy 转发已经在 collector_runner 里写过库，绝不双写。
+    run_id = "regrun-" + uuid.uuid4().hex[:10]
+    counts: dict = {}
+    if result.ok and result.items:
+        counts = _ingest(source_id, result.items, run_id, client, budget=budget)
+    ingest_error = counts.get("error") or ("ITEM_INGEST_FAILED" if counts.get("errors") else None)
+    # Only advance the feed cursor once its articles have been stored.
+    if result.ok and not ingest_error and (result.etag or result.last_modified or result.cursor):
         with session_scope() as session:
             row = session.get(RegistrySource, source_id)
             if row is not None:
@@ -402,12 +405,6 @@ def execute_source(source_id: str, *, now: datetime | None = None,
                     row.last_modified = result.last_modified[:120]
                 if result.cursor:
                     row.cursor = result.cursor[:300]
-    # v0.6.1：适配器只"把字节变成条目"，落成材料是这一步的事。
-    # 仅走适配器路径才入库 —— 上面的 legacy 转发已经在 collector_runner 里写过库，绝不双写。
-    run_id = "regrun-" + uuid.uuid4().hex[:10]
-    counts: dict = {}
-    if result.ok and result.items:
-        counts = _ingest(source_id, result.items, run_id, client, budget=budget)
     detail_stats = dict((counts or {}).get("detail") or {})
     used = int(budget.used)
     cs = _client_stats(client)
@@ -421,7 +418,8 @@ def execute_source(source_id: str, *, now: datetime | None = None,
            "duplicates": int(counts.get("duplicates") or 0),
            "filtered": int(counts.get("filtered") or 0),
            "linked": int(counts.get("linked") or 0),
-           "ingest_error": counts.get("error"),
+           "ingest_error": ingest_error,
+           "first_new_article_id": counts.get("first_new_article_id"),
            "run_id": run_id if counts else None,
            "error_type": result.error_type, "http_status": result.http_status,
            "reason_code": result.reason_code, "note": result.note,
@@ -614,7 +612,8 @@ def run_due_sources(limit: int | None = None, *, now: datetime | None = None,
                                   if k in ("source_id", "ok", "items", "error_type",
                                            "http_status", "skipped", "reason_code",
                                            "cancelled", "claim_state", "budget_used",
-                                           "budget_left", "budget_denied", "http_attempts")})
+                                           "budget_left", "budget_denied", "http_attempts",
+                                           "new_articles", "duplicates", "ingest_error", "first_new_article_id")})
 
     # 4) 截止后未开始的源：释放认领（不推进 next_run_at，下一 tick 继续）
     skipped_ids = [i["source_id"] for i in outcomes if i.get("skipped") == "DEADLINE"]

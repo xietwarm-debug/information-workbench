@@ -78,8 +78,12 @@ export const api = {
     req<any>(`/subscriptions/${id}/collect`, { method: "POST" }),
   collectEndpoint: (epId: string) =>
     req<any>(`/endpoints/${epId}/collect`, { method: "POST" }),
-  collectRun: (payload: Record<string, unknown>) =>
-    req<any>("/collections/run", { method: "POST", body: JSON.stringify(payload) }),
+  collectRun: (options: { due_only: boolean; limit: number }) =>
+    req<{
+      attempted: number;
+      results: { ok: boolean; skipped?: boolean; error_type?: string; error?: string }[];
+      new_articles?: number;
+    }>(`/collections/run${qs(options)}`, { method: "POST" }),
   collectionStatus: () => req<any>("/collections/status"),
   jobs: (params: Record<string, unknown>) => req<any>(`/jobs${qs(params)}`),
   topics: () => req<any>("/topics"),

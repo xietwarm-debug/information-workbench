@@ -282,7 +282,9 @@ export default function Today() {
                   {cleanSummary(d.brief.narrative_zh)}
                 </p>
               ) : (
-                <div className="text-xs text-slate-400">尚未生成当日综述文本。</div>
+                <div className="text-xs text-slate-400">
+                  {d.brief.exists ? "当日简报已保存，本次没有 AI 综述。" : "尚未生成当日简报。"}
+                </div>
               )}
               {genMut.error && <ErrorBox error={genMut.error} />}
             </div>

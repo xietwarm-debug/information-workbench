@@ -59,6 +59,7 @@ export default function TodayIntel() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["event-dashboard"] });
       qc.invalidateQueries({ queryKey: ["briefs"] });
+      qc.invalidateQueries({ queryKey: ["home"] });
     },
   });
 
@@ -112,6 +113,29 @@ export default function TodayIntel() {
         }
       />
 
+      {brief.error && <ErrorBanner error={brief.error} onRetry={() => brief.mutate()} />}
+      {brief.data && (
+        <div role="status" className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
+          {brief.data.day} 事件简报已保存。
+          {brief.data.stats.new_events === 0 && brief.data.stats.material_updates === 0
+            ? "当天没有符合条件的新事件或实质进展。"
+            : `当天有 ${brief.data.stats.new_events} 个新事件、${brief.data.stats.material_updates} 条实质进展。`}
+          {!brief.data.narrative && (brief.data.ai_status === "AI_UNAVAILABLE"
+            ? "AI 不可用，本次按规则汇总。"
+            : brief.data.ai_status === "AI_FAILED" ? "AI 综述生成失败，已保留规则汇总。" : "本次按规则汇总。")}
+          {brief.data.stats.new_event_items?.length > 0 && (
+            <ul className="mt-2 list-inside list-disc">
+              {brief.data.stats.new_event_items.map((item: { event_id: string; title: string }) => (
+                <li key={item.event_id}>
+                  <Link className="text-emerald-700 hover:underline dark:text-emerald-400" to={`/events/${item.event_id}`}>
+                    {cleanTitle(item.title)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       {dash.error && <ErrorBanner error={dash.error} onRetry={() => dash.refetch()} />}
 
       {/* 顶栏等宽 KPI 指标条 */}
@@ -185,21 +209,17 @@ export default function TodayIntel() {
         </div>
       )}
 
-      {brief.data && (
+      {brief.data?.narrative && (
         <EpistemicCallout
           kind="ai_synthesis"
-          title={`事件级简报已生成 · 新事件 ${brief.data.stats?.new_events ?? 0} · 实质进展 ${brief.data.stats?.material_updates ?? 0}`}
+          title="事件简报综述"
           badgeExtra={
             <span className={clsx("font-mono text-[11px] text-slate-500", TABULAR_NUM_CLASS)}>
               {formatCredits(brief.data.credits).text}
             </span>
           }
         >
-          {brief.data.narrative ? (
-            <p className="whitespace-pre-line">{cleanSummary(brief.data.narrative)}</p>
-          ) : (
-            <span className="text-slate-500">已生成结构化简报条目。</span>
-          )}
+          <p className="whitespace-pre-line">{cleanSummary(brief.data.narrative)}</p>
         </EpistemicCallout>
       )}
 

@@ -44,23 +44,37 @@ export default function Collect() {
   const queue = useQuery({ queryKey: ["analysis-queue"], queryFn: api.analysisQueue });
 
   const runMut = useMutation({
-    mutationFn: () => api.collectRun({ due_only: false, limit: 12 }),
-    onSuccess: (r: any) => {
-      setMsg(`本轮尝试 ${r.attempted} 个入口，成功 ${r.ok}，新增 ${r.new_articles} 篇`);
+    mutationFn: () => api.collectRun({ due_only: true, limit: 12 }),
+    onMutate: () => setMsg(null),
+    onSuccess: ({ attempted, results, new_articles }) => {
+      const skipped = results.filter((item) => item.skipped);
+      const denied = skipped.filter((item) => item.error_type === "ADMISSION").length;
+      const failed = results.filter((item) => !item.ok && !item.skipped);
+      const succeeded = results.filter((item) => item.ok).length;
+      const reasons = [
+        denied > 0 && `${denied} 个订阅尚未取得采集许可或无法唯一对应到已登记来源。`,
+        failed[0]?.error && `首个错误：${failed[0].error}`,
+      ].filter(Boolean).join(" ");
+      setMsg(attempted === 0 ? "当前没有已启用且到期的订阅。" :
+        `检查 ${attempted} 个订阅，成功 ${succeeded}，跳过 ${skipped.length}，失败 ${failed.length}，新增 ${new_articles ?? 0} 篇。${reasons}`);
       qc.invalidateQueries();
     },
     onError: (e: any) => setMsg("采集失败：" + (e?.message ?? "")),
   });
   const oneMut = useMutation({
     mutationFn: (id: number) => api.collectSubscription(id),
+    onMutate: () => setMsg(null),
     onSuccess: (r: any) => {
       setMsg(
         r.ok
           ? `采集完成：新增 ${r.new}，重复 ${r.duplicates}`
-          : `采集失败：${r.error ?? r.error_type}`,
+          : r.skipped
+            ? (r.error_type === "ADMISSION" ? "已跳过。该订阅尚未取得采集许可或无法唯一对应到已登记来源。" : `已跳过：${r.reason ?? r.error ?? "当前不可采集"}`)
+            : `采集失败：${r.error ?? r.error_type}`,
       );
       qc.invalidateQueries();
     },
+    onError: (e) => setMsg(`采集失败：${e.message}`),
   });
   const toggleMut = useMutation({
     mutationFn: (p: { id: number; enabled: boolean }) =>
@@ -118,7 +132,7 @@ export default function Collect() {
       />
 
       {msg && (
-        <div className="rounded-lg border border-emerald-500/30 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200">
+        <div role="status" className="rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
           {msg}
         </div>
       )}

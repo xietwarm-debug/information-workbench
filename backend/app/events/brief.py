@@ -246,10 +246,11 @@ def build_event_brief(day: str, *, window_hours: int = 24, ai: bool = True,
         row = s.execute(select(DailyBrief).where(DailyBrief.brief_date == day_key)
                         ).scalars().first()
         if row is None:
-            row = DailyBrief(brief_date=day_key, generated_at=_now())
+            row = DailyBrief(brief_date=day_key)
             s.add(row)
         else:
             archive_document(s, row)
+        row.generated_at = _now()
         row.window_start = datetime.fromisoformat(sec["window_start"])
         row.window_end = datetime.fromisoformat(sec["window_end"])
         row.top_changes = payload["top_changes"]

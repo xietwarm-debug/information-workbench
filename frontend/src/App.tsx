@@ -374,7 +374,7 @@ export default function App() {
   const { isDark, toggleDarkLight } = useThemeMode();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-50">
+    <div className="workbench-frame flex h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-50">
       <Sidebar isDark={isDark} onToggleTheme={toggleDarkLight} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar

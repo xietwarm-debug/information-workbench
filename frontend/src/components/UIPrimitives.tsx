@@ -712,7 +712,7 @@ export interface MasterDetailShellProps<T> {
   /** 左侧底部翻页或计数栏 */
   masterFooter?: ReactNode;
   /** 渲染左侧列表主体 */
-  renderMasterList: (ctx: { selectedKey: string | number | null }) => ReactNode;
+  renderMasterList: (ctx: { selectedKey: string | number | null; openDetail: (item: T) => void }) => ReactNode;
   /** 渲染右侧选中项详情 */
   renderDetail: (selectedItem: T) => ReactNode;
   /** 自定义右侧无选中/空列表时的工作区总览面板 */
@@ -760,7 +760,7 @@ export function MasterDetailShell<T>({
     setMobilePane("detail");
   };
 
-  void handleMobileAwareSelect;
+
 
   return (
     <div className={clsx("flex h-full min-h-0 flex-col lg:flex-row overflow-hidden", className)}>
@@ -811,7 +811,7 @@ export function MasterDetailShell<T>({
           </div>
         )}
         <div className="min-h-0 flex-1 overflow-y-auto">
-          {renderMasterList({ selectedKey: effectiveKey })}
+          {renderMasterList({ selectedKey: effectiveKey, openDetail: (item) => handleMobileAwareSelect(getKey(item), item) })}
         </div>
         {masterFooter && (
           <div className="shrink-0 border-t border-slate-200/80 px-3 py-2 dark:border-slate-800">

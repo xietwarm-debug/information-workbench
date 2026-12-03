@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
+import { playReadingSound } from "../lib/readingSound";
 import { api } from "../api";
 import { ArticleDetail } from "../types";
 import {
@@ -59,9 +60,11 @@ const writeLS = (k: string, v: string) => {
 
 export default function ArticleDetailPane({
   articleId,
+  readingSound = false,
   onClose,
 }: {
   articleId: number;
+  readingSound?: boolean;
   onClose?: () => void;
 }) {
   const qc = useQueryClient();
@@ -92,7 +95,8 @@ export default function ArticleDetailPane({
 
   const stateMut = useMutation({
     mutationFn: (patch: Record<string, unknown>) => api.setState(articleId, patch),
-    onSuccess: () => {
+    onSuccess: (_, patch) => {
+      if (patch.starred) playReadingSound(readingSound, true);
       qc.invalidateQueries({ queryKey: ["article", articleId] });
       qc.invalidateQueries({ queryKey: ["articles"] });
       qc.invalidateQueries({ queryKey: ["collections"] });
@@ -237,6 +241,7 @@ export default function ArticleDetailPane({
           <button
             type="button"
             className={clsx("btn btn-ghost !py-1", data.starred && "text-amber-600 dark:text-amber-300")}
+            aria-pressed={Boolean(data.starred)}
             title="快速收藏（列表快捷键 s）"
             onClick={() => stateMut.mutate({ starred: !data.starred })}
           >
@@ -486,6 +491,64 @@ export default function ArticleDetailPane({
           )}
         </div>
 
+        {/* ---------------- ⑨ 正文：完整原文 / 仅摘要 / 正文缺失（三态，不误导） ---------------- */}
+        <section className="mt-6">
+          <SectionTitle
+            extra={
+              <span className="text-[11px] text-slate-400" data-testid="content-state-extra">
+                {contentState === "FULL"
+                  ? `原文正文 · ${extractionMeta.label}`
+                  : `${contentStateMeta.label} · ${extractionMeta.label}`}
+              </span>
+            }
+          >
+            {contentState === "FULL"
+              ? "完整原文"
+              : contentState === "SUMMARY_ONLY"
+                ? "可用内容（仅摘要，非全文）"
+                : contentStateMeta.label}
+          </SectionTitle>
+
+          {contentState === "SUMMARY_ONLY" && (
+            <div
+              data-testid="summary-only-notice"
+              className="mb-2 rounded-lg border border-amber-500/35 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-300"
+            >
+              本条只抓到摘要/节选，未获取到可通读正文，因此不以「完整正文」呈现；结论请回到原文核对。
+            </div>
+          )}
+
+          {body && contentState !== "SUMMARY_ONLY" ? (
+            <div data-testid="content-body" className={clsx("read-body", fontCls, fontFamilyCls)}>
+              {body}
+            </div>
+          ) : contentState === "SUMMARY_ONLY" ? (
+            <div data-testid="content-summary">
+              {oneLine && (
+                <p className="text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-100">{oneLine}</p>
+              )}
+              {body && (
+                <div className={clsx("read-body mt-2", fontCls, fontFamilyCls)}>{body}</div>
+              )}
+            </div>
+          ) : (
+            <div
+              data-testid="content-missing"
+              className="rounded-lg border border-dashed border-slate-300 px-3.5 py-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
+            >
+              正文暂未获取（{extractionMeta.label}）。系统仅保留标题与出处，未做任何编造。
+              <a
+                className="ml-1.5 text-emerald-700 underline dark:text-emerald-400"
+                href={data.url}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                打开原文 ↗
+              </a>
+            </div>
+          )}
+        </section>
+
         {/* 五维时间语义栏（统一 UTC+8，未知绝不伪造） */}
         <div className="mt-3">
           <TimeSemanticsBar
@@ -721,64 +784,6 @@ export default function ArticleDetailPane({
             </div>
           </details>
         ) : null}
-
-        {/* ---------------- ⑨ 正文：完整原文 / 仅摘要 / 正文缺失（三态，不误导） ---------------- */}
-        <section className="mt-6">
-          <SectionTitle
-            extra={
-              <span className="text-[11px] text-slate-400" data-testid="content-state-extra">
-                {contentState === "FULL"
-                  ? `原文正文 · ${extractionMeta.label}`
-                  : `${contentStateMeta.label} · ${extractionMeta.label}`}
-              </span>
-            }
-          >
-            {contentState === "FULL"
-              ? "完整原文"
-              : contentState === "SUMMARY_ONLY"
-                ? "可用内容（仅摘要，非全文）"
-                : "正文暂缺"}
-          </SectionTitle>
-
-          {contentState === "SUMMARY_ONLY" && (
-            <div
-              data-testid="summary-only-notice"
-              className="mb-2 rounded-lg border border-amber-500/35 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-300"
-            >
-              本条只抓到摘要/节选，未获取到可通读正文，因此不以「完整正文」呈现；结论请回到原文核对。
-            </div>
-          )}
-
-          {body && contentState !== "SUMMARY_ONLY" ? (
-            <div data-testid="content-body" className={clsx("read-body", fontCls, fontFamilyCls)}>
-              {body}
-            </div>
-          ) : contentState === "SUMMARY_ONLY" ? (
-            <div data-testid="content-summary">
-              {oneLine && (
-                <p className="text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-100">{oneLine}</p>
-              )}
-              {body && (
-                <div className={clsx("read-body mt-2", fontCls, fontFamilyCls)}>{body}</div>
-              )}
-            </div>
-          ) : (
-            <div
-              data-testid="content-missing"
-              className="rounded-lg border border-dashed border-slate-300 px-3.5 py-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
-            >
-              正文暂未获取（{extractionMeta.label}）。系统仅保留标题与出处，未做任何编造。
-              <a
-                className="ml-1.5 text-emerald-700 underline dark:text-emerald-400"
-                href={data.url}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                打开原文 ↗
-              </a>
-            </div>
-          )}
-        </section>
 
         {/* ---------------- ⑩ 相关来源与个人笔记 ---------------- */}
         {data.related.length > 0 && (

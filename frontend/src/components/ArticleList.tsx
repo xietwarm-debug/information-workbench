@@ -1,3 +1,8 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "../api";
+import type { ArticleDetail } from "../types";
+import { CONTENT_STATE_META, contentStateOf } from "../lib/materialView";
 import clsx from "clsx";
 import { ArticleCard } from "../types";
 import { ContentKindChip, ContentStateChip, Highlight, TimeStateChip, ValueTierBadge } from "./ui";
@@ -13,19 +18,42 @@ import { contentStateOfCard } from "../lib/materialView";
 
 export type Density = "compact" | "summary";
 
+function InlinePreview({ id, openArticle }: { id: number; openArticle: () => void }) {
+  const detail = useQuery<ArticleDetail>({ queryKey: ["article", id], queryFn: () => api.article(id) });
+  if (detail.isError) return <button className="btn m-2" onClick={() => detail.refetch()}>预览加载失败，重试</button>;
+  if (!detail.data) return <p className="p-3 text-xs" role="status">正在读取预览…</p>;
+  const article = detail.data;
+  const state = contentStateOf(article);
+  const canQuote = ["FULL", "PARTIAL", "STRUCTURED", "SUMMARY_ONLY"].includes(state);
+  const excerpt = cleanSummary((canQuote && article.clean_content) || article.summary || "", 440);
+  return (
+    <section className="inline-excerpt" aria-label="文章预览">
+      <span className="excerpt-label">{CONTENT_STATE_META[state].label}</span>
+      <p>{excerpt || "暂时没有可预览的文字，可打开原文查看。"}</p>
+      <div className="flex gap-4">
+        <button type="button" onClick={openArticle}>打开阅读与笔记 →</button>
+        {article.url && <a href={article.url} target="_blank" rel="noreferrer">查看原文 ↗</a>}
+      </div>
+    </section>
+  );
+}
+
 export default function ArticleList({
   items,
   selectedId,
   onSelect,
   query,
   density = "summary",
+  onPreview,
 }: {
   items: ArticleCard[];
   selectedId?: number | null;
   onSelect: (id: number) => void;
   query?: string;
   density?: Density;
+  onPreview?: () => void;
 }) {
+  const [previewId, setPreviewId] = useState<number | null>(null);
   if (!items.length) return null;
   const compact = density === "compact";
 
@@ -54,6 +82,7 @@ export default function ArticleList({
         return (
           <li
             key={a.article_id}
+            className={onPreview ? "reading-entry" : undefined}
             id={`art-${a.article_id}`}
             data-testid="article-row"
             data-article-id={a.article_id}
@@ -137,6 +166,13 @@ export default function ArticleList({
                 </div>
               </div>
             </button>
+            {onPreview && (
+              <button type="button" className="excerpt-toggle" aria-expanded={previewId === a.article_id}
+                onClick={() => { onPreview(); setPreviewId(previewId === a.article_id ? null : a.article_id); }}>
+                {previewId === a.article_id ? "收起预览 ↑" : "预览文章 ↓"}
+              </button>
+            )}
+            {onPreview && previewId === a.article_id && <InlinePreview id={a.article_id} openArticle={() => onSelect(a.article_id)} />}
           </li>
         );
       })}

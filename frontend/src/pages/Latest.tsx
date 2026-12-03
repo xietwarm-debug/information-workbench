@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
+import { playReadingSound, saveReadingSound, soundEnabled } from "../lib/readingSound";
 import { api } from "../api";
 import ArticleList, { Density } from "../components/ArticleList";
 import ArticleDetailPane from "../components/ArticleDetail";
@@ -96,6 +97,7 @@ export default function Latest() {
   const [selected, setSelected] = useState<number | null>(null);
   const [page, setPage] = useState(() => Number(sp.get("page") ?? 1) || 1);
   const [filters, setFilters] = useState<Filters>(() => readFilters(sp));
+  const [sound, setSound] = useState(soundEnabled);
   const [density, setDensity] = useState<Density>(
     () => (localStorage.getItem(DENSITY_KEY) as Density) ?? "summary",
   );
@@ -162,7 +164,9 @@ export default function Latest() {
 
   const starMut = useMutation({
     mutationFn: (p: { id: number; starred: boolean }) => api.setState(p.id, { starred: p.starred }),
-    onSuccess: () => {
+    onSuccess: (_, patch) => {
+      if (patch.starred) playReadingSound(sound, true);
+      qc.invalidateQueries({ queryKey: ["article", patch.id] });
       qc.invalidateQueries({ queryKey: ["articles"] });
       qc.invalidateQueries({ queryKey: ["collections"] });
     },
@@ -213,6 +217,7 @@ export default function Latest() {
       let next = idx < 0 ? 0 : key === "j" ? idx + 1 : idx - 1;
       next = Math.max(0, Math.min(items.length - 1, next));
       const id = items[next].article_id;
+      if (id !== selected) playReadingSound(sound);
       setSelected(id);
       requestAnimationFrame(() => {
         document.getElementById(`art-${id}`)?.scrollIntoView({ block: "nearest" });
@@ -220,7 +225,7 @@ export default function Latest() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [items, selected, starMut]);
+  }, [items, selected, starMut, sound]);
 
   const saveFilters = () => {
     try {
@@ -267,9 +272,17 @@ export default function Latest() {
       selectedKey={selected}
       onSelect={(k) => setSelected(Number(k))}
       autoSelectFirst={true}
+      className="reading-desk"
       masterWidthClass="lg:w-[420px] xl:w-[450px]"
       masterHeader={
         <div className="space-y-2">
+          <div className="reading-masthead">
+            <h1>文章书架</h1>
+            <button type="button" aria-pressed={sound} onClick={() => {
+              const on = !sound;
+              setSound(on); saveReadingSound(on); playReadingSound(on);
+            }}>音效{sound ? "开" : "关"}</button>
+          </div>
           <div className="flex items-center justify-between gap-2">
             <SegmentedTabs
               size="xs"
@@ -300,6 +313,8 @@ export default function Latest() {
             </div>
           )}
 
+          <details className="reading-filters">
+            <summary>筛选与排序</summary>
           <div className="grid grid-cols-3 gap-1.5">
             <select
               data-testid="domain-select"
@@ -425,7 +440,7 @@ export default function Latest() {
           </div>
 
           <div className="flex items-center justify-between text-[10px] text-slate-400">
-            <span>{savedMsg ?? "筛选已同步 URL · 首次自动定位首条"}</span>
+            <span>{savedMsg ?? "阅读快捷键"}</span>
             <span className="inline-flex items-center gap-1">
               <kbd className="kbd">J</kbd>
               <kbd className="kbd">K</kbd> 切换
@@ -435,6 +450,7 @@ export default function Latest() {
 
 
 
+          </details>
           <MaterialViewBar
             total={list.data?.material_summary?.total ?? list.data?.total ?? 0}
             hiddenCount={materials.hiddenCount}
@@ -446,7 +462,7 @@ export default function Latest() {
           />
         </div>
       }
-      renderMasterList={({ selectedKey }) => (
+      renderMasterList={({ selectedKey, openDetail }) => (
         <>
           {listLoading && <LoadingSkeleton variant="list" rows={7} className="p-3" />}
           {listError && (
@@ -493,7 +509,12 @@ export default function Latest() {
             <ArticleList
               items={items}
               selectedId={selectedKey !== null ? Number(selectedKey) : null}
-              onSelect={(id) => setSelected(id)}
+              key={page}
+              onPreview={() => playReadingSound(sound)}
+              onSelect={(id) => {
+                const article = items.find((item) => item.article_id === id);
+                if (article) { playReadingSound(sound); openDetail(article); }
+              }}
               query={q}
               density={density}
             />
@@ -509,6 +530,7 @@ export default function Latest() {
               disabled={page <= 1}
               onClick={() => {
                 const p = page - 1;
+                playReadingSound(sound);
                 setPage(p);
                 setSp(filtersToParams(filters, q, p), { replace: true });
               }}
@@ -524,6 +546,7 @@ export default function Latest() {
               disabled={page >= list.data.pages}
               onClick={() => {
                 const p = page + 1;
+                playReadingSound(sound);
                 setPage(p);
                 setSp(filtersToParams(filters, q, p), { replace: true });
               }}
@@ -535,6 +558,8 @@ export default function Latest() {
       }
       renderDetail={(item) => (
         <ArticleDetailPane
+          key={item.article_id}
+          readingSound={sound}
           articleId={item.article_id}
           onClose={() => setSelected(null)}
         />

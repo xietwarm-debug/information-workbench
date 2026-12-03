@@ -1,0 +1,19 @@
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+2026-12-03 02:22:19,785 INFO iw scheduler: False
+2026-12-03 02:22:19,872 INFO httpx HTTP Request: PUT http://testserver/api/v1/settings "HTTP/1.1 200 OK"
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+2026-12-03 02:22:21,020 INFO iw scheduler: False
+2026-12-03 02:22:21,060 INFO httpx HTTP Request: PUT http://testserver/api/v1/settings "HTTP/1.1 200 OK"
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+2026-12-03 02:22:22,222 INFO iw scheduler: False
+2026-12-03 02:22:22,312 INFO httpx HTTP Request: PUT http://testserver/api/v1/settings "HTTP/1.1 200 OK"
+2026-12-03 02:22:22,386 INFO httpx HTTP Request: POST http://127.0.0.1:12707/v1/chat/completions "HTTP/1.0 200 OK"

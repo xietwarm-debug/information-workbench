@@ -1,0 +1,953 @@
+{
+  "comparison_commit": "8bc0763a033f1e2d5cebf510c016eda5e7893d50",
+  "snapshot_sha256": "656ad79439191a818a8fca9984de09cbf8f2c4f624690e1109dc1a12c87313ae",
+  "articles_checked": 2762,
+  "events_checked": 1453,
+  "role_distribution": {
+    "NEWS_REPORT": 84,
+    "UNKNOWN": 2051,
+    "PRIMARY_RECORD": 192,
+    "PRIMARY_STATEMENT": 140,
+    "ORIGINAL_RESEARCH": 261,
+    "COMMUNITY_SIGNAL": 28,
+    "INDEPENDENT_ANALYSIS": 6
+  },
+  "changes": [
+    {
+      "article": 136,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 147,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 148,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 149,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 164,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 168,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 170,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 171,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 172,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 173,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 420,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 425,
+      "old_role": "PRIMARY_STATEMENT",
+      "new_role": "PRIMARY_STATEMENT",
+      "old_grade": "FULLTEXT",
+      "new_grade": "METADATA",
+      "rule": "UAE_RELEASE"
+    },
+    {
+      "article": 426,
+      "old_role": "PRIMARY_STATEMENT",
+      "new_role": "PRIMARY_STATEMENT",
+      "old_grade": "FULLTEXT",
+      "new_grade": "METADATA",
+      "rule": "UAE_RELEASE"
+    },
+    {
+      "article": 427,
+      "old_role": "PRIMARY_STATEMENT",
+      "new_role": "PRIMARY_STATEMENT",
+      "old_grade": "FULLTEXT",
+      "new_grade": "METADATA",
+      "rule": "UAE_RELEASE"
+    },
+    {
+      "article": 1233,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1241,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1243,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1244,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1247,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1248,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1513,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1522,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1537,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1556,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1560,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1562,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1692,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1693,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1694,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1713,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1715,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1716,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1717,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1743,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1745,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1750,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1774,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1775,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1776,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1781,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1794,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1815,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1817,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1819,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1822,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1826,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1827,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1830,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1835,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1840,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1904,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1905,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1911,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1912,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1913,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1915,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1916,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1975,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1984,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1985,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 1988,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2032,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2034,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2039,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2044,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2047,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2048,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2152,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2155,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2157,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2158,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2159,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2160,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2161,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2162,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2163,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2165,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2200,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2204,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2207,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2208,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2209,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2211,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2212,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2213,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2214,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "METADATA",
+      "new_grade": "METADATA",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2216,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2248,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2251,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2253,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2255,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2256,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2259,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2260,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2292,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2299,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2301,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2302,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2303,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2305,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2306,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2335,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2336,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2345,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2348,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2392,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2398,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2400,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2403,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2453,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2457,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2458,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2460,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2521,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2540,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2541,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "FULLTEXT",
+      "new_grade": "FULLTEXT",
+      "rule": "ZENODO_PENDING"
+    },
+    {
+      "article": 2543,
+      "old_role": "PRIMARY_RECORD",
+      "new_role": "UNKNOWN",
+      "old_grade": "SUMMARY",
+      "new_grade": "SUMMARY",
+      "rule": "ZENODO_PENDING"
+    }
+  ]
+}

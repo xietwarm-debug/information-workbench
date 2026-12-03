@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "E:\Work\Knowledge-OS\information-workbench-v064-targeted\.audit-runtime\trial-followup\docs\v0.6.4\scripts\browser_acceptance.py", line 189, in <module>
+    main()
+  File "E:\Work\Knowledge-OS\information-workbench-v064-targeted\.audit-runtime\trial-followup\docs\v0.6.4\scripts\browser_acceptance.py", line 171, in main
+    run(page, db, checks)
+  File "E:\Work\Knowledge-OS\information-workbench-v064-targeted\.audit-runtime\trial-followup\docs\v0.6.4\scripts\browser_acceptance.py", line 50, in run
+    with page.expect_response(lambda r: "/api/v1/articles?" in r.url and "page=2&" in r.url) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 89, in __exit__
+    self._event.value
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 54, in value
+    raise exception
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\page.py", line 817, in result
+    result = await wait
+             ^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\waiter.py", line 201, in wait_for_promise
+    raise rewrite_error_message(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\waiter.py", line 184, in wait_for_promise
+    result = await race([promise, *self._failures])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\playwright\_impl\utils\tasks.py", line 131, in race
+    return winner.result()
+           ^^^^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.expect_response: Timeout 60000ms exceeded while waiting for event "response"

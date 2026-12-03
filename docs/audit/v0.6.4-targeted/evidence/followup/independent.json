@@ -1,0 +1,52 @@
+{
+  "review": {
+    "self_asserted_role": "UNKNOWN",
+    "wrong_claim_accepted": false,
+    "approved_pair": true,
+    "revoked_on_change": true,
+    "cross_signal_impact_accepted": false
+  },
+  "snapshot": {
+    "retired_research_timeline_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "preserved_timeline_entries": 23,
+    "unchanged_tables": [
+      "notes",
+      "article_content_versions",
+      "registry_sources"
+    ],
+    "short_positive": 1193,
+    "templates": [
+      425,
+      426,
+      427
+    ]
+  },
+  "startup": {
+    "ai_veto": true,
+    "scheduler": false,
+    "registry_scheduler": false,
+    "javascript_collection": false,
+    "opportunity_generation": false
+  }
+}

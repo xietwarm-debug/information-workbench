@@ -1,0 +1,38 @@
+E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+INFO:     Started server process [8948]
+INFO:     Waiting for application startup.
+2026-12-03 10:14:59,650 INFO iw scheduler: False
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18099 (Press CTRL+C to quit)
+INFO:     127.0.0.1:2692 - "GET /api/v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2703 - "GET /latest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2704 - "GET /assets/index-B0zoBg1b.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2703 - "GET /assets/index-BR4-7jvW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2703 - "GET /assets/Latest-DQYBuFaF.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2704 - "GET /assets/ArticleList-Bh29u5ag.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2705 - "GET /assets/ui-DFPx3_Gw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /assets/ArticleDetail-BtNGw8rT.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2707 - "GET /assets/MaterialViewBar-8hYCRl3e.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2707 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2703 - "GET /api/v1/sources/facets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2705 - "GET /api/v1/events/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2704 - "GET /api/v1/quality/distribution?days=3650 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /api/v1/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "GET /api/v1/articles?page=1&size=40&domain_scope=primary&material_view=readable&sort=time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /api/v1/notes/2759 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "GET /api/v1/articles/2759 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2717 - "GET /api/v1/articles?material_view=readable&size=40 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "GET /api/v1/articles?page=2&size=40&domain_scope=primary&material_view=readable&sort=time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /api/v1/notes/163 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "GET /api/v1/articles/163 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "PATCH /api/v1/articles/163/state HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:2708 - "GET /api/v1/articles?page=2&size=40&domain_scope=primary&material_view=analysis&sort=time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /api/v1/articles?page=1&size=40&domain_scope=primary&material_view=analysis&sort=time HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2717 - "GET /api/v1/articles?material_view=analysis&size=40 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "GET /api/v1/notes/2762 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /api/v1/articles/2762 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2708 - "GET /api/v1/notes/13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "GET /api/v1/articles/13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:2706 - "PATCH /api/v1/articles/13/state HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:2760 - "GET /api/v1/health HTTP/1.1" 200 OK

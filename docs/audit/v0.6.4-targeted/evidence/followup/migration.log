@@ -1,0 +1,59 @@
+upgrade 0019_review_corrections exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0018_v064_derived_audit -> 0019_review_corrections, Reconcile evidence review provenance and content grades on existing 0018 databases.
+
+upgrade 0019_review_corrections exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+downgrade 0018_v064_derived_audit exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0019_review_corrections -> 0018_v064_derived_audit, Reconcile evidence review provenance and content grades on existing 0018 databases.
+
+upgrade 0019_review_corrections exit 1 rk\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "E:\Work\Knowledge-OS\information-workbench-v063\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) injected interruption
+[SQL: UPDATE articles SET content_grade=?,extraction_status=? WHERE article_id=?]
+[parameters: ('METADATA', 'failed', 425)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+upgrade 0019_review_corrections exit 0 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0018_v064_derived_audit -> 0019_review_corrections, Reconcile evidence review provenance and content grades on existing 0018 databases.
+
+{
+  "revision": "0019_review_corrections",
+  "source_revision": "0018_v064_derived_audit",
+  "corrected_shells": [
+    [
+      425,
+      218,
+      "METADATA",
+      "failed"
+    ],
+    [
+      426,
+      218,
+      "METADATA",
+      "failed"
+    ]
+  ],
+  "journalled_rows": {
+    "articles": 149,
+    "event_articles": 69,
+    "event_updates": 20,
+    "events": 82,
+    "opportunity_hypotheses": 2,
+    "search_tasks": 21,
+    "signal_snapshots": 94,
+    "weak_signals": 10
+  },
+  "checks": [
+    "online backup",
+    "idempotent upgrade",
+    "rollback all original fields",
+    "atomic failure",
+    "retry reproduces migrated rows"
+  ]
+}

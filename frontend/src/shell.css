@@ -108,3 +108,11 @@ html.dark {
  .archive-layout > div:first-child,.source-directory .source-list { width:100%; min-width:0; }
  .archive-layout[data-reading="false"] > div:last-child,.archive-layout[data-reading="true"] > div:first-child { display:none; }
 }
+
+.model-connection { display:grid; gap:.85rem; max-width:60rem; }
+.model-fields { display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.model-connection label { display:grid; gap:.35rem; font-size:.9rem; }
+.model-connection p,.model-status { color:var(--atlas-muted); font-size:.85rem; overflow-wrap:anywhere; }
+.model-status,.model-budget { margin-top:1rem; }
+.model-connection summary,.model-budget summary { cursor:pointer; color:var(--atlas-accent); }
+.model-budget[open] > summary,.model-connection details[open] > summary { margin-bottom:.8rem; }

@@ -10,6 +10,7 @@ import {
   PageHeader,
   SegmentedTabs,
 } from "../components/UIPrimitives";
+import ModelConnection, { type Connection } from "../components/ModelConnection";
 import SoundPreferences from "../components/SoundPreferences";
 import SystemStatus from "../components/SystemStatus";
 import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
@@ -52,6 +53,11 @@ export default function Settings() {
       qc.invalidateQueries({ queryKey: ["settings"] });
     },
     onError: (e: any) => setMsg("保存失败：" + (e?.message ?? "")),
+  });
+
+  const connectionMut = useMutation({
+    mutationFn: (connection: Connection) => api.saveSettings({ ai: { connection } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
   });
 
   const backupMut = useMutation({
@@ -166,10 +172,60 @@ export default function Settings() {
 
 
 
-      <div className="preference-note">
-        <strong>AI 分析</strong>
-        <p>{aiCfg.enabled && env.ai_key_present ? "已启用，可用于分析新材料。" : aiCfg.deployment_forced_disabled ? "当前部署已关闭 AI 调用。仍可阅读资料和查看历史报告。" : env.ai_key_present ? "当前未启用。仍可手动采集和阅读。" : "当前未配置模型密钥，可阅读原文和历史报告。"}</p>
-      </div>
+      {/* AI 模型与预算护栏 */}
+      <section className="card p-4">
+        <SectionTitle>模型连接</SectionTitle>
+        <ModelConnection initial={{ protocol: aiCfg.protocol || "chat", base_url: aiCfg.base_url,
+          models: aiCfg.models, json_mode: aiCfg.json_mode || "auto", default_model: aiCfg.default_model }}
+          onSave={value => connectionMut.mutate(value)} pending={connectionMut.isPending}
+          message={connectionMut.error ? connectionMut.error.message : connectionMut.isSuccess ? "模型连接已保存" : null}/>
+        <p className="model-status">当前连接 · {aiCfg.has_key ? "已读取服务密钥" : aiCfg.local_service ? "本机免密" : "待配置密钥"} · {aiCfg.deployment_forced_disabled ? "部署已关闭 AI 调用" : aiCfg.enabled ? "已启用" : "调用已关闭"}</p>
+        <details className="model-budget"><summary>调用开关与每日预算</summary>
+          <div className="space-y-2.5">
+            <div>
+              <label className="label mb-1 block">每日 Token 上限</label>
+              <input
+                className={clsx("input !py-1.5 text-xs font-mono", TABULAR_NUM_CLASS)}
+                type="number"
+                value={budget.daily_token_limit}
+                onChange={(e) =>
+                  setBudget({ ...budget, daily_token_limit: Number(e.target.value) })
+                }
+              />
+            </div>
+            <div>
+              <label className="label mb-1 block">每日预算上限（USD / 折算额度）</label>
+              <input
+                className={clsx("input !py-1.5 text-xs font-mono", TABULAR_NUM_CLASS)}
+                type="number"
+                step="0.1"
+                value={budget.daily_cost_limit_usd}
+                onChange={(e) =>
+                  setBudget({ ...budget, daily_cost_limit_usd: Number(e.target.value) })
+                }
+              />
+            </div>
+            <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
+              <input
+                type="checkbox"
+                disabled={aiCfg.deployment_forced_disabled}
+                checked={budget.enabled}
+                onChange={(e) => setBudget({ ...budget, enabled: e.target.checked })}
+              />
+              <span>启用 AI 分析</span>
+            </label>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => saveMut.mutate({ ai: budget })}
+              disabled={saveMut.isPending}
+            >
+              保存 AI 预算配置
+            </button>
+          </div>
+        </details>
+      </section>
+
       <details className="atlas-disclosure"><summary>高级设置与运行状态</summary>
       <div className="space-y-5">
       <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
@@ -216,77 +272,6 @@ export default function Settings() {
 
       {/* 运行态全景遥测 */}
       <SystemStatus />
-
-      {/* AI 模型与预算护栏 */}
-      <section className="card p-4">
-        <SectionTitle>AI 模型与预算上限护栏（OpenAI 兼容接口）</SectionTitle>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">API Base URL</span>
-              <span className="truncate font-mono text-[11px] max-w-[300px]" title={env.ai_base_url}>
-                {env.ai_base_url || "—"}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">凭据状态</span>
-              <span>{env.ai_key_present ? "已从环境变量加载（安全隔离）" : "未配置密钥"}</span>
-            </div>
-            <div>部署强制关闭：{aiCfg.deployment_forced_disabled ? "是" : "否"}；用户偏好：{aiCfg.requested_enabled ? "启用" : "关闭"}；实际调用：{aiCfg.enabled ? "启用" : "关闭"}</div>
-            <div className="rounded-md border border-slate-100 bg-slate-50/70 p-2.5 text-[11px] leading-relaxed dark:border-slate-800 dark:bg-slate-950/50">
-              <div className="font-medium text-slate-700 dark:text-slate-200 mb-1">分任务路由模型</div>
-              <div>分类：{aiCfg.models?.classify || "—"}</div>
-              <div>翻译：{aiCfg.models?.translate || "—"}</div>
-              <div>摘要：{aiCfg.models?.summarize || "—"}</div>
-              <div>评分：{aiCfg.models?.score || "—"}</div>
-              <div>简报：{aiCfg.models?.brief || "—"}</div>
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            <div>
-              <label className="label mb-1 block">每日 Token 上限</label>
-              <input
-                className={clsx("input !py-1.5 text-xs font-mono", TABULAR_NUM_CLASS)}
-                type="number"
-                value={budget.daily_token_limit}
-                onChange={(e) =>
-                  setBudget({ ...budget, daily_token_limit: Number(e.target.value) })
-                }
-              />
-            </div>
-            <div>
-              <label className="label mb-1 block">每日预算上限（USD / 折算额度）</label>
-              <input
-                className={clsx("input !py-1.5 text-xs font-mono", TABULAR_NUM_CLASS)}
-                type="number"
-                step="0.1"
-                value={budget.daily_cost_limit_usd}
-                onChange={(e) =>
-                  setBudget({ ...budget, daily_cost_limit_usd: Number(e.target.value) })
-                }
-              />
-            </div>
-            <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
-              <input
-                type="checkbox"
-                disabled={aiCfg.deployment_forced_disabled}
-                checked={budget.enabled}
-                onChange={(e) => setBudget({ ...budget, enabled: e.target.checked })}
-              />
-              <span>启用 AI 自动分析流水线（需环境变量已配置密钥）</span>
-            </label>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => saveMut.mutate({ ai: budget })}
-              disabled={saveMut.isPending}
-            >
-              保存 AI 预算配置
-            </button>
-          </div>
-        </div>
-      </section>
 
       {/* 重要性评分权重 */}
       <section className="card p-4">

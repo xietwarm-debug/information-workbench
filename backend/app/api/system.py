@@ -14,7 +14,7 @@ from sqlalchemy import func, select
 from ..config import settings
 from ..db import raw_connect, session_scope
 from ..models import Article, Channel, Endpoint, Publisher, Subscription
-from ..services.settings_service import ai_runtime_config, get_all, set_many
+from ..services.settings_service import ai_runtime_config, get_all, set_many, validate_connection
 from .common import ApiError
 
 router = APIRouter(tags=["system"])
@@ -103,6 +103,15 @@ def write_settings(payload: dict):
         if total <= 0:
             raise ApiError(422, "INVALID_WEIGHTS", "评分权重之和必须大于 0")
         clean["scoring_weights"] = {k: float(v) for k, v in w.items()}
+    if "ai" in clean:
+        ai = clean["ai"]
+        if not isinstance(ai, dict) or any(k in ai for k in ("api_key", "token", "headers", "password")):
+            raise ApiError(422, "INVALID_AI_SETTINGS", "服务密钥请保存在服务端环境变量中")
+        if "connection" in ai:
+            try:
+                ai["connection"] = validate_connection(ai["connection"])
+            except ValueError as exc:
+                raise ApiError(422, "INVALID_MODEL_CONNECTION", str(exc)) from exc
     out = set_many(clean)
     return {"updated": list(clean.keys()), "settings": out}
 

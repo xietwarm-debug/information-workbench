@@ -1,8 +1,8 @@
 """
-client.py —— OpenAI 兼容模型客户端（统一入口，含预算控制与用量记账）
+client.py —— 多协议模型客户端（统一入口，含预算控制与用量记账）
 
 设计要点（任务书 §14）：
-- 只用标准 `POST {base_url}/chat/completions`，不绑定任何厂商 SDK；
+- 按连接协议发送非流式文本请求，统一解析和记账；
 - 每次调用都写 ai_usage_logs（task / model / tokens / cost / 延迟 / 错误）；
 - 调用前检查当日 token 与费用上限，超限直接拒绝（不静默降级、不伪造结果）；
 - 失败重试有上限；失败信息如实记录，绝不返回伪造的分析结果；
@@ -22,6 +22,7 @@ from ..db import session_scope
 from ..models import AiUsageLog
 from ..services.settings_service import ai_runtime_config
 from . import governor
+from .protocols import credentials, request_parts, response_parts
 
 SECRET_RE = re.compile(r"(sk-[A-Za-z0-9_\-]{8,}|Bearer\s+[A-Za-z0-9._\-]{8,})")
 
@@ -145,17 +146,17 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
     if cfg.get("deployment_forced_disabled"):
         raise AiNotConfigured("AI_DEPLOYMENT_DISABLED: IW_AI_ENABLED 显式关闭")
     if not cfg["configured"]:
-        raise AiNotConfigured("未配置模型 API（缺少 IW_AI_API_KEY）")
+        raise AiNotConfigured("当前服务地址缺少对应的模型密钥")
     if not cfg["enabled"]:
         raise AiNotConfigured("AI 未启用（IW_AI_ENABLED=false 或设置中关闭）")
 
     model = model or cfg["models"].get(task) or cfg["models"]["classify"]
-    url = cfg["base_url"].rstrip("/") + "/chat/completions"
+    protocol = cfg.get("protocol", "chat")
+    key = credentials(cfg["base_url"])
     budget = int(max_tokens or cfg.get("max_output_tokens", 2048))
     ceiling = int(cfg.get("max_output_tokens", 2048))
     json_mode = cfg.get("json_mode", "auto")
-    headers = {"Authorization": "Bearer %s" % settings.ai_api_key,
-               "Content-Type": "application/json"}
+    skip_json_format = False
 
     def _check_budget(extra_credits: float = 0.0, *,
                       spent_cr: float = 0.0, spent_tin: int = 0, spent_tout: int = 0) -> None:
@@ -185,6 +186,8 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             raise AiNotConfigured("AI_DISABLED: 模型调用在请求前被关闭")
         _check_budget(0.0, spent_cr=spent_credits, spent_tin=spent_in, spent_tout=spent_out)
         # v0.3：熔断 + 并发感知的预算预留（并发请求不会同时越过上限）
+        url, headers, payload = request_parts(protocol, cfg["base_url"], model, key, system, user,
+                                              temperature, budget, json_mode != "off" and not grow and not skip_json_format)
         ok_slot, why = governor.acquire_slot(expected_credits=expect)
         if not ok_slot:
             if why.startswith("熔断"):
@@ -193,15 +196,6 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             raise AiBudgetExceeded(why, credits=spent_credits,
                                    tokens_in=spent_in, tokens_out=spent_out)
         slot_held = True
-        payload = {
-            "model": model,
-            "messages": [{"role": "system", "content": system},
-                         {"role": "user", "content": user}],
-            "temperature": temperature,
-            "max_tokens": budget,
-        }
-        if json_mode in ("on", "auto") and not grow:
-            payload["response_format"] = {"type": "json_object"}
         t0 = time.time()
         try:
             with httpx.Client(timeout=cfg["timeout"]) as c:
@@ -209,13 +203,18 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             latency = int((time.time() - t0) * 1000)
 
             if r.status_code >= 400:
-                body = redact(r.text[:400])
+                body = redact((r.text.replace(key, "[REDACTED]") if key else r.text)[:400])
                 _log(task, model, article_id, 0, 0, 0.0, latency, False,
                      "HTTP %s: %s" % (r.status_code, body), stage=stage)
                 governor.release_slot(expect)
                 slot_held = False
                 governor.record_result(ok=False, error="HTTP %s: %s" % (r.status_code, body),
                                        status=r.status_code, latency_ms=latency)
+                if (r.status_code == 400 and json_mode == "auto" and not skip_json_format and
+                        any(field in body.lower() for field in ("response_format", "responsemimetype", "text.format"))):
+                    skip_json_format = True
+                    last_err = "服务不支持结构化输出参数"
+                    continue
                 if r.status_code in (401, 403):
                     raise AiCallError("模型服务鉴权失败（HTTP %s）" % r.status_code, r.status_code,
                                       credits=spent_credits, tokens_in=spent_in,
@@ -228,11 +227,7 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
                                   credits=spent_credits, tokens_in=spent_in, tokens_out=spent_out)
 
             data = r.json()
-            choice = (data.get("choices") or [{}])[0]
-            msg = choice.get("message") or {}
-            content = msg.get("content") or ""
-            finish = choice.get("finish_reason")
-            usage = data.get("usage") or {}
+            content, finish, usage = response_parts(protocol, data)
             tin = int(usage.get("prompt_tokens") or 0)
             tout = int(usage.get("completion_tokens") or 0)
             credits = float(usage.get("credit") or usage.get("credits") or 0.0)
@@ -271,8 +266,6 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             last_err = parse_err
             grow += 1
             budget = min(ceiling, max(budget * 2, 1500))
-            if grow >= 2:
-                payload.pop("response_format", None)
             if grow >= 3:
                 break
             continue
@@ -280,7 +273,7 @@ def chat_json(task: str, system: str, user: str, *, article_id: int | None = Non
             if slot_held:
                 governor.release_slot(expect)
             raise
-        except (httpx.HTTPError, json.JSONDecodeError) as e:
+        except (httpx.HTTPError, ValueError, TypeError, AttributeError, KeyError) as e:
             latency = int((time.time() - t0) * 1000)
             last_err = "%s: %s" % (type(e).__name__, redact(str(e))[:200])
             _log(task, model, article_id, 0, 0, 0.0, latency, False, last_err, stage=stage)

@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import re
 
+from ..analysis.protocols import BASES, CREDENTIALS, TASKS, credentials, local_service, validate_base
 from ..db import raw_connect
 from ..internal.schema import DEFAULT_SETTINGS
 
@@ -31,10 +33,41 @@ def get(key: str, default=None):
     return allv.get(key, default)
 
 
+def validate_connection(value: dict) -> dict:
+    if not isinstance(value, dict) or set(value) - {"protocol", "base_url", "models", "json_mode", "default_model"}:
+        raise ValueError("模型连接只接受协议、服务地址、任务模型与 JSON 模式")
+    protocol = value.get("protocol")
+    if not isinstance(protocol, str) or protocol not in BASES:
+        raise ValueError("请选择有效的模型协议")
+    base = validate_base(value.get("base_url"))
+    suffixes = {"chat": "/chat/completions", "responses": "/responses", "ollama": "/api/chat",
+                "anthropic": "/messages"}
+    if protocol == "gemini":
+        base = re.sub(r"/models/[^/]+:generateContent$", "", base)
+    else:
+        base = base.removesuffix(suffixes[protocol])
+    models = value.get("models")
+    if not isinstance(models, dict) or set(models) != set(TASKS):
+        raise ValueError("请为五项任务指定模型")
+    default = value.get("default_model", models["classify"])
+    if any(not isinstance(v, str) or not v.strip() or len(v) > 256 or
+           any(ord(ch) < 32 for ch in v) for v in [default, *models.values()]):
+        raise ValueError("请输入有效的模型标识")
+    mode = value.get("json_mode", "auto")
+    if mode not in ("auto", "on", "off"):
+        raise ValueError("JSON 模式无效")
+    return {"default_model": default.strip(), "protocol": protocol, "base_url": base, "models": {k: v.strip() for k, v in models.items()},
+            "json_mode": mode}
+
+
 def set_many(values: dict) -> dict:
     con = raw_connect()
     try:
+        con.execute("BEGIN IMMEDIATE")
         for k, v in values.items():
+            if k == "ai":
+                row = con.execute("SELECT value FROM app_settings WHERE key='ai'").fetchone()
+                v = {**(json.loads(row[0]) if row else DEFAULT_SETTINGS["ai"]), **v}
             con.execute("INSERT INTO app_settings(key,value,updated_at) VALUES(?,?,datetime('now')) "
                         "ON CONFLICT(key) DO UPDATE SET value=excluded.value, "
                         "updated_at=excluded.updated_at",
@@ -51,13 +84,24 @@ def ai_runtime_config() -> dict:
     db = get("ai", {}) or {}
     requested = bool(db.get("enabled", settings.ai_enabled))
     forced_off = bool(settings.ai_force_disabled)
+    connection = db.get("connection") or {}
+    protocol = connection.get("protocol", "chat")
+    base = connection.get("base_url", settings.ai_base_url).rstrip("/")
+    has_key = bool(credentials(base) if connection else settings.ai_api_key)
+    local = bool(connection) and local_service(base, protocol)
+    configured = has_key or local
     return {
-        "enabled": requested and bool(settings.ai_api_key) and not forced_off,
+        "default_model": connection.get("default_model", settings.ai_model_classify),
+        "protocol": protocol,
+        "credential_env": CREDENTIALS.get(base, "IW_AI_API_KEY"),
+        "has_key": has_key,
+        "local_service": local,
+        "enabled": requested and configured and not forced_off,
         "requested_enabled": requested,
         "deployment_forced_disabled": forced_off,
-        "configured": bool(settings.ai_api_key),
-        "base_url": settings.ai_base_url,
-        "models": {
+        "configured": configured,
+        "base_url": base,
+        "models": connection.get("models") or {
             "classify": settings.ai_model_classify,
             "translate": settings.ai_model_translate,
             "summarize": settings.ai_model_summarize,
@@ -112,7 +156,7 @@ def ai_runtime_config() -> dict:
             "expected_credits_per_call", getattr(settings, "ai_expected_credits_per_call", 0.3))),
         "max_input_chars": settings.ai_max_input_chars,
         "max_output_tokens": int(getattr(settings, "ai_max_output_tokens", 2048)),
-        "json_mode": getattr(settings, "ai_json_mode", "auto"),
+        "json_mode": connection.get("json_mode", getattr(settings, "ai_json_mode", "auto")),
         "max_concurrency": settings.ai_max_concurrency,
         "timeout": settings.ai_timeout,
         "retries": settings.ai_retries,

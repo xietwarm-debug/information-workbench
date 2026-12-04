@@ -24,7 +24,7 @@ export interface CommandRouteItem {
   id: string;
   to: string;
   label: string;
-  group: "核心情报流" | "研究与验证" | "信源与知识库" | "工程与治理";
+  group: "阅读与发现" | "研究与验证" | "信源与知识库" | "设置与来源";
   subtitle: string;
   keywords: string[];
   shortcutHint?: string;
@@ -39,7 +39,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-today-intel",
     to: "/",
     label: "今日简报",
-    group: "核心情报流",
+    group: "阅读与发现",
     subtitle: "查看当天发生了什么，也可以生成一份事件简报。",
     keywords: ["今日情报", "today", "intel", "home", "jrqb", "shouye", "晨间", "分诊", "首页"],
     shortcutHint: "G T",
@@ -49,7 +49,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-events",
     to: "/events",
     label: "看事件进展",
-    group: "核心情报流",
+    group: "阅读与发现",
     subtitle: "选一个事件，按时间查看进展和相关报道。",
     keywords: ["事件中心", "events", "dossier", "sjzx", "shijian", "聚类", "时间线", "档案"],
     shortcutHint: "G E",
@@ -59,7 +59,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-signals",
     to: "/signals",
     label: "待核实的线索",
-    group: "核心情报流",
+    group: "阅读与发现",
     subtitle: "打开一条线索，看看哪些材料支持它，哪些材料提出了疑问。",
     keywords: ["弱信号与机会探索", "signals", "weak", "hypothesis", "opportunity", "rxh", "jihui", "趋势", "假设"],
     shortcutHint: "G W",
@@ -68,9 +68,9 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
   {
     id: "route-stream",
     to: "/stream",
-    label: "全局信息流与检索",
-    group: "核心情报流",
-    subtitle: "跨语种全文检索、多维质量过滤与对照阅读",
+    label: "搜索文章",
+    group: "阅读与发现",
+    subtitle: "通过关键词查找文章。",
     keywords: ["stream", "search", "feed", "xxl", "jiansuo", "全文", "搜索"],
     shortcutHint: "G S",
     tone: "blue",
@@ -79,7 +79,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-latest",
     to: "/latest",
     label: "找文章",
-    group: "核心情报流",
+    group: "阅读与发现",
     subtitle: "搜索已入库的文章，按日期、领域或材料类型筛选。",
     keywords: ["最新入库列表", "latest", "articles", "zxrk", "zuixin", "文章", "补采"],
   },
@@ -87,7 +87,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-brief-archive",
     to: "/home",
     label: "每日简报档案",
-    group: "核心情报流",
+    group: "阅读与发现",
     subtitle: "按日归档的结构化情报综述与导出记录",
     keywords: ["brief", "daily", "archive", "mrjb", "jianbao", "日报", "简报"],
   },
@@ -147,7 +147,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-collect",
     to: "/collect",
     label: "采集文章",
-    group: "工程与治理",
+    group: "设置与来源",
     subtitle: "手动采集已获准且到期的来源，每次最多 12 个。下方另列旧订阅及其历史记录。",
     keywords: ["采集与分析调度", "collect", "pipeline", "jobs", "queue", "cj", "diaodu", "采集", "队列"],
   },
@@ -155,7 +155,7 @@ export const COMMAND_ROUTES: readonly CommandRouteItem[] = [
     id: "route-settings",
     to: "/settings",
     label: "设置与备份",
-    group: "工程与治理",
+    group: "设置与来源",
     subtitle: "查看 AI 开关和预算，调整阅读设置或备份数据库。",
     keywords: ["系统与预算设置", "settings", "budget", "backup", "config", "sz", "shezhi", "设置", "预算"],
   },
@@ -211,7 +211,7 @@ export function CommandPalette({
   const [activeIndex, setActiveIndex] = useState(0);
   const [composerMode, setComposerMode] = useState(false);
   const [researchMode, setResearchMode] = useState<QuickResearchMode>("STANDARD");
-  const [runImmediately, setRunImmediately] = useState(true);
+  const [runImmediately, setRunImmediately] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   // 全局监听 Ctrl+K / Cmd+K
@@ -387,7 +387,7 @@ export function CommandPalette({
         group: r.group,
         title: r.label,
         subtitle: r.subtitle,
-        badge: r.to,
+
         tone: r.tone,
         onSelect: () => {
           setOpen(false);
@@ -404,6 +404,7 @@ export function CommandPalette({
   }, [trimmedQuery, composerMode]);
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
     if (composerMode) {
       if (e.key === "Enter" && trimmedQuery.length > 0 && !launchResearchMutation.isPending) {
         e.preventDefault();
@@ -453,7 +454,7 @@ export function CommandPalette({
       className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[11vh]"
       role="dialog"
       aria-modal="true"
-      aria-label="全局命令与快速研究面板"
+      aria-label="搜索与导航"
     >
       <div
         className="fixed inset-0 bg-slate-950/55 backdrop-blur-[2px]"
@@ -482,7 +483,7 @@ export function CommandPalette({
             placeholder={
               composerMode
                 ? "输入待核实的研究问题（例如：欧盟电池护照明细法规何时强制生效？）"
-                : "跳转 14 个工作台视图、全文检索关键词、输入 EV/RT/#ID 或直接提问…"
+                : "搜索文章、前往页面或提出研究问题…"
             }
             className="min-w-0 flex-1 bg-transparent text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-50 dark:placeholder:text-slate-500"
           />
@@ -496,7 +497,7 @@ export function CommandPalette({
               返回导航
             </button>
           )}
-          <kbd className="kbd">Esc</kbd>
+          <button className="btn" type="button" onClick={() => setOpen(false)}>关闭</button>
         </div>
 
         {/* 模式 A：一键发起自由研究提问面板 */}
@@ -504,10 +505,10 @@ export function CommandPalette({
           <div className="space-y-3 p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
-                配置有界自由研究任务（MANUAL）
+                新建研究问题
               </span>
               <span className="text-[11px] text-violet-700 dark:text-violet-300">
-                自动记录预算台账与 17 步证据溯源
+                保留研究依据和用量记录
               </span>
             </div>
 
@@ -576,7 +577,7 @@ export function CommandPalette({
               >
                 {launchResearchMutation.isPending
                   ? "正在创建研究任务…"
-                  : "立即立项并追踪 →"}
+                  : "创建研究任务"}
               </button>
             </div>
           </div>
@@ -666,7 +667,7 @@ export function CommandPalette({
             )}
           </div>
           <span className={clsx("font-mono text-[10px] text-slate-400", TABULAR_NUM_CLASS)}>
-            14 视图已就绪 · Ctrl+K
+            Ctrl K
           </span>
         </div>
       </div>

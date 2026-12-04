@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { api } from "../api";
@@ -13,7 +13,7 @@ import {
   TierBadge,
   ValueTierBadge,
 } from "../components/ui";
-import { SegmentedTabs } from "../components/UIPrimitives";
+
 import {
   TABULAR_NUM_CLASS,
   cleanSummary,
@@ -129,7 +129,6 @@ function RecentCollection({ endpoints }: { endpoints: any[] }) {
 }
 
 export default function Sources() {
-  const nav = useNavigate();
   const qc = useQueryClient();
   const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState("");
@@ -138,10 +137,9 @@ export default function Sources() {
   const [tier, setTier] = useState("");
   const [sort, setSort] = useState("score");
   const [page, setPage] = useState(1);
-  const [active, setActive] = useState<string | null>(sp.get("pub"));
+  const active = sp.get("pub");
 
   const selectPublisher = (pubId: string | null) => {
-    setActive(pubId);
     const next = new URLSearchParams(sp);
     if (pubId) next.set("pub", pubId);
     else next.delete("pub");
@@ -175,63 +173,33 @@ export default function Sources() {
     },
   });
 
-  // 自动选中首个发布机构，消除右侧空白
-  useEffect(() => {
-    const items = list.data?.items ?? [];
-    if (!items.length) return;
-    const exists = active && items.some((p) => p.pub_id === active);
-    if (!exists && !sp.get("pub")) {
-      selectPublisher(items[0].pub_id);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [list.data?.items]);
-
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      {/* 顶部信源库 / 候选信源切换条 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900">
-        <SegmentedTabs
-          size="sm"
-          value="library"
-          onChange={(k) => {
-            if (k === "candidates") nav("/sources/candidates");
-          }}
-          items={[
-            {
-              key: "library",
-              label: "已登记机构",
-              count: list.data?.total != null ? formatNumber(list.data.total) : undefined,
-              tone: "emerald",
-            },
-            {
-              key: "candidates",
-              label: "发现候选信源",
-              tone: "indigo",
-            },
-          ]}
-        />
-        <span className="text-[11px] text-slate-400">
-          选择机构可查看其网站和订阅入口。已登记的机构中，只有部分来源可以采集。
-        </span>
-      </div>
-
+    <div className="source-directory flex h-full min-h-0 flex-col" data-show-detail={!!active}>
+      <header className="source-heading">
+        <div><h1>来源目录</h1><p>查找发布机构，了解其背景、网站和可订阅的渠道。</p></div>
+        <details className="source-actions"><summary>管理来源</summary>
+          <div><Link to="/sources/registry">已登记的来源</Link><Link to="/sources/candidates">候选来源</Link>
+          <Link to="/sources/review">人工复核</Link><Link to="/sources/import">批量导入</Link><Link to="/sources/health">运行记录</Link></div>
+        </details>
+      </header>
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* 左栏：机构列表 */}
-        <div className="flex w-[400px] shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="source-list flex w-[400px] shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div className="space-y-1.5 border-b border-slate-100 p-3 dark:border-slate-800">
-            <div className="grid grid-cols-2 gap-1.5">
+            <div>
               <input
                 className="input col-span-2 !py-1 text-xs"
-                placeholder="搜索机构名 / pub_id / 域名…"
+                placeholder="搜索机构名称或域名…"
                 value={q}
                 onChange={(e) => {
                   setQ(e.target.value);
                   setPage(1);
                 }}
               />
+              <details className="source-filters"><summary>筛选与排序</summary><div className="grid grid-cols-2 gap-2">
               <select
                 className="input !py-1 text-[11px]"
-                value={domain}
+                aria-label="机构领域" value={domain}
                 onChange={(e) => {
                   setDomain(e.target.value);
                   setPage(1);
@@ -246,7 +214,7 @@ export default function Sources() {
               </select>
               <select
                 className="input !py-1 text-[11px]"
-                value={region}
+                aria-label="机构地区" value={region}
                 onChange={(e) => {
                   setRegion(e.target.value);
                   setPage(1);
@@ -261,7 +229,7 @@ export default function Sources() {
               </select>
               <select
                 className="input !py-1 text-[11px]"
-                value={tier}
+                aria-label="来源等级" value={tier}
                 onChange={(e) => {
                   setTier(e.target.value);
                   setPage(1);
@@ -276,22 +244,24 @@ export default function Sources() {
               </select>
               <select
                 className="input !py-1 text-[11px]"
-                value={sort}
+                aria-label="排列顺序" value={sort}
                 onChange={(e) => setSort(e.target.value)}
               >
                 <option value="score">按机构评分</option>
                 <option value="channels">按渠道数</option>
                 <option value="name">按名称</option>
               </select>
+              </div></details>
             </div>
             <div className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
-              匹配 {list.data?.total != null ? formatNumber(list.data.total) : "—"} 个权威机构
+              匹配 {list.data?.total != null ? formatNumber(list.data.total) : "—"} 个机构
             </div>
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
             {list.isLoading && <Loading label="载入信源目录…" />}
             {list.error && <ErrorBox error={list.error} />}
+            {list.data?.total === 0 && <Empty title="没有匹配的机构" hint="试试其他名称，或调整筛选条件。" />}
             {list.data?.items.map((p) => (
               <button
                 key={p.pub_id}
@@ -308,10 +278,10 @@ export default function Sources() {
                   <span className="text-[13px] font-medium leading-snug text-slate-900 dark:text-slate-50">
                     {cleanTitle(p.name)}
                   </span>
-                  <ScoreBadge score={p.score} />
+
                 </div>
                 <div className={clsx("mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] text-slate-400", TABULAR_NUM_CLASS)}>
-                  <TierBadge tier={p.tier_top} />
+
                   <span>{p.type}</span>
                   <span>·</span>
                   <span>{p.country ?? "—"}</span>
@@ -354,7 +324,8 @@ export default function Sources() {
         </div>
 
         {/* 右栏：机构与渠道详情 */}
-        <div className="min-w-0 flex-1 overflow-y-auto bg-slate-50/70 dark:bg-[#0B0F17]">
+        <div className="source-detail min-w-0 flex-1 overflow-y-auto">
+          {active && <button className="source-back btn" onClick={() => selectPublisher(null)}>← 返回机构列表</button>}
           {!active && (
             <Empty
               title="选择一个发布机构"

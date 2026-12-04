@@ -147,3 +147,16 @@ export function describeHidden(counts: Record<HideReason, number>): string {
     .map((r) => `${HIDE_REASON_LABEL[r].replace("预定", "")} ${counts[r]}`);
   return parts.join(" · ");
 }
+
+/** Keep the action tied to the recorded classification and original URL. */
+export function originalMaterialLabel(kind: string | null | undefined, role: string | null | undefined, url: string) {
+  if (/\.pdf(?:$|[?#])/i.test(url)) return "打开原始 PDF";
+  switch (kind) {
+    case "DATASET": return "查看数据集与使用说明";
+    case "PAPER": return "查看论文原文";
+    case "POLICY": return "核对政策原文与版本";
+    case "ROUTINE": return "查看发布机构公告";
+    case "ECON_DATA": return "查看原始数据与口径";
+    default: return role === "INDEPENDENT_ANALYSIS" ? "查看完整分析" : "查看原始出处";
+  }
+}

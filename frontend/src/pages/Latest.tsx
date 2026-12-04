@@ -1,24 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import clsx from "clsx";
-import { playReadingSound, saveReadingSound, soundEnabled } from "../lib/readingSound";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { playReadingSound, soundEnabled } from "../lib/readingSound";
 import { api } from "../api";
 import ArticleList, { Density } from "../components/ArticleList";
-import ArticleDetailPane from "../components/ArticleDetail";
 import {
   EmptyState,
   ErrorBanner,
   LoadingSkeleton,
-  MasterDetailShell,
   SegmentedTabs,
 } from "../components/UIPrimitives";
 import { QUALITY_TABS, QualityTab } from "../components/labels";
-import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
+import { formatNumber } from "../lib/format";
 import { UNKNOWN_DOMAIN, UNKNOWN_DOMAIN_LABEL, useControlledDomains } from "../lib/domains";
 
-import type { MaterialView } from "../lib/materialView";
-import { MaterialViewBar } from "../components/MaterialViewBar";
+import { MATERIAL_VIEWS, type MaterialView } from "../lib/materialView";
 import { ArticleCard, Facet, Page } from "../types";
 
 const SORTS = [
@@ -92,24 +88,31 @@ function filtersToParams(f: Filters, q: string, page: number): URLSearchParams {
 }
 
 export default function Latest() {
-  const qc = useQueryClient();
+  const navigate = useNavigate();
   const [sp, setSp] = useSearchParams();
-  const [selected, setSelected] = useState<number | null>(null);
+
   const [page, setPage] = useState(() => Number(sp.get("page") ?? 1) || 1);
   const [filters, setFilters] = useState<Filters>(() => readFilters(sp));
-  const [sound, setSound] = useState(soundEnabled);
+
   const [density, setDensity] = useState<Density>(
     () => (localStorage.getItem(DENSITY_KEY) as Density) ?? "summary",
   );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
-  // v0.6.2：默认可读一手材料视图（默认隐藏 未来/无正文/纯索引），一键可恢复全部
-  const [materialView, setMaterialView] = useState<MaterialView>("readable");
+  // 采用服务端材料分类，保留可分享的视图与页码。
+  const requestedView = sp.get("material") || "readable";
+  const materialView = Object.prototype.hasOwnProperty.call(MATERIAL_VIEWS, requestedView) ? requestedView as MaterialView : "readable";
+  function setMaterialView(view: MaterialView) {
+    const next = new URLSearchParams(sp);
+    next.set("material", view);
+    next.delete("page");
+    setPage(1);
+    setSp(next, { replace: true });
+  }
   const appliedSaved = useRef(false);
   const q = sp.get("q") ?? "";
   const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets, staleTime: 300_000 });
   // 领域菜单：受控领域词表（不是机构站点域名）
   const domainFacets = useControlledDomains();
-  const inUnknownDomain = filters.domain === UNKNOWN_DOMAIN;
 
   useEffect(() => {
     if (appliedSaved.current) return;
@@ -131,9 +134,6 @@ export default function Latest() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    setPage(1);
-  }, [filters, q, materialView]);
 
   const params = useMemo(
     () => ({
@@ -162,23 +162,15 @@ export default function Latest() {
     queryFn: () => api.articles(params),
   });
 
-  const starMut = useMutation({
-    mutationFn: (p: { id: number; starred: boolean }) => api.setState(p.id, { starred: p.starred }),
-    onSuccess: (_, patch) => {
-      if (patch.starred) playReadingSound(sound, true);
-      qc.invalidateQueries({ queryKey: ["article", patch.id] });
-      qc.invalidateQueries({ queryKey: ["articles"] });
-      qc.invalidateQueries({ queryKey: ["collections"] });
-    },
-  });
-
   const commit = useCallback(
     (next: Filters, nextQ = q, nextPage = 1) => {
       setFilters(next);
       setPage(nextPage);
-      setSp(filtersToParams(next, nextQ, nextPage), { replace: true });
+      const params = filtersToParams(next, nextQ, nextPage);
+      if(materialView !== "readable") params.set("material",materialView);
+      setSp(params, {replace:true});
     },
-    [q, setSp],
+    [q, setSp, materialView],
   );
 
   const set = (k: keyof Filters, v: string | boolean) => {
@@ -186,46 +178,11 @@ export default function Latest() {
     commit(next, q, 1);
   };
 
-  const baseItems = list.data?.items ?? [];
-  const items = baseItems;
+  const items = list.data?.items ?? [];
   const materials = { hiddenCount: list.data?.material_summary?.hidden ?? 0,
     counts: list.data?.material_summary?.counts ?? {future: 0, no_body: 0, index: 0, nonprimary: 0} };
   const listLoading = list.isLoading;
   const listError = list.error;
-
-  // 键盘导航：j / k 上下切换，s 收藏
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (
-        t &&
-        (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)
-      ) {
-        return;
-      }
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const key = e.key.toLowerCase();
-      if (key !== "j" && key !== "k" && key !== "s") return;
-      if (!items.length) return;
-      e.preventDefault();
-      if (key === "s") {
-        const cur = items.find((i) => i.article_id === selected);
-        if (cur) starMut.mutate({ id: cur.article_id, starred: !cur.starred });
-        return;
-      }
-      const idx = items.findIndex((i) => i.article_id === selected);
-      let next = idx < 0 ? 0 : key === "j" ? idx + 1 : idx - 1;
-      next = Math.max(0, Math.min(items.length - 1, next));
-      const id = items[next].article_id;
-      if (id !== selected) playReadingSound(sound);
-      setSelected(id);
-      requestAnimationFrame(() => {
-        document.getElementById(`art-${id}`)?.scrollIntoView({ block: "nearest" });
-      });
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [items, selected, starMut, sound]);
 
   const saveFilters = () => {
     try {
@@ -251,7 +208,8 @@ export default function Latest() {
       unread_only: false,
     };
     commit(clean, "", 1);
-    setSavedMsg("已重置为全部信息流");
+    setSp(new URLSearchParams(), {replace:true});
+    setSavedMsg("已清除筛选");
   };
 
   const setDensityPersist = (v: Density) => {
@@ -265,60 +223,19 @@ export default function Latest() {
 
   const activeTab = (QUALITY_TABS.find((t) => t.v === filters.quality)?.v ?? "all") as QualityTab;
 
-  return (
-    <MasterDetailShell<ArticleCard>
-      items={items}
-      getKey={(a) => a.article_id}
-      selectedKey={selected}
-      onSelect={(k) => setSelected(Number(k))}
-      autoSelectFirst={true}
-      className="reading-desk"
-      masterWidthClass="lg:w-[420px] xl:w-[450px]"
-      masterHeader={
-        <div className="space-y-2">
-          <div className="reading-masthead">
-            <h1>文章书架</h1>
-            <button type="button" aria-pressed={sound} onClick={() => {
-              const on = !sound;
-              setSound(on); saveReadingSound(on); playReadingSound(on);
-            }}>音效{sound ? "开" : "关"}</button>
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <SegmentedTabs
-              size="xs"
-              value={activeTab}
-              onChange={(v) => set("quality", v)}
-              items={QUALITY_TABS.map((t) => ({ key: t.v, label: t.label }))}
-            />
-            <span className={clsx("shrink-0 font-mono text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
-              {inUnknownDomain
-                ? `${formatNumber(list.data?.total ?? 0)} 条未分类`
-                : list.data?.total != null
-                  ? `${formatNumber(list.data.total)} 条`
-                  : "—"}
-            </span>
-          </div>
-
-          {q && (
-            <div className="flex items-center gap-2 rounded bg-emerald-500/10 px-2 py-1 text-xs">
-              <span className="text-slate-500 dark:text-slate-400">全文检索：</span>
-              <span className="font-medium text-emerald-700 dark:text-emerald-300">{q}</span>
-              <button
-                type="button"
-                className="ml-auto text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
-                onClick={() => setSp(filtersToParams(filters, "", 1), { replace: true })}
-              >
-                × 清除关键词
-              </button>
-            </div>
-          )}
-
-          <details className="reading-filters">
-            <summary>筛选与排序</summary>
-          <div className="grid grid-cols-3 gap-1.5">
+  const [search, setSearch] = useState(q);
+  useEffect(() => setSearch(q), [q]);
+  useEffect(() => { setFilters(readFilters(sp)); setPage(Number(sp.get("page")) || 1); }, [sp]);
+  return <section className="folio-page"><div className="folio-wrap">
+    <header className="folio-heading"><h1>发现</h1><p>按兴趣寻找材料，点开标题即可预览。</p></header>
+    <form className="folio-search" onSubmit={event => { event.preventDefault(); commit(filters,search.trim(),1); }}>
+      <input type="search" aria-label="搜索文章" placeholder="搜索标题、内容或关键词" value={search} onChange={event => setSearch(event.target.value)} />
+      <button className="btn btn-primary">搜索</button>
+    </form>
+    <div className="folio-controls">
             <select
               data-testid="domain-select"
-              className="input !py-1 text-[11px]"
+              className="input" aria-label="领域"
               title="只列出受控研究领域；机构站点域名一律归入「未分类」"
               value={filters.domain}
               onChange={(e) => set("domain", e.target.value)}
@@ -335,9 +252,18 @@ export default function Latest() {
                 </option>
               )}
             </select>
+      <select className="input" aria-label="材料视图" value={materialView} onChange={e => setMaterialView(e.target.value as MaterialView)}>
+        {Object.entries(MATERIAL_VIEWS).map(([v,label]) => <option key={v} value={v}>{label}</option>)}
+      </select>
+      <button className="btn" aria-label="切换列表密度" onClick={() => setDensityPersist(density === "compact" ? "summary":"compact")}>{density === "compact" ? "紧凑列表" : "舒适卡片"}</button>
+    </div>
+    <details className="folio-advanced"><summary>更多筛选与排序</summary>
+      <SegmentedTabs size="xs" value={activeTab} onChange={v => set("quality",v)} items={QUALITY_TABS.map(t => ({key:t.v,label:t.label}))}/>
+      <div className="folio-fields">
+
             <select
-              className="input !py-1 text-[11px]"
-              value={filters.region}
+              className="input !py-1 text-sm"
+              aria-label="地区" value={filters.region}
               onChange={(e) => set("region", e.target.value)}
             >
               <option value="">全部地区</option>
@@ -348,8 +274,8 @@ export default function Latest() {
               ))}
             </select>
             <select
-              className="input !py-1 text-[11px]"
-              value={filters.value_tier}
+              className="input !py-1 text-sm"
+              aria-label="价值层级" value={filters.value_tier}
               onChange={(e) => set("value_tier", e.target.value)}
             >
               {VALUE_TIERS.map((v) => (
@@ -359,8 +285,8 @@ export default function Latest() {
               ))}
             </select>
             <select
-              className="input !py-1 text-[11px]"
-              value={filters.tier}
+              className="input !py-1 text-sm"
+              aria-label="来源等级" value={filters.tier}
               onChange={(e) => set("tier", e.target.value)}
             >
               <option value="">全部来源</option>
@@ -371,8 +297,8 @@ export default function Latest() {
               ))}
             </select>
             <select
-              className="input !py-1 text-[11px]"
-              value={filters.since_hours}
+              className="input !py-1 text-sm"
+              aria-label="时间" value={filters.since_hours}
               onChange={(e) => set("since_hours", e.target.value)}
             >
               {WINDOWS.map((w) => (
@@ -382,8 +308,8 @@ export default function Latest() {
               ))}
             </select>
             <select
-              className="input !py-1 text-[11px]"
-              value={filters.sort}
+              className="input !py-1 text-sm"
+              aria-label="排序" value={filters.sort}
               onChange={(e) => set("sort", e.target.value)}
             >
               {SORTS.map((s) => (
@@ -394,7 +320,7 @@ export default function Latest() {
             </select>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
             <div className="flex items-center gap-2">
               <label className="inline-flex items-center gap-1 cursor-pointer">
                 <input
@@ -404,28 +330,6 @@ export default function Latest() {
                 />
                 <span>只看未读</span>
               </label>
-              <div className="inline-flex overflow-hidden rounded border border-slate-200 dark:border-slate-700">
-                {(
-                  [
-                    ["compact", "紧凑"],
-                    ["summary", "摘要"],
-                  ] as [Density, string][]
-                ).map(([v, label]) => (
-                  <button
-                    key={v}
-                    type="button"
-                    className={clsx(
-                      "px-1.5 py-0.5 text-[10px]",
-                      density === v
-                        ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950"
-                        : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800",
-                    )}
-                    onClick={() => setDensityPersist(v)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -439,8 +343,8 @@ export default function Latest() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-slate-400">
-            <span>{savedMsg ?? "阅读快捷键"}</span>
+          <div className="flex items-center justify-between text-xs text-slate-400">
+            <span>{savedMsg ?? "预览快捷键"}</span>
             <span className="inline-flex items-center gap-1">
               <kbd className="kbd">J</kbd>
               <kbd className="kbd">K</kbd> 切换
@@ -450,125 +354,17 @@ export default function Latest() {
 
 
 
-          </details>
-          <MaterialViewBar
-            total={list.data?.material_summary?.total ?? list.data?.total ?? 0}
-            hiddenCount={materials.hiddenCount}
-            counts={materials.counts}
-            showAll={materialView !== "readable"}
-            onChange={(all) => setMaterialView(all ? "all" : "readable")}
-            view={materialView}
-            onViewChange={setMaterialView}
-          />
-        </div>
-      }
-      renderMasterList={({ selectedKey, openDetail }) => (
-        <>
-          {listLoading && <LoadingSkeleton variant="list" rows={7} className="p-3" />}
-          {listError && (
-            <ErrorBanner
-              error={listError}
-              onRetry={() => list.refetch()}
-              className="m-3"
-            />
-          )}
-          {!listLoading && !listError && items.length === 0 && (
-            <div className="p-4">
-              {materialView !== "all" && materials.hiddenCount > 0 ? (
-                <EmptyState
-                  compact
-                  kind="filtered"
-                  title="当前材料视图没有匹配条目"
-                  description={`已隐藏 ${materials.hiddenCount} 条其他材料。材料仍在库中，可一键恢复查看。`}
-                  action={
-                    <button type="button" className="btn" onClick={() => setMaterialView("all")}>
-                      显示全部材料
-                    </button>
-                  }
-                />
-              ) : (
-                <EmptyState
-                  compact
-                  kind="filtered"
-                  title={q ? "没有匹配该关键词的信息" : "当前筛选条件下暂无条目"}
-                  description={
-                    q
-                      ? "中文支持 2 字以上子串与双字检索，可尝试更短的词根或重置过滤条件。"
-                      : "历史补采与尚待分析条目需在上方分段栏切换至对应视图查看。"
-                  }
-                  action={
-                    <button type="button" className="btn" onClick={resetAll}>
-                      重置全部筛选
-                    </button>
-                  }
-                />
-              )}
-            </div>
-          )}
-          {items.length > 0 && (
-            <ArticleList
-              items={items}
-              selectedId={selectedKey !== null ? Number(selectedKey) : null}
-              key={page}
-              onPreview={() => playReadingSound(sound)}
-              onSelect={(id) => {
-                const article = items.find((item) => item.article_id === id);
-                if (article) { playReadingSound(sound); openDetail(article); }
-              }}
-              query={q}
-              density={density}
-            />
-          )}
-        </>
-      )}
-      masterFooter={
-        list.data && list.data.pages > 1 ? (
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <button
-              type="button"
-              className="btn !py-0.5 !px-2 text-[11px]"
-              disabled={page <= 1}
-              onClick={() => {
-                const p = page - 1;
-                playReadingSound(sound);
-                setPage(p);
-                setSp(filtersToParams(filters, q, p), { replace: true });
-              }}
-            >
-              上一页
-            </button>
-            <span className={clsx("font-mono", TABULAR_NUM_CLASS)}>
-              {page} / {list.data.pages}
-            </span>
-            <button
-              type="button"
-              className="btn !py-0.5 !px-2 text-[11px]"
-              disabled={page >= list.data.pages}
-              onClick={() => {
-                const p = page + 1;
-                playReadingSound(sound);
-                setPage(p);
-                setSp(filtersToParams(filters, q, p), { replace: true });
-              }}
-            >
-              下一页
-            </button>
-          </div>
-        ) : undefined
-      }
-      renderDetail={(item) => (
-        <ArticleDetailPane
-          key={item.article_id}
-          readingSound={sound}
-          articleId={item.article_id}
-          onClose={() => setSelected(null)}
-        />
-      )}
-      overviewSummary={{
-        eyebrow: "找文章",
-        title: "暂未选中阅读条目",
-        description: "左侧列表加载后会自动定位首条文章，支持字号、CJK 衬线/无衬线切换、全文高亮检索与 Markdown 导出。",
-      }}
-    />
-  );
+      {materials.hiddenCount > 0 && <p className="folio-meta">当前视图隐藏了 {materials.hiddenCount} 条其他材料。</p>}
+    </details>
+    <div className="folio-results" aria-live="polite">{list.isLoading ? "正在查找…" : list.data ? `共 ${formatNumber(list.data.total)} 篇材料` : ""}{q && ` · “${q}”`}</div>
+    {listLoading && <LoadingSkeleton variant="list" rows={5}/>}
+    {listError && <ErrorBanner error={listError} onRetry={() => list.refetch()}/>}
+    {!listLoading && !listError && !items.length && <EmptyState kind="filtered" title="没有找到符合条件的材料" description="尝试其他关键词，或扩大材料范围。" action={<button className="btn" onClick={() => materialView !== "all" ? setMaterialView("all") : resetAll()}>{materialView !== "all" ? "查看全部材料" : "清除筛选"}</button>} />}
+    <ArticleList items={items} onSelect={id => navigate(`/article/${id}`)} onPreview={() => playReadingSound(soundEnabled())} query={q} density={density}/>
+    {list.data && list.data.pages > 1 && <nav className="folio-paging" aria-label="文章分页">
+      <button className="btn" disabled={page<=1} onClick={() => commit(filters,q,page-1)}>上一页</button>
+      <span>{page} / {list.data.pages}</span>
+      <button className="btn" disabled={page>=list.data.pages} onClick={() => commit(filters,q,page+1)}>下一页</button>
+    </nav>}
+  </div></section>;
 }

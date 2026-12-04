@@ -2,19 +2,20 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import ArticleList from "../components/ArticleList";
-import ArticleDetailPane from "../components/ArticleDetail";
+import { useNavigate } from "react-router-dom";
+import { useControlledDomains } from "../lib/domains";
 import { Empty, ErrorBox, Loading, SectionTitle } from "../components/ui";
 import { PageHeader } from "../components/UIPrimitives";
 import { cleanTitle } from "../lib/format";
-import { ArticleCard, Facet, Topic } from "../types";
+import { ArticleCard, Topic } from "../types";
 
 export default function Topics() {
   const qc = useQueryClient();
   const [active, setActive] = useState<number | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", include: "", exclude: "", domains: [] as string[] });
   const topics = useQuery({ queryKey: ["topics"], queryFn: api.topics });
-  const facets = useQuery({ queryKey: ["facets"], queryFn: api.facets });
+  const domains = useControlledDomains();
   const feed = useQuery({
     queryKey: ["topic-articles", active],
     queryFn: () => api.topicArticles(active as number, { limit: 50 }),
@@ -59,20 +60,18 @@ export default function Topics() {
   const cardItems = (feed.data?.items ?? []) as ArticleCard[];
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="topic-page">
       <div className="border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
         <PageHeader
           compact
-          eyebrow="可解释规则专题 · TOPICS"
-          title="专题与监测规则"
-          subtitle="通过显式包含/排除关键词与领域绑定长期跟踪特定主题，每条命中结果均附带可审计匹配理由。"
+          title="追踪专题"
+          subtitle="按关键词和领域整理材料，选中专题即可查看相关文章。"
         />
       </div>
 
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <div className="w-[340px] shrink-0 overflow-y-auto border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <div className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
-            <SectionTitle>新建监测专题</SectionTitle>
+      <div className="topic-columns">
+        <div className="topic-index">
+          <details className="atlas-disclosure"><summary>新建专题</summary>
             <div className="space-y-2">
               <input
                 className="input !py-1 text-xs"
@@ -103,7 +102,7 @@ export default function Topics() {
                   })
                 }
               >
-                {((facets.data?.domains ?? []) as Facet[]).map((d) => (
+                {domains.items.map((d) => (
                   <option key={d.value} value={d.value}>
                     {d.value}
                   </option>
@@ -119,7 +118,7 @@ export default function Topics() {
               </button>
               {createMut.error && <ErrorBox error={createMut.error} />}
             </div>
-          </div>
+          </details>
 
           <div className="px-3 py-3">
             <SectionTitle
@@ -136,8 +135,11 @@ export default function Topics() {
             >
               我的专题（{items.length}）
             </SectionTitle>
+            {topics.error && <ErrorBox error={topics.error} />}
+            {delMut.error && <ErrorBox error={delMut.error} />}
+            {runMut.error && <ErrorBox error={runMut.error} />}
             {topics.isLoading && <Loading />}
-            {items.length === 0 && (
+            {!topics.isLoading && !topics.error && items.length === 0 && (
               <Empty
                 title="暂无专题"
                 hint="创建专题后可持久化匹配过去 30 天与未来新增的高价值文章。"
@@ -149,7 +151,7 @@ export default function Topics() {
                   key={t.id}
                   onClick={() => {
                     setActive(t.id);
-                    setSelected(null);
+
                   }}
                   className={`cursor-pointer rounded-md border px-2.5 py-2 transition-colors ${
                     active === t.id
@@ -158,9 +160,7 @@ export default function Topics() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-medium text-slate-900 dark:text-slate-50">
-                      {cleanTitle(t.name)}
-                    </span>
+                    <button onClick={() => setActive(t.id)} className="font-semibold">{cleanTitle(t.name)}</button>
                     <span className="font-mono text-[11px] text-slate-400">{t.matches}</span>
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1">
@@ -203,14 +203,14 @@ export default function Topics() {
           </div>
         </div>
 
-        <div className="w-[400px] shrink-0 overflow-y-auto border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="topic-matches">
           <div className="border-b border-slate-100 px-3 py-2.5 dark:border-slate-800">
             <SectionTitle>匹配结果列表</SectionTitle>
             {active === null ? (
-              <div className="text-xs text-slate-400">选择左侧专题查看命中文章。</div>
+              <div className="text-xs text-slate-400">选择一个专题即可查看相关文章。</div>
             ) : feed.isLoading ? (
               <Loading />
-            ) : cardItems.length === 0 ? (
+            ) : feed.error ? <ErrorBox error={feed.error} /> : cardItems.length === 0 ? (
               <div className="text-xs leading-relaxed text-slate-400">
                 该专题近 30 天暂无命中结果，可尝试调整关键词后点击重跑。
               </div>
@@ -219,17 +219,10 @@ export default function Topics() {
             )}
           </div>
           {cardItems.length > 0 && (
-            <ArticleList items={cardItems} selectedId={selected} onSelect={setSelected} />
+            <ArticleList items={cardItems} onSelect={id => navigate(`/article/${id}`)} />
           )}
         </div>
 
-        <div className="min-w-0 flex-1 bg-slate-50 dark:bg-[#0B0F17]">
-          {selected ? (
-            <ArticleDetailPane articleId={selected} onClose={() => setSelected(null)} />
-          ) : (
-            <Empty title="选择一条命中信息" hint="点击中间列表任意条目展开原文与核验详情。" />
-          )}
-        </div>
       </div>
     </div>
   );

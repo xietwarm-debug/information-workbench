@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import clsx from "clsx";
+import { looksLikeHostname } from "../lib/domains";
 import { api } from "../api";
 import { EventListItem, EventMeta, EventStats } from "../types";
 import {
@@ -32,7 +33,6 @@ import {
  * 紧凑水平筛选工具栏 + 四维独立性漏斗 + 零裸露英文枚举
  */
 export default function EventCenter() {
-  const nav = useNavigate();
   const qc = useQueryClient();
   const [sp] = useSearchParams();
   const [f, setF] = useState<Record<string, string>>(() => ({
@@ -76,14 +76,14 @@ export default function EventCenter() {
   const off = parseInt(f.offset || "0", 10);
   const lim = parseInt(f.limit || "40", 10);
 
-  const domainOptions = useMemo(() => Object.keys(stats.data?.by_domain || {}), [stats.data]);
+  const domainOptions = useMemo(() => Object.keys(stats.data?.by_domain || {}).filter(domain => !looksLikeHostname(domain)), [stats.data]);
   const m = meta.data;
   const st = stats.data;
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
+    <div className="mx-auto max-w-[1200px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        title="看事件进展"
+        title="事件进展"
         subtitle="选一个事件，按时间查看进展和相关报道。"
         actions={
           <>
@@ -108,7 +108,7 @@ export default function EventCenter() {
       />
 
       {/* 等宽指标栏 */}
-      {st && (
+      {st && <details className="atlas-disclosure"><summary>事件档案统计</summary>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
           <MetricCard compact label="事件总数" value={st.events} />
           <MetricCard compact label="多源印证" value={st.events_multi_source} tone="indigo" />
@@ -129,20 +129,20 @@ export default function EventCenter() {
             tone={st.following > 0 ? "indigo" : "slate"}
           />
         </div>
-      )}
+      </details>}
 
       {/* 紧凑水平筛选工具栏（杜绝 100% 宽度纵向堆叠下拉框） */}
       <div className="card p-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <input
-            className="input !w-56 !py-1 text-xs"
+            aria-label="搜索事件" className="input !w-56 !py-1 text-xs"
             placeholder="搜索事件标题 / 概述…"
             value={f.q || ""}
             onChange={(e) => set("q", e.target.value)}
           />
           <select
             className="input !w-auto min-w-[116px] !py-1 text-xs"
-            value={f.domain || ""}
+            aria-label="事件领域" value={f.domain || ""}
             onChange={(e) => set("domain", e.target.value)}
           >
             <option value="">全部领域</option>
@@ -152,47 +152,6 @@ export default function EventCenter() {
               </option>
             ))}
           </select>
-          <select
-            className="input !w-auto min-w-[124px] !py-1 text-xs"
-            value={f.event_type || ""}
-            onChange={(e) => set("event_type", e.target.value)}
-          >
-            <option value="">全部事件类型</option>
-            {(m?.event_types || []).map((t) => (
-              <option key={t.value} value={t.value}>
-                {eventTypeMeta(t.value).label}
-              </option>
-            ))}
-          </select>
-          <select
-            className="input !w-auto min-w-[116px] !py-1 text-xs"
-            value={f.status || ""}
-            onChange={(e) => set("status", e.target.value)}
-          >
-            <option value="">全部演进状态</option>
-            {Array.from(
-              new Map(
-                (m?.statuses || []).map((t) => [eventStatusMeta(t.value).label, t]),
-              ).values(),
-            ).map((t) => (
-              <option key={t.value} value={t.value}>
-                {eventStatusMeta(t.value).label}
-              </option>
-            ))}
-          </select>
-          <select
-            className="input !w-auto min-w-[116px] !py-1 text-xs"
-            value={f.sort || "recent_change"}
-            onChange={(e) => set("sort", e.target.value)}
-          >
-            <option value="recent_change">按最近变化</option>
-            <option value="importance">按全局重要度</option>
-            <option value="personal">按个人相关性</option>
-            <option value="time">按发生时间</option>
-            <option value="evidence">按证据充分度</option>
-            <option value="updated">按最近更新</option>
-          </select>
-
           <SegmentedTabs
             size="xs"
             value={
@@ -228,8 +187,51 @@ export default function EventCenter() {
             </button>
           )}
         </div>
+        <details className="event-more"><summary>类型、状态与排序</summary><div>          <select
+            className="input !w-auto min-w-[124px] !py-1 text-xs"
+            aria-label="事件类型" value={f.event_type || ""}
+            onChange={(e) => set("event_type", e.target.value)}
+          >
+            <option value="">全部事件类型</option>
+            {(m?.event_types || []).map((t) => (
+              <option key={t.value} value={t.value}>
+                {eventTypeMeta(t.value).label}
+              </option>
+            ))}
+          </select>
+          <select
+            className="input !w-auto min-w-[116px] !py-1 text-xs"
+            aria-label="事件状态" value={f.status || ""}
+            onChange={(e) => set("status", e.target.value)}
+          >
+            <option value="">全部演进状态</option>
+            {Array.from(
+              new Map(
+                (m?.statuses || []).map((t) => [eventStatusMeta(t.value).label, t]),
+              ).values(),
+            ).map((t) => (
+              <option key={t.value} value={t.value}>
+                {eventStatusMeta(t.value).label}
+              </option>
+            ))}
+          </select>
+          <select
+            className="input !w-auto min-w-[116px] !py-1 text-xs"
+            aria-label="事件排序" value={f.sort || "recent_change"}
+            onChange={(e) => set("sort", e.target.value)}
+          >
+            <option value="recent_change">按最近变化</option>
+            <option value="importance">按全局重要度</option>
+            <option value="personal">按个人相关性</option>
+            <option value="time">按发生时间</option>
+            <option value="evidence">按证据充分度</option>
+            <option value="updated">按最近更新</option>
+          </select>
+
+        </div></details>
       </div>
 
+      {(cluster.error || doExport.error) && <ErrorBanner error={cluster.error || doExport.error} />}
       {cluster.data && (
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-800 dark:bg-emerald-950/25 dark:text-emerald-200">
           本轮聚类完成：处理 {cluster.data.articles} 篇，新建事件 {cluster.data.created}，并入{" "}
@@ -279,8 +281,8 @@ export default function EventCenter() {
             return (
               <div
                 key={e.event_id}
-                onClick={() => nav(`/events/${e.event_id}`)}
-                className="card cursor-pointer p-3.5 transition-colors hover:border-emerald-500/45"
+
+                className="event-row"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1">
@@ -300,11 +302,11 @@ export default function EventCenter() {
                           {reviewMeta.label}
                         </span>
                       )}
-                      <span className="font-mono text-[10px] text-slate-400">{e.event_id}</span>
+
                     </div>
 
                     <h3 className="mt-1.5 text-[14.5px] font-semibold leading-snug text-slate-900 dark:text-slate-50">
-                      {cleanEventTitle}
+                      <Link to={`/events/${e.event_id}`}>{cleanEventTitle}</Link>
                     </h3>
 
                     {showSummary && (
@@ -313,7 +315,7 @@ export default function EventCenter() {
                       </p>
                     )}
 
-                    <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+                    <details className="event-evidence"><summary>来源与时间依据</summary><div className="mt-2.5 flex flex-wrap items-center gap-2.5">
                       <SourceIndependenceStrip
                         variant="compact"
                         articleCount={e.article_count}
@@ -333,7 +335,7 @@ export default function EventCenter() {
                         published_precision={e.first_reported_at ? "DAY" : "UNKNOWN"}
                         last_material_update_at={e.last_material_update_at}
                       />
-                    </div>
+                    </div></details>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1 sm:text-right">

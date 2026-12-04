@@ -1,0 +1,99 @@
+[
+  {
+    "route": "/",
+    "buttons": 14,
+    "headings": [
+      "今日简报",
+      "24h 已核实实质进展",
+      "过去 24 小时暂无达门槛的实质进展",
+      "24h 新发重要事件",
+      "过去 24 小时未产生新的达标事件",
+      "待独立核实主张",
+      "后续待验证节点（仅取档案事实）",
+      "重点关注事件动态",
+      "领域活跃度分布（24h）"
+    ]
+  },
+  {
+    "route": "/events",
+    "buttons": 8,
+    "headings": [
+      "看事件进展",
+      "THE ORGANISATION OF ISLAMIC COOPERATION AS A SOCIAL INSTITUTION",
+      "Field-Dependent 1H Relaxometry as a General Probe of Hydration Dynamics in Paramagnetic Ln3+ Complexes",
+      "The Absence of Laws Relational Settings, Highly Reproducible Operational Shapes, and the Critique of Physical Universality",
+      "Philippines Ferry Routes, Ports and Transport Map (PhilippinesTransport)",
+      "Psychiatric Relapse Digital Phenotype Trajectories: Synthetic Time Series + Generator — Free Sample + Documentation",
+      "Joint statement on the Falkland Islands from the Foreign Secretary and Attorney General",
+      "Replication Package for “Short-Run VAT Pass-Through in the European Union: Weighting and Sector Composition in Multi-Category Reforms”",
+      "Data and code for Adaptive Bias Updating for Budgeted Metamorphic Testing of Image Classifiers",
+      "NoVA Small Area Fair Market Rent Atlas FY2019-FY2027 (Keystone GIS Day 153)",
+      "Supporting data and code for: Metabolite-sensor expression in rosacea: cross-disease comparisons and sensitivity to inflammatory context",
+      "THE ROLE OF SOCIOLINGUISTIC RESEARCH WITHIN THE ANTHROPOCENTRIC PARADIGM",
+      "Uplift, rupture and thaw-induced sliding of a seasonally frozen layer on the downstream slope of an earth dam: a two-layer SPH analysis",
+      "Phylogenetic alignments and analysis files supporting an integrative taxonomic study of arthropod-pathogenic Hypocreales",
+      "After Genesis: run data, July–August 2026 (v0.1.0)",
+      "Coding table for construction contract disputes in Vietnamese court judgments, 2016 to 2026 (version 3)",
+      "Data and code for: More than trees: How do dependent biota respond to shifting foundation species? Lessons from epiphytes in mangroves",
+      "Structural impact of non-IID heterogeneity on federated behavioral anomaly detection in IoT and IoMT systems",
+      "KONSTITUTSIYA — DAVLAT VA JAMIYAT TARAQQIYOTINING HUQUQIY KAFOLATI",
+      "UN ISHLAB CHIQARISHNING QO'SHIMCHA MAHSULOTLARI: BUG'DOY KEPAGI, ALEYRON QATLAMI VA MURTAKDAN FOYDALANISH",
+      "Replication package for \"Internally verified, semantically open: layered verification and validation of an AI-produced formal proof artifact\"",
+      "ПЕДАГОГИЧЕСКИЙ ПОТЕНЦИАЛ НАЦИОНАЛЬНОГО МУЗЫКАЛЬНОГО НАСЛЕДИЯ В СОВРЕМЕННОЙ СИСТЕМЕ МУЗЫКАЛЬНОГО ОБРАЗОВАНИЯ",
+      "Replication Package and Empirical Dataset for ''Beyond Unstructured Chain-of-Thought: Canonical Symbolic Intermediate Representations for Cue Control, Causal Faithfulness, and Cross-Lingual Robustness''",
+      "Семантические типы прилагательных каракалпакского языка в свете типологии Р. Диксона",
+      "Exact certificates for k-lookahead shuffle automata bounding the growth of 1324-avoiding permutations",
+      "BADIIY TASVIR VOSITALARI",
+      "Server Response Time (TTFB) by CMS and E-commerce Platform: 1,093 Lithuanian Websites (2026)",
+      "BADIIY MATNDA MA'NO VA MAZMUN",
+      "Li_SX_ML: Database, quantum-chemical descriptors and code for machine learning on literature-mined lithium solvent extraction data",
+      "IDS2Eval paper: research artifacts (results, configurations and analysis scripts)",
+      "An Explainable Digital-Trace Framework for Benchmarking Social Media Maturity in Crowdfunding Platforms",
+      "Reproduction package for \"Differences in ten-year all-cause mortality risk between grip strength–BMI combinations sharing the same grip strength-to-BMI ratio: a CHARLS cohort study\" (Additional file 2)",
+      "Resources for reproducing \"Nature Knowledge Corrects Salience Bias Across 36 Countries: A Replication and the Road to Exclusive Tests of the CFP–NQ Mechanism\"",
+      "将3D打印融入数学教育的补充材料与数据集",
+      "ThCr2Si2型稀土金属间化合物的共振磁散射与XMLD研究",
+      "酒店服务质量评估的国际标准与概念模型",
+      "祖尔菲娅诗歌的富有表现力朗读与艺术风格分析方法",
+      "24项海事应急任务初始指令与更新数据集",
+      "三苏祠建筑装饰一致性研究：去标识数据与分析代码",
+      "同名新模型：LLM实证软件工程中模型替换与重复噪声的数据和代码",
+      "闭骑士巡游两方格删除后可修复性与r-局部性实验数据"
+    ]
+  },
+  {
+    "route": "/watch",
+    "buttons": 10,
+    "headings": [
+      "我关注的事件和专题",
+      "关注事件未读变化",
+      "添加或恢复事件关注",
+      "我关注的事件",
+      "待人工复核聚类队列"
+    ]
+  },
+  {
+    "route": "/research",
+    "buttons": 62,
+    "headings": [
+      "研究任务与报告",
+      "发起有界主动研究任务",
+      "近期完结任务（20）",
+      "高优先级待补证缺口",
+      "研究发现的候选信源",
+      "外部搜索通道状态"
+    ]
+  },
+  {
+    "route": "/collect",
+    "buttons": 48,
+    "headings": [
+      "采集文章",
+      "入口运行时健康分布",
+      "在库文章按领域分布",
+      "最近采集作业（25 条）",
+      "异常入口诊断（7）",
+      "AI 分析队列与预算口径说明"
+    ]
+  }
+]

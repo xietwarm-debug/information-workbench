@@ -50,7 +50,8 @@ export default function Collect() {
     onSuccess: ({ results, budget_limited }) => {
       if (results.length) {
         const added = results.reduce((sum, item) => sum + (item.new_articles ?? 0), 0);
-        setMsg(`本轮检查了 ${results.length} 个已获准来源，新增 ${added} 篇文章。`);
+        const issues = results.filter(item => item.ingest_error || (!item.ok && !item.skipped)).length;
+        setMsg(`本轮检查了 ${results.length} 个已获准来源，新增 ${added} 篇文章。${issues ? `其中 ${issues} 个来源有未完成的条目，详见下方结果。` : ""}`);
       } else {
         setMsg(budget_limited ? "本轮请求额度不足，请稍后再试。" : "当前没有到期且可采集的获准来源。");
       }
@@ -103,18 +104,10 @@ export default function Collect() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
       <PageHeader
-        title="采集文章"
-        subtitle="手动采集已获准且到期的来源，每次最多 12 个。下方另列旧订阅及其历史记录。"
+        title="获取新信息"
+        subtitle="检查已获准且到期的来源，每次最多 12 个。获取完成后可直接阅读新增文章。"
         actions={
           <>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => aiMut.mutate()}
-              disabled={aiMut.isPending}
-            >
-              {aiMut.isPending ? "分析中…" : "运行 AI 分析 (3 条)"}
-            </button>
             <button
               type="button"
               className="btn btn-primary"
@@ -134,7 +127,7 @@ export default function Collect() {
             <ul className="mt-2 space-y-1">
               {runMut.data.results.map((item) => (
                 <li key={item.source_id}>
-                  {item.name} · {item.skipped ? "已跳过" : item.ingest_error ? "入库有错误" : item.ok ? "已采集" : "采集失败"}
+                  {item.name} · {item.skipped ? "已跳过" : item.ingest_error ? "部分内容未能保存" : item.ok ? "已采集" : "采集失败"}
                   {(item.reason_code || item.ingest_error || item.error_type) && `（${item.reason_code || item.ingest_error || item.error_type}）`}
                   {item.items != null && ` · 取回 ${item.items} 条，新增 ${item.new_articles ?? 0} 篇，重复 ${item.duplicates ?? 0} 条`}
                   {item.first_new_article_id && (
@@ -154,6 +147,11 @@ export default function Collect() {
       ) : (
         c && (
           <>
+            <div className="collection-receipt">
+              <div><h2>最近一次成功采集</h2><p>{c.last_success_at ? formatRelativeShanghai(c.last_success_at) : "还没有成功采集记录"}</p></div>
+              <Link className="btn" to="/latest?sort=collected">浏览最近入库文章</Link>
+            </div>
+            <details className="atlas-disclosure"><summary>订阅管理、采集记录与诊断</summary><div className="space-y-4">
             {/* 顶部 5 指标卡 */}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
               <MetricCard
@@ -416,6 +414,15 @@ export default function Collect() {
 
             {/* AI 队列与历史调用口径澄清面板 */}
             <section className="card p-4 space-y-2">
+            <button
+              type="button"
+              className="btn"
+              onClick={() => aiMut.mutate()}
+              disabled={aiMut.isPending || !c?.ai.usage?.configured || !c?.ai.usage?.enabled}
+            >
+              {aiMut.isPending ? "分析中…" : "运行 AI 分析 (3 条)"}
+            </button>
+              {(!c.ai.usage?.configured || !c.ai.usage?.enabled) && <p>AI 分析当前未启用，可在设置中查看配置。</p>}
               <SectionTitle
                 extra={
                   <span className="text-[11px] text-slate-400">
@@ -489,6 +496,7 @@ export default function Collect() {
                 )}
               </div>
             </section>
+            </div></details>
           </>
         )
       )}

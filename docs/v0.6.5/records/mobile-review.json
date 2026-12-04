@@ -1,0 +1,242 @@
+[
+  {
+    "route": "/",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/latest",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/events",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/watch",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/topics",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/research",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": [
+      [
+        "TABLE",
+        "w-full text-xs",
+        "通道名称类型运行状态今日用量 / 配额单次费用最近异常SearXNG 自托管"
+      ],
+      [
+        "THEAD",
+        "",
+        "通道名称类型运行状态今日用量 / 配额单次费用最近异常"
+      ],
+      [
+        "TR",
+        "border-b border-slate-200 text-left text-[11px] text-slate-400 dark:border-slate-800",
+        "通道名称类型运行状态今日用量 / 配额单次费用最近异常"
+      ],
+      [
+        "TH",
+        "py-1.5 font-medium",
+        "最近异常"
+      ],
+      [
+        "TBODY",
+        "divide-y divide-slate-100 dark:divide-slate-800",
+        "SearXNG 自托管元搜索searxng自托管元搜索引擎通道不可用0 / "
+      ]
+    ]
+  },
+  {
+    "route": "/sources",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": [
+      [
+        "DIV",
+        "source-list flex w-[400px] shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900",
+        "筛选与排序全部领域政治、政策与法律（131）生命科学与医疗健康（119）国际"
+      ],
+      [
+        "DIV",
+        "space-y-1.5 border-b border-slate-100 p-3 dark:border-slate-800",
+        "筛选与排序全部领域政治、政策与法律（131）生命科学与医疗健康（119）国际"
+      ],
+      [
+        "DIV",
+        "min-h-0 flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800",
+        "DataCite国际组织·德国·数学与基础科学1 渠道1 已订阅HAL Op"
+      ],
+      [
+        "BUTTON",
+        "w-full px-3 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50",
+        "DataCite国际组织·德国·数学与基础科学1 渠道1 已订阅"
+      ],
+      [
+        "BUTTON",
+        "w-full px-3 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50",
+        "HAL Open Archive政府部门·法国·数学与基础科学1 渠道1 已"
+      ]
+    ]
+  },
+  {
+    "route": "/notes",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/collect",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": [
+      [
+        "TABLE",
+        "w-full text-xs",
+        "机构 / 渠道采集器状态周期上次运行操作DataCiteDataCite R"
+      ],
+      [
+        "THEAD",
+        "bg-slate-50 text-slate-500 dark:bg-slate-950/60 dark:text-slate-400",
+        "机构 / 渠道采集器状态周期上次运行操作"
+      ],
+      [
+        "TR",
+        "",
+        "机构 / 渠道采集器状态周期上次运行操作"
+      ],
+      [
+        "TH",
+        "px-3 py-2 text-left font-medium",
+        "采集器"
+      ],
+      [
+        "TH",
+        "px-3 py-2 text-left font-medium",
+        "状态"
+      ]
+    ]
+  },
+  {
+    "route": "/settings",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": [
+      [
+        "DIV",
+        "card p-3.5",
+        "数据库与索引服务正常完整性 通过数据库路径E:\\Work\\Knowledge"
+      ],
+      [
+        "DIV",
+        "mb-2 flex items-center justify-between gap-2",
+        "数据库与索引"
+      ],
+      [
+        "DIV",
+        "space-y-1.5 text-xs",
+        "服务正常完整性 通过数据库路径E:\\Work\\Knowledge-OS\\in"
+      ],
+      [
+        "DIV",
+        "flex items-center gap-1.5",
+        "服务正常完整性 通过"
+      ],
+      [
+        "DIV",
+        "flex items-baseline justify-between gap-3",
+        "数据库路径E:\\Work\\Knowledge-OS\\information-"
+      ]
+    ]
+  },
+  {
+    "route": "/signals",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": []
+  },
+  {
+    "route": "/home",
+    "workspace": [
+      390,
+      458
+    ],
+    "candidates": [
+      [
+        "DIV",
+        "w-[410px] shrink-0 overflow-y-auto border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900",
+        "文章版今日准入与简报候选360入选0待判断360新/更新0历史补采0日期未载"
+      ],
+      [
+        "DIV",
+        "border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800",
+        "文章版今日准入与简报候选360入选0待判断360新/更新0历史补采0日期未载"
+      ],
+      [
+        "DIV",
+        "flex items-center justify-between gap-2",
+        "文章版今日准入与简报"
+      ],
+      [
+        "INPUT",
+        "input !w-36 !py-0.5 text-xs font-mono",
+        ""
+      ],
+      [
+        "DIV",
+        "mt-2 flex flex-wrap gap-1",
+        "候选360入选0待判断360新/更新0历史补采0日期未载明360"
+      ]
+    ]
+  },
+  {
+    "route": "/article/2762",
+    "workspace": [
+      390,
+      390
+    ],
+    "candidates": [
+      [
+        "SPAN",
+        "",
+        "原文：https://www.carbonbrief.org/qa-what"
+      ]
+    ]
+  }
+]

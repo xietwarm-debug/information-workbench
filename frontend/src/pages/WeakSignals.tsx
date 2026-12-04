@@ -214,7 +214,7 @@ export default function WeakSignals() {
               onClick={() => listQ.refetch()}
               disabled={listQ.isFetching}
             >
-              {listQ.isFetching ? "刷新中…" : "刷新信号池"}
+              {listQ.isFetching ? "刷新中…" : "刷新线索"}
             </button>
             <button
               type="button"
@@ -222,7 +222,7 @@ export default function WeakSignals() {
               onClick={() => scanMut.mutate()}
               disabled={scanMut.isPending || isEndpointMissing}
             >
-              {scanMut.isPending ? "扫描聚类中…" : "执行去偏置信号扫描"}
+              {scanMut.isPending ? "扫描聚类中…" : "查找新线索"}
             </button>
           </>
         }
@@ -234,7 +234,7 @@ export default function WeakSignals() {
         </div>
       )}
 
-      {/* 顶部去偏置概况 KPI */}
+      <details className="atlas-disclosure"><summary>线索统计与核验条件</summary>
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-5">
         <MetricCard
           compact
@@ -275,7 +275,7 @@ export default function WeakSignals() {
         />
       </div>
 
-      {/* 筛选toolbar：12 领域 + 生命周期状态 + 搜索 */}
+      </details>
       <div className="card p-3 space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <input
@@ -366,7 +366,7 @@ export default function WeakSignals() {
                 系统要求同时满足独立信源样本门槛与一手资料比例，才会生成弱信号线索；样本不足时拒绝用大语言模型硬凑趋势。
               </p>
               <p className="text-[11px] text-slate-400">
-                建议：先在「采集管理」积累更多 L1/L2 原文并在「事件中心」完成聚类，随后点击上方「执行去偏置信号扫描」。
+                建议：先在「采集管理」积累更多 L1/L2 原文并在「事件中心」完成聚类，随后点击上方「查找新线索」。
               </p>
             </div>
           }

@@ -91,13 +91,6 @@ export default function Today() {
   const domains = d?.domains ?? [];
   const watch = d?.watchlist ?? [];
 
-  // 自动定位首条有效文章，避免右侧空白
-  useEffect(() => {
-    if (selected !== null) return;
-    const first = top[0] ?? personal[0] ?? watch[0] ?? pending[0];
-    if (first) setSelected(first.article_id);
-  }, [selected, top, personal, watch, pending]);
-
   const windowText = useMemo(() => {
     if (!d) return "";
     return `${formatPrecisionDate(d.window.start, "EXACT")} → ${formatPrecisionDate(d.window.end, "EXACT")}（UTC+8）`;
@@ -108,16 +101,16 @@ export default function Today() {
     : null;
 
   return (
-    <div className="flex h-full min-h-0">
+    <div className="archive-layout flex h-full min-h-0" data-reading={selected !== null}>
       {/* 左：今日文章准入与简报 */}
       <div className="w-[410px] shrink-0 overflow-y-auto border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200/80 px-3.5 py-2.5 dark:border-slate-800">
           <div className="flex items-center justify-between gap-2">
             <h1 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
-              文章版今日准入与简报
+              按日期查看简报
             </h1>
             <input
-              type="date"
+              aria-label="简报日期" type="date"
               className="input !w-36 !py-0.5 text-xs font-mono"
               value={day}
               onChange={(e) => changeDay(e.target.value)}

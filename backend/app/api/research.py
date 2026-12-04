@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 
 from ..db import raw_connect
@@ -380,6 +380,16 @@ def quality_snapshot(window_days: int = 30):
 
 
 # ---------------------------------------------------------------- 报告与用量
+@router.get("/reports")
+def list_reports(page: int = Query(1, ge=1), size: int = Query(20, ge=1, le=100)):
+    """Saved research reports ordered by creation date, without loading their bodies."""
+    total = _rows("SELECT COUNT(*) AS n FROM research_reports")[0]["n"]
+    items = _rows("""SELECT report_id, task_id, title, created_at, review_status, taxonomy_version
+                     FROM research_reports ORDER BY created_at DESC, report_id DESC
+                     LIMIT ? OFFSET ?""", (size, (page - 1) * size))
+    return {"items": items, "total": total}
+
+
 @router.get("/reports/{report_id}")
 def get_report(report_id: str):
     rows = _rows("SELECT * FROM research_reports WHERE report_id = ?", (report_id,))

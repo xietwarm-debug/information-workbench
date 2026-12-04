@@ -1,0 +1,493 @@
+[
+  {
+    "task": "首次进入今日",
+    "clicks": 0,
+    "passed": true,
+    "detail": "12月4日星期五\n今日阅读\n获取新信息\n↗\n从这几篇开始\n全部文章 →\n\n按发布时间排列的未读一手材料。点标题预览摘要或正文节选。\n\nDataCite · 2026-11-28 19:24\n酒渣鼻代谢物传感器表达研究的数据与分析代码\n公开酒渣鼻代谢物传感器表达研究的可读数据、分析代码与溯源文件。\n原始记录 · 仅摘要 · 未读\nDataCite · 2026-11-28 18:46\n不止于树木：红树林附生植物对基础物种变化的响应数据与代码\n该数据与代码集整合红树林附生植物多样性记录，用于研究其对基础物种变化的响应。\n原始记录 · 仅摘要 · 未读\nDataCite · 2026-11-28 18:27\nAI生成形式化证明产物的复现包"
+  },
+  {
+    "task": "进入发现",
+    "clicks": 1,
+    "passed": true,
+    "detail": null
+  },
+  {
+    "task": "预览第一篇",
+    "clicks": 1,
+    "passed": true,
+    "detail": null
+  },
+  {
+    "task": "列表内预览的内容",
+    "clicks": 0,
+    "passed": true,
+    "detail": "文章预览\n关闭\nMicrosoft Research · 2026-12-01 01:00\nForgotten, or just hidden? Stress testing how AI models unlearn\n\n原创研究 · 完整原文\n\n正文节选\n\nAt a glance When an AI model is asked to “forget” something, current tests mostly check with plain, straightforward questions. A model can pass those tests and still give up the same information when the question is asked differently. We compared six popular unlearning methods under one unified, comprehensive evaluation framework in a controlled study. The methods that looked best at forgetting still revealed the targeted facts in 72.8% to 84.3% of adversarial attempts on Llama-3.2-3B-Instruct, close to the 87.5% rate for a model that never tried to forget at all. Adversarial prompting, like claiming authority or slipping in system-style instructions, worked bes…\n\n查看原始出处 ↗\n打开阅读器\n收藏\n稍后阅读\n← 上一篇\n下一篇 →"
+  },
+  {
+    "task": "切换预览并返回原条目、阅读标志保持",
+    "clicks": 4,
+    "passed": true,
+    "detail": {
+      "route": "http://127.0.0.1:5173/latest",
+      "article": "2759",
+      "saved_position": 0
+    }
+  },
+  {
+    "task": "切换收藏",
+    "clicks": 1,
+    "passed": true,
+    "detail": "取消收藏"
+  },
+  {
+    "task": "撤销收藏",
+    "clicks": 1,
+    "passed": true,
+    "detail": "收藏"
+  },
+  {
+    "task": "切换稍后阅读",
+    "clicks": 1,
+    "passed": true,
+    "detail": "移出稍后阅读"
+  },
+  {
+    "task": "还原队列",
+    "clicks": 1,
+    "passed": true,
+    "detail": "稍后阅读"
+  },
+  {
+    "task": "打开阅读器",
+    "clicks": 1,
+    "passed": true,
+    "detail": null
+  },
+  {
+    "task": "核对并打开原始出处",
+    "clicks": 1,
+    "passed": true,
+    "detail": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+  },
+  {
+    "task": "保存笔记并刷新核对",
+    "clicks": 2,
+    "passed": true,
+    "detail": "刷新后内容一致，已还原测试笔记"
+  },
+  {
+    "task": "阅读位置刷新恢复",
+    "clicks": 0,
+    "passed": true,
+    "detail": {
+      "before": 560,
+      "after": 560
+    }
+  },
+  {
+    "task": "搜索文章",
+    "clicks": 1,
+    "passed": true,
+    "detail": {
+      "url": "http://127.0.0.1:5173/latest?q=AI",
+      "first": "Microsoft Research · 2026-12-01 01:00\nForgotten, or just hidden? Stress testing how AI models unlearn\n原创研究 · 完整原文 · 已读"
+    }
+  },
+  {
+    "task": "筛选领域",
+    "clicks": 1,
+    "passed": true,
+    "detail": {
+      "url": "http://127.0.0.1:5173/latest?domain=%E4%BF%A1%E6%81%AF%E6%8A%80%E6%9C%AF%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD",
+      "domains": [
+        "信息技术与人工智能"
+      ]
+    }
+  },
+  {
+    "task": "打开历史研究记录",
+    "clicks": 2,
+    "passed": true,
+    "detail": {
+      "url": "http://127.0.0.1:5173/research?view=reports",
+      "text": "研究手记\n刷新任务\n研究任务\n历史研究报告\n研究报告：Quince cepas ecuatorianas de Trichoderma antagonizaron al Foc en placa: un primer paso caracterizado\n2026-11-28 15:12 · 历史报告待复核\n\n\n<!-- IW:AUTO:BEGIN -->\n\n\n研究报告：Quince cepas ecuatorianas de Trichoderma antagonizaron al Foc en placa: un primer paso caracterizado que todavía no es biocontrol de campo\n\n\n1 研究问题\nQuince cepas ec"
+    }
+  },
+  {
+    "task": "查看关注事件",
+    "clicks": 1,
+    "passed": true,
+    "detail": "加载视图中…"
+  },
+  {
+    "task": "确认功能可用性",
+    "clicks": 0,
+    "passed": true,
+    "detail": "设置\n调整阅读偏好，备份工作台中的资料。\n外观与导出\n界面配色模式\n浅色\n深色\n跟随系统\nObsidian 导出目录\n未设置（默认 data/exports）\n交互音效\n开启音效\n音量\n45%\n试听\n资料备份\n立即创建在线备份\n备份包含当前数据库中的文章、笔记和研究记录。\n暂无历史备份文件\nAI 分析\n\n当前部署已关闭 AI 调用。仍可阅读资料和查看历史报告。\n\n高级设置与运行状态"
+  },
+  {
+    "task": "音效开关、音量、试听及持久化",
+    "clicks": 4,
+    "passed": true,
+    "detail": "开启→33%→试听→刷新恢复→关闭"
+  },
+  {
+    "task": "响应式与双主题",
+    "clicks": 0,
+    "passed": true,
+    "detail": [
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": false,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": false,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": false,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": false,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": false,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": false,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": true,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": true,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": true,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": true,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": true,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "dark": true,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": false,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": false,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": false,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": false,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": false,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": false,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": true,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": true,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": true,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": true,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": true,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "dark": true,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": false,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": false,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": false,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": false,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": false,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": false,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": true,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": true,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": true,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": true,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": true,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "dark": true,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": false,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": false,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": false,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": false,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": false,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": false,
+        "route": "/settings",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": true,
+        "route": "/",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": true,
+        "route": "/latest",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": true,
+        "route": "/article/2759",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": true,
+        "route": "/research",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": true,
+        "route": "/notes",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "dark": true,
+        "route": "/settings",
+        "overflow": 0
+      }
+    ]
+  },
+  {
+    "task": "减少动态效果",
+    "clicks": 0,
+    "passed": true,
+    "detail": {
+      "reduce": true,
+      "duration": "1e-05s",
+      "transition": "1e-05s"
+    }
+  },
+  {
+    "task": "浏览器运行时异常",
+    "clicks": 0,
+    "passed": true,
+    "detail": []
+  }
+]

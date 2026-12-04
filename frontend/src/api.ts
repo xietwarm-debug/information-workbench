@@ -178,6 +178,8 @@ export const api = {
     req<any>(`/research/tasks/${id}/resume`, { method: "POST" }),
   cancelResearchTask: (id: string) =>
     req<any>(`/research/tasks/${id}/cancel`, { method: "POST" }),
+  savedReports: (page: number) => req<{ items: SavedReport[]; total: number }>(`/research/reports${qs({ page })}`),
+  savedReport: (id: string) => req<SavedReport & { markdown: string | null; review_note?: string }>(`/research/reports/${encodeURIComponent(id)}`),
   researchTaskReport: (id: string) =>
     req<any>(`/research/tasks/${id}/report`, { method: "POST" }),
   exportResearchReport: (reportId: string) =>
@@ -278,3 +280,5 @@ export const api = {
     }),
   registryReviewSummary: () => req<any>("/registry/review/summary"),
 };
+
+export type SavedReport = {report_id: string; task_id: string; title: string; created_at: string; review_status: string | null; taxonomy_version: string | null};

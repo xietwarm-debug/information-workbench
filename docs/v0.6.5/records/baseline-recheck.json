@@ -1,0 +1,71 @@
+[
+  {
+    "task": "首页→文章书架",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "预览",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "查看阅读器",
+    "clicks": 0,
+    "result": "True"
+  },
+  {
+    "task": "核对原始出处",
+    "clicks": 0,
+    "result": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/"
+  },
+  {
+    "task": "收藏",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "撤销收藏",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "稍后阅读",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "录入笔记",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "保存笔记",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "查看关注",
+    "clicks": 0,
+    "result": "我关注的事件和专题\n查看已关注事件的进展，也可以按关键词追踪专题。\n24 小时\n3 天\n7 天\n30 天\n管理专题监测规则 →\n关注事件未读变化\n0 个事件有新进展\n所选时间窗口内，已关注的事件暂无新的实质性进展（同源转载不触发提醒）。\n添加或恢复事件关注\n按中文关键词检索事件，或直接填入事件 ID"
+  },
+  {
+    "task": "打开已结束任务",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "报告",
+    "error": "Locator.inner_text: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"main\")\n"
+  },
+  {
+    "task": "手动采集",
+    "clicks": 1,
+    "result": "完成"
+  },
+  {
+    "task": "采集反馈",
+    "clicks": 0,
+    "result": "采集文章\n手动采集已获准且到期的来源，每次最多 12 个。下方另列旧订阅及其历史记录。\n运行 AI 分析 (3 条)\n采集已获准来源\n本轮检查了 3 个已获准来源，新增 2 篇文章。\nOur World in Data · 已采集 · 取回 10 条，新增 1"
+  }
+]

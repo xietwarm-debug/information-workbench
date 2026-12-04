@@ -46,7 +46,7 @@ export function PageHeader({
   return (
     <header
       className={clsx(
-        "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 dark:border-slate-800/90",
+        "atlas-page-title flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 dark:border-slate-800/90",
         compact ? "pb-2.5" : "pb-3.5",
         className,
       )}

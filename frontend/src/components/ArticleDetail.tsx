@@ -1,8 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { originalMaterialLabel } from "../lib/materialView";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { playReadingSound } from "../lib/readingSound";
+import { ReaderText } from "./ReaderText";
+import "../reader.css";
+import { playReadingSound, soundEnabled } from "../lib/readingSound";
 import { api } from "../api";
 import { ArticleDetail } from "../types";
 import {
@@ -58,15 +61,17 @@ const writeLS = (k: string, v: string) => {
   }
 };
 
-export default function ArticleDetailPane({
+type ReaderProps = { articleId:number; readingSound?:boolean; onClose?:()=>void };
+
+export default function ArticleDetailPane(props:ReaderProps) {
+  return <Reader key={props.articleId} {...props} />;
+}
+
+function Reader({
   articleId,
-  readingSound = false,
+  readingSound = soundEnabled(),
   onClose,
-}: {
-  articleId: number;
-  readingSound?: boolean;
-  onClose?: () => void;
-}) {
+}: ReaderProps) {
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery<ArticleDetail>({
     queryKey: ["article", articleId],
@@ -83,6 +88,11 @@ export default function ArticleDetailPane({
   );
   const [width, setWidth] = useState<ReadWidth>(() => readLS("iw-read-width", "narrow") as ReadWidth);
   const [immersive, setImmersive] = useState(false);
+  const [spacing, setSpacing] = useState(() => readLS("iw-read-spacing", "1.85"));
+  const [toolsOpen,setToolsOpen] = useState(false);
+  const [progress,setProgress] = useState(0);
+  const viewport = useRef<HTMLDivElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
   const [showSourced, setShowSourced] = useState(false);
 
   const noteQ = useQuery({ queryKey: ["note", articleId], queryFn: () => api.note(articleId) });
@@ -96,7 +106,7 @@ export default function ArticleDetailPane({
   const stateMut = useMutation({
     mutationFn: (patch: Record<string, unknown>) => api.setState(articleId, patch),
     onSuccess: (_, patch) => {
-      if (patch.starred) playReadingSound(readingSound, true);
+      if (patch.starred || patch.read_later) playReadingSound(readingSound, true);
       qc.invalidateQueries({ queryKey: ["article", articleId] });
       qc.invalidateQueries({ queryKey: ["articles"] });
       qc.invalidateQueries({ queryKey: ["collections"] });
@@ -104,8 +114,10 @@ export default function ArticleDetailPane({
     },
   });
   const noteMut = useMutation({
-    mutationFn: () => api.saveNote(articleId, note),
+    scope: {id: "article-note-" + articleId},
+    mutationFn: (content:string) => api.saveNote(articleId, content),
     onSuccess: () => {
+      playReadingSound(readingSound,true);
       qc.invalidateQueries({ queryKey: ["note", articleId] });
       qc.invalidateQueries({ queryKey: ["notes"] });
     },
@@ -145,43 +157,49 @@ export default function ArticleDetailPane({
   }, [immersive]);
 
   const raw = decodeHtmlEntities(data?.clean_content ?? "");
-  const { body, matchCount } = useMemo(() => {
-    if (!raw) return { body: null, matchCount: 0 };
-    if (!findText || findText.trim().length < 2) return { body: <>{raw}</>, matchCount: 0 };
-    const needle = findText.trim();
-    const re = new RegExp(`(${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
-    const parts = raw.split(re);
-    const hit = parts.filter((p) => p.toLowerCase() === needle.toLowerCase()).length;
-    return {
-      body: (
-        <>
-          {parts.map((p, i) =>
-            p.toLowerCase() === needle.toLowerCase() ? (
-              <mark key={i}>{p}</mark>
-            ) : (
-              <span key={i}>{p}</span>
-            ),
-          )}
-        </>
-      ),
-      matchCount: hit,
+  const title = data && cleanTitle(data.title_zh || data.title);
+  useLayoutEffect(() => {
+    const el = viewport.current;
+    if (!el || !title) return;
+    const key = "iw-read-position-" + articleId;
+    el.scrollTop = Number(readLS(key,"0")) || 0;
+    let timer = 0;
+    let offset = el.scrollTop;
+    function record() {
+      const percent = Math.min(100, Math.round(100 * offset / Math.max(1,el!.scrollHeight - el!.clientHeight)));
+      setProgress(percent);
+      writeLS(key,String(offset));
+      try {
+        const previous = JSON.parse(readLS("iw-recent-reading","[]"));
+        const recent = Array.isArray(previous) ? previous.filter(x => x?.id !== articleId) : [];
+        writeLS("iw-recent-reading",JSON.stringify([{id:articleId,title,progress:percent,at:Date.now()},...recent].slice(0,20)));
+      } catch { /* 旧浏览记录不可用 */ }
+    }
+    function scroll() {
+      offset = el!.scrollTop;
+      clearTimeout(timer);
+      timer = window.setTimeout(record,120);
+    }
+    record();
+    el.addEventListener("scroll",scroll,{passive:true});
+    window.addEventListener("pagehide",record);
+    return () => {
+      el.removeEventListener("scroll",scroll);
+      window.removeEventListener("pagehide",record);
+      clearTimeout(timer);
+      writeLS(key,String(offset));
     };
-  }, [raw, findText]);
+  }, [articleId,title]);
 
-  const copySelection = async () => {
-    const sel = window.getSelection()?.toString() ?? "";
-    if (!sel.trim()) {
-      setCopyMsg("请先在正文里选中要复制的文字");
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(sel);
-      setCopyMsg(`已复制 ${sel.length} 字`);
-    } catch {
-      setCopyMsg("浏览器未授权剪贴板，请使用 Ctrl+C");
-    }
-  };
-
+  function focusNote() {
+    editor.current?.scrollIntoView({block:"center"});
+    editor.current?.focus({preventScroll:true});
+  }
+  function quoteNote(quote:string) {
+    setNote(old => old + (old ? "\n\n" : "") + quote.split("\n").map(line => "> " + line).join("\n") + "\n");
+    window.getSelection()?.removeAllRanges();
+    focusNote();
+  }
   if (isLoading) return <Loading label="读取全文与分析档案…" />;
   if (error) return <ErrorBox error={error} />;
   if (!data) return <Empty title="未选择信息" hint="从左侧列表选择一条信息查看详情" />;
@@ -227,188 +245,40 @@ export default function ArticleDetailPane({
 
   return (
     <div
+      ref={viewport}
       data-testid="article-detail"
       data-article-id={data.article_id}
-      className={clsx(
+      className={clsx("atlas-reader",
         immersive
           ? "fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#0B0F17]"
           : "h-full overflow-y-auto",
       )}
     >
-      {/* ---------------- 工具条：字号、Cjk 衬线/无衬线、高亮查找、收藏与导出 ---------------- */}
-      <div className="sticky top-0 z-10 border-b border-slate-200/90 bg-white/95 px-4 py-1.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-        <div className="flex flex-wrap items-center gap-1">
-          <button
-            type="button"
-            className={clsx("btn btn-ghost !py-1", data.starred && "text-amber-600 dark:text-amber-300")}
-            aria-pressed={Boolean(data.starred)}
-            title="快速收藏（列表快捷键 s）"
-            onClick={() => stateMut.mutate({ starred: !data.starred })}
-          >
-            {data.starred ? "★ 已收藏" : "☆ 收藏"}
-          </button>
-          <button
-            type="button"
-            className={clsx("btn btn-ghost !py-1", data.read_later && "btn-on")}
-            onClick={() => stateMut.mutate({ read_later: !data.read_later })}
-          >
-            {data.read_later ? "移除稍后读" : "稍后阅读"}
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost !py-1"
-            onClick={() => stateMut.mutate({ read: !data.read })}
-          >
-            {data.read ? "标为未读" : "标为已读"}
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost !py-1"
-            onClick={() => stateMut.mutate({ not_interested: true })}
-          >
-            不感兴趣
-          </button>
-
-          <span className="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" />
-
-          {/* 字号 3 档 */}
-          <div className="inline-flex items-center overflow-hidden rounded-md border border-slate-200 dark:border-slate-700">
-            {(["s", "m", "l"] as FontScale[]).map((f, i) => (
-              <button
-                key={f}
-                type="button"
-                className={clsx(
-                  "px-1.5 py-0.5 text-[10px] font-medium transition-colors",
-                  font === f
-                    ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950"
-                    : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800",
-                )}
-                onClick={() => {
-                  setFont(f);
-                  writeLS("iw-read-font", f);
-                }}
-                title={`正文字号 ${["小", "中", "大"][i]}`}
-              >
-                {["小", "中", "大"][i]}
-              </button>
-            ))}
-          </div>
-
-          {/* CJK 字体切换：无衬线清晰 / 衬线书卷 */}
-          <div className="inline-flex items-center overflow-hidden rounded-md border border-slate-200 dark:border-slate-700">
-            {(
-              [
-                ["sans", "无衬线清晰"],
-                ["serif", "衬线书卷"],
-              ] as [FontStyle, string][]
-            ).map(([st, label]) => (
-              <button
-                key={st}
-                type="button"
-                className={clsx(
-                  "px-1.5 py-0.5 text-[10px] font-medium transition-colors whitespace-nowrap",
-                  fontStyle === st
-                    ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950"
-                    : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800",
-                )}
-                onClick={() => {
-                  setFontStyle(st);
-                  writeLS("iw-read-font-style", st);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {/* 阅读宽度 */}
-          <div className="hidden sm:inline-flex items-center overflow-hidden rounded-md border border-slate-200 dark:border-slate-700">
-            {(["narrow", "wide"] as ReadWidth[]).map((w) => (
-              <button
-                key={w}
-                type="button"
-                className={clsx(
-                  "px-1.5 py-0.5 text-[10px] font-medium transition-colors",
-                  width === w
-                    ? "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950"
-                    : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800",
-                )}
-                onClick={() => {
-                  setWidth(w);
-                  writeLS("iw-read-width", w);
-                }}
-                title={w === "narrow" ? "舒适窄栏（48rem）" : "宽栏对照（74rem）"}
-              >
-                {w === "narrow" ? "窄" : "宽"}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className={clsx("btn btn-ghost !py-1", immersive && "btn-on")}
-            onClick={() => setImmersive((v) => !v)}
-            title="沉浸式全屏阅读（Esc 退出）"
-          >
-            {immersive ? "退出沉浸" : "沉浸阅读"}
-          </button>
-
-          <div className="ml-auto flex items-center gap-1">
-            <input
-              className="input !w-36 !py-0.5 text-[11px]"
-              placeholder="正文关键词/引语高亮…"
-              value={findText}
-              onChange={(e) => setFindText(e.target.value)}
-            />
-            {findText.trim().length >= 2 && (
-              <span className={clsx("text-[10px] text-slate-400", TABULAR_NUM_CLASS)}>
-                {matchCount} 处
-              </span>
-            )}
-            <button
-              type="button"
-              className="btn btn-ghost !py-0.5 !px-1.5 text-[11px]"
-              onClick={copySelection}
-              title="复制正文选中内容"
-            >
-              复制选中
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost !py-0.5 !px-1.5 text-[11px]"
-              onClick={() => exportMut.mutate()}
-              disabled={exportMut.isPending}
-            >
-              {exportMut.isPending ? "导出中…" : "导出 MD"}
-            </button>
-            <a
-              className="btn btn-ghost !py-0.5 !px-1.5 text-[11px]"
-              href={data.url}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              原文 ↗
-            </a>
-            {onClose && (
-              <button
-                type="button"
-                className="btn btn-ghost !py-0.5 !px-1.5 text-[11px]"
-                onClick={onClose}
-              >
-                关闭
-              </button>
-            )}
-          </div>
+      <div className="reader-bar">
+        <div className="reader-actions">
+          {onClose && <button onClick={onClose} aria-label="关闭阅读器">← 返回</button>}
+          <button aria-pressed={data.starred} disabled={stateMut.isPending} onClick={()=>stateMut.mutate({starred:!data.starred})}>{data.starred ? "已收藏" : "收藏"}</button>
+          <button aria-pressed={data.read_later} disabled={stateMut.isPending} onClick={()=>stateMut.mutate({read_later:!data.read_later})}>{data.read_later ? "移出稍后阅读" : "稍后阅读"}</button>
+          <button onClick={focusNote}>笔记</button>
+          <button aria-expanded={toolsOpen} onClick={()=>setToolsOpen(!toolsOpen)}>阅读设置</button>
+          <span className="reader-percent" aria-label="阅读进度">{progress}%</span>
         </div>
-        {(exportMsg || copyMsg) && (
-          <div className="mt-1 flex flex-wrap gap-3 text-[11px] text-emerald-700 dark:text-emerald-300">
-            {exportMsg && <span>{exportMsg}</span>}
-            {copyMsg && <span>{copyMsg}</span>}
-          </div>
-        )}
+        <progress max="100" value={progress} aria-label="阅读进度"/>
+        {toolsOpen && <div className="reader-settings">
+          <label>字号<select value={font} onChange={e=>{setFont(e.target.value as FontScale); writeLS("iw-read-font",e.target.value);}}><option value="s">小</option><option value="m">标准</option><option value="l">大</option></select></label>
+          <label>字体<select value={fontStyle} onChange={e=>{setFontStyle(e.target.value as FontStyle); writeLS("iw-read-font-style",e.target.value);}}><option value="sans">无衬线</option><option value="serif">衬线</option></select></label>
+          <label>行距<select value={spacing} onChange={e=>{setSpacing(e.target.value);writeLS("iw-read-spacing",e.target.value);}}><option>1.55</option><option>1.85</option><option>2.1</option></select></label>
+          <label>栏宽<select value={width} onChange={e=>{setWidth(e.target.value as ReadWidth);writeLS("iw-read-width",e.target.value);}}><option value="narrow">标准</option><option value="wide">宽栏</option></select></label>
+          <input type="search" aria-label="正文搜索" placeholder="在正文中查找" value={findText} onChange={e=>setFindText(e.target.value)}/>
+          <button onClick={()=>{setImmersive(!immersive);setToolsOpen(false);}}>{immersive ? "退出沉浸" : "沉浸阅读"}</button>
+          <button onClick={()=>stateMut.mutate({read:!data.read})}>{data.read ? "标为未读" : "标为已读"}</button>
+          <button onClick={()=>stateMut.mutate({not_interested:!data.not_interested})}>{data.not_interested ? "恢复兴趣" : "不感兴趣"}</button>
+          <button onClick={()=>exportMut.mutate()} disabled={exportMut.isPending}>导出到 Obsidian</button>
+        </div>}
+        {(exportMsg || copyMsg) && <p role="status">{exportMsg || copyMsg}</p>}
+        {(stateMut.isError || exportMut.isError) && <p role="alert">操作未完成，请重试。</p>}
       </div>
-
-      <article className={clsx("mx-auto px-5 py-5", widthCls)}>
+      <article className={clsx("mx-auto", widthCls)} style={{"--reader-leading":spacing} as React.CSSProperties}>
         {/* ---------------- ① 标题区 ---------------- */}
         <h1 className="text-[19px] font-semibold leading-snug text-slate-900 dark:text-slate-50">
           {mainTitle}
@@ -419,20 +289,14 @@ export default function ArticleDetailPane({
           </div>
         )}
 
-        {/* ---------------- ② 机构 / 价值层级 / 语义标签 ---------------- */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-          <span>
-            机构：
-            <b className="font-medium text-slate-800 dark:text-slate-200">
-              {data.publisher?.name ? cleanTitle(data.publisher.name) : "未知"}
-            </b>
-            {data.publisher?.type && (
-              <span className="text-slate-400">（{data.publisher.type}）</span>
-            )}
-          </span>
-          <span className={TABULAR_NUM_CLASS}>文章 #{data.article_id}</span>
+        <div className="reader-byline">
+          <strong>{cleanTitle(data.publisher?.name) || "来源未载明"}</strong>
+          <span>{data.time_state === "FUTURE_DATE" ? "预定 " : ""}{data.published_at ? formatPrecisionDate(data.published_at) : "发布日期未载明"}</span>
+          <span>{data.material_role_label || "角色待核验"}</span>
+          <ContentKindChip kind={val?.content_kind ?? data.content_kind} label={val?.content_kind_zh}/>
+          {/^https?:\/\//i.test(data.url) && <a data-testid="source-link" href={data.url} target="_blank" rel="noreferrer noopener">{originalMaterialLabel(val?.content_kind ?? data.content_kind, data.material_role, data.url)} ↗</a>}
         </div>
-
+        <details className="reader-evidence"><summary>材料信息与出处</summary>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <ValueTierBadge tier={tier} desc={val?.value_tier_zh} />
           <span className="chip" title={data.material_role_basis || "尚未核验材料角色"}>{data.material_role_label || "角色待核验"}</span>
@@ -464,8 +328,8 @@ export default function ArticleDetailPane({
           <span>
             原文：
             <a
-              data-testid="source-link"
-              href={data.url}
+              data-testid="source-url"
+              href={/^https?:\/\//i.test(data.url) ? data.url : undefined}
               target="_blank"
               rel="noreferrer noopener"
               title={data.url}
@@ -491,6 +355,7 @@ export default function ArticleDetailPane({
           )}
         </div>
 
+        </details>
         {/* ---------------- ⑨ 正文：完整原文 / 仅摘要 / 正文缺失（三态，不误导） ---------------- */}
         <section className="mt-6">
           <SectionTitle
@@ -514,21 +379,21 @@ export default function ArticleDetailPane({
               data-testid="summary-only-notice"
               className="mb-2 rounded-lg border border-amber-500/35 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:border-amber-400/30 dark:bg-amber-950/25 dark:text-amber-300"
             >
-              本条只抓到摘要/节选，未获取到可通读正文，因此不以「完整正文」呈现；结论请回到原文核对。
+              当前仅收录摘要或节选，完整内容请查看原始出处。
             </div>
           )}
 
-          {body && contentState !== "SUMMARY_ONLY" ? (
-            <div data-testid="content-body" className={clsx("read-body", fontCls, fontFamilyCls)}>
-              {body}
+          {raw && contentState !== "SUMMARY_ONLY" ? (
+            <div data-testid="content-body" >
+              <ReaderText articleId={articleId} raw={raw} search={findText} className={clsx("read-body",fontCls,fontFamilyCls)} onNote={quoteNote} noteReady={noteLoadedFor===articleId}/>
             </div>
           ) : contentState === "SUMMARY_ONLY" ? (
             <div data-testid="content-summary">
               {oneLine && (
                 <p className="text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-100">{oneLine}</p>
               )}
-              {body && (
-                <div className={clsx("read-body mt-2", fontCls, fontFamilyCls)}>{body}</div>
+              {raw && (
+                <ReaderText articleId={articleId} raw={raw} search={findText} className={clsx("read-body mt-2",fontCls,fontFamilyCls)} onNote={quoteNote} noteReady={noteLoadedFor===articleId}/>
               )}
             </div>
           ) : (
@@ -536,10 +401,10 @@ export default function ArticleDetailPane({
               data-testid="content-missing"
               className="rounded-lg border border-dashed border-slate-300 px-3.5 py-3 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400"
             >
-              正文暂未获取（{extractionMeta.label}）。系统仅保留标题与出处，未做任何编造。
+              当前只收录了书目信息，可前往发布机构阅读。
               <a
                 className="ml-1.5 text-emerald-700 underline dark:text-emerald-400"
-                href={data.url}
+                href={/^https?:\/\//i.test(data.url) ? data.url : undefined}
                 target="_blank"
                 rel="noreferrer noopener"
               >
@@ -549,6 +414,7 @@ export default function ArticleDetailPane({
           )}
         </section>
 
+        <details className="reader-evidence"><summary>研究证据与时间记录</summary>
         {/* 五维时间语义栏（统一 UTC+8，未知绝不伪造） */}
         <div className="mt-3">
           <TimeSemanticsBar
@@ -785,6 +651,7 @@ export default function ArticleDetailPane({
           </details>
         ) : null}
 
+        </details>
         {/* ---------------- ⑩ 相关来源与个人笔记 ---------------- */}
         {data.related.length > 0 && (
           <section className="mt-6">
@@ -799,7 +666,7 @@ export default function ArticleDetailPane({
                   <span className="text-slate-300 dark:text-slate-700">·</span>
                   <a
                     className="text-slate-700 underline decoration-slate-300 hover:decoration-current dark:text-slate-200"
-                    href={r.url}
+                    href={/^https?:\/\//i.test(r.url ?? "") ? r.url : undefined}
                     target="_blank"
                     rel="noreferrer noopener"
                   >
@@ -816,24 +683,27 @@ export default function ArticleDetailPane({
             我的研究笔记
           </SectionTitle>
           <textarea
+            ref={editor}
+            aria-label="我的研究笔记"
+            disabled={noteLoadedFor !== articleId}
             data-testid="note-textarea"
             className="input min-h-[96px] font-sans text-[13px]"
             value={note}
             placeholder="记录你的判断、疑问、后续核实线索…"
             onChange={(e) => setNote(e.target.value)}
-            onBlur={() => noteMut.mutate()}
+            onBlur={e => {if (e.relatedTarget?.getAttribute("data-testid") !== "note-save" && noteQ.data?.content !== note) noteMut.mutate(note);}}
           />
           <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-400">
             <span data-testid="note-status">
-              {noteMut.isPending ? "保存中…" : noteMut.isSuccess ? "已保存至本地笔记库" : "失焦自动保存"}
-              {data.channel?.tier_reason && ` · 渠道依据：${data.channel.tier_reason}`}
+              {noteQ.isError ? "笔记读取失败，请刷新重试" : noteMut.isPending ? "保存中…" : noteMut.isError ? "保存失败，请重试" : noteMut.isSuccess && note === noteMut.variables ? "已保存至本地笔记库" : "离开输入框时自动保存"}
+
             </span>
             <button
               data-testid="note-save"
               type="button"
               className="btn !py-0.5 !px-2 text-[11px]"
-              onClick={() => noteMut.mutate()}
-              disabled={noteMut.isPending}
+              onClick={() => noteMut.mutate(note)}
+              disabled={noteLoadedFor !== articleId || noteMut.isPending}
             >
               保存笔记
             </button>

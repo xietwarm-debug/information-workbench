@@ -10,6 +10,7 @@ import {
   PageHeader,
   SegmentedTabs,
 } from "../components/UIPrimitives";
+import SoundPreferences from "../components/SoundPreferences";
 import SystemStatus from "../components/SystemStatus";
 import { TABULAR_NUM_CLASS, formatNumber } from "../lib/format";
 import { ThemeMode, useThemeMode } from "../lib/theme";
@@ -59,6 +60,7 @@ export default function Settings() {
       setMsg(`在线备份完成：${r.backup}（${Math.round(r.size_bytes / 1024)} KB）`);
       qc.invalidateQueries({ queryKey: ["backups"] });
     },
+    onError: (error) => setMsg("备份失败：" + error.message),
   });
 
   const copyDbPath = async (p: string) => {
@@ -67,7 +69,7 @@ export default function Settings() {
       setCopiedPath(true);
       window.setTimeout(() => setCopiedPath(false), 1800);
     } catch {
-      /* ignore */
+      setMsg("复制失败，请选择并复制路径。")
     }
   };
 
@@ -91,22 +93,87 @@ export default function Settings() {
   const dbPath = health.data?.db?.path || env.db_path || "—";
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-5 p-4 lg:p-5">
+    <div className="settings-page mx-auto max-w-[1200px] space-y-5 p-4 lg:p-5">
       <PageHeader
-        title="设置与备份"
-        subtitle="查看 AI 开关和预算，调整阅读设置或备份数据库。"
+        title="设置"
+        subtitle="调整阅读偏好，备份工作台中的资料。"
         actions={
           msg && (
-            <span className="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300">
+            <span role="status" className="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300">
               {msg}
             </span>
           )
         }
       />
 
-      {/* 顶栏等宽 KPI */}
+      {/* 外观主题与 Obsidian 导出 */}
+      <section className="card p-4">
+        <SectionTitle>外观与导出</SectionTitle>
+        <div className="grid gap-4 md:grid-cols-2 text-xs">
+          <div>
+            <div className="mb-1.5 text-slate-500 dark:text-slate-400">界面配色模式</div>
+            <SegmentedTabs<ThemeMode>
+              value={theme}
+              onChange={setTheme}
+              items={[
+                { key: "light", label: "浅色" },
+                { key: "dark", label: "深色" },
+                { key: "system", label: "跟随系统" },
+              ]}
+            />
+          </div>
+          <div>
+            <div className="mb-1 text-slate-500 dark:text-slate-400">
+              Obsidian 导出目录
+            </div>
+            <div
+              className="truncate font-mono text-[11px] text-slate-700 dark:text-slate-200"
+              title={env.obsidian_dir || "默认 data/exports"}
+            >
+              {env.obsidian_dir || "未设置（默认 data/exports）"}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SoundPreferences />
+
+      {/* 在线备份 */}
+      <section className="card p-4">
+        <SectionTitle>资料备份</SectionTitle>
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <button
+            type="button"
+            className="btn"
+            onClick={() => backupMut.mutate()}
+            disabled={backupMut.isPending}
+          >
+            {backupMut.isPending ? "备份中…" : "立即创建在线备份"}
+          </button>
+          <span className="text-slate-400">备份包含当前数据库中的文章、笔记和研究记录。</span>
+        </div>
+        <ul className="mt-2.5 space-y-1 font-mono text-[11px] text-slate-500">
+          {(backups.data?.items ?? []).slice(0, 5).map((b: any) => (
+            <li key={b.file} className="truncate">
+              {b.file} · {Math.round(b.size_bytes / 1024)} KB
+            </li>
+          ))}
+          {(backups.data?.items ?? []).length === 0 && (
+            <li className="font-sans text-slate-400">暂无历史备份文件</li>
+          )}
+        </ul>
+      </section>
+
+
+
+      <div className="preference-note">
+        <strong>AI 分析</strong>
+        <p>{aiCfg.enabled && env.ai_key_present ? "已启用，可用于分析新材料。" : aiCfg.deployment_forced_disabled ? "当前部署已关闭 AI 调用。仍可阅读资料和查看历史报告。" : env.ai_key_present ? "当前未启用。仍可手动采集和阅读。" : "当前未配置模型密钥，可阅读原文和历史报告。"}</p>
+      </div>
+      <details className="atlas-disclosure"><summary>高级设置与运行状态</summary>
+      <div className="space-y-5">
       <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
-        <MetricCard compact label="系统版本" value={`v${health.data?.version ?? "0.5"}`} tone="emerald" />
+        <MetricCard compact label="系统版本" value={`${health.data?.version ? "v" + health.data.version : "—"}`} tone="emerald" />
         <MetricCard
           compact
           label="数据库体积"
@@ -203,6 +270,7 @@ export default function Settings() {
             <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
               <input
                 type="checkbox"
+                disabled={aiCfg.deployment_forced_disabled}
                 checked={budget.enabled}
                 onChange={(e) => setBudget({ ...budget, enabled: e.target.checked })}
               />
@@ -289,62 +357,6 @@ export default function Settings() {
         </button>
       </section>
 
-      {/* 外观主题与 Obsidian 导出 */}
-      <section className="card p-4">
-        <SectionTitle>工作台外观主题与 Obsidian 导出</SectionTitle>
-        <div className="grid gap-4 md:grid-cols-2 text-xs">
-          <div>
-            <div className="mb-1.5 text-slate-500 dark:text-slate-400">界面配色模式</div>
-            <SegmentedTabs<ThemeMode>
-              value={theme}
-              onChange={setTheme}
-              items={[
-                { key: "light", label: "暖白纸张 (Light)" },
-                { key: "dark", label: "黑曜石 (Obsidian Dark)" },
-                { key: "system", label: "跟随系统" },
-              ]}
-            />
-          </div>
-          <div>
-            <div className="mb-1 text-slate-500 dark:text-slate-400">
-              Obsidian 导出目录（env: IW_OBSIDIAN_DIR）
-            </div>
-            <div
-              className="truncate font-mono text-[11px] text-slate-700 dark:text-slate-200"
-              title={env.obsidian_dir || "默认 data/exports"}
-            >
-              {env.obsidian_dir || "未设置（默认 data/exports）"}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 在线备份 */}
-      <section className="card p-4">
-        <SectionTitle>SQLite WAL 在线备份</SectionTitle>
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <button
-            type="button"
-            className="btn"
-            onClick={() => backupMut.mutate()}
-            disabled={backupMut.isPending}
-          >
-            {backupMut.isPending ? "备份中…" : "立即创建在线备份"}
-          </button>
-          <span className="text-slate-400">使用 SQLite Online Backup API，安全写入 backups 目录</span>
-        </div>
-        <ul className="mt-2.5 space-y-1 font-mono text-[11px] text-slate-500">
-          {(backups.data?.items ?? []).slice(0, 5).map((b: any) => (
-            <li key={b.file} className="truncate">
-              {b.file} · {Math.round(b.size_bytes / 1024)} KB
-            </li>
-          ))}
-          {(backups.data?.items ?? []).length === 0 && (
-            <li className="font-sans text-slate-400">暂无历史备份文件</li>
-          )}
-        </ul>
-      </section>
-
       {/* 库内数据分布 */}
       <section className="card p-4">
         <SectionTitle>库内资产规模分布</SectionTitle>
@@ -376,6 +388,7 @@ export default function Settings() {
           </div>
         </div>
       </section>
+      </div></details>
     </div>
   );
 }

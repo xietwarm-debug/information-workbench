@@ -1,3 +1,5 @@
+import { useState } from "react";
+import DailyReading from "./DailyReading";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import clsx from "clsx";
@@ -33,7 +35,7 @@ import {
  * 今日情报态势（/）：晨间分诊工作台
  * 严格过滤历史补采（BACKFILL）与日期未载明条目，不混入 24h 实质变化。
  */
-export default function TodayIntel() {
+function EventBriefing() {
   const nav = useNavigate();
   const qc = useQueryClient();
 
@@ -84,7 +86,7 @@ export default function TodayIntel() {
         title="今日简报"
         subtitle={
           <span className="flex flex-wrap items-center gap-2">
-            <span>看当天有哪些新事件，或生成一份简报。想先读文章，可以从左侧「找文章」开始。</span>
+            <span>查看最近一天的事件、证据和仍待核实的变化。</span>
             {d?.day && (
               <span className={clsx("chip font-mono", TABULAR_NUM_CLASS)}>
                 {d.day} · UTC+8
@@ -614,4 +616,15 @@ export default function TodayIntel() {
       )}
     </div>
   );
+}
+
+export default function TodayIntel() {
+  const [expanded, setExpanded] = useState(false);
+  return <>
+    <DailyReading />
+    <details className="desk-fold desk-brief" onToggle={e => setExpanded(e.currentTarget.open)}>
+      <summary>完整事件简报与历史回顾</summary>
+      {expanded && <EventBriefing />}
+    </details>
+  </>;
 }

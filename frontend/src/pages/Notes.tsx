@@ -1,139 +1,57 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import clsx from "clsx";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../api";
 import ArticleList from "../components/ArticleList";
-import ArticleDetailPane from "../components/ArticleDetail";
-import {
-  EmptyState,
-  ErrorBanner,
-  LoadingSkeleton,
-  MasterDetailShell,
-  SegmentedTabs,
-} from "../components/UIPrimitives";
-import { cleanSummary, cleanTitle } from "../lib/format";
-import { ArticleCard, Page } from "../types";
+import { ErrorBanner, LoadingSkeleton } from "../components/UIPrimitives";
+import { cleanTitle, formatPrecisionDate } from "../lib/format";
+import { recentReading } from "../lib/recentReading";
+import type { ArticleCard, Page } from "../types";
+import "../reading-desk.css";
 
-const TABS = [
-  { key: "starred", label: "★ 收藏" },
-  { key: "read_later", label: "稍后阅读" },
-  { key: "unread", label: "未读" },
-  { key: "not_interested", label: "已屏蔽" },
+const sections = [
+  ["starred","收藏"], ["read_later","稍后阅读"], ["notes","我的笔记"],
+  ["recent","最近阅读"], ["unread","未读"], ["not_interested","已屏蔽"],
 ];
+type Note = {id: number; article_id: number | null; title: string | null; content: string; updated_at: string; archived_to?: string};
 
 export default function Notes() {
-  const qc = useQueryClient();
-  const [tab, setTab] = useState("starred");
-  const [selected, setSelected] = useState<number | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
-
+  const [params, setParams] = useSearchParams();
+  const tab = sections.find(([key]) => key === params.get("tab"))?.[0] || "starred";
+  const page = Math.max(1, Math.trunc(Number(params.get("page"))) || 1);
+  const navigate = useNavigate();
+  const isCollection = tab !== "notes" && tab !== "recent";
+  const [recent] = useState(recentReading);
   const list = useQuery<Page<ArticleCard>>({
-    queryKey: ["collections", tab],
-    queryFn: () => api.collections({ kind: tab, size: 50 }),
+    queryKey:["collections",tab,page], queryFn:() => api.collections({kind:tab,page,size:20}), enabled:isCollection,
   });
-  const notes = useQuery({ queryKey: ["notes"], queryFn: api.notes });
-
-  const exportMut = useMutation({
-    mutationFn: () => api.exportArticle({ starred_only: true, limit: 200 }),
-    onSuccess: (r: any) => {
-      setMsg(
-        `已导出 ${r.written} 篇至 Obsidian（${r.dir}）；保护性跳过冲突 ${r.conflicts?.length ?? 0} 个`,
-      );
-      qc.invalidateQueries({ queryKey: ["notes"] });
-    },
-  });
-
-  const items = list.data?.items ?? [];
-
-  return (
-    <MasterDetailShell<ArticleCard>
-      items={items}
-      getKey={(a) => a.article_id}
-      selectedKey={selected}
-      onSelect={(k) => setSelected(Number(k))}
-      autoSelectFirst={true}
-      masterWidthClass="lg:w-[420px] xl:w-[440px]"
-      masterHeader={
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <SegmentedTabs size="xs" value={tab} onChange={(k) => { setTab(k); setSelected(null); }} items={TABS} />
-            <button
-              type="button"
-              className="btn btn-primary !py-1 !px-2 text-[11px]"
-              onClick={() => exportMut.mutate()}
-              disabled={exportMut.isPending}
-            >
-              {exportMut.isPending ? "导出中…" : "导出到 Obsidian"}
-            </button>
-          </div>
-          {msg && (
-            <div className="rounded bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">
-              {msg}
-            </div>
-          )}
-        </div>
-      }
-      renderMasterList={({ selectedKey }) => (
-        <div className="flex flex-col">
-          {list.isLoading && <LoadingSkeleton variant="list" rows={6} className="p-3" />}
-          {list.error && <ErrorBanner error={list.error} onRetry={() => list.refetch()} className="m-3" />}
-          {!list.isLoading && !list.error && items.length === 0 && (
-            <div className="p-4">
-              <EmptyState
-                compact
-                title="此分类下暂无条目"
-                description="在阅读正文时点击「收藏」或「稍后阅读」，条目会沉淀在这里，并支持一键导出至 Obsidian Vault。"
-              />
-            </div>
-          )}
-          {items.length > 0 && (
-            <ArticleList
-              items={items}
-              selectedId={selectedKey !== null ? Number(selectedKey) : null}
-              onSelect={(id) => setSelected(id)}
-            />
-          )}
-        </div>
-      )}
-      masterFooter={
-        notes.data?.items?.length > 0 ? (
-          <div className="max-h-44 overflow-y-auto space-y-1">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              个人研究笔记（{notes.data.items.length}）
-            </div>
-            {notes.data.items.slice(0, 15).map((n: any) => (
-              <div
-                key={n.id}
-                className={clsx(
-                  "flex items-center justify-between gap-2 text-xs rounded px-1.5 py-0.5",
-                  selected === n.article_id && "bg-emerald-500/10",
-                )}
-              >
-                <button
-                  type="button"
-                  className="truncate text-left text-slate-700 hover:underline dark:text-slate-200"
-                  onClick={() => n.article_id && setSelected(n.article_id)}
-                >
-                  {cleanTitle(n.title || cleanSummary(n.content, 40) || `笔记 #${n.id}`)}
-                </button>
-                {n.archived_to && (
-                  <span className="shrink-0 text-[10px] text-emerald-600 dark:text-emerald-400">
-                    已导出
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : undefined
-      }
-      renderDetail={(item) => (
-        <ArticleDetailPane articleId={item.article_id} onClose={() => setSelected(null)} />
-      )}
-      overviewSummary={{
-        eyebrow: "知识沉淀库 · NOTES VAULT",
-        title: "收藏与个人研判笔记",
-        description: "所有个人笔记保存在本地 SQLite，并随 Obsidian Markdown 导出永久保留，绝不被后续 AI 摘要覆盖。",
-      }}
-    />
-  );
+  const notes = useQuery<{items:Note[]}>({queryKey:["notes"], queryFn:api.notes, enabled:tab === "notes"});
+  const send = useMutation({mutationFn:() => api.exportArticle({starred_only:true,limit:200})});
+  const setPage = (value:number) => setParams({tab,page:String(value)});
+  return <div className="desk">
+    <header className="desk-mast"><h1>我的知识库</h1><Link to="/research?view=reports" className="desk-action">研究报告 ↗</Link></header>
+    <nav className="desk-tabs" aria-label="知识库分类">{sections.map(([key,label]) => <button key={key} aria-pressed={tab===key} onClick={() => setParams({tab:key})}>{label}</button>)}</nav>
+    {isCollection && <>
+      {list.isLoading && <LoadingSkeleton variant="list" rows={3}/>}
+      {list.error && <ErrorBanner error={list.error} onRetry={() => list.refetch()}/>}
+      {list.data && (list.data.items.length ? <ArticleList items={list.data.items} onPreview={() => {}} onSelect={id => navigate(`/article/${id}`)}/> :
+        <div className="desk-blank">{tab==="starred" ? "收藏过的文章会保存在这里。" : tab==="read_later" ? "在文章预览中点「稍后阅读」，就可以留到有空时再读。" : "这个分类还没有文章。"} <Link to="/latest">去发现文章 →</Link></div>)}
+      {list.data && (page>1 || list.data.total>20) && <div className="desk-pages"><button className="btn" disabled={page<=1} onClick={() => setPage(page-1)}>上一页</button>第 {page} 页<button className="btn" disabled={page*20>=list.data.total} onClick={() => setPage(page+1)}>下一页</button></div>}
+    </>}
+    {tab==="notes" && <>
+      {notes.isLoading && <LoadingSkeleton variant="list" rows={3}/>}
+      {notes.error && <ErrorBanner error={notes.error} onRetry={() => notes.refetch()}/>}
+      {notes.data && (notes.data.items.length ? notes.data.items.map(n => <details className="desk-note" key={n.id}>
+        <summary>{cleanTitle(n.title, "未命名笔记")}</summary>
+        <small>{formatPrecisionDate(n.updated_at)}{n.archived_to && " · 已导出"}</small>
+        <p>{n.content || "这条笔记还没有内容。"}</p>{n.article_id && <Link to={`/article/${n.article_id}`}>打开关联文章 →</Link>}
+      </details>) : <p className="desk-blank">阅读时记下的想法，会连同文章出处保存在这里。<Link to="/latest">选择文章 →</Link></p>)}
+    </>}
+    {tab==="recent" && (recent.length ? recent.map(r => <Link key={r.id} className="desk-entry desk-note" to={`/article/${r.id}`}>{r.title}<small>上次读到 {r.progress}% · {formatPrecisionDate(new Date(r.at).toISOString())}</small></Link>) : <p className="desk-blank">这个浏览器还没有阅读记录。<Link to="/latest">选择文章 →</Link></p>)}
+    <details className="desk-fold mt-6"><summary>导出收藏到 Obsidian</summary><p className="desk-caption">将最多 200 篇收藏文章导出为 Markdown 文件。</p>
+      <button className="btn" disabled={send.isPending} onClick={() => send.mutate()}>{send.isPending ? "正在导出…" : "导出收藏"}</button>
+      {send.error && <ErrorBanner error={send.error}/>}
+      {send.data && <p role="status">已导出 {send.data.written} 篇至 {send.data.dir}。跳过 {send.data.conflicts?.length ?? 0} 个已有冲突文件。</p>}
+    </details>
+  </div>;
 }

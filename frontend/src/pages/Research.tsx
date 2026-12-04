@@ -1,6 +1,8 @@
+import ReportShelf from "./ReportShelf";
+import "../reading-desk.css";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import clsx from "clsx";
 import { api } from "../api";
 import { ResearchOverview, ResearchTask } from "../types";
@@ -9,7 +11,7 @@ import {
   ErrorBanner,
   LoadingSkeleton,
   MetricCard,
-  PageHeader,
+
   SegmentedTabs,
 } from "../components/UIPrimitives";
 import {
@@ -86,22 +88,12 @@ function TaskCard({
         <div className="flex flex-wrap items-center gap-1.5">
           <span className={clsx("chip", TONE_STYLES[stMeta.tone].badge)}>{stMeta.label}</span>
             {t.review_status === "NEEDS_REVIEW" && <span className="chip">历史任务结论待复核</span>}
-          <span className={clsx("chip", TONE_STYLES[typeMeta.tone].badge)}>{typeMeta.label}</span>
-          <span className={clsx("chip", TONE_STYLES[modeMeta.tone].badge)}>{modeMeta.label}</span>
-          <span
-            className={clsx(
-              "chip font-mono",
-              t.priority <= 1 ? TONE_STYLES.rose.badge : TONE_STYLES.slate.badge,
-            )}
-          >
-            P{t.priority}
-          </span>
           {t.partial_failure && (
             <span className={clsx("chip", TONE_STYLES.amber.badge)}>
               部分步骤异常（{t.failed_steps?.length ?? 1}）
             </span>
           )}
-          <span className="font-mono text-[10px] text-slate-400">{t.task_id}</span>
+
         </div>
 
         <span className={clsx("text-[11px] text-slate-400", TABULAR_NUM_CLASS)}>
@@ -136,6 +128,18 @@ function TaskCard({
         )}
       </button>
 
+      <details className="desk-fold research-metadata"><summary>执行记录</summary>
+      <div className="flex flex-wrap gap-2">          <span className={clsx("chip", TONE_STYLES[typeMeta.tone].badge)}>{typeMeta.label}</span>
+          <span className={clsx("chip", TONE_STYLES[modeMeta.tone].badge)}>{modeMeta.label}</span>
+          <span
+            className={clsx(
+              "chip font-mono",
+              t.priority <= 1 ? TONE_STYLES.rose.badge : TONE_STYLES.slate.badge,
+            )}
+          >
+            P{t.priority}
+          </span>
+<span>{t.task_id}</span></div>
       <div
         className={clsx(
           "mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400",
@@ -160,6 +164,7 @@ function TaskCard({
         </span>
       </div>
 
+      </details>
       {t.summary && (
         <div className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
           {cleanSummary(t.summary, 240)}
@@ -171,7 +176,7 @@ function TaskCard({
 
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         <button type="button" className="btn !py-1 text-xs" onClick={onOpen}>
-          打开审计详情 →
+          查看任务 →
         </button>
 
         {/* 仅对运行中/待执行任务显示暂停与取消 */}
@@ -223,6 +228,8 @@ function TaskCard({
  */
 export default function Research() {
   const nav = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const reports = params.get("view") === "reports";
   const qc = useQueryClient();
 
   const [launchKind, setLaunchKind] = useState<LaunchKind>("manual");
@@ -353,84 +360,23 @@ export default function Research() {
   const creditsToday = d?.ai_usage?.credits_today ?? null;
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-4 p-4 lg:p-5">
-      <PageHeader
-        title="研究任务与报告"
-        subtitle="查看研究任务和已有报告。运行需要 AI 的步骤前，可在设置中查看 AI 是否开启。"
-        actions={
-          <button
-            type="button"
-            className="btn"
-            onClick={() => ov.refetch()}
-            disabled={ov.isFetching}
-          >
-            {ov.isFetching ? "刷新中…" : "刷新态势"}
-          </button>
-        }
-      />
-
+    <div className="desk desk-research space-y-4">
+      <header className="desk-mast"><h1>研究手记</h1><button className="desk-action" onClick={() => ov.refetch()} disabled={ov.isFetching}>{ov.isFetching ? "更新中…" : "刷新任务"}</button></header>
+      <nav aria-label="研究视图" className="desk-tabs"><button aria-pressed={!reports} onClick={() => setParams({})}>研究任务</button><button aria-pressed={reports} onClick={() => setParams({view:"reports"})}>历史研究报告</button></nav>
+      {reports ? <ReportShelf /> : <>
+      {[pause, resume, cancel, approve, reject, fromGap].map((action,index) => action.error ? <ErrorBanner key={index} error={action.error}/> : null)}
       {ov.error && <ErrorBanner error={ov.error} onRetry={() => ov.refetch()} />}
 
-      {/* 6 个等宽 KPI 指标卡 */}
-      {ov.isLoading && !d ? (
-        <LoadingSkeleton variant="metrics" rows={6} />
-      ) : (
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-          <MetricCard
-            compact
-            label="队列与进行中"
-            value={active.length}
-            tone={active.length > 0 ? "blue" : "slate"}
-            sublabel={`已暂停 ${paused.length} · 已结束 ${closed.length}`}
-          />
-          <MetricCard
-            compact
-            label="待补证据缺口"
-            value={openGapsCount}
-            tone={openGapsCount > 0 ? "amber" : "slate"}
-            sublabel={`累计登记 ${d?.gaps?.total ?? 0}`}
-          />
-          <MetricCard
-            compact
-            label="已闭环缺口"
-            value={resolvedGaps}
-            tone="emerald"
-            sublabel={`完全 ${d?.gaps?.resolved ?? 0} · 部分 ${d?.gaps?.partial ?? 0}`}
-          />
-          <MetricCard
-            compact
-            label="发现候选信源"
-            value={candCount}
-            tone="indigo"
-            sublabel="点击前往审阅入库"
-            onClick={() => nav("/sources/candidates")}
-          />
-          <MetricCard
-            compact
-            label="今日搜索/抓取"
-            value={`${todayQueries} / ${todayFetches}`}
-            sublabel={`AI 核验调用 ${todayAiCalls} 次`}
-          />
-          <MetricCard
-            compact
-            label="今日 AI credits"
-            value={creditsToday === null ? "—" : formatCredits(creditsToday, { showUnit: false }).text}
-            sublabel={
-              d?.ai_usage?.credit_limit ? `日上限 ${d.ai_usage.credit_limit}` : "未设日上限"
-            }
-          />
-        </div>
-      )}
-
       {/* 新建研究任务：4 模式切换，彻底解决必须先选事件的问题 */}
+      <details className="desk-fold research-compose"><summary>提出研究问题</summary>
       <section className="card p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
-              发起<strong>有界</strong>主动研究任务
+              选择研究方式
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              所有模式均严格执行检索上限、预算预留与 17 步原文引语核验流水线。
+              写下想核实的问题后，可以先保存任务，再决定何时执行。
             </p>
           </div>
           <SegmentedTabs<LaunchKind>
@@ -529,7 +475,7 @@ export default function Research() {
           >
             <label className="mb-1 block text-[11px] font-medium text-slate-500">
               {launchKind === "manual"
-                ? "自由研究问题（必填，无需关联事件）"
+                ? "想研究什么问题？"
                 : "补充提问（可选，留空自动规划）"}
             </label>
             <input
@@ -544,7 +490,8 @@ export default function Research() {
             />
           </div>
 
-          <div className="md:col-span-2">
+          <details className="desk-fold md:col-span-3"><summary>深度与预算</summary>
+          <div>
             <label className="mb-1 block text-[11px] font-medium text-slate-500">检索深度</label>
             <select
               className="input !py-1.5 text-xs"
@@ -570,6 +517,7 @@ export default function Research() {
             />
           </div>
 
+          </details>
           <div className="md:col-span-3 flex items-center justify-end gap-3 pt-1">
             <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer whitespace-nowrap">
               <input
@@ -584,7 +532,7 @@ export default function Research() {
               className="btn btn-primary !py-1.5 text-xs"
               disabled={create.isPending || !canSubmit}
             >
-              {create.isPending ? "创建中…" : "立项研究任务"}
+              {create.isPending ? "创建中…" : "创建研究任务"}
             </button>
           </div>
         </form>
@@ -603,17 +551,18 @@ export default function Research() {
                 className="font-medium text-emerald-700 underline dark:text-emerald-300"
                 onClick={() => nav(`/research/task/${created.task_id}`)}
               >
-                进入任务详情审计 →
+                查看任务 →
               </button>
             </div>
           </div>
         )}
       </section>
 
-      {tasks.length === 0 && !ov.isLoading && (
+      </details>
+      {tasks.length === 0 && !ov.isLoading && !ov.error && (
         <EmptyState
           title="尚未发起任何主动研究任务"
-          description="可在上方任选一种研究模式立即立项，或按 Ctrl+K 随时从全局命令面板发起自由问题研究。"
+          description="选择「提出研究问题」，开始一次独立调查。"
         />
       )}
 
@@ -688,6 +637,58 @@ export default function Research() {
             ))}
           </div>
         </section>
+      )}
+
+      <details className="desk-fold"><summary>证据缺口、候选来源与运行详情</summary>
+      {/* 6 个等宽 KPI 指标卡 */}
+      {ov.isLoading && !d ? (
+        <LoadingSkeleton variant="metrics" rows={6} />
+      ) : (
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          <MetricCard
+            compact
+            label="队列与进行中"
+            value={active.length}
+            tone={active.length > 0 ? "blue" : "slate"}
+            sublabel={`已暂停 ${paused.length} · 已结束 ${closed.length}`}
+          />
+          <MetricCard
+            compact
+            label="待补证据缺口"
+            value={openGapsCount}
+            tone={openGapsCount > 0 ? "amber" : "slate"}
+            sublabel={`累计登记 ${d?.gaps?.total ?? 0}`}
+          />
+          <MetricCard
+            compact
+            label="已闭环缺口"
+            value={resolvedGaps}
+            tone="emerald"
+            sublabel={`完全 ${d?.gaps?.resolved ?? 0} · 部分 ${d?.gaps?.partial ?? 0}`}
+          />
+          <MetricCard
+            compact
+            label="发现候选信源"
+            value={candCount}
+            tone="indigo"
+            sublabel="点击前往审阅入库"
+            onClick={() => nav("/sources/candidates")}
+          />
+          <MetricCard
+            compact
+            label="今日搜索/抓取"
+            value={`${todayQueries} / ${todayFetches}`}
+            sublabel={`AI 核验调用 ${todayAiCalls} 次`}
+          />
+          <MetricCard
+            compact
+            label="今日 AI credits"
+            value={creditsToday === null ? "—" : formatCredits(creditsToday, { showUnit: false }).text}
+            sublabel={
+              d?.ai_usage?.credit_limit ? `日上限 ${d.ai_usage.credit_limit}` : "未设日上限"
+            }
+          />
+        </div>
       )}
 
       {/* 下半部：待核实缺口 + 新发现候选信源 + 搜索通道健康状态 */}
@@ -906,6 +907,8 @@ export default function Research() {
           </div>
         )}
       </section>
+      </details>
+      </>}
     </div>
   );
 }

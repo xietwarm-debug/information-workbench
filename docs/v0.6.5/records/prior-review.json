@@ -1,0 +1,191 @@
+[
+  {
+    "path": "/",
+    "heading": [
+      "今日简报",
+      "24h 已核实实质进展",
+      "过去 24 小时暂无达门槛的实质进展",
+      "24h 新发重要事件"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "按日期看文章"
+    ]
+  },
+  {
+    "path": "/latest",
+    "heading": [
+      "文章书架",
+      "暂未选中阅读条目"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "音效关"
+    ]
+  },
+  {
+    "path": "/article/2762",
+    "heading": [
+      "Q&A: What does right-wing victory in Spain mean for climate and energy?",
+      "完整原文",
+      "我的研究笔记"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "☆ 收藏"
+    ]
+  },
+  {
+    "path": "/notes",
+    "heading": [
+      "海绵城市的维度化：法国里昂水基础设施想象的地下政治",
+      "可用内容（仅摘要，非全文）",
+      "核心概述",
+      "我的研究笔记"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "导出到 Obsidian"
+    ]
+  },
+  {
+    "path": "/events",
+    "heading": [
+      "看事件进展",
+      "THE ORGANISATION OF ISLAMIC COOPERATION AS A SOCIAL INSTITUTION",
+      "Field-Dependent 1H Relaxometry as a General Probe of Hydration Dynamics in Paramagnetic Ln3+ Complexes",
+      "The Absence of Laws Relational Settings, Highly Reproducible Operational Shapes, and the Critique of Physical Universality"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "识别一批新事件"
+    ]
+  },
+  {
+    "path": "/watch",
+    "heading": [
+      "我关注的事件和专题",
+      "关注事件未读变化",
+      "添加或恢复事件关注",
+      "我关注的事件"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "管理专题监测规则 →"
+    ]
+  },
+  {
+    "path": "/research",
+    "heading": [
+      "研究任务与报告",
+      "发起有界主动研究任务",
+      "近期完结任务（20）",
+      "高优先级待补证缺口"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "刷新态势"
+    ]
+  },
+  {
+    "path": "/topics",
+    "heading": [
+      "专题与监测规则",
+      "新建监测专题",
+      "我的专题（0）",
+      "匹配结果列表"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "创建并运行匹配"
+    ]
+  },
+  {
+    "path": "/signals",
+    "heading": [
+      "待核实的线索",
+      "WTO 服务贸易国内规制生效与双边 301 关税豁免重构并行",
+      "反向验证与证伪记录（Counter-Evidence）",
+      "底层证据溯源（事件 · 原文 · 事实主张）"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "刷新信号池"
+    ]
+  },
+  {
+    "path": "/collect",
+    "heading": [
+      "采集文章",
+      "入口运行时健康分布",
+      "在库文章按领域分布",
+      "最近采集作业（25 条）"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "运行 AI 分析 (3 条)"
+    ]
+  },
+  {
+    "path": "/settings",
+    "heading": [
+      "设置与备份",
+      "运行态全景遥测",
+      "数据库与索引",
+      "采集健康度"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "复制路径"
+    ]
+  },
+  {
+    "path": "/sources",
+    "heading": [
+      "DataCite",
+      "近期高价值产出",
+      "采集入口运行健康度",
+      "信息渠道与采集入口（1）"
+    ],
+    "actions": [
+      "",
+      "全局跳转 · 检索 · 提问CtrlK",
+      "检索",
+      "深色",
+      "DataCite98L1国际组织·德国·数学与基础科学1 渠道1 已订阅"
+    ]
+  }
+]
